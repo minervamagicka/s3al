@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Unit tests for s3al database builder, symbol importer, and PE inspector."""
+
+from __future__ import annotations
+
+import json
+import struct
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import build_db  # noqa: E402
+import import_symbols  # noqa: E402
+
+
+class S3alToolingTests(unittest.TestCase):
+    def test_build_and_dump_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            versions_path = tmp_path / "versions.json"
+            addresses_path = tmp_path / "addresses.json"
+            out_bin = tmp_path / "s3al.bin"
+            out_hdr = tmp_path / "s3al_ids.hpp"
+
+            versions_path.write_text(
+                (REPO_ROOT / "database" / "versions.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            addresses_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "db_revision": 3,
+                        "addresses": [
+                            {
+                                "id": 10,
+                                "name": "cSimulator::Update",
+                                "kind": "function",
+                                "rvas": {
+                                    "retail_167": "0x00123450",
+                                    "steam_167": "0x00123600",
+                                    "ea_169": "0x00124010",
+                                },
+                            },
+                            {
+                                "id": 2,
+                                "name": "g_pSimulator",
+                                "kind": "data",
+                                "rvas": {
+                                    "retail_167": "0x00998877",
+                                    "steam_167": None,
+                                    "ea_169": "0x0099AA00",
+                                },
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            build_db.build_database(versions_path, addresses_path, out_bin, out_hdr)
+            self.assertTrue(out_bin.exists())
+            self.assertTrue(out_hdr.exists())
+
+            # Verify header contains sorted entries & sanitized C++ identifiers
+            hdr_text = out_hdr.read_text(encoding="utf-8")
+            self.assertIn("kDatabaseRevision = 3u;", hdr_text)
+            self.assertIn("g_pSimulator = 2u;", hdr_text)
+            self.assertIn("cSimulator_Update = 10u;", hdr_text)
+
+            # Verify binary layout & checksum
+            blob = out_bin.read_bytes()
+            magic, fmt_ver, _, db_rev, ver_cnt, entry_cnt, name_cnt, _, csum = struct.unpack_from(
+                "<IHHIIIIII", blob, 0
+            )
+            self.assertEqual(magic, build_db.MAGIC)
+            self.assertEqual(fmt_ver, 1)
+            self.assertEqual(db_rev, 3)
+            self.assertEqual(ver_cnt, 4)
+            self.assertEqual(entry_cnt, 2)
+            self.assertEqual(name_cnt, 2)
+            self.assertEqual(csum, build_db.fnv1a_32(blob[32:]))
+
+            # Entries must be sorted strictly ascending by ID (2 then 10)
+            first_id = struct.unpack_from("<I", blob, 32 + ver_cnt * 32)[0]
+            second_id = struct.unpack_from("<I", blob, 32 + ver_cnt * 32 + 16)[0]
+            self.assertEqual((first_id, second_id), (2, 10))
+
+    def test_duplicate_id_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            versions_path = REPO_ROOT / "database" / "versions.json"
+            addresses_path = tmp_path / "bad_addresses.json"
+            addresses_path.write_text(
+                json.dumps(
+                    {
+                        "db_revision": 1,
+                        "addresses": [
+                            {"id": 5, "name": "SymA", "kind": "function", "rvas": {}},
+                            {"id": 5, "name": "SymB", "kind": "function", "rvas": {}},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                build_db.build_database(versions_path, addresses_path, tmp_path / "out.bin", None)
+
+    def test_ghidra_symbol_merge_preserves_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            addresses_path = tmp_path / "addresses.json"
+            export_steam = tmp_path / "steam_export.json"
+
+            addresses_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "db_revision": 1,
+                        "addresses": [
+                            {
+                                "id": 1,
+                                "name": "ExeEntryPoint",
+                                "cpp_identifier": "ExeEntryPoint",
+                                "kind": "function",
+                                "rvas": {"retail_167": "0x00B7FD51", "steam_167": None, "ea_169": None},
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            export_steam.write_text(
+                json.dumps(
+                    {
+                        "version_key": "steam_167",
+                        "symbols": [
+                            {"name": "ExeEntryPoint", "kind": "function", "rva": "0x00B80120"},
+                            {"name": "Sim::AgeUp", "kind": "function", "rva": "0x00451230"},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            import_symbols.merge_ghidra_export(addresses_path, export_steam, bump_revision=True)
+            merged = json.loads(addresses_path.read_text(encoding="utf-8"))
+
+            self.assertEqual(merged["db_revision"], 2)
+            self.assertEqual(len(merged["addresses"]), 2)
+            # Existing ID 1 preserved & steam_167 populated
+            self.assertEqual(merged["addresses"][0]["id"], 1)
+            self.assertEqual(merged["addresses"][0]["rvas"]["retail_167"], "0x00B7FD51")
+            self.assertEqual(merged["addresses"][0]["rvas"]["steam_167"], "0x00B80120")
+            # New symbol assigned next ID (2)
+            self.assertEqual(merged["addresses"][1]["id"], 2)
+            self.assertEqual(merged["addresses"][1]["cpp_identifier"], "Sim_AgeUp")
+            self.assertEqual(merged["addresses"][1]["rvas"]["steam_167"], "0x00451230")
+
+
+if __name__ == "__main__":
+    unittest.main()

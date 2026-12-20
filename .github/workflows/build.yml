@@ -1,0 +1,64 @@
+name: Build & Test s3al
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-win32:
+    name: MSVC Win32 (x86) Build & Tests
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python tooling unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Compile s3al.bin & verify generated headers
+        run: |
+          python tools/build_db.py --out-bin dist/s3al.bin --out-header include/s3al_ids.hpp
+          python tools/build_db.py --dump dist/s3al.bin
+
+      - name: Configure CMake (Win32 / x86)
+        run: cmake -B build -A Win32
+
+      - name: Build s3al.asi, example_mod.asi, and C++ tests
+        run: cmake --build build --config Release
+
+      - name: Run C++ Database unit tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Stage Release Bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path staging/Game/Bin, staging/sdk/include | Out-Null
+          Copy-Item build/Release/s3al.asi staging/Game/Bin/s3al.asi
+          Copy-Item dist/s3al.bin staging/Game/Bin/s3al.bin
+          Copy-Item config/s3al.ini staging/Game/Bin/s3al.ini
+          Copy-Item include/s3al.hpp staging/sdk/include/s3al.hpp
+          Copy-Item include/s3al_ids.hpp staging/sdk/include/s3al_ids.hpp
+          Copy-Item README.md, LICENSE staging/
+          Compress-Archive -Path staging/* -DestinationPath s3al-win32.zip -Force
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: s3al-win32
+          path: s3al-win32.zip
+
+      - name: Publish GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: s3al-win32.zip
+          generate_release_notes: true

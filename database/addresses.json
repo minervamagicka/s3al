@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "db_revision": 1,
+  "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
+  "addresses": [
+    {
+      "id": 1,
+      "name": "ExeEntryPoint",
+      "cpp_identifier": "ExeEntryPoint",
+      "kind": "function",
+      "signature": "int __stdcall WinMainCRTStartup(void)",
+      "comment": "Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).",
+      "rvas": {
+        "retail_167": "0x00B7FD51",
+        "steam_167": "0x00B7F371",
+        "ea_169": null,
+        "origin_169": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+LIBRARY "s3al"
+EXPORTS
+    s3al_get_api_version
+    s3al_get_db_revision
+    s3al_get_status
+    s3al_get_status_message
+    s3al_get_game_version
+    s3al_get_game_version_key
+    s3al_get_game_version_name
+    s3al_get_module_base
+    s3al_resolve_rva
+    s3al_resolve_id
+    s3al_resolve_rva_by_name
+    s3al_resolve_name
+    s3al_notify_error

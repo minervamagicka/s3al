@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "versions": [
+    {
+      "key": "retail_167",
+      "version_id": 1,
+      "display_name": "DVD/Retail 1.67 (0.2.0.209)",
+      "executable_name": "TS3W.exe",
+      "file_version": "0.2.0.209",
+      "default_image_base": "0x00400000",
+      "time_date_stamp": "0x52D872DA",
+      "size_of_image": "0x00E5B000",
+      "entry_point_rva": "0x00B7FD51",
+      "notes": "Verified from Retail/DVD 1.67 TS3W.exe built 2014-01-17T00:01:30Z (LAA=true, 5 sections, unencrypted .text)."
+    },
+    {
+      "key": "steam_167",
+      "version_id": 2,
+      "display_name": "Steam 1.67 (0.0.0.32)",
+      "executable_name": "TS3W.exe",
+      "file_version": "0.0.0.32",
+      "default_image_base": "0x00400000",
+      "time_date_stamp": "0x52DEC247",
+      "size_of_image": "0x00E5A000",
+      "entry_point_rva": "0x00B7F371",
+      "notes": "Verified from Steam 1.67 TS3W.exe built 2014-01-21T18:53:59Z (LAA=true, 5 sections, unencrypted .text)."
+    },
+    {
+      "key": "ea_169",
+      "version_id": 3,
+      "display_name": "EA App 1.69 (1.0.0.18)",
+      "executable_name": "TS3.exe",
+      "file_version": "1.0.0.18",
+      "default_image_base": "0x00400000",
+      "time_date_stamp": "0x6707155C",
+      "size_of_image": "0x00EB5000",
+      "entry_point_rva": "0x00EB4000",
+      "notes": "Verified from EA App 1.69 TS3.exe built 2024-10-09T23:44:28Z (Alder Lake update; LAA=true, 6 sections with .ooa Core/Activation.dll wrapper encrypting .text on disk)."
+    },
+    {
+      "key": "origin_169",
+      "version_id": 4,
+      "display_name": "Origin / Legacy 1.69 (0.2.0.32)",
+      "executable_name": "TS3.exe",
+      "file_version": "0.2.0.32",
+      "default_image_base": "0x00400000",
+      "time_date_stamp": "0x00000000",
+      "size_of_image": "0x00000000",
+      "entry_point_rva": "0x00000000",
+      "notes": "Pre-Alder Lake 1.69 (2015-2024 Origin / EA App build). Seeking PE fingerprint via tools/inspect_exe.py!"
+    }
+  ]
+}
