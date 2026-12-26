@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 9,
+  "db_revision": 10,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -45560,6 +45560,230 @@
       }
     },
     {
+      "id": 3778,
+      "name": "jpeg_CreateCompress",
+      "cpp_identifier": "jpeg_CreateCompress",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_CreateCompress(void *cinfo, int version, uint32_t structsize)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: verifies version 61 (0x3d) and initializes compress struct",
+      "rvas": {
+        "retail_167": "0x00019CC0",
+        "steam_167": "0x00019CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3780,
+      "name": "jpeg_finish_compress",
+      "cpp_identifier": "jpeg_finish_compress",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_finish_compress(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: completes JPEG compression pass (CSTATE_SCANNING/RAW_OK)",
+      "rvas": {
+        "retail_167": "0x00019DF0",
+        "steam_167": "0x00019E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3781,
+      "name": "jpeg_write_marker",
+      "cpp_identifier": "jpeg_write_marker",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_write_marker(void *cinfo, int marker, const uint8_t *dataptr, uint32_t datalen)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: emits special marker segment",
+      "rvas": {
+        "retail_167": "0x00019F10",
+        "steam_167": "0x00019F30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3782,
+      "name": "jpeg_start_compress",
+      "cpp_identifier": "jpeg_start_compress",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_start_compress(void *cinfo, int write_all_tables)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: begins JPEG compression pass (CSTATE_START)",
+      "rvas": {
+        "retail_167": "0x00019F70",
+        "steam_167": "0x00019F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3783,
+      "name": "jpeg_write_scanlines",
+      "cpp_identifier": "jpeg_write_scanlines",
+      "kind": "function",
+      "signature": "uint32_t __cdecl jpeg_write_scanlines(void *cinfo, uint8_t **scanlines, uint32_t num_lines)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: compresses scanlines",
+      "rvas": {
+        "retail_167": "0x00019FF0",
+        "steam_167": "0x0001A010",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3844,
+      "name": "jpeg_set_quality",
+      "cpp_identifier": "jpeg_set_quality",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_set_quality(void *cinfo, int quality, int force_baseline)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: scales quantization tables (5000/q or 200-2*q)",
+      "rvas": {
+        "retail_167": "0x0001EAC0",
+        "steam_167": "0x0001EAE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3846,
+      "name": "jpeg_set_colorspace",
+      "cpp_identifier": "jpeg_set_colorspace",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_set_colorspace(void *cinfo, int colorspace)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: configures output JPEG colorspace",
+      "rvas": {
+        "retail_167": "0x0001ECB0",
+        "steam_167": "0x0001ECD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3847,
+      "name": "jpeg_default_colorspace",
+      "cpp_identifier": "jpeg_default_colorspace",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_default_colorspace(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: switches on in_color_space to set default JPEG colorspace",
+      "rvas": {
+        "retail_167": "0x0001EF90",
+        "steam_167": "0x0001EFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3848,
+      "name": "jpeg_set_defaults",
+      "cpp_identifier": "jpeg_set_defaults",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_set_defaults(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: sets default compression parameters (CSTATE_START)",
+      "rvas": {
+        "retail_167": "0x0001F250",
+        "steam_167": "0x0001F270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3879,
+      "name": "jpeg_destroy",
+      "cpp_identifier": "jpeg_destroy",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_destroy(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: invokes cinfo->mem->self_destruct and clears state",
+      "rvas": {
+        "retail_167": "0x00021080",
+        "steam_167": "0x000210A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3989,
+      "name": "jpeg_output_message",
+      "cpp_identifier": "jpeg_output_message",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_output_message(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: default output_message callback",
+      "rvas": {
+        "retail_167": "0x00028AF0",
+        "steam_167": "0x00028B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3990,
+      "name": "jpeg_emit_message",
+      "cpp_identifier": "jpeg_emit_message",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_emit_message(void *cinfo, int msg_level)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: default emit_message callback",
+      "rvas": {
+        "retail_167": "0x00028B10",
+        "steam_167": "0x00028B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3991,
+      "name": "jpeg_format_message",
+      "cpp_identifier": "jpeg_format_message",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_format_message(void *cinfo, char *buffer)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: default format_message callback",
+      "rvas": {
+        "retail_167": "0x00028B50",
+        "steam_167": "0x00028B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3992,
+      "name": "jpeg_reset_error_mgr",
+      "cpp_identifier": "jpeg_reset_error_mgr",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_reset_error_mgr(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: resets num_warnings and msg_code",
+      "rvas": {
+        "retail_167": "0x00028C00",
+        "steam_167": "0x00028C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3993,
+      "name": "jpeg_std_error",
+      "cpp_identifier": "jpeg_std_error",
+      "kind": "function",
+      "signature": "void * __cdecl jpeg_std_error(void *err)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: populates jpeg_error_mgr with default callbacks and 0x77-entry message table",
+      "rvas": {
+        "retail_167": "0x00028C20",
+        "steam_167": "0x00028C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4024,
+      "name": "jinit_memory_mgr",
+      "cpp_identifier": "jinit_memory_mgr",
+      "kind": "function",
+      "signature": "void __cdecl jinit_memory_mgr(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: initializes JPEG pool/virtual array memory manager ('JPEGMEM')",
+      "rvas": {
+        "retail_167": "0x0002D4A0",
+        "steam_167": "0x0002D4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4094,
       "name": "zlib_inflate_blocks",
       "cpp_identifier": "zlib_inflate_blocks",
@@ -75604,6 +75828,20 @@
       }
     },
     {
+      "id": 23020,
+      "name": "OnlineInformationManager_Init",
+      "cpp_identifier": "OnlineInformationManager_Init",
+      "kind": "function",
+      "signature": "void OnlineInformationManager_Init(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze/OnlineInformationManager initialization",
+      "rvas": {
+        "retail_167": "0x00487F50",
+        "steam_167": "0x00488B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23031,
       "name": "IntrusiveRefCount_IncrementMinus4_889AF0",
       "cpp_identifier": "IntrusiveRefCount_IncrementMinus4_889AF0",
@@ -83052,6 +83290,328 @@
       }
     },
     {
+      "id": 29675,
+      "name": "BlazeWal_QueryMessages",
+      "cpp_identifier": "BlazeWal_QueryMessages",
+      "kind": "function",
+      "signature": "void BlazeWal_QueryMessages(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze WAL /messaging/getMessages request builder",
+      "rvas": {
+        "retail_167": "0x0061B0B0",
+        "steam_167": "0x0061C780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29677,
+      "name": "BlazeWal_PurgeMessage",
+      "cpp_identifier": "BlazeWal_PurgeMessage",
+      "kind": "function",
+      "signature": "void BlazeWal_PurgeMessage(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze WAL /messaging/purgeMessages single message request",
+      "rvas": {
+        "retail_167": "0x0061B180",
+        "steam_167": "0x0061C850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29679,
+      "name": "BlazeWal_PurgeAllMessages",
+      "cpp_identifier": "BlazeWal_PurgeAllMessages",
+      "kind": "function",
+      "signature": "void BlazeWal_PurgeAllMessages(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze WAL /messaging/purgeMessages flag=0 request",
+      "rvas": {
+        "retail_167": "0x0061B260",
+        "steam_167": "0x0061C930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29697,
+      "name": "BlazeWal_LookupUsers",
+      "cpp_identifier": "BlazeWal_LookupUsers",
+      "kind": "function",
+      "signature": "void BlazeWal_LookupUsers(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /usersessions/lookupUsers request",
+      "rvas": {
+        "retail_167": "0x0061B670",
+        "steam_167": "0x0061CD40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29699,
+      "name": "BlazeWal_AddUsersToFriendList",
+      "cpp_identifier": "BlazeWal_AddUsersToFriendList",
+      "kind": "function",
+      "signature": "void BlazeWal_AddUsersToFriendList(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /associationlists/addUsersToList friendList request",
+      "rvas": {
+        "retail_167": "0x0061BC10",
+        "steam_167": "0x0061D2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29701,
+      "name": "BlazeWal_Ping",
+      "cpp_identifier": "BlazeWal_Ping",
+      "kind": "function",
+      "signature": "uint64_t BlazeWal_Ping(uint32_t param_1,uint8_t param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /util/ping request",
+      "rvas": {
+        "retail_167": "0x0061C030",
+        "steam_167": "0x0061D700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29702,
+      "name": "BlazeWal_UserSettingsLoad",
+      "cpp_identifier": "BlazeWal_UserSettingsLoad",
+      "kind": "function",
+      "signature": "uint32_t BlazeWal_UserSettingsLoad(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4,uint32_t param_5,uint8_t param_6,uint8_t param_7)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /util/userSettingsLoad request",
+      "rvas": {
+        "retail_167": "0x0061C220",
+        "steam_167": "0x0061D8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29706,
+      "name": "BlazeWal_GetAcceptedFriendsCount",
+      "cpp_identifier": "BlazeWal_GetAcceptedFriendsCount",
+      "kind": "function",
+      "signature": "void BlazeWal_GetAcceptedFriendsCount(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /main/friends/status/count?friendStatus=ACCEPTED",
+      "rvas": {
+        "retail_167": "0x0061CAC0",
+        "steam_167": "0x0061E190",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29707,
+      "name": "BlazeWal_ListOrGrantUserEntitlements",
+      "cpp_identifier": "BlazeWal_ListOrGrantUserEntitlements",
+      "kind": "function",
+      "signature": "void BlazeWal_ListOrGrantUserEntitlements(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: listUserEntitlements2 / grantEntitlement2",
+      "rvas": {
+        "retail_167": "0x0061CC10",
+        "steam_167": "0x0061E2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29708,
+      "name": "BlazeWal_FetchClientConfig",
+      "cpp_identifier": "BlazeWal_FetchClientConfig",
+      "kind": "function",
+      "signature": "uint32_t BlazeWal_FetchClientConfig(uint8_t param_1,uint8_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /util/fetchClientConfig?CFID=SimsEP6",
+      "rvas": {
+        "retail_167": "0x0061CF90",
+        "steam_167": "0x0061E660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29709,
+      "name": "BlazeWalQueryMessagesThread_Run",
+      "cpp_identifier": "BlazeWalQueryMessagesThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalQueryMessagesThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalQueryMessagesThread",
+      "rvas": {
+        "retail_167": "0x0061D150",
+        "steam_167": "0x0061E820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29710,
+      "name": "BlazeWalPurgeMessageThread_Run",
+      "cpp_identifier": "BlazeWalPurgeMessageThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalPurgeMessageThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalPurgeMessageThread",
+      "rvas": {
+        "retail_167": "0x0061D370",
+        "steam_167": "0x0061EA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29711,
+      "name": "BlazeWalPurgeAllMessagesThread_Run",
+      "cpp_identifier": "BlazeWalPurgeAllMessagesThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalPurgeAllMessagesThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalPurgeAllMessagesThread",
+      "rvas": {
+        "retail_167": "0x0061D4B0",
+        "steam_167": "0x0061EB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29715,
+      "name": "BlazeWalGetPassportStateThread_Run",
+      "cpp_identifier": "BlazeWalGetPassportStateThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalGetPassportStateThread_Run(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalGetPassportStateThread",
+      "rvas": {
+        "retail_167": "0x0061DB70",
+        "steam_167": "0x0061F240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29717,
+      "name": "BlazeWalStartPassportDownloadThread_Run",
+      "cpp_identifier": "BlazeWalStartPassportDownloadThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalStartPassportDownloadThread_Run(uint32_t param_1,uint32_t param_2,uint8_t param_3,uint8_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalStartPassportDownloadThread",
+      "rvas": {
+        "retail_167": "0x0061E5B0",
+        "steam_167": "0x0061FC80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29718,
+      "name": "BlazeWalPassportSetToHostingThread_Run",
+      "cpp_identifier": "BlazeWalPassportSetToHostingThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalPassportSetToHostingThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalPassportSetToHostingThread",
+      "rvas": {
+        "retail_167": "0x0061E960",
+        "steam_167": "0x00620030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29720,
+      "name": "BlazeWalPassportCompletedOrDiedThread_Run",
+      "cpp_identifier": "BlazeWalPassportCompletedOrDiedThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalPassportCompletedOrDiedThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalPassportCompletedOrDiedThread",
+      "rvas": {
+        "retail_167": "0x0061F7A0",
+        "steam_167": "0x00620E70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29721,
+      "name": "BlazeWalPassportGetPassportIdAndStateThread_Run",
+      "cpp_identifier": "BlazeWalPassportGetPassportIdAndStateThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalPassportGetPassportIdAndStateThread_Run(uint32_t param_1,uint32_t param_2,uint8_t param_3,uint32_t param_4,uint8_t param_5,uint8_t param_6)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalPassportGetPassportIdAndStateThread",
+      "rvas": {
+        "retail_167": "0x006202A0",
+        "steam_167": "0x00621970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29722,
+      "name": "BlazeWalPassportRejectInviteThread_Run",
+      "cpp_identifier": "BlazeWalPassportRejectInviteThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalPassportRejectInviteThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalPassportRejectInviteThread",
+      "rvas": {
+        "retail_167": "0x00620630",
+        "steam_167": "0x00621D00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29726,
+      "name": "BlazeWalGetUserDataThread_Run",
+      "cpp_identifier": "BlazeWalGetUserDataThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalGetUserDataThread_Run(uint8_t param_1,uint32_t param_2,uint8_t param_3,uint8_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalGetUserDataThread",
+      "rvas": {
+        "retail_167": "0x00621830",
+        "steam_167": "0x00622F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29728,
+      "name": "BlazeWalUpdateLoginLegalToken",
+      "cpp_identifier": "BlazeWalUpdateLoginLegalToken",
+      "kind": "function",
+      "signature": "uint8_t BlazeWalUpdateLoginLegalToken(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalUpdateLoginLegalToken",
+      "rvas": {
+        "retail_167": "0x00621D70",
+        "steam_167": "0x00623440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29730,
+      "name": "BlazeWalBuildBlazeFriendsListThread_Run",
+      "cpp_identifier": "BlazeWalBuildBlazeFriendsListThread_Run",
+      "kind": "function",
+      "signature": "uint32_t BlazeWalBuildBlazeFriendsListThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: BlazeWalBuildBlazeFriendsListThread",
+      "rvas": {
+        "retail_167": "0x00621F60",
+        "steam_167": "0x00623630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29731,
+      "name": "CrossroadsLoginJobThread_Run",
+      "cpp_identifier": "CrossroadsLoginJobThread_Run",
+      "kind": "function",
+      "signature": "uint32_t CrossroadsLoginJobThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: LoginJobThread",
+      "rvas": {
+        "retail_167": "0x00621FB0",
+        "steam_167": "0x00623680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29732,
       "name": "SocialFeaturesCallbackService_Construct",
       "cpp_identifier": "SocialFeaturesCallbackService_Construct",
@@ -83845,6 +84405,104 @@
       "rvas": {
         "retail_167": "0x00625650",
         "steam_167": "0x00626D10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30069,
+      "name": "CrossroadsCacheDataThread_Run",
+      "cpp_identifier": "CrossroadsCacheDataThread_Run",
+      "kind": "function",
+      "signature": "uint32_t CrossroadsCacheDataThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsCacheDataThread",
+      "rvas": {
+        "retail_167": "0x006282C0",
+        "steam_167": "0x00629980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30074,
+      "name": "CrossroadsJobs_GetEarnedBadgeMessageText",
+      "cpp_identifier": "CrossroadsJobs_GetEarnedBadgeMessageText",
+      "kind": "function",
+      "signature": "char * CrossroadsJobs_GetEarnedBadgeMessageText(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: GetEarnedBadgeMessageText",
+      "rvas": {
+        "retail_167": "0x00628C40",
+        "steam_167": "0x0062A300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30075,
+      "name": "CrossroadsGetWall",
+      "cpp_identifier": "CrossroadsGetWall",
+      "kind": "function",
+      "signature": "void CrossroadsGetWall(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsGetWall",
+      "rvas": {
+        "retail_167": "0x00628F70",
+        "steam_167": "0x0062A630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30092,
+      "name": "CrossroadsSendPostThread_Run",
+      "cpp_identifier": "CrossroadsSendPostThread_Run",
+      "kind": "function",
+      "signature": "uint32_t CrossroadsSendPostThread_Run(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsSendPostThread",
+      "rvas": {
+        "retail_167": "0x0062CDE0",
+        "steam_167": "0x0062E4A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30093,
+      "name": "CrossroadsSendCommentThread_Run",
+      "cpp_identifier": "CrossroadsSendCommentThread_Run",
+      "kind": "function",
+      "signature": "uint32_t CrossroadsSendCommentThread_Run(int param_1,int param_2,int param_3,uint32_t param_4,uint8_t param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsSendCommentThread",
+      "rvas": {
+        "retail_167": "0x0062D410",
+        "steam_167": "0x0062EAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30102,
+      "name": "CrossroadsGetProfileThread_Run",
+      "cpp_identifier": "CrossroadsGetProfileThread_Run",
+      "kind": "function",
+      "signature": "uint32_t CrossroadsGetProfileThread_Run(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint8_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsGetProfileThread",
+      "rvas": {
+        "retail_167": "0x0062EEB0",
+        "steam_167": "0x00630570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30105,
+      "name": "CrossroadsGetBadgeStatisticsThread_Run",
+      "cpp_identifier": "CrossroadsGetBadgeStatisticsThread_Run",
+      "kind": "function",
+      "signature": "uint32_t CrossroadsGetBadgeStatisticsThread_Run(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsGetBadgeStatisticsThread",
+      "rvas": {
+        "retail_167": "0x006308A0",
+        "steam_167": "0x00631F60",
         "ea_169": null,
         "origin_169": null
       }
@@ -110520,6 +111178,48 @@
       }
     },
     {
+      "id": 47876,
+      "name": "lua_checkstack",
+      "cpp_identifier": "lua_checkstack",
+      "kind": "function",
+      "signature": "int __cdecl lua_checkstack(void *L, int extra)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: checks LUAI_MAXCSTACK (0x800) and grows stack",
+      "rvas": {
+        "retail_167": "0x00B4A640",
+        "steam_167": "0x00B49CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47877,
+      "name": "lua_xmove",
+      "cpp_identifier": "lua_xmove",
+      "kind": "function",
+      "signature": "void __cdecl lua_xmove(void *from, void *to, int n)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: moves n values between thread stacks",
+      "rvas": {
+        "retail_167": "0x00B4A6A0",
+        "steam_167": "0x00B49D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47878,
+      "name": "lua_atpanic",
+      "cpp_identifier": "lua_atpanic",
+      "kind": "function",
+      "signature": "void * __cdecl lua_atpanic(void *L, void *panicf)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: sets G(L)->panic and returns previous handler",
+      "rvas": {
+        "retail_167": "0x00B4A6F0",
+        "steam_167": "0x00B49DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47880,
       "name": "lua_gettop",
       "cpp_identifier": "lua_gettop",
@@ -110744,6 +111444,20 @@
       }
     },
     {
+      "id": 47900,
+      "name": "lua_tothread",
+      "cpp_identifier": "lua_tothread",
+      "kind": "function",
+      "signature": "void * __cdecl lua_tothread(void *L, int idx)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: returns thread pointer if LUA_TTHREAD (8)",
+      "rvas": {
+        "retail_167": "0x00B4AC90",
+        "steam_167": "0x00B4A340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47901,
       "name": "lua_topointer",
       "cpp_identifier": "lua_topointer",
@@ -110837,6 +111551,34 @@
       "rvas": {
         "retail_167": "0x00B4AF30",
         "steam_167": "0x00B4A5E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47911,
+      "name": "lua_pushlightuserdata",
+      "cpp_identifier": "lua_pushlightuserdata",
+      "kind": "function",
+      "signature": "void __cdecl lua_pushlightuserdata(void *L, void *p)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: pushes LUA_TLIGHTUSERDATA (2)",
+      "rvas": {
+        "retail_167": "0x00B4AF50",
+        "steam_167": "0x00B4A600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47912,
+      "name": "lua_pushthread",
+      "cpp_identifier": "lua_pushthread",
+      "kind": "function",
+      "signature": "int __cdecl lua_pushthread(void *L)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: pushes thread L with LUA_TTHREAD (8) and returns isMainThread",
+      "rvas": {
+        "retail_167": "0x00B4AF70",
+        "steam_167": "0x00B4A620",
         "ea_169": null,
         "origin_169": null
       }
@@ -110982,6 +111724,20 @@
       }
     },
     {
+      "id": 47931,
+      "name": "lua_status",
+      "cpp_identifier": "lua_status",
+      "kind": "function",
+      "signature": "int __cdecl lua_status(void *L)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: returns L->status byte at [L+6]",
+      "rvas": {
+        "retail_167": "0x00B4B5B0",
+        "steam_167": "0x00B4AC60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47932,
       "name": "lua_gc",
       "cpp_identifier": "lua_gc",
@@ -111038,6 +111794,20 @@
       }
     },
     {
+      "id": 47936,
+      "name": "lua_setallocf",
+      "cpp_identifier": "lua_setallocf",
+      "kind": "function",
+      "signature": "void __cdecl lua_setallocf(void *L, void *f, void *ud)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: sets G(L)->frealloc and G(L)->ud",
+      "rvas": {
+        "retail_167": "0x00B4B780",
+        "steam_167": "0x00B4AE30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47939,
       "name": "script_download",
       "cpp_identifier": "script_download",
@@ -111061,6 +111831,34 @@
       "rvas": {
         "retail_167": "0x00B4C350",
         "steam_167": "0x00B4BA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47949,
+      "name": "luaL_error",
+      "cpp_identifier": "luaL_error",
+      "kind": "function",
+      "signature": "void luaL_error(uint32_t param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: calls luaL_where(L,1), lua_pushvfstring, lua_concat(L,2), lua_error",
+      "rvas": {
+        "retail_167": "0x00B4C3C0",
+        "steam_167": "0x00B4BA70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47950,
+      "name": "luaL_newmetatable",
+      "cpp_identifier": "luaL_newmetatable",
+      "kind": "function",
+      "signature": "uint32_t luaL_newmetatable(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: looks up/creates registry metatable",
+      "rvas": {
+        "retail_167": "0x00B4C3F0",
+        "steam_167": "0x00B4BAA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -111108,6 +111906,90 @@
       }
     },
     {
+      "id": 47956,
+      "name": "luaL_prepbuffer",
+      "cpp_identifier": "luaL_prepbuffer",
+      "kind": "function",
+      "signature": "int * luaL_prepbuffer(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: empties buffer if needed and returns B->p",
+      "rvas": {
+        "retail_167": "0x00B4C6B0",
+        "steam_167": "0x00B4BD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47957,
+      "name": "luaL_addlstring",
+      "cpp_identifier": "luaL_addlstring",
+      "kind": "function",
+      "signature": "void luaL_addlstring(int *param_1,uint8_t *param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: appends length-delimited string into luaL_Buffer",
+      "rvas": {
+        "retail_167": "0x00B4C6F0",
+        "steam_167": "0x00B4BDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47958,
+      "name": "luaL_addstring",
+      "cpp_identifier": "luaL_addstring",
+      "kind": "function",
+      "signature": "void luaL_addstring(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: appends C string into luaL_Buffer",
+      "rvas": {
+        "retail_167": "0x00B4C750",
+        "steam_167": "0x00B4BE00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47959,
+      "name": "luaL_pushresult",
+      "cpp_identifier": "luaL_pushresult",
+      "kind": "function",
+      "signature": "void luaL_pushresult(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: pushes accumulated luaL_Buffer string",
+      "rvas": {
+        "retail_167": "0x00B4C790",
+        "steam_167": "0x00B4BE40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47960,
+      "name": "luaL_buffinit",
+      "cpp_identifier": "luaL_buffinit",
+      "kind": "function",
+      "signature": "void luaL_buffinit(int param_1,int *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: initializes luaL_Buffer struct",
+      "rvas": {
+        "retail_167": "0x00B4C820",
+        "steam_167": "0x00B4BED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47961,
+      "name": "luaL_ref",
+      "cpp_identifier": "luaL_ref",
+      "kind": "function",
+      "signature": "int luaL_ref(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: stores reference in table at idx",
+      "rvas": {
+        "retail_167": "0x00B4C840",
+        "steam_167": "0x00B4BEF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47964,
       "name": "luaL_loadfile",
       "cpp_identifier": "luaL_loadfile",
@@ -111131,6 +112013,20 @@
       "rvas": {
         "retail_167": "0x00B4CBD0",
         "steam_167": "0x00B4C280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47969,
+      "name": "luaL_newstate",
+      "cpp_identifier": "luaL_newstate",
+      "kind": "function",
+      "signature": "int luaL_newstate(void *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: allocates Lua state using default l_alloc",
+      "rvas": {
+        "retail_167": "0x00B4CC60",
+        "steam_167": "0x00B4C310",
         "ea_169": null,
         "origin_169": null
       }
@@ -111220,6 +112116,34 @@
       }
     },
     {
+      "id": 47977,
+      "name": "luaL_checknumber",
+      "cpp_identifier": "luaL_checknumber",
+      "kind": "function",
+      "signature": "double luaL_checknumber(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: checks and returns lua_Number argument",
+      "rvas": {
+        "retail_167": "0x00B4CF70",
+        "steam_167": "0x00B4C620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47978,
+      "name": "luaL_optnumber",
+      "cpp_identifier": "luaL_optnumber",
+      "kind": "function",
+      "signature": "double luaL_optnumber(uint32_t param_1,uint32_t param_2,double param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: returns optional lua_Number argument",
+      "rvas": {
+        "retail_167": "0x00B4CFF0",
+        "steam_167": "0x00B4C6A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47979,
       "name": "luaL_checkinteger",
       "cpp_identifier": "luaL_checkinteger",
@@ -111243,6 +112167,48 @@
       "rvas": {
         "retail_167": "0x00B4D090",
         "steam_167": "0x00B4C740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47981,
+      "name": "luaL_openlib",
+      "cpp_identifier": "luaL_openlib",
+      "kind": "function",
+      "signature": "void luaL_openlib(uint32_t param_1,int param_2,int *param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: registers library into _LOADED / table",
+      "rvas": {
+        "retail_167": "0x00B4D0C0",
+        "steam_167": "0x00B4C770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47982,
+      "name": "luaL_checkoption",
+      "cpp_identifier": "luaL_checkoption",
+      "kind": "function",
+      "signature": "int luaL_checkoption(uint32_t param_1,uint32_t param_2,uint8_t *param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: checks string against option list",
+      "rvas": {
+        "retail_167": "0x00B4D1E0",
+        "steam_167": "0x00B4C890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47983,
+      "name": "luaL_register",
+      "cpp_identifier": "luaL_register",
+      "kind": "function",
+      "signature": "void luaL_register(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: forwards to luaL_openlib(L, libname, l, 0)",
+      "rvas": {
+        "retail_167": "0x00B4D290",
+        "steam_167": "0x00B4C940",
         "ea_169": null,
         "origin_169": null
       }
@@ -111285,6 +112251,216 @@
       "rvas": {
         "retail_167": "0x00B4FED0",
         "steam_167": "0x00B4F560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48065,
+      "name": "luaD_throw_oom_or_err",
+      "cpp_identifier": "luaD_throw_oom_or_err",
+      "kind": "function",
+      "signature": "void luaD_throw_oom_or_err(int param_1,uint32_t param_2,uint32_t *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: pushes 'not enough memory' / 'error in error handling'",
+      "rvas": {
+        "retail_167": "0x00B50610",
+        "steam_167": "0x00B4FCA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48077,
+      "name": "lua_yield",
+      "cpp_identifier": "lua_yield",
+      "kind": "function",
+      "signature": "uint32_t lua_yield(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: raises 'attempt to yield across metamethod/C-call boundary'",
+      "rvas": {
+        "retail_167": "0x00B50CC0",
+        "steam_167": "0x00B50350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48083,
+      "name": "luaD_call",
+      "cpp_identifier": "luaD_call",
+      "kind": "function",
+      "signature": "void luaD_call(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: invokes function checking 'C stack overflow'",
+      "rvas": {
+        "retail_167": "0x00B510B0",
+        "steam_167": "0x00B50740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48089,
+      "name": "luaD_growstack",
+      "cpp_identifier": "luaD_growstack",
+      "kind": "function",
+      "signature": "void luaD_growstack(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: reallocates Lua stack ('not enough memory')",
+      "rvas": {
+        "retail_167": "0x00B51420",
+        "steam_167": "0x00B50AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48123,
+      "name": "luaG_typeerror_src",
+      "cpp_identifier": "luaG_typeerror_src",
+      "kind": "function",
+      "signature": "void luaG_typeerror_src(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: builds chunk source info ('=[C]', 'main', 'Lua')",
+      "rvas": {
+        "retail_167": "0x00B52860",
+        "steam_167": "0x00B51EF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48137,
+      "name": "luaG_typeerror",
+      "cpp_identifier": "luaG_typeerror",
+      "kind": "function",
+      "signature": "void luaG_typeerror(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: raises 'attempt to %s a %s value'",
+      "rvas": {
+        "retail_167": "0x00B53400",
+        "steam_167": "0x00B52A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48138,
+      "name": "luaG_concaterror",
+      "cpp_identifier": "luaG_concaterror",
+      "kind": "function",
+      "signature": "void luaG_concaterror(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: calls luaG_typeerror with 'concatenate'",
+      "rvas": {
+        "retail_167": "0x00B53490",
+        "steam_167": "0x00B52B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48139,
+      "name": "luaG_aritherror",
+      "cpp_identifier": "luaG_aritherror",
+      "kind": "function",
+      "signature": "void luaG_aritherror(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: calls luaG_typeerror with 'perform arithmetic on'",
+      "rvas": {
+        "retail_167": "0x00B534B0",
+        "steam_167": "0x00B52B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48140,
+      "name": "luaG_ordererror",
+      "cpp_identifier": "luaG_ordererror",
+      "kind": "function",
+      "signature": "uint32_t luaG_ordererror(uint32_t param_1,int param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: raises 'attempt to compare two %s values'",
+      "rvas": {
+        "retail_167": "0x00B534F0",
+        "steam_167": "0x00B52B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48149,
+      "name": "luaV_gettable",
+      "cpp_identifier": "luaV_gettable",
+      "kind": "function",
+      "signature": "void luaV_gettable(int param_1,int *param_2,uint32_t param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c: table lookup metamethod loop ('loop in gettable')",
+      "rvas": {
+        "retail_167": "0x00B538C0",
+        "steam_167": "0x00B52F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48150,
+      "name": "luaV_settable",
+      "cpp_identifier": "luaV_settable",
+      "kind": "function",
+      "signature": "void luaV_settable(int param_1,int *param_2,uint32_t param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c: table assignment metamethod loop ('loop in settable')",
+      "rvas": {
+        "retail_167": "0x00B539B0",
+        "steam_167": "0x00B53040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48162,
+      "name": "luaH_next",
+      "cpp_identifier": "luaH_next",
+      "kind": "function",
+      "signature": "int luaH_next(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: table iterator ('invalid key to next')",
+      "rvas": {
+        "retail_167": "0x00B55480",
+        "steam_167": "0x00B54B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48168,
+      "name": "luaH_rehash",
+      "cpp_identifier": "luaH_rehash",
+      "kind": "function",
+      "signature": "void luaH_rehash(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: resizes hash/array part ('table overflow')",
+      "rvas": {
+        "retail_167": "0x00B55830",
+        "steam_167": "0x00B54EC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48174,
+      "name": "luaH_set",
+      "cpp_identifier": "luaH_set",
+      "kind": "function",
+      "signature": "void luaH_set(uint32_t param_1,int param_2,double *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: table key insert ('table index is nil'/'NaN')",
+      "rvas": {
+        "retail_167": "0x00B55B30",
+        "steam_167": "0x00B551C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48178,
+      "name": "luaH_newkey",
+      "cpp_identifier": "luaH_newkey",
+      "kind": "function",
+      "signature": "void luaH_newkey(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: inserts new key ('table index is nil'/'NaN')",
+      "rvas": {
+        "retail_167": "0x00B55CF0",
+        "steam_167": "0x00B55380",
         "ea_169": null,
         "origin_169": null
       }
@@ -111822,6 +112998,48 @@
       }
     },
     {
+      "id": 48248,
+      "name": "lua_str_match_end_paren",
+      "cpp_identifier": "lua_str_match_end_paren",
+      "kind": "function",
+      "signature": "char * lua_str_match_end_paren(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: matches balanced pattern ('unbalanced pattern')",
+      "rvas": {
+        "retail_167": "0x00B57E30",
+        "steam_167": "0x00B574C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48254,
+      "name": "lua_str_match_frontier",
+      "cpp_identifier": "lua_str_match_frontier",
+      "kind": "function",
+      "signature": "char * lua_str_match_frontier(int *param_1,char *param_2,char *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: checks frontier pattern ('missing [ after %f')",
+      "rvas": {
+        "retail_167": "0x00B58150",
+        "steam_167": "0x00B577E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48258,
+      "name": "lua_str_nospecials",
+      "cpp_identifier": "lua_str_nospecials",
+      "kind": "function",
+      "signature": "int lua_str_nospecials(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: checks pattern specials '^$*+?.([%-'",
+      "rvas": {
+        "retail_167": "0x00B585F0",
+        "steam_167": "0x00B57C80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48259,
       "name": "LuaString_find",
       "cpp_identifier": "LuaString_find",
@@ -111864,6 +113082,20 @@
       }
     },
     {
+      "id": 48264,
+      "name": "lua_str_add_value",
+      "cpp_identifier": "lua_str_add_value",
+      "kind": "function",
+      "signature": "void lua_str_add_value(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: gsub replacement ('invalid replacement value')",
+      "rvas": {
+        "retail_167": "0x00B58A40",
+        "steam_167": "0x00B580D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48265,
       "name": "LuaString_gsub",
       "cpp_identifier": "LuaString_gsub",
@@ -111873,6 +113105,20 @@
       "rvas": {
         "retail_167": "0x00B58B60",
         "steam_167": "0x00B581F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48268,
+      "name": "lua_str_scanformat",
+      "cpp_identifier": "lua_str_scanformat",
+      "kind": "function",
+      "signature": "char * lua_str_scanformat(uint32_t param_1,uint8_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: parses printf format specifier",
+      "rvas": {
+        "retail_167": "0x00B58E20",
+        "steam_167": "0x00B584B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -112144,6 +113390,20 @@
       }
     },
     {
+      "id": 48299,
+      "name": "lua_io_tofile",
+      "cpp_identifier": "lua_io_tofile",
+      "kind": "function",
+      "signature": "uint32_t lua_io_tofile(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 liolib.c: unwraps FILE* or raises 'file is already closed'",
+      "rvas": {
+        "retail_167": "0x00B5A4A0",
+        "steam_167": "0x00B59B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48301,
       "name": "LuaIOFile_write",
       "cpp_identifier": "LuaIOFile_write",
@@ -112363,6 +113623,20 @@
       "rvas": {
         "retail_167": "0x00B5AFE0",
         "steam_167": "0x00B5A670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48317,
+      "name": "lua_table_auxsort",
+      "cpp_identifier": "lua_table_auxsort",
+      "kind": "function",
+      "signature": "void lua_table_auxsort(uint32_t param_1,int param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltablib.c: quicksort ('invalid order function for sorting')",
+      "rvas": {
+        "retail_167": "0x00B5B0D0",
+        "steam_167": "0x00B5A760",
         "ea_169": null,
         "origin_169": null
       }
@@ -112685,6 +113959,20 @@
       "rvas": {
         "retail_167": "0x00B5C080",
         "steam_167": "0x00B5B710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48346,
+      "name": "lua_base_newproxy",
+      "cpp_identifier": "lua_base_newproxy",
+      "kind": "function",
+      "signature": "uint32_t lua_base_newproxy(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lbaselib.c: raises 'boolean or proxy expected'",
+      "rvas": {
+        "retail_167": "0x00B5C180",
+        "steam_167": "0x00B5B810",
         "ea_169": null,
         "origin_169": null
       }
@@ -113236,6 +114524,20 @@
       }
     },
     {
+      "id": 48400,
+      "name": "LuaXML_ParseNode",
+      "cpp_identifier": "LuaXML_ParseNode",
+      "kind": "function",
+      "signature": "void LuaXML_ParseNode(uint32_t param_1,int *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaXML recursive XML node parser ('LuaXML_ParseNode : recursion too deep')",
+      "rvas": {
+        "retail_167": "0x00B5F610",
+        "steam_167": "0x00B5ECA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48404,
       "name": "LuaRADCrypt_md5_start",
       "cpp_identifier": "LuaRADCrypt_md5_start",
@@ -113679,6 +114981,132 @@
       "rvas": {
         "retail_167": "0x00B60910",
         "steam_167": "0x00B5FFA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48449,
+      "name": "luaM_toobig",
+      "cpp_identifier": "luaM_toobig",
+      "kind": "function",
+      "signature": "uint32_t luaM_toobig(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lmem.c: raises 'memory allocation error: block too big'",
+      "rvas": {
+        "retail_167": "0x00B60F60",
+        "steam_167": "0x00B605F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48452,
+      "name": "luaU_LoadBlock",
+      "cpp_identifier": "luaU_LoadBlock",
+      "kind": "function",
+      "signature": "void luaU_LoadBlock(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads block or raises 'unexpected end'",
+      "rvas": {
+        "retail_167": "0x00B60FF0",
+        "steam_167": "0x00B60680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48453,
+      "name": "luaU_LoadString",
+      "cpp_identifier": "luaU_LoadString",
+      "kind": "function",
+      "signature": "void luaU_LoadString(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads length-prefixed string from chunk",
+      "rvas": {
+        "retail_167": "0x00B61140",
+        "steam_167": "0x00B607D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48454,
+      "name": "luaU_LoadCode",
+      "cpp_identifier": "luaU_LoadCode",
+      "kind": "function",
+      "signature": "void luaU_LoadCode(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads instruction array from chunk",
+      "rvas": {
+        "retail_167": "0x00B611D0",
+        "steam_167": "0x00B60860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48455,
+      "name": "luaU_LoadConstants",
+      "cpp_identifier": "luaU_LoadConstants",
+      "kind": "function",
+      "signature": "void luaU_LoadConstants(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads constant pool ('bad constant')",
+      "rvas": {
+        "retail_167": "0x00B61270",
+        "steam_167": "0x00B60900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48456,
+      "name": "luaU_LoadDebug",
+      "cpp_identifier": "luaU_LoadDebug",
+      "kind": "function",
+      "signature": "void luaU_LoadDebug(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads lineinfo/locvars/upvalues",
+      "rvas": {
+        "retail_167": "0x00B614B0",
+        "steam_167": "0x00B60B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48457,
+      "name": "luaU_LoadFunction",
+      "cpp_identifier": "luaU_LoadFunction",
+      "kind": "function",
+      "signature": "int luaU_LoadFunction(int *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads Proto function from chunk",
+      "rvas": {
+        "retail_167": "0x00B61750",
+        "steam_167": "0x00B60DE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48458,
+      "name": "luaU_header",
+      "cpp_identifier": "luaU_header",
+      "kind": "function",
+      "signature": "void luaU_header(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: writes '\\x1bLua\\x51\\x00\\x01...' header",
+      "rvas": {
+        "retail_167": "0x00B618E0",
+        "steam_167": "0x00B60F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48459,
+      "name": "luaU_LoadHeader",
+      "cpp_identifier": "luaU_LoadHeader",
+      "kind": "function",
+      "signature": "void luaU_LoadHeader(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: verifies precompiled header ('bad header')",
+      "rvas": {
+        "retail_167": "0x00B61920",
+        "steam_167": "0x00B60FB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -114188,6 +115616,62 @@
       }
     },
     {
+      "id": 48590,
+      "name": "LuaSocket_inet_getpeername",
+      "cpp_identifier": "LuaSocket_inet_getpeername",
+      "kind": "function",
+      "signature": "uint32_t LuaSocket_inet_getpeername(uint32_t param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: 'getpeername failed'",
+      "rvas": {
+        "retail_167": "0x00B66A10",
+        "steam_167": "0x00B66070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48591,
+      "name": "LuaSocket_inet_getsockname",
+      "cpp_identifier": "LuaSocket_inet_getsockname",
+      "kind": "function",
+      "signature": "uint32_t LuaSocket_inet_getsockname(uint32_t param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: 'getsockname failed'",
+      "rvas": {
+        "retail_167": "0x00B66AA0",
+        "steam_167": "0x00B66100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48593,
+      "name": "LuaSocket_inet_aton",
+      "cpp_identifier": "LuaSocket_inet_aton",
+      "kind": "function",
+      "signature": "uint32_t LuaSocket_inet_aton(int param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: parses '%u.%u.%u.%u%n'",
+      "rvas": {
+        "retail_167": "0x00B66B50",
+        "steam_167": "0x00B661B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48605,
+      "name": "LuaSocket_buffer_receive",
+      "cpp_identifier": "LuaSocket_buffer_receive",
+      "kind": "function",
+      "signature": "int LuaSocket_buffer_receive(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 buffer.c: 'invalid receive pattern'",
+      "rvas": {
+        "retail_167": "0x00B672F0",
+        "steam_167": "0x00B66950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48608,
       "name": "LuaSocket_open_timeout",
       "cpp_identifier": "LuaSocket_open_timeout",
@@ -114197,6 +115681,20 @@
       "rvas": {
         "retail_167": "0x00B674D0",
         "steam_167": "0x00B66B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48609,
+      "name": "LuaSocket_timeout_mode",
+      "cpp_identifier": "LuaSocket_timeout_mode",
+      "kind": "function",
+      "signature": "uint32_t LuaSocket_timeout_mode(uint32_t param_1,double *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 timeout.c: 'invalid timeout mode'",
+      "rvas": {
+        "retail_167": "0x00B674F0",
+        "steam_167": "0x00B66B50",
         "ea_169": null,
         "origin_169": null
       }
@@ -114272,6 +115770,20 @@
       }
     },
     {
+      "id": 48619,
+      "name": "LuaSocket_auxiliar_newclass",
+      "cpp_identifier": "LuaSocket_auxiliar_newclass",
+      "kind": "function",
+      "signature": "void LuaSocket_auxiliar_newclass(uint32_t param_1,uint32_t param_2,int *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: registers metatable with __index/class",
+      "rvas": {
+        "retail_167": "0x00B678D0",
+        "steam_167": "0x00B66F30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48620,
       "name": "LuaSocket_udp_tostring",
       "cpp_identifier": "LuaSocket_udp_tostring",
@@ -114281,6 +115793,76 @@
       "rvas": {
         "retail_167": "0x00B67970",
         "steam_167": "0x00B66FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48625,
+      "name": "LuaSocket_auxiliar_checkclass",
+      "cpp_identifier": "LuaSocket_auxiliar_checkclass",
+      "kind": "function",
+      "signature": "int LuaSocket_auxiliar_checkclass(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: checks userdata class ('%.35s expected')",
+      "rvas": {
+        "retail_167": "0x00B67B50",
+        "steam_167": "0x00B671B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48626,
+      "name": "LuaSocket_auxiliar_checkgroup",
+      "cpp_identifier": "LuaSocket_auxiliar_checkgroup",
+      "kind": "function",
+      "signature": "int LuaSocket_auxiliar_checkgroup(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: checks userdata group ('%.35s expected')",
+      "rvas": {
+        "retail_167": "0x00B67BA0",
+        "steam_167": "0x00B67200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48645,
+      "name": "LuaSocket_inet_trystrerror",
+      "cpp_identifier": "LuaSocket_inet_trystrerror",
+      "kind": "function",
+      "signature": "void * LuaSocket_inet_trystrerror(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: DNS error string lookup ('host not found')",
+      "rvas": {
+        "retail_167": "0x00B685B0",
+        "steam_167": "0x00B67C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48646,
+      "name": "LuaSocket_socket_strerror",
+      "cpp_identifier": "LuaSocket_socket_strerror",
+      "kind": "function",
+      "signature": "void * LuaSocket_socket_strerror(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 wsocket.c: Winsock error string table",
+      "rvas": {
+        "retail_167": "0x00B685E0",
+        "steam_167": "0x00B67C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48663,
+      "name": "LuaSocket_opt_setoption",
+      "cpp_identifier": "LuaSocket_opt_setoption",
+      "kind": "function",
+      "signature": "void LuaSocket_opt_setoption(uint32_t param_1,uint32_t *param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 options.c: 'unsupported option `%.35s`'",
+      "rvas": {
+        "retail_167": "0x00B697D0",
+        "steam_167": "0x00B68E30",
         "ea_169": null,
         "origin_169": null
       }
