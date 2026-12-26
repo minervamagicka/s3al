@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 78,
+  "db_revision": 79,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -46302,6 +46302,20 @@
       }
     },
     {
+      "id": 3453,
+      "name": "ArgScriptFunction_EvalBool",
+      "cpp_identifier": "ArgScriptFunction_EvalBool",
+      "kind": "function",
+      "signature": "bool ArgScriptFunction_EvalBool(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared boolean evaluator on vt_ArgScriptFunction[s3/4] and boolean ArgScriptFn_* subclasses (plus vt_ComplateVectorSelFunction[s3/4] with EvalInt hint) that invokes vtable+0x08(param_1, param_2) and returns != 0.",
+      "rvas": {
+        "retail_167": "0x0000A110",
+        "steam_167": "0x0000A210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3454,
       "name": "ArgScriptBoolFunction_EvalFloatError",
       "cpp_identifier": "ArgScriptBoolFunction_EvalFloatError",
@@ -46479,6 +46493,20 @@
       "rvas": {
         "retail_167": "0x0000A440",
         "steam_167": "0x0000A530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3471,
+      "name": "ArgScriptParser_EvalExpression",
+      "cpp_identifier": "ArgScriptParser_EvalExpression",
+      "kind": "function",
+      "signature": "uint32_t ArgScriptParser_EvalExpression(char *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared vt_ArgScriptParser[s37,38] slot that returns 0 on empty string and otherwise evaluates param_1 via ArgScript_Expression_EvalAdditive.",
+      "rvas": {
+        "retail_167": "0x0000A450",
+        "steam_167": "0x0000A540",
         "ea_169": null,
         "origin_169": null
       }
@@ -63060,6 +63088,20 @@
       }
     },
     {
+      "id": 5102,
+      "name": "XMLWriter_WriteEncodedText16",
+      "cpp_identifier": "XMLWriter_WriteEncodedText16",
+      "kind": "function",
+      "signature": "uint32_t XMLWriter_WriteEncodedText16(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Encodes and writes UTF-16 text to the output stream at +0x1c via Stream_WriteEncodedText16 using the encoding table indexed by +0x04 (vt_XMLWriter slot 12).",
+      "rvas": {
+        "retail_167": "0x00072280",
+        "steam_167": "0x00072390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5119,
       "name": "TT_Round_To_Double_Grid",
       "cpp_identifier": "TT_Round_To_Double_Grid",
@@ -67330,6 +67372,20 @@
       }
     },
     {
+      "id": 5581,
+      "name": "InputMan_TriggerMap_IsTriggerActive",
+      "cpp_identifier": "InputMan_TriggerMap_IsTriggerActive",
+      "kind": "function",
+      "signature": "uint32_t InputMan_TriggerMap_IsTriggerActive(int param_1,int param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 3 of vt_InputMan_TriggerMap; locates trigger ID param_1 in the 20-byte entry vector at +0x1c..+0x20 and verifies every non-zero bound key/button code is present in param_2's active input list (+0xc, count at +0x408).",
+      "rvas": {
+        "retail_167": "0x0009D970",
+        "steam_167": "0x0009DA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5582,
       "name": "InputMan_TriggerMap_Clear",
       "cpp_identifier": "InputMan_TriggerMap_Clear",
@@ -67773,6 +67829,20 @@
       "rvas": {
         "retail_167": "0x000A3970",
         "steam_167": "0x000A3A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5696,
+      "name": "RefCounted_Adj4_Release",
+      "cpp_identifier": "RefCounted_Adj4_Release",
+      "kind": "function",
+      "signature": "int RefCounted_Adj4_Release(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Thread-safe Release adjustor thunk for the RefCounted interface at offset +4 (shared by DatabaseProtectedPackage_RefCounted, ResourceMan_DDF_Adj4, MemoryDB_Adj4, PackedStream_Adj4, DownloadContent_ContentManager_Adj4, and PackedFileProvider",
+      "rvas": {
+        "retail_167": "0x000A39C0",
+        "steam_167": "0x000A3AA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -70027,6 +70097,20 @@
       "rvas": {
         "retail_167": "0x000AFF10",
         "steam_167": "0x000AFDC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6009,
+      "name": "ResourceMan_ParseWideName",
+      "cpp_identifier": "ResourceMan_ParseWideName",
+      "kind": "function",
+      "signature": "void ResourceMan_ParseWideName(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Direct virtual wrapper forwarding to ResourceKey_ParseWideName (shared vt_ResourceMan/vt_ResourceSystemService_Adj8 slot 32).",
+      "rvas": {
+        "retail_167": "0x000B0090",
+        "steam_167": "0x000AFF40",
         "ea_169": null,
         "origin_169": null
       }
@@ -76696,6 +76780,20 @@
       }
     },
     {
+      "id": 6728,
+      "name": "ExceptionReportWriter_Seek",
+      "cpp_identifier": "ExceptionReportWriter_Seek",
+      "kind": "function",
+      "signature": "void ExceptionReportWriter_Seek(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 15 of vt_ExceptionReportWriter; calls fseek(*(int*)(this+0x104), offset, 0) when the report file handle at +0x104 is non-null.",
+      "rvas": {
+        "retail_167": "0x000D7980",
+        "steam_167": "0x000D7750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6729,
       "name": "ExceptionReport_GetComputerName",
       "cpp_identifier": "ExceptionReport_GetComputerName",
@@ -78917,6 +79015,20 @@
       "rvas": {
         "retail_167": "0x000DEDC0",
         "steam_167": "0x000DEA20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6920,
+      "name": "IStream_DeletingDtor",
+      "cpp_identifier": "IStream_DeletingDtor",
+      "kind": "function",
+      "signature": "void IStream_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 0 scalar deleting destructor of vt_IStream resetting vptr to 0x00faaa04 and freeing this if (param_1 & 1).",
+      "rvas": {
+        "retail_167": "0x00055B00",
+        "steam_167": "0x000DEA60",
         "ea_169": null,
         "origin_169": null
       }
@@ -82170,6 +82282,34 @@
       }
     },
     {
+      "id": 7299,
+      "name": "UTFFoundation_EAIniFile_GetOption",
+      "cpp_identifier": "UTFFoundation_EAIniFile_GetOption",
+      "kind": "function",
+      "signature": "bool UTFFoundation_EAIniFile_GetOption(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared vt_UTFFoundation_EAIniFile[s2/27] and vt_IniFileMem[s2/27] slot implementing EAIniFile::GetOption(int), returning the bool flag at +0x43d when param_1 == 1.",
+      "rvas": {
+        "retail_167": "0x000EF320",
+        "steam_167": "0x000EED10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7300,
+      "name": "UTFFoundation_EAIniFile_SetOption",
+      "cpp_identifier": "UTFFoundation_EAIniFile_SetOption",
+      "kind": "function",
+      "signature": "void UTFFoundation_EAIniFile_SetOption(int param_1,int param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared vt_UTFFoundation_EAIniFile[s3/27] and vt_IniFileMem[s3/27] slot implementing EAIniFile::SetOption(int,int): updates +0x43d and invokes vt[0x24] (Close) when cleared for option 1, and stores option 2 at +0x440.",
+      "rvas": {
+        "retail_167": "0x000EF340",
+        "steam_167": "0x000EED30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7301,
       "name": "UTFFoundation_EAIniFile_SetPath",
       "cpp_identifier": "UTFFoundation_EAIniFile_SetPath",
@@ -82296,6 +82436,20 @@
       }
     },
     {
+      "id": 7311,
+      "name": "UTFFoundation_EAIniFile_ReadEntryBuffer",
+      "cpp_identifier": "UTFFoundation_EAIniFile_ReadEntryBuffer",
+      "kind": "function",
+      "signature": "int UTFFoundation_EAIniFile_ReadEntryBuffer(uint32_t param_1,int param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Calls vfunc +0x2c (ReadEntry) into a temporary string16 and copies it to the caller wide buffer via EAStdC_StrlcpyW (shared vt_UTFFoundation_EAIniFile/vt_IniFileMem slot 10).",
+      "rvas": {
+        "retail_167": "0x000EF770",
+        "steam_167": "0x000EF1B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7312,
       "name": "Ini_ReadSectionFormattedValue",
       "cpp_identifier": "Ini_ReadSectionFormattedValue",
@@ -82319,6 +82473,20 @@
       "rvas": {
         "retail_167": "0x000EF870",
         "steam_167": "0x000EF2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7315,
+      "name": "UTFFoundation_EAIniFile_WriteEntryFormatted",
+      "cpp_identifier": "UTFFoundation_EAIniFile_WriteEntryFormatted",
+      "kind": "function",
+      "signature": "uint8_t UTFFoundation_EAIniFile_WriteEntryFormatted(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Formats a wide value string with EAStdC_Vsnprintf16 (growing via EAIniFile_ReserveBuffer) and delegates to vfunc +0x38 WriteEntry (shared vt_UTFFoundation_EAIniFile/vt_IniFileMem slot 15).",
+      "rvas": {
+        "retail_167": "0x000EF910",
+        "steam_167": "0x000EF350",
         "ea_169": null,
         "origin_169": null
       }
@@ -82422,6 +82590,20 @@
       }
     },
     {
+      "id": 7332,
+      "name": "UTFFoundation_EAIniFile_ReadEntry",
+      "cpp_identifier": "UTFFoundation_EAIniFile_ReadEntry",
+      "kind": "function",
+      "signature": "int UTFFoundation_EAIniFile_ReadEntry(short *param_1,short *param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Reads an INI section/key entry into a wide string with lowercase/trim matching; called by GameVersion_ReadFromIniFile (shared vt_UTFFoundation_EAIniFile/vt_IniFileMem slot 11).",
+      "rvas": {
+        "retail_167": "0x000F0560",
+        "steam_167": "0x000F0040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7333,
       "name": "UTFFoundation_EAIniFile_SectionExists",
       "cpp_identifier": "UTFFoundation_EAIniFile_SectionExists",
@@ -82492,6 +82674,20 @@
       }
     },
     {
+      "id": 7344,
+      "name": "UTFFoundation_EAIniFile_WriteEntry",
+      "cpp_identifier": "UTFFoundation_EAIniFile_WriteEntry",
+      "kind": "function",
+      "signature": "uint32_t UTFFoundation_EAIniFile_WriteEntry(int **param_1,short *param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Writes an INI section/key/value entry using format strings [%s]%s and %ls = %ls%ls (shared vt_UTFFoundation_EAIniFile/vt_IniFileMem slot 14).",
+      "rvas": {
+        "retail_167": "0x000F0DD0",
+        "steam_167": "0x000F0980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7345,
       "name": "IniFile_EnumSections",
       "cpp_identifier": "IniFile_EnumSections",
@@ -82529,6 +82725,20 @@
       "rvas": {
         "retail_167": "0x000F1ED0",
         "steam_167": "0x000F1A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7351,
+      "name": "UTFFoundation_EAIniFile_EnumEntries",
+      "cpp_identifier": "UTFFoundation_EAIniFile_EnumEntries",
+      "kind": "function",
+      "signature": "uint32_t UTFFoundation_EAIniFile_EnumEntries(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Enumerates entries in an INI section via callback; called by ExportBinService_LoadHiddenPackages and GlobalLightSettings_UpdateTunablesFromIni (shared vt_UTFFoundation_EAIniFile/vt_IniFileMem slot 19, tag Services/UTFFoundation/EAIniFile/Da",
+      "rvas": {
+        "retail_167": "0x000F1F60",
+        "steam_167": "0x000F1B10",
         "ea_169": null,
         "origin_169": null
       }
@@ -86720,6 +86930,20 @@
       }
     },
     {
+      "id": 7765,
+      "name": "TreeExpanderDrawable_WritePropertyContext",
+      "cpp_identifier": "TreeExpanderDrawable_WritePropertyContext",
+      "kind": "function",
+      "signature": "void TreeExpanderDrawable_WritePropertyContext(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_TreeExpanderDrawable_Adj4[s4/6] matching dominant sibling WritePropertyContext(26), initializing the 4-dword property context struct with &UNK_00fbaff4, adjusted this, 1, and vslot +0x14().",
+      "rvas": {
+        "retail_167": "0x00105050",
+        "steam_167": "0x00104E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7766,
       "name": "FreeWithAllocatorHeader",
       "cpp_identifier": "FreeWithAllocatorHeader",
@@ -88400,6 +88624,20 @@
       }
     },
     {
+      "id": 8077,
+      "name": "WindowBase_AddWinProc",
+      "cpp_identifier": "WindowBase_AddWinProc",
+      "kind": "function",
+      "signature": "void WindowBase_AddWinProc(int *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): UTFWin WindowBase Adj4 slot 66/73 inserts an IWinProc into the priority-sorted list at +0x214 using vcall +0x10/+0x14, AddRef at +0x00, EAAllocator_AllocTagged, and UiEventType_GetCategoryMask.",
+      "rvas": {
+        "retail_167": "0x00115D10",
+        "steam_167": "0x00115900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8080,
       "name": "Window_Dtor",
       "cpp_identifier": "Window_Dtor",
@@ -89170,6 +89408,20 @@
       }
     },
     {
+      "id": 8175,
+      "name": "WinButton_WritePropertyContext",
+      "cpp_identifier": "WinButton_WritePropertyContext",
+      "kind": "function",
+      "signature": "void WinButton_WritePropertyContext(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot [s4/44] on vt_WinButton and vt_IconButton matching dominant sibling WritePropertyContext(32), initializing the 4-dword property context struct with &UNK_00fbc1d0, this, 1, and vslot +0x14().",
+      "rvas": {
+        "retail_167": "0x00118690",
+        "steam_167": "0x00118240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8177,
       "name": "WinButton_Destruct",
       "cpp_identifier": "WinButton_Destruct",
@@ -89319,6 +89571,20 @@
       "rvas": {
         "retail_167": "0x00118FE0",
         "steam_167": "0x00118B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8197,
+      "name": "ButtonDrawableRadio_Draw",
+      "cpp_identifier": "ButtonDrawableRadio_Draw",
+      "kind": "function",
+      "signature": "void ButtonDrawableRadio_Draw(uint32_t param_1,float *param_2,uint32_t *param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 4/9 on vt_ButtonDrawableRadio matching sibling Draw(10); calls UiDrawContext_SelectRenderer and UiDrawable_DrawBorderSlices.",
+      "rvas": {
+        "retail_167": "0x00119010",
+        "steam_167": "0x00118BC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -90850,6 +91116,48 @@
       }
     },
     {
+      "id": 8367,
+      "name": "WinDialog_UpdateLayout",
+      "cpp_identifier": "WinDialog_UpdateLayout",
+      "kind": "function",
+      "signature": "void WinDialog_UpdateLayout(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot [s39/45] across vt_WinDialog, vt_UIEAUTFWinControlsWinMessageBox, and vt_Sims3CustomDialog matching sibling UpdateLayout(12), setting dirty flag +0x254 and notifying vslot +0x74(8, 1) (invoked as vslot +0x9c by dialog geometry s",
+      "rvas": {
+        "retail_167": "0x0011F9E0",
+        "steam_167": "0x0011F550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8375,
+      "name": "WinDialog_Adj592_SetArea",
+      "cpp_identifier": "WinDialog_Adj592_SetArea",
+      "kind": "function",
+      "signature": "void WinDialog_Adj592_SetArea(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared vt_WinDialog_Adj592 slot 25/28 (hierarchy sibling SetArea(69)) writing the 4-dword area struct at +0xf4..+0x100 and invoking Adj0 virtual +0x9c.",
+      "rvas": {
+        "retail_167": "0x0011FB70",
+        "steam_167": "0x0011F6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8376,
+      "name": "WinDialog_Adj592_GetArea",
+      "cpp_identifier": "WinDialog_Adj592_GetArea",
+      "kind": "function",
+      "signature": "void WinDialog_Adj592_GetArea(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared vt_WinDialog_Adj592 slot 24/28 (with WinMessageBox and Sims3CustomDialog) returning the 4-dword area struct at +0xf4..+0x100 paired with slot 25 SetArea.",
+      "rvas": {
+        "retail_167": "0x0011FBC0",
+        "steam_167": "0x0011F730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8383,
       "name": "DialogDrawable_GetTypeID",
       "cpp_identifier": "DialogDrawable_GetTypeID",
@@ -90957,6 +91265,20 @@
       "rvas": {
         "retail_167": "0x0011FFF0",
         "steam_167": "0x0011FB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8396,
+      "name": "WinDialog_WritePropertyContext",
+      "cpp_identifier": "WinDialog_WritePropertyContext",
+      "kind": "function",
+      "signature": "void WinDialog_WritePropertyContext(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_WinDialog[s4/45] matching dominant sibling WritePropertyContext(16), initializing the 4-dword property context struct with &UNK_00fbd0f8, this, 1, and vslot +0x14().",
+      "rvas": {
+        "retail_167": "0x00120000",
+        "steam_167": "0x0011FB50",
         "ea_169": null,
         "origin_169": null
       }
@@ -93281,6 +93603,20 @@
       "rvas": {
         "retail_167": "0x00132430",
         "steam_167": "0x00132030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8779,
+      "name": "Window_AppendTranslation",
+      "cpp_identifier": "Window_AppendTranslation",
+      "kind": "function",
+      "signature": "void Window_AppendTranslation(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Converts integer coordinates at +0x254 and +0x258 to floats and calls UiTransform_AppendTranslation (vt_Window slot 31).",
+      "rvas": {
+        "retail_167": "0x003F2880",
+        "steam_167": "0x00132130",
         "ea_169": null,
         "origin_169": null
       }
@@ -98214,6 +98550,20 @@
       }
     },
     {
+      "id": 9314,
+      "name": "UiTextEdit_Adj592_GetTextRange",
+      "cpp_identifier": "UiTextEdit_Adj592_GetTextRange",
+      "kind": "function",
+      "signature": "int UiTextEdit_Adj592_GetTextRange(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 26/67 on vt_UiTextEdit_Adj592 and vt_IME_TextAttributeHandler_Adj592; clamps range [param_2, param_2+param_3] against UTF-16 buffer at -0x1d4..-0x1d0 and copies via eastl_string16_AssignRange.",
+      "rvas": {
+        "retail_167": "0x00141B50",
+        "steam_167": "0x001418A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9320,
       "name": "UiTextEdit_InitializeFields",
       "cpp_identifier": "UiTextEdit_InitializeFields",
@@ -98223,6 +98573,20 @@
       "rvas": {
         "retail_167": "0x00141F20",
         "steam_167": "0x00141C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9321,
+      "name": "UiTextEdit_SetCaption",
+      "cpp_identifier": "UiTextEdit_SetCaption",
+      "kind": "function",
+      "signature": "void UiTextEdit_SetCaption(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared Adj4[s30/73] slot on vt_UiTextEdit and vt_IME_TextAttributeHandler matching dominant sibling SetCaption(42), forwarding param_1 to secondary vtable +0x24c slot +0x70 with flag 1.",
+      "rvas": {
+        "retail_167": "0x001422B0",
+        "steam_167": "0x00141F90",
         "ea_169": null,
         "origin_169": null
       }
@@ -98391,6 +98755,34 @@
       "rvas": {
         "retail_167": "0x001427F0",
         "steam_167": "0x001424E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9340,
+      "name": "UiTextEdit_Adj592_Undo",
+      "cpp_identifier": "UiTextEdit_Adj592_Undo",
+      "kind": "function",
+      "signature": "uint32_t UiTextEdit_Adj592_Undo(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 56/67 on vt_UiTextEdit_Adj592 and vt_IME_TextAttributeHandler_Adj592; pops the top undo entry from the deque at +0x338..+0x348 and invokes UiTextEdit_UndoReplaceRecord.",
+      "rvas": {
+        "retail_167": "0x00142A90",
+        "steam_167": "0x00142780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9341,
+      "name": "UiTextEdit_Adj592_Redo",
+      "cpp_identifier": "UiTextEdit_Adj592_Redo",
+      "kind": "function",
+      "signature": "uint32_t UiTextEdit_Adj592_Redo(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 57/67 on vt_UiTextEdit_Adj592 and vt_IME_TextAttributeHandler_Adj592; pops the top redo entry from the deque at +0x364..+0x374 and invokes UiTextEdit_RedoReplaceRecord.",
+      "rvas": {
+        "retail_167": "0x00142BC0",
+        "steam_167": "0x001428B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -105620,6 +106012,20 @@
       }
     },
     {
+      "id": 10497,
+      "name": "CASPoseObject_GetResourceType",
+      "cpp_identifier": "CASPoseObject_GetResourceType",
+      "kind": "function",
+      "signature": "uint32_t CASPoseObject_GetResourceType(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_CASPoseObject[s6/7] and vt_CASPoseObjectFactory[s16/17] with sibling GetResourceType returns constant resource type ID 0x355e0a6.",
+      "rvas": {
+        "retail_167": "0x0017B1C0",
+        "steam_167": "0x0017B100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10498,
       "name": "CASPoseObject_Create",
       "cpp_identifier": "CASPoseObject_Create",
@@ -107580,6 +107986,34 @@
       }
     },
     {
+      "id": 10787,
+      "name": "CommandDispatcher_DispatchMessage",
+      "cpp_identifier": "CommandDispatcher_DispatchMessage",
+      "kind": "function",
+      "signature": "void CommandDispatcher_DispatchMessage(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared dispatcher on vt_CommandDispatcher[s2/6] and vt_CommandDispatcher_Map_Adj4[s2/6] that sends message 0xbb20c346 (-0x44df3cba) via *(this+0x08)->vtable+0x1c targeting the Adj4 handler at this+0x04.",
+      "rvas": {
+        "retail_167": "0x001898D0",
+        "steam_167": "0x00189450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10788,
+      "name": "CommandDispatcher_Adj4_HandleMessage",
+      "cpp_identifier": "CommandDispatcher_Adj4_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t CommandDispatcher_Adj4_HandleMessage(int param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared message handler on vt_CommandDispatcher_Adj4[s1/4] and vt_CommandDispatcher_Map_Adj8[s1/4] that checks msgId == -0x44df3cba (0xbb20c346), forwards param_2 to primary vtable +0x14 (in_ECX-4), and returns 1 if handled or 0 otherwise.",
+      "rvas": {
+        "retail_167": "0x00189900",
+        "steam_167": "0x00189480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10790,
       "name": "CommandDispatcher_Dispatch",
       "cpp_identifier": "CommandDispatcher_Dispatch",
@@ -107645,6 +108079,20 @@
       "rvas": {
         "retail_167": "0x00189A40",
         "steam_167": "0x001895D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10796,
+      "name": "CommandDispatcher_Adj4_Release",
+      "cpp_identifier": "CommandDispatcher_Adj4_Release",
+      "kind": "function",
+      "signature": "int CommandDispatcher_Adj4_Release(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared Release thunk on vt_CommandDispatcher_Adj4[s3/4] and vt_CommandDispatcher_Map_Adj8[s3/4] that atomically decrements the refcount at +0x0c and invokes deleting destructor (*in_ECX)(1) on zero when in_ECX != 4.",
+      "rvas": {
+        "retail_167": "0x00189A70",
+        "steam_167": "0x00189600",
         "ea_169": null,
         "origin_169": null
       }
@@ -121538,6 +121986,20 @@
       }
     },
     {
+      "id": 12876,
+      "name": "CompositorClearOp_DrawTextureComposite",
+      "cpp_identifier": "CompositorClearOp_DrawTextureComposite",
+      "kind": "function",
+      "signature": "uint32_t CompositorClearOp_DrawTextureComposite(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 4/21 on vt_CompositorClearOp matching sibling DrawTextureComposite(3); registers MaskMap/Mask_Select/Mask_Bias shader parameters and draws the composite quad via ShaderSet_Draw.",
+      "rvas": {
+        "retail_167": "0x001F91F0",
+        "steam_167": "0x001F8C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12877,
       "name": "TextureBuilder_DrawTextureComposite",
       "cpp_identifier": "TextureBuilder_DrawTextureComposite",
@@ -121561,6 +122023,20 @@
       "rvas": {
         "retail_167": "0x001F9950",
         "steam_167": "0x001F9380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12879,
+      "name": "CompositorBlitOp_ReleaseResources",
+      "cpp_identifier": "CompositorBlitOp_ReleaseResources",
+      "kind": "function",
+      "signature": "void CompositorBlitOp_ReleaseResources(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot s16/23 on vt_CompositorBlitOp and vt_HSVToRGBOp that unregisters/releases resource handles at +0x38 and +0x34 via ResourceCallback_InvokeVirtual04 and vtable+0x04, releases +0x3c via vtable+0x08, and clears bit 0x80 at +0x0a.",
+      "rvas": {
+        "retail_167": "0x001F99C0",
+        "steam_167": "0x001F93F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -123129,6 +123605,20 @@
       "rvas": {
         "retail_167": "0x00207E10",
         "steam_167": "0x00207870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13149,
+      "name": "TextureCompositorResource_ClearOnMainThread",
+      "cpp_identifier": "TextureCompositorResource_ClearOnMainThread",
+      "kind": "function",
+      "signature": "uint32_t TextureCompositorResource_ClearOnMainThread(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Calls TextureCompositorResource_Clear and Resource_SetCacheSize on the main thread, or defers via ResourceSystem_CallbackMan_Register otherwise (shared vt_TextureCompositorResource/vt_CAS_TextureCompositorResource slot 5).",
+      "rvas": {
+        "retail_167": "0x00207F10",
+        "steam_167": "0x00207970",
         "ea_169": null,
         "origin_169": null
       }
@@ -127007,6 +127497,20 @@
       "rvas": {
         "retail_167": "0x00220B20",
         "steam_167": "0x00220560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13677,
+      "name": "Footprint_Adj4_GetOwnerId",
+      "cpp_identifier": "Footprint_Adj4_GetOwnerId",
+      "kind": "function",
+      "signature": "uint64_t Footprint_Adj4_GetOwnerId(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 1 of vt_Footprint_Adj4; returns the 64-bit owner ID at this+0x10 (Footprint+0x14), matching the Footprint GetOwnerId field hint at +0x14.",
+      "rvas": {
+        "retail_167": "0x002213B0",
+        "steam_167": "0x00220E60",
         "ea_169": null,
         "origin_169": null
       }
@@ -133130,6 +133634,20 @@
       }
     },
     {
+      "id": 15031,
+      "name": "CameraEffect_IsRunning",
+      "cpp_identifier": "CameraEffect_IsRunning",
+      "kind": "function",
+      "signature": "uint8_t CameraEffect_IsRunning(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_CameraEffect[s4/18] with sibling IsRunning returns the boolean running flag at +0x18.",
+      "rvas": {
+        "retail_167": "0x008EBF30",
+        "steam_167": "0x0029E620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15037,
       "name": "RoomLighting_GetDesiredQualityForOwnerState",
       "cpp_identifier": "RoomLighting_GetDesiredQualityForOwnerState",
@@ -136121,6 +136639,20 @@
       "rvas": {
         "retail_167": "0x002CAFE0",
         "steam_167": "0x002CAD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15952,
+      "name": "SubstitutedMaterialDefResource_Clear",
+      "cpp_identifier": "SubstitutedMaterialDefResource_Clear",
+      "kind": "function",
+      "signature": "uint32_t SubstitutedMaterialDefResource_Clear(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 5/6 on vt_SubstitutedMaterialDefResource and vt_MaterialSetResource matching sibling Clear(2); calls ShaderSet_Release, SubstitutedMaterialDefResource_ReleaseMaterialParams, and GeneralAllocator_Free before zeroing fields +0x28.",
+      "rvas": {
+        "retail_167": "0x002CB050",
+        "steam_167": "0x002CADC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -140606,6 +141138,20 @@
       }
     },
     {
+      "id": 16720,
+      "name": "RenderComponent_AsInterface",
+      "cpp_identifier": "RenderComponent_AsInterface",
+      "kind": "function",
+      "signature": "void RenderComponent_AsInterface(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_RenderComponent[s3/41] matches sibling AsInterface(7); checks interface ID 0x17f1d88.",
+      "rvas": {
+        "retail_167": "0x002F46B0",
+        "steam_167": "0x002F4820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16722,
       "name": "SceneModel_SetResourceKey",
       "cpp_identifier": "SceneModel_SetResourceKey",
@@ -140634,6 +141180,48 @@
       }
     },
     {
+      "id": 16725,
+      "name": "RenderComponent_InitializeResources",
+      "cpp_identifier": "RenderComponent_InitializeResources",
+      "kind": "function",
+      "signature": "void RenderComponent_InitializeResources(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_RenderComponent[s32/41] matches sibling InitializeResources(2); forwards (param_1, *param_2, 0) to s3al_fn_16388.",
+      "rvas": {
+        "retail_167": "0x002F4850",
+        "steam_167": "0x002F49C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16726,
+      "name": "RenderComponent_AdvanceAndUpload",
+      "cpp_identifier": "RenderComponent_AdvanceAndUpload",
+      "kind": "function",
+      "signature": "bool RenderComponent_AdvanceAndUpload(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_RenderComponent[s34/41] matches sibling AdvanceAndUpload(2); returns s3al_fn_16364(*param_1) != 0.",
+      "rvas": {
+        "retail_167": "0x002F4870",
+        "steam_167": "0x002F49E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16727,
+      "name": "RenderComponent_ReleaseResources",
+      "cpp_identifier": "RenderComponent_ReleaseResources",
+      "kind": "function",
+      "signature": "uint32_t RenderComponent_ReleaseResources(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_RenderComponent[s33/41] matches sibling ReleaseResources(2); looks up *param_1 in the container at +0x258 via s3al_fn_16379 and removes the entry via s3al_fn_16383.",
+      "rvas": {
+        "retail_167": "0x002F4890",
+        "steam_167": "0x002F4A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16729,
       "name": "SceneAnimation_GetRenderState",
       "cpp_identifier": "SceneAnimation_GetRenderState",
@@ -140643,6 +141231,48 @@
       "rvas": {
         "retail_167": "0x002F48E0",
         "steam_167": "0x002F4A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16731,
+      "name": "RenderComponent_SetFlags",
+      "cpp_identifier": "RenderComponent_SetFlags",
+      "kind": "function",
+      "signature": "void RenderComponent_SetFlags(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 13/41 on vt_RenderComponent matching sibling SetFlags(14); calls SceneObject_SetFlags followed by s3al_fn_16730(0) and vtable +0x90.",
+      "rvas": {
+        "retail_167": "0x002F4940",
+        "steam_167": "0x002F4AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16732,
+      "name": "RenderComponent_SetSceneOwner",
+      "cpp_identifier": "RenderComponent_SetSceneOwner",
+      "kind": "function",
+      "signature": "void RenderComponent_SetSceneOwner(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 7/41 on vt_RenderComponent matching sibling SetSceneOwner(12); wraps SceneObject_SetSceneOwner between s3al_fn_16730(1) and s3al_fn_16730(0).",
+      "rvas": {
+        "retail_167": "0x002F4970",
+        "steam_167": "0x002F4AE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16734,
+      "name": "RenderComponent_RefreshShaders",
+      "cpp_identifier": "RenderComponent_RefreshShaders",
+      "kind": "function",
+      "signature": "void RenderComponent_RefreshShaders(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_RenderComponent[s26/41] matches majority sibling RefreshShaders(3); iterates tagged slots at +0x218, +0x21c, and +0x220 and calls s3al_fn_16330(param_1, this+0x270) when non-null with clear low-2 tag bits.",
+      "rvas": {
+        "retail_167": "0x002F49D0",
+        "steam_167": "0x002F4B40",
         "ea_169": null,
         "origin_169": null
       }
@@ -140699,6 +141329,34 @@
       "rvas": {
         "retail_167": "0x002F4FC0",
         "steam_167": "0x002F5130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16756,
+      "name": "RenderComponent_SetTransform",
+      "cpp_identifier": "RenderComponent_SetTransform",
+      "kind": "function",
+      "signature": "void RenderComponent_SetTransform(uint8_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 8/41 on vt_RenderComponent matching sibling SetTransform(14); writes the matrix at +0x80 and calls SceneObject_RefreshWorldBoundsAndSpatialOwner, SceneObject_UpdateAttachmentChildren, and SceneObject_SetTransform.",
+      "rvas": {
+        "retail_167": "0x002F5050",
+        "steam_167": "0x002F51C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16757,
+      "name": "RenderComponent_GetWorldMatrix",
+      "cpp_identifier": "RenderComponent_GetWorldMatrix",
+      "kind": "function",
+      "signature": "uint32_t RenderComponent_GetWorldMatrix(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Returns a 4x4 identity matrix when +0x298 is null or delegates to AnimationRenderState_GetWorldMatrix (vt_RenderComponent slot 11).",
+      "rvas": {
+        "retail_167": "0x002F5110",
+        "steam_167": "0x002F5280",
         "ea_169": null,
         "origin_169": null
       }
@@ -140853,6 +141511,20 @@
       "rvas": {
         "retail_167": "0x002F7160",
         "steam_167": "0x002F7300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16787,
+      "name": "RenderComponent_EnsureLightRig",
+      "cpp_identifier": "RenderComponent_EnsureLightRig",
+      "kind": "function",
+      "signature": "void RenderComponent_EnsureLightRig(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Lazily allocates and initializes the primary or secondary light rig using EAAllocator_Memalign and HDLightData_Alloc when flag 0x82 bit 0 is set and the rig array is empty (vt_RenderComponent slot 29, tags Lighting/LightRig and Lighting/Sec",
+      "rvas": {
+        "retail_167": "0x002F7900",
+        "steam_167": "0x002F7AA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -146360,6 +147032,20 @@
       }
     },
     {
+      "id": 17719,
+      "name": "PackedStream_Open",
+      "cpp_identifier": "PackedStream_Open",
+      "kind": "function",
+      "signature": "char PackedStream_Open(uint32_t param_1,uint32_t param_2,char param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 6/22 on vt_PackedStream and vt_DatabasePackedStream_Adj8 with string ResourceSystem/DatabasePackedStream and caller DatabasePackedStream_AcquireFile; converts path at +0x1c and opens via RWFS_Request_InitAndQueue.",
+      "rvas": {
+        "retail_167": "0x0032D780",
+        "steam_167": "0x0032D790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17723,
       "name": "ResourceKeySet_Find",
       "cpp_identifier": "ResourceKeySet_Find",
@@ -150378,6 +151064,20 @@
       }
     },
     {
+      "id": 18341,
+      "name": "Route_Adj4_Write",
+      "cpp_identifier": "Route_Adj4_Write",
+      "kind": "function",
+      "signature": "void Route_Adj4_Write(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_Route_Adj4 slot 6/8 serializing route version 8, uint32/uint64 vectors, and options via Stream_WriteUInt16/32/64 and RoutingOptions_Write.",
+      "rvas": {
+        "retail_167": "0x0034CE40",
+        "steam_167": "0x0034CC30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18343,
       "name": "IC_Route_GetOption",
       "cpp_identifier": "IC_Route_GetOption",
@@ -151652,6 +152352,20 @@
       }
     },
     {
+      "id": 18501,
+      "name": "Route_Adj4_Read",
+      "cpp_identifier": "Route_Adj4_Read",
+      "kind": "function",
+      "signature": "void Route_Adj4_Read(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_Route_Adj4 slot 5/8 deserializing route version (3..8), uint32/uint64 vectors, and animation arrays via Stream_ReadUInt16/32/64 and Routing_ReadRouteAnimationArrays.",
+      "rvas": {
+        "retail_167": "0x00363E90",
+        "steam_167": "0x00363E00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18502,
       "name": "RouteHost_PlanFromExplicitStart",
       "cpp_identifier": "RouteHost_PlanFromExplicitStart",
@@ -152025,6 +152739,20 @@
       "rvas": {
         "retail_167": "0x00465260",
         "steam_167": "0x00369AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18583,
+      "name": "ScriptHostBase_BeginLoadObjects",
+      "cpp_identifier": "ScriptHostBase_BeginLoadObjects",
+      "kind": "function",
+      "signature": "uint32_t ScriptHostBase_BeginLoadObjects(uint32_t param_1,void *param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Creates a Scripting/TempMemStream wrapped via StreamHost_CreateFromBuffer and invokes BeginLoadObjects (shared vt_ScriptHostBase/vt_MonoScriptHost slot 58).",
+      "rvas": {
+        "retail_167": "0x00369BF0",
+        "steam_167": "0x00369B80",
         "ea_169": null,
         "origin_169": null
       }
@@ -154825,6 +155553,34 @@
       "rvas": {
         "retail_167": "0x0038E9F0",
         "steam_167": "0x0038E650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18881,
+      "name": "RefCounted_Adj8_AddRef",
+      "cpp_identifier": "RefCounted_Adj8_AddRef",
+      "kind": "function",
+      "signature": "int RefCounted_Adj8_AddRef(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Thread-safe AddRef adjustor thunk shared by vt_DetailedLotMonitor_Adj8[s1/3] and vt_SacsWalker_Adj8[s2/4]; atomically increments the primary refcount at this-4 (object+4) and returns the new value.",
+      "rvas": {
+        "retail_167": "0x000A4340",
+        "steam_167": "0x0038E8D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18882,
+      "name": "RefCounted_Adj8_Release",
+      "cpp_identifier": "RefCounted_Adj8_Release",
+      "kind": "function",
+      "signature": "int RefCounted_Adj8_Release(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Thread-safe Release adjustor thunk shared by vt_DetailedLotMonitor_Adj8[s2/3] and vt_SacsWalker_Adj8[s3/4]; atomically decrements the primary refcount at this-4 (object+4) and invokes the deleting destructor on this-8 when zero.",
+      "rvas": {
+        "retail_167": "0x0038EC90",
+        "steam_167": "0x0038E8E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -167472,6 +168228,20 @@
       }
     },
     {
+      "id": 20715,
+      "name": "CursorManager_Release",
+      "cpp_identifier": "CursorManager_Release",
+      "kind": "function",
+      "signature": "int CursorManager_Release(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 1 of vt_CursorManager and vt_WindowCursorProvider (hierarchy sibling Release(4)) decrementing refcount at +0x04 and calling virtual +0x08(1) when zero.",
+      "rvas": {
+        "retail_167": "0x00105820",
+        "steam_167": "0x003F22E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20717,
       "name": "UIService_SetCursorProvider",
       "cpp_identifier": "UIService_SetCursorProvider",
@@ -167565,6 +168335,20 @@
       "rvas": {
         "retail_167": "0x003F27B0",
         "steam_167": "0x003F2410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20728,
+      "name": "WindowCursorProvider_SetCursorByID",
+      "cpp_identifier": "WindowCursorProvider_SetCursorByID",
+      "kind": "function",
+      "signature": "uint32_t WindowCursorProvider_SetCursorByID(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_WindowCursorProvider slot 5/7 looking up a cursor ID via EASTL_UintHashTable_Find in +0x0c/+0x10 and forwarding the entry to WindowCursorProvider_SetCursor.",
+      "rvas": {
+        "retail_167": "0x003F29A0",
+        "steam_167": "0x003F25B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -169651,6 +170435,20 @@
       "rvas": {
         "retail_167": "0x003FE020",
         "steam_167": "0x003FE3F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20989,
+      "name": "SacsNextStateNode_ScalarDeletingDestructor",
+      "cpp_identifier": "SacsNextStateNode_ScalarDeletingDestructor",
+      "kind": "function",
+      "signature": "void SacsNextStateNode_ScalarDeletingDestructor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 2/17 on vt_SacsNextStateNode; resets vtable, calls Object_ResetBaseVtable, and frees this when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x003FE030",
+        "steam_167": "0x003FE400",
         "ea_169": null,
         "origin_169": null
       }
@@ -172008,6 +172806,20 @@
       }
     },
     {
+      "id": 21242,
+      "name": "ObjectFootprint_UpdateRoutingPolygon",
+      "cpp_identifier": "ObjectFootprint_UpdateRoutingPolygon",
+      "kind": "function",
+      "signature": "void ObjectFootprint_UpdateRoutingPolygon(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_ObjectFootprint[s62/65] matches sibling UpdateRoutingPolygon(2); single-arg wrapper forwarding (param_1, 0) to vtable offset +0x100.",
+      "rvas": {
+        "retail_167": "0x0040C0E0",
+        "steam_167": "0x0040C430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21244,
       "name": "ObjectFootprint_WritePayload",
       "cpp_identifier": "ObjectFootprint_WritePayload",
@@ -172059,6 +172871,20 @@
       "rvas": {
         "retail_167": "0x0040C430",
         "steam_167": "0x0040C780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21249,
+      "name": "ObjectFootprint_SyncFromOwner",
+      "cpp_identifier": "ObjectFootprint_SyncFromOwner",
+      "kind": "function",
+      "signature": "uint32_t ObjectFootprint_SyncFromOwner(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Syncs ObjectFootprint locked key set from the owner object FootprintComponent and calls ObjectFootprint_UpdateAgentPassability when flag 0x41 bit 0x80 is set (vt_ObjectFootprint slot 42).",
+      "rvas": {
+        "retail_167": "0x0040C570",
+        "steam_167": "0x0040C8C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -175746,6 +176572,20 @@
       }
     },
     {
+      "id": 22135,
+      "name": "VehicleBody_Adj24_AsInterface",
+      "cpp_identifier": "VehicleBody_Adj24_AsInterface",
+      "kind": "function",
+      "signature": "int VehicleBody_Adj24_AsInterface(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_VehicleBody_Adj24 slot 1 implements the single-arg AsInterface thunk adjusting ECX by -0x18 for IIDs 0x0754f112 and 0x54cfb94f, returning the adjusted pointer for IID 0xf4da7c8d (-0xb258373), and returning 0 otherwise.",
+      "rvas": {
+        "retail_167": "0x00459040",
+        "steam_167": "0x00459970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22137,
       "name": "VehicleBody_Construct",
       "cpp_identifier": "VehicleBody_Construct",
@@ -178644,6 +179484,20 @@
       }
     },
     {
+      "id": 22789,
+      "name": "SIGS_VideoItemProxy_DeletingDtor",
+      "cpp_identifier": "SIGS_VideoItemProxy_DeletingDtor",
+      "kind": "function",
+      "signature": "void SIGS_VideoItemProxy_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Scalar deleting destructor freeing the buffer at *(this+8)+0x210 and resetting vtables (vt_SIGS_VideoItemProxy slot 0).",
+      "rvas": {
+        "retail_167": "0x0047E5C0",
+        "steam_167": "0x0047F0C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22790,
       "name": "SIGS_VideoItemProxy_Construct",
       "cpp_identifier": "SIGS_VideoItemProxy_Construct",
@@ -178709,6 +179563,20 @@
       "rvas": {
         "retail_167": "0x0047EE10",
         "steam_167": "0x0047F930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22818,
+      "name": "SIGS_MediaItemProxy_FileExists",
+      "cpp_identifier": "SIGS_MediaItemProxy_FileExists",
+      "kind": "function",
+      "signature": "bool SIGS_MediaItemProxy_FileExists(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_SIGS_MediaItemProxy slot 9/14 checking media type/state and returning EAIO_FileExistsW(*param_1) != 0.",
+      "rvas": {
+        "retail_167": "0x0047EFC0",
+        "steam_167": "0x0047FAE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -183166,6 +184034,34 @@
       }
     },
     {
+      "id": 23662,
+      "name": "Audio_Sound_IsPaused",
+      "cpp_identifier": "Audio_Sound_IsPaused",
+      "kind": "function",
+      "signature": "bool Audio_Sound_IsPaused(uint32_t param_1,char param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_Audio_Sound[s8/64] / vt_AudioVoice[s8/64] checks flag 0x800 at +0xadc and tests per-reason pause count at +0x1864 (or total at +0x1860).",
+      "rvas": {
+        "retail_167": "0x004AA7E0",
+        "steam_167": "0x004AB330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23667,
+      "name": "Audio_Sound_GetDistanceAttenuation",
+      "cpp_identifier": "Audio_Sound_GetDistanceAttenuation",
+      "kind": "function",
+      "signature": "double Audio_Sound_GetDistanceAttenuation(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_Audio_Sound[s30/64] / vt_AudioVoice[s30/64] evaluates the distance attenuation curve via vcall +0xc0 when spatial type +0xd0 is 0x0f, otherwise returns 1.0.",
+      "rvas": {
+        "retail_167": "0x004AA8B0",
+        "steam_167": "0x004AB400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23675,
       "name": "TS3W_AudioEnvelopeValue",
       "cpp_identifier": "TS3W_AudioEnvelopeValue",
@@ -183245,6 +184141,34 @@
       "rvas": {
         "retail_167": "0x004AB300",
         "steam_167": "0x004ABE90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23692,
+      "name": "Audio_Sound_Stop",
+      "cpp_identifier": "Audio_Sound_Stop",
+      "kind": "function",
+      "signature": "uint32_t Audio_Sound_Stop(int *param_1,int *param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_Audio_Sound[s6/64] / vt_AudioVoice[s6/64] guards flag 0x200 at +0xadc, stores stop mode at +0xec and force flag at +0xac, checks property 0xaeb34f7 for mode 2, sets flags 0x280, and notifies the audio manager.",
+      "rvas": {
+        "retail_167": "0x004AB7E0",
+        "steam_167": "0x004AC370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23693,
+      "name": "Audio_Sound_SetPaused",
+      "cpp_identifier": "Audio_Sound_SetPaused",
+      "kind": "function",
+      "signature": "int Audio_Sound_SetPaused(uint32_t param_1,uint32_t param_2,float param_3,char param_4)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_Audio_Sound[s7/64] / vt_AudioVoice[s7/64] maintains per-reason pause counts at +0x1864 (size +0x186c, total +0x1860), clears flag 0x800 when unpaused to 0, and queries fade-time property 0xe8ab99b9.",
+      "rvas": {
+        "retail_167": "0x004ABA70",
+        "steam_167": "0x004AC600",
         "ea_169": null,
         "origin_169": null
       }
@@ -183609,6 +184533,20 @@
       "rvas": {
         "retail_167": "0x004B0610",
         "steam_167": "0x004B1280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23765,
+      "name": "AudioSystem_HashString16",
+      "cpp_identifier": "AudioSystem_HashString16",
+      "kind": "function",
+      "signature": "void AudioSystem_HashString16(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared AudioSystem/Audio_AmbienceManager slot 68 wrapper calling Hash_FNV1_32String16(param_1, 0x811c9dc5, 1).",
+      "rvas": {
+        "retail_167": "0x004B0630",
+        "steam_167": "0x004B12A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -184076,6 +185014,20 @@
       }
     },
     {
+      "id": 23907,
+      "name": "AudioSystem_RemoveGroup",
+      "cpp_identifier": "AudioSystem_RemoveGroup",
+      "kind": "function",
+      "signature": "uint8_t AudioSystem_RemoveGroup(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared AudioSystem/Audio_AmbienceManager slot 84 that looks up a group in the Audio/Group map (in_ECX[0x138c]), invokes vtable+0x1a4 and group vtable+0x24, and erases it.",
+      "rvas": {
+        "retail_167": "0x004B55A0",
+        "steam_167": "0x004B63F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23933,
       "name": "eastl_RBTreeUInt32_InsertWithHint",
       "cpp_identifier": "eastl_RBTreeUInt32_InsertWithHint",
@@ -184132,6 +185084,20 @@
       }
     },
     {
+      "id": 23969,
+      "name": "AudioSystem_Unsubscribe",
+      "cpp_identifier": "AudioSystem_Unsubscribe",
+      "kind": "function",
+      "signature": "void AudioSystem_Unsubscribe(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared AudioSystem/Audio_AmbienceManager slot 133 that removes a subscriber from the Audio/Subscription map (+0x13398, paired with slot 132 'Audio/Subscription') and erases the entry when count at +0x1c reaches 0.",
+      "rvas": {
+        "retail_167": "0x004B9370",
+        "steam_167": "0x004BA5E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23972,
       "name": "Playlist_Alloc",
       "cpp_identifier": "Playlist_Alloc",
@@ -184141,6 +185107,20 @@
       "rvas": {
         "retail_167": "0x004B9A80",
         "steam_167": "0x004BACF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23974,
+      "name": "AudioSystem_CreateGroup",
+      "cpp_identifier": "AudioSystem_CreateGroup",
+      "kind": "function",
+      "signature": "uint8_t AudioSystem_CreateGroup(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared AudioSystem/Audio_AmbienceManager slot 77 that allocates a 0x1874-byte 'Audio/Group' via AudioGroup_Construct and inserts it into map in_ECX[0x138c] if absent.",
+      "rvas": {
+        "retail_167": "0x004B9C80",
+        "steam_167": "0x004BAEF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -184295,6 +185275,34 @@
       "rvas": {
         "retail_167": "0x004BCE90",
         "steam_167": "0x004BE390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24019,
+      "name": "AudioSystem_SetProperty",
+      "cpp_identifier": "AudioSystem_SetProperty",
+      "kind": "function",
+      "signature": "void AudioSystem_SetProperty(uint32_t param_1,float param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared AudioSystem/Audio_AmbienceManager slot 72 setting audio properties by uint ID hash (0x194f967c toggles byte +0x97; 0x435b383 maps speaker mode 0/1/2/3 to channel counts 1/2/4/6 at in_ECX[0x2c]).",
+      "rvas": {
+        "retail_167": "0x004BD530",
+        "steam_167": "0x004BEA30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24028,
+      "name": "AudioSystem_Shutdown",
+      "cpp_identifier": "AudioSystem_Shutdown",
+      "kind": "function",
+      "signature": "uint32_t AudioSystem_Shutdown(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_AudioSystem slot 31/145 shutting down audio subsystems via virtual +0x1f0/+0xf8/+0x94(1)/+0x208/+0x204, stopping active list nodes at +0x91c1*4 with 1e6f, and freeing buffer +0x08.",
+      "rvas": {
+        "retail_167": "0x004BDD50",
+        "steam_167": "0x004BF250",
         "ea_169": null,
         "origin_169": null
       }
@@ -190385,6 +191393,20 @@
       "rvas": {
         "retail_167": "0x00501810",
         "steam_167": "0x00502C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24722,
+      "name": "ArgScript_RibbonEffect_EndBlock",
+      "cpp_identifier": "ArgScript_RibbonEffect_EndBlock",
+      "kind": "function",
+      "signature": "void ArgScript_RibbonEffect_EndBlock(char param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 6/9 on vt_ArgScript_RibbonEffect and vt_ArgScript_FastRibbonEffect matching sibling EndBlock(22); allocates 0xe0 tagged Swarm, calls Swarm_EffectParser_RegisterEffect(type 0xe), and clears the buffer at +0x128.",
+      "rvas": {
+        "retail_167": "0x00501BC0",
+        "steam_167": "0x00502FE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -211558,6 +212580,20 @@
       }
     },
     {
+      "id": 28021,
+      "name": "SimExportCallbackHandler_Adj4_AddRef",
+      "cpp_identifier": "SimExportCallbackHandler_Adj4_AddRef",
+      "kind": "function",
+      "signature": "int SimExportCallbackHandler_Adj4_AddRef(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_SimExportCallbackHandler_Adj4 slot 1 performs an interlocked LOCK increment of the refcount at +0x04 and returns the incremented count (matching Release/AsInterface class hints).",
+      "rvas": {
+        "retail_167": "0x00AC24A0",
+        "steam_167": "0x005CD9A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28027,
       "name": "DownloadContent_ExtractKeyList",
       "cpp_identifier": "DownloadContent_ExtractKeyList",
@@ -213028,6 +214064,20 @@
       }
     },
     {
+      "id": 28410,
+      "name": "VideoRecordingService_Adj16_RegisterCommandHandler",
+      "cpp_identifier": "VideoRecordingService_Adj16_RegisterCommandHandler",
+      "kind": "function",
+      "signature": "void VideoRecordingService_Adj16_RegisterCommandHandler(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_VideoRecordingService_Adj16 slot 20/22 calling VideoRecording_RegisterCommandHandler and setting the registered flag at +0x8f0.",
+      "rvas": {
+        "retail_167": "0x005E0E30",
+        "steam_167": "0x005E27A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28412,
       "name": "VideoRecordingService_Create",
       "cpp_identifier": "VideoRecordingService_Create",
@@ -214218,6 +215268,20 @@
       }
     },
     {
+      "id": 28598,
+      "name": "BrowserViewNotification_CursorChanged",
+      "cpp_identifier": "BrowserViewNotification_CursorChanged",
+      "kind": "function",
+      "signature": "uint32_t BrowserViewNotification_CursorChanged(uint32_t *param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_BrowserViewNotification slot 1/32 mapping cursor enum param_1[1] (1..0x12) to platform cursor IDs 0x1002..0x100b and forwarding to view+0x04 virtual +0x70.",
+      "rvas": {
+        "retail_167": "0x005EAB10",
+        "steam_167": "0x005EC2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28604,
       "name": "BrowserWinView_Destruct",
       "cpp_identifier": "BrowserWinView_Destruct",
@@ -214633,6 +215697,20 @@
       "rvas": {
         "retail_167": "0x005EE510",
         "steam_167": "0x005EFC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28691,
+      "name": "TextWrapper_TextureInfoProxy_DeletingDtor",
+      "cpp_identifier": "TextWrapper_TextureInfoProxy_DeletingDtor",
+      "kind": "function",
+      "signature": "void TextWrapper_TextureInfoProxy_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Scalar deleting destructor restoring the vtable and calling Memory_FreeIfNonNull when (flags & 1) is set (vt_TextWrapper_TextureInfoProxy slot 0).",
+      "rvas": {
+        "retail_167": "0x005EFA50",
+        "steam_167": "0x005F0030",
         "ea_169": null,
         "origin_169": null
       }
@@ -215884,6 +216962,20 @@
       }
     },
     {
+      "id": 28980,
+      "name": "gSOAP_xsd_long_VectorDeletingDtor",
+      "cpp_identifier": "gSOAP_xsd_long_VectorDeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * gSOAP_xsd_long_VectorDeletingDtor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): MSVC vector deleting destructor with element stride 0x18 (6 dwords) restoring the base vtable and freeing via Memory_FreeIfNonNull (vt_gSOAP_xsd_long slot 7).",
+      "rvas": {
+        "retail_167": "0x005F9580",
+        "steam_167": "0x005FB440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28982,
       "name": "gSOAP_xsd_boolean_soap_serialize",
       "cpp_identifier": "gSOAP_xsd_boolean_soap_serialize",
@@ -216047,6 +217139,20 @@
       "rvas": {
         "retail_167": "0x005FE490",
         "steam_167": "0x005FFB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29115,
+      "name": "gSOAP_xsd_string_soap_default",
+      "cpp_identifier": "gSOAP_xsd_string_soap_default",
+      "kind": "function",
+      "signature": "void gSOAP_xsd_string_soap_default(uint32_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_gSOAP_xsd_string slot 1 implements gSOAP soap_default(struct soap*), assigning param_1 to +0x08 and zeroing fields +0x04 and +0x0c (matching gSOAP_xsd soap_default/soap_out hints).",
+      "rvas": {
+        "retail_167": "0x005F9340",
+        "steam_167": "0x005FFD80",
         "ea_169": null,
         "origin_169": null
       }
@@ -227252,6 +228358,20 @@
       }
     },
     {
+      "id": 30469,
+      "name": "DiagonalRoofType_GetGridElevation",
+      "cpp_identifier": "DiagonalRoofType_GetGridElevation",
+      "kind": "function",
+      "signature": "double DiagonalRoofType_GetGridElevation(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared diagonal roof slot [s10/30] across 8 Diagonal*RoofType vtables (sibling GetGridElevation(24)) that bounds-checks coordinates, indexes grid array this[0x12], and scales by 0.70710677 for 45-degree roofs.",
+      "rvas": {
+        "retail_167": "0x006452D0",
+        "steam_167": "0x00646B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30474,
       "name": "BaseRoofType_Construct",
       "cpp_identifier": "BaseRoofType_Construct",
@@ -227261,6 +228381,34 @@
       "rvas": {
         "retail_167": "0x00645700",
         "steam_167": "0x00646FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30486,
+      "name": "DiagonalRoofType_ContainsPoint",
+      "cpp_identifier": "DiagonalRoofType_ContainsPoint",
+      "kind": "function",
+      "signature": "void DiagonalRoofType_ContainsPoint(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared diagonal roof slot [s18/30] across 8 Diagonal*RoofType vtables (sibling ContainsPoint(24)) delegating to point-in-quad helper s3al_fn_30472 on the bounds at this+0xbc.",
+      "rvas": {
+        "retail_167": "0x00645D00",
+        "steam_167": "0x006475C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30489,
+      "name": "DiagonalRoofType_SampleGridElevation",
+      "cpp_identifier": "DiagonalRoofType_SampleGridElevation",
+      "kind": "function",
+      "signature": "double DiagonalRoofType_SampleGridElevation(float param_1,float param_2,float param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared diagonal roof slot [s12/30] across 8 Diagonal*RoofType vtables (sibling SampleGridElevation(24)) that tests bounds via s3al_fn_30472, rotates world XZ by _DAT_011837e4..f0, and samples vslot +0x28.",
+      "rvas": {
+        "retail_167": "0x00646160",
+        "steam_167": "0x00647A20",
         "ea_169": null,
         "origin_169": null
       }
@@ -227289,6 +228437,20 @@
       "rvas": {
         "retail_167": "0x00646970",
         "steam_167": "0x00648230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30497,
+      "name": "DiagonalRoofType_SetCorners",
+      "cpp_identifier": "DiagonalRoofType_SetCorners",
+      "kind": "function",
+      "signature": "void DiagonalRoofType_SetCorners(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 6/30 across six diagonal roof vtables matching sibling SetCorners(24); calls BaseRoofType_SetCorners and resizes the backing grid vector via eastl_VectorUInt32_Resize.",
+      "rvas": {
+        "retail_167": "0x006471F0",
+        "steam_167": "0x00648AB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -235330,6 +236492,20 @@
       }
     },
     {
+      "id": 32209,
+      "name": "FourWordGrid_DeletingDtor",
+      "cpp_identifier": "FourWordGrid_DeletingDtor",
+      "kind": "function",
+      "signature": "void FourWordGrid_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 0 scalar deleting destructor of vt_FourWordGrid freeing four internal buffers (in_ECX[0x12,0xe,10,4]), resetting vptr to 0x010631f8, and freeing this if (param_1 & 1).",
+      "rvas": {
+        "retail_167": "0x006A1AF0",
+        "steam_167": "0x006BD300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32216,
       "name": "j_LotMainEntrance_UpdateDisplayEffects",
       "cpp_identifier": "j_LotMainEntrance_UpdateDisplayEffects",
@@ -237565,6 +238741,20 @@
       "rvas": {
         "retail_167": "0x006D9E20",
         "steam_167": "0x006DAD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32578,
+      "name": "LotLightingManager_Adj4_GetRoofHeight",
+      "cpp_identifier": "LotLightingManager_Adj4_GetRoofHeight",
+      "kind": "function",
+      "signature": "double LotLightingManager_Adj4_GetRoofHeight(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_LotLightingManager_Adj4 slot 6/14 querying RoofRenderManager_GetMaxRoofHeight or RoofHeight_SampleWithFloorFallback and returning the height as float10.",
+      "rvas": {
+        "retail_167": "0x006DA4F0",
+        "steam_167": "0x006DB3F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -242745,6 +243935,20 @@
       "rvas": {
         "retail_167": "0x007317A0",
         "steam_167": "0x00732E50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33768,
+      "name": "InventoryStorage_Adj8_AddRef",
+      "cpp_identifier": "InventoryStorage_Adj8_AddRef",
+      "kind": "function",
+      "signature": "void InventoryStorage_Adj8_AddRef(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 0 of vt_InventoryStorage_Adj8 implementing an AddRef thunk that increments the refcount at this - 4.",
+      "rvas": {
+        "retail_167": "0x005B0240",
+        "steam_167": "0x00732E80",
         "ea_169": null,
         "origin_169": null
       }
@@ -249498,6 +250702,104 @@
       }
     },
     {
+      "id": 35176,
+      "name": "RoofPolygon_AddPositionIndices",
+      "cpp_identifier": "RoofPolygon_AddPositionIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddPositionIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Emits the three triangle position indices via ModelBuilder_AddPositionIndex using winding determined by field +0x0c (vt_RoofPolygon slot 0).",
+      "rvas": {
+        "retail_167": "0x007EFE40",
+        "steam_167": "0x007F12B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35177,
+      "name": "RoofPolygon_AddSecondaryTexCoordIndices",
+      "cpp_identifier": "RoofPolygon_AddSecondaryTexCoordIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddSecondaryTexCoordIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Emits three secondary UV indices on channel 1 via ModelBuilder_AddTexCoordIndex(1, ...) (vt_RoofPolygon slot 2).",
+      "rvas": {
+        "retail_167": "0x007EFEF0",
+        "steam_167": "0x007F1360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35178,
+      "name": "RoofPolygon_AddNegZTexCoordIndices",
+      "cpp_identifier": "RoofPolygon_AddNegZTexCoordIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddNegZTexCoordIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Emits channel 0 UV indices for the negative-Z branch invoked by vfunc +0x28 when normal.z < -0.1 (vt_RoofPolygon slot 10).",
+      "rvas": {
+        "retail_167": "0x007EFFA0",
+        "steam_167": "0x007F1410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35179,
+      "name": "RoofPolygon_AddPosZTexCoordIndices",
+      "cpp_identifier": "RoofPolygon_AddPosZTexCoordIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddPosZTexCoordIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Emits channel 0 UV indices for the positive-Z branch invoked by vfunc +0x2c when normal.z > 0.1 (vt_RoofPolygon slot 11).",
+      "rvas": {
+        "retail_167": "0x007F0000",
+        "steam_167": "0x007F1470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35180,
+      "name": "RoofPolygon_AddNegXTexCoordIndices",
+      "cpp_identifier": "RoofPolygon_AddNegXTexCoordIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddNegXTexCoordIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Emits channel 0 UV indices for the negative-X branch invoked by vfunc +0x20 when normal.x < -0.1 (vt_RoofPolygon slot 8).",
+      "rvas": {
+        "retail_167": "0x007F0050",
+        "steam_167": "0x007F14C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35181,
+      "name": "RoofPolygon_AddPosXTexCoordIndices",
+      "cpp_identifier": "RoofPolygon_AddPosXTexCoordIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddPosXTexCoordIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Emits channel 0 UV indices for the positive-X branch invoked by vfunc +0x24 when normal.x > 0.1 (vt_RoofPolygon slot 9).",
+      "rvas": {
+        "retail_167": "0x007F00A0",
+        "steam_167": "0x007F1510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35197,
+      "name": "RoofPolygon_AddTexCoordIndices",
+      "cpp_identifier": "RoofPolygon_AddTexCoordIndices",
+      "kind": "function",
+      "signature": "void RoofPolygon_AddTexCoordIndices(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Computes polygon normal via vfunc +0x0c and dispatches primary UV index emission (channel 0) to vfuncs +0x20/+0x24/+0x28/+0x2c based on horizontal normal components (vt_RoofPolygon slot 1).",
+      "rvas": {
+        "retail_167": "0x007F0810",
+        "steam_167": "0x007F1C80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35198,
       "name": "RoofPolygon_CountFlagBit0",
       "cpp_identifier": "RoofPolygon_CountFlagBit0",
@@ -249736,6 +251038,48 @@
       }
     },
     {
+      "id": 35283,
+      "name": "DiagonalTallGableRoofType_ComputeGridElevation",
+      "cpp_identifier": "DiagonalTallGableRoofType_ComputeGridElevation",
+      "kind": "function",
+      "signature": "void DiagonalTallGableRoofType_ComputeGridElevation(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared diagonal tall gable roof slot [s8/30] (sibling ComputeGridElevation(14)) that queries grid dimensions via vslots +0x10/+0x14 and populates the elevation grid honoring orientation byte +0x38.",
+      "rvas": {
+        "retail_167": "0x007F5310",
+        "steam_167": "0x007F50A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35284,
+      "name": "HalfHippedRoofType_MaskAtPosition",
+      "cpp_identifier": "HalfHippedRoofType_MaskAtPosition",
+      "kind": "function",
+      "signature": "int HalfHippedRoofType_MaskAtPosition(float param_1,float param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 15 of vt_HalfHippedRoofType; scales local coordinates relative to fields +0x5c/+0x60 and queries vtable+0x28/+0x40 and flag +0x38 to compute the roof mask per the RoofType slot 15 contract.",
+      "rvas": {
+        "retail_167": "0x007F4A50",
+        "steam_167": "0x007F53C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35293,
+      "name": "DiagonalPagodaMansardRoofType_SetCorners",
+      "cpp_identifier": "DiagonalPagodaMansardRoofType_SetCorners",
+      "kind": "function",
+      "signature": "void DiagonalPagodaMansardRoofType_SetCorners(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_DiagonalPagodaMansardRoofType[s6/30] matches roof hierarchy sibling SetCorners(6); calls base s3al_fn_30497(param_1, param_2), updates orientation flag at +0x38 from +0xe0 <= +0xdc, and invokes s3al_fn_35291.",
+      "rvas": {
+        "retail_167": "0x007F4500",
+        "steam_167": "0x007F6000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35294,
       "name": "ShedRoofType_ComputeGridElevation",
       "cpp_identifier": "ShedRoofType_ComputeGridElevation",
@@ -249759,6 +251103,20 @@
       "rvas": {
         "retail_167": "0x007F4620",
         "steam_167": "0x007F6360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35297,
+      "name": "DiagonalShedRoofType_MaskAtPosition",
+      "cpp_identifier": "DiagonalShedRoofType_MaskAtPosition",
+      "kind": "function",
+      "signature": "uint32_t DiagonalShedRoofType_MaskAtPosition(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 15 shared by vt_DiagonalShedRoofType and derived vt_DiagonalShedPagodaRoofType; transforms coordinates via s3al_fn_30471 and invokes vtable+0x28/+0x40/+0x10/+0x14 to compute the roof mask per the RoofType slot 15 contract.",
+      "rvas": {
+        "retail_167": "0x007F48D0",
+        "steam_167": "0x007F63D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -249801,6 +251159,20 @@
       "rvas": {
         "retail_167": "0x007F4F40",
         "steam_167": "0x007F6970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35305,
+      "name": "DiagonalGableRoofType_GetNormal",
+      "cpp_identifier": "DiagonalGableRoofType_GetNormal",
+      "kind": "function",
+      "signature": "uint32_t DiagonalGableRoofType_GetNormal(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared diagonal gable roof slot [s17/30] (sibling GetNormal(20)) returning (0, 1.0, 0) if vslot +0x3c is nonzero or computing the slope normal from roof corner fields at +0x7c..+0x98.",
+      "rvas": {
+        "retail_167": "0x007F5710",
+        "steam_167": "0x007F6B80",
         "ea_169": null,
         "origin_169": null
       }
@@ -249857,6 +251229,34 @@
       "rvas": {
         "retail_167": "0x007F8180",
         "steam_167": "0x007F9650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35329,
+      "name": "MansardRoofType_GetNormal",
+      "cpp_identifier": "MansardRoofType_GetNormal",
+      "kind": "function",
+      "signature": "bool MansardRoofType_GetNormal(float param_1,float param_2,float *param_3,float param_4)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared base slot of vt_MansardRoofType[s17/30] and vt_PagodaMansardRoofType[s17/30] matching roof hierarchy sibling GetNormal(10) with bool(float, float, float* outNormal, float) signature.",
+      "rvas": {
+        "retail_167": "0x007F8230",
+        "steam_167": "0x007F9700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35333,
+      "name": "DiagonalPagodaMansardRoofType_GetNormal",
+      "cpp_identifier": "DiagonalPagodaMansardRoofType_GetNormal",
+      "kind": "function",
+      "signature": "bool DiagonalPagodaMansardRoofType_GetNormal(uint32_t param_1,uint32_t param_2,float *param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_DiagonalPagodaMansardRoofType[s17/30] matches roof hierarchy sibling GetNormal(5) with bool(param_1, param_2, float* outNormal) signature.",
+      "rvas": {
+        "retail_167": "0x007F8CC0",
+        "steam_167": "0x007FA190",
         "ea_169": null,
         "origin_169": null
       }
@@ -250016,6 +251416,20 @@
       }
     },
     {
+      "id": 35362,
+      "name": "DiagonalPagodaMansardRoofType_ScalarDeletingDestructor",
+      "cpp_identifier": "DiagonalPagodaMansardRoofType_ScalarDeletingDestructor",
+      "kind": "function",
+      "signature": "void DiagonalPagodaMansardRoofType_ScalarDeletingDestructor(uint8_t param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Slot 0/30 on vt_DiagonalPagodaMansardRoofType matching sibling ScalarDeletingDestructor(1); releases field +0x12 and frees this when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x007FA940",
+        "steam_167": "0x007FBB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35363,
       "name": "ShedRoofType_DeletingDtor",
       "cpp_identifier": "ShedRoofType_DeletingDtor",
@@ -250137,6 +251551,20 @@
       "rvas": {
         "retail_167": "0x00801410",
         "steam_167": "0x00802700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35401,
+      "name": "ShedPagodaRoofType_ComputeGridElevation",
+      "cpp_identifier": "ShedPagodaRoofType_ComputeGridElevation",
+      "kind": "function",
+      "signature": "void ShedPagodaRoofType_ComputeGridElevation(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot 8/30 on vt_ShedPagodaRoofType and vt_DiagonalShedPagodaRoofType matching sibling ComputeGridElevation(14); references ComputeGridElevation/curveHeights and calls PiecewiseLinearCurve_Evaluate.",
+      "rvas": {
+        "retail_167": "0x00800A40",
+        "steam_167": "0x00802920",
         "ea_169": null,
         "origin_169": null
       }
@@ -251565,6 +252993,34 @@
       "rvas": {
         "retail_167": "0x0080FC80",
         "steam_167": "0x008112A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35655,
+      "name": "SceneObjectSky_SetSceneOwner",
+      "cpp_identifier": "SceneObjectSky_SetSceneOwner",
+      "kind": "function",
+      "signature": "void SceneObjectSky_SetSceneOwner(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive slot 7/32 on vt_SceneObjectSky matching sibling SetSceneOwner(12); wraps SceneObject_SetSceneOwner with updates to fields +0x214 and +0x9e4.",
+      "rvas": {
+        "retail_167": "0x0080FDA0",
+        "steam_167": "0x008113C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35658,
+      "name": "SceneObjectSky_AsInterface",
+      "cpp_identifier": "SceneObjectSky_AsInterface",
+      "kind": "function",
+      "signature": "void SceneObjectSky_AsInterface(int param_1)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive slot 3/32 on vt_SceneObjectSky matching sibling AsInterface(7); checks interface ID 0x7a6835c5.",
+      "rvas": {
+        "retail_167": "0x0080FEE0",
+        "steam_167": "0x00811500",
         "ea_169": null,
         "origin_169": null
       }
@@ -254897,6 +256353,20 @@
       "rvas": {
         "retail_167": "0x008467E0",
         "steam_167": "0x00847BD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36462,
+      "name": "WallSimplifiedData_BuildMesh",
+      "cpp_identifier": "WallSimplifiedData_BuildMesh",
+      "kind": "function",
+      "signature": "uint32_t WallSimplifiedData_BuildMesh(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Exclusive vt_WallSimplifiedData slot 6/7 iterating 0xe0-byte segments in +0x20..+0x24 and emitting geometry through ModelBuilder_SetNormal3fW/AddPosition/SetTexCoord4f/AddNormalTriangle.",
+      "rvas": {
+        "retail_167": "0x00846830",
+        "steam_167": "0x00847C20",
         "ea_169": null,
         "origin_169": null
       }
@@ -263652,6 +265122,20 @@
       }
     },
     {
+      "id": 38384,
+      "name": "UserTool_DispatchObjectLocation",
+      "cpp_identifier": "UserTool_DispatchObjectLocation",
+      "kind": "function",
+      "signature": "void UserTool_DispatchObjectLocation(int param_1,uint32_t param_2)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Converts an object TransformComponent world position to portal-local XZ/level coordinates via Lot_WorldPositionToPortalLocalXZLevel and forwards it to vfunc +0x54 (shared UserTool slot 20).",
+      "rvas": {
+        "retail_167": "0x008D3050",
+        "steam_167": "0x008D30A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38389,
       "name": "UserTool_GetDistanceToCamera",
       "cpp_identifier": "UserTool_GetDistanceToCamera",
@@ -266816,6 +268300,20 @@
       }
     },
     {
+      "id": 38850,
+      "name": "ObjectTool_UpdateFromCursorPosition",
+      "cpp_identifier": "ObjectTool_UpdateFromCursorPosition",
+      "kind": "function",
+      "signature": "void ObjectTool_UpdateFromCursorPosition(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Queries UTFWin_GetWindowManager for the current cursor coordinates via vfunc +0x48, floors them to ints, and dispatches them to vfunc +0x14 (shared vt_ObjectTool/vt_UserToolFireplace slot 8).",
+      "rvas": {
+        "retail_167": "0x008FA4D0",
+        "steam_167": "0x008FA580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38852,
       "name": "ObjectTool_DirectionToRawYaw",
       "cpp_identifier": "ObjectTool_DirectionToRawYaw",
@@ -267161,6 +268659,20 @@
       "rvas": {
         "retail_167": "0x008FEAB0",
         "steam_167": "0x008FEBB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38941,
+      "name": "ObjectTool_ValidatePlacement",
+      "cpp_identifier": "ObjectTool_ValidatePlacement",
+      "kind": "function",
+      "signature": "void ObjectTool_ValidatePlacement(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Validates the held object placement via ObjectLocation_CopyXZLevel and vfunc +0x7c, reporting invalidity through HandTool_ReportPlacementValidity(0, 1) on failure (shared vt_ObjectTool/vt_UserToolFireplace slot 27).",
+      "rvas": {
+        "retail_167": "0x008FEC80",
+        "steam_167": "0x008FED80",
         "ea_169": null,
         "origin_169": null
       }
@@ -268986,6 +270498,20 @@
       }
     },
     {
+      "id": 39202,
+      "name": "ToolUndoable_ResetCapturedState",
+      "cpp_identifier": "ToolUndoable_ResetCapturedState",
+      "kind": "function",
+      "signature": "void ToolUndoable_ResetCapturedState(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Shared slot [s19/20] on vt_ToolUndoable and vt_PaintUndoable matching dominant sibling ResetCapturedState(38), forwarding via indirect jump to vslot +0x44.",
+      "rvas": {
+        "retail_167": "0x00770570",
+        "steam_167": "0x0091AA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39203,
       "name": "ToolUndoable_ApplyCharge",
       "cpp_identifier": "ToolUndoable_ApplyCharge",
@@ -269028,6 +270554,20 @@
       }
     },
     {
+      "id": 39223,
+      "name": "ToolUndoable_Close",
+      "cpp_identifier": "ToolUndoable_Close",
+      "kind": "function",
+      "signature": "int ToolUndoable_Close(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): ToolUndoable hierarchy slot 6/20 (23 derived vtables) with sibling Close transitions state at +0x10 through vcall +0x40/+0x44 and refunds cost via ToolWorld_ApplyFractionalCharge.",
+      "rvas": {
+        "retail_167": "0x0091AE60",
+        "steam_167": "0x0091AFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39224,
       "name": "ToolUndoable_Initialize",
       "cpp_identifier": "ToolUndoable_Initialize",
@@ -269065,6 +270605,20 @@
       "rvas": {
         "retail_167": "0x0091B0C0",
         "steam_167": "0x0091B250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39228,
+      "name": "ToolUndoable_Release",
+      "cpp_identifier": "ToolUndoable_Release",
+      "kind": "function",
+      "signature": "void ToolUndoable_Release(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_ToolUndoable[s2/20] (shared by 13 undoable vtables) with sibling Release sets state at +0x10 to 5, releases vector elements via vcall +8, and calls FootprintRefVec_ReleaseRange.",
+      "rvas": {
+        "retail_167": "0x0091B0E0",
+        "steam_167": "0x0091B270",
         "ea_169": null,
         "origin_169": null
       }
@@ -269303,6 +270857,20 @@
       "rvas": {
         "retail_167": "0x0091D120",
         "steam_167": "0x0091D2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39284,
+      "name": "UserToolUndoableDeckFoundation_UndoRedo",
+      "cpp_identifier": "UserToolUndoableDeckFoundation_UndoRedo",
+      "kind": "function",
+      "signature": "uint32_t UserToolUndoableDeckFoundation_UndoRedo(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_UserToolUndoableDeckFoundation[s17/20, s18/20, s19/20] with sibling UndoRedo/Undo/Redo calls UserToolUndoableDeckFoundation_ApplyAndSwapState and returns 0.",
+      "rvas": {
+        "retail_167": "0x0091D290",
+        "steam_167": "0x0091D420",
         "ea_169": null,
         "origin_169": null
       }
@@ -305652,6 +307220,20 @@
       }
     },
     {
+      "id": 46092,
+      "name": "DetailedLotMonitor_Adj12_AddRef",
+      "cpp_identifier": "DetailedLotMonitor_Adj12_AddRef",
+      "kind": "function",
+      "signature": "int DetailedLotMonitor_Adj12_AddRef(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): Thread-safe AddRef adjustor thunk at vt_DetailedLotMonitor_Adj12[s2/4]; atomically increments the primary refcount at this-8 (object+4) and returns the new value.",
+      "rvas": {
+        "retail_167": "0x0038EC80",
+        "steam_167": "0x00AC2480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46094,
       "name": "DirectTargetOf_GameUtils_GameUtils_SetDebugOption",
       "cpp_identifier": "DirectTargetOf_GameUtils_GameUtils_SetDebugOption",
@@ -314831,6 +316413,20 @@
       "rvas": {
         "retail_167": "0x00B21BD0",
         "steam_167": "0x00B207F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47402,
+      "name": "AudioEncoder_Pcm_GetBitRate",
+      "cpp_identifier": "AudioEncoder_Pcm_GetBitRate",
+      "kind": "function",
+      "signature": "int AudioEncoder_Pcm_GetBitRate(void)",
+      "comment": "Round 72 (deep & re-awakened VT slots): vt_AudioEncoder_Pcm[s13/27] computes vcall(+0x3c) * this[6] * this[5] (channels/bits/sample rate product), matching AudioEncoder GetBitRate.",
+      "rvas": {
+        "retail_167": "0x00B22000",
+        "steam_167": "0x00B20C30",
         "ea_169": null,
         "origin_169": null
       }
