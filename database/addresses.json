@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 73,
+  "db_revision": 74,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -82338,6 +82338,90 @@
       }
     },
     {
+      "id": 7605,
+      "name": "UInt128_Subtract",
+      "cpp_identifier": "UInt128_Subtract",
+      "kind": "function",
+      "signature": "void UInt128_Subtract(uint32_t *param_1,uint32_t *param_2,int *param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Performs 128-bit four-limb subtraction with borrow propagation; called by UInt128_DivMod and UInt128_SignedDivMod.",
+      "rvas": {
+        "retail_167": "0x00100540",
+        "steam_167": "0x00100330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7609,
+      "name": "UInt128_GetBit",
+      "cpp_identifier": "UInt128_GetBit",
+      "kind": "function",
+      "signature": "bool UInt128_GetBit(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Tests whether bit param_1 (0..127) is set across the four 32-bit limbs of this; called by UInt128_DivMod and UInt128_SignedDivMod.",
+      "rvas": {
+        "retail_167": "0x00100930",
+        "steam_167": "0x00100720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7610,
+      "name": "UInt128_SetBit",
+      "cpp_identifier": "UInt128_SetBit",
+      "kind": "function",
+      "signature": "void UInt128_SetBit(int param_1,int param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Sets or clears bit index 0..127 of a 128-bit integer (uint[4]); called by UInt128_DivMod and UInt128_SignedDivMod.",
+      "rvas": {
+        "retail_167": "0x001009B0",
+        "steam_167": "0x001007A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7612,
+      "name": "UInt128_SetQWord",
+      "cpp_identifier": "UInt128_SetQWord",
+      "kind": "function",
+      "signature": "void UInt128_SetQWord(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Sets the low (index 0) or high (index 1) 64-bit half of a 128-bit integer; called by StreamContext_ReadUInt128.",
+      "rvas": {
+        "retail_167": "0x00100A90",
+        "steam_167": "0x00100880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7613,
+      "name": "UInt128_IsZero",
+      "cpp_identifier": "UInt128_IsZero",
+      "kind": "function",
+      "signature": "uint32_t UInt128_IsZero(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Returns 1 if all four dwords of a 128-bit integer are zero; called by UInt128_DivMod, UInt128_SignedDivMod, and DownloadContent_GetDvdCipherKey.",
+      "rvas": {
+        "retail_167": "0x00100AC0",
+        "steam_167": "0x001008B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7614,
+      "name": "UInt128_Negate",
+      "cpp_identifier": "UInt128_Negate",
+      "kind": "function",
+      "signature": "void UInt128_Negate(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Computes the two's complement negation of a 128-bit integer via bitwise NOT and carry-propagated +1; called by UInt128_ParseString, UInt128_ParseStringW, UInt128_ConstructFromInt32, and UInt128_SignedDivMod.",
+      "rvas": {
+        "retail_167": "0x00100AE0",
+        "steam_167": "0x001008D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7619,
       "name": "UInt128_ConstructFromInt32",
       "cpp_identifier": "UInt128_ConstructFromInt32",
@@ -84041,6 +84125,20 @@
       "rvas": {
         "retail_167": "0x00105DA0",
         "steam_167": "0x00105B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7813,
+      "name": "UiRect_Intersect",
+      "cpp_identifier": "UiRect_Intersect",
+      "kind": "function",
+      "signature": "uint32_t UiRect_Intersect(float *param_1,float *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Computes the intersection of two float rects (left,top,right,bottom) returning 1 on overlap and 0 otherwise; adjacent to 0x00105DA0:UiRect_ContainsPointHalfOpen and called by UTFWin_DrawImageClipped and UiImageDrawable_DrawClipped.",
+      "rvas": {
+        "retail_167": "0x00105DE0",
+        "steam_167": "0x00105BD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -89249,6 +89347,20 @@
       "rvas": {
         "retail_167": "0x00127010",
         "steam_167": "0x00126AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8604,
+      "name": "UiGrid_GetMinInnerKey",
+      "cpp_identifier": "UiGrid_GetMinInnerKey",
+      "kind": "function",
+      "signature": "int UiGrid_GetMinInnerKey(uint32_t *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Iterates an EASTL RB-tree using EASTL_RBTreeIncrement to return the minimum inner value and output its key; called by UiGrid_Adj592_GetDataBounds and paired with nearby UiGrid_GetMaxInnerKey.",
+      "rvas": {
+        "retail_167": "0x001272C0",
+        "steam_167": "0x00126D80",
         "ea_169": null,
         "origin_169": null
       }
@@ -95638,6 +95750,20 @@
       }
     },
     {
+      "id": 9425,
+      "name": "TreeNode_UpdateVisibleCount",
+      "cpp_identifier": "TreeNode_UpdateVisibleCount",
+      "kind": "function",
+      "signature": "void TreeNode_UpdateVisibleCount(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Walks parent links (+0x18) resetting count (+0x24) to 1 and summing intrusive children when flag (+0x28 & 2) is set; called by TreeNode_SetFlags and WinTreeView_Destruct.",
+      "rvas": {
+        "retail_167": "0x001473D0",
+        "steam_167": "0x001470A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9430,
       "name": "WinTreeView_OnUpdate",
       "cpp_identifier": "WinTreeView_OnUpdate",
@@ -101308,6 +101434,20 @@
       }
     },
     {
+      "id": 10371,
+      "name": "Skeleton_DestroyJointRange",
+      "cpp_identifier": "Skeleton_DestroyJointRange",
+      "kind": "function",
+      "signature": "void Skeleton_DestroyJointRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Destroys a [param_1,param_2) range of 0x70-byte skeleton joints by freeing each embedded string at +0x40 via Memory_FreeIfNonNull; called by Animation_Skeleton_Destruct and Skeleton_JointVector_Erase.",
+      "rvas": {
+        "retail_167": "0x00175E20",
+        "steam_167": "0x00175CA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10376,
       "name": "Skeleton_RebuildBoneHashTable",
       "cpp_identifier": "Skeleton_RebuildBoneHashTable",
@@ -102059,6 +102199,20 @@
       "rvas": {
         "retail_167": "0x0017BF40",
         "steam_167": "0x0017BC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10529,
+      "name": "Skeleton_JointIndexCollectionVector_CopyRange",
+      "cpp_identifier": "Skeleton_JointIndexCollectionVector_CopyRange",
+      "kind": "function",
+      "signature": "int Skeleton_JointIndexCollectionVector_CopyRange(int param_1,int param_2,int param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Copies a range of 0x4c-byte joint-index records forward calling DwordVector_CopyAssign_5D3680 per element; called by Skeleton_JointIndexCollectionVector_Erase.",
+      "rvas": {
+        "retail_167": "0x0017C0C0",
+        "steam_167": "0x0017BD90",
         "ea_169": null,
         "origin_169": null
       }
@@ -104290,6 +104444,20 @@
       }
     },
     {
+      "id": 10877,
+      "name": "Config_LoadIniEntryCallback",
+      "cpp_identifier": "Config_LoadIniEntryCallback",
+      "kind": "function",
+      "signature": "uint32_t Config_LoadIniEntryCallback(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback passed to Config_LoadIniSectionCallback that calls ConfigRegistry_SetValue and increments the loaded entry counter at param_3+0xc on success.",
+      "rvas": {
+        "retail_167": "0x0018DA30",
+        "steam_167": "0x0018D7D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10878,
       "name": "Config_InitGroupMapAndSavePath",
       "cpp_identifier": "Config_InitGroupMapAndSavePath",
@@ -106371,6 +106539,20 @@
       "rvas": {
         "retail_167": "0x0019BA40",
         "steam_167": "0x0019B030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11141,
+      "name": "LocalizedStringService_RemoveStringTableByKey",
+      "cpp_identifier": "LocalizedStringService_RemoveStringTableByKey",
+      "kind": "function",
+      "signature": "void LocalizedStringService_RemoveStringTableByKey(int *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Sandwiched between LocalizedStringService_DeletingDtor and LocStrSvc_Create; removes and releases the entry matching a 16-byte resource key from the list at this+0x48, called by DownloadContent_ContentManager_LoadPackageStringTables.",
+      "rvas": {
+        "retail_167": "0x0019BA60",
+        "steam_167": "0x0019B050",
         "ea_169": null,
         "origin_169": null
       }
@@ -109955,6 +110137,20 @@
       "rvas": {
         "retail_167": "0x001B9050",
         "steam_167": "0x001B8790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11661,
+      "name": "ComplateDetailsHash_Clear",
+      "cpp_identifier": "ComplateDetailsHash_Clear",
+      "kind": "function",
+      "signature": "void ComplateDetailsHash_Clear(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Calls ComplateDetailsHash_FreeBuckets and zeroes the entry count _DAT_011569cc; called by SimService_Clear.",
+      "rvas": {
+        "retail_167": "0x001B9130",
+        "steam_167": "0x001B8870",
         "ea_169": null,
         "origin_169": null
       }
@@ -116918,6 +117114,20 @@
       }
     },
     {
+      "id": 12998,
+      "name": "CompositorProperties_IsDefaultValue",
+      "cpp_identifier": "CompositorProperties_IsDefaultValue",
+      "kind": "function",
+      "signature": "bool CompositorProperties_IsDefaultValue(uint32_t param_1,int *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Checks whether a property hash and value match the property's default value (0, 0xff, 0x100, or 0.0f); called by CompositorProperties_SetUInt32.",
+      "rvas": {
+        "retail_167": "0x001FEDC0",
+        "steam_167": "0x001FE840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13009,
       "name": "CAS_PooledStrMap_GrowPool",
       "cpp_identifier": "CAS_PooledStrMap_GrowPool",
@@ -116988,6 +117198,20 @@
       }
     },
     {
+      "id": 13020,
+      "name": "SavedModelSharedSteps_ComputeCRC24",
+      "cpp_identifier": "SavedModelSharedSteps_ComputeCRC24",
+      "kind": "function",
+      "signature": "uint32_t SavedModelSharedSteps_ComputeCRC24(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Computes a 24-bit CRC over a dword vector using Hash_CRC24 seeded with 0xb704ce (mapping 0xffffff to 1); called by SavedModelSharedSteps_Intern.",
+      "rvas": {
+        "retail_167": "0x001FFBE0",
+        "steam_167": "0x001FF660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13021,
       "name": "CASBlitOp_Create",
       "cpp_identifier": "CASBlitOp_Create",
@@ -117011,6 +117235,20 @@
       "rvas": {
         "retail_167": "0x00200400",
         "steam_167": "0x001FFE30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13032,
+      "name": "SavedModelSharedSteps_Equals",
+      "cpp_identifier": "SavedModelSharedSteps_Equals",
+      "kind": "function",
+      "signature": "uint32_t SavedModelSharedSteps_Equals(uint32_t *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Compares two dword vectors for length match, matching upper 24 bits, and equivalent low-byte table entries in _DAT_01158ed4; called by SavedModelSharedSteps_Intern.",
+      "rvas": {
+        "retail_167": "0x00200560",
+        "steam_167": "0x001FFF90",
         "ea_169": null,
         "origin_169": null
       }
@@ -118103,6 +118341,20 @@
       "rvas": {
         "retail_167": "0x0020A340",
         "steam_167": "0x00209CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13210,
+      "name": "UserPresetListResource_PresetVector_CopyRange",
+      "cpp_identifier": "UserPresetListResource_PresetVector_CopyRange",
+      "kind": "function",
+      "signature": "uint32_t * UserPresetListResource_PresetVector_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Copies a range of 0x1c-byte preset records calling eastl_string16_AssignRange per element; called by UserPresetListResource_PresetVector_EraseElement and UserPresetListResource_PresetVector_Erase.",
+      "rvas": {
+        "retail_167": "0x0020A700",
+        "steam_167": "0x0020A0B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -119760,6 +120012,20 @@
       }
     },
     {
+      "id": 13409,
+      "name": "Adapter_DisplayModes_Partition",
+      "cpp_identifier": "Adapter_DisplayModes_Partition",
+      "kind": "function",
+      "signature": "void Adapter_DisplayModes_Partition(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 16-byte display mode records comparing dword 0 then packed (dword 1 << 16 | dword 2); called by Adapter_SortDisplayModes_IntroSortLoop.",
+      "rvas": {
+        "retail_167": "0x002133B0",
+        "steam_167": "0x00212BE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13411,
       "name": "DeviceCaps_GetMonitorAspectRatio",
       "cpp_identifier": "DeviceCaps_GetMonitorAspectRatio",
@@ -119839,6 +120105,132 @@
       "rvas": {
         "retail_167": "0x002146E0",
         "steam_167": "0x00213F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13437,
+      "name": "Texture_FillSurface8",
+      "cpp_identifier": "Texture_FillSurface8",
+      "kind": "function",
+      "signature": "void Texture_FillSurface8(int param_1,int param_2,uint8_t param_3,int param_4,int param_5)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Fills a pitched surface row-by-row with a 1-byte value via j_memset; called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x002160E0",
+        "steam_167": "0x00215910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13438,
+      "name": "Texture_FillSurface16",
+      "cpp_identifier": "Texture_FillSurface16",
+      "kind": "function",
+      "signature": "void Texture_FillSurface16(uint32_t *param_1,int param_2,uint16_t param_3,uint32_t param_4,int param_5)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Fills a pitched surface row-by-row with a replicated 16-bit pixel value; called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x00216120",
+        "steam_167": "0x00215950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13439,
+      "name": "Texture_FillSurface32",
+      "cpp_identifier": "Texture_FillSurface32",
+      "kind": "function",
+      "signature": "void Texture_FillSurface32(uint32_t *param_1,int param_2,uint32_t param_3,int param_4,int param_5)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Fills a pitched surface row-by-row with a 32-bit pixel value; called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x00216170",
+        "steam_167": "0x002159A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13440,
+      "name": "Texture_FillSurface64",
+      "cpp_identifier": "Texture_FillSurface64",
+      "kind": "function",
+      "signature": "void Texture_FillSurface64(uint32_t *param_1,int param_2,uint32_t *param_3,int param_4,int param_5)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Fills a pitched block surface row-by-row with an 8-byte (64-bit) block passed via width+3>>2 and height+3>>2; called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x002161B0",
+        "steam_167": "0x002159E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13441,
+      "name": "Texture_FillSurface128",
+      "cpp_identifier": "Texture_FillSurface128",
+      "kind": "function",
+      "signature": "void Texture_FillSurface128(uint32_t *param_1,int param_2,uint32_t *param_3,int param_4,int param_5)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Fills a pitched block surface row-by-row with a 16-byte (128-bit) block passed via width+3>>2 and height+3>>2; called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x00216200",
+        "steam_167": "0x00215A30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13442,
+      "name": "PixelFormat_ARGB8888ToRGB565",
+      "cpp_identifier": "PixelFormat_ARGB8888ToRGB565",
+      "kind": "function",
+      "signature": "int PixelFormat_ARGB8888ToRGB565(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Packs a 32-bit ARGB8888 color into 16-bit RGB565 via bit shifts and masks (0xf800, 0x7e0, 0x1f); called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x00216260",
+        "steam_167": "0x00215A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13443,
+      "name": "PixelFormat_ARGB8888ToARGB1555",
+      "cpp_identifier": "PixelFormat_ARGB8888ToARGB1555",
+      "kind": "function",
+      "signature": "int PixelFormat_ARGB8888ToARGB1555(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Packs a 32-bit ARGB8888 color into 16-bit ARGB1555 via bit shifts and masks (0x8000, 0x7c00, 0x3e0, 0x1f); called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x00216290",
+        "steam_167": "0x00215AC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13444,
+      "name": "PixelFormat_ARGB8888ToARGB4444",
+      "cpp_identifier": "PixelFormat_ARGB8888ToARGB4444",
+      "kind": "function",
+      "signature": "int PixelFormat_ARGB8888ToARGB4444(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Packs a 32-bit ARGB8888 color into 16-bit ARGB4444 via bit shifts and masks (0xf000, 0xf00, 0xf0, 0xf); called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x002162D0",
+        "steam_167": "0x00215B00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13445,
+      "name": "PixelFormat_ARGB8888ToA8L8",
+      "cpp_identifier": "PixelFormat_ARGB8888ToA8L8",
+      "kind": "function",
+      "signature": "int PixelFormat_ARGB8888ToA8L8(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Converts a 32-bit ARGB8888 color into 16-bit A8L8 using luminance weights (0x4d R, 0x97 G, 0x1c B) plus rounded shift and alpha in bits 15..8; called by Texture_FillSurfaceSolidColor.",
+      "rvas": {
+        "retail_167": "0x00216310",
+        "steam_167": "0x00215B40",
         "ea_169": null,
         "origin_169": null
       }
@@ -121253,6 +121645,34 @@
       "rvas": {
         "retail_167": "0x00225080",
         "steam_167": "0x00224880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13747,
+      "name": "AStarOpen_InsertSorted",
+      "cpp_identifier": "AStarOpen_InsertSorted",
+      "kind": "function",
+      "signature": "void AStarOpen_InsertSorted(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Inserts a node into the doubly linked open list (+0xc prev, +0x10 next) sorted ascending by the float score at +0x8; called by AStarOpen_UpdateNode and LotPortalSearch.",
+      "rvas": {
+        "retail_167": "0x00225150",
+        "steam_167": "0x00224900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13748,
+      "name": "AStarOpen_ReorderNode",
+      "cpp_identifier": "AStarOpen_ReorderNode",
+      "kind": "function",
+      "signature": "void AStarOpen_ReorderNode(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Repositions an open-list node forward along the intrusive doubly-linked list sorted by float score at offset +8; called by AStarOpen_UpdateNode.",
+      "rvas": {
+        "retail_167": "0x002251E0",
+        "steam_167": "0x00224990",
         "ea_169": null,
         "origin_169": null
       }
@@ -123050,6 +123470,20 @@
       }
     },
     {
+      "id": 14206,
+      "name": "GoalOrder_Partition",
+      "cpp_identifier": "GoalOrder_Partition",
+      "kind": "function",
+      "signature": "uint32_t *GoalOrder_Partition(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,void *param_4)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 8-byte elements using function pointer comparator param_4; called by GoalOrder_IntroSortLoop.",
+      "rvas": {
+        "retail_167": "0x002530C0",
+        "steam_167": "0x00252780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14208,
       "name": "ClosestWaypoints_Partition",
       "cpp_identifier": "ClosestWaypoints_Partition",
@@ -123521,6 +123955,34 @@
       "rvas": {
         "retail_167": "0x00267850",
         "steam_167": "0x002675B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14320,
+      "name": "LotQuadTree_LeafPool_Alloc",
+      "cpp_identifier": "LotQuadTree_LeafPool_Alloc",
+      "kind": "function",
+      "signature": "int * LotQuadTree_LeafPool_Alloc(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Pops a leaf node slot from the fixed-allocator freelist at _DAT_011d042c+0x10, growing via PPMalloc_FixedAllocator_AddCore; called by LotQuadTree_CreateLeaf.",
+      "rvas": {
+        "retail_167": "0x00267BC0",
+        "steam_167": "0x00267920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14322,
+      "name": "LotQuadTree_NodePool_Alloc",
+      "cpp_identifier": "LotQuadTree_NodePool_Alloc",
+      "kind": "function",
+      "signature": "int * LotQuadTree_NodePool_Alloc(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Pops an internal node slot from the fixed-allocator freelist at _DAT_011d0430+0x10, growing via PPMalloc_FixedAllocator_AddCore; called by LotQuadTree_AllocNode.",
+      "rvas": {
+        "retail_167": "0x00267C30",
+        "steam_167": "0x00267990",
         "ea_169": null,
         "origin_169": null
       }
@@ -126816,6 +127278,20 @@
       }
     },
     {
+      "id": 15060,
+      "name": "LightingRoom_ComputeWallBounds",
+      "cpp_identifier": "LightingRoom_ComputeWallBounds",
+      "kind": "function",
+      "signature": "void LightingRoom_ComputeWallBounds(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Scans wall pointers in this+0xb0..this+0xb4 to compute min/max X (+0x40) and Y (+0x44) bounds into this+0x1c..0x28; called by LightingRoom_ResetAndCollectWalls.",
+      "rvas": {
+        "retail_167": "0x0029F2E0",
+        "steam_167": "0x0029F0D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15063,
       "name": "LightSource_AccumulateFourLobeColor",
       "cpp_identifier": "LightSource_AccumulateFourLobeColor",
@@ -127810,6 +128286,20 @@
       }
     },
     {
+      "id": 15459,
+      "name": "Renderer_LightObjectMap_FreeBuckets",
+      "cpp_identifier": "Renderer_LightObjectMap_FreeBuckets",
+      "kind": "function",
+      "signature": "void Renderer_LightObjectMap_FreeBuckets(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Walks hash bucket chains (next at +0xb0), releases vector entries at +0x50 and +0x20 via vslot +8, frees nodes, and zeroes buckets; called by Renderer_LightObjectMap_Destruct.",
+      "rvas": {
+        "retail_167": "0x002B1510",
+        "steam_167": "0x002B1390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15462,
       "name": "Renderer_LightObjectMap_RemoveEntry",
       "cpp_identifier": "Renderer_LightObjectMap_RemoveEntry",
@@ -128328,6 +128818,20 @@
       }
     },
     {
+      "id": 15592,
+      "name": "SceneModel_SetLodFade",
+      "cpp_identifier": "SceneModel_SetLodFade",
+      "kind": "function",
+      "signature": "void SceneModel_SetLodFade(float param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Writes fade factor param_1 and its complement (1.0 - param_1) to float slots +0x100/+0x104 of the object at this+8; called by SceneModel_UpdateLodFade.",
+      "rvas": {
+        "retail_167": "0x002B8550",
+        "steam_167": "0x002B83E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15596,
       "name": "HDLightData_Construct",
       "cpp_identifier": "HDLightData_Construct",
@@ -128477,6 +128981,20 @@
       "rvas": {
         "retail_167": "0x002BA4B0",
         "steam_167": "0x002BA340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15628,
+      "name": "RigCandidates_Partition",
+      "cpp_identifier": "RigCandidates_Partition",
+      "kind": "function",
+      "signature": "void RigCandidates_Partition(uint32_t *param_1,uint32_t *param_2,int param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 48-byte elements descending by float key at offset +0x28; called by RigCandidates_IntroSortLoop.",
+      "rvas": {
+        "retail_167": "0x002BA9B0",
+        "steam_167": "0x002BA840",
         "ea_169": null,
         "origin_169": null
       }
@@ -132094,6 +132612,34 @@
       }
     },
     {
+      "id": 16403,
+      "name": "Color32_AddSaturated",
+      "cpp_identifier": "Color32_AddSaturated",
+      "kind": "function",
+      "signature": "void Color32_AddSaturated(uint8_t *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Adds two 4-byte pixels channel-wise with clamping to 0xff; called by CubeCapture_BlendCornerPixels.",
+      "rvas": {
+        "retail_167": "0x002DDE50",
+        "steam_167": "0x002DE130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16404,
+      "name": "Color32_MulSaturated",
+      "cpp_identifier": "Color32_MulSaturated",
+      "kind": "function",
+      "signature": "void Color32_MulSaturated(uint8_t *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Multiplies two 4-byte pixels channel-wise clamped to 0xffff and shifted right by 8; called by CubeCapture_BlendCornerPixels.",
+      "rvas": {
+        "retail_167": "0x002DDEE0",
+        "steam_167": "0x002DE1C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16413,
       "name": "CameraFade_LoadIni",
       "cpp_identifier": "CameraFade_LoadIni",
@@ -133517,6 +134063,20 @@
       "rvas": {
         "retail_167": "0x002EE390",
         "steam_167": "0x002EE500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16695,
+      "name": "RenderSet_PartitionPairs",
+      "cpp_identifier": "RenderSet_PartitionPairs",
+      "kind": "function",
+      "signature": "void RenderSet_PartitionPairs(uint32_t *param_1,uint32_t *param_2,int param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 8-byte pairs descending by float key at offset +4; called by RenderSet_IntroSortPairsLoop.",
+      "rvas": {
+        "retail_167": "0x002EEA00",
+        "steam_167": "0x002EEB70",
         "ea_169": null,
         "origin_169": null
       }
@@ -135286,6 +135846,20 @@
       }
     },
     {
+      "id": 17132,
+      "name": "Cubemap_FaceUVToDirection",
+      "cpp_identifier": "Cubemap_FaceUVToDirection",
+      "kind": "function",
+      "signature": "void Cubemap_FaceUVToDirection(uint32_t param_1,float param_2,float param_3,float *param_4)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Maps cubemap face index 0..5 and normalized (u, v) coordinates into a 3D direction vector; called by Lighting_LightProbes_BuildVertexBuffer.",
+      "rvas": {
+        "retail_167": "0x0030CC00",
+        "steam_167": "0x0030CCA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17135,
       "name": "SkinBindPoseResource_VSlot5",
       "cpp_identifier": "SkinBindPoseResource_VSlot5",
@@ -136476,6 +137050,34 @@
       }
     },
     {
+      "id": 17320,
+      "name": "SwarmRenderer_InsertionSortDrawEntries",
+      "cpp_identifier": "SwarmRenderer_InsertionSortDrawEntries",
+      "kind": "function",
+      "signature": "void SwarmRenderer_InsertionSortDrawEntries(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Bounded insertion sort on 12-byte draw entries descending by dword 0; called by SwarmRenderer_SortDrawEntries.",
+      "rvas": {
+        "retail_167": "0x0031AC20",
+        "steam_167": "0x0031AC50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17321,
+      "name": "SwarmRenderer_UnguardedInsertionSortDrawEntries",
+      "cpp_identifier": "SwarmRenderer_UnguardedInsertionSortDrawEntries",
+      "kind": "function",
+      "signature": "void SwarmRenderer_UnguardedInsertionSortDrawEntries(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Unguarded insertion sort on 12-byte draw entries descending by dword 0; called by SwarmRenderer_SortDrawEntries on the tail past param_1+0x150.",
+      "rvas": {
+        "retail_167": "0x0031AC80",
+        "steam_167": "0x0031ACB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17323,
       "name": "PoolAllocator_GrowBlock12",
       "cpp_identifier": "PoolAllocator_GrowBlock12",
@@ -136709,6 +137311,34 @@
       "rvas": {
         "retail_167": "0x0031E6F0",
         "steam_167": "0x0031E6F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17388,
+      "name": "Renderer_cResourceManager_FreeBuckets",
+      "cpp_identifier": "Renderer_cResourceManager_FreeBuckets",
+      "kind": "function",
+      "signature": "void Renderer_cResourceManager_FreeBuckets(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Walks hash bucket chains (next at +0x18), releases interfaces at +0xc and +8 via vslot +4, frees nodes, and zeroes buckets; called by Renderer_cResourceManager_Destruct.",
+      "rvas": {
+        "retail_167": "0x0031E7C0",
+        "steam_167": "0x0031E7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17389,
+      "name": "SwarmRenderer_PartitionDrawEntries",
+      "cpp_identifier": "SwarmRenderer_PartitionDrawEntries",
+      "kind": "function",
+      "signature": "void SwarmRenderer_PartitionDrawEntries(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 12-byte draw entries descending by dword 0; called by SwarmRenderer_IntroSortDrawEntries.",
+      "rvas": {
+        "retail_167": "0x0031E820",
+        "steam_167": "0x0031E820",
         "ea_169": null,
         "origin_169": null
       }
@@ -137899,6 +138529,20 @@
       "rvas": {
         "retail_167": "0x003261E0",
         "steam_167": "0x00326240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17555,
+      "name": "RcolContext_GetResourceKey",
+      "cpp_identifier": "RcolContext_GetResourceKey",
+      "kind": "function",
+      "signature": "void * RcolContext_GetResourceKey(uint32_t param_1,int param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Returns a pointer to the 16-byte resource key at index param_1 in table param_2 or a static zeroed fallback key _DAT_011d4c58; called by RcolContext_ResolveKeyIndex and AsyncLoader_QueueDependencies.",
+      "rvas": {
+        "retail_167": "0x00326210",
+        "steam_167": "0x00326270",
         "ea_169": null,
         "origin_169": null
       }
@@ -147508,6 +148152,20 @@
       }
     },
     {
+      "id": 18975,
+      "name": "MTNF_ResolveResourceKeys",
+      "cpp_identifier": "MTNF_ResolveResourceKeys",
+      "kind": "function",
+      "signature": "void MTNF_ResolveResourceKeys(int *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Rewrites material block magic 0x464e544d ('MTNF') to 0x4c52544d ('MTRL') and resolves type-4 TGI index fields in place via RcolContext_ResolveKeyIndex; called by CASGeometryResource_ReadMaterialData and MATD_DecodeChunk.",
+      "rvas": {
+        "retail_167": "0x00399590",
+        "steam_167": "0x00399210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18978,
       "name": "MaterialMaker_InitStorage",
       "cpp_identifier": "MaterialMaker_InitStorage",
@@ -151988,6 +152646,20 @@
       }
     },
     {
+      "id": 19803,
+      "name": "Camera_ProjectWorldPoint",
+      "cpp_identifier": "Camera_ProjectWorldPoint",
+      "kind": "function",
+      "signature": "uint32_t Camera_ProjectWorldPoint(float *param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Transforms a 3D world point by the 4x4 matrix at this+0x134..0x16c; called by World_ProjectToScreen and located beside Camera_ScreenPointToRay.",
+      "rvas": {
+        "retail_167": "0x003CF2A0",
+        "steam_167": "0x003CF0A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19806,
       "name": "World_ProjectToScreen",
       "cpp_identifier": "World_ProjectToScreen",
@@ -155119,6 +155791,20 @@
       "rvas": {
         "retail_167": "0x003DDF60",
         "steam_167": "0x003DDD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20210,
+      "name": "UI_CollectionsManager_Entry_Destruct",
+      "cpp_identifier": "UI_CollectionsManager_Entry_Destruct",
+      "kind": "function",
+      "signature": "void UI_CollectionsManager_Entry_Destruct(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Frees entry buffers at +0x74/+0x54 and wide strings at +0x18/+0x8 via Memory_FreeIfNonNull; immediately follows 0x003DDF60:UI_CollectionsManager_Entry_Construct and called by CollectionsManager_LoadCollection and UI_CollectionsManager_Colle",
+      "rvas": {
+        "retail_167": "0x003DDFF0",
+        "steam_167": "0x003DDDE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -159926,6 +160612,20 @@
       }
     },
     {
+      "id": 20844,
+      "name": "ResourceKeyMap_EqualRange",
+      "cpp_identifier": "ResourceKeyMap_EqualRange",
+      "kind": "function",
+      "signature": "void ResourceKeyMap_EqualRange(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hashes a 16-byte ResourceKey, looks up via ResourceKeyMap_FindChain, and scans matching keys to return a pair of hash-table iterators (or end/end if absent).",
+      "rvas": {
+        "retail_167": "0x003F6B20",
+        "steam_167": "0x003F7260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20851,
       "name": "Sacs_ClipPattern_DeletingDtor",
       "cpp_identifier": "Sacs_ClipPattern_DeletingDtor",
@@ -163706,6 +164406,20 @@
       }
     },
     {
+      "id": 21295,
+      "name": "Footprint_SwapLevelPolygon",
+      "cpp_identifier": "Footprint_SwapLevelPolygon",
+      "kind": "function",
+      "signature": "void Footprint_SwapLevelPolygon(int param_1,uint32_t *param_2,char param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Swaps the 3-dword polygon buffer header in this->mPolygons[param_1] (stride 0x24), optionally bumps the 5-bit version field in this+0x34, invokes vslot +0xfc, and sets dirty byte +0x20; called by LotFloorFootprint_UpdateRoutingPolygon and L",
+      "rvas": {
+        "retail_167": "0x0040F3A0",
+        "steam_167": "0x0040F710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21297,
       "name": "PrivateFootprint_GetAgentCostScale",
       "cpp_identifier": "PrivateFootprint_GetAgentCostScale",
@@ -165717,6 +166431,20 @@
       "rvas": {
         "retail_167": "0x00436490",
         "steam_167": "0x004368F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21714,
+      "name": "Triangulation_ComparePointToEdge",
+      "cpp_identifier": "Triangulation_ComparePointToEdge",
+      "kind": "function",
+      "signature": "bool Triangulation_ComparePointToEdge(int param_1,float *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Compares a 2D query point against a directed sweep-line edge's endpoint, direction flag (+0x10), and slope (*pfVar2 == 1.0); called three times by Triangulation_EdgeList_FindLeftBound.",
+      "rvas": {
+        "retail_167": "0x00437700",
+        "steam_167": "0x00437B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -170678,6 +171406,20 @@
       }
     },
     {
+      "id": 22991,
+      "name": "SIGS_CsvValueDatabase_ClearBuckets",
+      "cpp_identifier": "SIGS_CsvValueDatabase_ClearBuckets",
+      "kind": "function",
+      "signature": "void SIGS_CsvValueDatabase_ClearBuckets(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by SIGS_CsvValueDatabase_Clear and Destruct to release node interfaces, free string16 buffers, and clear hash table buckets; sibling of CsvFile_String16HashTable_ClearBuckets.",
+      "rvas": {
+        "retail_167": "0x004866D0",
+        "steam_167": "0x004871D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22993,
       "name": "CsvFile_String16HashTable_ClearBuckets",
       "cpp_identifier": "CsvFile_String16HashTable_ClearBuckets",
@@ -172017,6 +172759,20 @@
       "rvas": {
         "retail_167": "0x00492F50",
         "steam_167": "0x00493AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23183,
+      "name": "SIGSThreadJobManager_PopHeap",
+      "cpp_identifier": "SIGSThreadJobManager_PopHeap",
+      "kind": "function",
+      "signature": "void SIGSThreadJobManager_PopHeap(int *param_1,uint32_t *param_2,uint32_t param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by SIGSThreadJobManager_StopAndDrainQueue and SIGSThreadJobQueue_Pop to pop the top ref-counted job from the binary heap; follows SIGSThreadJobManager_AdjustHeap and MakeHeap.",
+      "rvas": {
+        "retail_167": "0x00492FD0",
+        "steam_167": "0x00493B30",
         "ea_169": null,
         "origin_169": null
       }
@@ -174962,6 +175718,20 @@
       }
     },
     {
+      "id": 24044,
+      "name": "AudioFactories_FindIndexByFourCC",
+      "cpp_identifier": "AudioFactories_FindIndexByFourCC",
+      "kind": "function",
+      "signature": "uint32_t AudioFactories_FindIndexByFourCC(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by AudioFactories_FindByFourCC to linearly search the 0xc-byte factory vector for a matching FourCC at entry[1]+0x28, returning the index or 0xffffffff.",
+      "rvas": {
+        "retail_167": "0x004BFE20",
+        "steam_167": "0x004C1320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24045,
       "name": "AudioFactories_FindByFourCC",
       "cpp_identifier": "AudioFactories_FindByFourCC",
@@ -175111,6 +175881,20 @@
       "rvas": {
         "retail_167": "0x004C1310",
         "steam_167": "0x004C27D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24081,
+      "name": "Swarm_BeamDesc_WriteCallback",
+      "cpp_identifier": "Swarm_BeamDesc_WriteCallback",
+      "kind": "function",
+      "signature": "void Swarm_BeamDesc_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback registered in Swarm_RegisterEffectFactories that swaps arguments and forwards to Swarm_BeamDesc_Write.",
+      "rvas": {
+        "retail_167": "0x004C1530",
+        "steam_167": "0x004C29F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -176320,6 +177104,20 @@
       }
     },
     {
+      "id": 24197,
+      "name": "Swarm_DecalDesc_WriteCallback",
+      "cpp_identifier": "Swarm_DecalDesc_WriteCallback",
+      "kind": "function",
+      "signature": "void Swarm_DecalDesc_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback registered in Swarm_RegisterEffectFactories that swaps arguments and forwards to Swarm_DecalDesc_Write.",
+      "rvas": {
+        "retail_167": "0x004C86A0",
+        "steam_167": "0x004C9B00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24198,
       "name": "ArgScript_DecalEffect_EndBlock",
       "cpp_identifier": "ArgScript_DecalEffect_EndBlock",
@@ -176623,6 +177421,20 @@
       "rvas": {
         "retail_167": "0x004CA2E0",
         "steam_167": "0x004CB700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24229,
+      "name": "Swarm_DistributeDesc_WriteCallback",
+      "cpp_identifier": "Swarm_DistributeDesc_WriteCallback",
+      "kind": "function",
+      "signature": "void Swarm_DistributeDesc_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback registered in Swarm_RegisterEffectFactories that swaps arguments and forwards to Swarm_DistributeDesc_Write.",
+      "rvas": {
+        "retail_167": "0x004CA340",
+        "steam_167": "0x004CB760",
         "ea_169": null,
         "origin_169": null
       }
@@ -177113,6 +177925,20 @@
       "rvas": {
         "retail_167": "0x004CE530",
         "steam_167": "0x004CF930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24292,
+      "name": "Swarm_EffectParams_Destruct",
+      "cpp_identifier": "Swarm_EffectParams_Destruct",
+      "kind": "function",
+      "signature": "void Swarm_EffectParams_Destruct(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by DistributeEffect_Shutdown and Swarm_cVisualEffect_Shutdown to release 10 interface pointers and free buffers at +0x98/+0x60; pairs with nearby Swarm_EffectParams_Construct.",
+      "rvas": {
+        "retail_167": "0x004CE5E0",
+        "steam_167": "0x004CF9E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -177645,6 +178471,20 @@
       "rvas": {
         "retail_167": "0x004D7EC0",
         "steam_167": "0x004D91F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24357,
+      "name": "FastParticlesDesc_WriteToStreamCallback",
+      "cpp_identifier": "FastParticlesDesc_WriteToStreamCallback",
+      "kind": "function",
+      "signature": "void FastParticlesDesc_WriteToStreamCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback registered in Swarm_RegisterEffectFactories that swaps arguments and forwards to FastParticlesDesc_WriteToStream.",
+      "rvas": {
+        "retail_167": "0x004D8060",
+        "steam_167": "0x004D9390",
         "ea_169": null,
         "origin_169": null
       }
@@ -179372,6 +180212,20 @@
       }
     },
     {
+      "id": 24585,
+      "name": "ParticleEffectDesc_WriteToStreamCallback",
+      "cpp_identifier": "ParticleEffectDesc_WriteToStreamCallback",
+      "kind": "function",
+      "signature": "void ParticleEffectDesc_WriteToStreamCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback registered in Swarm_RegisterEffectFactories that swaps arguments and forwards to ParticleEffectDesc_WriteToStream.",
+      "rvas": {
+        "retail_167": "0x004ED400",
+        "steam_167": "0x004EE6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24586,
       "name": "Swarm_ParticlesDesc_Destruct",
       "cpp_identifier": "Swarm_ParticlesDesc_Destruct",
@@ -180198,6 +181052,20 @@
       }
     },
     {
+      "id": 24668,
+      "name": "Swarm_ParticlesEffect_ClearParticles",
+      "cpp_identifier": "Swarm_ParticlesEffect_ClearParticles",
+      "kind": "function",
+      "signature": "void Swarm_ParticlesEffect_ClearParticles(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Iterates active particles (+0x1c), decrements count (+0x24), either recycles nodes to freelist _DAT_011db9c0 or calls Swarm_ParticlesEffect_SpawnParticle and notifies +0x220 when emptied; called by Swarm_ParticlesEffect_Stop and Swarm_Parti",
+      "rvas": {
+        "retail_167": "0x004FCE80",
+        "steam_167": "0x004FE230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24669,
       "name": "ParticlesEffect_Alloc",
       "cpp_identifier": "ParticlesEffect_Alloc",
@@ -180361,6 +181229,20 @@
       "rvas": {
         "retail_167": "0x004FF630",
         "steam_167": "0x005009E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24686,
+      "name": "SwarmRibbonDesc_WriteCallback",
+      "cpp_identifier": "SwarmRibbonDesc_WriteCallback",
+      "kind": "function",
+      "signature": "void SwarmRibbonDesc_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback registered in Swarm_RegisterEffectFactories that swaps arguments and forwards to SwarmRibbonDesc_Write.",
+      "rvas": {
+        "retail_167": "0x004FF7F0",
+        "steam_167": "0x00500BA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -182620,6 +183502,48 @@
       }
     },
     {
+      "id": 24947,
+      "name": "EASTL_String_Less",
+      "cpp_identifier": "EASTL_String_Less",
+      "kind": "function",
+      "signature": "bool EASTL_String_Less(int *param_1,int *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Lexicographically compares two narrow [begin, end) string ranges via EASTL_CharTraits_Compare with length tie-break, returning true when param_1 < param_2 (called by Swarm_Collection_FindEffectIndex and Swarm_Collection_HasEffect).",
+      "rvas": {
+        "retail_167": "0x00511180",
+        "steam_167": "0x00512680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24950,
+      "name": "Swarm_VisualEffectDesc_DestroyRange",
+      "cpp_identifier": "Swarm_VisualEffectDesc_DestroyRange",
+      "kind": "function",
+      "signature": "void Swarm_VisualEffectDesc_DestroyRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Iterates a [param_1, param_2) array of 0x80-byte Swarm visual effect desc records and frees the non-null pointer at offset +0x44 via Memory_FreeIfNonNull (called by Swarm_VisualEffectDesc_RecordsVector_Resize and Swarm_VisualEffectDescVecto",
+      "rvas": {
+        "retail_167": "0x005113F0",
+        "steam_167": "0x005127C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24952,
+      "name": "Swarm_Collection_LowerBoundEffectEntry",
+      "cpp_identifier": "Swarm_Collection_LowerBoundEffectEntry",
+      "kind": "function",
+      "signature": "int * Swarm_Collection_LowerBoundEffectEntry(int *param_1,int param_2,int *param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Binary-searches (lower_bound) a sorted array of 0x14-byte Swarm collection effect entries by narrow [begin, end) string key using EASTL_CharTraits_Compare (called by Swarm_Collection_FindEffectIndex, Swarm_Collection_HasEffect, and SwarmCol",
+      "rvas": {
+        "retail_167": "0x00511460",
+        "steam_167": "0x00512830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24965,
       "name": "Swarm_VisualEffectDesc_DestroyRecordsRange",
       "cpp_identifier": "Swarm_VisualEffectDesc_DestroyRecordsRange",
@@ -184020,6 +184944,20 @@
       }
     },
     {
+      "id": 25320,
+      "name": "Swarm_Sims3DecalManager_FindEntryByGuid",
+      "cpp_identifier": "Swarm_Sims3DecalManager_FindEntryByGuid",
+      "kind": "function",
+      "signature": "int Swarm_Sims3DecalManager_FindEntryByGuid(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by Swarm_Sims3DecalManager_MarkDirty and DestroyDecal to look up a 64-bit GUID via LotRoomSeedTree_FindGuidNode or return the default bucket at +0x30.",
+      "rvas": {
+        "retail_167": "0x00524CF0",
+        "steam_167": "0x00526360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25321,
       "name": "Swarm_Sims3DecalManager_UpdateDirty",
       "cpp_identifier": "Swarm_Sims3DecalManager_UpdateDirty",
@@ -184225,6 +185163,20 @@
       "rvas": {
         "retail_167": "0x00529BB0",
         "steam_167": "0x0052B210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25392,
+      "name": "Swarm_SampleRandomPointInEllipsoid",
+      "cpp_identifier": "Swarm_SampleRandomPointInEllipsoid",
+      "kind": "function",
+      "signature": "void Swarm_SampleRandomPointInEllipsoid(float *param_1,float *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by Swarm_ParticlesEffect_InitParticle to rejection-sample a random point in the unit sphere via TreeVariation_DrawUniform and map it into an AABB-bounded ellipsoid.",
+      "rvas": {
+        "retail_167": "0x0052A9A0",
+        "steam_167": "0x0052C000",
         "ea_169": null,
         "origin_169": null
       }
@@ -189704,6 +190656,20 @@
       }
     },
     {
+      "id": 26168,
+      "name": "SlotComponent_GetSlotByIndex",
+      "cpp_identifier": "SlotComponent_GetSlotByIndex",
+      "kind": "function",
+      "signature": "int SlotComponent_GetSlotByIndex(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Returns the slot entry pointer for a given index from SlotComponent's inline 0x20-byte array (+0x14, count +0x10) or dynamic pointer vector (+0x54..+0x58), or 0 if out of range (near Slots_GetContainedObject and SlotComponent_SetFlagMaskByN",
+      "rvas": {
+        "retail_167": "0x005502A0",
+        "steam_167": "0x00551850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26169,
       "name": "Slots_GetContainedObject",
       "cpp_identifier": "Slots_GetContainedObject",
@@ -194865,6 +195831,34 @@
       "rvas": {
         "retail_167": "0x00580960",
         "steam_167": "0x00582160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26984,
+      "name": "ChallengeManifestData_InsertionSort",
+      "cpp_identifier": "ChallengeManifestData_InsertionSort",
+      "kind": "function",
+      "signature": "void ChallengeManifestData_InsertionSort(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by ChallengeManifestData_Sort to perform guarded insertion sort on 0xe08-byte entries using CString_CompareFoldedTableBytes.",
+      "rvas": {
+        "retail_167": "0x005809F0",
+        "steam_167": "0x005821F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26985,
+      "name": "ChallengeManifestData_UnguardedInsertionSort",
+      "cpp_identifier": "ChallengeManifestData_UnguardedInsertionSort",
+      "kind": "function",
+      "signature": "void ChallengeManifestData_UnguardedInsertionSort(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by ChallengeManifestData_Sort on the trailing range after guarded sorting to perform unguarded insertion sort on 0xe08-byte entries using CString_CompareFoldedTableBytes.",
+      "rvas": {
+        "retail_167": "0x00580AE0",
+        "steam_167": "0x005822E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -203158,6 +204152,20 @@
       }
     },
     {
+      "id": 28666,
+      "name": "SIGS_UnloadEAWebkitLibrary",
+      "cpp_identifier": "SIGS_UnloadEAWebkitLibrary",
+      "kind": "function",
+      "signature": "uint32_t SIGS_UnloadEAWebkitLibrary(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by EAWebKit_Shutdown to release *this and unload the EAWebKit module via FreeLibrary; pairs with nearby SIGS_LoadEAWebkitLibrary.",
+      "rvas": {
+        "retail_167": "0x005EDED0",
+        "steam_167": "0x005EF5C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28668,
       "name": "EAWebKit_InitTransportHandler",
       "cpp_identifier": "EAWebKit_InitTransportHandler",
@@ -203209,6 +204217,34 @@
       "rvas": {
         "retail_167": "0x005EE510",
         "steam_167": "0x005EFC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28695,
+      "name": "FontServerProxy_MapBidiClass",
+      "cpp_identifier": "FontServerProxy_MapBidiClass",
+      "kind": "function",
+      "signature": "uint32_t FontServerProxy_MapBidiClass(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by FontServerProxy_GetBidiClass to map EAWebKit/EAText bidi class enum values 0..0x12.",
+      "rvas": {
+        "retail_167": "0x005EEBC0",
+        "steam_167": "0x005F0330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28698,
+      "name": "FontServerProxy_MapCharCategory",
+      "cpp_identifier": "FontServerProxy_MapCharCategory",
+      "kind": "function",
+      "signature": "uint32_t FontServerProxy_MapCharCategory(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by FontServerProxy_GetCharCategory to map EAWebKit/EAText Unicode character category enum values.",
+      "rvas": {
+        "retail_167": "0x005EEE00",
+        "steam_167": "0x005F0570",
         "ea_169": null,
         "origin_169": null
       }
@@ -205846,6 +206882,20 @@
       }
     },
     {
+      "id": 29402,
+      "name": "gSOAP_soap_code_str",
+      "cpp_identifier": "gSOAP_soap_code_str",
+      "kind": "function",
+      "signature": "int gSOAP_soap_code_str(int *param_1,int param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Upstream gSOAP soap_code_str lookup over a {code, str} map table; called by gsoap_out_bool and adjacent to gSOAP_soap_code.",
+      "rvas": {
+        "retail_167": "0x0060B960",
+        "steam_167": "0x0060D050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29412,
       "name": "soap_getsizes",
       "cpp_identifier": "soap_getsizes",
@@ -206639,6 +207689,20 @@
       "rvas": {
         "retail_167": "0x006101A0",
         "steam_167": "0x00611890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29492,
+      "name": "gSOAP_soap_dealloc",
+      "cpp_identifier": "gSOAP_soap_dealloc",
+      "kind": "function",
+      "signature": "void gSOAP_soap_dealloc(int param_1,int param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Upstream gSOAP soap_dealloc checking the 0xc0de canary and freeing allocations from soap->alist (or calling gSOAP_soap_delete); called by gSOAP_soap_end.",
+      "rvas": {
+        "retail_167": "0x00610250",
+        "steam_167": "0x00611940",
         "ea_169": null,
         "origin_169": null
       }
@@ -217606,6 +218670,20 @@
       }
     },
     {
+      "id": 31222,
+      "name": "FloorEdgeSnowRenderer_DrawCallback",
+      "cpp_identifier": "FloorEdgeSnowRenderer_DrawCallback",
+      "kind": "function",
+      "signature": "void FloorEdgeSnowRenderer_DrawCallback(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Callback passed to ShaderSet_Draw by FloorRenderer_Draw that forwards two parameters to FloorEdgeSnowRenderer_Draw.",
+      "rvas": {
+        "retail_167": "0x00677080",
+        "steam_167": "0x00678CA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31226,
       "name": "FloorRenderer_Construct",
       "cpp_identifier": "FloorRenderer_Construct",
@@ -225124,6 +226202,34 @@
       }
     },
     {
+      "id": 32636,
+      "name": "LotLODCreator_InsertionSort",
+      "cpp_identifier": "LotLODCreator_InsertionSort",
+      "kind": "function",
+      "signature": "void LotLODCreator_InsertionSort(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by LotLODCreator_QuickSort to perform guarded insertion sort on 0x1c-byte elements keyed by the uint at offset +0x10.",
+      "rvas": {
+        "retail_167": "0x006DCAF0",
+        "steam_167": "0x006DD9D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32637,
+      "name": "LotLODCreator_UnguardedInsertionSort",
+      "cpp_identifier": "LotLODCreator_UnguardedInsertionSort",
+      "kind": "function",
+      "signature": "void LotLODCreator_UnguardedInsertionSort(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by LotLODCreator_QuickSort on the trailing range to perform unguarded insertion sort on 0x1c-byte elements keyed by the uint at offset +0x10.",
+      "rvas": {
+        "retail_167": "0x006DCB60",
+        "steam_167": "0x006DDA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32640,
       "name": "LotImposter_WriteModelResource",
       "cpp_identifier": "LotImposter_WriteModelResource",
@@ -225189,6 +226295,20 @@
       "rvas": {
         "retail_167": "0x006DDDB0",
         "steam_167": "0x006DEC90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32653,
+      "name": "LotLODCreator_Partition",
+      "cpp_identifier": "LotLODCreator_Partition",
+      "kind": "function",
+      "signature": "void LotLODCreator_Partition(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by LotLODCreator_QuickSortImpl to Hoare-partition 0x1c-byte elements keyed by the uint at offset +0x10.",
+      "rvas": {
+        "retail_167": "0x006DDE90",
+        "steam_167": "0x006DED70",
         "ea_169": null,
         "origin_169": null
       }
@@ -225343,6 +226463,20 @@
       "rvas": {
         "retail_167": "0x006DFBF0",
         "steam_167": "0x006E0B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32723,
+      "name": "Lot_WorldToLocalXZ",
+      "cpp_identifier": "Lot_WorldToLocalXZ",
+      "kind": "function",
+      "signature": "void Lot_WorldToLocalXZ(float param_1,float param_2,float *param_3,float *param_4)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by Lot_SampleWorldGroundHeight and LotGrid_FindLotInCell to transform world XZ coordinates into lot-local XZ coordinates via the affine matrix at +0x1b0.",
+      "rvas": {
+        "retail_167": "0x006E07E0",
+        "steam_167": "0x006E1850",
         "ea_169": null,
         "origin_169": null
       }
@@ -226468,6 +227602,20 @@
       }
     },
     {
+      "id": 32967,
+      "name": "TerrainLotDrawRecord_MedianOfThree",
+      "cpp_identifier": "TerrainLotDrawRecord_MedianOfThree",
+      "kind": "function",
+      "signature": "int TerrainLotDrawRecord_MedianOfThree(int param_1,int param_2,int param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by TerrainLotDrawRecord_QuickSortImpl to select the median of three TerrainLotDrawRecord pointers ordered by int +0x18 then uint +0xc.",
+      "rvas": {
+        "retail_167": "0x006F5830",
+        "steam_167": "0x006F71F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32969,
       "name": "TerrainLotDrawRecord_CopyConstruct",
       "cpp_identifier": "TerrainLotDrawRecord_CopyConstruct",
@@ -227336,6 +228484,20 @@
       }
     },
     {
+      "id": 33134,
+      "name": "Placement_QuantizeAngleToQuadrant",
+      "cpp_identifier": "Placement_QuantizeAngleToQuadrant",
+      "kind": "function",
+      "signature": "double Placement_QuantizeAngleToQuadrant(float param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Quantizes an angle to one of 4 quadrants via ((int)ROUND(param_1 / _DAT_011845d8) & 3) * _DAT_011845d8 (sibling of Placement_QuantizeDirectionToOctant, called by ObjectTool_ApplyYawWithAttachmentConstraints and UserToolWorldTreeClusterHelpe",
+      "rvas": {
+        "retail_167": "0x006FBEA0",
+        "steam_167": "0x006FD860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33137,
       "name": "LotBasement_FindFirstRequestedPartInRegion",
       "cpp_identifier": "LotBasement_FindFirstRequestedPartInRegion",
@@ -227989,6 +229151,34 @@
       "rvas": {
         "retail_167": "0x007026C0",
         "steam_167": "0x00704030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33302,
+      "name": "Roof_SlopeFactorToAngleDegrees",
+      "cpp_identifier": "Roof_SlopeFactorToAngleDegrees",
+      "kind": "function",
+      "signature": "void Roof_SlopeFactorToAngleDegrees(float param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by UserToolUndoableRoofPitch_AdjustSlope to convert roof slope factor to clamped angle degrees via atan(2*slope)*(180/pi) and Roof_ClampSlopeAngleDegrees.",
+      "rvas": {
+        "retail_167": "0x00702750",
+        "steam_167": "0x007040C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33303,
+      "name": "Roof_AngleDegreesToSlopeFactor",
+      "cpp_identifier": "Roof_AngleDegreesToSlopeFactor",
+      "kind": "function",
+      "signature": "double Roof_AngleDegreesToSlopeFactor(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by UserToolUndoableRoofPitch_ApplyAndSwapState and AdjustSlope to convert clamped angle degrees to roof slope factor via tan(deg*pi/180)*0.5.",
+      "rvas": {
+        "retail_167": "0x00702770",
+        "steam_167": "0x007040E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -228708,6 +229898,20 @@
       }
     },
     {
+      "id": 33487,
+      "name": "ModularStairsManager_ClearHashBuckets",
+      "cpp_identifier": "ModularStairsManager_ClearHashBuckets",
+      "kind": "function",
+      "signature": "void ModularStairsManager_ClearHashBuckets(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by ModularStairsManager_Destruct to free linked node chains (next at +0x58) across all hash table buckets.",
+      "rvas": {
+        "retail_167": "0x007152F0",
+        "steam_167": "0x00716AF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33504,
       "name": "ObjectSlotResource_CreateAndAssign",
       "cpp_identifier": "ObjectSlotResource_CreateAndAssign",
@@ -229109,6 +230313,20 @@
       "rvas": {
         "retail_167": "0x002177A0",
         "steam_167": "0x00725210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33657,
+      "name": "ModularStairsRenderManager_ClearHashBuckets",
+      "cpp_identifier": "ModularStairsRenderManager_ClearHashBuckets",
+      "kind": "function",
+      "signature": "void ModularStairsRenderManager_ClearHashBuckets(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Clears a bucket array of chained hashtable nodes (next at +0x28) in ModularStairsRenderManager by invoking vtable+4 on non-null +0x20 pointers, freeing each node via Memory_FreeIfNonNull, and zeroing buckets (called by ModularStairsRenderMa",
+      "rvas": {
+        "retail_167": "0x00725160",
+        "steam_167": "0x00726A00",
         "ea_169": null,
         "origin_169": null
       }
@@ -244192,6 +245410,20 @@
       }
     },
     {
+      "id": 37361,
+      "name": "LocationComponent_QuantizeAngleRadians",
+      "cpp_identifier": "LocationComponent_QuantizeAngleRadians",
+      "kind": "function",
+      "signature": "double LocationComponent_QuantizeAngleRadians(float param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by PlacementLocation_RefreshYaw and LocationComponent_TryResolveContainedWorldPosition to quantize radians to 1/1000 of a full turn (159.15494 = 1000/(2*pi), 0.006283186 = 2*pi/1000).",
+      "rvas": {
+        "retail_167": "0x00889270",
+        "steam_167": "0x00889320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37362,
       "name": "LocationComponent_GetDescriptor",
       "cpp_identifier": "LocationComponent_GetDescriptor",
@@ -244789,6 +246021,20 @@
       "rvas": {
         "retail_167": "0x0088D4C0",
         "steam_167": "0x0088D590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37505,
+      "name": "ProductCatalog_ClearEntryVector",
+      "cpp_identifier": "ProductCatalog_ClearEntryVector",
+      "kind": "function",
+      "signature": "void ProductCatalog_ClearEntryVector(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Clears an inline vector of 0x18-byte entries by invoking vtable+4 on each non-null pointer at +0x10 and resetting mpEnd to mpBegin (called 3x by ProductCatalog_Clear and by CTCatalog_BuildFireplaceProductKeyList, adjacent to CatalogProductM",
+      "rvas": {
+        "retail_167": "0x0088D610",
+        "steam_167": "0x0088D5F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -248028,6 +249274,20 @@
       }
     },
     {
+      "id": 37921,
+      "name": "PatternDesignModeDataMap_Rehash",
+      "cpp_identifier": "PatternDesignModeDataMap_Rehash",
+      "kind": "function",
+      "signature": "void PatternDesignModeDataMap_Rehash(uint32_t param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by PatternDesignModeDataMap_Insert to allocate a zeroed bucket array with 0xffffffff sentinel and rehash nodes using modulo.",
+      "rvas": {
+        "retail_167": "0x008A05B0",
+        "steam_167": "0x008A06F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37923,
       "name": "PatternDesignModeData_CopyConstruct",
       "cpp_identifier": "PatternDesignModeData_CopyConstruct",
@@ -248639,6 +249899,48 @@
       "rvas": {
         "retail_167": "0x008B9660",
         "steam_167": "0x008B97B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38116,
+      "name": "RoofManager_AutoRoofData_FindFirstOccupiedX",
+      "cpp_identifier": "RoofManager_AutoRoofData_FindFirstOccupiedX",
+      "kind": "function",
+      "signature": "int RoofManager_AutoRoofData_FindFirstOccupiedX(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by RoofManager_AutoRoofData_BuildOrthogonalRoofs to scan from minX to maxX for the first cell in row param_1 with low nibble != 0, returning -9999 if none.",
+      "rvas": {
+        "retail_167": "0x008BD570",
+        "steam_167": "0x008BD6C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38117,
+      "name": "RoofManager_AutoRoofData_FindNextOccupiedX",
+      "cpp_identifier": "RoofManager_AutoRoofData_FindNextOccupiedX",
+      "kind": "function",
+      "signature": "int RoofManager_AutoRoofData_FindNextOccupiedX(int param_1,int param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by RoofManager_AutoRoofData_BuildOrthogonalRoofs to scan from param_1 to maxX for the next cell in row param_2 with low nibble != 0, returning -9999 if none.",
+      "rvas": {
+        "retail_167": "0x008BD5C0",
+        "steam_167": "0x008BD710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38118,
+      "name": "RoofManager_AutoRoofData_FindNextEmptyX",
+      "cpp_identifier": "RoofManager_AutoRoofData_FindNextEmptyX",
+      "kind": "function",
+      "signature": "int RoofManager_AutoRoofData_FindNextEmptyX(int param_1,int param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by RoofManager_AutoRoofData_BuildOrthogonalRoofs to scan from param_1 to maxX for the next out-of-bounds or empty (low nibble == 0) cell in row param_2, returning maxX+1 if none.",
+      "rvas": {
+        "retail_167": "0x008BD610",
+        "steam_167": "0x008BD760",
         "ea_169": null,
         "origin_169": null
       }
@@ -261664,6 +262966,20 @@
       }
     },
     {
+      "id": 40450,
+      "name": "mono_compare_interface_id",
+      "cpp_identifier": "mono_compare_interface_id",
+      "kind": "function",
+      "signature": "uint32_t mono_compare_interface_id(uint16_t *param_1,uint16_t *param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Upstream Mono uint16 interface-ID comparator passed as callback to bsearch inside mono_class_interface_offset.",
+      "rvas": {
+        "retail_167": "0x00970A10",
+        "steam_167": "0x00970840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40451,
       "name": "mono_class_interface_offset",
       "cpp_identifier": "mono_class_interface_offset",
@@ -262079,6 +263395,20 @@
       "rvas": {
         "retail_167": "0x00971750",
         "steam_167": "0x00971580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40507,
+      "name": "eastl_promote_heap_uint16",
+      "cpp_identifier": "eastl_promote_heap_uint16",
+      "kind": "function",
+      "signature": "void eastl_promote_heap_uint16(int param_1,int param_2,int param_3,uint16_t *param_4)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Called by eastl_adjust_heap_uint16 to sift a uint16 element upward in a max-heap (EASTL promote_heap).",
+      "rvas": {
+        "retail_167": "0x00971890",
+        "steam_167": "0x00971710",
         "ea_169": null,
         "origin_169": null
       }
@@ -263722,6 +265052,90 @@
       }
     },
     {
+      "id": 41171,
+      "name": "MonoAOT_System_Math_Min_Int64",
+      "cpp_identifier": "MonoAOT_System_Math_Min_Int64",
+      "kind": "function",
+      "signature": "void MonoAOT_System_Math_Min_Int64(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT callback registered in MonoScriptHost_RegisterAotMethods that computes the minimum of two signed 64-bit integers.",
+      "rvas": {
+        "retail_167": "0x0099B720",
+        "steam_167": "0x0099B500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41172,
+      "name": "MonoAOT_System_Math_Min_Int64_Interp",
+      "cpp_identifier": "MonoAOT_System_Math_Min_Int64_Interp",
+      "kind": "function",
+      "signature": "void MonoAOT_System_Math_Min_Int64_Interp(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter wrapper paired with MonoAOT_System_Math_Min_Int64 in MonoScriptHost_RegisterAotMethods that returns the minimum of two signed 64-bit stack arguments.",
+      "rvas": {
+        "retail_167": "0x0099B760",
+        "steam_167": "0x0099B540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41209,
+      "name": "System_String_IndexOfUnchecked_Char",
+      "cpp_identifier": "System_String_IndexOfUnchecked_Char",
+      "kind": "function",
+      "signature": "void System_String_IndexOfUnchecked_Char(uint32_t param_1,uint32_t *param_2,uint32_t param_3,int *param_4,int param_5,short param_6,int param_7,uint32_t param_8)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Mono AOT-compiled System.String.IndexOfUnchecked(char, int, int): checks param_5 for null via mono_get_exception_null_reference and runs an 8x-unrolled forward UTF-16 char scan starting at param_5+8+param_7*2 (called by System_String_IndexO",
+      "rvas": {
+        "retail_167": "0x0099DD00",
+        "steam_167": "0x0099DAE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41228,
+      "name": "MonoAOT_System_Math_Min_Byte",
+      "cpp_identifier": "MonoAOT_System_Math_Min_Byte",
+      "kind": "function",
+      "signature": "void MonoAOT_System_Math_Min_Byte(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT callback registered in MonoScriptHost_RegisterAotMethods that computes the minimum of two unsigned 8-bit byte values.",
+      "rvas": {
+        "retail_167": "0x0099ED70",
+        "steam_167": "0x0099EB50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41229,
+      "name": "MonoAOT_System_Math_Min_Byte_Interp",
+      "cpp_identifier": "MonoAOT_System_Math_Min_Byte_Interp",
+      "kind": "function",
+      "signature": "void MonoAOT_System_Math_Min_Byte_Interp(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter wrapper paired with MonoAOT_System_Math_Min_Byte in MonoScriptHost_RegisterAotMethods that returns the minimum of two unsigned 8-bit byte stack arguments.",
+      "rvas": {
+        "retail_167": "0x0099ED90",
+        "steam_167": "0x0099EB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41342,
+      "name": "System_String_LastIndexOfUnchecked_Char",
+      "cpp_identifier": "System_String_LastIndexOfUnchecked_Char",
+      "kind": "function",
+      "signature": "void System_String_LastIndexOfUnchecked_Char(uint32_t param_1,uint32_t *param_2,uint32_t param_3,int *param_4,int param_5,short param_6,int param_7,uint32_t param_8)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Mono AOT-compiled System.String.LastIndexOfUnchecked(char, int, int): checks param_5 for null via mono_get_exception_null_reference and runs an 8x-unrolled backward UTF-16 char scan starting at param_5+8+param_7*2 (called by System_String_L",
+      "rvas": {
+        "retail_167": "0x009A4850",
+        "steam_167": "0x009A4610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 41374,
       "name": "MonoScriptHost_BindDefaultEqualsMethods",
       "cpp_identifier": "MonoScriptHost_BindDefaultEqualsMethods",
@@ -263731,6 +265145,174 @@
       "rvas": {
         "retail_167": "0x009A5B50",
         "steam_167": "0x009A5910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41453,
+      "name": "System_Math_Max_Int16",
+      "cpp_identifier": "System_Math_Max_Int16",
+      "kind": "function",
+      "signature": "void System_Math_Max_Int16(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT implementation registered via MonoScriptHost_RegisterAotMethods (0x33c8a2a2) comparing two signed 16-bit ints and returning the greater value.",
+      "rvas": {
+        "retail_167": "0x009AA590",
+        "steam_167": "0x009AA350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41454,
+      "name": "System_Math_Max_Int16_Thunk",
+      "cpp_identifier": "System_Math_Max_Int16_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Max_Int16_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk paired with System_Math_Max_Int16 in MonoScriptHost_RegisterAotMethods (0x33c8a2a2), reading two short arguments and storing the greater value.",
+      "rvas": {
+        "retail_167": "0x009AA5B0",
+        "steam_167": "0x009AA370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41466,
+      "name": "System_Math_Abs_Double",
+      "cpp_identifier": "System_Math_Abs_Double",
+      "kind": "function",
+      "signature": "void System_Math_Abs_Double(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT implementation registered via MonoScriptHost_RegisterAotMethods (0x373ca515) guarding against NaN via _isnan and negating negative double values.",
+      "rvas": {
+        "retail_167": "0x009AACF0",
+        "steam_167": "0x009AAAB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41467,
+      "name": "System_Math_Abs_Double_Thunk",
+      "cpp_identifier": "System_Math_Abs_Double_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Abs_Double_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk paired with System_Math_Abs_Double in MonoScriptHost_RegisterAotMethods (0x373ca515), guarding via _isnan and negating negative double inputs.",
+      "rvas": {
+        "retail_167": "0x009AAD40",
+        "steam_167": "0x009AAB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41494,
+      "name": "System_Math_Sign_Int16_Thunk",
+      "cpp_identifier": "System_Math_Sign_Int16_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Sign_Int16_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk registered via MonoScriptHost_RegisterAotMethods (0x3c764bbe) returning 1, 0, or -1 for positive, zero, or negative short input.",
+      "rvas": {
+        "retail_167": "0x009ABF60",
+        "steam_167": "0x009ABD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41506,
+      "name": "System_Math_Max_UInt16",
+      "cpp_identifier": "System_Math_Max_UInt16",
+      "kind": "function",
+      "signature": "void System_Math_Max_UInt16(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT implementation registered via MonoScriptHost_RegisterAotMethods (0x3ff30f29) comparing two unsigned 16-bit ints and returning the greater value.",
+      "rvas": {
+        "retail_167": "0x009AC900",
+        "steam_167": "0x009AC6C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41507,
+      "name": "System_Math_Max_UInt16_Thunk",
+      "cpp_identifier": "System_Math_Max_UInt16_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Max_UInt16_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk paired with System_Math_Max_UInt16 in MonoScriptHost_RegisterAotMethods (0x3ff30f29), reading two ushort arguments and storing the greater value.",
+      "rvas": {
+        "retail_167": "0x009AC920",
+        "steam_167": "0x009AC6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41533,
+      "name": "System_Math_Max_Byte",
+      "cpp_identifier": "System_Math_Max_Byte",
+      "kind": "function",
+      "signature": "void System_Math_Max_Byte(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT implementation registered via MonoScriptHost_RegisterAotMethods (0x43aac160) comparing two unsigned bytes and returning the greater value.",
+      "rvas": {
+        "retail_167": "0x009ADBC0",
+        "steam_167": "0x009AD980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41534,
+      "name": "System_Math_Max_Byte_Thunk",
+      "cpp_identifier": "System_Math_Max_Byte_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Max_Byte_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk paired with System_Math_Max_Byte in MonoScriptHost_RegisterAotMethods (0x43aac160), reading two byte arguments and storing the greater value.",
+      "rvas": {
+        "retail_167": "0x009ADBE0",
+        "steam_167": "0x009AD9A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41542,
+      "name": "System_Math_Min_Int32_Thunk",
+      "cpp_identifier": "System_Math_Min_Int32_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Min_Int32_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk registered via MonoScriptHost_RegisterAotMethods (0x450ae32e) comparing two signed 32-bit int arguments and storing the lesser value.",
+      "rvas": {
+        "retail_167": "0x009AE370",
+        "steam_167": "0x009AE130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41547,
+      "name": "System_Math_BigMul",
+      "cpp_identifier": "System_Math_BigMul",
+      "kind": "function",
+      "signature": "void System_Math_BigMul(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT implementation registered via MonoScriptHost_RegisterAotMethods (0x45981b85) sign-extending two int32 args and multiplying via crt_allmul to produce an int64 result.",
+      "rvas": {
+        "retail_167": "0x009AE580",
+        "steam_167": "0x009AE340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41548,
+      "name": "System_Math_BigMul_Thunk",
+      "cpp_identifier": "System_Math_BigMul_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_BigMul_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk paired with System_Math_BigMul in MonoScriptHost_RegisterAotMethods (0x45981b85), multiplying two sign-extended int32 args via crt_allmul.",
+      "rvas": {
+        "retail_167": "0x009AE5B0",
+        "steam_167": "0x009AE370",
         "ea_169": null,
         "origin_169": null
       }
@@ -263876,6 +265458,34 @@
       }
     },
     {
+      "id": 41589,
+      "name": "System_Math_Abs_Int32_Thunk",
+      "cpp_identifier": "System_Math_Abs_Int32_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Abs_Int32_Thunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk registered alongside System_Math_Abs_Int32 in MonoScriptHost_RegisterAotMethods (0x4d9155cd) forwarding directly to System_Math_Abs_Int32.",
+      "rvas": {
+        "retail_167": "0x009AFA70",
+        "steam_167": "0x009AF830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41632,
+      "name": "System_IO_StringReader_Read_InitCache",
+      "cpp_identifier": "System_IO_StringReader_Read_InitCache",
+      "kind": "function",
+      "signature": "void System_IO_StringReader_Read_InitCache(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Method-cache initializer registered as the 4th callback alongside System_IO_StringReader_Read in MonoScriptHost_RegisterAotMethods (0x56692408), calling ScriptHost_VerifyMethodChecksum(0xd4f3dc4e) and mono_interp_resolve_runtime_method.",
+      "rvas": {
+        "retail_167": "0x009B13A0",
+        "steam_167": "0x009B1160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 41633,
       "name": "System_IO_StringReader_Read",
       "cpp_identifier": "System_IO_StringReader_Read",
@@ -263885,6 +265495,62 @@
       "rvas": {
         "retail_167": "0x009B13E0",
         "steam_167": "0x009B11A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41634,
+      "name": "System_IO_StringReader_Read_Thunk",
+      "cpp_identifier": "System_IO_StringReader_Read_Thunk",
+      "kind": "function",
+      "signature": "void System_IO_StringReader_Read_Thunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk registered alongside System_IO_StringReader_Read in MonoScriptHost_RegisterAotMethods (0x56692408) forwarding directly to System_IO_StringReader_Read.",
+      "rvas": {
+        "retail_167": "0x009B1470",
+        "steam_167": "0x009B1230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41651,
+      "name": "System_Math_Min_UInt32",
+      "cpp_identifier": "System_Math_Min_UInt32",
+      "kind": "function",
+      "signature": "void System_Math_Min_UInt32(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT implementation registered via MonoScriptHost_RegisterAotMethods (0x5bf56651) comparing two unsigned 32-bit ints and returning the lesser value.",
+      "rvas": {
+        "retail_167": "0x009B2260",
+        "steam_167": "0x009B2020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41652,
+      "name": "System_Math_Min_UInt32_Thunk",
+      "cpp_identifier": "System_Math_Min_UInt32_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_Min_UInt32_Thunk(int param_1)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Interpreter thunk paired with System_Math_Min_UInt32 in MonoScriptHost_RegisterAotMethods (0x5bf56651), reading two uint arguments and storing the lesser value.",
+      "rvas": {
+        "retail_167": "0x009B2280",
+        "steam_167": "0x009B2040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41789,
+      "name": "System_String_IndexOf_String_Int32_StringComparison_Init",
+      "cpp_identifier": "System_String_IndexOf_String_Int32_StringComparison_Init",
+      "kind": "function",
+      "signature": "void System_String_IndexOf_String_Int32_StringComparison_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT runtime method initializer registered in MonoScriptHost_RegisterAotMethods as the 4th (init) callback for hash 0x76eec53e alongside System_String_IndexOf_String_Int32_StringComparison_Thunk and System_String_IndexOf_String_Int32_StringC",
+      "rvas": {
+        "retail_167": "0x009B7E00",
+        "steam_167": "0x009B7B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -264226,6 +265892,34 @@
       }
     },
     {
+      "id": 42043,
+      "name": "System_String_IndexOf_String_StringComparison_Thunk",
+      "cpp_identifier": "System_String_IndexOf_String_StringComparison_Thunk",
+      "kind": "function",
+      "signature": "void System_String_IndexOf_String_StringComparison_Thunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT interpreter thunk registered in MonoScriptHost_RegisterAotMethods for hash 0x97b41dfb that unpacks frame arguments and calls System_String_IndexOf_String_StringComparison.",
+      "rvas": {
+        "retail_167": "0x009C2C70",
+        "steam_167": "0x009C29F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 42148,
+      "name": "System_IO_StringReader_Peek_Init",
+      "cpp_identifier": "System_IO_StringReader_Peek_Init",
+      "kind": "function",
+      "signature": "void System_IO_StringReader_Peek_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT runtime method initializer registered in MonoScriptHost_RegisterAotMethods as the 4th (init) callback for hash 0xa9ba702d alongside System_IO_StringReader_Peek, verifying checksum 0x333400dc and calling mono_interp_resolve_runtime_metho",
+      "rvas": {
+        "retail_167": "0x009CA910",
+        "steam_167": "0x009CA6B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 42149,
       "name": "System_IO_StringReader_Peek",
       "cpp_identifier": "System_IO_StringReader_Peek",
@@ -264235,6 +265929,34 @@
       "rvas": {
         "retail_167": "0x009CA950",
         "steam_167": "0x009CA6F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 42150,
+      "name": "System_IO_StringReader_Peek_Thunk",
+      "cpp_identifier": "System_IO_StringReader_Peek_Thunk",
+      "kind": "function",
+      "signature": "void System_IO_StringReader_Peek_Thunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT interpreter thunk registered in MonoScriptHost_RegisterAotMethods as the 2nd callback for hash 0xa9ba702d that unpacks frame arguments and calls System_IO_StringReader_Peek.",
+      "rvas": {
+        "retail_167": "0x009CA9E0",
+        "steam_167": "0x009CA780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 42218,
+      "name": "System_String_IndexOf_Char_Int32_Init",
+      "cpp_identifier": "System_String_IndexOf_Char_Int32_Init",
+      "kind": "function",
+      "signature": "void System_String_IndexOf_Char_Int32_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT runtime method initializer registered in MonoScriptHost_RegisterAotMethods as the 4th (init) callback for hash 0xb7015fd8 alongside System_String_IndexOf_Char_Int32_Thunk and System_String_IndexOf_Char_Int32, verifying checksum 0x15b01c",
+      "rvas": {
+        "retail_167": "0x009CF9D0",
+        "steam_167": "0x009CF770",
         "ea_169": null,
         "origin_169": null
       }
@@ -264809,6 +266531,20 @@
       "rvas": {
         "retail_167": "0x009E1B70",
         "steam_167": "0x009E18B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 42552,
+      "name": "System_Math_AbsInt64_Thunk",
+      "cpp_identifier": "System_Math_AbsInt64_Thunk",
+      "kind": "function",
+      "signature": "void System_Math_AbsInt64_Thunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: AOT interpreter thunk registered in MonoScriptHost_RegisterAotMethods as the 2nd callback for hash 0xf6ab6237 that unpacks the 64-bit argument and calls System_Math_AbsInt64.",
+      "rvas": {
+        "retail_167": "0x009E1C70",
+        "steam_167": "0x009E19B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -270549,6 +272285,20 @@
       "rvas": {
         "retail_167": "0x00A69950",
         "steam_167": "0x00A69670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44539,
+      "name": "mono_gc_get_heap_size",
+      "cpp_identifier": "mono_gc_get_heap_size",
+      "kind": "function",
+      "signature": "void mono_gc_get_heap_size(void)",
+      "comment": "Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Wrapper returning GC_get_heap_size(), placed immediately after 0x00A69950:mono_gc_get_used_size and before 0x00A69980:j_GC_disable.",
+      "rvas": {
+        "retail_167": "0x00A69970",
+        "steam_167": "0x00A69690",
         "ea_169": null,
         "origin_169": null
       }
