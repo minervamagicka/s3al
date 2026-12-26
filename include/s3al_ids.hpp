@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 34u;
+inline constexpr uint32_t kDatabaseRevision = 35u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -20168,6 +20168,16 @@ inline constexpr uint32_t TransEvalNode_Construct = 9748u;
 // RVAs: retail_167=0x0015DDC0, steam_167=0x0015DA60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_IsBoatSpeciesForPortalPermission = 9767u;
 
+// [function] Object_GetSteeringComponent | uint32_t Object_GetSteeringComponent(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_Steering)
+// RVAs: retail_167=0x0015E010, steam_167=0x0015DCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetSteeringComponent = 9771u;
+
+// [function] Object_GetAnimationComponent | uint32_t Object_GetAnimationComponent(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_Animation)
+// RVAs: retail_167=0x0015E030, steam_167=0x0015DCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetAnimationComponent = 9772u;
+
 // [function] Matrix4_InvertWithReplicatedDeterminant | undefined __cdecl Matrix4_InvertWithReplicatedDeterminant(undefined1[16] * param_1, undefined1[16] * param_2, float * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00162220, steam_167=0x00161E60, ea_169=unmapped, origin_169=unmapped
@@ -20873,6 +20883,11 @@ inline constexpr uint32_t LookAt_SetEventHandler = 10616u;
 // RVAs: retail_167=0x00180530, steam_167=0x00180200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LookAt_DestroyLookAtTask = 10617u;
 
+// [function] Object_GetSlotComponent | uint32_t Object_GetSlotComponent(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_Slot)
+// RVAs: retail_167=0x001805E0, steam_167=0x001802B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetSlotComponent = 10620u;
+
 // [function] AnimationRenderState_GetWorldMatrices | undefined4 __fastcall AnimationRenderState_GetWorldMatrices(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0016C070, steam_167=0x00180420, ea_169=unmapped, origin_169=unmapped
@@ -20947,6 +20962,11 @@ inline constexpr uint32_t AnimationScene_RestoreOrdinaryParentPoint = 10688u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00182940, steam_167=0x00182610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationScene_RestoreBoneParentPoint = 10689u;
+
+// [function] Object_GetVisualStateComponent | uint32_t Object_GetVisualStateComponent(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_VisualState)
+// RVAs: retail_167=0x00182AC0, steam_167=0x001826B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetVisualStateComponent = 10692u;
 
 // [function] AnimationTrackManager_StopAll | undefined AnimationTrackManager_StopAll(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21943,6 +21963,11 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_CASUtils = 11342u;
 // RVAs: retail_167=0x001A6350, steam_167=0x001A5B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_SimBuilderSaveUserOutfit = 11343u;
 
+// [function] Object_GetModelComponent | uint32_t Object_GetModelComponent(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_Model)
+// RVAs: retail_167=0x001A7920, steam_167=0x001A70E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetModelComponent = 11344u;
+
 // [function] CASUtils_InitScene | void CASUtils_InitScene(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_InitSceneImpl (callers=1)
 // RVAs: retail_167=0x001A7970, steam_167=0x001A7130, ea_169=unmapped, origin_169=unmapped
@@ -22063,6 +22088,11 @@ inline constexpr uint32_t CASPartCacheService_Create = 11431u;
 // RVAs: retail_167=0x001AEE80, steam_167=0x001AE610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPartCacheService_DeletingDtor = 11432u;
 
+// [function] CASPartCacheService_AddSeedParts | void CASPartCacheService_AddSeedParts(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/CASPartCacheService/AddSeedParts'
+// RVAs: retail_167=0x001AF2B0, steam_167=0x001AEA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPartCacheService_AddSeedParts = 11436u;
+
 // [function] CASPartDataResourceFactory_Register | void CASPartDataResourceFactory_Register(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource factory constructor/registrar
 // RVAs: retail_167=0x001AF8E0, steam_167=0x001AF070, ea_169=unmapped, origin_169=unmapped
@@ -22097,6 +22127,11 @@ inline constexpr uint32_t CASPartDataResource_Destruct = 11482u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for CASPartDataResource
 // RVAs: retail_167=0x001B1220, steam_167=0x001B0790, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPartDataResource_VSlot6 = 11483u;
+
+// [function] PartDataResource_CollectTempKeys | void PartDataResource_CollectTempKeys(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/PartDataResource/TempKeyList'
+// RVAs: retail_167=0x001B1230, steam_167=0x001B07B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartDataResource_CollectTempKeys = 11485u;
 
 // [function] CASPartDataResource_VSlot5 | uint32_t CASPartDataResource_VSlot5(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[5] method for CASPartDataResource
@@ -22273,6 +22308,11 @@ inline constexpr uint32_t ComplateSteps_Construct = 11691u;
 // RVAs: retail_167=0x001BB7F0, steam_167=0x001BAF30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ComplateDests_Construct = 11698u;
 
+// [function] CompositorCache_BuildKeyList | void CompositorCache_BuildKeyList(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/CompositorCache/KeyList'
+// RVAs: retail_167=0x001BCA50, steam_167=0x001BC1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorCache_BuildKeyList = 11726u;
+
 // [function] TCDependencyResource_VSlot3 | void TCDependencyResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for TCDependencyResource
 // RVAs: retail_167=0x001BD2F0, steam_167=0x001BCA60, ea_169=unmapped, origin_169=unmapped
@@ -22443,10 +22483,20 @@ inline constexpr uint32_t DesignModePresetResource_InitValueCache = 11871u;
 // RVAs: retail_167=0x001C1DC0, steam_167=0x001C1620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PresetProperty_ReadWordByKey = 11882u;
 
+// [function] DesignModePresetResource_LoadValuesAndPatterns | void DesignModePresetResource_LoadValuesAndPatterns(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'CAS/DesignModePresetResource/{Values,Patterns}'
+// RVAs: retail_167=0x001C1F80, steam_167=0x001C17E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DesignModePresetResource_LoadValuesAndPatterns = 11887u;
+
 // [function] ComplateNative_CompileDestinationTree | char ComplateNative_CompileDestinationTree(void * this, void * param_1, undefined4 param_2, undefined4 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001C22D0, steam_167=0x001C1B30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ComplateNative_CompileDestinationTree = 11889u;
+
+// [function] DesignModePresetResource_SaveValuesAndPatterns | uint8_t DesignModePresetResource_SaveValuesAndPatterns(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'CAS/DesignModePresetResource/{Values,Patterns}'
+// RVAs: retail_167=0x001C2D90, steam_167=0x001C25F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DesignModePresetResource_SaveValuesAndPatterns = 11891u;
 
 // [function] ValueAllocator_Alloc | uint32_t * ValueAllocator_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/DesignModePresetResource/ValueAllocator'
@@ -22502,6 +22552,11 @@ inline constexpr uint32_t FacialBlendResource_VSlot2 = 11960u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[7] method for FacialBlendResourceFactory
 // RVAs: retail_167=0x001C60D0, steam_167=0x001C5940, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FacialBlendResourceFactory_VSlot7 = 11973u;
+
+// [function] FacialBlendResource_BuildKeyList | char FacialBlendResource_BuildKeyList(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/FacialBlendResource/keyList'
+// RVAs: retail_167=0x001C6540, steam_167=0x001C5DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FacialBlendResource_BuildKeyList = 11979u;
 
 // [function] FacialBlendResourceFactory_VSlot9
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[9] method for FacialBlendResourceFactory
@@ -22567,6 +22622,11 @@ inline constexpr uint32_t HairToneResource_VSlot3 = 12023u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for HairToneResource
 // RVAs: retail_167=0x001C8A30, steam_167=0x001C7FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HairToneResource_VSlot6 = 12027u;
+
+// [function] HairToneResource_InitShaderKeys | int HairToneResource_InitShaderKeys(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/HairToneResource/ShaderKeys'
+// RVAs: retail_167=0x001C8A40, steam_167=0x001C7FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HairToneResource_InitShaderKeys = 12028u;
 
 // [function] HairToneResource_Construct | void HairToneResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs HairToneResource (IResource refcount init -> HairToneResource subobject vtables)
@@ -22667,6 +22727,16 @@ inline constexpr uint32_t CasModelBuilder_BuildMissingMaterials = 12232u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001D4100, steam_167=0x001D3760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CasModelBuilder_FillDrawable = 12254u;
+
+// [function] CAS_LoadVertexAnimBlendWeights | void CAS_LoadVertexAnimBlendWeights(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/LoadVertexAnimBlendWeights/ExpressionKeyList'
+// RVAs: retail_167=0x001D5690, steam_167=0x001D4D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_LoadVertexAnimBlendWeights = 12275u;
+
+// [function] ModelBuilder_BuildSlotDeltasAndScaledPoses | void ModelBuilder_BuildSlotDeltasAndScaledPoses(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'CAS/ModelBuilder/{SlotDeltas,ScaledPoses}'
+// RVAs: retail_167=0x001D7C10, steam_167=0x001D7290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelBuilder_BuildSlotDeltasAndScaledPoses = 12285u;
 
 // [function] ModelBuilder_LoadGeometryCallback | void ModelBuilder_LoadGeometryCallback(uint32_t *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/ModelBuilder/LoadGeometryCallback'
@@ -23053,6 +23123,11 @@ inline constexpr uint32_t SimService_ReadOutfitCaches = 12670u;
 // RVAs: retail_167=0x001EFF00, steam_167=0x001EFB50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_WriteOutfitCacheChunks = 12674u;
 
+// [function] SimService_CrossReferenceOutfitCompositors | uint32_t SimService_CrossReferenceOutfitCompositors(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'CAS/SimService/OutfitCompositor{Inventory,sCrossReferenced}'
+// RVAs: retail_167=0x001F0110, steam_167=0x001EFD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimService_CrossReferenceOutfitCompositors = 12675u;
+
 // [function] SimService_Dtor | void __thiscall SimService_Dtor(void *this)
 // [verified: disassembly] Destructor for vt_SimService
 // RVAs: retail_167=0x001F0F50, steam_167=0x001F0BA0, ea_169=unmapped, origin_169=unmapped
@@ -23197,6 +23272,11 @@ inline constexpr uint32_t SkinToneResource_Destruct = 12740u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for SkinToneResource
 // RVAs: retail_167=0x001F33F0, steam_167=0x001F2FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SkinToneResource_VSlot6 = 12741u;
+
+// [function] SkinToneResource_InitShaderKeys | int SkinToneResource_InitShaderKeys(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/SkinToneResource/ShaderKeys'
+// RVAs: retail_167=0x001F3400, steam_167=0x001F2FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SkinToneResource_InitShaderKeys = 12742u;
 
 // [function] SkinToneResource_Construct | void SkinToneResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for SkinToneResource (primary vtable vt_SkinToneResource at 0x00BE652C)
@@ -23348,6 +23428,11 @@ inline constexpr uint32_t CompositorBlitOp_ConstructPackedFields = 12896u;
 // RVAs: retail_167=0x001FB870, steam_167=0x001FB290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompositorFabricOp_ConstructPackedFields = 12908u;
 
+// [function] TextureBuilder_LookupKeyToRTTScratch | void TextureBuilder_LookupKeyToRTTScratch(char param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/TextureBuilder/KeyToRTTScratchSpace'
+// RVAs: retail_167=0x001FBE70, steam_167=0x001FB890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextureBuilder_LookupKeyToRTTScratch = 12922u;
+
 // [function] CAS_RegisterRttSizeVars | void CAS_RegisterRttSizeVars(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'RttSizeSmall', 'RttSizeLarge'
 // RVAs: retail_167=0x001FC150, steam_167=0x001FBB70, ea_169=unmapped, origin_169=unmapped
@@ -23427,6 +23512,11 @@ inline constexpr uint32_t TextureCompositorResource_VSlot6 = 13051u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00202120, steam_167=0x00201C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SavedModelStepMap_GetOrInsert = 13074u;
+
+// [function] CAS_StepPoolMap_Init | void CAS_StepPoolMap_Init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/StepPoolMap'
+// RVAs: retail_167=0x00202C10, steam_167=0x00202670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_StepPoolMap_Init = 13089u;
 
 // [function] SavedModelSharedSteps_Write | byte __thiscall SavedModelSharedSteps_Write(void * this, void * writer, void * keyContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -23843,6 +23933,11 @@ inline constexpr uint32_t TextureFormat_AlignedRowBytes = 13496u;
 // RVAs: retail_167=0x00218BB0, steam_167=0x00218470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureFormat_GetFirstField = 13520u;
 
+// [function] Stream_WriteZstmHeader | uint32_t Stream_WriteZstmHeader(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Writes magic 0x5A53544D ('MTSZ') via Stream_WriteUInt32
+// RVAs: retail_167=0x00218BF0, steam_167=0x002184B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteZstmHeader = 13522u;
+
 // [function] MipDimensions_ShiftAndClampOne | void MipDimensions_ShiftAndClampOne(uint width, uint height, uint shiftWord, uint * outputWidth, uint * outputHeight)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002194F0, steam_167=0x00218DB0, ea_169=unmapped, origin_169=unmapped
@@ -23908,10 +24003,25 @@ inline constexpr uint32_t VertexFormatCache_GetOrCreate = 13576u;
 // RVAs: retail_167=0x0021BBF0, steam_167=0x0021B520, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AStarGraphNode_DeletingDtor = 13599u;
 
+// [function] Routing_AStarSearch | uint32_t Routing_AStarSearch(int param_1,int param_2,uint32_t param_3,float param_4,uint32_t param_5,char param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/AStarSearch/{tmpNeighborCellRefs,tmpStack,tmpCellPosStack}'
+// RVAs: retail_167=0x0021ED90, steam_167=0x0021E500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_AStarSearch = 13631u;
+
+// [function] PathPlan_SearchClosedSet | uint32_t PathPlan_SearchClosedSet(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t *param_6,uint32_t *param_7,uint32_t *param_8,uint32_t param_9)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'PathPlan/{closed,extraData}'
+// RVAs: retail_167=0x00220B20, steam_167=0x00220560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PathPlan_SearchClosedSet = 13656u;
+
 // [function] LotRouting_WriteLotRecordHeader | byte __thiscall LotRouting_WriteLotRecordHeader(void * this, void * stream, void * routingOwner)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00221C00, steam_167=0x00221680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_WriteLotRecordHeader = 13684u;
+
+// [function] PathPlan_InitPortalConnectivity | void PathPlan_InitPortalConnectivity(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/PathPlan/{Portals,InternalPortals,ConnectivityComponents}'
+// RVAs: retail_167=0x00223CC0, steam_167=0x002234D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PathPlan_InitPortalConnectivity = 13715u;
 
 // [function] LotRouting_ReadLotRecordHeader | byte __thiscall LotRouting_ReadLotRecordHeader(void * this, void * stream, void * routingOwner)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24023,6 +24133,11 @@ inline constexpr uint32_t RoutingQuadTree_InitFootprintMaps = 13957u;
 // RVAs: retail_167=0x0022FBD0, steam_167=0x0022F3B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_ResolvePortalWorldPosition = 13977u;
 
+// [function] Routing_UpdateLotEdgeFlags | void Routing_UpdateLotEdgeFlags(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/UpdateLotEdgeFlags/{ObjectList,LotEdgeFootprintPolygon}'
+// RVAs: retail_167=0x00231870, steam_167=0x00231050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UpdateLotEdgeFlags = 13985u;
+
 // [function] LotRouting_GetMainEntranceWorldPosition | undefined4 __thiscall LotRouting_GetMainEntranceWorldPosition(void * this, int * param_1, uint param_2, undefined4 * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00231F40, steam_167=0x00231720, ea_169=unmapped, origin_169=unmapped
@@ -24063,10 +24178,25 @@ inline constexpr uint32_t PortalGraphSearch_TestEndpointReachability = 14006u;
 // RVAs: retail_167=0x002347C0, steam_167=0x00233FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingPath_Alloc = 14008u;
 
+// [function] Routing_GetFootprintsWithinNode | uint32_t Routing_GetFootprintsWithinNode(uint32_t param_1,int *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Routing/GetFootprintsWithinNode/FootprintSet'
+// RVAs: retail_167=0x00235150, steam_167=0x00234930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_GetFootprintsWithinNode = 14010u;
+
+// [function] PathPlan_TestRoutablePoint | uint32_t PathPlan_TestRoutablePoint(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Routing/PathPlan/TestRoutablePoint/FootprintSet'
+// RVAs: retail_167=0x00235730, steam_167=0x00234F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PathPlan_TestRoutablePoint = 14012u;
+
 // [function] RouteManager_MarkRoomForUpdate | void RouteManager_MarkRoomForUpdate(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_MarkRoomForUpdate (callers=2)
 // RVAs: retail_167=0x00235E20, steam_167=0x00235600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteManager_MarkRoomForUpdate = 14015u;
+
+// [function] Routing_ValidateLotDataAndPortals | bool Routing_ValidateLotDataAndPortals(int *param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/ValidateLotData/activePortalSet' & 'ValidatePortals'
+// RVAs: retail_167=0x00236B50, steam_167=0x00236330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_ValidateLotDataAndPortals = 14020u;
 
 // [function] LotRouteGraph_AddPortalLocationVariant | bool LotRouteGraph_AddPortalLocationVariant(void * this, void * lot, ulonglong unusedObjectId, void * portal, TS3WPortalXZLevel start, TS3WPortalXZLevel end, TS3WPortalXZLevel backStart, TS3WPortalXZLevel backEnd, ulonglong ags, bool alreadyLocal)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24188,6 +24318,11 @@ inline constexpr uint32_t NeighborhoodPath_AdjustCrossingMiddlePoints = 14079u;
 // RVAs: retail_167=0x00243C30, steam_167=0x00243420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Route_GetObstructionAtWorldOrLotPoint = 14086u;
 
+// [function] Routing_ResetPortalCheckCache | void Routing_ResetPortalCheckCache(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Routing/PortalCheckCache'
+// RVAs: retail_167=0x002442E0, steam_167=0x00243A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_ResetPortalCheckCache = 14094u;
+
 // [function] PathFilter_TestSegmentVisibility | uint __thiscall PathFilter_TestSegmentVisibility(void * this, int * param_1, int * param_2, int param_3, float param_4, float param_5, int param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00244900, steam_167=0x00244080, ea_169=unmapped, origin_169=unmapped
@@ -24303,10 +24438,20 @@ inline constexpr uint32_t World_ArePointsConnectedByLand = 14266u;
 // RVAs: retail_167=0x0025E520, steam_167=0x0025E0D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteGraph_PlanAcrossLotsAndRegions = 14267u;
 
+// [function] Object_GetPhysicsComponent | uint32_t Object_GetPhysicsComponent(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_Physics)
+// RVAs: retail_167=0x0026DCE0, steam_167=0x0026D900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetPhysicsComponent = 14377u;
+
 // [function] UInt32PairMap_EraseIterator | void * UInt32PairMap_EraseIterator(void * this, void * outSuccessor, void * node, void * bucket)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003420B0, steam_167=0x0026F320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UInt32PairMap_EraseIterator = 14395u;
+
+// [function] Routing_UpdateBridgeAndNavNodes | bool Routing_UpdateBridgeAndNavNodes(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/{lowBridges,nodesToAddSmallMedium,nodesToAddLarge}'
+// RVAs: retail_167=0x00272E40, steam_167=0x002729D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UpdateBridgeAndNavNodes = 14418u;
 
 // [function] Routing_RegisterLongRangeDebugVars | void Routing_RegisterLongRangeDebugVars(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'WR Long Distance Threshold', 'WR LONG Sidewalk cost'
@@ -24512,6 +24657,11 @@ inline constexpr uint32_t Bounds_TransformHomogeneousCorners = 14704u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0028E470, steam_167=0x0028E080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CounterCutout_BindMaterialParameters = 14718u;
+
+// [function] DisplayList_InitBins | void DisplayList_InitBins(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Renderer/DisplayList/{BinList,ActiveObjectMask,TransformCache}'
+// RVAs: retail_167=0x0028E930, steam_167=0x0028E540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DisplayList_InitBins = 14723u;
 
 // [function] GeometryStates_FindRequestedOrFirst | GeometryState20 * GeometryStates_FindRequestedOrFirst(uint requestedHash, GeometryState20 * records, int signedCount)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24753,6 +24903,11 @@ inline constexpr uint32_t RoomLighting_UpdateQualityDependentMapResource = 15066
 // RVAs: retail_167=0x002A0130, steam_167=0x0029FF20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoomLighting_ReducePhysicalFloorColorLanes = 15074u;
 
+// [function] LightingRoom_CollectWalls | void LightingRoom_CollectWalls(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lighting/LightingRoom/sWallSet'
+// RVAs: retail_167=0x002A1EA0, steam_167=0x002A1DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightingRoom_CollectWalls = 15103u;
+
 // [function] LightingRoom_Construct | void * __thiscall LightingRoom_Construct(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined1 param_8, undefined1 param_9)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002A2220, steam_167=0x002A20D0, ea_169=unmapped, origin_169=unmapped
@@ -24792,6 +24947,11 @@ inline constexpr uint32_t RoomLight_IsSunnyRoom = 15192u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002A6680, steam_167=0x002A65B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingRoom_CreateFromSignedRoomId = 15197u;
+
+// [function] LightingSolver_CollectRooms | void LightingSolver_CollectRooms(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lighting/LightingSolver/roomSet'
+// RVAs: retail_167=0x002A6D80, steam_167=0x002A6BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightingSolver_CollectRooms = 15202u;
 
 // [function] RoomPartition_QueryWorldXZ | undefined4 __thiscall RoomPartition_QueryWorldXZ(void * this, float param_1, float param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24998,6 +25158,11 @@ inline constexpr uint32_t RigCandidate_InitializeScaled = 15691u;
 // RVAs: retail_167=0x002BDE80, steam_167=0x002BDD10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightSource_SetDimmerAboveThreshold = 15696u;
 
+// [function] LightProfileReporter_Init | uint32_t LightProfileReporter_Init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lighting/LightProfileReporter/mLightRigUpdatesByType'
+// RVAs: retail_167=0x002C36B0, steam_167=0x002C3550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightProfileReporter_Init = 15772u;
+
 // [function] World_SetLightingValues | void World_SetLightingValues(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetLightingValuesImpl (callers=1)
 // RVAs: retail_167=0x002C48D0, steam_167=0x002C4770, ea_169=unmapped, origin_169=unmapped
@@ -25178,6 +25343,11 @@ inline constexpr uint32_t PooledMesh_Create = 16074u;
 // RVAs: retail_167=0x002CFF00, steam_167=0x002CFCA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MeshPoolBoneMask_Construct = 16075u;
 
+// [function] GraphicsDevice_DrawMeshBinding | void GraphicsDevice_DrawMeshBinding(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Binds decl/VB/IB from descriptor struct and calls Draw[Indexed]Primitive
+// RVAs: retail_167=0x002CFFC0, steam_167=0x002CFD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GraphicsDevice_DrawMeshBinding = 16077u;
+
 // [function] ModelResource_Destruct | void ModelResource_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Destruct for ModelResource (primary vtable vt_ModelResource at 0x00BF7104)
 // RVAs: retail_167=0x002D0600, steam_167=0x002D03A0, ea_169=unmapped, origin_169=unmapped
@@ -25197,6 +25367,11 @@ inline constexpr uint32_t ModelResource_Construct = 16101u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/ModelClone'
 // RVAs: retail_167=0x002D08B0, steam_167=0x002D0650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelClone_Alloc = 16103u;
+
+// [function] Stream_AlignWrite4Bytes | void Stream_AlignWrite4Bytes(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pads stream with zero bytes until position is 4-byte aligned
+// RVAs: retail_167=0x002D0BC0, steam_167=0x002D0960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_AlignWrite4Bytes = 16108u;
 
 // [function] VBUF_WriteChunk | void VBUF_WriteChunk(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'VBUF' (0x46554256) chunk header & payload
@@ -25713,6 +25888,11 @@ inline constexpr uint32_t SceneQuadtree_Alloc = 16543u;
 // RVAs: retail_167=0x002E7140, steam_167=0x002E7300, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPieHeadLodOverride_Create = 16568u;
 
+// [function] SceneLODScheduler_UpdateObjects | void SceneLODScheduler_UpdateObjects(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Renderer/SceneLODScheduler/objlist'
+// RVAs: retail_167=0x002E78B0, steam_167=0x002E7A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneLODScheduler_UpdateObjects = 16580u;
+
 // [function] SceneLODScheduler_Update
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002E7BF0, steam_167=0x002E7DB0, ea_169=unmapped, origin_169=unmapped
@@ -26037,6 +26217,11 @@ inline constexpr uint32_t SceneObjMgrListener_DeletingDtor = 17037u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00303CA0, steam_167=0x00303CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderObject_HandleNotification = 17038u;
+
+// [function] SceneObjectManager_InitSpeedTreeClusterModelSet | int SceneObjectManager_InitSpeedTreeClusterModelSet(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Renderer/SceneObjectManager/SpeedTreeClusterModelSet'
+// RVAs: retail_167=0x00305140, steam_167=0x00305260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObjectManager_InitSpeedTreeClusterModelSet = 17040u;
 
 // [function] SceneSpatialOwner_UpdateObjectCell | undefined __thiscall SceneSpatialOwner_UpdateObjectCell(void * this, int param_1, float * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -26388,6 +26573,11 @@ inline constexpr uint32_t Swarm_ResourcesBase_ReleaseMaps = 17435u;
 // RVAs: retail_167=0x00320C10, steam_167=0x00320C70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SwarmSystemService_Init = 17447u;
 
+// [function] SwarmRenderer_ProcessDrawList | void SwarmRenderer_ProcessDrawList(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Renderer/SwarmRenderer/tDrawList'
+// RVAs: retail_167=0x00321280, steam_167=0x003212E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmRenderer_ProcessDrawList = 17451u;
+
 // [function] TexCompFixupLOD_Apply | undefined4 __thiscall TexCompFixupLOD_Apply(void * this, int * param_1, undefined4 * param_2, undefined4 param_3, undefined4 * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003227B0, steam_167=0x00322810, ea_169=unmapped, origin_169=unmapped
@@ -26572,6 +26762,11 @@ inline constexpr uint32_t TempIndexBuffer_Alloc = 17713u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tier 7b: references 'ResourceSystem/DatabaseIndex'
 // RVAs: retail_167=0x0032DAC0, steam_167=0x0032DB40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_DatabaseIndex_Init = 17724u;
+
+// [function] DirectoryManager_UpdateDBList | uint32_t DirectoryManager_UpdateDBList(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'ResourceSystem/DirectoryManager/dbList'
+// RVAs: retail_167=0x0032E9F0, steam_167=0x0032EA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirectoryManager_UpdateDBList = 17761u;
 
 // [function] ResourceManager_ReplaceGlobalInterface | undefined4 __cdecl ResourceManager_ReplaceGlobalInterface(undefined4 newInterface)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27297,6 +27492,11 @@ inline constexpr uint32_t IC_Route_GetOption = 18343u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteEvent_CreateRouteEvent (callers=5)
 // RVAs: retail_167=0x0034E5A0, steam_167=0x0034E390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteEvent_CreateRouteEvent = 18344u;
+
+// [function] Object_SetTransformWorldMatrix | void Object_SetTransformWorldMatrix(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets TransformComponent and calls TransformComponent_SetWorldMatrix
+// RVAs: retail_167=0x0034EED0, steam_167=0x0034ECC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_SetTransformWorldMatrix = 18350u;
 
 // [function] SacsDriverType_QueryInterface | undefined1 * __thiscall SacsDriverType_QueryInterface(void * this, int requestedInterfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28173,6 +28373,11 @@ inline constexpr uint32_t WorldCallback_FamilyFundsCanBeCharged = 18912u;
 // RVAs: retail_167=0x00393370, steam_167=0x00392FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DetailedLotMonitor_PollLoadedLots = 18929u;
 
+// [function] Lot_ObjectPlacementTestContext_Init | void Lot_ObjectPlacementTestContext_Init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'World/Lot/tObjectPlacementTestContext/*'
+// RVAs: retail_167=0x00393B80, steam_167=0x00393790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_ObjectPlacementTestContext_Init = 18935u;
+
 // [function] World_StoreNamedCallbackForEvent | undefined __cdecl World_StoreNamedCallbackForEvent(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00396510, steam_167=0x00396150, ea_169=unmapped, origin_169=unmapped
@@ -28192,6 +28397,11 @@ inline constexpr uint32_t World_AddObjectToObjectManager = 18957u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00398D90, steam_167=0x00398A20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectPlacement_AdmitCreatedOwner = 18958u;
+
+// [function] MaterialMaker_InitStorage | void MaterialMaker_InitStorage(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Renderer/MaterialMaker/{StorageBuffer,Items}'
+// RVAs: retail_167=0x00399680, steam_167=0x00399300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialMaker_InitStorage = 18978u;
 
 // [function] MaterialParams_AppendEntryPayload | undefined __thiscall MaterialParams_AppendEntryPayload(void * this, undefined4 param_1, undefined4 param_2, void * param_3, int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28467,6 +28677,11 @@ inline constexpr uint32_t SpeedTree_LeafTexture_Init = 19339u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SpeedTree/IdvFileName'
 // RVAs: retail_167=0x003B4690, steam_167=0x003B4310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IdvFileName_Alloc = 19340u;
+
+// [function] SpeedTree_LeafLod_Build | void SpeedTree_LeafLod_Build(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'SpeedTree/LeafLod'
+// RVAs: retail_167=0x003B4D00, steam_167=0x003B4980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_LeafLod_Build = 19345u;
 
 // [function] SptMap_ReadSevenChannels | void SptMap_ReadSevenChannels(int * channels, int * cursor)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28767,6 +28982,11 @@ inline constexpr uint32_t HttpClient_InitResponseStream = 19695u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for Services_CsvFile (vtable 0x00C185C8, EASTL tag 'Services/CsvFile/{mpBuffers,mUtf8Buffer,mUcs2Buffer,pStreamBuffer}')
 // RVAs: retail_167=0x003CAEF0, steam_167=0x003CAD40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Services_CsvFile_Construct = 19735u;
+
+// [function] HttpHeader_InitHeaders | void HttpHeader_InitHeaders(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'SIGS/HttpHeader/mHeaders'
+// RVAs: retail_167=0x003CBB60, steam_167=0x003CB9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HttpHeader_InitHeaders = 19740u;
 
 // [function] DataClassResourceFactory_Construct | void DataClassResourceFactory_Construct(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource factory constructor/registrar
@@ -30578,6 +30798,11 @@ inline constexpr uint32_t SacsRandomNodeFactory_VSlot13 = 21005u;
 // RVAs: retail_167=0x003FE870, steam_167=0x003FEC90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsState_ReadRecord = 21007u;
 
+// [function] Sacs_HashMapUintUintCustom_Init | int Sacs_HashMapUintUintCustom_Init(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'SACS/HashMapUintUintCustom'
+// RVAs: retail_167=0x003FE960, steam_167=0x003FED80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sacs_HashMapUintUintCustom_Init = 21008u;
+
 // [function] SacsStateFactory_VSlot14
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[14] method for SacsStateFactory
 // RVAs: retail_167=0x003FEA80, steam_167=0x003FEEA0, ea_169=unmapped, origin_169=unmapped
@@ -31128,6 +31353,11 @@ inline constexpr uint32_t RoutingPolygonFootprint_ReadPayload = 21292u;
 // RVAs: retail_167=0x001D3680, steam_167=0x00410DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DwordVector_CopyAssign_5D3680 = 21328u;
 
+// [function] RoutingData_BuildConnections | void RoutingData_BuildConnections(uint32_t param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/{WaypointsLevelOfInterest,ChunkFootprints,RoutingDataCT/connections}'
+// RVAs: retail_167=0x004131B0, steam_167=0x004135F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingData_BuildConnections = 21350u;
+
 // [function] HashChainsNext12_EraseIterator | int * __thiscall HashChainsNext12_EraseIterator(void * this, int * outNextIterator, int nodeBits, int * bucketSlot)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0084C890, steam_167=0x00415C00, ea_169=unmapped, origin_169=unmapped
@@ -31137,6 +31367,11 @@ inline constexpr uint32_t HashChainsNext12_EraseIterator = 21365u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/DisplayQuadtree'
 // RVAs: retail_167=0x00415ED0, steam_167=0x004162D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DisplayQuadtree_Alloc = 21370u;
+
+// [function] Routing_DebugPortals | void Routing_DebugPortals(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Debug/DebugPortals'
+// RVAs: retail_167=0x00416700, steam_167=0x00416AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_DebugPortals = 21375u;
 
 // [function] DisplayWorldRoutingData_Alloc | void DisplayWorldRoutingData_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/DisplayWorldRoutingData'
@@ -31217,6 +31452,16 @@ inline constexpr uint32_t RoutingInterestPoint_Alloc = 21511u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_PlaceDestinationPointImpl (callers=1)
 // RVAs: retail_167=0x00422510, steam_167=0x00422990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteManager_PlaceDestinationPoint = 21519u;
+
+// [function] Routing_UpdateSocialPlacementFootprints | bool Routing_UpdateSocialPlacementFootprints(uint32_t *param_1,uint32_t param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Routing/SocialPlacementFootprints'
+// RVAs: retail_167=0x00423F60, steam_167=0x004243E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UpdateSocialPlacementFootprints = 21537u;
+
+// [function] Routing_SocialGroupPlacementRayCast | uint32_t Routing_SocialGroupPlacementRayCast(uint32_t *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Routing/SocialGroupPlacementRayCast/FootprintSet'
+// RVAs: retail_167=0x004243D0, steam_167=0x00424850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_SocialGroupPlacementRayCast = 21546u;
 
 // [function] ObjectSlotResource_VSlot3 | void ObjectSlotResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for ObjectSlotResource
@@ -31448,6 +31693,11 @@ inline constexpr uint32_t LocomotionControllerBuilder_GetDistance = 22018u;
 // RVAs: retail_167=0x0044AAF0, steam_167=0x0044B590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConformToRouteController_Alloc = 22019u;
 
+// [function] ASBody_OnControllerStarted | void ASBody_OnControllerStarted(int *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Animation/ASBody/OnControllerStarted'
+// RVAs: retail_167=0x0044C4B0, steam_167=0x0044CF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ASBody_OnControllerStarted = 22025u;
+
 // [function] Animation_TimeScaleController_Destruct | void Animation_TimeScaleController_Destruct(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructs Animation/TimeScaleController
 // RVAs: retail_167=0x00454030, steam_167=0x00454A80, ea_169=unmapped, origin_169=unmapped
@@ -31472,6 +31722,11 @@ inline constexpr uint32_t AnimatedStairsBody_Begin = 22064u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for VehicleBody (vtable 0x00C287C8, EASTL tag 'Locomotion/VehicleBody/{Cruise,Decelerate}')
 // RVAs: retail_167=0x004597D0, steam_167=0x0045A100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VehicleBody_Construct = 22137u;
+
+// [function] Locomotion_FootprintSet_Update | uint32_t Locomotion_FootprintSet_Update(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Locomotion/FootprintSet'
+// RVAs: retail_167=0x0045AB20, steam_167=0x0045B470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Locomotion_FootprintSet_Update = 22168u;
 
 // [function] Audio_SubmitKeyedPlayCommand | undefined __cdecl Audio_SubmitKeyedPlayCommand(undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31727,6 +31982,16 @@ inline constexpr uint32_t SimpleDownloadManifest_Destruct = 22665u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Services/SimpleFileDownload pMemoryStream & pFile
 // RVAs: retail_167=0x0047A150, steam_167=0x0047ABD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimpleFileDownload_OpenStream = 22702u;
+
+// [function] TSLHost_ParseDownloadManifestResponse | char TSLHost_ParseDownloadManifestResponse(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'SIGS/TSLHost/DownloadManifestResponse/*'
+// RVAs: retail_167=0x0047A6B0, steam_167=0x0047B130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TSLHost_ParseDownloadManifestResponse = 22703u;
+
+// [function] TSLHost_ParseAuthorizedManifestResponse | uint8_t TSLHost_ParseAuthorizedManifestResponse(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'SIGS/TSLHost/AuthorizedManifestResponse/*'
+// RVAs: retail_167=0x0047A9D0, steam_167=0x0047B450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TSLHost_ParseAuthorizedManifestResponse = 22704u;
 
 // [function] j_ves_icall_System_Environment_get_Platform
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ves_icall_System_Environment_get_Platform (0x00376990)
@@ -32467,6 +32732,11 @@ inline constexpr uint32_t DecalEffect_DeletingDtor = 24214u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupDistribute
 // RVAs: retail_167=0x004C9E90, steam_167=0x004CB2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupDistribute_ParseLine = 24222u;
+
+// [function] Swarm_ISurface_InitEffects | void Swarm_ISurface_InitEffects(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Swarm/ISurface/{mCollideEffect,mDeathEffect}'
+// RVAs: retail_167=0x004C9EC0, steam_167=0x004CB2E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ISurface_InitEffects = 24223u;
 
 // [function] Stream_ReadZeroTerminatedByteString | void * Stream_ReadZeroTerminatedByteString(void * stream, void * stringBuffer)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33238,10 +33508,25 @@ inline constexpr uint32_t ArgScript_FastRibbonEffect_ParseLine = 24726u;
 // RVAs: retail_167=0x00506E20, steam_167=0x00508160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RibbonEffect_Alloc = 24750u;
 
+// [function] Stream_WriteUInt32Vector | uint32_t Stream_WriteUInt32Vector(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Writes count and uint32 vector elements via Stream_WriteUInt32
+// RVAs: retail_167=0x00508670, steam_167=0x005099B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteUInt32Vector = 24761u;
+
 // [function] ArgScript_GroupScreen_ParseLine | void ArgScript_GroupScreen_ParseLine(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupScreen
 // RVAs: retail_167=0x005086C0, steam_167=0x00509A00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupScreen_ParseLine = 24762u;
+
+// [function] Stream_ReadByteVector | uint32_t Stream_ReadByteVector(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Reads count, resizes byte vector, and reads bytes
+// RVAs: retail_167=0x00509510, steam_167=0x0050A8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_ReadByteVector = 24791u;
+
+// [function] Stream_ReadWord32Vector | uint32_t Stream_ReadWord32Vector(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Reads count, resizes uint32 vector, and reads words
+// RVAs: retail_167=0x00509560, steam_167=0x0050A910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_ReadWord32Vector = 24792u;
 
 // [function] ArgScript_ScreenMode_ParseLine | void ArgScript_ScreenMode_ParseLine(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenMode
@@ -34018,6 +34303,11 @@ inline constexpr uint32_t ParameterRecords_GuardedInsertionByUnsignedHash = 2564
 // RVAs: retail_167=0x005397A0, steam_167=0x0053AD80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ParameterRecords_UnguardedInsertionByUnsignedHash = 25648u;
 
+// [function] Objects_SpecificationStorage_Init | void Objects_SpecificationStorage_Init(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Objects/{SpecificationFields,SpecificationStorage}'
+// RVAs: retail_167=0x00539A40, steam_167=0x0053B020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_SpecificationStorage_Init = 25653u;
+
 // [function] ParameterRecords_PartitionByUnsignedHash | uint * ParameterRecords_PartitionByUnsignedHash(uint * first, uint * last, uint * pivotRecord, uint unusedComparatorWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00539A80, steam_167=0x0053B060, ea_169=unmapped, origin_169=unmapped
@@ -34538,6 +34828,11 @@ inline constexpr uint32_t FootprintComponent_IsNamedEnabled = 25921u;
 // RVAs: retail_167=0x00545080, steam_167=0x005465C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintComponent_NextPolygonByRuntimeFlags = 25922u;
 
+// [function] Object_UpdateRoutingWorldLot | uint32_t Object_UpdateRoutingWorldLot(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets FootprintComponent and calls RoutingWorld_UpdateObjectLot
+// RVAs: retail_167=0x00545A30, steam_167=0x00546F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_UpdateRoutingWorldLot = 25926u;
+
 // [function] FootprintPolygonVector_Clear | undefined FootprintPolygonVector_Clear(uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00546280, steam_167=0x00547780, ea_169=unmapped, origin_169=unmapped
@@ -34613,6 +34908,11 @@ inline constexpr uint32_t FootprintComponent_SetResourceLayers = 25955u;
 // RVAs: retail_167=0x00547840, steam_167=0x00548D80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintComponent_LoadAndInstallResources = 25956u;
 
+// [function] Object_LoadFootprintResources | uint32_t Object_LoadFootprintResources(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets FootprintComponent and calls FootprintComponent_LoadAndInstallResources
+// RVAs: retail_167=0x00547A50, steam_167=0x00548F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_LoadFootprintResources = 25958u;
+
 // [function] LightingComponent_GetDescriptor | uint32_t LightingComponent_GetDescriptor(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns static ComponentDescriptor for LightingComponent
 // RVAs: retail_167=0x00547B80, steam_167=0x005490C0, ea_169=unmapped, origin_169=unmapped
@@ -34662,6 +34962,16 @@ inline constexpr uint32_t LightingComponent_InitializeResourceFromParameters = 2
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00547F20, steam_167=0x00549450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingComponent_QueueResourceAndReplayControls = 25972u;
+
+// [function] Object_QueueLightingResourceKey | uint32_t Object_QueueLightingResourceKey(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets LightingComponent and calls LightingComponent_QueueResourceKey
+// RVAs: retail_167=0x00548020, steam_167=0x00549550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_QueueLightingResourceKey = 25973u;
+
+// [function] Object_QueueLightingResourceAndReplayControls | uint32_t Object_QueueLightingResourceAndReplayControls(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets LightingComponent and calls LightingComponent_QueueResourceAndReplayControls
+// RVAs: retail_167=0x00548050, steam_167=0x00549580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_QueueLightingResourceAndReplayControls = 25974u;
 
 // [function] World_LightSetColor | void World_LightSetColor(float param_1,float param_2,float param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LightSetColorImpl (callers=1)
@@ -34723,6 +35033,21 @@ inline constexpr uint32_t ModelComponent_ApplyInsertionBoundsFlags = 26005u;
 // RVAs: retail_167=0x00548ED0, steam_167=0x0054A400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignModePresetResource_Alloc = 26006u;
 
+// [function] Object_ApplyModelInsertionBoundsFlags | uint32_t Object_ApplyModelInsertionBoundsFlags(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets ModelComponent and calls ModelComponent_ApplyInsertionBoundsFlags
+// RVAs: retail_167=0x00548F60, steam_167=0x0054A490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_ApplyModelInsertionBoundsFlags = 26007u;
+
+// [function] Object_EnqueueModelSceneEntryDefault | uint32_t Object_EnqueueModelSceneEntryDefault(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets ModelComponent and calls ModelComponent_EnqueueSceneEntry(0,0,0)
+// RVAs: retail_167=0x00549050, steam_167=0x0054A580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_EnqueueModelSceneEntryDefault = 26011u;
+
+// [function] Object_EnqueueModelSceneEntry | uint32_t Object_EnqueueModelSceneEntry(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets ModelComponent and calls ModelComponent_EnqueueSceneEntry
+// RVAs: retail_167=0x00549080, steam_167=0x0054A5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_EnqueueModelSceneEntry = 26012u;
+
 // [function] Model_OnVisualStateChanged | bool Model_OnVisualStateChanged(void * object, char * summary3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005490C0, steam_167=0x0054A5F0, ea_169=unmapped, origin_169=unmapped
@@ -34773,6 +35098,11 @@ inline constexpr uint32_t ModelComponent_PresentResourceAndSavedMaterial = 26045
 // RVAs: retail_167=0x0054BDE0, steam_167=0x0054D380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelComponent_RepublishCurrentResource = 26047u;
 
+// [function] Object_RepublishModelResource | uint32_t Object_RepublishModelResource(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets ModelComponent and calls ModelComponent_RepublishCurrentResource
+// RVAs: retail_167=0x0054BEB0, steam_167=0x0054D450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_RepublishModelResource = 26048u;
+
 // [function] ModelComponent_AssignSavedModelState | undefined4 __thiscall ModelComponent_AssignSavedModelState(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0054BF10, steam_167=0x0054D4B0, ea_169=unmapped, origin_169=unmapped
@@ -34808,6 +35138,11 @@ inline constexpr uint32_t StreamWriter_WriteBooleanCheckedAlt = 26057u;
 // RVAs: retail_167=0x0054C4F0, steam_167=0x0054DAA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Objects_SetVisibleForLOS = 26059u;
 
+// [function] Object_RemovePhysicsShape | uint32_t Object_RemovePhysicsShape(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets PhysicsComponent and calls PhysicsWorld_RemoveShape
+// RVAs: retail_167=0x0054C6C0, steam_167=0x0054DC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_RemovePhysicsShape = 26063u;
+
 // [function] Physics_OnVisualStateChanged | bool Physics_OnVisualStateChanged(void * object, char * summary3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0054C740, steam_167=0x0054DCF0, ea_169=unmapped, origin_169=unmapped
@@ -34838,6 +35173,11 @@ inline constexpr uint32_t SACS_ComponentCollectQuiescentSoleRefDrivers_94D390 = 
 // RVAs: retail_167=0x0054D490, steam_167=0x0054EA40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsComponent_ResetAndUnpublishDrivers = 26079u;
 
+// [function] Object_ReleaseSacsDriverRows | uint32_t Object_ReleaseSacsDriverRows(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets SacsComponent and calls SACS_ComponentReleaseDriverRows_94D320
+// RVAs: retail_167=0x0054D4C0, steam_167=0x0054EA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_ReleaseSacsDriverRows = 26080u;
+
 // [function] SACS_ComponentDeletingDestructor_94D530 | void * __thiscall SACS_ComponentDeletingDestructor_94D530(void * this, byte param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0054D530, steam_167=0x0054EAE0, ea_169=unmapped, origin_169=unmapped
@@ -34858,6 +35198,16 @@ inline constexpr uint32_t SACS_ComponentRetainAndStoreDriver_94D5B0 = 26083u;
 // RVAs: retail_167=0x0054D830, steam_167=0x0054EDE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptComponent_GetDescriptor = 26087u;
 
+// [function] Object_CreateScriptObject | uint32_t Object_CreateScriptObject(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets ScriptComponent and calls ScriptComponent_CreateScriptObject(0)
+// RVAs: retail_167=0x0054DFC0, steam_167=0x0054F570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_CreateScriptObject = 26100u;
+
+// [function] Object_DestroyScriptObject | uint32_t Object_DestroyScriptObject(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets ScriptComponent and releases script handle via ScriptHost_GetWorld
+// RVAs: retail_167=0x0054DFF0, steam_167=0x0054F5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_DestroyScriptObject = 26101u;
+
 // [function] ScriptComponent_RegisterEvents
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for ScriptComponent
 // RVAs: retail_167=0x0054E2A0, steam_167=0x0054F890, ea_169=unmapped, origin_169=unmapped
@@ -34872,6 +35222,11 @@ inline constexpr uint32_t ScriptComponent_Construct = 26110u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[4] (DescriptorCallback4) for ScriptComponent
 // RVAs: retail_167=0x0054E660, steam_167=0x0054FC50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptComponent_DescriptorCallback4 = 26112u;
+
+// [function] ScriptComponent_LoadRawData | uint8_t ScriptComponent_LoadRawData(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Objects/ScriptComponent/RawData'
+// RVAs: retail_167=0x0054E910, steam_167=0x0054FF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptComponent_LoadRawData = 26116u;
 
 // [function] SimComponent_GetDescriptor | uint32_t SimComponent_GetDescriptor(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns static ComponentDescriptor for SimComponent
@@ -35018,6 +35373,11 @@ inline constexpr uint32_t SlotComponent_SetBindingWord = 26189u;
 // RVAs: retail_167=0x005518D0, steam_167=0x00552E80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotComponent_RemoveChildPointBinding = 26192u;
 
+// [function] Object_SetSlotBindingWord | uint32_t Object_SetSlotBindingWord(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets SlotComponent and calls SlotComponent_SetBindingWord
+// RVAs: retail_167=0x00551960, steam_167=0x00552F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_SetSlotBindingWord = 26193u;
+
 // [function] Slot_PropagateAggregateVisibility | bool Slot_PropagateAggregateVisibility(void * this, char * summary3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00551A20, steam_167=0x00552FD0, ea_169=unmapped, origin_169=unmapped
@@ -35137,6 +35497,11 @@ inline constexpr uint32_t TransformComponent_DeletingDtor = 26317u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005561A0, steam_167=0x00557770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformComponent_NotifyLargePositionChange = 26321u;
+
+// [function] Object_FindChildSlotBinding | uint32_t Object_FindChildSlotBinding(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets SlotComponent and calls SlotsComponent_FindChildSlotBinding
+// RVAs: retail_167=0x00556300, steam_167=0x005578D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_FindChildSlotBinding = 26322u;
 
 // [function] TransformComponent_QueryParentPointAndFlags | undefined4 __thiscall TransformComponent_QueryParentPointAndFlags(void * this, char * param_1, undefined1 * param_2, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -35397,6 +35762,11 @@ inline constexpr uint32_t TreeComponent_ReadBinaryPrimitives = 26428u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055C480, steam_167=0x0055DAC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeComponent_ReadPropertyPrimitives = 26429u;
+
+// [function] Object_ApplyTreeTransform | uint32_t Object_ApplyTreeTransform(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets TreeComponent and calls TreeComponent_ApplyObjectTransform
+// RVAs: retail_167=0x0055CB70, steam_167=0x0055E1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_ApplyTreeTransform = 26432u;
 
 // [function] TreeComponent_RegisterEvents
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for TreeComponent
@@ -35993,6 +36363,11 @@ inline constexpr uint32_t CameraPreset_DispatchInput = 26980u;
 // RVAs: retail_167=0x00582E60, steam_167=0x00584550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_GetOwnerFromGlobalLink = 27045u;
 
+// [function] DatabaseCache_BuildCacheIndex | uint8_t DatabaseCache_BuildCacheIndex(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'ResourceSystem/DatabaseCache/CacheIndex/installStr'
+// RVAs: retail_167=0x00583580, steam_167=0x00584C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DatabaseCache_BuildCacheIndex = 27061u;
+
 // [function] ContentManager_InitContentPatch | void ContentManager_InitContentPatch(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates ResourceSystem/DownloadContent/ContentManager/mpContentPatch
 // RVAs: retail_167=0x00583810, steam_167=0x00584EB0, ea_169=unmapped, origin_169=unmapped
@@ -36038,6 +36413,11 @@ inline constexpr uint32_t ContentManager_LoadSpreadsheetData = 27123u;
 // RVAs: retail_167=0x00587C60, steam_167=0x00589240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentManager_LoadSocialData = 27176u;
 
+// [function] DownloadContent_ExportBin_ReadContentName | uint8_t DownloadContent_ExportBin_ReadContentName(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/DownloadContent/ExportBin/ImportInfo/contentName'
+// RVAs: retail_167=0x00588920, steam_167=0x00589F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ExportBin_ReadContentName = 27193u;
+
 // [function] DownloadContent_DoesPkgContainPaidContent | uint8_t DownloadContent_DoesPkgContainPaidContent(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Opens DBPF package checking paid content
 // RVAs: retail_167=0x00588B80, steam_167=0x0058A160, ea_169=unmapped, origin_169=unmapped
@@ -36058,6 +36438,11 @@ inline constexpr uint32_t ContentManager_OpenDBCache = 27226u;
 // RVAs: retail_167=0x0058BA60, steam_167=0x0058D040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentManager_OpenPackageStream = 27227u;
 
+// [function] ContentManager_InstallWorld_StringTables | uint32_t ContentManager_InstallWorld_StringTables(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/ContentManager/InstallWorld/stringTableKeyList'
+// RVAs: retail_167=0x0058C7E0, steam_167=0x0058DDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ContentManager_InstallWorld_StringTables = 27234u;
+
 // [function] ContentManager_InitEntitledClassnames | int * ContentManager_InitEntitledClassnames(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates DownloadContent/ContentManager/mEntitledClassnames
 // RVAs: retail_167=0x0058CFA0, steam_167=0x0058E580, ea_169=unmapped, origin_169=unmapped
@@ -36077,6 +36462,11 @@ inline constexpr uint32_t ContentManager_LoadContentPatch = 27293u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for ContentPatchRecord (vtable 0x00C49278, EASTL tag 'SIGS/ContentPatchRecord/{mFileName,tokens}')
 // RVAs: retail_167=0x00593190, steam_167=0x005947B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentPatchRecord_Construct = 27314u;
+
+// [function] DownloadContent_ContentSource_ScanDBList | int ******* DownloadContent_ContentSource_ScanDBList(int *******param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Scratch/DownloadContent/ContentSource/*'
+// RVAs: retail_167=0x005938D0, steam_167=0x00594EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ContentSource_ScanDBList = 27318u;
 
 // [function] Crypto_EncryptData | bool Crypto_EncryptData(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CryptoAPI: CryptCreateHash -> CryptHashData -> CryptDeriveKey -> CryptEncrypt
@@ -36173,6 +36563,11 @@ inline constexpr uint32_t Sims3Pack_ResolveContentResourceType = 27409u;
 // RVAs: retail_167=0x0059BF80, steam_167=0x0059D760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_CopyPackageContents = 27418u;
 
+// [function] DownloadContent_AddDependentCompositor | uint8_t DownloadContent_AddDependentCompositor(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/DownloadContent/AddDependentCompositor/FabricKeys'
+// RVAs: retail_167=0x0059D0A0, steam_167=0x0059E880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_AddDependentCompositor = 27428u;
+
 // [function] DownloadContent_DoesPkgContainPaidContentEx | uint8_t DownloadContent_DoesPkgContainPaidContentEx(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Opens DBPF package checking paid content (variant)
 // RVAs: retail_167=0x0059D1F0, steam_167=0x0059E9D0, ea_169=unmapped, origin_169=unmapped
@@ -36187,6 +36582,11 @@ inline constexpr uint32_t ReferenceTable_ReadResourceKeys = 27430u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Creates Sims3Pack from DBPF package
 // RVAs: retail_167=0x0059E0D0, steam_167=0x0059F8B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_CreateSims3PackFromPackage = 27437u;
+
+// [function] DownloadContentUtils_AddDependentTexComps | uint32_t DownloadContentUtils_AddDependentTexComps(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Scratch/DownloadContentUtils/AddDependentTexComps/*'
+// RVAs: retail_167=0x0059ED80, steam_167=0x005A0560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContentUtils_AddDependentTexComps = 27442u;
 
 // [function] DownloadedResourceListHelper_OpenDB | uint32_t DownloadedResourceListHelper_OpenDB(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Opens Scratch/DownloadContent/DownloadedResourceListHelper/DB
@@ -36313,6 +36713,16 @@ inline constexpr uint32_t BaseExportResource_Create = 27584u;
 // RVAs: retail_167=0x005A67A0, steam_167=0x005A8140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimExport_WriteContainer = 27589u;
 
+// [function] DownloadContent_ExportLocalKeyDependents | uint32_t DownloadContent_ExportLocalKeyDependents(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,int param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Scratch/DownloadContent/ExportLocalKeyDependents/*'
+// RVAs: retail_167=0x005A6E20, steam_167=0x005A87C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ExportLocalKeyDependents = 27595u;
+
+// [function] DownloadContent_ExportResources_LocalKeyList | uint32_t DownloadContent_ExportResources_LocalKeyList(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/DownloadContent/ExportResources/LocalKeyList'
+// RVAs: retail_167=0x005A7B40, steam_167=0x005A94C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ExportResources_LocalKeyList = 27605u;
+
 // [function] SimExport_ReadContainer | undefined4 __thiscall SimExport_ReadContainer(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005A8430, steam_167=0x005A9DB0, ea_169=unmapped, origin_169=unmapped
@@ -36337,6 +36747,11 @@ inline constexpr uint32_t DownloadContent_InitExportContext = 27636u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ExportResource packaging helper (keysToPackage/KeyRemapHashMap/knmKeyList)
 // RVAs: retail_167=0x005AD300, steam_167=0x005AEB70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_ExportResource = 27638u;
+
+// [function] DownloadContent_ExportAsset | char DownloadContent_ExportAsset(int param_1,int *param_2,void **param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Scratch/DownloadContent/ExportAsset/{name16,archivePath}'
+// RVAs: retail_167=0x005ADF50, steam_167=0x005AF7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ExportAsset = 27639u;
 
 // [function] GameVersion_Format | undefined __stdcall GameVersion_Format(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -36422,6 +36837,11 @@ inline constexpr uint32_t SimExportCallbackHandler_Construct = 27889u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0082A4E0, steam_167=0x005C5280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DwordVector_ResizePreservingPrefix = 27895u;
+
+// [function] Stream_WriteUInt32IfNonNull | void Stream_WriteUInt32IfNonNull(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Null-checked Stream_WriteUInt32 wrapper
+// RVAs: retail_167=0x005C4270, steam_167=0x005C5AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteUInt32IfNonNull = 27902u;
 
 // [function] Sims3Pack_CopyHeaderAndManifest | bool Sims3Pack_CopyHeaderAndManifest(void * inputStream, void * outputStream, byte manifestOnly)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -36552,6 +36972,11 @@ inline constexpr uint32_t SimStorage_SaveTravelSim = 28011u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Opens SimStorageManager dbpf by path
 // RVAs: retail_167=0x005CB810, steam_167=0x005CD310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimStorageManager_OpenDBPFByPath = 28012u;
+
+// [function] DownloadContent_ExtractKeyList | uint32_t DownloadContent_ExtractKeyList(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/DownloadContent/ExtractKeyList'
+// RVAs: retail_167=0x005CC2E0, steam_167=0x005CDDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ExtractKeyList = 28027u;
 
 // [function] StoreItemsManagerService_Shutdown | void __thiscall StoreItemsManagerService_Shutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_StoreItemsManagerService
@@ -38293,6 +38718,16 @@ inline constexpr uint32_t Wall_SetLastPostTNSId = 30408u;
 // RVAs: retail_167=0x003F6770, steam_167=0x00644910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WordSet_CopyConstruct = 30431u;
 
+// [function] BalconyDetector_FloodFillBalcony | uint8_t BalconyDetector_FloodFillBalcony(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/BalconyDetector/FloodFillBalcony/tileArray'
+// RVAs: retail_167=0x00643320, steam_167=0x00644B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BalconyDetector_FloodFillBalcony = 30435u;
+
+// [function] BalconyDetector_CollectTiles | void BalconyDetector_CollectTiles(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/BalconyDetector/Tiles'
+// RVAs: retail_167=0x00643B40, steam_167=0x006453E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BalconyDetector_CollectTiles = 30448u;
+
 // [function] BaseRoofType_Construct | void BaseRoofType_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for BaseRoofType (vtable 0x00C5FD40, EASTL tag 'World/BaseRoofType/Grid2D')
 // RVAs: retail_167=0x00645700, steam_167=0x00646FA0, ea_169=unmapped, origin_169=unmapped
@@ -38408,10 +38843,20 @@ inline constexpr uint32_t WeatherClouds_CreateVertexFormat = 30637u;
 // RVAs: retail_167=0x0064F2B0, steam_167=0x00650B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Weather_Clouds_CreateBuffers = 30638u;
 
+// [function] CurvedPoolHelper_MayPlaceCurvedPool | uint32_t CurvedPoolHelper_MayPlaceCurvedPool(int param_1,uint32_t param_2,float *param_3,int param_4,int param_5,uint32_t param_6,uint32_t param_7,int param_8,uint32_t *param_9,float *param_10)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/CurvedPoolHelper/MayPlaceCurvedPool'
+// RVAs: retail_167=0x00651DB0, steam_167=0x006534A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CurvedPoolHelper_MayPlaceCurvedPool = 30679u;
+
 // [function] LotLayerCollection_TestPackedCell
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00654D20, steam_167=0x00656420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLayerCollection_TestPackedCell = 30704u;
+
+// [function] CurvedPoolManager_UpdateWallLocSet | uint8_t CurvedPoolManager_UpdateWallLocSet(int param_1,float *param_2,float param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/CurvedPoolManager/WallLocSet'
+// RVAs: retail_167=0x00658C00, steam_167=0x0065A3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CurvedPoolManager_UpdateWallLocSet = 30748u;
 
 // [function] CurvedPoolPreview_CreateVertexFormat | uint32_t CurvedPoolPreview_CreateVertexFormat(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/CurvedPoolPreview/VertexFormat'
@@ -38633,6 +39078,11 @@ inline constexpr uint32_t FenceRenderer_AddFencePost = 31083u;
 // RVAs: retail_167=0x0066CA70, steam_167=0x0066E140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AppendRetainedMessageRecord = 31092u;
 
+// [function] FenceRenderManager_UpdateForFogOfExplorationRooms | void FenceRenderManager_UpdateForFogOfExplorationRooms(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/FenceRenderManager/UpdateForFogOfExplorationRooms/roomSet'
+// RVAs: retail_167=0x0066DB10, steam_167=0x0066F1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FenceRenderManager_UpdateForFogOfExplorationRooms = 31117u;
+
 // [function] FenceRenderManager_UpdateFenceSnow | void FenceRenderManager_UpdateFenceSnow(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/FenceRenderManager/UpdateFenceSnow'
 // RVAs: retail_167=0x0066EEF0, steam_167=0x006705C0, ea_169=unmapped, origin_169=unmapped
@@ -38647,6 +39097,11 @@ inline constexpr uint32_t FenceSnowRenderer_CreateVertexFormat = 31144u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001CA970, steam_167=0x006725E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Vector16_CopyRangeAndReturnEnd = 31153u;
+
+// [function] FenceSnowRenderer_BuildGeometry | void FenceSnowRenderer_BuildGeometry(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Scratch/FenceSnowRenderer/{PosData,NormData,TangentData}'
+// RVAs: retail_167=0x00673820, steam_167=0x00675480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FenceSnowRenderer_BuildGeometry = 31182u;
 
 // [function] WallGraph_Alloc | void WallGraph_Alloc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/FloorEdgeSnowRenderer/WallGraph'
@@ -38878,6 +39333,11 @@ inline constexpr uint32_t FloorGeometry_SetQuarterSubsetAndRotation = 31413u;
 // RVAs: retail_167=0x00688590, steam_167=0x00689F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderMasks_Alloc = 31414u;
 
+// [function] FloorGeometry_UpdatePaints | void FloorGeometry_UpdatePaints(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'LotRenderer/FloorGeometry/UpdatePaints/paintKeys'
+// RVAs: retail_167=0x00688F20, steam_167=0x0068A890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorGeometry_UpdatePaints = 31418u;
+
 // [function] Catalog_TestGardenCategoryOrLowFunctionBit31 | undefined4 __fastcall Catalog_TestGardenCategoryOrLowFunctionBit31(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0068B160, steam_167=0x0068CAE0, ea_169=unmapped, origin_169=unmapped
@@ -39047,6 +39507,11 @@ inline constexpr uint32_t FloatWorldGrid_ResizeElements = 31606u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00692A00, steam_167=0x00694410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorPatterns_FlattenFourHalfwords = 31610u;
+
+// [function] FloorManager_UpdatePatternContents | uint8_t FloorManager_UpdatePatternContents(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/FloorManager/floorPatternContents'
+// RVAs: retail_167=0x006948A0, steam_167=0x006962B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_UpdatePatternContents = 31629u;
 
 // [function] FloorOwnerGrid_WriteTileOwnerId | undefined __thiscall FloorOwnerGrid_WriteTileOwnerId(char * param_1, uint param_2, uint param_3, int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -39223,6 +39688,11 @@ inline constexpr uint32_t ApplyFloorQuarterInputs = 31813u;
 // RVAs: retail_167=0x006A2690, steam_167=0x006A4070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorRenderManager_Init = 31816u;
 
+// [function] FloorManager_UpdateFloorCutoutInfo | void FloorManager_UpdateFloorCutoutInfo(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/FloorManager/FloorCutoutInfo/TilePartArray'
+// RVAs: retail_167=0x006A2A20, steam_167=0x006A4400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_UpdateFloorCutoutInfo = 31818u;
+
 // [function] InitializeFloorRenderManager
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006A3080, steam_167=0x006A4A60, ea_169=unmapped, origin_169=unmapped
@@ -39282,6 +39752,11 @@ inline constexpr uint32_t FloorPatternMap_WriteResource = 31844u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006A5030, steam_167=0x006A6A10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorPatternMap_Initialize = 31846u;
+
+// [function] FloorResourceKeyMap_CollectDeletableKeys | void FloorResourceKeyMap_CollectDeletableKeys(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/FloorResourceKeyMap/deletableKeys'
+// RVAs: retail_167=0x006A5110, steam_167=0x006A6AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorResourceKeyMap_CollectDeletableKeys = 31848u;
 
 // [function] FloorPatternMap_ReadResourceRows | undefined1 FloorPatternMap_ReadResourceRows(void * this, void * param_1, void * param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, uint param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -39718,6 +40193,11 @@ inline constexpr uint32_t DirectTargetOf_World_World_RestrictBuildBuyInBuildings
 // RVAs: retail_167=0x006B9A50, steam_167=0x006BB150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ComputeHighestPointWorldHeight = 32182u;
 
+// [function] Lot_AddObjectToLotTile | int Lot_AddObjectToLotTile(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/AddObjectToLotTile/tilePartArray'
+// RVAs: retail_167=0x006B9C90, steam_167=0x006BB390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_AddObjectToLotTile = 32183u;
+
 // [function] World_HasAnyRoofOrFloorAbovePos | void World_HasAnyRoofOrFloorAbovePos(uint32_t *param_1,uint32_t param_2,char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasAnyRoofOrFloorAbovePosImpl (callers=3)
 // RVAs: retail_167=0x006BA0D0, steam_167=0x006BB7D0, ea_169=unmapped, origin_169=unmapped
@@ -39872,6 +40352,11 @@ inline constexpr uint32_t LotBasement_SetRequestedQuarterParts = 32291u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006C4FA0, steam_167=0x006C5E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotDataLayers_WriteSavedResources = 32295u;
+
+// [function] Lot_GetAllObjectsCorrespondingToProduct | void Lot_GetAllObjectsCorrespondingToProduct(int *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/GetAllObjectsCorrespondingToProduct/objIDSet'
+// RVAs: retail_167=0x006C56E0, steam_167=0x006C6570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_GetAllObjectsCorrespondingToProduct = 32297u;
 
 // [function] Lot_UpdateWallMountedObjectsAtLevel | void Lot_UpdateWallMountedObjectsAtLevel(void * this, int level, byte visibleByte)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40033,6 +40518,11 @@ inline constexpr uint32_t Lot_HasLoadBearingRoomFloorSupport = 32394u;
 // RVAs: retail_167=0x006D0260, steam_167=0x006D10F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_HasSolidFloor = 32396u;
 
+// [function] World_UserMayPlaceFloorPattern | uint32_t World_UserMayPlaceFloorPattern(uint32_t param_1,uint32_t param_2,float param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/UserMayPlaceFloorPattern'
+// RVAs: retail_167=0x006D0350, steam_167=0x006D11E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_UserMayPlaceFloorPattern = 32397u;
+
 // [function] Lot_TestCellBelowSea | uint __cdecl Lot_TestCellBelowSea(int * param_1, char * param_2, void * param_3, char param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006D0470, steam_167=0x006D1300, ea_169=unmapped, origin_169=unmapped
@@ -40188,6 +40678,11 @@ inline constexpr uint32_t LotContent_CopyUpdatedLocalKeyRecord = 32477u;
 // RVAs: retail_167=0x006D54B0, steam_167=0x006D6330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotContent_RewriteLocalKeyRecordInPlace = 32478u;
 
+// [function] LotContentManager_CopyUpdatedLocalKeyRecord | uint8_t LotContentManager_CopyUpdatedLocalKeyRecord(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/CopyUpdatedLocalKeyRecord/tempBuffer'
+// RVAs: retail_167=0x006D55D0, steam_167=0x006D6450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotContentManager_CopyUpdatedLocalKeyRecord = 32479u;
+
 // [function] LotContent_RemapInventoryResource
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006D57F0, steam_167=0x006D6670, ea_169=unmapped, origin_169=unmapped
@@ -40217,6 +40712,11 @@ inline constexpr uint32_t CustomErrorString_Alloc = 32509u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006D7170, steam_167=0x006D80A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BuildEditError_FormatText = 32510u;
+
+// [function] LotEditErrorList_Init | void LotEditErrorList_Init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'World/LotEditErrorList/{ErrorSet,CodeMap,PositionMap,BlockerMap}'
+// RVAs: retail_167=0x006D7740, steam_167=0x006D8670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotEditErrorList_Init = 32518u;
 
 // [function] WorldLODOverrideHook_Create | void WorldLODOverrideHook_Create(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs World/LotImpostor/LODOverrideHook (vt_WorldLODOverrideHook)
@@ -40392,6 +40892,11 @@ inline constexpr uint32_t LotWater_IsVertexUnderWater = 32818u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006EA6F0, steam_167=0x006EC320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotTerrain_HasAnyPaintAtSample = 32821u;
+
+// [function] LotTerrain_SetWaterElevation | void LotTerrain_SetWaterElevation(int param_1,int param_2,float param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/LotTerrain/SetWaterElevation/objects'
+// RVAs: retail_167=0x006EAEF0, steam_167=0x006ECB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotTerrain_SetWaterElevation = 32828u;
 
 // [function] LotTerrain_Construct | undefined1 * __fastcall LotTerrain_Construct(undefined1 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40618,6 +41123,16 @@ inline constexpr uint32_t LotWaterRenderer_Construct = 33099u;
 // RVAs: retail_167=0x006FA6B0, steam_167=0x006FC070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWaterRendererSubset_Alloc = 33110u;
 
+// [function] LotWaterRenderer_FloodFillVisibility | void LotWaterRenderer_FloodFillVisibility(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'LotRenderer/LotWaterRenderer/{vertexVisitedArray,neighborStack}'
+// RVAs: retail_167=0x006FABD0, steam_167=0x006FC590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotWaterRenderer_FloodFillVisibility = 33112u;
+
+// [function] LotWaterRenderer_ApplyVisibilityChanges | void LotWaterRenderer_ApplyVisibilityChanges(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'LotRenderer/LotWaterRenderer/vertsWithVisibilityChange'
+// RVAs: retail_167=0x006FB4A0, steam_167=0x006FCE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotWaterRenderer_ApplyVisibilityChanges = 33115u;
+
 // [function] Placement_QuantizeYawToOctant | uint Placement_QuantizeYawToOctant(float yaw)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006FBD00, steam_167=0x006FD6C0, ea_169=unmapped, origin_169=unmapped
@@ -40748,6 +41263,11 @@ inline constexpr uint32_t World_SetObjectHighlight = 33237u;
 // RVAs: retail_167=0x00700190, steam_167=0x00701B50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_GetInformationAboutRoom = 33238u;
 
+// [function] Object_IsVisualStateVisible | uint32_t Object_IsVisualStateVisible(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets VisualStateComponent and checks bit 0 at +0x08
+// RVAs: retail_167=0x00700690, steam_167=0x00702050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_IsVisualStateVisible = 33247u;
+
 // [function] Object_TestLocationFlag20 | uint Object_TestLocationFlag20(void * optionalObject)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007006C0, steam_167=0x00702080, ea_169=unmapped, origin_169=unmapped
@@ -40798,6 +41318,11 @@ inline constexpr uint32_t WorldPosition_TestOutside = 33311u;
 // RVAs: retail_167=0x00702EA0, steam_167=0x00704810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_TestSnowExposure = 33312u;
 
+// [function] Object_HasMultipleTreeEntries | uint32_t Object_HasMultipleTreeEntries(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets TreeComponent and returns TreeComponent_GetEntryCount() > 1
+// RVAs: retail_167=0x00703280, steam_167=0x00704BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_HasMultipleTreeEntries = 33315u;
+
 // [function] Object_ComputeFootprintResourceHash | undefined8 __cdecl Object_ComputeFootprintResourceHash(void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00703360, steam_167=0x00704CD0, ea_169=unmapped, origin_169=unmapped
@@ -40838,10 +41363,20 @@ inline constexpr uint32_t DirectTargetOf_World_World_SetPagodaRoofCurveChoiceImp
 // RVAs: retail_167=0x00708BE0, steam_167=0x0070A420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_World_World_SetRoofSlopeAngleImpl = 33375u;
 
+// [function] Lot_IsAnyFenceOnTile | uint32_t Lot_IsAnyFenceOnTile(int param_1,uint32_t param_2,char param_3,float *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/IsAnyFenceOnTile'
+// RVAs: retail_167=0x007090D0, steam_167=0x0070A910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_IsAnyFenceOnTile = 33381u;
+
 // [function] Footprint_BuildXZRotationTranslationMatrix | undefined Footprint_BuildXZRotationTranslationMatrix(void * param_1, int param_2, float param_3, float param_4, float param_5, char param_6, float * param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00709C70, steam_167=0x0070B470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Footprint_BuildXZRotationTranslationMatrix = 33398u;
+
+// [function] Lot_RequiresWallOrFence | uint32_t Lot_RequiresWallOrFence(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'World/Lot/RequiresWallOrFence/*'
+// RVAs: retail_167=0x00709E20, steam_167=0x0070B620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_RequiresWallOrFence = 33399u;
 
 // [function] Footprint_BuildOwnerToLotXZMatrix | undefined Footprint_BuildOwnerToLotXZMatrix(void * param_1, float param_2, float param_3, float param_4, float * param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40853,10 +41388,20 @@ inline constexpr uint32_t Footprint_BuildOwnerToLotXZMatrix = 33400u;
 // RVAs: retail_167=0x0070ACE0, steam_167=0x0070C4E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Object_RequiresWallLocator = 33420u;
 
+// [function] MiscLotUtils_ParseKeyFromString | void MiscLotUtils_ParseKeyFromString(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/MiscLotUtils/ParseKeyFromString'
+// RVAs: retail_167=0x0070AF70, steam_167=0x0070C770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MiscLotUtils_ParseKeyFromString = 33422u;
+
 // [function] World_FindPointsOnRoofs | bool World_FindPointsOnRoofs(int param_1,uint32_t param_2,uint32_t *param_3,int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_FindPointsOnRoofs (callers=1)
 // RVAs: retail_167=0x0070B010, steam_167=0x0070C810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_FindPointsOnRoofs = 33423u;
+
+// [function] Lot_IsBasementNeighborVertex | uint32_t Lot_IsBasementNeighborVertex(uint32_t param_1,char *param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/IsBasementNeighborVertex'
+// RVAs: retail_167=0x0070B810, steam_167=0x0070D010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_IsBasementNeighborVertex = 33432u;
 
 // [function] WorldObject_ApplyAuthoredWallAndFenceCutoutRows | undefined __cdecl WorldObject_ApplyAuthoredWallAndFenceCutoutRows(void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40872,6 +41417,11 @@ inline constexpr uint32_t World_SetWallCutoutStateForObject = 33435u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0070C930, steam_167=0x0070E130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotFgl_FindWithDepthRange = 33437u;
+
+// [function] Lot_FindNearestWall | uint8_t Lot_FindNearestWall(int param_1,float *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/NearestWall'
+// RVAs: retail_167=0x0070D330, steam_167=0x0070EB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_FindNearestWall = 33443u;
 
 // [function] Geometry_TransformPolygonXZByMatrix3 | undefined Geometry_TransformPolygonXZByMatrix3(int * param_1, float * param_2, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40912,6 +41462,11 @@ inline constexpr uint32_t LotFgl_FindWithZeroDepthRange = 33454u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tests object component bounds polygon intersection
 // RVAs: retail_167=0x00710C90, steam_167=0x00712490, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ObjectsIntersectsPolygonInWorldSpace = 33460u;
+
+// [function] MiscLotUtils_GetWallsMoveInfo | uint32_t MiscLotUtils_GetWallsMoveInfo(float ***param_1,float ***param_2,int param_3,float *param_4,int param_5,int param_6,int param_7,int param_8)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Lot/MiscLotUtils/GetWallsMoveInfo/*'
+// RVAs: retail_167=0x00710F00, steam_167=0x00712700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MiscLotUtils_GetWallsMoveInfo = 33463u;
 
 // [function] FenceDesignMap_WriteResource | undefined1 __thiscall FenceDesignMap_WriteResource(void * this, void * param_1, void * param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40973,15 +41528,30 @@ inline constexpr uint32_t ModularStairs_WriteFlight = 33561u;
 // RVAs: retail_167=0x0071B8F0, steam_167=0x0071D150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModularStairs_WriteManager = 33566u;
 
+// [function] Lot_TestIntersectionAgainstObject | uint32_t Lot_TestIntersectionAgainstObject(int param_1,uint32_t param_2,float *param_3,uint32_t param_4,char param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/Lot/TestIntersectionAgainstObject/polyBVerts'
+// RVAs: retail_167=0x0071BCB0, steam_167=0x0071D510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_TestIntersectionAgainstObject = 33568u;
+
 // [function] ModularStairs_BuildFlightCollisionShapes | void __thiscall ModularStairs_BuildFlightCollisionShapes(void * this, uint flightId, void * descriptor, int direction, LotXZLevel * top, LotXZLevel * bottom)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0071C360, steam_167=0x0071DBC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModularStairs_BuildFlightCollisionShapes = 33569u;
 
+// [function] ModularStairs_UpdateRailingsAndWallLocators | uint32_t ModularStairs_UpdateRailingsAndWallLocators(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Lot/ModularStairs/{railingsSet,WallLocatorSet}'
+// RVAs: retail_167=0x0071D360, steam_167=0x0071EC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModularStairs_UpdateRailingsAndWallLocators = 33581u;
+
 // [function] ModularStairs_ConstructManager | undefined __fastcall ModularStairs_ConstructManager(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0071D850, steam_167=0x0071F180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModularStairs_ConstructManager = 33583u;
+
+// [function] ModularStairs_UpdateForFogOfExplorationRooms | void ModularStairs_UpdateForFogOfExplorationRooms(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/ModularStairs/UpdateForFogOfExplorationRooms/roomSet'
+// RVAs: retail_167=0x0071DA20, steam_167=0x0071F350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModularStairs_UpdateForFogOfExplorationRooms = 33586u;
 
 // [function] ModularStairMap_FindOrInsert | undefined __thiscall ModularStairMap_FindOrInsert(void * this, undefined4 * param_1, uint * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41523,6 +42093,11 @@ inline constexpr uint32_t WallSide_ReadResourceKeys = 34042u;
 // RVAs: retail_167=0x0074A990, steam_167=0x0074BFA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallPatternSide_ReadResourceKey = 34044u;
 
+// [function] PartitionManager_CollectFenceProducts | uint32_t PartitionManager_CollectFenceProducts(float *param_1,uint32_t *param_2,char param_3,float *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PartitionManager/fenceProductSet'
+// RVAs: retail_167=0x0074AC90, steam_167=0x0074C2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartitionManager_CollectFenceProducts = 34048u;
+
 // [function] FencePostDesign_SelectTallestAdjacentProduct | undefined4 * __thiscall FencePostDesign_SelectTallestAdjacentProduct(void * this, float * param_1, undefined4 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0074B0E0, steam_167=0x0074C6F0, ea_169=unmapped, origin_169=unmapped
@@ -41537,6 +42112,11 @@ inline constexpr uint32_t WallPatternMap_AddReference = 34062u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0074BC60, steam_167=0x0074D2E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallPatternSide_UpdateResourcesAtPoint = 34065u;
+
+// [function] PartitionManager_AreFencesFromVertexCollinear | uint32_t PartitionManager_AreFencesFromVertexCollinear(float *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PartitionManager/AreFencesFromVertexCollinear'
+// RVAs: retail_167=0x0074C150, steam_167=0x0074D7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartitionManager_AreFencesFromVertexCollinear = 34066u;
 
 // [function] LotRoom_TestOutsideClassification | bool LotRoom_TestOutsideClassification(void * this, uint param_1, undefined4 param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41578,6 +42158,16 @@ inline constexpr uint32_t PartitionManager_ReadSavedResources = 34110u;
 // RVAs: retail_167=0x00752C40, steam_167=0x007542C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotPartition_RefreshFoggedRoomList = 34114u;
 
+// [function] PartitionManager_UpdateBlackLitRoomsListImpl | void PartitionManager_UpdateBlackLitRoomsListImpl(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PartitionManager/UpdateBlackLitRoomsListImpl/rooms'
+// RVAs: retail_167=0x00752DF0, steam_167=0x00754470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartitionManager_UpdateBlackLitRoomsListImpl = 34115u;
+
+// [function] PartitionManager_UpdateStrobeLitRoomsListImpl | void PartitionManager_UpdateStrobeLitRoomsListImpl(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PartitionManager/UpdateStrobeLitRoomsListImpl/rooms'
+// RVAs: retail_167=0x00752F10, steam_167=0x00754590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartitionManager_UpdateStrobeLitRoomsListImpl = 34116u;
+
 // [function] LotPartition_RefreshRoomMarkerType | void LotPartition_RefreshRoomMarkerType(void * this, uint markerType)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007530C0, steam_167=0x00754740, ea_169=unmapped, origin_169=unmapped
@@ -41598,6 +42188,11 @@ inline constexpr uint32_t LotPartition_ClearRoomMarkerSeed = 34119u;
 // RVAs: retail_167=0x00753330, steam_167=0x007549B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotPartition_FlushChangesAndRebuild = 34121u;
 
+// [function] PartitionManager_RefreshPartitions | void PartitionManager_RefreshPartitions(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PartitionManager/RefreshPartitions/*'
+// RVAs: retail_167=0x007534E0, steam_167=0x00754B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartitionManager_RefreshPartitions = 34124u;
+
 // [function] PoolManager_WriteRoomObjectRow | undefined1 __thiscall PoolManager_WriteRoomObjectRow(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00768430, steam_167=0x007559D0, ea_169=unmapped, origin_169=unmapped
@@ -41607,6 +42202,11 @@ inline constexpr uint32_t PoolManager_WriteRoomObjectRow = 34134u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00754380, steam_167=0x00755A60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolManager_ReadRoomObjectRow = 34135u;
+
+// [function] PlatformManager_DeleteAllPlatformHelperObjectsFromLot | void PlatformManager_DeleteAllPlatformHelperObjectsFromLot(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PlatformManager/DeleteAllPlatformHelperObjectsFromLot'
+// RVAs: retail_167=0x007549A0, steam_167=0x00756130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PlatformManager_DeleteAllPlatformHelperObjectsFromLot = 34141u;
 
 // [function] Polygon_TriangulateContourSet | undefined4 __thiscall Polygon_TriangulateContourSet(int * param_1, int * param_2, int * param_3, uint * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41657,6 +42257,11 @@ inline constexpr uint32_t LotPonds_TryWriteInfoForId = 34303u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007636F0, steam_167=0x00764E40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotPonds_FindIdAtWorldPoint = 34304u;
+
+// [function] PondManager_DeleteAllPondHelperObjectsFromLot | void PondManager_DeleteAllPondHelperObjectsFromLot(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/PondManager/DeleteAllPondHelperObjectsFromLot'
+// RVAs: retail_167=0x00763840, steam_167=0x00764F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PondManager_DeleteAllPondHelperObjectsFromLot = 34305u;
 
 // [function] LotPonds_FindLargestRectangle | bool __thiscall LotPonds_FindLargestRectangle(void * this, char * param_1, int param_2, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41737,6 +42342,11 @@ inline constexpr uint32_t PoolRoomObjectMap_FindOrInsertSignedRoom = 34389u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00769350, steam_167=0x0076A770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolManager_ReadRoomObjectMap = 34390u;
+
+// [function] PoolManager_GetPoolBoundaryEdgesForSlotCreation | void PoolManager_GetPoolBoundaryEdgesForSlotCreation(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/PoolManager/GetPoolBoundaryEdgesForSlotCreation/TileHashSet'
+// RVAs: retail_167=0x00769470, steam_167=0x0076A890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PoolManager_GetPoolBoundaryEdgesForSlotCreation = 34391u;
 
 // [function] World_GetPoolRooms | uint32_t World_GetPoolRooms(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetPoolRoomsImpl (callers=1)
@@ -41878,6 +42488,11 @@ inline constexpr uint32_t RoadSplinePartition_Alloc = 34673u;
 // RVAs: retail_167=0x00786800, steam_167=0x00787F70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_DrawMaterialPassSets = 34705u;
 
+// [function] RoadNetwork_BuildTrimmedRoadBridgeList | uint8_t RoadNetwork_BuildTrimmedRoadBridgeList(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'RoadNetwork/trimmedRoadBridgeList'
+// RVAs: retail_167=0x00786EE0, steam_167=0x00788650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_BuildTrimmedRoadBridgeList = 34707u;
+
 // [function] RoofRenderCamera_Alloc | uint32_t RoofRenderCamera_Alloc(int param_1,int param_2,uint32_t param_3,int *param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/RoofLODCreator/RoofRenderCamera'
 // RVAs: retail_167=0x0078FB60, steam_167=0x007912D0, ea_169=unmapped, origin_169=unmapped
@@ -41943,6 +42558,11 @@ inline constexpr uint32_t RoofManager_CreateAndRegisterCollisionShape = 34812u;
 // RVAs: retail_167=0x00798530, steam_167=0x00799B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_HasCellSupportBelow = 34825u;
 
+// [function] RoofManager_HasPagodaRoofs | uint32_t RoofManager_HasPagodaRoofs(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/RoofManager/HasPagodaRoofs/roofIDs'
+// RVAs: retail_167=0x00798690, steam_167=0x00799CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_HasPagodaRoofs = 34826u;
+
 // [function] RoofManager_ConstructAndPublishRoof | int __thiscall RoofManager_ConstructAndPublishRoof(void * this, undefined4 * param_1, undefined4 * param_2, int * param_3, undefined4 param_4, undefined4 param_5, uint param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00798940, steam_167=0x00799F70, ea_169=unmapped, origin_169=unmapped
@@ -41962,6 +42582,11 @@ inline constexpr uint32_t RoofManager_ReadSavedRoofRecords = 34834u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0079A290, steam_167=0x0079B8C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_TrySampleHeightAtOrBelow = 34839u;
+
+// [function] RoofManager_UpdateRoofObjectsOnSlopeOrCurveChange | void RoofManager_UpdateRoofObjectsOnSlopeOrCurveChange(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/RoofManager/UpdateRoofObjectsOnSlopeOrCurveChange'
+// RVAs: retail_167=0x0079A3C0, steam_167=0x0079B9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_UpdateRoofObjectsOnSlopeOrCurveChange = 34840u;
 
 // [function] RoofManager_HighestHeightAtPoint | float10 __thiscall RoofManager_HighestHeightAtPoint(void * param_1, float param_2, undefined4 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41987,6 +42612,11 @@ inline constexpr uint32_t RoofRenderer_SetSceneMembership = 34920u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0079E390, steam_167=0x0079F950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderer_BindLotRoofAndMaterial = 34938u;
+
+// [function] BaseRoofRenderer_UpdateRoofIDSet | uint32_t BaseRoofRenderer_UpdateRoofIDSet(int param_1,int *param_2,float *param_3,float *param_4,float *param_5,uint32_t param_6,uint32_t param_7)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'LotRenderer/BaseRoofRenderer/roofIDSet'
+// RVAs: retail_167=0x007A8700, steam_167=0x007A9B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BaseRoofRenderer_UpdateRoofIDSet = 34999u;
 
 // [function] RoofMansard_EmitCollarCells | void RoofMansard_EmitCollarCells(void * this, uint word0, uint word1, uint word2, uint word3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -42313,6 +42943,11 @@ inline constexpr uint32_t Weather_Sky_CreateVertexFormats = 35660u;
 // RVAs: retail_167=0x0019D7C0, steam_167=0x0081C390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NameGuidMapsService_Dtor = 35791u;
 
+// [function] StiltedFoundation_CollectPreExistingStilts | uint32_t StiltedFoundation_CollectPreExistingStilts(uint32_t *param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/tStiltedFoundationChanges/preExistingStilts'
+// RVAs: retail_167=0x0081D800, steam_167=0x0081EED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StiltedFoundation_CollectPreExistingStilts = 35830u;
+
 // [function] StiltedFoundationRenderManager_InitSceneModel | void StiltedFoundationRenderManager_InitSceneModel(uint32_t *param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EASTL tag 'LotRenderer/StiltedFoundationRenderManager/SceneModel'
 // RVAs: retail_167=0x0081F500, steam_167=0x00820B90, ea_169=unmapped, origin_169=unmapped
@@ -42607,6 +43242,11 @@ inline constexpr uint32_t SpanShape_BeginLocationEnumeration = 36140u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00834000, steam_167=0x008355D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallCutaway_CommitEndpointTransitions = 36170u;
+
+// [function] World_WallCutawayManager_Update | void World_WallCutawayManager_Update(float param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/WallCutawayManager'
+// RVAs: retail_167=0x008348E0, steam_167=0x00835EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_WallCutawayManager_Update = 36172u;
 
 // [function] WallHalfEdge_ReadOppositeVertex | undefined4 __fastcall WallHalfEdge_ReadOppositeVertex(byte * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -43013,6 +43653,11 @@ inline constexpr uint32_t World_EnsureHeightmapRelatedData = 36953u;
 // RVAs: retail_167=0x00863410, steam_167=0x008638E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_ReleaseHeightmapRelatedData = 36954u;
 
+// [function] World_LoadWorldIni | uint8_t World_LoadWorldIni(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/LoadWorldIni/worldFileName'
+// RVAs: retail_167=0x00863790, steam_167=0x00863C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LoadWorldIni = 36957u;
+
 // [function] WorldManager_ReadManagerList | byte __thiscall WorldManager_ReadManagerList(void *this,int sourceArchive,uint resourceGroupContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00866240, steam_167=0x00866310, ea_169=unmapped, origin_169=unmapped
@@ -43092,6 +43737,11 @@ inline constexpr uint32_t Lot_GetSourceFormatVersion = 37036u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0086E170, steam_167=0x0086E320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectManager_NotifyExistingMembersInserted = 37047u;
+
+// [function] Objects_LoadObjMgrDB | void Objects_LoadObjMgrDB(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Objects/LoadObjMgrDB'
+// RVAs: retail_167=0x0086F250, steam_167=0x0086F430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_LoadObjMgrDB = 37070u;
 
 // [function] ObjectGroupManager_WriteSavedGroup | int __thiscall ObjectGroupManager_WriteSavedGroup(void * param_1, undefined4 param_2, void * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -43213,6 +43863,11 @@ inline constexpr uint32_t Terrain_InitCollisionAndChunks = 37265u;
 // RVAs: retail_167=0x008825A0, steam_167=0x008825F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Terrain_BuildWorldMaterialLayers = 37267u;
 
+// [function] Terrain_BuildTerrainPasses | void Terrain_BuildTerrainPasses(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Terrain/{TerrainPasses,UpperTriMask,ComboMask}'
+// RVAs: retail_167=0x008834A0, steam_167=0x008834F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_BuildTerrainPasses = 37271u;
+
 // [function] TerrainOptimizer_ReleaseVertices | void TerrainOptimizer_ReleaseVertices(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00888250, steam_167=0x00887C30, ea_169=unmapped, origin_169=unmapped
@@ -43227,6 +43882,11 @@ inline constexpr uint32_t TerrainOptimizer_CopyHeightSamples = 37337u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00888330, steam_167=0x008883E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TerrainOptimizer_BuildVertices = 37338u;
+
+// [function] Terrain_Optimize | void Terrain_Optimize(int *param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Terrain/Optimizer'
+// RVAs: retail_167=0x008885E0, steam_167=0x00888690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_Optimize = 37341u;
 
 // [function] ShaderTextureBinding_RequestAndPublish | undefined4 __cdecl ShaderTextureBinding_RequestAndPublish(void * param_1, char * param_2, wchar_t * param_3, uint * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -43323,6 +43983,11 @@ inline constexpr uint32_t LocationComponent_ResolveUncontainedWorldPosition = 37
 // RVAs: retail_167=0x0088ABE0, steam_167=0x0088AC70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LocationComponent_UpdateForWorldPosition = 37403u;
 
+// [function] Object_SyncLocationFromTransform | void Object_SyncLocationFromTransform(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets TransformComponent and calls LocationComponent_UpdateForWorldPosition
+// RVAs: retail_167=0x0088AD00, steam_167=0x0088AD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_SyncLocationFromTransform = 37404u;
+
 // [function] LocationComponent_SetOwningLot | void LocationComponent_SetOwningLot(void * this, void * lot)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0088AEA0, steam_167=0x0088AF30, ea_169=unmapped, origin_169=unmapped
@@ -43357,6 +44022,11 @@ inline constexpr uint32_t BasementProducts_GetWallKey = 37415u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0088B3B0, steam_167=0x0088B440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BasementProducts_GetFloorKey = 37424u;
+
+// [function] CTCatalog_SaveStoreFeaturedItemViewCounts | void CTCatalog_SaveStoreFeaturedItemViewCounts(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CTCatalog/SaveStoreFeaturedItemViewCounts'
+// RVAs: retail_167=0x0088BFB0, steam_167=0x0088C040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CTCatalog_SaveStoreFeaturedItemViewCounts = 37469u;
 
 // [function] ProductCatalogKeyArray_LowerBound | void * __cdecl ProductCatalogKeyArray_LowerBound(void * begin, void * end, void * productKey, uint opaqueUnused4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -43512,6 +44182,11 @@ inline constexpr uint32_t ObjectCatalog_IndexProductAliases = 37608u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00892220, steam_167=0x008922C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectCatalog_LoadObjectProducts = 37615u;
+
+// [function] CTCatalog_BuildFireplaceProductKeyList | void CTCatalog_BuildFireplaceProductKeyList(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/CTCatalog/FireplaceProductKeyList'
+// RVAs: retail_167=0x008929C0, steam_167=0x00892A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CTCatalog_BuildFireplaceProductKeyList = 37621u;
 
 // [function] ProductCatalog_LoadCurvedPoolBank | void __thiscall ProductCatalog_LoadCurvedPoolBank(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44093,10 +44768,35 @@ inline constexpr uint32_t BasementRemoval_ApplyRegion = 37903u;
 // RVAs: retail_167=0x008A0190, steam_167=0x008A0330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUndoableCurvedPool_Alloc = 37919u;
 
+// [function] BlueprintHelper_ReadPartitionsBlueprintInfo | bool BlueprintHelper_ReadPartitionsBlueprintInfo(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'BlueprintHelper//ReadPartitionsBlueprintInfo'
+// RVAs: retail_167=0x008A0CC0, steam_167=0x008A0D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlueprintHelper_ReadPartitionsBlueprintInfo = 37931u;
+
+// [function] BlueprintHelper_ReadFloorsBlueprintInfo | bool BlueprintHelper_ReadFloorsBlueprintInfo(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'BlueprintHelper//ReadFloorsBlueprintInfo'
+// RVAs: retail_167=0x008A12C0, steam_167=0x008A1340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlueprintHelper_ReadFloorsBlueprintInfo = 37932u;
+
+// [function] BlueprintHelper_ReadCurvedPoolsBlueprintInfo | uint8_t BlueprintHelper_ReadCurvedPoolsBlueprintInfo(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'BlueprintHelper//ReadCurvedPoolsBlueprintInfo'
+// RVAs: retail_167=0x008A18D0, steam_167=0x008A1950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlueprintHelper_ReadCurvedPoolsBlueprintInfo = 37933u;
+
+// [function] BlueprintHelper_ReadPostsBlueprintInfo | char BlueprintHelper_ReadPostsBlueprintInfo(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'BlueprintHelper//ReadPostsBlueprintInfo'
+// RVAs: retail_167=0x008A1BB0, steam_167=0x008A1C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlueprintHelper_ReadPostsBlueprintInfo = 37934u;
+
 // [function] UserToolUndoableDeckFoundation_Alloc | void UserToolUndoableDeckFoundation_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'BlueprintHelper/RealizeFloors/UserToolUndoableDeckFoundation'
 // RVAs: retail_167=0x008A20D0, steam_167=0x008A2150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUndoableDeckFoundation_Alloc = 37938u;
+
+// [function] BlueprintHelper_GetFencePresetPatternDesignModeData | uint32_t BlueprintHelper_GetFencePresetPatternDesignModeData(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'BlueprintHelper/GetFencePresetPatternDesignModeData/tIDMap'
+// RVAs: retail_167=0x008A3E00, steam_167=0x008A3E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlueprintHelper_GetFencePresetPatternDesignModeData = 37950u;
 
 // [function] BlueprintHelper_RealizePartitions | void BlueprintHelper_RealizePartitions(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlueprintHelper/RealizePartitions undoables
@@ -44123,10 +44823,30 @@ inline constexpr uint32_t DeckPlacement_QueueFloorVisibilityRectangle = 37977u;
 // RVAs: retail_167=0x008A8680, steam_167=0x008A86B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallUndoable_Alloc = 37978u;
 
+// [function] World_CanDeletePoolTile | uint32_t World_CanDeletePoolTile(int param_1,uint32_t param_2,int param_3,char param_4,char param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/CanDeletePoolTile'
+// RVAs: retail_167=0x008A9680, steam_167=0x008A96B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_CanDeletePoolTile = 37980u;
+
 // [function] UndoableWall_Alloc | uint32_t UndoableWall_Alloc(int param_1,char param_2,uint32_t *param_3,int *param_4,int **param_5,uint32_t param_6,char param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/DeckFoundationPlacementHelper/UndoableWall'
 // RVAs: retail_167=0x008AAC50, steam_167=0x008AAC80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UndoableWall_Alloc = 37989u;
+
+// [function] DeckFoundationPlacementHelper_CollectTilePartChanges | double DeckFoundationPlacementHelper_CollectTilePartChanges(int param_1,int param_2,uint32_t *param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/DeckFoundationPlacementHelper/TilePartChangesSet'
+// RVAs: retail_167=0x008AB2D0, steam_167=0x008AB420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeckFoundationPlacementHelper_CollectTilePartChanges = 37992u;
+
+// [function] DeckFoundationPlacementHelper_MayPlacePool | uint8_t DeckFoundationPlacementHelper_MayPlacePool(int param_1,char *param_2,char *param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/DeckFoundationPlacementHelper/MayPlacePool/TileHashSet'
+// RVAs: retail_167=0x008AB760, steam_167=0x008AB8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeckFoundationPlacementHelper_MayPlacePool = 37996u;
+
+// [function] FloorPatternPlacementHelper_Update | uint32_t FloorPatternPlacementHelper_Update(int param_1,int param_2,int param_3,char param_4,char param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/UserToolst/FloorPatternPlacementHelper'
+// RVAs: retail_167=0x008B1B90, steam_167=0x008B1CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorPatternPlacementHelper_Update = 38035u;
 
 // [function] Undoable_NotifyObjectReplacement | undefined __cdecl Undoable_NotifyObjectReplacement(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44142,6 +44862,11 @@ inline constexpr uint32_t Undoable_VisitObjectReplacementTree = 38055u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008B4560, steam_167=0x008B46B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StairPlacement_QueueFloorVisibilityRegions = 38069u;
+
+// [function] ModularStairsPlacementHelper_DoesModularStairsIntersectObjects | uint32_t ModularStairsPlacementHelper_DoesModularStairsIntersectObjects(uint32_t param_1,float *param_2,float *param_3,uint32_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/ModularStairsPlacementHelper/DoesModularStairsIntersectObjects/Objects'
+// RVAs: retail_167=0x008B9660, steam_167=0x008B97B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModularStairsPlacementHelper_DoesModularStairsIntersectObjects = 38090u;
 
 // [function] UserToolAddDiagonalGableWallLocators_Create | void UserToolAddDiagonalGableWallLocators_Create(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UserTool/AppendRoofWallLocator/AddDiagonalGableWallLocators and invokes constructor
@@ -44197,6 +44922,11 @@ inline constexpr uint32_t SlotValidationCache_StoreCandidate = 38270u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008CB570, steam_167=0x008CB590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotCandidates_SelectFirstValidated = 38271u;
+
+// [function] UserToolObject_TryUpdateObjectSupportedFloorElevations | void UserToolObject_TryUpdateObjectSupportedFloorElevations(int param_1,int param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UserToolObject/TryUpdateObjectSupportedFloorElevations'
+// RVAs: retail_167=0x008CC8D0, steam_167=0x008CC8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolObject_TryUpdateObjectSupportedFloorElevations = 38281u;
 
 // [function] ObjectPickup_CollectAdmissionErrors | undefined1 __cdecl ObjectPickup_CollectAdmissionErrors(void * param_1, void * param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, char param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44273,6 +45003,11 @@ inline constexpr uint32_t BasementTool_ReleaseRegion = 38352u;
 // RVAs: retail_167=0x008D2DA0, steam_167=0x008D2DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLevels_ExpandBounds = 38379u;
 
+// [function] UserToolBuyBuild_SetErrorKeyString | void UserToolBuyBuild_SetErrorKeyString(uint32_t param_1,uint32_t param_2,char param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UserToolBuyBuild/errorKeyString'
+// RVAs: retail_167=0x008D3890, steam_167=0x008D38E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolBuyBuild_SetErrorKeyString = 38396u;
+
 // [function] UserTool_SubmitUndoableWithCostEffects | undefined __thiscall UserTool_SubmitUndoableWithCostEffects(void * this, int * param_1, char param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008D3A20, steam_167=0x008D3A70, ea_169=unmapped, origin_169=unmapped
@@ -44302,6 +45037,26 @@ inline constexpr uint32_t LotConstructionCursor_UpdateHeightAndLevelBounds = 384
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/DeckFoundation/UserToolUndoableDeckFoundation'
 // RVAs: retail_167=0x008D8EF0, steam_167=0x008D8F90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DeckFoundation_CreateUndoable = 38474u;
+
+// [function] Object_StartEffectComponent | void Object_StartEffectComponent(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets EffectComponent and calls Swarm_StartVisualEffect
+// RVAs: retail_167=0x008DB910, steam_167=0x008DBA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_StartEffectComponent = 38496u;
+
+// [function] Object_IsEffectComponentActive | uint32_t Object_IsEffectComponentActive(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets EffectComponent and returns byte at +0x18
+// RVAs: retail_167=0x008DB9A0, steam_167=0x008DBAB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_IsEffectComponentActive = 38498u;
+
+// [function] UserToolEyeDropper_BuildDisplayInfo | void UserToolEyeDropper_BuildDisplayInfo(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UserToolEyeDropper/DisplayInfo/tipText'
+// RVAs: retail_167=0x008DCCA0, steam_167=0x008DCDB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolEyeDropper_BuildDisplayInfo = 38534u;
+
+// [function] UserToolEyeDropper_OnRelease | uint32_t UserToolEyeDropper_OnRelease(void *param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UserToolEyeDropper/OnRelease/PresetInfo'
+// RVAs: retail_167=0x008DDCF0, steam_167=0x008DDE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolEyeDropper_OnRelease = 38542u;
 
 // [function] j_ObjectTool_UpdatePointerPlacement
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ObjectTool_UpdatePointerPlacement (0x00905FF0)
@@ -44568,10 +45323,20 @@ inline constexpr uint32_t UserToolModularStairs_CreateUndoableFloorElevation = 3
 // RVAs: retail_167=0x008FA570, steam_167=0x008FA620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectTool_DirectionToRawYaw = 38852u;
 
+// [function] Object_NotifyFootprintLocomotion | void Object_NotifyFootprintLocomotion(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets FootprintComponent and calls Locomotion_Notify
+// RVAs: retail_167=0x008FA8C0, steam_167=0x008FA970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_NotifyFootprintLocomotion = 38864u;
+
 // [function] MoveObjects_CommandHandler | undefined MoveObjects_CommandHandler()
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008FA8F0, steam_167=0x008FA9A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MoveObjects_CommandHandler = 38865u;
+
+// [function] Object_SetVisualStateTransitions | void Object_SetVisualStateTransitions(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets VisualStateComponent and sets opacity/tint transitions
+// RVAs: retail_167=0x008FB5E0, steam_167=0x008FB690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_SetVisualStateTransitions = 38891u;
 
 // [function] ObjectTool_NotifyObjectReferenceReplacement | undefined __thiscall ObjectTool_NotifyObjectReferenceReplacement(void * this, int param_1, int param_2, undefined4 param_3, undefined4 param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44708,6 +45473,11 @@ inline constexpr uint32_t ObjectTool_ProcessPointerEvent = 38990u;
 // RVAs: retail_167=0x00907A00, steam_167=0x00907B00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_UserTool_MarkReleased = 38992u;
 
+// [function] UserToolRoof_DoesTileHaveObjectIntersectingRoof | uint8_t UserToolRoof_DoesTileHaveObjectIntersectingRoof(int param_1,uint32_t param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/UserToolRoof/DoesTileHaveObjectIntersectingRoof'
+// RVAs: retail_167=0x0090B600, steam_167=0x0090B6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoof_DoesTileHaveObjectIntersectingRoof = 39031u;
+
 // [function] UndoableRoofPattern_Alloc | uint32_t UndoableRoofPattern_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/RoofPattern/UndoableRoofPattern'
 // RVAs: retail_167=0x0090E600, steam_167=0x0090E740, ea_169=unmapped, origin_169=unmapped
@@ -44778,6 +45548,11 @@ inline constexpr uint32_t SledgeHammer_DeleteStairRailingsUndoable_Init = 39090u
 // RVAs: retail_167=0x00910980, steam_167=0x00910AC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorEdgePatternUndoable_Alloc = 39092u;
 
+// [function] UserToolSledgeHammer_GatherObjects | void UserToolSledgeHammer_GatherObjects(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UserToolSledgeHammer/GatherObjects/objects'
+// RVAs: retail_167=0x00911390, steam_167=0x009114A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolSledgeHammer_GatherObjects = 39098u;
+
 // [function] SledgeHammer_GatherCurvedPoolUndoable | void SledgeHammer_GatherCurvedPoolUndoable(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes CurvedPoolUndoable for SledgeHammer
 // RVAs: retail_167=0x009132F0, steam_167=0x00913400, ea_169=unmapped, origin_169=unmapped
@@ -44787,6 +45562,16 @@ inline constexpr uint32_t SledgeHammer_GatherCurvedPoolUndoable = 39121u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/SledgeHammer/BasementUndoable'
 // RVAs: retail_167=0x00913FC0, steam_167=0x009140D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BasementUndoable_Alloc = 39123u;
+
+// [function] UserToolSledgeHammer_GatherFloorsAndWallsOfCurvedPools | void UserToolSledgeHammer_GatherFloorsAndWallsOfCurvedPools(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scratch/UserToolSledgeHammer/GatherFloorsAndWallsOfCurvedPools'
+// RVAs: retail_167=0x00914AB0, steam_167=0x00914BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolSledgeHammer_GatherFloorsAndWallsOfCurvedPools = 39129u;
+
+// [function] Roof_SetHighlightStateMsgData_Init | void Roof_SetHighlightStateMsgData_Init(int param_1,uint8_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/MessageData/SetHighlightStateForRoofMsgData'
+// RVAs: retail_167=0x00916A20, steam_167=0x00916B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Roof_SetHighlightStateMsgData_Init = 39144u;
 
 // [function] SledgeHammer_DeleteObjectsUndoable_Init | void SledgeHammer_DeleteObjectsUndoable_Init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes UserTool/SledgeHammer/DeleteObjects/Undoable
@@ -44938,6 +45723,11 @@ inline constexpr uint32_t UndoableFloorElevation_Construct = 39364u;
 // RVAs: retail_167=0x009218E0, steam_167=0x009217F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UndoableFloorElevation_DeletingDtor = 39365u;
 
+// [function] UndoableFloorElevation_Apply | void UndoableFloorElevation_Apply(char *param_1,float param_2,int param_3,uint32_t param_4,uint32_t *param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UndoableFloorElevation'
+// RVAs: retail_167=0x009223F0, steam_167=0x00922240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UndoableFloorElevation_Apply = 39377u;
+
 // [function] UserToolUndoableFloorPattern_Construct | void UserToolUndoableFloorPattern_Construct(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for UserToolUndoableFloorPattern (vtable 0x00C86908, EASTL tag 'World/UserToolUndoableFloorPattern/Changes')
 // RVAs: retail_167=0x00922F60, steam_167=0x00922D00, ea_169=unmapped, origin_169=unmapped
@@ -45083,6 +45873,11 @@ inline constexpr uint32_t ObjectDesignCommand_RecordAndApplyValues = 39522u;
 // RVAs: retail_167=0x00929960, steam_167=0x00929400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUndoableRoof_Construct = 39525u;
 
+// [function] UndoableRoof_CollectLevelsToRefresh | void UndoableRoof_CollectLevelsToRefresh(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UndoableRoof/levelsToRefresh'
+// RVAs: retail_167=0x00929B40, steam_167=0x009295E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UndoableRoof_CollectLevelsToRefresh = 39529u;
+
 // [function] UserToolUndoableStairsDesignMode_Construct | void UserToolUndoableStairsDesignMode_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for UserToolUndoableStairsDesignMode (vtable 0x00C87260, EASTL tag 'World/UserToolUndoableStairsDesignMode/FabricChanges')
 // RVAs: retail_167=0x0092B430, steam_167=0x0092AED0, ea_169=unmapped, origin_169=unmapped
@@ -45152,6 +45947,11 @@ inline constexpr uint32_t Camera_SetProjectionModeAndCache = 39608u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for UserToolWallPlacementHelper
 // RVAs: retail_167=0x0092D170, steam_167=0x0092CF00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolWallPlacementHelper_DeletingDtor = 39625u;
+
+// [function] UndoableWall_CollectObjects | void UndoableWall_CollectObjects(float ***param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'UserTool/UndoableWall/{ObjectList,objectsOnTile}'
+// RVAs: retail_167=0x0092D770, steam_167=0x0092D4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UndoableWall_CollectObjects = 39629u;
 
 // [function] UserToolWallPlacementHelper_Create | void UserToolWallPlacementHelper_Create(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs UserTool/UndoableWall/WallPlacementHelper (vt_UserToolWallPlacementHelper)
@@ -45272,6 +46072,11 @@ inline constexpr uint32_t UserToolWorldLotOperations_TryPlace = 39895u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00943520, steam_167=0x009432E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ReadDetailReadinessByte = 39903u;
+
+// [function] Object_GetTransformYawAngle | double Object_GetTransformYawAngle(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets TransformComponent and returns 2 * acos(quat.w)
+// RVAs: retail_167=0x00943DF0, steam_167=0x00943BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetTransformYawAngle = 39933u;
 
 // [function] UserToolWorldTreeClusterHelper_Construct | void UserToolWorldTreeClusterHelper_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for UserToolWorldTreeClusterHelper (vtable 0x00C88FE8, EASTL tag 'UserToolWorldObject/UserToolWorldTreeClusterHelper/mObjects')
@@ -45882,6 +46687,16 @@ inline constexpr uint32_t UInt8FieldPairs_GetValueSlot = 40665u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009792E0, steam_167=0x00978EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UInt64FieldPairs_GetValueSlot = 40670u;
+
+// [function] MonoScriptHost_InitMono | uint32_t MonoScriptHost_InitMono(int *param_1,uint16_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scripting/MonoScriptHost/Mono'
+// RVAs: retail_167=0x00979490, steam_167=0x009790A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MonoScriptHost_InitMono = 40674u;
+
+// [function] MonoScriptHost_LoadAssemblies | uint32_t MonoScriptHost_LoadAssemblies(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scripting/MonoScriptHost/Assemblies'
+// RVAs: retail_167=0x00979EE0, steam_167=0x00979AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MonoScriptHost_LoadAssemblies = 40678u;
 
 // [function] EnumFieldCache_FindUInt8
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
