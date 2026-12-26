@@ -134,6 +134,7 @@ python tools/inspect_exe.py "C:\Path\To\Origin\TS3.exe"  --update-key origin_169
    ```powershell
    python tools/import_symbols.py retail_export.json
    ```
+   Symbols are matched by name. If you renamed one in Ghidra, change its `name` in `addresses.json` first, otherwise the import is refused. It is also refused if one name (e.g. an overload) appears at two addresses.
 
 ### 3. Compile `s3al.bin` & Regenerate `include/s3al_ids.hpp`
 

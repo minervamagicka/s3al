@@ -162,6 +162,83 @@ class S3alToolingTests(unittest.TestCase):
             self.assertEqual(merged["addresses"][1]["cpp_identifier"], "Sim_AgeUp")
             self.assertEqual(merged["addresses"][1]["rvas"]["steam_167"], "0x00451230")
 
+    def _merge(self, tmp_path: Path, addresses: list[dict], symbols: list[dict]) -> list[dict]:
+        addresses_path = tmp_path / "addresses.json"
+        export_path = tmp_path / "export.json"
+        addresses_path.write_text(
+            json.dumps({"db_revision": 1, "addresses": addresses}), encoding="utf-8"
+        )
+        export_path.write_text(
+            json.dumps({"version_key": "steam_167", "symbols": symbols}), encoding="utf-8"
+        )
+        import_symbols.merge_ghidra_export(addresses_path, export_path, bump_revision=True)
+        return json.loads(addresses_path.read_text(encoding="utf-8"))["addresses"]
+
+    def test_import_rejects_same_name_at_two_addresses(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "Sim::Foo: 0x00001000, 0x00002000"):
+                self._merge(
+                    tmp_path,
+                    [],
+                    [
+                        {"name": "Sim::Foo", "rva": "0x00001000"},
+                        {"name": "Sim::Foo", "rva": "0x00002000"},
+                    ],
+                )
+            # Nothing is written when the import is refused
+            db = json.loads((tmp_path / "addresses.json").read_text(encoding="utf-8"))
+            self.assertEqual(db, {"db_revision": 1, "addresses": []})
+
+    def test_import_rejects_second_id_for_renamed_symbol(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "0x00001000: ID 1 'OldName' -> 'NewName'"):
+                self._merge(
+                    Path(tmp),
+                    [{"id": 1, "name": "OldName", "rvas": {"steam_167": "0x1000"}}],
+                    [{"name": "NewName", "rva": "0x00001000"}],
+                )
+
+    def test_import_allows_new_symbol_at_corrected_address(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            merged = self._merge(
+                Path(tmp),
+                [{"id": 1, "name": "SymA", "rvas": {"steam_167": "0x00001000"}}],
+                [
+                    {"name": "SymB", "rva": "0x00001000"},
+                    {"name": "SymA", "rva": "0x00002000"},
+                ],
+            )
+            self.assertEqual(
+                [(e["id"], e["name"], e["rvas"]["steam_167"]) for e in merged],
+                [(1, "SymA", "0x00002000"), (2, "SymB", "0x00001000")],
+            )
+
+    def _build_header(self, tmp_path: Path, entry: dict) -> str:
+        addresses_path = tmp_path / "addresses.json"
+        out_hdr = tmp_path / "s3al_ids.hpp"
+        addresses_path.write_text(json.dumps({"addresses": [entry]}), encoding="utf-8")
+        build_db.build_database(
+            REPO_ROOT / "database" / "versions.json", addresses_path, tmp_path / "out.bin", out_hdr
+        )
+        return out_hdr.read_text(encoding="utf-8")
+
+    def test_multiline_comment_stays_commented(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            hdr_text = self._build_header(
+                Path(tmp), {"id": 1, "name": "SymA", "comment": "first\n\nsecond"}
+            )
+            self.assertIn("// first\n//\n// second\n// RVAs:", hdr_text)
+
+    def test_rva_outside_image_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            # steam_167 SizeOfImage is 0x00E5A000
+            last = {"id": 1, "name": "SymA", "rvas": {"steam_167": "0x00E59FFF"}}
+            self._build_header(Path(tmp), last)
+            past_end = {"id": 1, "name": "SymA", "rvas": {"steam_167": "0x00E5A000"}}
+            with self.assertRaisesRegex(ValueError, "steam_167.*outside the image"):
+                self._build_header(Path(tmp), past_end)
+
 
 if __name__ == "__main__":
     unittest.main()
