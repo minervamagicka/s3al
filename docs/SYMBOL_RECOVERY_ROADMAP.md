@@ -1,9 +1,9 @@
 # Symbol Recovery Roadmap (`s3al`)
 
-At **database revision `25`**, `s3al` indexes **`51,772` contiguous IDs** (`1..51772`) with **100.00% parity** across DVD/Retail 1.67 and Steam 1.67:
+At **database revision `30`**, `s3al` indexes **`51,778` contiguous IDs** (`1..51778`) with **100.00% parity** across DVD/Retail 1.67 and Steam 1.67:
 
-- **Named symbols:** `10,393` (**20.07%**) — `9,685` functions, `590` vtables, `97` data globals, `21` patch sites
-- **Unnamed functions:** `41,379` (**79.93%**) in `database/functions.csv` (all already callable at runtime by permanent numeric ID via `s3al::resolve(id)`)
+- **Named symbols:** `10,821` (**20.90%**) — `10,107` functions, `596` vtables, `97` data globals, `21` patch sites
+- **Unnamed functions:** `40,957` (**79.10%**) in `database/functions.csv` (all already callable at runtime by permanent numeric ID via `s3al::resolve(id)`)
 
 Every remaining unnamed function is accounted for quantitatively by [`tools/census_unnamed.py`](../tools/census_unnamed.py), which classifies the entire binary into **7 mutually exclusive, priority-ordered recovery tiers** and exports prioritized JSON workpacks.
 
@@ -25,41 +25,39 @@ Generated workpacks:
 - `tier4_exclusive_callee_of_named.json` — unnamed helpers whose direct callers are all already named
 - `tier6_crt_init_or_data_callback.json` — `.CRT$XCU` dynamic initializers and `.data` function pointers
 
-## Post-Round-18 Structural Census (`rev=25`)
+## Post-Round-23 Structural Census (`rev=30`)
 
-Rounds 13–18 (Tier 5 & Tier 7b campaign, `+346` verified symbols vs. `rev=18`: `175` direct `rev=18` Tier 5 functions + `146` direct `rev=18` Tier 7b functions + `23` additional functions + `2` Steam-matched vtables) pushed named coverage past **20%**, lifted Static Media & Compression from **14.5% → 32.5%**, lifted Lua 5.1.4 from **43.5% → 47.6%**, and pulled **284** functions out of Tier 7b (`12,489 → 12,205`).
+Rounds 13–23 (`+774` net-new verified symbols vs. `rev=18`: `766` functions promoted + `8` Steam-matched `.rdata` vtables; including `208` direct `rev=18` Tier 5 and `176` direct `rev=18` Tier 7b functions) lifted named coverage to **20.90%**, pushed **Static Media & Compression** from **14.5% → 37.1%**, **Lua 5.1.4** from **43.5% → 49.4%**, **Mono VM / `eglib` / Boehm GC** from **41.4% → 43.8%**, and shrank **Tier 7b** by **`583` functions** (`12,489 → 11,906`).
 
 ### Mutually Exclusive Unnamed-Function Tiers
 
 | Tier | Classification | Count | % of Unnamed | Primary Recovery Strategy |
 | :--- | :--- | ---: | ---: | :--- |
-| **Tier 1** | Named-vtable virtual slots (`vt_*` already known) | `1,640` | `4.0%` | Propagate interface slot contracts (`IWindow`, `IBaseEffect`, `IDrawable`, `IService`, `IResourceFactory`, `IResource`, `CatalogProduct`, `cComponent`) |
-| **Tier 2** | Unnamed-vtable virtual slots (`914` `.rdata` vtables, >= 4 slots) | `6,015` | `14.5%` | Name the owning class via constructor/allocator tag/xrefs, then unlock all `N` virtual slots in one pass |
-| **Tier 3** | ASCII or UTF-16LE string / allocator-tag anchored | `4,050` | `9.8%` | Batch-decompile in Ghidra; derive names from diagnostic strings, format specs, XML tags, and EA allocator tags |
-| **Tier 4** | Exclusive callees of named functions (all direct `E8` callers named) | `3,190` | `7.7%` | Context-guided Ghidra decompilation using the already-typed caller's signature and call-site semantics |
-| **Tier 5** | 1-hop neighbors of named functions (at least 1 named caller or callee) | `10,441` | `25.2%` | Iterative wave propagation as Tiers 1–4 expand the named frontier |
+| **Tier 1** | Named-vtable virtual slots (`vt_*` already known) | `1,665` | `4.1%` | Propagate interface slot contracts (`IWindow`, `IBaseEffect`, `IDrawable`, `IService`, `IResourceFactory`, `IResource`, `CatalogProduct`, `cComponent`) |
+| **Tier 2** | Unnamed-vtable virtual slots (`911` `.rdata` vtables, >= 4 slots) | `5,941` | `14.5%` | Name the owning class via constructor/allocator tag/xrefs, then unlock all `N` virtual slots in one pass |
+| **Tier 3** | ASCII or UTF-16LE string / allocator-tag anchored | `3,809` | `9.3%` | Batch-decompile in Ghidra; derive names from diagnostic strings, format specs, XML tags, and EA allocator tags |
+| **Tier 4** | Exclusive callees of named functions (all direct `E8` callers named) | `3,456` | `8.4%` | Context-guided Ghidra decompilation using the already-typed caller's signature and call-site semantics |
+| **Tier 5** | 1-hop neighbors of named functions (at least 1 named caller or callee) | `10,394` | `25.4%` | Iterative wave propagation as Tiers 1–4 expand the named frontier |
 | **Tier 6** | `.CRT$XCU` static initializers & `.data` callbacks | `1,398` | `3.4%` | Match initializer → constructed global singleton & `atexit` destructor pairs |
-| **Tier 7a** | Deep/isolated micro-leaves (`<= 32` bytes) | `2,440` | `5.9%` | Automated field-offset getter/setter, stub, and template/COMDAT classification |
-| **Tier 7b** | Deep internal functions (`> 32` bytes, 2+ hops from named frontier) | `12,205` | `29.5%` | Subsystem clustering, static library fingerprinting, and iterative frontier expansion |
-| **Total** | **Exact Sum Check** | **`41,379`** | **`100.0%`** | **Every indexed unnamed function accounted for** |
+| **Tier 7a** | Deep/isolated micro-leaves (`<= 32` bytes) | `2,388` | `5.8%` | Automated field-offset getter/setter, stub, and template/COMDAT classification |
+| **Tier 7b** | Deep internal functions (`> 32` bytes, 2+ hops from named frontier) | `11,906` | `29.1%` | Subsystem clustering, static library fingerprinting, and iterative frontier expansion |
+| **Total** | **Exact Sum Check** | **`40,957`** | **`100.0%`** | **Every indexed unnamed function accounted for** |
 
 ### Address-Band Coverage
 
 | Address Band | Named | Unnamed | % Named |
 | :--- | ---: | ---: | ---: |
-| Low Engine / EACOM / UTFFoundation (`0x00001000..0x00019000`) | `97` | `506` | `16.1%` |
-| Static Media & Compression (`JPEG`/`Gimex`/`zlib`/`libpng`, `0x00019000..0x00046000`) | `191` | `397` | `32.5%` |
-| Core Engine / `EAIO` / `EAText` / `UTFXml` / `DDF` (`0x00046000..0x00100000`) | `246` | `3,075` | `7.4%` |
-| `UTFWin` / UI Core (`0x00100000..0x00170000`) | `427` | `2,207` | `16.2%` |
-| Animation / CAS / Renderer (`0x00170000..0x00340000`) | `1,999` | `6,797` | `22.7%` |
-| Scripting / SACS / Routing / Audio (`0x00340000..0x00530000`) | `2,584` | `6,196` | `29.4%` |
-| Objects / World / Lot / Gameplay (`0x00530000..0x00A44000`) | `2,581` | `16,402` | `13.6%` |
-| Embedded Mono VM / `eglib` / Boehm GC (`0x00A44000..0x00AC2000`) | `921` | `1,244` | `42.5%` |
-| Audio DSP / SND / Codecs (`0x00AC2000..0x00B4A600`) | `120` | `1,710` | `6.6%` |
-| Lua 5.1.4 / LuaXML / LuaSocket (`0x00B4A600..0x00B6A500`) | `389` | `429` | `47.6%` |
-| CRT / STL / High Libraries (`0x00B6A500..0x00C00000`) | `130` | `2,416` | `5.1%` |
-
-> **High-yield next lead:** `1,523` unnamed callers of `EAAllocator_AllocTagged` remain un-decompiled across the binary (`2,265` total unnamed callers) — batch-decompiling them is the fastest path to recovering hundreds more class constructors and `.rdata` vtables in one sweep.
+| Low Engine / EACOM / UTFFoundation (`0x00001000..0x00019000`) | `98` | `505` | `16.2%` |
+| Static Media & Compression (`JPEG`/`Gimex`/`zlib`/`libpng`, `0x00019000..0x00046000`) | `218` | `370` | `37.1%` |
+| Core Engine / `EAIO` / `EAText` / `UTFXml` / `DDF` (`0x00046000..0x00100000`) | `252` | `3,069` | `7.6%` |
+| `UTFWin` / UI Core (`0x00100000..0x00170000`) | `437` | `2,197` | `16.6%` |
+| Animation / CAS / Renderer (`0x00170000..0x00340000`) | `2,096` | `6,700` | `23.8%` |
+| Scripting / SACS / Routing / Audio (`0x00340000..0x00530000`) | `2,671` | `6,109` | `30.4%` |
+| Objects / World / Lot / Gameplay (`0x00530000..0x00A44000`) | `2,730` | `16,253` | `14.4%` |
+| Embedded Mono VM / `eglib` / Boehm GC (`0x00A44000..0x00AC2000`) | `949` | `1,216` | `43.8%` |
+| Audio DSP / SND / Codecs (`0x00AC2000..0x00B4A600`) | `121` | `1,709` | `6.6%` |
+| Lua 5.1.4 / LuaXML / LuaSocket (`0x00B4A600..0x00B6A500`) | `404` | `414` | `49.4%` |
+| CRT / STL / High Libraries (`0x00B6A500..0x00C00000`) | `131` | `2,415` | `5.2%` |
 
 ## 7-Phase Execution Pipeline to Map the Remaining ~41.7k Symbols
 
