@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 81,
+  "db_revision": 82,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -44888,6 +44888,20 @@
       }
     },
     {
+      "id": 3272,
+      "name": "RwFileSystem_ReadFile",
+      "cpp_identifier": "RwFileSystem_ReadFile",
+      "kind": "function",
+      "signature": "void RwFileSystem_ReadFile(uint32_t *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Wraps Win32 ReadFile on handle *param_1, positioned between RwFileSystem_CloseFile and RwFileSystem_WriteFile.",
+      "rvas": {
+        "retail_167": "0x00003F60",
+        "steam_167": "0x00003F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3273,
       "name": "RwFileSystem_WriteFile",
       "cpp_identifier": "RwFileSystem_WriteFile",
@@ -44897,6 +44911,76 @@
       "rvas": {
         "retail_167": "0x00003F90",
         "steam_167": "0x00003FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3274,
+      "name": "RwFileSystem_SeekFile",
+      "cpp_identifier": "RwFileSystem_SeekFile",
+      "kind": "function",
+      "signature": "void RwFileSystem_SeekFile(uint32_t *param_1,int param_2,int param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Wraps Win32 SetFilePointerEx/SetFilePointer on handle *param_1 and updates the cached 64-bit position in param_1[2..3].",
+      "rvas": {
+        "retail_167": "0x00003FF0",
+        "steam_167": "0x00004000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3275,
+      "name": "RwFileSystem_GetFileSize",
+      "cpp_identifier": "RwFileSystem_GetFileSize",
+      "kind": "function",
+      "signature": "uint64_t RwFileSystem_GetFileSize(uint32_t *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Wraps Win32 GetFileSizeEx on handle *param_1 and returns the 64-bit file size or 0 on failure.",
+      "rvas": {
+        "retail_167": "0x00004050",
+        "steam_167": "0x00004060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3276,
+      "name": "RwFileSystem_SetFileSize",
+      "cpp_identifier": "RwFileSystem_SetFileSize",
+      "kind": "function",
+      "signature": "bool RwFileSystem_SetFileSize(uint32_t *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Seeks to the target offset, calls Win32 SetEndOfFile on handle *param_1, and restores the cached file position.",
+      "rvas": {
+        "retail_167": "0x00004080",
+        "steam_167": "0x00004090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3277,
+      "name": "RwFileSystem_DeleteFile",
+      "cpp_identifier": "RwFileSystem_DeleteFile",
+      "kind": "function",
+      "signature": "bool RwFileSystem_DeleteFile(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Converts a UTF-8 path (code page 0xfde9, MAX_PATH 0x104) via MultiByteToWideChar and calls DeleteFileW, adjacent to RwFileSystem_FindFirstFile.",
+      "rvas": {
+        "retail_167": "0x000040D0",
+        "steam_167": "0x000040E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3278,
+      "name": "RwFileSystem_MoveFile",
+      "cpp_identifier": "RwFileSystem_MoveFile",
+      "kind": "function",
+      "signature": "bool RwFileSystem_MoveFile(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Converts two UTF-8 paths (code page 0xfde9, MAX_PATH 0x104) via MultiByteToWideChar and calls MoveFileW, adjacent to RwFileSystem_FindFirstFile.",
+      "rvas": {
+        "retail_167": "0x00004120",
+        "steam_167": "0x00004130",
         "ea_169": null,
         "origin_169": null
       }
@@ -45210,6 +45294,20 @@
       }
     },
     {
+      "id": 3322,
+      "name": "eastl_String8_AppendCStr",
+      "cpp_identifier": "eastl_String8_AppendCStr",
+      "kind": "function",
+      "signature": "void eastl_String8_AppendCStr(char *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Scans a null-terminated C string and forwards (begin, end) to eastl_String8_AppendRange; called four times by RigResource_MirrorBoneName.",
+      "rvas": {
+        "retail_167": "0x00005A60",
+        "steam_167": "0x00005960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3324,
       "name": "eastl_String8_ConstructRange",
       "cpp_identifier": "eastl_String8_ConstructRange",
@@ -45308,6 +45406,34 @@
       }
     },
     {
+      "id": 3332,
+      "name": "EASTL_CopyBackward_Elem8",
+      "cpp_identifier": "EASTL_CopyBackward_Elem8",
+      "kind": "function",
+      "signature": "void EASTL_CopyBackward_Elem8(int param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Copies a range of 8-byte elements backward in memory, mirroring adjacent EASTL copy-backward template instantiations.",
+      "rvas": {
+        "retail_167": "0x00005B30",
+        "steam_167": "0x00005C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3333,
+      "name": "EASTL_CopyBackward_Elem12",
+      "cpp_identifier": "EASTL_CopyBackward_Elem12",
+      "kind": "function",
+      "signature": "void EASTL_CopyBackward_Elem12(int param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Copies a range of 12-byte elements backward in memory; called by EASTL_Vector_Elem12_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x00005B60",
+        "steam_167": "0x00005C90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3334,
       "name": "eastl_String8_CopyBackward",
       "cpp_identifier": "eastl_String8_CopyBackward",
@@ -45331,6 +45457,34 @@
       "rvas": {
         "retail_167": "0x00005BE0",
         "steam_167": "0x00005D10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3337,
+      "name": "EASTL_Vector_Elem12_Insert",
+      "cpp_identifier": "EASTL_Vector_Elem12_Insert",
+      "kind": "function",
+      "signature": "void EASTL_Vector_Elem12_Insert(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): EASTL vector insert for 12-byte elements (/ 0xc, calls EASTL_UninitializedCopy_Elem12 and EAAllocator_AllocTagged with EASTL/allocator.h), matching neighbor EASTL_Vector_Elem4_Insert.",
+      "rvas": {
+        "retail_167": "0x00005D10",
+        "steam_167": "0x00005E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3338,
+      "name": "EASTL_Vector_Elem8_PushBack",
+      "cpp_identifier": "EASTL_Vector_Elem8_PushBack",
+      "kind": "function",
+      "signature": "void EASTL_Vector_Elem8_PushBack(uint32_t *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Inlined eastl::vector push_back for 8-byte elements, advancing end pointer by 2 dwords or growing via s3al_fn_3336.",
+      "rvas": {
+        "retail_167": "0x00005E40",
+        "steam_167": "0x00005F70",
         "ea_169": null,
         "origin_169": null
       }
@@ -47828,6 +47982,48 @@
       }
     },
     {
+      "id": 3582,
+      "name": "eastl_String16_Sprintf",
+      "cpp_identifier": "eastl_String16_Sprintf",
+      "kind": "function",
+      "signature": "uint32_t * eastl_String16_Sprintf(uint32_t *param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Resets param_1 end pointer to begin and calls eastl_String16_AppendSprintfVaList, returning param_1; called by ArgScript_FormatLocation and UiGrid_DrawSelf.",
+      "rvas": {
+        "retail_167": "0x0000E840",
+        "steam_167": "0x0000E920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3583,
+      "name": "ArgScript_DefineMap_FreeNode",
+      "cpp_identifier": "ArgScript_DefineMap_FreeNode",
+      "kind": "function",
+      "signature": "void ArgScript_DefineMap_FreeNode(int *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by ArgScript_DefineMap_Erase; decrements refcount on ArgScript_Define at +0x10 (calling ArgScript_Define_Destruct at 1), frees key buffer if heap-allocated, and frees the node.",
+      "rvas": {
+        "retail_167": "0x0000E860",
+        "steam_167": "0x0000E940",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3584,
+      "name": "ArgScript_DefineMap_ClearBuckets",
+      "cpp_identifier": "ArgScript_DefineMap_ClearBuckets",
+      "kind": "function",
+      "signature": "void ArgScript_DefineMap_ClearBuckets(int param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by ArgScriptParser_Destruct; walks all hash buckets freeing chained nodes and releasing refcounted ArgScript_Define entries calling ArgScript_Line_Destruct.",
+      "rvas": {
+        "retail_167": "0x0000E8C0",
+        "steam_167": "0x0000E9A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3586,
       "name": "ArgScript_StringHashTable_FindOrInsert",
       "cpp_identifier": "ArgScript_StringHashTable_FindOrInsert",
@@ -48766,6 +48962,20 @@
       }
     },
     {
+      "id": 3674,
+      "name": "IME_SetCompositionOpen",
+      "cpp_identifier": "IME_SetCompositionOpen",
+      "kind": "function",
+      "signature": "bool IME_SetCompositionOpen(char param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Queries current status via vtable +0x24 and when closing calls j_ImmNotifyIME(hIMC, 0x15 [NI_COMPOSITIONSTR], 4 [CPS_CANCEL], 0) between IME_SetOpenStatus and IME_SetCandidateWindowOpen.",
+      "rvas": {
+        "retail_167": "0x00012750",
+        "steam_167": "0x00012810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3675,
       "name": "IME_SetCandidateWindowOpen",
       "cpp_identifier": "IME_SetCandidateWindowOpen",
@@ -48929,6 +49139,20 @@
       "rvas": {
         "retail_167": "0x00013D50",
         "steam_167": "0x00013D70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3711,
+      "name": "EAGimex_BMP_CountMaskBits",
+      "cpp_identifier": "EAGimex_BMP_CountMaskBits",
+      "kind": "function",
+      "signature": "int EAGimex_BMP_CountMaskBits(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Counts consecutive set bits starting from the lowest set bit in a mask; called four times by EAGimex_BMP_info.",
+      "rvas": {
+        "retail_167": "0x00014350",
+        "steam_167": "0x00014370",
         "ea_169": null,
         "origin_169": null
       }
@@ -49102,6 +49326,20 @@
       }
     },
     {
+      "id": 3726,
+      "name": "EAGimex_DDS_read",
+      "cpp_identifier": "EAGimex_DDS_read",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_DDS_read(int param_1,int param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): DDS Gimex read implementation calling EAIO_IStream_ReadBytes, EAGimex_DDS_CalcMipChainSize, DXT_Decode, and EAGimex_DDS_CopyBlock4x4, directly following EAGimex_DDS_info.",
+      "rvas": {
+        "retail_167": "0x00015900",
+        "steam_167": "0x00015920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3728,
       "name": "EAGimex_GIF_ReadDataSubBlock",
       "cpp_identifier": "EAGimex_GIF_ReadDataSubBlock",
@@ -49195,6 +49433,20 @@
       "rvas": {
         "retail_167": "0x00016070",
         "steam_167": "0x00016070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3735,
+      "name": "EAGimex_DDS_close",
+      "cpp_identifier": "EAGimex_DDS_close",
+      "kind": "function",
+      "signature": "uint8_t EAGimex_DDS_close(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): DDS Gimex close wrapper returning EAGimex_gfree(param_1) if non-null, immediately following EAGimex_DDS_read.",
+      "rvas": {
+        "retail_167": "0x00015D70",
+        "steam_167": "0x000160E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -49517,6 +49769,20 @@
       "rvas": {
         "retail_167": "0x00017EE0",
         "steam_167": "0x00017F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3764,
+      "name": "EAGimex_PNG_wclose",
+      "cpp_identifier": "EAGimex_PNG_wclose",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_PNG_wclose(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): PNG Gimex wclose wrapper calling Memory_FreeIfNonNull(param_1) and returning 1 if non-null or 0 if null, directly following EAGimex_PNG_write.",
+      "rvas": {
+        "retail_167": "0x000181E0",
+        "steam_167": "0x00018200",
         "ea_169": null,
         "origin_169": null
       }
@@ -57488,6 +57754,48 @@
       }
     },
     {
+      "id": 4395,
+      "name": "EALocale_ExtractLanguageCode",
+      "cpp_identifier": "EALocale_ExtractLanguageCode",
+      "kind": "function",
+      "signature": "uint32_t * EALocale_ExtractLanguageCode(uint32_t *param_1,int *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by LocalizedStringService_ResolveLocale; extracts the leading 2 UTF-16 code units (range [0, 4 bytes)) from a locale string into a fixed_string16, or a default fallback if shorter than 2 chars.",
+      "rvas": {
+        "retail_167": "0x000473C0",
+        "steam_167": "0x00047320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4396,
+      "name": "EALocale_ExtractCountryCode",
+      "cpp_identifier": "EALocale_ExtractCountryCode",
+      "kind": "function",
+      "signature": "uint32_t * EALocale_ExtractCountryCode(uint32_t *param_1,int *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by LocalizedStringService_ResolveLocale; extracts the 2-char country/region slice at UTF-16 offset 3 ([+6, +10 bytes)) when length > 4, or falls back to the first 2 chars / default string.",
+      "rvas": {
+        "retail_167": "0x00047440",
+        "steam_167": "0x000473A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4411,
+      "name": "EALocale_GetTokenAtIndex",
+      "cpp_identifier": "EALocale_GetTokenAtIndex",
+      "kind": "function",
+      "signature": "uint32_t EALocale_GetTokenAtIndex(int param_1,short *param_2,int param_3,uint32_t param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): Splits a wide string by delimiter param_4 using crt_wcschr and extracts the param_1-th field; called by LocalizedStringService_ResolveLocale with delimiter 0x5e ('^').",
+      "rvas": {
+        "retail_167": "0x00048460",
+        "steam_167": "0x000483E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4412,
       "name": "EALocale_NormalizeLocaleCode",
       "cpp_identifier": "EALocale_NormalizeLocaleCode",
@@ -58720,6 +59028,62 @@
       }
     },
     {
+      "id": 4577,
+      "name": "EAText_EffectsProcessor_ResetForGlyph",
+      "cpp_identifier": "EAText_EffectsProcessor_ResetForGlyph",
+      "kind": "function",
+      "signature": "void EAText_EffectsProcessor_ResetForGlyph(uint32_t param_1,uint16_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by EAText_EffectsProcessor_Execute; resets instruction list pointer (+0xe4), font (+0xe8), glyph id (+0xec), and bounding box sentinel 0x7fffffff.",
+      "rvas": {
+        "retail_167": "0x00053940",
+        "steam_167": "0x000537C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4580,
+      "name": "EAText_EffectsState_SetGlyphColor",
+      "cpp_identifier": "EAText_EffectsState_SetGlyphColor",
+      "kind": "function",
+      "signature": "void EAText_EffectsState_SetGlyphColor(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Appends opcode 3 with one color argument to the instruction buffer at +0x40; called by EAText_OutlineFont_PrepareEffects with color fields +0x8c and +0x88.",
+      "rvas": {
+        "retail_167": "0x00053A20",
+        "steam_167": "0x000538A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4581,
+      "name": "EAText_EffectsState_SetGlyphOffset",
+      "cpp_identifier": "EAText_EffectsState_SetGlyphOffset",
+      "kind": "function",
+      "signature": "void EAText_EffectsState_SetGlyphOffset(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Appends opcode 4 with two integer offset arguments to the instruction buffer at +0x40; called by EAText_OutlineFont_PrepareEffects with float offsets +0x80/+0x84 and (0, 0).",
+      "rvas": {
+        "retail_167": "0x00053A60",
+        "steam_167": "0x000538E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4587,
+      "name": "EAText_EffectsState_ApplyBoxBlur",
+      "cpp_identifier": "EAText_EffectsState_ApplyBoxBlur",
+      "kind": "function",
+      "signature": "void EAText_EffectsState_ApplyBoxBlur(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Appends opcode 0x10 with three arguments to the instruction buffer at +0x40; called by EAText_OutlineFont_PrepareEffects with (2.0f, 1.1f, 2).",
+      "rvas": {
+        "retail_167": "0x00053BE0",
+        "steam_167": "0x00053A60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4589,
       "name": "EAText_EffectsProcessor_BuildBrush",
       "cpp_identifier": "EAText_EffectsProcessor_BuildBrush",
@@ -58762,6 +59126,20 @@
       }
     },
     {
+      "id": 4593,
+      "name": "EAText_EffectsProcessor_DrawGlyph",
+      "cpp_identifier": "EAText_EffectsProcessor_DrawGlyph",
+      "kind": "function",
+      "signature": "void EAText_EffectsProcessor_DrawGlyph(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by EAText_EffectsProcessor_Execute; composites the 8-bit glyph bitmap (+0x2f4) onto the 32-bit target bitmap (+0x30c) using EAText_BlendARGB.",
+      "rvas": {
+        "retail_167": "0x00054480",
+        "steam_167": "0x00054300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4595,
       "name": "EAText_EffectsState_Init",
       "cpp_identifier": "EAText_EffectsState_Init",
@@ -58776,6 +59154,62 @@
       }
     },
     {
+      "id": 4596,
+      "name": "EAText_EffectsState_Construct",
+      "cpp_identifier": "EAText_EffectsState_Construct",
+      "kind": "function",
+      "signature": "void EAText_EffectsState_Construct(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Initializes EffectsState instruction buffer, constructs one EAText_Bitmap8 and two EAText_Bitmap32 buffers, and resets default effect fields; called by EAText_OutlineFont_PrepareEffects.",
+      "rvas": {
+        "retail_167": "0x00054770",
+        "steam_167": "0x000545F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4597,
+      "name": "EAText_EffectsProcessor_Construct",
+      "cpp_identifier": "EAText_EffectsProcessor_Construct",
+      "kind": "function",
+      "signature": "void EAText_EffectsProcessor_Construct(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Stores allocator (defaulting via s3al_fn_4461), initializes embedded EffectsState via s3al_fn_4596, and zeroes +0x370..+0x378; called by EAText_OutlineFont_SetEffect and PrepareEffects.",
+      "rvas": {
+        "retail_167": "0x00054890",
+        "steam_167": "0x00054710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4598,
+      "name": "EAText_EffectsProcessor_RenderGlyph",
+      "cpp_identifier": "EAText_EffectsProcessor_RenderGlyph",
+      "kind": "function",
+      "signature": "bool EAText_EffectsProcessor_RenderGlyph(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Renders glyph via T2K_PurgeMemory and T2K_RenderGlyph into the cached mode (+0x378) and initializes bitmaps via EAText_EffectsProcessor_InitGlyphBitmaps.",
+      "rvas": {
+        "retail_167": "0x000548D0",
+        "steam_167": "0x00054750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4599,
+      "name": "EAText_EffectsProcessor_DrawGlyphBrushOutline",
+      "cpp_identifier": "EAText_EffectsProcessor_DrawGlyphBrushOutline",
+      "kind": "function",
+      "signature": "void EAText_EffectsProcessor_DrawGlyphBrushOutline(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by EAText_EffectsProcessor_Execute; invokes glyph rendering (s3al_fn_4598) with smoothing mode derived from +0x28 and calls EAText_EffectsProcessor_BuildBrush.",
+      "rvas": {
+        "retail_167": "0x000549C0",
+        "steam_167": "0x00054840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4601,
       "name": "EAText_EffectsProcessor_Execute",
       "cpp_identifier": "EAText_EffectsProcessor_Execute",
@@ -58785,6 +59219,20 @@
       "rvas": {
         "retail_167": "0x00055000",
         "steam_167": "0x00054E80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4602,
+      "name": "EAText_FontDescription_Equals",
+      "cpp_identifier": "EAText_FontDescription_Equals",
+      "kind": "function",
+      "signature": "uint32_t EAText_FontDescription_Equals(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Compares FontDescription fields (float +0x40, int +0x44, float +0x48, int +0x58, int +0x5c) and case-insensitive family name via EAText_Stricmp16.",
+      "rvas": {
+        "retail_167": "0x000554C0",
+        "steam_167": "0x00055340",
         "ea_169": null,
         "origin_169": null
       }
@@ -59443,6 +59891,20 @@
       "rvas": {
         "retail_167": "0x000598B0",
         "steam_167": "0x000596B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4697,
+      "name": "EAText_TextRunIterator_SetTextRunArray",
+      "cpp_identifier": "EAText_TextRunIterator_SetTextRunArray",
+      "kind": "function",
+      "signature": "void EAText_TextRunIterator_SetTextRunArray(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Round 75 (50% milestone cascade harvest): Sets TextRun array begin/end (stride 8), sums run lengths at +4, clamps start/end/position, and calls EAText_TextRunIterator_SetPosition; called by UiTextEdit_FindNextWordStart, UiTextEdit_FindWordEnd, UiTextEdit_SelectWordAtIndex, and UiTe",
+      "rvas": {
+        "retail_167": "0x00059A80",
+        "steam_167": "0x00059880",
         "ea_169": null,
         "origin_169": null
       }
@@ -62892,6 +63354,20 @@
       }
     },
     {
+      "id": 5045,
+      "name": "squish_ClusterFit_Compress4",
+      "cpp_identifier": "squish_ClusterFit_Compress4",
+      "kind": "function",
+      "signature": "void squish_ClusterFit_Compress4(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by squish_CompressColourBlock at param_2+8, reads ColourSet count from **(in_ECX+4) and best error from in_ECX+0x270, and calls squish_WriteColourBlock4 directly after squish_ClusterFit_ctor.",
+      "rvas": {
+        "retail_167": "0x00070460",
+        "steam_167": "0x00070510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5046,
       "name": "squish_CompressColourBlock",
       "cpp_identifier": "squish_CompressColourBlock",
@@ -65328,6 +65804,118 @@
       }
     },
     {
+      "id": 5266,
+      "name": "PFR_FindGlyphIndex",
+      "cpp_identifier": "PFR_FindGlyphIndex",
+      "kind": "function",
+      "signature": "uint32_t PFR_FindGlyphIndex(uint16_t *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Binary search over 8-byte charCode table at +0xc with count at +0x108 writing the matched glyph index to *param_1; called by T2K_Sfnt_GetGlyphIndex.",
+      "rvas": {
+        "retail_167": "0x0007C800",
+        "steam_167": "0x0007C910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5269,
+      "name": "PFR_Glyph_TransformPoint",
+      "cpp_identifier": "PFR_Glyph_TransformPoint",
+      "kind": "function",
+      "signature": "void PFR_Glyph_TransformPoint(uint32_t param_1,uint32_t param_2,int *param_3,int *param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): Transforms 2D fixed-point coordinates (param_1, param_2) by the 2x3 affine matrix at +0xe0..+0xf4 using four T2K_Util_FixMul calls.",
+      "rvas": {
+        "retail_167": "0x0007C9F0",
+        "steam_167": "0x0007CB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5271,
+      "name": "PFR_Bitmap_ReadBitRun",
+      "cpp_identifier": "PFR_Bitmap_ReadBitRun",
+      "kind": "function",
+      "signature": "void PFR_Bitmap_ReadBitRun(uint8_t *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Decodes 1-bpp packed white/black run lengths from *(byte**)(param_1+4) using bitmask *param_1, polarity param_1[1], and pixel count *(int*)(param_1+8).",
+      "rvas": {
+        "retail_167": "0x0007CAE0",
+        "steam_167": "0x0007CBF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5272,
+      "name": "PFR_Bitmap_ReadNibbleRun",
+      "cpp_identifier": "PFR_Bitmap_ReadNibbleRun",
+      "kind": "function",
+      "signature": "void PFR_Bitmap_ReadNibbleRun(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Decodes 4-bit nibble-packed white/black run length pairs (byte>>4 and byte&0xf) into param_1+0xc and param_1+0x10 while decrementing count at param_1+8.",
+      "rvas": {
+        "retail_167": "0x0007CB80",
+        "steam_167": "0x0007CC90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5273,
+      "name": "PFR_Bitmap_ReadByteRun",
+      "cpp_identifier": "PFR_Bitmap_ReadByteRun",
+      "kind": "function",
+      "signature": "void PFR_Bitmap_ReadByteRun(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Decodes 8-bit byte-pair white/black run lengths into param_1+0xc and param_1+0x10 while decrementing count at param_1+8.",
+      "rvas": {
+        "retail_167": "0x0007CBE0",
+        "steam_167": "0x0007CCF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5274,
+      "name": "PFR_Bitmap_FindGlyph",
+      "cpp_identifier": "PFR_Bitmap_FindGlyph",
+      "kind": "function",
+      "signature": "uint32_t PFR_Bitmap_FindGlyph(int param_1,short param_2,char param_3,short param_4,short param_5)",
+      "comment": "Round 75 (50% milestone cascade harvest): Searches strike entries at *(param_1+0x3c) (count *(ushort*)(param_1+0x38), stride 0xc) for matching (xppm, yppm) and then searches that strike's glyph table for glyph index param_2.",
+      "rvas": {
+        "retail_167": "0x0007CC40",
+        "steam_167": "0x0007CD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5275,
+      "name": "PFR_Bitmap_DrawHorizSpan",
+      "cpp_identifier": "PFR_Bitmap_DrawHorizSpan",
+      "kind": "function",
+      "signature": "void PFR_Bitmap_DrawHorizSpan(int param_1,short param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Fills a horizontal 1-bpp bitmap span [in_AX, in_CX] on row param_2 (honoring Y-flip flag at param_1+0x2c) into buffer *(param_1+0x44) with row stride *(param_1+0x28) using bitmask tables.",
+      "rvas": {
+        "retail_167": "0x0007CD30",
+        "steam_167": "0x0007CE40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5283,
+      "name": "PFR_GetGlyphIndex",
+      "cpp_identifier": "PFR_GetGlyphIndex",
+      "kind": "function",
+      "signature": "uint32_t PFR_GetGlyphIndex(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Wraps s3al_fn_5266 (PFR_FindGlyphIndex), stores the found flag at param_1+0x1ec, and returns the 16-bit glyph index.",
+      "rvas": {
+        "retail_167": "0x0007E000",
+        "steam_167": "0x0007E110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5287,
       "name": "PFR_Glyph_Load",
       "cpp_identifier": "PFR_Glyph_Load",
@@ -65692,6 +66280,20 @@
       }
     },
     {
+      "id": 5319,
+      "name": "Type1_GetAdvanceWidth",
+      "cpp_identifier": "Type1_GetAdvanceWidth",
+      "kind": "function",
+      "signature": "uint32_t Type1_GetAdvanceWidth(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registered as puVar2[3] GetAw callback in T2K_New_sfntClass; calls Type1_LoadGlyph, deletes the glyph via T2K_Delete_GlyphClass, and returns the 16-bit advance width.",
+      "rvas": {
+        "retail_167": "0x00083850",
+        "steam_167": "0x00083960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5320,
       "name": "Type1_ParseSubrs",
       "cpp_identifier": "Type1_ParseSubrs",
@@ -65729,6 +66331,34 @@
       "rvas": {
         "retail_167": "0x00083AA0",
         "steam_167": "0x00083BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5323,
+      "name": "Type1_FindString",
+      "cpp_identifier": "Type1_FindString",
+      "kind": "function",
+      "signature": "int Type1_FindString(int param_1,char *param_2,int param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Scans byte buffer param_1[in_EAX..param_3) for null-terminated substring param_2 and returns the pointer immediately after the match or 0 if not found.",
+      "rvas": {
+        "retail_167": "0x00083F00",
+        "steam_167": "0x00084010",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5324,
+      "name": "Type1_ParseKernPairs",
+      "cpp_identifier": "Type1_ParseKernPairs",
+      "kind": "function",
+      "signature": "uint32_t * Type1_ParseKernPairs(int param_1,uint32_t param_2,int param_3,int param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): Parses Type 1/AFM kerning pairs using anchors 'StartKernPairs', 'KP', 'KPH', 'KPX', 'KPY' and callees T2K_MemHandler_Alloc, Type1_ParseShort, and Type1_LookupStandardGlyphName.",
+      "rvas": {
+        "retail_167": "0x00083F70",
+        "steam_167": "0x00084080",
         "ea_169": null,
         "origin_169": null
       }
@@ -65930,6 +66560,20 @@
       }
     },
     {
+      "id": 5347,
+      "name": "CFF_GetGlyphIndex",
+      "cpp_identifier": "CFF_GetGlyphIndex",
+      "kind": "function",
+      "signature": "uint32_t CFF_GetGlyphIndex(int param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Maps charCode via the encoding table at param_1+0x10 when non-CID (*(param_1+0x4e8)==0), resolves GID with CFF_LookupUInt16Pair, and stores found status at param_1+0x51c.",
+      "rvas": {
+        "retail_167": "0x00088CA0",
+        "steam_167": "0x00088DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5348,
       "name": "CFF_ComputeFontMetrics",
       "cpp_identifier": "CFF_ComputeFontMetrics",
@@ -65939,6 +66583,20 @@
       "rvas": {
         "retail_167": "0x00088D20",
         "steam_167": "0x00088E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5349,
+      "name": "CFF_GetAdvanceWidth",
+      "cpp_identifier": "CFF_GetAdvanceWidth",
+      "kind": "function",
+      "signature": "uint32_t CFF_GetAdvanceWidth(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registered as puVar2[3] GetAw callback in T2K_New_sfntClass; calls CFF_LoadGlyph, deletes the glyph via T2K_Delete_GlyphClass, and returns the 16-bit advance width.",
+      "rvas": {
+        "retail_167": "0x00088F40",
+        "steam_167": "0x00089050",
         "ea_169": null,
         "origin_169": null
       }
@@ -66009,6 +66667,34 @@
       "rvas": {
         "retail_167": "0x0008ABF0",
         "steam_167": "0x0008AD00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5363,
+      "name": "T2K_NewTransformation",
+      "cpp_identifier": "T2K_NewTransformation",
+      "kind": "function",
+      "signature": "void T2K_NewTransformation(int param_1,uint32_t param_2,int param_3,int param_4,int *param_5,int param_6,int *param_7)",
+      "comment": "Round 75 (50% milestone cascade harvest): Exact T2K upstream T2K_NewTransformation: 7-arg signature with setjmp3/T2K_MemHandler_Delete error handling, null transform check, and calls to T2K_GetUPEM, T2K_Math_Hypot, T2K_SetTransform, T2K_SBIT_GetLineMetrics, and T2K_Sfnt_GetFontWide",
+      "rvas": {
+        "retail_167": "0x0008ADE0",
+        "steam_167": "0x0008AEF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5364,
+      "name": "T2K_PurgeMemoryInternal",
+      "cpp_identifier": "T2K_PurgeMemoryInternal",
+      "kind": "function",
+      "signature": "void T2K_PurgeMemoryInternal(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by T2K_PurgeMemory with purge level; deletes glyph at +0x104, releases baseAddr at +0x118 for level > 0, and frees the fast buffer at mem+100 when level >= 100 and size > 0x100.",
+      "rvas": {
+        "retail_167": "0x0008B430",
+        "steam_167": "0x0008B540",
         "ea_169": null,
         "origin_169": null
       }
@@ -66121,6 +66807,20 @@
       "rvas": {
         "retail_167": "0x0008E200",
         "steam_167": "0x0008E310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5380,
+      "name": "T2K_SBIT_Delete",
+      "cpp_identifier": "T2K_SBIT_Delete",
+      "kind": "function",
+      "signature": "void T2K_SBIT_Delete(uint32_t *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by T2K_Sfnt_Delete on param_1[0xe]; frees the strike table array at param_1[0xf] and the SBIT object itself via T2K_MemHandler_Free.",
+      "rvas": {
+        "retail_167": "0x0008E370",
+        "steam_167": "0x0008E480",
         "ea_169": null,
         "origin_169": null
       }
@@ -66616,6 +67316,20 @@
       }
     },
     {
+      "id": 5426,
+      "name": "T2K_InputStream_ReadVarUInt",
+      "cpp_identifier": "T2K_InputStream_ReadVarUInt",
+      "kind": "function",
+      "signature": "uint32_t T2K_InputStream_ReadVarUInt(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Reads a base-128 variable-length unsigned integer from a T2K InputStream, shifting bytes by bVar3 and calling T2K_InputStream_RefillCache and T2K_MemHandler_Error(0x2728).",
+      "rvas": {
+        "retail_167": "0x000950D0",
+        "steam_167": "0x00095210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5428,
       "name": "T2K_SFNT_GetGlyphSubStream",
       "cpp_identifier": "T2K_SFNT_GetGlyphSubStream",
@@ -66639,6 +67353,20 @@
       "rvas": {
         "retail_167": "0x00095410",
         "steam_167": "0x00095550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5431,
+      "name": "T2K_SFNT_LoadGlyph",
+      "cpp_identifier": "T2K_SFNT_LoadGlyph",
+      "kind": "function",
+      "signature": "int T2K_SFNT_LoadGlyph(int param_1,int param_2,uint32_t param_3,uint16_t *param_4,short *param_5,uint32_t param_6,int param_7)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by T2K_Font_LoadGlyph with recursion level 0; invokes T2K_SFNT_GetGlyphSubStream, T2K_Glyph_NewEmpty, T2K_GetUPEM, T2K_Util_FixMul/FixDiv, T2K_Glyph_CreateStrokedOutline, and T2K_InputStream_Delete.",
+      "rvas": {
+        "retail_167": "0x00095470",
+        "steam_167": "0x000955B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66854,6 +67582,76 @@
       }
     },
     {
+      "id": 5451,
+      "name": "TT_ScaleCoordShift",
+      "cpp_identifier": "TT_ScaleCoordShift",
+      "kind": "function",
+      "signature": "int TT_ScaleCoordShift(int param_1,int param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Scales integer coordinate param_2 via (num * param_2 + round) >> shift using fields at param_1+0xa8, +0xb0, and +0xb4.",
+      "rvas": {
+        "retail_167": "0x000967C0",
+        "steam_167": "0x00096900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5452,
+      "name": "TT_ScaleCoordDiv",
+      "cpp_identifier": "TT_ScaleCoordDiv",
+      "kind": "function",
+      "signature": "int TT_ScaleCoordDiv(int param_1,int param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Scales signed integer coordinate param_2 via rounded division (num * param_2 + round) / denom using fields at param_1+0xa8, +0xac, and +0xb0.",
+      "rvas": {
+        "retail_167": "0x000967E0",
+        "steam_167": "0x00096920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5453,
+      "name": "TT_ScaleCoordFixMul",
+      "cpp_identifier": "TT_ScaleCoordFixMul",
+      "kind": "function",
+      "signature": "void TT_ScaleCoordFixMul(int param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Scales coordinate param_2 via T2K_Util_FixMul(param_2, *(param_1 + 0xa4)).",
+      "rvas": {
+        "retail_167": "0x00096830",
+        "steam_167": "0x00096970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5454,
+      "name": "TT_SetInstanceSize",
+      "cpp_identifier": "TT_SetInstanceSize",
+      "kind": "function",
+      "signature": "void TT_SetInstanceSize(int param_1,int param_2,int param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Updates TrueType hinter instance (xppm, yppm) at param_1+4/+8, recomputes scale factors with T2K_Util_FixDiv/FixMul, and executes TT_Run_Instructions.",
+      "rvas": {
+        "retail_167": "0x00096850",
+        "steam_167": "0x00096990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5455,
+      "name": "TT_HintGlyph",
+      "cpp_identifier": "TT_HintGlyph",
+      "kind": "function",
+      "signature": "void TT_HintGlyph(int param_1,int param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called twice by T2K_RenderGlyphInternal on sfnt+0x44; checks glyph instruction pointer/length at param_2+100/+0x68, binds outline zone arrays at param_2+0x44/+0x48/+0x4c, and invokes TT_Run_Instructions.",
+      "rvas": {
+        "retail_167": "0x00096B50",
+        "steam_167": "0x00096C90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5456,
       "name": "T2K_Cmap_Delete",
       "cpp_identifier": "T2K_Cmap_Delete",
@@ -66863,6 +67661,20 @@
       "rvas": {
         "retail_167": "0x00096DA0",
         "steam_167": "0x00096EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5457,
+      "name": "TT_ComputeScale",
+      "cpp_identifier": "TT_ComputeScale",
+      "kind": "function",
+      "signature": "void TT_ComputeScale(int param_1,uint32_t param_2,uint16_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Reduces (param_1 << 6)/param_2 (ppem*64/upem), computes FixDiv scale at param_3+0xc, and selects shift/div/fixmul mode 0/1/2 at param_3+0x10.",
+      "rvas": {
+        "retail_167": "0x00096E60",
+        "steam_167": "0x00096FA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -77354,6 +78166,34 @@
       }
     },
     {
+      "id": 6686,
+      "name": "ExceptionHandler_WriteExtraSection",
+      "cpp_identifier": "ExceptionHandler_WriteExtraSection",
+      "kind": "function",
+      "signature": "void ExceptionHandler_WriteExtraSection(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by ExceptionHandler_WriteExceptionReport; opens report section 'Extra' via writer vtable +0x18, invokes s3al_fn_6685(4/5), writes '(none)' if unchanged, and closes the section via vtable +0x1c.",
+      "rvas": {
+        "retail_167": "0x000D6510",
+        "steam_167": "0x000D6320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6693,
+      "name": "ExceptionHandler_BuildReportFilePath",
+      "cpp_identifier": "ExceptionHandler_BuildReportFilePath",
+      "kind": "function",
+      "signature": "int ExceptionHandler_BuildReportFilePath(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by ExceptionHandler_WriteMiniDump and ExceptionHandler_WriteExceptionReport with a 0x104-byte path buffer; formats '%s%s' with '.dmp'/'.mdmp' extensions after encoding via CodeUnits16_EncodeBoundedBytes.",
+      "rvas": {
+        "retail_167": "0x000D6B10",
+        "steam_167": "0x000D68E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6694,
       "name": "ExceptionHandler_WriteMiniDump",
       "cpp_identifier": "ExceptionHandler_WriteMiniDump",
@@ -78161,6 +79001,20 @@
       "rvas": {
         "retail_167": "0x000D9DA0",
         "steam_167": "0x000D9BE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6778,
+      "name": "eastl_String16_InsertChars",
+      "cpp_identifier": "eastl_String16_InsertChars",
+      "kind": "function",
+      "signature": "void eastl_String16_InsertChars(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): EASTL basic_string<char16_t> count-fill insert calling EASTL_CharTraits16_Assign, memmove, and EAAllocator_AllocTagged (EASTL/allocator.h), adjacent to eastl_String16_InsertRange and eastl_String16_InsertCString.",
+      "rvas": {
+        "retail_167": "0x000D9FA0",
+        "steam_167": "0x000D9DE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -82557,6 +83411,20 @@
       "rvas": {
         "retail_167": "0x000EA250",
         "steam_167": "0x000E9CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7203,
+      "name": "Clipboard_EnsureData",
+      "cpp_identifier": "Clipboard_EnsureData",
+      "kind": "function",
+      "signature": "uint32_t Clipboard_EnsureData(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by Clipboard_Init; allocates 0x20 bytes tagged 'Services/UTFFoundation/EAClipboard/data' and calls Clipboard_Construct into this+0x08 when this+0x04 == 1 and this+0x14c != 0.",
+      "rvas": {
+        "retail_167": "0x000EA360",
+        "steam_167": "0x000E9DC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -94247,6 +95115,20 @@
       "rvas": {
         "retail_167": "0x0012A750",
         "steam_167": "0x0012A2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8677,
+      "name": "UiGrid_SortIndices",
+      "cpp_identifier": "UiGrid_SortIndices",
+      "kind": "function",
+      "signature": "void UiGrid_SortIndices(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)",
+      "comment": "Round 75 (50% milestone cascade harvest): Allocates a zero-initialized index scratch buffer via EAAllocator_AllocTagged, calls UiGrid_MergeSortIndices, and frees the buffer via Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x0012A800",
+        "steam_167": "0x0012A390",
         "ea_169": null,
         "origin_169": null
       }
@@ -108560,6 +109442,20 @@
       }
     },
     {
+      "id": 10680,
+      "name": "Animation_SequencedControllerGroup_AppendEntry",
+      "cpp_identifier": "Animation_SequencedControllerGroup_AppendEntry",
+      "kind": "function",
+      "signature": "void Animation_SequencedControllerGroup_AppendEntry(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint8_t param_6,uint8_t param_7)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by Animation_SequencedControllerGroup_Enqueue and SacsPlayAnimationNode_SubmitResolvedClip; allocates a 0x20-byte node, links it into the intrusive list at +0x04/+0x08, and stores the refcounted controller at node+0x08.",
+      "rvas": {
+        "retail_167": "0x001825A0",
+        "steam_167": "0x00182270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10681,
       "name": "Animation_SequencedControllerGroup_Enqueue",
       "cpp_identifier": "Animation_SequencedControllerGroup_Enqueue",
@@ -110352,6 +111248,20 @@
       }
     },
     {
+      "id": 10863,
+      "name": "ConfigRegistry_ValueMap_CopyConstruct",
+      "cpp_identifier": "ConfigRegistry_ValueMap_CopyConstruct",
+      "kind": "function",
+      "signature": "uint32_t * ConfigRegistry_ValueMap_CopyConstruct(uint32_t *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Copy constructor for ConfigRegistry's hash_map ValueMap, copying rehash/allocator fields, setting empty sentinel 0x114d900 when count is 0, or allocating and rehashing buckets; called by ConfigRegistry_SetValue and ConfigRegistry_ValueMap_I",
+      "rvas": {
+        "retail_167": "0x0018C250",
+        "steam_167": "0x0018BFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10864,
       "name": "ConfigRegistry_ValueMap_FindOrInsert",
       "cpp_identifier": "ConfigRegistry_ValueMap_FindOrInsert",
@@ -110814,6 +111724,34 @@
       }
     },
     {
+      "id": 10925,
+      "name": "DeviceConfig_LogCommand_ParseLine",
+      "cpp_identifier": "DeviceConfig_LogCommand_ParseLine",
+      "kind": "function",
+      "signature": "void DeviceConfig_LogCommand_ParseLine(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Immediately follows DeviceConfig_LogCommand_GetName and mirrors DeviceConfig_LogSystemInfoCommand_ParseLine; checks ArgScript_Line_GetArgumentCount() == 2 and reports 'configParserErrorCode'/'wrong arg count' otherwise.",
+      "rvas": {
+        "retail_167": "0x0018F7A0",
+        "steam_167": "0x0018F3B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10927,
+      "name": "eastl_String8_UninitializedCopy",
+      "cpp_identifier": "eastl_String8_UninitializedCopy",
+      "kind": "function",
+      "signature": "void eastl_String8_UninitializedCopy(int *param_1,int *param_2,int *param_3,int param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): EASTL uninitialized_copy for 0x10-byte string8 elements (mpBegin/mpEnd/mpCapacity/mAllocator using empty sentinel 0x11c8e54 and EAAllocator_AllocTagged), called by EASTL_String8Vector_Insert and eastl_String8Vector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x0018F960",
+        "steam_167": "0x0018F490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10931,
       "name": "DeviceConfig_OptionBlockCommand_GetName",
       "cpp_identifier": "DeviceConfig_OptionBlockCommand_GetName",
@@ -110991,6 +111929,20 @@
       "rvas": {
         "retail_167": "0x001906B0",
         "steam_167": "0x00190150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10958,
+      "name": "DeviceConfig_LogTelemetry",
+      "cpp_identifier": "DeviceConfig_LogTelemetry",
+      "kind": "function",
+      "signature": "void DeviceConfig_LogTelemetry(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by DeviceConfig_Init; logs hardware/code-version telemetry via Network_Telemetry_LogEvent and Version_ReadCodeVersion with string 'RAM %u MB' and tag 'Misc/DeviceConfigManager/String'.",
+      "rvas": {
+        "retail_167": "0x00191280",
+        "steam_167": "0x00190D20",
         "ea_169": null,
         "origin_169": null
       }
@@ -119508,6 +120460,20 @@
       }
     },
     {
+      "id": 12121,
+      "name": "SimBuilder_CloneDrawable",
+      "cpp_identifier": "SimBuilder_CloneDrawable",
+      "kind": "function",
+      "signature": "uint32_t SimBuilder_CloneDrawable(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Allocates a 0xd0-byte render object tagged 'Renderer/ClonedDrawable', copies geometry/material bindings via Drawable_CopyGeometryAndMaterialBindings, creates a substituted material via SubstitutedMaterialDef_Create/Material_Create, rebinds ",
+      "rvas": {
+        "retail_167": "0x001CB530",
+        "steam_167": "0x001CAC80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12127,
       "name": "SimBuilder_GetRig",
       "cpp_identifier": "SimBuilder_GetRig",
@@ -124982,6 +125948,76 @@
       }
     },
     {
+      "id": 12999,
+      "name": "CompositorProperties_IsDefaultInt64Value",
+      "cpp_identifier": "CompositorProperties_IsDefaultInt64Value",
+      "kind": "function",
+      "signature": "uint32_t CompositorProperties_IsDefaultInt64Value(uint32_t param_1,int64_t *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Signed 64-bit overload of CompositorProperties_IsDefaultValue checking compositor property hashes against default values.",
+      "rvas": {
+        "retail_167": "0x001FEEA0",
+        "steam_167": "0x001FE920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13000,
+      "name": "CompositorProperties_IsDefaultUInt8Value",
+      "cpp_identifier": "CompositorProperties_IsDefaultUInt8Value",
+      "kind": "function",
+      "signature": "bool CompositorProperties_IsDefaultUInt8Value(uint32_t param_1,uint8_t *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): UInt8 overload of CompositorProperties_IsDefaultValue checking compositor property hashes against default values (0x100, 0xff, 0.0).",
+      "rvas": {
+        "retail_167": "0x001FEF90",
+        "steam_167": "0x001FEA10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13001,
+      "name": "CompositorProperties_IsDefaultUInt16Value",
+      "cpp_identifier": "CompositorProperties_IsDefaultUInt16Value",
+      "kind": "function",
+      "signature": "bool CompositorProperties_IsDefaultUInt16Value(uint32_t param_1,uint16_t *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): UInt16 overload of CompositorProperties_IsDefaultValue checking compositor property hashes against default values (0x100, 0xff, 0.0).",
+      "rvas": {
+        "retail_167": "0x001FF070",
+        "steam_167": "0x001FEAF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13002,
+      "name": "CompositorProperties_IsDefaultUInt32Value",
+      "cpp_identifier": "CompositorProperties_IsDefaultUInt32Value",
+      "kind": "function",
+      "signature": "bool CompositorProperties_IsDefaultUInt32Value(uint32_t param_1,int *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): UInt32 overload of CompositorProperties_IsDefaultValue checking compositor property hashes with unsigned 32-bit float conversion.",
+      "rvas": {
+        "retail_167": "0x001FF150",
+        "steam_167": "0x001FEBD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13003,
+      "name": "CompositorProperties_IsDefaultUInt64Value",
+      "cpp_identifier": "CompositorProperties_IsDefaultUInt64Value",
+      "kind": "function",
+      "signature": "uint32_t CompositorProperties_IsDefaultUInt64Value(uint32_t param_1,uint64_t *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): UInt64 overload of CompositorProperties_IsDefaultValue checking compositor property hashes with unsigned 64-bit float conversion.",
+      "rvas": {
+        "retail_167": "0x001FF240",
+        "steam_167": "0x001FECC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13004,
       "name": "CompositorProperties_AllocUInt8Value",
       "cpp_identifier": "CompositorProperties_AllocUInt8Value",
@@ -128309,6 +129345,20 @@
       "rvas": {
         "retail_167": "0x00212B90",
         "steam_167": "0x002123A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13400,
+      "name": "Adapter_DisplayModes_PushHeap",
+      "cpp_identifier": "Adapter_DisplayModes_PushHeap",
+      "kind": "function",
+      "signature": "void Adapter_DisplayModes_PushHeap(int param_1,int param_2,int param_3,uint32_t *param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): Implements push_heap sift-up for 16-byte display mode records, called directly by Adapter_DisplayModes_AdjustHeap.",
+      "rvas": {
+        "retail_167": "0x00212C30",
+        "steam_167": "0x00212440",
         "ea_169": null,
         "origin_169": null
       }
@@ -131870,6 +132920,48 @@
       }
     },
     {
+      "id": 14071,
+      "name": "Vector2_Normalize",
+      "cpp_identifier": "Vector2_Normalize",
+      "kind": "function",
+      "signature": "void Vector2_Normalize(float *param_1,float *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Normalizes 2D float vector param_1 into param_2 using 1.0/SQRT(x*x+y*y); called in-place by NeighborhoodPath_DemoteEligibleTailConstraints and NeighborhoodPath_ProjectEligibleSharpTurns.",
+      "rvas": {
+        "retail_167": "0x00242650",
+        "steam_167": "0x00241E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14072,
+      "name": "Vector3_NormalizeWithLength",
+      "cpp_identifier": "Vector3_NormalizeWithLength",
+      "kind": "function",
+      "signature": "double Vector3_NormalizeWithLength(float *param_1,float *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): If squared length of 3D vector param_1 is > 0, normalizes it into param_2 via 1/SQRT(lenSq) and returns length (invLen*lenSq), otherwise returns 0.",
+      "rvas": {
+        "retail_167": "0x002426A0",
+        "steam_167": "0x00241E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14073,
+      "name": "Vector3_Normalized",
+      "cpp_identifier": "Vector3_Normalized",
+      "kind": "function",
+      "signature": "void Vector3_Normalized(float *param_1,float *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Normalizes 3D vector param_2 into out-buffer param_1 using 1.0/SQRT(x*x+y*y+z*z) with no zero check; called by MansardRoofType_GetNormal.",
+      "rvas": {
+        "retail_167": "0x00242720",
+        "steam_167": "0x00241F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14075,
       "name": "NeighborhoodPath_DemoteEligibleTailConstraints",
       "cpp_identifier": "NeighborhoodPath_DemoteEligibleTailConstraints",
@@ -132626,6 +133718,20 @@
       }
     },
     {
+      "id": 14235,
+      "name": "LotEdgePortals_IntroSort",
+      "cpp_identifier": "LotEdgePortals_IntroSort",
+      "kind": "function",
+      "signature": "void LotEdgePortals_IntroSort(int param_1,int param_2,int param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Introsort loop called by LotEdgePortals_Sort with depth limit param_3; partitions 0x1c-byte elements by float key at +0x14 using median-of-three pivot and falls back to s3al_fn_14210 at depth 0.",
+      "rvas": {
+        "retail_167": "0x00254C70",
+        "steam_167": "0x00254640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14238,
       "name": "LotRouteGoals_AppendWeightedLotEdgeDestinations",
       "cpp_identifier": "LotRouteGoals_AppendWeightedLotEdgeDestinations",
@@ -133041,6 +134147,20 @@
       "rvas": {
         "retail_167": "0x00265EF0",
         "steam_167": "0x00265C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14309,
+      "name": "LotQuadTree_Destruct",
+      "cpp_identifier": "LotQuadTree_Destruct",
+      "kind": "function",
+      "signature": "void LotQuadTree_Destruct(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Destructor for vtable 0x00feea14 that calls s3al_fn_14306(1), decrements global counter _DAT_011d0168, releases refcounted members at +0x28 (dword ref at +4) and root node at +0x24 (byte ref at +7), and restores base vtable 0x00fa2b80.",
+      "rvas": {
+        "retail_167": "0x002665F0",
+        "steam_167": "0x00266350",
         "ea_169": null,
         "origin_169": null
       }
@@ -136896,6 +138016,20 @@
       }
     },
     {
+      "id": 15069,
+      "name": "RoomLighting_AdvanceQualityState",
+      "cpp_identifier": "RoomLighting_AdvanceQualityState",
+      "kind": "function",
+      "signature": "void RoomLighting_AdvanceQualityState(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): When state +0xf0 is 4, saves quality +0xf4 to +0x100, queries RoomLighting_GetDesiredQualityForOwnerState to step quality 0->1->2 (state 2), stay at 4 until _DAT_01159b00, or finish (state 5), and updates +0xf0/+0xf4 via s3al_fn_15178/s3al_",
+      "rvas": {
+        "retail_167": "0x0029FE20",
+        "steam_167": "0x0029FC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15074,
       "name": "RoomLighting_ReducePhysicalFloorColorLanes",
       "cpp_identifier": "RoomLighting_ReducePhysicalFloorColorLanes",
@@ -137563,6 +138697,34 @@
       "rvas": {
         "retail_167": "0x002AC500",
         "steam_167": "0x002AC300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15337,
+      "name": "Lighting_WallTexelPool_TryAlloc",
+      "cpp_identifier": "Lighting_WallTexelPool_TryAlloc",
+      "kind": "function",
+      "signature": "uint32_t Lighting_WallTexelPool_TryAlloc(uint32_t param_1,int *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Attempts first-fit row allocation of a width param_1 wall texel rect in Lighting_WallTexelPool and records it in the active list.",
+      "rvas": {
+        "retail_167": "0x002AC5E0",
+        "steam_167": "0x002AC3E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15338,
+      "name": "Lighting_WallTexelPool_Alloc",
+      "cpp_identifier": "Lighting_WallTexelPool_Alloc",
+      "kind": "function",
+      "signature": "void Lighting_WallTexelPool_Alloc(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Allocates a wall texel rect via TryAlloc and resets all pool row capacities to retry once if the pool is full.",
+      "rvas": {
+        "retail_167": "0x002AC680",
+        "steam_167": "0x002AC480",
         "ea_169": null,
         "origin_169": null
       }
@@ -144876,6 +146038,20 @@
       }
     },
     {
+      "id": 16764,
+      "name": "EASTL_DestroyRange_RefCountedPtr",
+      "cpp_identifier": "EASTL_DestroyRange_RefCountedPtr",
+      "kind": "function",
+      "signature": "void EASTL_DestroyRange_RefCountedPtr(int *param_1,int *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Releases every non-null ref-counted pointer in [param_1, param_2) via vtable slot +0x08.",
+      "rvas": {
+        "retail_167": "0x002AD910",
+        "steam_167": "0x002F5970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16769,
       "name": "RenderComponent_InitializeSceneModel",
       "cpp_identifier": "RenderComponent_InitializeSceneModel",
@@ -146635,6 +147811,20 @@
       "rvas": {
         "retail_167": "0x0030C380",
         "steam_167": "0x0030C420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17126,
+      "name": "SphericalHarmonics_ClampedCosineCoeff",
+      "cpp_identifier": "SphericalHarmonics_ClampedCosineCoeff",
+      "kind": "function",
+      "signature": "double SphericalHarmonics_ClampedCosineCoeff(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Computes the clamped-cosine zonal harmonic coefficient A_l (2*pi/3 for l=1, closed-form using SphericalHarmonics_Factorial for even l>=2).",
+      "rvas": {
+        "retail_167": "0x0030C460",
+        "steam_167": "0x0030C500",
         "ea_169": null,
         "origin_169": null
       }
@@ -153103,6 +154293,20 @@
       "rvas": {
         "retail_167": "0x003407D0",
         "steam_167": "0x003406B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18101,
+      "name": "TimedDebugLineSet_CopyBackward",
+      "cpp_identifier": "TimedDebugLineSet_CopyBackward",
+      "kind": "function",
+      "signature": "uint32_t * TimedDebugLineSet_CopyBackward(int param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Copies 0x28-byte TimedDebugLineSet entries backward using FourWordRecords_Vector_Assign, called by TimedDebugLineSet_Vector_Insert.",
+      "rvas": {
+        "retail_167": "0x00340840",
+        "steam_167": "0x00340720",
         "ea_169": null,
         "origin_169": null
       }
@@ -160290,6 +161494,20 @@
       }
     },
     {
+      "id": 19002,
+      "name": "PixelShader_ReadFunctionBytecode",
+      "cpp_identifier": "PixelShader_ReadFunctionBytecode",
+      "kind": "function",
+      "signature": "bool PixelShader_ReadFunctionBytecode(int *param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Performs a two-pass D3D9 GetFunction (vtable +0x10) call to size and fill a bytecode buffer, called by PixelShader_GetBytecode.",
+      "rvas": {
+        "retail_167": "0x00399F60",
+        "steam_167": "0x00399B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19003,
       "name": "PixelShader_GetBytecode",
       "cpp_identifier": "PixelShader_GetBytecode",
@@ -161937,6 +163155,20 @@
       "rvas": {
         "retail_167": "0x003B5E60",
         "steam_167": "0x003B5AE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19356,
+      "name": "SptMap_UninitializedCopy",
+      "cpp_identifier": "SptMap_UninitializedCopy",
+      "kind": "function",
+      "signature": "void SptMap_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): Copies a range of 0x70-byte SptMap elements (each with 6 EASTL string fields) into uninitialized storage using EAAllocator_AllocTagged, matching neighbor SptMap_DestroyRange/SptMap_CopyAssign.",
+      "rvas": {
+        "retail_167": "0x003B5EB0",
+        "steam_167": "0x003B5B30",
         "ea_169": null,
         "origin_169": null
       }
@@ -163916,6 +165148,20 @@
       }
     },
     {
+      "id": 19652,
+      "name": "SIGS_IESetCookie",
+      "cpp_identifier": "SIGS_IESetCookie",
+      "kind": "function",
+      "signature": "bool SIGS_IESetCookie(uint32_t param_1,int *param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Static helper anchored by allocator tag 'SIGS/IESetCookie/expires' that formats HTTP cookie expiration headers using DateTime_AddTime/DateTime_GetParameter and checks '<remember_password>' and '; secure'.",
+      "rvas": {
+        "retail_167": "0x003C61C0",
+        "steam_167": "0x003C6050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19656,
       "name": "CookieDatabase_SetCookieValueByKey",
       "cpp_identifier": "CookieDatabase_SetCookieValueByKey",
@@ -163925,6 +165171,34 @@
       "rvas": {
         "retail_167": "0x003C6870",
         "steam_167": "0x003C6700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19658,
+      "name": "CookieDatabase_RecordsUpdate",
+      "cpp_identifier": "CookieDatabase_RecordsUpdate",
+      "kind": "function",
+      "signature": "void CookieDatabase_RecordsUpdate(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): CookieDatabase method anchored by tags 'SIGS/RecordsUpdate/bValueWasSet' and 'SIGS/RecordsUpdate/tokens' that parses cookie tokens with '; expires='/'; secure' and is called by Sims3WebKitCookie_EAWebKitInstance_Serialize and RecordsSave.",
+      "rvas": {
+        "retail_167": "0x003C6950",
+        "steam_167": "0x003C67E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19659,
+      "name": "Sims3LauncherCookie_RecordsSave",
+      "cpp_identifier": "Sims3LauncherCookie_RecordsSave",
+      "kind": "function",
+      "signature": "void Sims3LauncherCookie_RecordsSave(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Anchored by literal 'Sims3LauncherCookie::RecordsSave' and tag 'SIGS/Sims3WebKitCookie/byteBuffer'; updates cookie records, serializes to memory stream, encrypts, and writes to disk.",
+      "rvas": {
+        "retail_167": "0x003C7660",
+        "steam_167": "0x003C74F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -164373,6 +165647,20 @@
       "rvas": {
         "retail_167": "0x003CA0E0",
         "steam_167": "0x003C9F30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19722,
+      "name": "CsvFile_WriteRowToStream",
+      "cpp_identifier": "CsvFile_WriteRowToStream",
+      "kind": "function",
+      "signature": "bool CsvFile_WriteRowToStream(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Anchored by tag 'Services/CsvFile/buffer'; calls CsvFile_WriteRow, appends a newline with eastl_String16_PushBack(10), and writes the UTF-16 buffer via Stream_WriteUInt16Array.",
+      "rvas": {
+        "retail_167": "0x003CA240",
+        "steam_167": "0x003CA090",
         "ea_169": null,
         "origin_169": null
       }
@@ -167906,6 +169194,34 @@
       }
     },
     {
+      "id": 20110,
+      "name": "XmlStreamAdapter_ReadHexUInt64",
+      "cpp_identifier": "XmlStreamAdapter_ReadHexUInt64",
+      "kind": "function",
+      "signature": "uint8_t XmlStreamAdapter_ReadHexUInt64(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Reads a text element in read mode (+0x48 == 1) via XmlCursor_ReadTextTokens and parses a 64-bit hex value using swscanf with format string '%I64x'.",
+      "rvas": {
+        "retail_167": "0x003DA7A0",
+        "steam_167": "0x003DA560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20112,
+      "name": "String16HashMap_Rehash",
+      "cpp_identifier": "String16HashMap_Rehash",
+      "kind": "function",
+      "signature": "void String16HashMap_Rehash(uint32_t param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by String16HashMap_Insert; allocates bucket array sized param_1*4+4 with 0xffffffff sentinel via EAAllocator_AllocTagged and rehashes UTF-16 keys with FNV-1a (0x811c9dc5 / 0x1000193).",
+      "rvas": {
+        "retail_167": "0x003DA940",
+        "steam_167": "0x003DA700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20113,
       "name": "XmlStreamAdapter_CopyCurrentElementName",
       "cpp_identifier": "XmlStreamAdapter_CopyCurrentElementName",
@@ -167943,6 +169259,20 @@
       "rvas": {
         "retail_167": "0x003DAAC0",
         "steam_167": "0x003DA880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20116,
+      "name": "XmlStreamAdapter_WriteTextTokens",
+      "cpp_identifier": "XmlStreamAdapter_WriteTextTokens",
+      "kind": "function",
+      "signature": "uint32_t XmlStreamAdapter_WriteTextTokens(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Anchored by tag 'Services/XmlStreamAdapater' and callers DownloadContent_Manifest_WriteXml/Sims3PackFile_WriteXml; in write mode (+0x48 == 2), reserves and joins the token vector at +0x14..+0x18.",
+      "rvas": {
+        "retail_167": "0x003DABB0",
+        "steam_167": "0x003DA970",
         "ea_169": null,
         "origin_169": null
       }
@@ -171938,6 +173268,20 @@
       }
     },
     {
+      "id": 20593,
+      "name": "UISoundManager_SoundGroupsMap_CloneNode",
+      "cpp_identifier": "UISoundManager_SoundGroupsMap_CloneNode",
+      "kind": "function",
+      "signature": "uint32_t * UISoundManager_SoundGroupsMap_CloneNode(int param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Allocates a 0x24-byte EASTL rb_tree node via EAAllocator_AllocTagged, copies the uint key (+0x10), eastl_String8 value (+0x14), and color byte (+0xc), and assigns the parent pointer for UISoundManager_SoundGroupsMap_CopySubtree.",
+      "rvas": {
+        "retail_167": "0x003ED070",
+        "steam_167": "0x003ECD80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20594,
       "name": "UISoundManager_SoundGroupsMap_FreeSubtree",
       "cpp_identifier": "UISoundManager_SoundGroupsMap_FreeSubtree",
@@ -171947,6 +173291,34 @@
       "rvas": {
         "retail_167": "0x003ED0D0",
         "steam_167": "0x003ECDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20595,
+      "name": "UISoundManager_SoundGroupsMap_DoInsertValueImpl",
+      "cpp_identifier": "UISoundManager_SoundGroupsMap_DoInsertValueImpl",
+      "kind": "function",
+      "signature": "void UISoundManager_SoundGroupsMap_DoInsertValueImpl(int *param_1,int param_2,uint32_t *param_3,char param_4)",
+      "comment": "Round 75 (50% milestone cascade harvest): Implements EASTL rb_tree::DoInsertValueImpl for UISoundManager_SoundGroupsMap: resolves bForceToLeft from hint parent, allocates a 0x24-byte node, copies key/string8 pair, calls EASTL_RBTreeInsert, and increments size (+0x14).",
+      "rvas": {
+        "retail_167": "0x003ED120",
+        "steam_167": "0x003ECE30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20596,
+      "name": "UISoundManager_SoundGroupsMap_CopySubtree",
+      "cpp_identifier": "UISoundManager_SoundGroupsMap_CopySubtree",
+      "kind": "function",
+      "signature": "uint32_t * UISoundManager_SoundGroupsMap_CopySubtree(int *param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by UISoundManager_SoundGroupsMap_CopyConstruct; clones an EASTL rb_tree subtree recursively on left children via CloneNode and iteratively on right children allocating 0x24-byte nodes.",
+      "rvas": {
+        "retail_167": "0x003ED1B0",
+        "steam_167": "0x003ECEC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -176889,6 +178261,20 @@
       "rvas": {
         "retail_167": "0x00405540",
         "steam_167": "0x004059F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21155,
+      "name": "SacsListener_CopyBackwardRegistrations",
+      "cpp_identifier": "SacsListener_CopyBackwardRegistrations",
+      "kind": "function",
+      "signature": "int SacsListener_CopyBackwardRegistrations(int param_1,int param_2,int param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Copies 0x18-byte SacsListener registration records backward, adjacent to SacsListener_DestroyRegistrationRange and SacsListener_DetachRegisteredControllers.",
+      "rvas": {
+        "retail_167": "0x00405730",
+        "steam_167": "0x00405BE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -185611,6 +186997,20 @@
       "rvas": {
         "retail_167": "0x004853E0",
         "steam_167": "0x00485EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22981,
+      "name": "OnlineInformationManager_HandleNamedPipeMessage",
+      "cpp_identifier": "OnlineInformationManager_HandleNamedPipeMessage",
+      "kind": "function",
+      "signature": "void OnlineInformationManager_HandleNamedPipeMessage(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 75 (50% milestone cascade harvest): Switches on launcher named-pipe message IDs (strings 'S3L_NPM_DownloadProgress', 'S3L_NPM_LauncherIdle', 'S3L_NPM_Logout') and dispatches via ScriptMessageServer_Get, Scripting_PostInGameStoreMessage, and OnlineInformationManager_LogoutFrom",
+      "rvas": {
+        "retail_167": "0x004854C0",
+        "steam_167": "0x00485FC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -257758,6 +259158,20 @@
       }
     },
     {
+      "id": 34616,
+      "name": "EASTL_UninitializedCopy_Elem8",
+      "cpp_identifier": "EASTL_UninitializedCopy_Elem8",
+      "kind": "function",
+      "signature": "void EASTL_UninitializedCopy_Elem8(int param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Placement-copies a range of 8-byte elements checking destination non-null, neighboring EASTL_UninitializedCopy_Elem12.",
+      "rvas": {
+        "retail_167": "0x00005990",
+        "steam_167": "0x0077ADA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34617,
       "name": "RoadNetwork_RoadTextureInfo_Construct",
       "cpp_identifier": "RoadNetwork_RoadTextureInfo_Construct",
@@ -287494,6 +288908,34 @@
       }
     },
     {
+      "id": 40335,
+      "name": "Weather_PrecipitationManager_CopyCellsBackward",
+      "cpp_identifier": "Weather_PrecipitationManager_CopyCellsBackward",
+      "kind": "function",
+      "signature": "uint32_t * Weather_PrecipitationManager_CopyCellsBackward(int param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Backward-copies a range of 0x14-byte precipitation cell entries with intrusive refcount updates at offset +0x10, matching neighbor Weather_PrecipitationManager_CopyCells.",
+      "rvas": {
+        "retail_167": "0x00966270",
+        "steam_167": "0x00966130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40337,
+      "name": "Weather_PrecipitationManager_FillCells",
+      "cpp_identifier": "Weather_PrecipitationManager_FillCells",
+      "kind": "function",
+      "signature": "void Weather_PrecipitationManager_FillCells(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Fills a range of 0x14-byte precipitation cell entries from a template value with intrusive refcount updates at offset +0x10, between Weather_PrecipitationManager_CopyCells and ReleaseCells.",
+      "rvas": {
+        "retail_167": "0x00966320",
+        "steam_167": "0x009661E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40340,
       "name": "Weather_PrecipitationManager_ReleaseCells",
       "cpp_identifier": "Weather_PrecipitationManager_ReleaseCells",
@@ -287531,6 +288973,20 @@
       "rvas": {
         "retail_167": "0x009666D0",
         "steam_167": "0x009665D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40343,
+      "name": "Weather_PrecipitationManager_InsertCells",
+      "cpp_identifier": "Weather_PrecipitationManager_InsertCells",
+      "kind": "function",
+      "signature": "void Weather_PrecipitationManager_InsertCells(int param_1,uint32_t param_2,uint32_t *param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by Weather_PrecipitationManager_ResizeCells; grows and inserts 0x14-byte cell entries using EAAllocator_AllocTagged with EASTL/allocator.h vector doubling semantics.",
+      "rvas": {
+        "retail_167": "0x00966720",
+        "steam_167": "0x00966620",
         "ea_169": null,
         "origin_169": null
       }
@@ -296328,6 +297784,34 @@
       }
     },
     {
+      "id": 44370,
+      "name": "mono_interp_dump_stack_val",
+      "cpp_identifier": "mono_interp_dump_stack_val",
+      "kind": "function",
+      "signature": "void mono_interp_dump_stack_val(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Formats a Mono interpreter stack value by type byte using mono_g_string_append_vprintf with format strings '[%d]', '[%p]', '[vt:%p]', '[%g]', and '[%lld/0x%0llx]'.",
+      "rvas": {
+        "retail_167": "0x00A52B30",
+        "steam_167": "0x00A52840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44371,
+      "name": "mono_interp_dump_args",
+      "cpp_identifier": "mono_interp_dump_args",
+      "kind": "function",
+      "signature": "void mono_interp_dump_args(int param_1)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by mono_interp_get_stack_trace; formats method frame arguments into a GString via g_string_new, mono_g_string_append_vprintf('%p'), and s3al_fn_44370 loop over param_count.",
+      "rvas": {
+        "retail_167": "0x00A52BF0",
+        "steam_167": "0x00A52900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44372,
       "name": "mono_interp_get_stack_trace",
       "cpp_identifier": "mono_interp_get_stack_trace",
@@ -299025,6 +300509,20 @@
       "rvas": {
         "retail_167": "0x00A6BA60",
         "steam_167": "0x00A6B770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44600,
+      "name": "mono_dup_type",
+      "cpp_identifier": "mono_dup_type",
+      "kind": "function",
+      "signature": "uint32_t * mono_dup_type(uint32_t *param_1,uint32_t *param_2,uint32_t param_3)",
+      "comment": "Round 75 (50% milestone cascade harvest): Called by mono_inflate_generic_type; duplicates an 8-byte MonoType via mono_mempool_alloc0 asserting 'r->num_mods == 0' in mono/metadata/class.c and recurses on ptr/array/fnptr types.",
+      "rvas": {
+        "retail_167": "0x00A6BAC0",
+        "steam_167": "0x00A6B7D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -321458,6 +322956,20 @@
       }
     },
     {
+      "id": 46619,
+      "name": "AudioDsp_Dac_GetDescriptor",
+      "cpp_identifier": "AudioDsp_Dac_GetDescriptor",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Dac_GetDescriptor(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registers the 'Dac' RW Audio Core plugin tables (referencing 'EVENT_ENUMERATEMODE' and 'ATTRIBUTE_GETMODE') via s3al_fn_46347 and returns descriptor 0x11a48ac.",
+      "rvas": {
+        "retail_167": "0x00AF0A80",
+        "steam_167": "0x00AEFDB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46620,
       "name": "AudioDsp_Delay_GetName",
       "cpp_identifier": "AudioDsp_Delay_GetName",
@@ -321593,6 +323105,20 @@
       "rvas": {
         "retail_167": "0x00AF0D60",
         "steam_167": "0x00AF00A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46630,
+      "name": "AudioDsp_GainFader_GetDescriptor",
+      "cpp_identifier": "AudioDsp_GainFader_GetDescriptor",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_GainFader_GetDescriptor(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registers the 'GainFader' RW Audio Core plugin tables (referencing 'EVENT_STARTFADE' and 'ATTRIBUTE_GETCURRENTGAIN') via s3al_fn_46347 and returns descriptor 0x11a4fa0.",
+      "rvas": {
+        "retail_167": "0x00AF1030",
+        "steam_167": "0x00AF0370",
         "ea_169": null,
         "origin_169": null
       }
@@ -322410,6 +323936,20 @@
       }
     },
     {
+      "id": 46691,
+      "name": "AudioDsp_Pan2D_GetDescriptor",
+      "cpp_identifier": "AudioDsp_Pan2D_GetDescriptor",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Pan2D_GetDescriptor(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registers the 'Pan2D' RW Audio Core plugin tables (referencing 'frontAngle') via s3al_fn_46347 and returns descriptor 0x11a7680.",
+      "rvas": {
+        "retail_167": "0x00AF4630",
+        "steam_167": "0x00AF3960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46692,
       "name": "AudioDsp_Pan3D_GetName",
       "cpp_identifier": "AudioDsp_Pan3D_GetName",
@@ -322489,6 +324029,20 @@
       "rvas": {
         "retail_167": "0x00AF4E40",
         "steam_167": "0x00AF4170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46704,
+      "name": "AudioDsp_Pan3D_GetDescriptor",
+      "cpp_identifier": "AudioDsp_Pan3D_GetDescriptor",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Pan3D_GetDescriptor(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registers the 'Pan3D' RW Audio Core plugin tables (referencing 'EVENT_APPLYDSPSETTINGS' and 'maxDelaySeconds') via s3al_fn_46347 and returns descriptor 0x11a774c.",
+      "rvas": {
+        "retail_167": "0x00AF5980",
+        "steam_167": "0x00AF4CB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -322774,6 +324328,20 @@
       }
     },
     {
+      "id": 46728,
+      "name": "AudioDsp_Resample_GetDescriptor",
+      "cpp_identifier": "AudioDsp_Resample_GetDescriptor",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Resample_GetDescriptor(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registers the 'Resample' RW Audio Core plugin tables (referencing 'ATTRIBUTE_SETPITCH' and 'Resample Help here') via s3al_fn_46347 and returns descriptor 0x11a7c58.",
+      "rvas": {
+        "retail_167": "0x00AF67F0",
+        "steam_167": "0x00AF5B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46729,
       "name": "AudioDsp_ReverbIR1_GetSize",
       "cpp_identifier": "AudioDsp_ReverbIR1_GetSize",
@@ -322895,6 +324463,20 @@
       "rvas": {
         "retail_167": "0x00AF6AB0",
         "steam_167": "0x00AF5DF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46741,
+      "name": "AudioDsp_ReverbModel1_GetDescriptor",
+      "cpp_identifier": "AudioDsp_ReverbModel1_GetDescriptor",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_ReverbModel1_GetDescriptor(void)",
+      "comment": "Round 75 (50% milestone cascade harvest): Registers the 'ReverbModel1' RW Audio Core plugin tables (referencing 'ATTRIBUTE_SETREVERBTIME') via s3al_fn_46347 and returns descriptor 0x11a7e78.",
+      "rvas": {
+        "retail_167": "0x00AF6F30",
+        "steam_167": "0x00AF6270",
         "ea_169": null,
         "origin_169": null
       }

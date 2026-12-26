@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 81u;
+inline constexpr uint32_t kDatabaseRevision = 82u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16038,10 +16038,40 @@ inline constexpr uint32_t Snd9_ResolveHandle = 3254u;
 // RVAs: retail_167=0x00003F40, steam_167=0x00003F50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RwFileSystem_CloseFile = 3271u;
 
+// [function] RwFileSystem_ReadFile | void RwFileSystem_ReadFile(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Round 75 (50% milestone cascade harvest): Wraps Win32 ReadFile on handle *param_1, positioned between RwFileSystem_CloseFile and RwFileSystem_WriteFile.
+// RVAs: retail_167=0x00003F60, steam_167=0x00003F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_ReadFile = 3272u;
+
 // [function] RwFileSystem_WriteFile | uint32_t * RwFileSystem_WriteFile(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
 // Round 73 (unseen Tier-5 contextual): Writes to the Win32 HANDLE at *param_1 via WriteFile, advances the 64-bit byte count at +8, and reports GetLastError via RwCore_FilesystemManager_Get on failure.
 // RVAs: retail_167=0x00003F90, steam_167=0x00003FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RwFileSystem_WriteFile = 3273u;
+
+// [function] RwFileSystem_SeekFile | void RwFileSystem_SeekFile(uint32_t *param_1,int param_2,int param_3)
+// Round 75 (50% milestone cascade harvest): Wraps Win32 SetFilePointerEx/SetFilePointer on handle *param_1 and updates the cached 64-bit position in param_1[2..3].
+// RVAs: retail_167=0x00003FF0, steam_167=0x00004000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_SeekFile = 3274u;
+
+// [function] RwFileSystem_GetFileSize | uint64_t RwFileSystem_GetFileSize(uint32_t *param_1)
+// Round 75 (50% milestone cascade harvest): Wraps Win32 GetFileSizeEx on handle *param_1 and returns the 64-bit file size or 0 on failure.
+// RVAs: retail_167=0x00004050, steam_167=0x00004060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_GetFileSize = 3275u;
+
+// [function] RwFileSystem_SetFileSize | bool RwFileSystem_SetFileSize(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Round 75 (50% milestone cascade harvest): Seeks to the target offset, calls Win32 SetEndOfFile on handle *param_1, and restores the cached file position.
+// RVAs: retail_167=0x00004080, steam_167=0x00004090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_SetFileSize = 3276u;
+
+// [function] RwFileSystem_DeleteFile | bool RwFileSystem_DeleteFile(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Converts a UTF-8 path (code page 0xfde9, MAX_PATH 0x104) via MultiByteToWideChar and calls DeleteFileW, adjacent to RwFileSystem_FindFirstFile.
+// RVAs: retail_167=0x000040D0, steam_167=0x000040E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_DeleteFile = 3277u;
+
+// [function] RwFileSystem_MoveFile | bool RwFileSystem_MoveFile(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Converts two UTF-8 paths (code page 0xfde9, MAX_PATH 0x104) via MultiByteToWideChar and calls MoveFileW, adjacent to RwFileSystem_FindFirstFile.
+// RVAs: retail_167=0x00004120, steam_167=0x00004130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_MoveFile = 3278u;
 
 // [function] RwFileSystem_FindFirstFile | int * RwFileSystem_FindFirstFile(uint32_t param_1)
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Converts a UTF-8 path (CP_UTF8 = 0xfde9) via MultiByteToWideChar, opens a search handle with FindFirstFileW, and allocates a 0x10-byte wrapper via RwFileSystem_Manager_Allocate.
@@ -16153,6 +16183,11 @@ inline constexpr uint32_t eastl_String8_AppendRange = 3318u;
 // RVAs: retail_167=0x00005870, steam_167=0x00005900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_UninitializedCopy_Elem12 = 3320u;
 
+// [function] eastl_String8_AppendCStr | void eastl_String8_AppendCStr(char *param_1)
+// Round 75 (50% milestone cascade harvest): Scans a null-terminated C string and forwards (begin, end) to eastl_String8_AppendRange; called four times by RigResource_MirrorBoneName.
+// RVAs: retail_167=0x00005A60, steam_167=0x00005960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String8_AppendCStr = 3322u;
+
 // [function] eastl_String8_ConstructRange | void eastl_String8_ConstructRange(int param_1,int param_2,uint32_t *param_3)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Allocates buffer via s3al_fn_3319 (EASTL/allocator.h) with allocator *param_3 and copies byte range [param_1, param_2); called by Utf_ConvertWideSpanToByteStorage, eastl_string_Left, and eastl_string_Right.
 // RVAs: retail_167=0x000058B0, steam_167=0x000059F0, ea_169=unmapped, origin_169=unmapped
@@ -16188,6 +16223,16 @@ inline constexpr uint32_t eastl_String8_Substr = 3330u;
 // RVAs: retail_167=0x00005AD0, steam_167=0x00005C00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t eastl_String8_InitFromCStr = 3331u;
 
+// [function] EASTL_CopyBackward_Elem8 | void EASTL_CopyBackward_Elem8(int param_1,int param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Copies a range of 8-byte elements backward in memory, mirroring adjacent EASTL copy-backward template instantiations.
+// RVAs: retail_167=0x00005B30, steam_167=0x00005C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_CopyBackward_Elem8 = 3332u;
+
+// [function] EASTL_CopyBackward_Elem12 | void EASTL_CopyBackward_Elem12(int param_1,int param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Copies a range of 12-byte elements backward in memory; called by EASTL_Vector_Elem12_DoInsertValues.
+// RVAs: retail_167=0x00005B60, steam_167=0x00005C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_CopyBackward_Elem12 = 3333u;
+
 // [function] eastl_String8_CopyBackward | uint32_t * eastl_String8_CopyBackward(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 // Wave 115: parallel newly-unlocked .obj translation-unit class clusters pass 2: Iterates backwards across 0x10-byte eastl::string8 elements calling eastl_String8_AssignRange(*puVar1, param_2[-3]) with self-assignment guard, matching eastl::copy_backward.
 // RVAs: retail_167=0x00005BA0, steam_167=0x00005CD0, ea_169=unmapped, origin_169=unmapped
@@ -16197,6 +16242,16 @@ inline constexpr uint32_t eastl_String8_CopyBackward = 3334u;
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by ServicesGroupGame_ParseLine, CsvFile_List_Alloc, and LoadSaveManager_OpenWorldDBPF_1; zeros basic_string pointers, copies allocator from *param_2, and delegates to s3al_fn_3331.
 // RVAs: retail_167=0x00005BE0, steam_167=0x00005D10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t eastl_String8_ConstructCStrWithAlloc = 3335u;
+
+// [function] EASTL_Vector_Elem12_Insert | void EASTL_Vector_Elem12_Insert(uint32_t *param_1,uint32_t *param_2)
+// Round 75 (50% milestone cascade harvest): EASTL vector insert for 12-byte elements (/ 0xc, calls EASTL_UninitializedCopy_Elem12 and EAAllocator_AllocTagged with EASTL/allocator.h), matching neighbor EASTL_Vector_Elem4_Insert.
+// RVAs: retail_167=0x00005D10, steam_167=0x00005E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem12_Insert = 3337u;
+
+// [function] EASTL_Vector_Elem8_PushBack | void EASTL_Vector_Elem8_PushBack(uint32_t *param_1)
+// Round 75 (50% milestone cascade harvest): Inlined eastl::vector push_back for 8-byte elements, advancing end pointer by 2 dwords or growing via s3al_fn_3336.
+// RVAs: retail_167=0x00005E40, steam_167=0x00005F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem8_PushBack = 3338u;
 
 // [function] EASTL_Vector_Elem4_Insert | void EASTL_Vector_Elem4_Insert(uint32_t *param_1,uint32_t *param_2)
 // Wave 113: parallel re-awakened 100%-sandwiched functions: EASTL vector single-element insert (DoInsertValue) for 4-byte elements with self-alias adjustment, memmove shift, and 2x growth via EAAllocator_AllocTagged.
@@ -17088,6 +17143,21 @@ inline constexpr uint32_t ArgScriptParser_ProcessLine = 3576u;
 // RVAs: retail_167=0x0000E620, steam_167=0x0000E700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_cParser_ExecuteMacro = 3581u;
 
+// [function] eastl_String16_Sprintf | uint32_t * eastl_String16_Sprintf(uint32_t *param_1,uint32_t param_2,uint8_t param_3)
+// Round 75 (50% milestone cascade harvest): Resets param_1 end pointer to begin and calls eastl_String16_AppendSprintfVaList, returning param_1; called by ArgScript_FormatLocation and UiGrid_DrawSelf.
+// RVAs: retail_167=0x0000E840, steam_167=0x0000E920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String16_Sprintf = 3582u;
+
+// [function] ArgScript_DefineMap_FreeNode | void ArgScript_DefineMap_FreeNode(int *param_1)
+// Round 75 (50% milestone cascade harvest): Called by ArgScript_DefineMap_Erase; decrements refcount on ArgScript_Define at +0x10 (calling ArgScript_Define_Destruct at 1), frees key buffer if heap-allocated, and frees the node.
+// RVAs: retail_167=0x0000E860, steam_167=0x0000E940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DefineMap_FreeNode = 3583u;
+
+// [function] ArgScript_DefineMap_ClearBuckets | void ArgScript_DefineMap_ClearBuckets(int param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Called by ArgScriptParser_Destruct; walks all hash buckets freeing chained nodes and releasing refcounted ArgScript_Define entries calling ArgScript_Line_Destruct.
+// RVAs: retail_167=0x0000E8C0, steam_167=0x0000E9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DefineMap_ClearBuckets = 3584u;
+
 // [function] ArgScript_StringHashTable_FindOrInsert | void ArgScript_StringHashTable_FindOrInsert(int *param_1,uint32_t *param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: FNV-1a hashes a C-string key, compares entries via eastl_string_Equals, and inserts a 0x24-byte node via s3al_fn_3568 (rehashing via s3al_fn_3533); called solely by ArgScript_StringMap_GetOrInsert.
 // RVAs: retail_167=0x0000EAB0, steam_167=0x0000EB90, ea_169=unmapped, origin_169=unmapped
@@ -17423,6 +17493,11 @@ inline constexpr uint32_t IME_GetOpenStatus = 3672u;
 // RVAs: retail_167=0x00012700, steam_167=0x000127C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IME_SetOpenStatus = 3673u;
 
+// [function] IME_SetCompositionOpen | bool IME_SetCompositionOpen(char param_1)
+// Round 75 (50% milestone cascade harvest): Queries current status via vtable +0x24 and when closing calls j_ImmNotifyIME(hIMC, 0x15 [NI_COMPOSITIONSTR], 4 [CPS_CANCEL], 0) between IME_SetOpenStatus and IME_SetCandidateWindowOpen.
+// RVAs: retail_167=0x00012750, steam_167=0x00012810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IME_SetCompositionOpen = 3674u;
+
 // [function] IME_SetCandidateWindowOpen | bool IME_SetCandidateWindowOpen(char param_1)
 // Wave 112: parallel 3+-named-callee orchestrator functions: Calls j_ImmNotifyIME with NI_OPENCANDIDATE (0x10) or NI_CLOSECANDIDATE (0x11) inside j_ImmGetContext/j_ImmReleaseContext when the requested candidate window state differs from vslot +0x34.
 // RVAs: retail_167=0x000127B0, steam_167=0x00012870, ea_169=unmapped, origin_169=unmapped
@@ -17482,6 +17557,11 @@ inline constexpr uint32_t IMEMsgData_Alloc = 3706u;
 // Round 73 (unseen Tier-5 contextual): Reads a DWORD-aligned BMP scanline via EAIO_IStream_ReadBytes and switches on bit depth (1, 0xf->0x10, etc.) adjacent to EAGimex_BMP_About and EAGimex_BMP_is.
 // RVAs: retail_167=0x00013D50, steam_167=0x00013D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_BMP_ReadScanline = 3710u;
+
+// [function] EAGimex_BMP_CountMaskBits | int EAGimex_BMP_CountMaskBits(void)
+// Round 75 (50% milestone cascade harvest): Counts consecutive set bits starting from the lowest set bit in a mask; called four times by EAGimex_BMP_info.
+// RVAs: retail_167=0x00014350, steam_167=0x00014370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_BMP_CountMaskBits = 3711u;
 
 // [function] EAGimex_BMP_About | uint32_t * EAGimex_BMP_About(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: EA Gimex BMP_about allocating 0x100-byte GABOUT with signature '.BMP', '.bmp', 'Windows BMP', and author 'FrANK G. Barchard'.
@@ -17543,6 +17623,11 @@ inline constexpr uint32_t EAGimex_DDS_open = 3724u;
 // RVAs: retail_167=0x000154B0, steam_167=0x000154D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_DDS_info = 3725u;
 
+// [function] EAGimex_DDS_read | uint32_t EAGimex_DDS_read(int param_1,int param_2)
+// Round 75 (50% milestone cascade harvest): DDS Gimex read implementation calling EAIO_IStream_ReadBytes, EAGimex_DDS_CalcMipChainSize, DXT_Decode, and EAGimex_DDS_CopyBlock4x4, directly following EAGimex_DDS_info.
+// RVAs: retail_167=0x00015900, steam_167=0x00015920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_DDS_read = 3726u;
+
 // [function] EAGimex_GIF_ReadDataSubBlock | uint32_t EAGimex_GIF_ReadDataSubBlock(void)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called by EAGimex_GIF_Parse; reads a 1-byte sub-block length via EAIO_IStream_ReadBytes and, if non-zero, reads that many bytes into the buffer at iVar2+0x70.
 // RVAs: retail_167=0x00015DB0, steam_167=0x00015DB0, ea_169=unmapped, origin_169=unmapped
@@ -17577,6 +17662,11 @@ inline constexpr uint32_t EAGimex_GIF_About = 3733u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Reads 6 bytes from stream and checks 'GIF87a'/'GIF89a' magic via strncmp, returning 100 on match or 0 otherwise.
 // RVAs: retail_167=0x00016070, steam_167=0x00016070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GIF_IdentifyStream = 3734u;
+
+// [function] EAGimex_DDS_close | uint8_t EAGimex_DDS_close(int param_1)
+// Round 75 (50% milestone cascade harvest): DDS Gimex close wrapper returning EAGimex_gfree(param_1) if non-null, immediately following EAGimex_DDS_read.
+// RVAs: retail_167=0x00015D70, steam_167=0x000160E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_DDS_close = 3735u;
 
 // [function] EAGimex_GIF_ReadLogicalScreenDescriptor | uint32_t EAGimex_GIF_ReadLogicalScreenDescriptor(void)
 // Wave 113: parallel re-awakened 100%-sandwiched functions: Called by EAGimex_GIF_Open; reads the 2-byte screen width, 2-byte screen height, and packed/background/aspect bytes of the GIF Logical Screen Descriptor via EAIO_IStream_ReadBytes.
@@ -17692,6 +17782,11 @@ inline constexpr uint32_t EAGimex_PNG_WriteImage = 3762u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Creates libpng write struct ('1.0.5'), binds write callback, calls png_write_info/png_write_end, and destroys the write struct.
 // RVAs: retail_167=0x00017EE0, steam_167=0x00017F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_PNG_write = 3763u;
+
+// [function] EAGimex_PNG_wclose | uint32_t EAGimex_PNG_wclose(int param_1)
+// Round 75 (50% milestone cascade harvest): PNG Gimex wclose wrapper calling Memory_FreeIfNonNull(param_1) and returning 1 if non-null or 0 if null, directly following EAGimex_PNG_write.
+// RVAs: retail_167=0x000181E0, steam_167=0x00018200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_PNG_wclose = 3764u;
 
 // [function] EAGimex_TGA_ReadScanline | uint32_t EAGimex_TGA_ReadScanline(uint32_t param_1,uint8_t *param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called by EAGimex_TGA_Read; reads a TGA scanline via EAIO_IStream_ReadBytes and unpacks 8/15/16+ bpp pixels into the destination row buffer.
@@ -20538,6 +20633,21 @@ inline constexpr uint32_t EASTL_FixedString16_ConstructFromRange_Cap16 = 4389u;
 // RVAs: retail_167=0x00046EB0, steam_167=0x00046E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EALocale_LCIDToString = 4393u;
 
+// [function] EALocale_ExtractLanguageCode | uint32_t * EALocale_ExtractLanguageCode(uint32_t *param_1,int *param_2)
+// Round 75 (50% milestone cascade harvest): Called by LocalizedStringService_ResolveLocale; extracts the leading 2 UTF-16 code units (range [0, 4 bytes)) from a locale string into a fixed_string16, or a default fallback if shorter than 2 chars.
+// RVAs: retail_167=0x000473C0, steam_167=0x00047320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALocale_ExtractLanguageCode = 4395u;
+
+// [function] EALocale_ExtractCountryCode | uint32_t * EALocale_ExtractCountryCode(uint32_t *param_1,int *param_2)
+// Round 75 (50% milestone cascade harvest): Called by LocalizedStringService_ResolveLocale; extracts the 2-char country/region slice at UTF-16 offset 3 ([+6, +10 bytes)) when length > 4, or falls back to the first 2 chars / default string.
+// RVAs: retail_167=0x00047440, steam_167=0x000473A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALocale_ExtractCountryCode = 4396u;
+
+// [function] EALocale_GetTokenAtIndex | uint32_t EALocale_GetTokenAtIndex(int param_1,short *param_2,int param_3,uint32_t param_4)
+// Round 75 (50% milestone cascade harvest): Splits a wide string by delimiter param_4 using crt_wcschr and extracts the param_1-th field; called by LocalizedStringService_ResolveLocale with delimiter 0x5e ('^').
+// RVAs: retail_167=0x00048460, steam_167=0x000483E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALocale_GetTokenAtIndex = 4411u;
+
 // [function] EALocale_NormalizeLocaleCode | uint32_t * EALocale_NormalizeLocaleCode(uint32_t *param_1,int param_2)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Extracts and normalizes a 2-char language or 5-char 'xx-yy' locale code (checking '-' at offset 4) into a 'Services/EALocale/String'.
 // RVAs: retail_167=0x000484D0, steam_167=0x00048450, ea_169=unmapped, origin_169=unmapped
@@ -20978,6 +21088,26 @@ inline constexpr uint32_t EAText_BlendARGB = 4575u;
 // RVAs: retail_167=0x000532E0, steam_167=0x00053160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_CreateInstructionList = 4576u;
 
+// [function] EAText_EffectsProcessor_ResetForGlyph | void EAText_EffectsProcessor_ResetForGlyph(uint32_t param_1,uint16_t param_2)
+// Round 75 (50% milestone cascade harvest): Called by EAText_EffectsProcessor_Execute; resets instruction list pointer (+0xe4), font (+0xe8), glyph id (+0xec), and bounding box sentinel 0x7fffffff.
+// RVAs: retail_167=0x00053940, steam_167=0x000537C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_ResetForGlyph = 4577u;
+
+// [function] EAText_EffectsState_SetGlyphColor | void EAText_EffectsState_SetGlyphColor(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Appends opcode 3 with one color argument to the instruction buffer at +0x40; called by EAText_OutlineFont_PrepareEffects with color fields +0x8c and +0x88.
+// RVAs: retail_167=0x00053A20, steam_167=0x000538A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsState_SetGlyphColor = 4580u;
+
+// [function] EAText_EffectsState_SetGlyphOffset | void EAText_EffectsState_SetGlyphOffset(uint32_t param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Appends opcode 4 with two integer offset arguments to the instruction buffer at +0x40; called by EAText_OutlineFont_PrepareEffects with float offsets +0x80/+0x84 and (0, 0).
+// RVAs: retail_167=0x00053A60, steam_167=0x000538E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsState_SetGlyphOffset = 4581u;
+
+// [function] EAText_EffectsState_ApplyBoxBlur | void EAText_EffectsState_ApplyBoxBlur(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Round 75 (50% milestone cascade harvest): Appends opcode 0x10 with three arguments to the instruction buffer at +0x40; called by EAText_OutlineFont_PrepareEffects with (2.0f, 1.1f, 2).
+// RVAs: retail_167=0x00053BE0, steam_167=0x00053A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsState_ApplyBoxBlur = 4587u;
+
 // [function] EAText_EffectsProcessor_BuildBrush | void EAText_EffectsProcessor_BuildBrush(void)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Builds brush kernel (dx, dy, alpha) triples at this+(i+0x51)*3 when this+0xf2==0x7f, clamping brush size this+0x30 to 0xd.
 // RVAs: retail_167=0x00053C70, steam_167=0x00053AF0, ea_169=unmapped, origin_169=unmapped
@@ -20993,15 +21123,45 @@ inline constexpr uint32_t EAText_EffectsProcessor_InitGlyphBitmaps = 4590u;
 // RVAs: retail_167=0x00053F60, steam_167=0x00053DE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_EffectsProcessor_ApplyCurve = 4591u;
 
+// [function] EAText_EffectsProcessor_DrawGlyph | void EAText_EffectsProcessor_DrawGlyph(void)
+// Round 75 (50% milestone cascade harvest): Called by EAText_EffectsProcessor_Execute; composites the 8-bit glyph bitmap (+0x2f4) onto the 32-bit target bitmap (+0x30c) using EAText_BlendARGB.
+// RVAs: retail_167=0x00054480, steam_167=0x00054300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_DrawGlyph = 4593u;
+
 // [function] EAText_EffectsState_Init | void EAText_EffectsState_Init(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes default EffectsState fields (2, 0xff000000, 0xc, 0.5f, 1.0f) and creates 40-int (0x28) instruction list at param_2+0x40 via EAText_CreateInstructionList.
 // RVAs: retail_167=0x000546E0, steam_167=0x00054560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_EffectsState_Init = 4595u;
 
+// [function] EAText_EffectsState_Construct | void EAText_EffectsState_Construct(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Initializes EffectsState instruction buffer, constructs one EAText_Bitmap8 and two EAText_Bitmap32 buffers, and resets default effect fields; called by EAText_OutlineFont_PrepareEffects.
+// RVAs: retail_167=0x00054770, steam_167=0x000545F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsState_Construct = 4596u;
+
+// [function] EAText_EffectsProcessor_Construct | void EAText_EffectsProcessor_Construct(int param_1)
+// Round 75 (50% milestone cascade harvest): Stores allocator (defaulting via s3al_fn_4461), initializes embedded EffectsState via s3al_fn_4596, and zeroes +0x370..+0x378; called by EAText_OutlineFont_SetEffect and PrepareEffects.
+// RVAs: retail_167=0x00054890, steam_167=0x00054710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_Construct = 4597u;
+
+// [function] EAText_EffectsProcessor_RenderGlyph | bool EAText_EffectsProcessor_RenderGlyph(int param_1)
+// Round 75 (50% milestone cascade harvest): Renders glyph via T2K_PurgeMemory and T2K_RenderGlyph into the cached mode (+0x378) and initializes bitmaps via EAText_EffectsProcessor_InitGlyphBitmaps.
+// RVAs: retail_167=0x000548D0, steam_167=0x00054750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_RenderGlyph = 4598u;
+
+// [function] EAText_EffectsProcessor_DrawGlyphBrushOutline | void EAText_EffectsProcessor_DrawGlyphBrushOutline(void)
+// Round 75 (50% milestone cascade harvest): Called by EAText_EffectsProcessor_Execute; invokes glyph rendering (s3al_fn_4598) with smoothing mode derived from +0x28 and calls EAText_EffectsProcessor_BuildBrush.
+// RVAs: retail_167=0x000549C0, steam_167=0x00054840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_DrawGlyphBrushOutline = 4599u;
+
 // [function] EAText_EffectsProcessor_Execute | void EAText_EffectsProcessor_Execute(uint32_t param_1,uint32_t param_2)
 // Round 74 (re-awakened orchestrators & bridges): EAText EATextEffects.cpp EffectsProcessor::Execute resetting EffectsState defaults (size 0xc, color 0xff000000, opacity 1.0f), calling EAText_Bitmap8_Clear, EAText_Bitmap32_Clear, and EAText_EffectsProcessor_ApplyCurve; called by OutlineFon
 // RVAs: retail_167=0x00055000, steam_167=0x00054E80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_EffectsProcessor_Execute = 4601u;
+
+// [function] EAText_FontDescription_Equals | uint32_t EAText_FontDescription_Equals(int param_1)
+// Round 75 (50% milestone cascade harvest): Compares FontDescription fields (float +0x40, int +0x44, float +0x48, int +0x58, int +0x5c) and case-insensitive family name via EAText_Stricmp16.
+// RVAs: retail_167=0x000554C0, steam_167=0x00055340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontDescription_Equals = 4602u;
 
 // [function] EAText_Font_Construct | void EAText_Font_Construct(void)
 // Wave 73: Constructor initializing vt_EAText_Font.
@@ -21237,6 +21397,11 @@ inline constexpr uint32_t EAText_FontServer_DeletingDtor = 4692u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Indexes across 8-byte (ptr, len) text runs to return the UTF-16 code unit at param_1, or 0xffff if out of range.
 // RVAs: retail_167=0x000598B0, steam_167=0x000596B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_TextRunIterator_GetCharAt = 4694u;
+
+// [function] EAText_TextRunIterator_SetTextRunArray | void EAText_TextRunIterator_SetTextRunArray(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Round 75 (50% milestone cascade harvest): Sets TextRun array begin/end (stride 8), sums run lengths at +4, clamps start/end/position, and calls EAText_TextRunIterator_SetPosition; called by UiTextEdit_FindNextWordStart, UiTextEdit_FindWordEnd, UiTextEdit_SelectWordAtIndex, and UiTe
+// RVAs: retail_167=0x00059A80, steam_167=0x00059880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextRunIterator_SetTextRunArray = 4697u;
 
 // [function] EAText_OutlineFont_ReadStreamCallback | uint32_t EAText_OutlineFont_ReadStreamCallback(int *param_1,int param_2,uint32_t param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks stream via vslot +0x28 and reads param_2 bytes via vslot +0x30, returning 0 on full read or -1 on failure; passed as stream callback by 0x0005B760.
@@ -22468,6 +22633,11 @@ inline constexpr uint32_t squish_ColourSet_ctor = 5042u;
 // RVAs: retail_167=0x0006EB30, steam_167=0x0006EC00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t squish_ClusterFit_ctor = 5043u;
 
+// [function] squish_ClusterFit_Compress4 | void squish_ClusterFit_Compress4(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Called by squish_CompressColourBlock at param_2+8, reads ColourSet count from **(in_ECX+4) and best error from in_ECX+0x270, and calls squish_WriteColourBlock4 directly after squish_ClusterFit_ctor.
+// RVAs: retail_167=0x00070460, steam_167=0x00070510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_ClusterFit_Compress4 = 5045u;
+
 // [function] squish_CompressColourBlock | void squish_CompressColourBlock(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4)
 // Round 71 (re-awakened Tier-4): Called by EAText_GlyphCache_WriteTextureArea to construct squish_ColourSet_ctor and compress block colour data at param_2 + 8 using SingleColourFit or ClusterFit.
 // RVAs: retail_167=0x00070750, steam_167=0x00070800, ea_169=unmapped, origin_169=unmapped
@@ -23338,6 +23508,46 @@ inline constexpr uint32_t PFR_GetNameString = 5263u;
 // RVAs: retail_167=0x0007C700, steam_167=0x0007C810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PFR_Glyph_FlipContourDirection = 5265u;
 
+// [function] PFR_FindGlyphIndex | uint32_t PFR_FindGlyphIndex(uint16_t *param_1)
+// Round 75 (50% milestone cascade harvest): Binary search over 8-byte charCode table at +0xc with count at +0x108 writing the matched glyph index to *param_1; called by T2K_Sfnt_GetGlyphIndex.
+// RVAs: retail_167=0x0007C800, steam_167=0x0007C910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_FindGlyphIndex = 5266u;
+
+// [function] PFR_Glyph_TransformPoint | void PFR_Glyph_TransformPoint(uint32_t param_1,uint32_t param_2,int *param_3,int *param_4)
+// Round 75 (50% milestone cascade harvest): Transforms 2D fixed-point coordinates (param_1, param_2) by the 2x3 affine matrix at +0xe0..+0xf4 using four T2K_Util_FixMul calls.
+// RVAs: retail_167=0x0007C9F0, steam_167=0x0007CB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Glyph_TransformPoint = 5269u;
+
+// [function] PFR_Bitmap_ReadBitRun | void PFR_Bitmap_ReadBitRun(uint8_t *param_1)
+// Round 75 (50% milestone cascade harvest): Decodes 1-bpp packed white/black run lengths from *(byte**)(param_1+4) using bitmask *param_1, polarity param_1[1], and pixel count *(int*)(param_1+8).
+// RVAs: retail_167=0x0007CAE0, steam_167=0x0007CBF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Bitmap_ReadBitRun = 5271u;
+
+// [function] PFR_Bitmap_ReadNibbleRun | void PFR_Bitmap_ReadNibbleRun(int param_1)
+// Round 75 (50% milestone cascade harvest): Decodes 4-bit nibble-packed white/black run length pairs (byte>>4 and byte&0xf) into param_1+0xc and param_1+0x10 while decrementing count at param_1+8.
+// RVAs: retail_167=0x0007CB80, steam_167=0x0007CC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Bitmap_ReadNibbleRun = 5272u;
+
+// [function] PFR_Bitmap_ReadByteRun | void PFR_Bitmap_ReadByteRun(int param_1)
+// Round 75 (50% milestone cascade harvest): Decodes 8-bit byte-pair white/black run lengths into param_1+0xc and param_1+0x10 while decrementing count at param_1+8.
+// RVAs: retail_167=0x0007CBE0, steam_167=0x0007CCF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Bitmap_ReadByteRun = 5273u;
+
+// [function] PFR_Bitmap_FindGlyph | uint32_t PFR_Bitmap_FindGlyph(int param_1,short param_2,char param_3,short param_4,short param_5)
+// Round 75 (50% milestone cascade harvest): Searches strike entries at *(param_1+0x3c) (count *(ushort*)(param_1+0x38), stride 0xc) for matching (xppm, yppm) and then searches that strike's glyph table for glyph index param_2.
+// RVAs: retail_167=0x0007CC40, steam_167=0x0007CD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Bitmap_FindGlyph = 5274u;
+
+// [function] PFR_Bitmap_DrawHorizSpan | void PFR_Bitmap_DrawHorizSpan(int param_1,short param_2)
+// Round 75 (50% milestone cascade harvest): Fills a horizontal 1-bpp bitmap span [in_AX, in_CX] on row param_2 (honoring Y-flip flag at param_1+0x2c) into buffer *(param_1+0x44) with row stride *(param_1+0x28) using bitmask tables.
+// RVAs: retail_167=0x0007CD30, steam_167=0x0007CE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Bitmap_DrawHorizSpan = 5275u;
+
+// [function] PFR_GetGlyphIndex | uint32_t PFR_GetGlyphIndex(int param_1)
+// Round 75 (50% milestone cascade harvest): Wraps s3al_fn_5266 (PFR_FindGlyphIndex), stores the found flag at param_1+0x1ec, and returns the 16-bit glyph index.
+// RVAs: retail_167=0x0007E000, steam_167=0x0007E110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_GetGlyphIndex = 5283u;
+
 // [function] PFR_Glyph_Load | int PFR_Glyph_Load(uint32_t *param_1,uint32_t param_2,uint16_t *param_3,uint16_t *param_4,uint32_t param_5)
 // Round 74 (re-awakened orchestrators & bridges): Loads a PFR glyph record by index via T2K_Glyph_NewEmpty, T2K_InputStream_Seek/ReadSegment, and PFR_Glyph_FlipContourDirection, called by T2K_Font_LoadGlyph.
 // RVAs: retail_167=0x0007F8C0, steam_167=0x0007F9D0, ea_169=unmapped, origin_169=unmapped
@@ -23468,6 +23678,11 @@ inline constexpr uint32_t Type1_ExtractFontName = 5317u;
 // RVAs: retail_167=0x00083460, steam_167=0x00083570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Type1_ParsePrivateDict = 5318u;
 
+// [function] Type1_GetAdvanceWidth | uint32_t Type1_GetAdvanceWidth(uint32_t param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Registered as puVar2[3] GetAw callback in T2K_New_sfntClass; calls Type1_LoadGlyph, deletes the glyph via T2K_Delete_GlyphClass, and returns the 16-bit advance width.
+// RVAs: retail_167=0x00083850, steam_167=0x00083960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_GetAdvanceWidth = 5319u;
+
 // [function] Type1_ParseSubrs | void Type1_ParseSubrs(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Parses Type 1 '/Subrs' count, allocates the subroutine pointer table, and records each subroutine's byte offset.
 // RVAs: retail_167=0x00083890, steam_167=0x000839A0, ea_169=unmapped, origin_169=unmapped
@@ -23482,6 +23697,16 @@ inline constexpr uint32_t Type1_MatchGlyphNameByIndex = 5321u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Parses Type 1 '/Encoding' (handling numeric, StandardEncoding 'S', and ISOLatin1Encoding 'I') and '/CharStrings' dictionaries.
 // RVAs: retail_167=0x00083AA0, steam_167=0x00083BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Type1_ParseEncodingAndCharStrings = 5322u;
+
+// [function] Type1_FindString | int Type1_FindString(int param_1,char *param_2,int param_3)
+// Round 75 (50% milestone cascade harvest): Scans byte buffer param_1[in_EAX..param_3) for null-terminated substring param_2 and returns the pointer immediately after the match or 0 if not found.
+// RVAs: retail_167=0x00083F00, steam_167=0x00084010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_FindString = 5323u;
+
+// [function] Type1_ParseKernPairs | uint32_t * Type1_ParseKernPairs(int param_1,uint32_t param_2,int param_3,int param_4)
+// Round 75 (50% milestone cascade harvest): Parses Type 1/AFM kerning pairs using anchors 'StartKernPairs', 'KP', 'KPH', 'KPX', 'KPY' and callees T2K_MemHandler_Alloc, Type1_ParseShort, and Type1_LookupStandardGlyphName.
+// RVAs: retail_167=0x00083F70, steam_167=0x00084080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ParseKernPairs = 5324u;
 
 // [function] Type1_Create | uint32_t * Type1_Create(uint32_t param_1,int *param_2,uint32_t param_3)
 // Round 74 (re-awakened orchestrators & bridges): T2K Type 1 font constructor paired with adjacent Type1_Destroy (0x00084A10); allocates 0x224 bytes, reads stream, checks '/lenIV', and calls Type1_ParseEncodingAndCharStrings, Type1_ParseSubrs, and Type1_ParsePrivateDict.
@@ -23553,10 +23778,20 @@ inline constexpr uint32_t CFF_ShellSortUInt16Pairs = 5345u;
 // RVAs: retail_167=0x00088C40, steam_167=0x00088D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CFF_LookupUInt16Pair = 5346u;
 
+// [function] CFF_GetGlyphIndex | uint32_t CFF_GetGlyphIndex(int param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Maps charCode via the encoding table at param_1+0x10 when non-CID (*(param_1+0x4e8)==0), resolves GID with CFF_LookupUInt16Pair, and stores found status at param_1+0x51c.
+// RVAs: retail_167=0x00088CA0, steam_167=0x00088DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_GetGlyphIndex = 5347u;
+
 // [function] CFF_ComputeFontMetrics | void CFF_ComputeFontMetrics(void)
 // Round 74 (re-awakened orchestrators & bridges): Computes CFF unitsPerEm from 1000.0/FontMatrix[0] (0x3e80000), normalizes matrix terms with T2K_Util_FixDiv, and probes glyph Y bounds via CFF_LoadGlyph, T2K_Glyph_GetMaxY, and T2K_Glyph_GetMinY.
 // RVAs: retail_167=0x00088D20, steam_167=0x00088E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CFF_ComputeFontMetrics = 5348u;
+
+// [function] CFF_GetAdvanceWidth | uint32_t CFF_GetAdvanceWidth(uint32_t param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Registered as puVar2[3] GetAw callback in T2K_New_sfntClass; calls CFF_LoadGlyph, deletes the glyph via T2K_Delete_GlyphClass, and returns the 16-bit advance width.
+// RVAs: retail_167=0x00088F40, steam_167=0x00089050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_GetAdvanceWidth = 5349u;
 
 // [function] CFF_ReadCharset | void CFF_ReadCharset(uint32_t *param_1)
 // Round 74 (re-awakened orchestrators & bridges): Allocates the numGlyphs*4 SID/GID pair table, selects among the 3 predefined CFF charsets (< 3), and sorts entries via CFF_ShellSortUInt16Pairs.
@@ -23582,6 +23817,16 @@ inline constexpr uint32_t T2K_TransformVectorX = 5360u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scales a Y component by +0x13c and transforms it by matrix row (t01, t11) at +0x0c/+0x14 via s3al_fn_5509 when non-identity (+0x1c == 0).
 // RVAs: retail_167=0x0008ABF0, steam_167=0x0008AD00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_TransformVectorY = 5361u;
+
+// [function] T2K_NewTransformation | void T2K_NewTransformation(int param_1,uint32_t param_2,int param_3,int param_4,int *param_5,int param_6,int *param_7)
+// Round 75 (50% milestone cascade harvest): Exact T2K upstream T2K_NewTransformation: 7-arg signature with setjmp3/T2K_MemHandler_Delete error handling, null transform check, and calls to T2K_GetUPEM, T2K_Math_Hypot, T2K_SetTransform, T2K_SBIT_GetLineMetrics, and T2K_Sfnt_GetFontWide
+// RVAs: retail_167=0x0008ADE0, steam_167=0x0008AEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_NewTransformation = 5363u;
+
+// [function] T2K_PurgeMemoryInternal | void T2K_PurgeMemoryInternal(int param_1)
+// Round 75 (50% milestone cascade harvest): Called by T2K_PurgeMemory with purge level; deletes glyph at +0x104, releases baseAddr at +0x118 for level > 0, and frees the fast buffer at mem+100 when level >= 100 and size > 0x100.
+// RVAs: retail_167=0x0008B430, steam_167=0x0008B540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_PurgeMemoryInternal = 5364u;
 
 // [function] T2K_PurgeMemory | void T2K_PurgeMemory(int param_1,uint32_t param_2,int *param_3)
 // Round 74 (re-awakened orchestrators & bridges): T2K setjmp3 wrapper calling internal purge handler and T2K_MemHandler_Delete on longjmp error; called with level 1 from EAText_OutlineFont_DoneGlyphBitmap and GetGlyphMetrics.
@@ -23622,6 +23867,11 @@ inline constexpr uint32_t T2K_GetGlyphIndex = 5371u;
 // Round 74 (re-awakened orchestrators & bridges): Reads OpenType/TrueType EBLC/bloc bitmap locator header (version 0x20000..0x2ffff, numSizes, summing numberOfIndexSubTables across 0x30-byte bitmapSizeTable entries from base+0x10) and allocates storage via T2K_MemHandler_Alloc; adjacent to
 // RVAs: retail_167=0x0008E200, steam_167=0x0008E310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_SBIT_ReadEBLC = 5379u;
+
+// [function] T2K_SBIT_Delete | void T2K_SBIT_Delete(uint32_t *param_1)
+// Round 75 (50% milestone cascade harvest): Called by T2K_Sfnt_Delete on param_1[0xe]; frees the strike table array at param_1[0xf] and the SBIT object itself via T2K_MemHandler_Free.
+// RVAs: retail_167=0x0008E370, steam_167=0x0008E480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_Delete = 5380u;
 
 // [function] T2K_SBIT_ReadBlocTable | uint32_t * T2K_SBIT_ReadBlocTable(uint32_t param_1,int *param_2)
 // Round 74 (re-awakened orchestrators & bridges): Reads a version 0x0002xxxx EBLC/bloc bitmap location header and strike array (numSizes * 0x1c bytes) via T2K_InputStream_ReadInt32 and T2K_MemHandler_Alloc, neighboring T2K_SBIT_ReadBigGlyphMetrics/FindClosestStrike.
@@ -23798,6 +24048,11 @@ inline constexpr uint32_t T2K_Glyph_StrokeContour = 5421u;
 // RVAs: retail_167=0x00094CE0, steam_167=0x00094E20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_Glyph_CreateStrokedOutline = 5423u;
 
+// [function] T2K_InputStream_ReadVarUInt | uint32_t T2K_InputStream_ReadVarUInt(void)
+// Round 75 (50% milestone cascade harvest): Reads a base-128 variable-length unsigned integer from a T2K InputStream, shifting bytes by bVar3 and calling T2K_InputStream_RefillCache and T2K_MemHandler_Error(0x2728).
+// RVAs: retail_167=0x000950D0, steam_167=0x00095210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_ReadVarUInt = 5426u;
+
 // [function] T2K_SFNT_GetGlyphSubStream | uint32_t T2K_SFNT_GetGlyphSubStream(int param_1,int *param_2)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads loca offsets for glyphIndex and glyphIndex+1 via s3al_fn_5477 and opens a glyf substream via s3al_fn_5441.
 // RVAs: retail_167=0x00095260, steam_167=0x000953A0, ea_169=unmapped, origin_169=unmapped
@@ -23807,6 +24062,11 @@ inline constexpr uint32_t T2K_SFNT_GetGlyphSubStream = 5428u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary searches sorted uint16 key array at *(param_1+0x10) (count at +8), returning mapped value at +0x14 or default at +0xc.
 // RVAs: retail_167=0x00095410, steam_167=0x00095550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_Table_BinarySearchUInt16Map = 5430u;
+
+// [function] T2K_SFNT_LoadGlyph | int T2K_SFNT_LoadGlyph(int param_1,int param_2,uint32_t param_3,uint16_t *param_4,short *param_5,uint32_t param_6,int param_7)
+// Round 75 (50% milestone cascade harvest): Called by T2K_Font_LoadGlyph with recursion level 0; invokes T2K_SFNT_GetGlyphSubStream, T2K_Glyph_NewEmpty, T2K_GetUPEM, T2K_Util_FixMul/FixDiv, T2K_Glyph_CreateStrokedOutline, and T2K_InputStream_Delete.
+// RVAs: retail_167=0x00095470, steam_167=0x000955B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SFNT_LoadGlyph = 5431u;
 
 // [function] T2K_InputStream_FillCache | void T2K_InputStream_FillCache(int *param_1,int param_2)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Refills InputStream inline 0x200-byte cache at param_1+0xd via read callback param_1[1], raising error 0x2728 on failure.
@@ -23883,10 +24143,40 @@ inline constexpr uint32_t T2K_InputStream_Delete = 5447u;
 // RVAs: retail_167=0x00096410, steam_167=0x00096550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_InputStream_NewFromMemory = 5449u;
 
+// [function] TT_ScaleCoordShift | int TT_ScaleCoordShift(int param_1,int param_2)
+// Round 75 (50% milestone cascade harvest): Scales integer coordinate param_2 via (num * param_2 + round) >> shift using fields at param_1+0xa8, +0xb0, and +0xb4.
+// RVAs: retail_167=0x000967C0, steam_167=0x00096900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_ScaleCoordShift = 5451u;
+
+// [function] TT_ScaleCoordDiv | int TT_ScaleCoordDiv(int param_1,int param_2)
+// Round 75 (50% milestone cascade harvest): Scales signed integer coordinate param_2 via rounded division (num * param_2 + round) / denom using fields at param_1+0xa8, +0xac, and +0xb0.
+// RVAs: retail_167=0x000967E0, steam_167=0x00096920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_ScaleCoordDiv = 5452u;
+
+// [function] TT_ScaleCoordFixMul | void TT_ScaleCoordFixMul(int param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Scales coordinate param_2 via T2K_Util_FixMul(param_2, *(param_1 + 0xa4)).
+// RVAs: retail_167=0x00096830, steam_167=0x00096970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_ScaleCoordFixMul = 5453u;
+
+// [function] TT_SetInstanceSize | void TT_SetInstanceSize(int param_1,int param_2,int param_3)
+// Round 75 (50% milestone cascade harvest): Updates TrueType hinter instance (xppm, yppm) at param_1+4/+8, recomputes scale factors with T2K_Util_FixDiv/FixMul, and executes TT_Run_Instructions.
+// RVAs: retail_167=0x00096850, steam_167=0x00096990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_SetInstanceSize = 5454u;
+
+// [function] TT_HintGlyph | void TT_HintGlyph(int param_1,int param_2)
+// Round 75 (50% milestone cascade harvest): Called twice by T2K_RenderGlyphInternal on sfnt+0x44; checks glyph instruction pointer/length at param_2+100/+0x68, binds outline zone arrays at param_2+0x44/+0x48/+0x4c, and invokes TT_Run_Instructions.
+// RVAs: retail_167=0x00096B50, steam_167=0x00096C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_HintGlyph = 5455u;
+
 // [function] T2K_Cmap_Delete | void T2K_Cmap_Delete(uint32_t *param_1)
 // Round 71 (re-awakened Tier-4): Called only by T2K_Sfnt_Delete on param_1[0x11] and placed before T2K_Cmap_GetGlyphIndexFormat4; frees all T2K cmapClass sub-arrays and the object itself via T2K_MemHandler_Free.
 // RVAs: retail_167=0x00096DA0, steam_167=0x00096EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_Cmap_Delete = 5456u;
+
+// [function] TT_ComputeScale | void TT_ComputeScale(int param_1,uint32_t param_2,uint16_t *param_3)
+// Round 75 (50% milestone cascade harvest): Reduces (param_1 << 6)/param_2 (ppem*64/upem), computes FixDiv scale at param_3+0xc, and selects shift/div/fixmul mode 0/1/2 at param_3+0x10.
+// RVAs: retail_167=0x00096E60, steam_167=0x00096FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_ComputeScale = 5457u;
 
 // [function] T2K_Cmap_GetGlyphIndexFormat4 | uint32_t T2K_Cmap_GetGlyphIndexFormat4(int param_1)
 // Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: TrueType cmap Format 4 glyph-index lookup in T2K: reads BE16 segCountX2 at subtable+6 and binary-searches the endCount array at subtable+14 with stride 2.
@@ -27633,6 +27923,16 @@ inline constexpr uint32_t ExceptionReportWriter_WriteRegisterMemorySection = 668
 // RVAs: retail_167=0x000D6330, steam_167=0x000D6140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExceptionHandler_WriteReportHeader = 6684u;
 
+// [function] ExceptionHandler_WriteExtraSection | void ExceptionHandler_WriteExtraSection(void)
+// Round 75 (50% milestone cascade harvest): Called by ExceptionHandler_WriteExceptionReport; opens report section 'Extra' via writer vtable +0x18, invokes s3al_fn_6685(4/5), writes '(none)' if unchanged, and closes the section via vtable +0x1c.
+// RVAs: retail_167=0x000D6510, steam_167=0x000D6320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionHandler_WriteExtraSection = 6686u;
+
+// [function] ExceptionHandler_BuildReportFilePath | int ExceptionHandler_BuildReportFilePath(void)
+// Round 75 (50% milestone cascade harvest): Called by ExceptionHandler_WriteMiniDump and ExceptionHandler_WriteExceptionReport with a 0x104-byte path buffer; formats '%s%s' with '.dmp'/'.mdmp' extensions after encoding via CodeUnits16_EncodeBoundedBytes.
+// RVAs: retail_167=0x000D6B10, steam_167=0x000D68E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionHandler_BuildReportFilePath = 6693u;
+
 // [function] ExceptionHandler_WriteMiniDump | void ExceptionHandler_WriteMiniDump(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Dynamically loads 'DbgHelp.dll' and invokes 'MiniDumpWriteDump' to write a crash minidump file.
 // RVAs: retail_167=0x000D6E40, steam_167=0x000D6C10, ea_169=unmapped, origin_169=unmapped
@@ -27922,6 +28222,11 @@ inline constexpr uint32_t EAIO_EntryFindFinish = 6776u;
 // Round 74 (re-awakened orchestrators & bridges): EASTL/allocator.h basic_string<char16_t>::insert(pos, begin, end) with 2-byte character stride, aliasing check, and memmove; called by eastl_String16_InsertCString.
 // RVAs: retail_167=0x000D9DA0, steam_167=0x000D9BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t eastl_String16_InsertRange = 6777u;
+
+// [function] eastl_String16_InsertChars | void eastl_String16_InsertChars(int param_1,uint32_t param_2,uint32_t param_3)
+// Round 75 (50% milestone cascade harvest): EASTL basic_string<char16_t> count-fill insert calling EASTL_CharTraits16_Assign, memmove, and EAAllocator_AllocTagged (EASTL/allocator.h), adjacent to eastl_String16_InsertRange and eastl_String16_InsertCString.
+// RVAs: retail_167=0x000D9FA0, steam_167=0x000D9DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String16_InsertChars = 6778u;
 
 // [function] eastl_String16_InsertCString | void eastl_String16_InsertCString(int param_1,short *param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Measures a null-terminated char16 string and inserts it at index param_1 of an EASTL 16-bit string via s3al_fn_6777 (allocator.h).
@@ -29492,6 +29797,11 @@ inline constexpr uint32_t Clipboard_ViewerWndProc = 7201u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs the Win32 clipboard helper, registers 'EAClipboardClass', and creates the 'EAClipboard' window (near Clipboard_GetData and Clipboard_ViewerWndProc).
 // RVAs: retail_167=0x000EA250, steam_167=0x000E9CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Clipboard_Construct = 7202u;
+
+// [function] Clipboard_EnsureData | uint32_t Clipboard_EnsureData(void)
+// Round 75 (50% milestone cascade harvest): Called by Clipboard_Init; allocates 0x20 bytes tagged 'Services/UTFFoundation/EAClipboard/data' and calls Clipboard_Construct into this+0x08 when this+0x04 == 1 and this+0x14c != 0.
+// RVAs: retail_167=0x000EA360, steam_167=0x000E9DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Clipboard_EnsureData = 7203u;
 
 // [function] Clipboard_Init | uint8_t Clipboard_Init(void)
 // Round 71 (re-awakened Tier-4): Acquires DualModeLock, sets initialized flag at +0x00, and calls EAClipboard setup helper s3al_fn_7203 (allocator tag Services/UTFFoundation/EAClipboard/data).
@@ -33667,6 +33977,11 @@ inline constexpr uint32_t UiGrid_MergeSortIndices = 8673u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a 32-bit key in a hash map and inserts an empty string16 tagged 'UI/Grid' if missing, returning a pointer to the value.
 // RVAs: retail_167=0x0012A750, steam_167=0x0012A2E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiGrid_UInt32StringMap_FindOrInsert = 8676u;
+
+// [function] UiGrid_SortIndices | void UiGrid_SortIndices(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Round 75 (50% milestone cascade harvest): Allocates a zero-initialized index scratch buffer via EAAllocator_AllocTagged, calls UiGrid_MergeSortIndices, and frees the buffer via Memory_FreeIfNonNull.
+// RVAs: retail_167=0x0012A800, steam_167=0x0012A390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiGrid_SortIndices = 8677u;
 
 // [function] UiGrid_CellMap_Erase | uint32_t UiGrid_CellMap_Erase(uint32_t param_1,uint8_t param_2)
 // Round 74 (re-awakened orchestrators & bridges): Called by UiGrid_ClearCell; locates a cell node in a nested IntSet/RB-tree map, optionally outputs node[6], erases and frees the node, decrements counts, and removes empty outer nodes.
@@ -38778,6 +39093,11 @@ inline constexpr uint32_t AnimationNamespaces_InsertFirstBinding = 10678u;
 // RVAs: retail_167=0x00182450, steam_167=0x00182120, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Animation_NamespaceMap_Read = 10679u;
 
+// [function] Animation_SequencedControllerGroup_AppendEntry | void Animation_SequencedControllerGroup_AppendEntry(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint8_t param_6,uint8_t param_7)
+// Round 75 (50% milestone cascade harvest): Called by Animation_SequencedControllerGroup_Enqueue and SacsPlayAnimationNode_SubmitResolvedClip; allocates a 0x20-byte node, links it into the intrusive list at +0x04/+0x08, and stores the refcounted controller at node+0x08.
+// RVAs: retail_167=0x001825A0, steam_167=0x00182270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_SequencedControllerGroup_AppendEntry = 10680u;
+
 // [function] Animation_SequencedControllerGroup_Enqueue | void Animation_SequencedControllerGroup_Enqueue(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint8_t param_7)
 // Round 71 (re-awakened Tier-4): Adjacent to Animation_SequencedControllerGroup_Flush and Construct; stores the first refcounted controller inline at this+0x10..0x25 or allocates an overflow node via s3al_fn_10680.
 // RVAs: retail_167=0x00182650, steam_167=0x00182320, ea_169=unmapped, origin_169=unmapped
@@ -39418,6 +39738,11 @@ inline constexpr uint32_t eastl_String16_AssignCString = 10859u;
 // RVAs: retail_167=0x0018BF70, steam_167=0x0018BD10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConfigRegistry_LoadIniFile = 10862u;
 
+// [function] ConfigRegistry_ValueMap_CopyConstruct | uint32_t * ConfigRegistry_ValueMap_CopyConstruct(uint32_t *param_1)
+// Round 75 (50% milestone cascade harvest): Copy constructor for ConfigRegistry's hash_map ValueMap, copying rehash/allocator fields, setting empty sentinel 0x114d900 when count is 0, or allocating and rehashing buckets; called by ConfigRegistry_SetValue and ConfigRegistry_ValueMap_I
+// RVAs: retail_167=0x0018C250, steam_167=0x0018BFF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConfigRegistry_ValueMap_CopyConstruct = 10863u;
+
 // [function] ConfigRegistry_ValueMap_FindOrInsert | void ConfigRegistry_ValueMap_FindOrInsert(int *param_1,uint32_t *param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: FNV-1a hashes a UTF-16 string key, calls HashGrowth_SelectPrimeCapacity, allocates a 0x24-byte node, and copies the key via s3al_fn_3416; called solely by ConfigRegistry_SetValue.
 // RVAs: retail_167=0x0018C4A0, steam_167=0x0018C240, ea_169=unmapped, origin_169=unmapped
@@ -39583,6 +39908,16 @@ inline constexpr uint32_t DeviceConfig_LogSystemInfoCommand_ParseLine = 10923u;
 // RVAs: retail_167=0x0018F790, steam_167=0x0018F3A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DeviceConfig_LogCommand_GetName = 10924u;
 
+// [function] DeviceConfig_LogCommand_ParseLine | void DeviceConfig_LogCommand_ParseLine(void)
+// Round 75 (50% milestone cascade harvest): Immediately follows DeviceConfig_LogCommand_GetName and mirrors DeviceConfig_LogSystemInfoCommand_ParseLine; checks ArgScript_Line_GetArgumentCount() == 2 and reports 'configParserErrorCode'/'wrong arg count' otherwise.
+// RVAs: retail_167=0x0018F7A0, steam_167=0x0018F3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_LogCommand_ParseLine = 10925u;
+
+// [function] eastl_String8_UninitializedCopy | void eastl_String8_UninitializedCopy(int *param_1,int *param_2,int *param_3,int param_4)
+// Round 75 (50% milestone cascade harvest): EASTL uninitialized_copy for 0x10-byte string8 elements (mpBegin/mpEnd/mpCapacity/mAllocator using empty sentinel 0x11c8e54 and EAAllocator_AllocTagged), called by EASTL_String8Vector_Insert and eastl_String8Vector_DoInsertValues.
+// RVAs: retail_167=0x0018F960, steam_167=0x0018F490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String8_UninitializedCopy = 10927u;
+
 // [function] DeviceConfig_OptionBlockCommand_GetName | void * DeviceConfig_OptionBlockCommand_GetName(void)
 // Wave 114: parallel re-awakened exclusive named-vtable slots with field maps: vt_DeviceConfig_OptionBlockCommand slot 9/10 returns the static ArgScript command keyword string 'option'.
 // RVAs: retail_167=0x0018FB60, steam_167=0x0018F690, ea_169=unmapped, origin_169=unmapped
@@ -39647,6 +39982,11 @@ inline constexpr uint32_t DeviceConfig_RegisterGraphicsRulesCommands = 10945u;
 // Wave 109: parallel .obj translation-unit class clusters A: Destroys DeviceConfig member strings and vectors at +0xf4, +0xe4, +0xd4, +0xc4, +0x78, and +0x64 (matching DeviceConfig field hints +0xd4/+0xf4).
 // RVAs: retail_167=0x001906B0, steam_167=0x00190150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DeviceConfig_Destruct = 10950u;
+
+// [function] DeviceConfig_LogTelemetry | void DeviceConfig_LogTelemetry(int param_1)
+// Round 75 (50% milestone cascade harvest): Called by DeviceConfig_Init; logs hardware/code-version telemetry via Network_Telemetry_LogEvent and Version_ReadCodeVersion with string 'RAM %u MB' and tag 'Misc/DeviceConfigManager/String'.
+// RVAs: retail_167=0x00191280, steam_167=0x00190D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_LogTelemetry = 10958u;
 
 // [function] DeviceConfig_CheckLastDevice | void DeviceConfig_CheckLastDevice(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Formats the current device signature string into this+0x64, sets new-device flag this+0x74 to 1, and compares it against 'LastDevice' from 'Options' (_DAT_01152d9c).
@@ -42688,6 +43028,11 @@ inline constexpr uint32_t SimBuilder_ApplySkinMaterialParams = 12116u;
 // RVAs: retail_167=0x001CB380, steam_167=0x001CAAD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimBuilder_ApplySkinShaderParams = 12119u;
 
+// [function] SimBuilder_CloneDrawable | uint32_t SimBuilder_CloneDrawable(uint32_t param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Allocates a 0xd0-byte render object tagged 'Renderer/ClonedDrawable', copies geometry/material bindings via Drawable_CopyGeometryAndMaterialBindings, creates a substituted material via SubstitutedMaterialDef_Create/Material_Create, rebinds
+// RVAs: retail_167=0x001CB530, steam_167=0x001CAC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimBuilder_CloneDrawable = 12121u;
+
 // [function] SimBuilder_GetRig | uint32_t SimBuilder_GetRig(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Precedes 0x001CBC60 BuildSkinJob_RunJob and called by SimBuilder/CASUtils callers; loads CASUtils_GetRigKey() via ResourceMan_GetManager() and queries interface 0x8eaf13de.
 // RVAs: retail_167=0x001CBBB0, steam_167=0x001CB300, ea_169=unmapped, origin_169=unmapped
@@ -44643,6 +44988,31 @@ inline constexpr uint32_t LooseQuadTree_NodePool_Grow = 12994u;
 // RVAs: retail_167=0x001FEDC0, steam_167=0x001FE840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompositorProperties_IsDefaultValue = 12998u;
 
+// [function] CompositorProperties_IsDefaultInt64Value | uint32_t CompositorProperties_IsDefaultInt64Value(uint32_t param_1,int64_t *param_2)
+// Round 75 (50% milestone cascade harvest): Signed 64-bit overload of CompositorProperties_IsDefaultValue checking compositor property hashes against default values.
+// RVAs: retail_167=0x001FEEA0, steam_167=0x001FE920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorProperties_IsDefaultInt64Value = 12999u;
+
+// [function] CompositorProperties_IsDefaultUInt8Value | bool CompositorProperties_IsDefaultUInt8Value(uint32_t param_1,uint8_t *param_2)
+// Round 75 (50% milestone cascade harvest): UInt8 overload of CompositorProperties_IsDefaultValue checking compositor property hashes against default values (0x100, 0xff, 0.0).
+// RVAs: retail_167=0x001FEF90, steam_167=0x001FEA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorProperties_IsDefaultUInt8Value = 13000u;
+
+// [function] CompositorProperties_IsDefaultUInt16Value | bool CompositorProperties_IsDefaultUInt16Value(uint32_t param_1,uint16_t *param_2)
+// Round 75 (50% milestone cascade harvest): UInt16 overload of CompositorProperties_IsDefaultValue checking compositor property hashes against default values (0x100, 0xff, 0.0).
+// RVAs: retail_167=0x001FF070, steam_167=0x001FEAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorProperties_IsDefaultUInt16Value = 13001u;
+
+// [function] CompositorProperties_IsDefaultUInt32Value | bool CompositorProperties_IsDefaultUInt32Value(uint32_t param_1,int *param_2)
+// Round 75 (50% milestone cascade harvest): UInt32 overload of CompositorProperties_IsDefaultValue checking compositor property hashes with unsigned 32-bit float conversion.
+// RVAs: retail_167=0x001FF150, steam_167=0x001FEBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorProperties_IsDefaultUInt32Value = 13002u;
+
+// [function] CompositorProperties_IsDefaultUInt64Value | uint32_t CompositorProperties_IsDefaultUInt64Value(uint32_t param_1,uint64_t *param_2)
+// Round 75 (50% milestone cascade harvest): UInt64 overload of CompositorProperties_IsDefaultValue checking compositor property hashes with unsigned 64-bit float conversion.
+// RVAs: retail_167=0x001FF240, steam_167=0x001FECC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorProperties_IsDefaultUInt64Value = 13003u;
+
 // [function] CompositorProperties_AllocUInt8Value | uint32_t * CompositorProperties_AllocUInt8Value(void)
 // Round 71 (re-awakened Tier-4): Allocates and initializes an 8-byte pooled uint8 property value under lock from the TextureOps PPMalloc FixedAllocator pool, called by CompositorProperties_InternUInt8.
 // RVAs: retail_167=0x001FF370, steam_167=0x001FEDF0, ea_169=unmapped, origin_169=unmapped
@@ -45832,6 +46202,11 @@ inline constexpr uint32_t Adapter_InsertionSortModes = 13398u;
 // Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Adapter_SortDisplayModes_IntroSortLoop; selects median of three 0x10-byte display mode entries comparing primary uint and packed (param[1]<<16)|param[2] via s3al_fn_13394.
 // RVAs: retail_167=0x00212B90, steam_167=0x002123A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Adapter_DisplayModes_MedianOfThree = 13399u;
+
+// [function] Adapter_DisplayModes_PushHeap | void Adapter_DisplayModes_PushHeap(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Round 75 (50% milestone cascade harvest): Implements push_heap sift-up for 16-byte display mode records, called directly by Adapter_DisplayModes_AdjustHeap.
+// RVAs: retail_167=0x00212C30, steam_167=0x00212440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Adapter_DisplayModes_PushHeap = 13400u;
 
 // [function] Adapter_DisplayModes_AdjustHeap | void Adapter_DisplayModes_AdjustHeap(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5)
 // Round 73 (unseen Tier-5 contextual): Implements adjust_heap sift-down over 0x10-byte display mode records, called by Adapter_DisplayModes_PartialSort, s3al_fn_13406, and s3al_fn_13407.
@@ -47103,6 +47478,21 @@ inline constexpr uint32_t NeighborhoodPathRunner_CanSweepNode = 14067u;
 // RVAs: retail_167=0x00242400, steam_167=0x00241BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NeighborhoodPath_DemoteIsolatedConstraintPairs = 14068u;
 
+// [function] Vector2_Normalize | void Vector2_Normalize(float *param_1,float *param_2)
+// Round 75 (50% milestone cascade harvest): Normalizes 2D float vector param_1 into param_2 using 1.0/SQRT(x*x+y*y); called in-place by NeighborhoodPath_DemoteEligibleTailConstraints and NeighborhoodPath_ProjectEligibleSharpTurns.
+// RVAs: retail_167=0x00242650, steam_167=0x00241E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vector2_Normalize = 14071u;
+
+// [function] Vector3_NormalizeWithLength | double Vector3_NormalizeWithLength(float *param_1,float *param_2)
+// Round 75 (50% milestone cascade harvest): If squared length of 3D vector param_1 is > 0, normalizes it into param_2 via 1/SQRT(lenSq) and returns length (invLen*lenSq), otherwise returns 0.
+// RVAs: retail_167=0x002426A0, steam_167=0x00241E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vector3_NormalizeWithLength = 14072u;
+
+// [function] Vector3_Normalized | void Vector3_Normalized(float *param_1,float *param_2)
+// Round 75 (50% milestone cascade harvest): Normalizes 3D vector param_2 into out-buffer param_1 using 1.0/SQRT(x*x+y*y+z*z) with no zero check; called by MansardRoofType_GetNormal.
+// RVAs: retail_167=0x00242720, steam_167=0x00241F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vector3_Normalized = 14073u;
+
 // [function] NeighborhoodPath_DemoteEligibleTailConstraints | undefined __stdcall NeighborhoodPath_DemoteEligibleTailConstraints(int param_1, int param_2, int param_3, float param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002427D0, steam_167=0x00241FC0, ea_169=unmapped, origin_169=unmapped
@@ -47373,6 +47763,11 @@ inline constexpr uint32_t EASTL_Vector_Elem32_PushBack = 14230u;
 // RVAs: retail_167=0x002548B0, steam_167=0x00254280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_Vector_Elem28_PushBack = 14231u;
 
+// [function] LotEdgePortals_IntroSort | void LotEdgePortals_IntroSort(int param_1,int param_2,int param_3)
+// Round 75 (50% milestone cascade harvest): Introsort loop called by LotEdgePortals_Sort with depth limit param_3; partitions 0x1c-byte elements by float key at +0x14 using median-of-three pivot and falls back to s3al_fn_14210 at depth 0.
+// RVAs: retail_167=0x00254C70, steam_167=0x00254640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotEdgePortals_IntroSort = 14235u;
+
 // [function] LotRouteGoals_AppendWeightedLotEdgeDestinations | uint __thiscall LotRouteGoals_AppendWeightedLotEdgeDestinations(int param_1, void * param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00256510, steam_167=0x00255EE0, ea_169=unmapped, origin_169=unmapped
@@ -47522,6 +47917,11 @@ inline constexpr uint32_t LotQuadTree_ReadNode = 14302u;
 // Round 74 (re-awakened orchestrators & bridges): Called by LotQuadTree_FlushDeferred and LotQuadTree_Insert; allocates a 'Routing/FootprintMapEntry' and inserts it into the LotQuadTree via LotQuadTree_InsertEntryAt.
 // RVAs: retail_167=0x00265EF0, steam_167=0x00265C50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotQuadTree_InsertFootprint = 14307u;
+
+// [function] LotQuadTree_Destruct | void LotQuadTree_Destruct(void)
+// Round 75 (50% milestone cascade harvest): Destructor for vtable 0x00feea14 that calls s3al_fn_14306(1), decrements global counter _DAT_011d0168, releases refcounted members at +0x28 (dword ref at +4) and root node at +0x24 (byte ref at +7), and restores base vtable 0x00fa2b80.
+// RVAs: retail_167=0x002665F0, steam_167=0x00266350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotQuadTree_Destruct = 14309u;
 
 // [function] LotQuadTree_Write | uint8_t LotQuadTree_Write(int param_1)
 // Round 74 (re-awakened orchestrators & bridges): Called by LotRouting_WriteLotLocationPayload to serialize node count and entries via Stream_WriteUInt32, LotQuadTree_WriteNode, and UInt32PairMap_InsertUnique.
@@ -48898,6 +49298,11 @@ inline constexpr uint32_t RoomLighting_UpdateQualityDependentMapResource = 15066
 // RVAs: retail_167=0x0029FC50, steam_167=0x0029FA40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoomLighting_LockTextures = 15068u;
 
+// [function] RoomLighting_AdvanceQualityState | void RoomLighting_AdvanceQualityState(void)
+// Round 75 (50% milestone cascade harvest): When state +0xf0 is 4, saves quality +0xf4 to +0x100, queries RoomLighting_GetDesiredQualityForOwnerState to step quality 0->1->2 (state 2), stay at 4 until _DAT_01159b00, or finish (state 5), and updates +0xf0/+0xf4 via s3al_fn_15178/s3al_
+// RVAs: retail_167=0x0029FE20, steam_167=0x0029FC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoomLighting_AdvanceQualityState = 15069u;
+
 // [function] RoomLighting_ReducePhysicalFloorColorLanes
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002A0130, steam_167=0x0029FF20, ea_169=unmapped, origin_169=unmapped
@@ -49137,6 +49542,16 @@ inline constexpr uint32_t LightingTile_CollectRoomAtlasOriginGroups = 15308u;
 // Round 70 (unseen Tier-4 & tight .obj): Frees the heap buffers at +0x20 and +0x00 without nulling, matching Lighting_WallTexelPool_Construct (+0x04/+0x08/+0x0C/+0x20) at neighboring 0x002AC6F0.
 // RVAs: retail_167=0x002AC500, steam_167=0x002AC300, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lighting_WallTexelPool_Destruct = 15333u;
+
+// [function] Lighting_WallTexelPool_TryAlloc | uint32_t Lighting_WallTexelPool_TryAlloc(uint32_t param_1,int *param_2)
+// Round 75 (50% milestone cascade harvest): Attempts first-fit row allocation of a width param_1 wall texel rect in Lighting_WallTexelPool and records it in the active list.
+// RVAs: retail_167=0x002AC5E0, steam_167=0x002AC3E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_WallTexelPool_TryAlloc = 15337u;
+
+// [function] Lighting_WallTexelPool_Alloc | void Lighting_WallTexelPool_Alloc(uint32_t param_1,uint32_t *param_2)
+// Round 75 (50% milestone cascade harvest): Allocates a wall texel rect via TryAlloc and resets all pool row capacities to retry once if the pool is full.
+// RVAs: retail_167=0x002AC680, steam_167=0x002AC480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_WallTexelPool_Alloc = 15338u;
 
 // [function] Lighting_WallTexelPool_Construct | void Lighting_WallTexelPool_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_WallTexelPool.
@@ -51748,6 +52163,11 @@ inline constexpr uint32_t SceneModel_UpdateLodFade = 16760u;
 // RVAs: retail_167=0x002F57D0, steam_167=0x002F5940, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderComponent_SetRugLayerOrdinal = 16763u;
 
+// [function] EASTL_DestroyRange_RefCountedPtr | void EASTL_DestroyRange_RefCountedPtr(int *param_1,int *param_2)
+// Round 75 (50% milestone cascade harvest): Releases every non-null ref-counted pointer in [param_1, param_2) via vtable slot +0x08.
+// RVAs: retail_167=0x002AD910, steam_167=0x002F5970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_DestroyRange_RefCountedPtr = 16764u;
+
 // [function] RenderComponent_InitializeSceneModel | void * RenderComponent_InitializeSceneModel(void * this, undefined4 param_1, undefined4 param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002F59A0, steam_167=0x002F5B40, ea_169=unmapped, origin_169=unmapped
@@ -52377,6 +52797,11 @@ inline constexpr uint32_t ShadowMap_AppendShaderOptions = 17124u;
 // Round 73 (unseen Tier-5 contextual): Called twice by SphericalHarmonics_EvaluateBasis; computes n! using a 0! through 15! lookup table (1.0..1307674368000.0) and loops upward for n > 15.
 // RVAs: retail_167=0x0030C380, steam_167=0x0030C420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SphericalHarmonics_Factorial = 17125u;
+
+// [function] SphericalHarmonics_ClampedCosineCoeff | double SphericalHarmonics_ClampedCosineCoeff(int param_1)
+// Round 75 (50% milestone cascade harvest): Computes the clamped-cosine zonal harmonic coefficient A_l (2*pi/3 for l=1, closed-form using SphericalHarmonics_Factorial for even l>=2).
+// RVAs: retail_167=0x0030C460, steam_167=0x0030C500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SphericalHarmonics_ClampedCosineCoeff = 17126u;
 
 // [function] SphericalHarmonics_AssociatedLegendre | void SphericalHarmonics_AssociatedLegendre(uint32_t param_1,uint32_t param_2)
 // Round 73 (unseen Tier-5 contextual): Called by SphericalHarmonics_EvaluateBasis with (l, m, x); evaluates the associated Legendre polynomial P(l, m, x) with loops over 1..m and m+2..l and early returns for l == m and l == m+1 (x87 body omitted by decompiler).
@@ -54687,6 +55112,11 @@ inline constexpr uint32_t TimedDebugLineSet_CopyConstruct = 18098u;
 // Round 70 (unseen Tier-4 & tight .obj): EASTL copy loop for stride 0x28 TimedDebugLineSet elements invoking s3al_fn_16157, called by DebugDraw_RemoveTimedDebugDraw and DebugDrawHostService_UpdateTimedDebugDraws.
 // RVAs: retail_167=0x003407D0, steam_167=0x003406B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TimedDebugLineSet_CopyRange = 18100u;
+
+// [function] TimedDebugLineSet_CopyBackward | uint32_t * TimedDebugLineSet_CopyBackward(int param_1,int param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Copies 0x28-byte TimedDebugLineSet entries backward using FourWordRecords_Vector_Assign, called by TimedDebugLineSet_Vector_Insert.
+// RVAs: retail_167=0x00340840, steam_167=0x00340720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TimedDebugLineSet_CopyBackward = 18101u;
 
 // [function] TimedDebugLineSet_Vector_Insert | void TimedDebugLineSet_Vector_Insert(uint32_t *param_1,uint32_t *param_2)
 // Round 74 (re-awakened orchestrators & bridges): EASTL/allocator.h vector::insert(pos, val) for 0x28-byte elements calling TimedDebugLineSet_CopyConstruct; used by DebugDraw_DrawLineTimed and DebugDraw_DrawCircleTimed.
@@ -57253,6 +57683,11 @@ inline constexpr uint32_t PixelShader_DeletingDtor = 19000u;
 // RVAs: retail_167=0x00399EF0, steam_167=0x00399B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PixelShader_Alloc = 19001u;
 
+// [function] PixelShader_ReadFunctionBytecode | bool PixelShader_ReadFunctionBytecode(int *param_1)
+// Round 75 (50% milestone cascade harvest): Performs a two-pass D3D9 GetFunction (vtable +0x10) call to size and fill a bytecode buffer, called by PixelShader_GetBytecode.
+// RVAs: retail_167=0x00399F60, steam_167=0x00399B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PixelShader_ReadFunctionBytecode = 19002u;
+
 // [function] PixelShader_GetBytecode | uint32_t PixelShader_GetBytecode(uint32_t *param_1)
 // Round 73 (unseen Tier-5 contextual): Copies shader bytecode from +0x08 (size +0x0c) via j_memcpy into *param_1 or delegates to +0x10 fallback, matching PixelShader field hints +0x08/+0x0c/+0x10 and neighbors PixelShader_DeletingDtor and PixelShader_Alloc.
 // RVAs: retail_167=0x00399FC0, steam_167=0x00399BF0, ea_169=unmapped, origin_169=unmapped
@@ -57842,6 +58277,11 @@ inline constexpr uint32_t SpeedTree_MapBank_Init = 19354u;
 // Round 73 (unseen Tier-5 contextual): Destroys a range of 0x70-byte 7-channel eastl::string8 map structs via Memory_FreeIfNonNull, matching neighbor 0x003B5D40:SptMap_ReadSevenChannels and 0x003B5E10:SpeedTree_MapBank_Init.
 // RVAs: retail_167=0x003B5E60, steam_167=0x003B5AE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SptMap_DestroyRange = 19355u;
+
+// [function] SptMap_UninitializedCopy | void SptMap_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)
+// Round 75 (50% milestone cascade harvest): Copies a range of 0x70-byte SptMap elements (each with 6 EASTL string fields) into uninitialized storage using EAAllocator_AllocTagged, matching neighbor SptMap_DestroyRange/SptMap_CopyAssign.
+// RVAs: retail_167=0x003B5EB0, steam_167=0x003B5B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SptMap_UninitializedCopy = 19356u;
 
 // [function] SptMap_CopyAssign | void SptMap_CopyAssign(uint32_t *param_1)
 // Round 73 (unseen Tier-5 contextual): Copy-assigns all 7 eastl::string8 channels via eastl_String8_AssignRange, matching neighbors 0x003B5E10:SpeedTree_MapBank_Init and 0x003B6050:SptMaps_Construct.
@@ -58548,10 +58988,25 @@ inline constexpr uint32_t Sims3WebKitCookie_LoadFromFile = 19646u;
 // RVAs: retail_167=0x003C5F40, steam_167=0x003C5DD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CookieDatabase_GetInstance = 19649u;
 
+// [function] SIGS_IESetCookie | bool SIGS_IESetCookie(uint32_t param_1,int *param_2)
+// Round 75 (50% milestone cascade harvest): Static helper anchored by allocator tag 'SIGS/IESetCookie/expires' that formats HTTP cookie expiration headers using DateTime_AddTime/DateTime_GetParameter and checks '<remember_password>' and '; secure'.
+// RVAs: retail_167=0x003C61C0, steam_167=0x003C6050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_IESetCookie = 19652u;
+
 // [function] CookieDatabase_SetCookieValueByKey | void CookieDatabase_SetCookieValueByKey(int param_1)
 // Wave 109: parallel .obj translation-unit class clusters A: Looks up the cookie key entry by index in the _DAT_011D9888 table and delegates to s3al_fn_19654; called by OnlineFeaturesHost_SetCookieValueByKey.
 // RVAs: retail_167=0x003C6870, steam_167=0x003C6700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CookieDatabase_SetCookieValueByKey = 19656u;
+
+// [function] CookieDatabase_RecordsUpdate | void CookieDatabase_RecordsUpdate(void)
+// Round 75 (50% milestone cascade harvest): CookieDatabase method anchored by tags 'SIGS/RecordsUpdate/bValueWasSet' and 'SIGS/RecordsUpdate/tokens' that parses cookie tokens with '; expires='/'; secure' and is called by Sims3WebKitCookie_EAWebKitInstance_Serialize and RecordsSave.
+// RVAs: retail_167=0x003C6950, steam_167=0x003C67E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CookieDatabase_RecordsUpdate = 19658u;
+
+// [function] Sims3LauncherCookie_RecordsSave | void Sims3LauncherCookie_RecordsSave(void)
+// Round 75 (50% milestone cascade harvest): Anchored by literal 'Sims3LauncherCookie::RecordsSave' and tag 'SIGS/Sims3WebKitCookie/byteBuffer'; updates cookie records, serializes to memory stream, encrypts, and writes to disk.
+// RVAs: retail_167=0x003C7660, steam_167=0x003C74F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3LauncherCookie_RecordsSave = 19659u;
 
 // [function] CookieDatabase_Clear | void CookieDatabase_Clear(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Clears the cookie database entries and resets its domain using tag 'SIGS/CookieDatabase/domain' (called by SIGS_LoadCookieDatabase and CookieDatabase_Destruct).
@@ -58712,6 +59167,11 @@ inline constexpr uint32_t SIGS_tRow_ScalarDeletingDtor = 19720u;
 // Round 74 (re-awakened orchestrators & bridges): Formats and escapes row strings from +0x0c..+0x10 using CsvFile_EscapeString with allocator tag 'Services/CsvFile/buffer'; counterpart to adjacent CsvFile_ReadRow.
 // RVAs: retail_167=0x003CA0E0, steam_167=0x003C9F30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CsvFile_WriteRow = 19721u;
+
+// [function] CsvFile_WriteRowToStream | bool CsvFile_WriteRowToStream(void)
+// Round 75 (50% milestone cascade harvest): Anchored by tag 'Services/CsvFile/buffer'; calls CsvFile_WriteRow, appends a newline with eastl_String16_PushBack(10), and writes the UTF-16 buffer via Stream_WriteUInt16Array.
+// RVAs: retail_167=0x003CA240, steam_167=0x003CA090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_WriteRowToStream = 19722u;
 
 // [function] CsvFile_LoadFromStream | bool CsvFile_LoadFromStream(int *param_1,int param_2)
 // Round 74 (re-awakened orchestrators & bridges): Called by Services_CsvFile_Construct; loops reading lines via Stream_ReadByteLine, decodes via EATextEncoding_DecodeToUtf16, splits fields via UTFFoundation_ParseDelimitedText, and calls CsvFile_UnescapeRow.
@@ -59973,6 +60433,16 @@ inline constexpr uint32_t XMLWriter_DeletingDtor = 20105u;
 // RVAs: retail_167=0x003DA530, steam_167=0x003DA2F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlStreamAdapter_ScanElementText = 20107u;
 
+// [function] XmlStreamAdapter_ReadHexUInt64 | uint8_t XmlStreamAdapter_ReadHexUInt64(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Reads a text element in read mode (+0x48 == 1) via XmlCursor_ReadTextTokens and parses a 64-bit hex value using swscanf with format string '%I64x'.
+// RVAs: retail_167=0x003DA7A0, steam_167=0x003DA560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_ReadHexUInt64 = 20110u;
+
+// [function] String16HashMap_Rehash | void String16HashMap_Rehash(uint32_t param_1)
+// Round 75 (50% milestone cascade harvest): Called by String16HashMap_Insert; allocates bucket array sized param_1*4+4 with 0xffffffff sentinel via EAAllocator_AllocTagged and rehashes UTF-16 keys with FNV-1a (0x811c9dc5 / 0x1000193).
+// RVAs: retail_167=0x003DA940, steam_167=0x003DA700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t String16HashMap_Rehash = 20112u;
+
 // [function] XmlStreamAdapter_CopyCurrentElementName | undefined4 __thiscall XmlStreamAdapter_CopyCurrentElementName(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003DAA20, steam_167=0x003DA7E0, ea_169=unmapped, origin_169=unmapped
@@ -59987,6 +60457,11 @@ inline constexpr uint32_t XmlStreamAdapter_ReadStringAttribute = 20114u;
 // Wave 112: parallel 3+-named-callee orchestrator functions: Anchored by string 'Services/XmlStreamAdapater' and XmlStreamAdapter_* neighbors; calls XmlCursor_ReadTextTokens, splits comma-delimited (0x2c) tokens into +0x14 via UTFFoundation_ParseDelimitedText, and resets the token cursor at +0x10.
 // RVAs: retail_167=0x003DAAC0, steam_167=0x003DA880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlStreamAdapter_ReadTextTokens = 20115u;
+
+// [function] XmlStreamAdapter_WriteTextTokens | uint32_t XmlStreamAdapter_WriteTextTokens(void)
+// Round 75 (50% milestone cascade harvest): Anchored by tag 'Services/XmlStreamAdapater' and callers DownloadContent_Manifest_WriteXml/Sims3PackFile_WriteXml; in write mode (+0x48 == 2), reserves and joins the token vector at +0x14..+0x18.
+// RVAs: retail_167=0x003DABB0, steam_167=0x003DA970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_WriteTextTokens = 20116u;
 
 // [function] XmlStreamAdapter_ReadUint8AttributeTokens | uint32_t XmlStreamAdapter_ReadUint8AttributeTokens(uint32_t param_1,uint8_t *param_2,int param_3)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads comma-separated uint8 XML attribute tokens via s3al_fn_5067 and s3al_fn_7425 (tag 'Services/XmlStreamAdapter/ReadAttributeUint8/ Tokens', neighbor XmlStreamAdapter_ReadInt32AttributeTokens).
@@ -61413,10 +61888,25 @@ inline constexpr uint32_t SerializationService_Init = 20589u;
 // RVAs: retail_167=0x003ECFA0, steam_167=0x003ECCB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UISoundManager_PlaySoundForEvent = 20592u;
 
+// [function] UISoundManager_SoundGroupsMap_CloneNode | uint32_t * UISoundManager_SoundGroupsMap_CloneNode(int param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Allocates a 0x24-byte EASTL rb_tree node via EAAllocator_AllocTagged, copies the uint key (+0x10), eastl_String8 value (+0x14), and color byte (+0xc), and assigns the parent pointer for UISoundManager_SoundGroupsMap_CopySubtree.
+// RVAs: retail_167=0x003ED070, steam_167=0x003ECD80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UISoundManager_SoundGroupsMap_CloneNode = 20593u;
+
 // [function] UISoundManager_SoundGroupsMap_FreeSubtree | void UISoundManager_SoundGroupsMap_FreeSubtree(uint32_t *param_1)
 // Round 70 (unseen Tier-4 & tight .obj): Recursively frees UISoundManager_SoundGroupsMap RBTree nodes and embedded string buffers via Memory_FreeIfNonNull, called by UISoundManager_SoundGroupsMap_FreeNodes and GetOrInsert.
 // RVAs: retail_167=0x003ED0D0, steam_167=0x003ECDE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UISoundManager_SoundGroupsMap_FreeSubtree = 20594u;
+
+// [function] UISoundManager_SoundGroupsMap_DoInsertValueImpl | void UISoundManager_SoundGroupsMap_DoInsertValueImpl(int *param_1,int param_2,uint32_t *param_3,char param_4)
+// Round 75 (50% milestone cascade harvest): Implements EASTL rb_tree::DoInsertValueImpl for UISoundManager_SoundGroupsMap: resolves bForceToLeft from hint parent, allocates a 0x24-byte node, copies key/string8 pair, calls EASTL_RBTreeInsert, and increments size (+0x14).
+// RVAs: retail_167=0x003ED120, steam_167=0x003ECE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UISoundManager_SoundGroupsMap_DoInsertValueImpl = 20595u;
+
+// [function] UISoundManager_SoundGroupsMap_CopySubtree | uint32_t * UISoundManager_SoundGroupsMap_CopySubtree(int *param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Called by UISoundManager_SoundGroupsMap_CopyConstruct; clones an EASTL rb_tree subtree recursively on left children via CloneNode and iteratively on right children allocating 0x24-byte nodes.
+// RVAs: retail_167=0x003ED1B0, steam_167=0x003ECEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UISoundManager_SoundGroupsMap_CopySubtree = 20596u;
 
 // [function] UISoundManager_SoundGroupsMap_CopyConstruct | void UISoundManager_SoundGroupsMap_CopyConstruct(int param_1)
 // Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a UISoundManager_SoundGroupsMap RBTree header and clones nodes recursively via s3al_fn_20596, adjacent to SoundGroupsMap_FreeNodes and DoInsertValue.
@@ -63182,6 +63672,11 @@ inline constexpr uint32_t Sacs_WalkerClipMonitor_HandleEvent = 21149u;
 // Round 73 (unseen Tier-5 contextual): Called by SacsListener_DestroyRegistrations with (in_ECX[1], in_ECX[2]); destroys stride-0x18 elements by releasing non-atomic (+0x14) and atomic (+0x10) ref-counted pointers via vtable deleting dtor.
 // RVAs: retail_167=0x00405540, steam_167=0x004059F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsListener_DestroyRegistrationRange = 21151u;
+
+// [function] SacsListener_CopyBackwardRegistrations | int SacsListener_CopyBackwardRegistrations(int param_1,int param_2,int param_3)
+// Round 75 (50% milestone cascade harvest): Copies 0x18-byte SacsListener registration records backward, adjacent to SacsListener_DestroyRegistrationRange and SacsListener_DetachRegisteredControllers.
+// RVAs: retail_167=0x00405730, steam_167=0x00405BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsListener_CopyBackwardRegistrations = 21155u;
 
 // [function] SacsListener_DetachRegisteredControllers | undefined __fastcall SacsListener_DetachRegisteredControllers(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -66297,6 +66792,11 @@ inline constexpr uint32_t OnlineInformationManager_GetCountryCode = 22979u;
 // Round 74 (re-awakened orchestrators & bridges): Falls back to 5-byte string 'en_US' after querying locale and is called by OnlineInformationManager_GetContentPatchUrl next to OnlineInformationManager_GetCountryCode.
 // RVAs: retail_167=0x004853E0, steam_167=0x00485EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationManager_GetLocale = 22980u;
+
+// [function] OnlineInformationManager_HandleNamedPipeMessage | void OnlineInformationManager_HandleNamedPipeMessage(uint32_t param_1,uint32_t param_2)
+// Round 75 (50% milestone cascade harvest): Switches on launcher named-pipe message IDs (strings 'S3L_NPM_DownloadProgress', 'S3L_NPM_LauncherIdle', 'S3L_NPM_Logout') and dispatches via ScriptMessageServer_Get, Scripting_PostInGameStoreMessage, and OnlineInformationManager_LogoutFrom
+// RVAs: retail_167=0x004854C0, steam_167=0x00485FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_HandleNamedPipeMessage = 22981u;
 
 // [function] OnlineInformationManager_Logout | void OnlineInformationManager_Logout(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Logs 'Game_Logout' and 'LauncherCookie_Logout' under critical section and clears session state; called by IC_SocialFeaturesHost_Logout.
@@ -92063,6 +92563,11 @@ inline constexpr uint32_t WordSet_InsertUnique = 34613u;
 // RVAs: retail_167=0x00779670, steam_167=0x0077ABF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_PartitionByBoxDistance = 34615u;
 
+// [function] EASTL_UninitializedCopy_Elem8 | void EASTL_UninitializedCopy_Elem8(int param_1,int param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Placement-copies a range of 8-byte elements checking destination non-null, neighboring EASTL_UninitializedCopy_Elem12.
+// RVAs: retail_167=0x00005990, steam_167=0x0077ADA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_UninitializedCopy_Elem8 = 34616u;
+
 // [function] RoadNetwork_RoadTextureInfo_Construct | int RoadNetwork_RoadTextureInfo_Construct(short *param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Constructs RoadTextureInfo initializing seven 0x50-byte entries with 'RoadNetwork/mTextureFilePath' and 'RoadNetwork/mNormalMapFilePath' strings plus 'RoadNetwork/RoadTextureInfoName' at +0x230.
 // RVAs: retail_167=0x00779820, steam_167=0x0077ADD0, ea_169=unmapped, origin_169=unmapped
@@ -102683,6 +103188,16 @@ inline constexpr uint32_t PrecipitationCell_AddSceneObjects = 40330u;
 // RVAs: retail_167=0x009661F0, steam_167=0x009660B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Weather_PrecipitationManager_CopyCells = 40334u;
 
+// [function] Weather_PrecipitationManager_CopyCellsBackward | uint32_t * Weather_PrecipitationManager_CopyCellsBackward(int param_1,int param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Backward-copies a range of 0x14-byte precipitation cell entries with intrusive refcount updates at offset +0x10, matching neighbor Weather_PrecipitationManager_CopyCells.
+// RVAs: retail_167=0x00966270, steam_167=0x00966130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Weather_PrecipitationManager_CopyCellsBackward = 40335u;
+
+// [function] Weather_PrecipitationManager_FillCells | void Weather_PrecipitationManager_FillCells(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Fills a range of 0x14-byte precipitation cell entries from a template value with intrusive refcount updates at offset +0x10, between Weather_PrecipitationManager_CopyCells and ReleaseCells.
+// RVAs: retail_167=0x00966320, steam_167=0x009661E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Weather_PrecipitationManager_FillCells = 40337u;
+
 // [function] Weather_PrecipitationManager_ReleaseCells | void Weather_PrecipitationManager_ReleaseCells(uint32_t param_1,uint32_t param_2)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Iterates the stride-0x14 precipitation cell range releasing child vslot +4 entries and ref-releasing cell data at +0x10 (called by Weather_PrecipitationManager_Clear and ClearCells).
 // RVAs: retail_167=0x00966430, steam_167=0x00966330, ea_169=unmapped, origin_169=unmapped
@@ -102697,6 +103212,11 @@ inline constexpr uint32_t Seasons_CreatePrecipitationCellModels = 40341u;
 // Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Weather_PrecipitationManager_ResizeCells; shifts stride-0x14 cell elements [param_2, end) down to param_1 via s3al_fn_40334, releases trailing cells via Weather_PrecipitationManager_ReleaseCells, and updates the end po
 // RVAs: retail_167=0x009666D0, steam_167=0x009665D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Weather_PrecipitationManager_EraseCells = 40342u;
+
+// [function] Weather_PrecipitationManager_InsertCells | void Weather_PrecipitationManager_InsertCells(int param_1,uint32_t param_2,uint32_t *param_3)
+// Round 75 (50% milestone cascade harvest): Called by Weather_PrecipitationManager_ResizeCells; grows and inserts 0x14-byte cell entries using EAAllocator_AllocTagged with EASTL/allocator.h vector doubling semantics.
+// RVAs: retail_167=0x00966720, steam_167=0x00966620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Weather_PrecipitationManager_InsertCells = 40343u;
 
 // [function] Weather_PrecipitationManager_Construct | void Weather_PrecipitationManager_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Weather_PrecipitationManager.
@@ -105838,6 +106358,16 @@ inline constexpr uint32_t mono_interp_walk_stack = 44365u;
 // RVAs: retail_167=0x00A52AC0, steam_167=0x00A527D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_interp_ftnptr_to_delegate = 44369u;
 
+// [function] mono_interp_dump_stack_val | void mono_interp_dump_stack_val(void)
+// Round 75 (50% milestone cascade harvest): Formats a Mono interpreter stack value by type byte using mono_g_string_append_vprintf with format strings '[%d]', '[%p]', '[vt:%p]', '[%g]', and '[%lld/0x%0llx]'.
+// RVAs: retail_167=0x00A52B30, steam_167=0x00A52840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_dump_stack_val = 44370u;
+
+// [function] mono_interp_dump_args | void mono_interp_dump_args(int param_1)
+// Round 75 (50% milestone cascade harvest): Called by mono_interp_get_stack_trace; formats method frame arguments into a GString via g_string_new, mono_g_string_append_vprintf('%p'), and s3al_fn_44370 loop over param_count.
+// RVAs: retail_167=0x00A52BF0, steam_167=0x00A52900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_dump_args = 44371u;
+
 // [function] mono_interp_get_stack_trace | void mono_interp_get_stack_trace(uint32_t *param_1)
 // Round 74 (re-awakened orchestrators & bridges): Called by mono_interp_ves_array_get/set/element_address; walks Mono invocation frames and formats stack trace lines '#%d: 0x%05x %-10s in %s (%s)' into a GString.
 // RVAs: retail_167=0x00A52C90, steam_167=0x00A529A0, ea_169=unmapped, origin_169=unmapped
@@ -106802,6 +107332,11 @@ inline constexpr uint32_t mono_class_num_methods = 44598u;
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_classes_cleanup: frees interface id bitset, linked list, and generic array helper table allocated in class.c.
 // RVAs: retail_167=0x00A6BA60, steam_167=0x00A6B770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_classes_cleanup = 44599u;
+
+// [function] mono_dup_type | uint32_t * mono_dup_type(uint32_t *param_1,uint32_t *param_2,uint32_t param_3)
+// Round 75 (50% milestone cascade harvest): Called by mono_inflate_generic_type; duplicates an 8-byte MonoType via mono_mempool_alloc0 asserting 'r->num_mods == 0' in mono/metadata/class.c and recurses on ptr/array/fnptr types.
+// RVAs: retail_167=0x00A6BAC0, steam_167=0x00A6B7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_dup_type = 44600u;
 
 // [function] mono_inflate_generic_type | int * mono_inflate_generic_type(int *param_1,int *param_2,uint32_t param_3)
 // Round 74 (re-awakened orchestrators & bridges): Mono class.c inflate_generic_type implementation handling MONO_TYPE_VALUETYPE/CLASS/VAR/MVAR with 'VAR %d (%s)' and 'MVAR %d (%s)' expansion diagnostics.
@@ -114813,6 +115348,11 @@ inline constexpr uint32_t AudioDsp_Compressor1_GetDescriptor = 46609u;
 // RVAs: retail_167=0x00AF04B0, steam_167=0x00AEF7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Dac_GetName = 46611u;
 
+// [function] AudioDsp_Dac_GetDescriptor | uint32_t AudioDsp_Dac_GetDescriptor(void)
+// Round 75 (50% milestone cascade harvest): Registers the 'Dac' RW Audio Core plugin tables (referencing 'EVENT_ENUMERATEMODE' and 'ATTRIBUTE_GETMODE') via s3al_fn_46347 and returns descriptor 0x11a48ac.
+// RVAs: retail_167=0x00AF0A80, steam_167=0x00AEFDB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Dac_GetDescriptor = 46619u;
+
 // [function] AudioDsp_Delay_GetName | uint32_t AudioDsp_Delay_GetName(void)
 // Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4b74 for AudioDsp plugin string 'Delay' (called by 0x004646C0, 0x004B0AD0, and 0x00AD6C90).
 // RVAs: retail_167=0x00AF0AB0, steam_167=0x00AEFDF0, ea_169=unmapped, origin_169=unmapped
@@ -114862,6 +115402,11 @@ inline constexpr uint32_t AudioDsp_GainFader_GetName = 46628u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP GainFader descriptor slot -16 updates fade state and processes channel buffers.
 // RVAs: retail_167=0x00AF0D60, steam_167=0x00AF00A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_GainFader_Process = 46629u;
+
+// [function] AudioDsp_GainFader_GetDescriptor | uint32_t AudioDsp_GainFader_GetDescriptor(void)
+// Round 75 (50% milestone cascade harvest): Registers the 'GainFader' RW Audio Core plugin tables (referencing 'EVENT_STARTFADE' and 'ATTRIBUTE_GETCURRENTGAIN') via s3al_fn_46347 and returns descriptor 0x11a4fa0.
+// RVAs: retail_167=0x00AF1030, steam_167=0x00AF0370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_GainFader_GetDescriptor = 46630u;
 
 // [function] AudioDsp_Gain_Process | uint32_t AudioDsp_Gain_Process(int param_1,int param_2,char param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Gain descriptor slot -16 ramps channel gain via s3al_fn_46294 and swaps buffers.
@@ -115153,6 +115698,11 @@ inline constexpr uint32_t AudioDsp_Pan2D_ApplyRampedGains = 46689u;
 // RVAs: retail_167=0x00AF42F0, steam_167=0x00AF3620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D_Process = 46690u;
 
+// [function] AudioDsp_Pan2D_GetDescriptor | uint32_t AudioDsp_Pan2D_GetDescriptor(void)
+// Round 75 (50% milestone cascade harvest): Registers the 'Pan2D' RW Audio Core plugin tables (referencing 'frontAngle') via s3al_fn_46347 and returns descriptor 0x11a7680.
+// RVAs: retail_167=0x00AF4630, steam_167=0x00AF3960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_GetDescriptor = 46691u;
+
 // [function] AudioDsp_Pan3D_GetName | uint32_t AudioDsp_Pan3D_GetName(void)
 // Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7718 for AudioDsp plugin string 'Pan3D' (registered by 0x00AD6C90).
 // RVAs: retail_167=0x00AF4660, steam_167=0x00AF3990, ea_169=unmapped, origin_169=unmapped
@@ -115182,6 +115732,11 @@ inline constexpr uint32_t AudioDsp_CalcLowPassBiquadCoeffs = 46699u;
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order low-shelf biquad coefficients via tan(), sqrt(2*G), and 1.414, returning identity when |gain| < 0.001.
 // RVAs: retail_167=0x00AF4E40, steam_167=0x00AF4170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_CalcLowShelfBiquadCoeffs = 46700u;
+
+// [function] AudioDsp_Pan3D_GetDescriptor | uint32_t AudioDsp_Pan3D_GetDescriptor(void)
+// Round 75 (50% milestone cascade harvest): Registers the 'Pan3D' RW Audio Core plugin tables (referencing 'EVENT_APPLYDSPSETTINGS' and 'maxDelaySeconds') via s3al_fn_46347 and returns descriptor 0x11a774c.
+// RVAs: retail_167=0x00AF5980, steam_167=0x00AF4CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan3D_GetDescriptor = 46704u;
 
 // [function] AudioDsp_Pause_GetName | uint32_t AudioDsp_Pause_GetName(void)
 // Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7834 for AudioDsp plugin string 'Pause' (called by 0x004646C0 and 0x00AD6C90).
@@ -115283,6 +115838,11 @@ inline constexpr uint32_t AudioDsp_Resample_GetName = 46725u;
 // RVAs: retail_167=0x00AF6210, steam_167=0x00AF5550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Resample_SetRatio = 46726u;
 
+// [function] AudioDsp_Resample_GetDescriptor | uint32_t AudioDsp_Resample_GetDescriptor(void)
+// Round 75 (50% milestone cascade harvest): Registers the 'Resample' RW Audio Core plugin tables (referencing 'ATTRIBUTE_SETPITCH' and 'Resample Help here') via s3al_fn_46347 and returns descriptor 0x11a7c58.
+// RVAs: retail_167=0x00AF67F0, steam_167=0x00AF5B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Resample_GetDescriptor = 46728u;
+
 // [function] AudioDsp_ReverbIR1_GetSize | uint32_t AudioDsp_ReverbIR1_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP ReverbIR1 descriptor slot -4 returns fixed instance size 0xec bytes.
 // RVAs: retail_167=0x00AF6820, steam_167=0x00AF5B60, ea_169=unmapped, origin_169=unmapped
@@ -115327,6 +115887,11 @@ inline constexpr uint32_t AudioDsp_ReverbModel1_CalcDelayTimes = 46737u;
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_ReverbModel1_GetSize (0x00AF6950) and AudioDsp_SubMix_GetSize (0x00AF6F60); computes 6 reverb delay lengths using speed of sound 344.8 m/s and 48000.0 Hz sample rate clamp.
 // RVAs: retail_167=0x00AF6AB0, steam_167=0x00AF5DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_ReverbModel1_CalcDelayLengths = 46738u;
+
+// [function] AudioDsp_ReverbModel1_GetDescriptor | uint32_t AudioDsp_ReverbModel1_GetDescriptor(void)
+// Round 75 (50% milestone cascade harvest): Registers the 'ReverbModel1' RW Audio Core plugin tables (referencing 'ATTRIBUTE_SETREVERBTIME') via s3al_fn_46347 and returns descriptor 0x11a7e78.
+// RVAs: retail_167=0x00AF6F30, steam_167=0x00AF6270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ReverbModel1_GetDescriptor = 46741u;
 
 // [function] AudioDsp_SubMix_GetSize | uint32_t AudioDsp_SubMix_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP SubMix descriptor slot -4 returns fixed instance size 0x90 bytes.
