@@ -284,6 +284,30 @@ class S3alToolingTests(unittest.TestCase):
             html = index_path.read_text(encoding="utf-8")
             self.assertIn("ExeEntryPoint", html)
             self.assertIn("retail_167", html)
+            self.assertIn("VER_LABELS", html)
+
+            # Verify balanced-bracket [verified: ...] badge extraction & sidecar bugs.json
+            tier, detail, clean, docs = build_site.parse_comment_metadata(
+                10, "[verified: owner [this+0xC] check] Handler body <docs/55>"
+            )
+            self.assertEqual(tier, "structural")
+            self.assertEqual(detail, "owner [this+0xC] check")
+            self.assertEqual(clean, "Handler body")
+            self.assertEqual(docs, ["docs/55"])
+
+            bugs_file = Path(tmp) / "bugs.json"
+            bugs_file.write_text(
+                json.dumps({"bugs": [{"address_id": 1, "bug_id": "TS3-01", "title": "Test bug"}]}),
+                encoding="utf-8",
+            )
+            index_with_bugs = build_site.build_site(
+                REPO_ROOT / "database" / "versions.json",
+                REPO_ROOT / "database" / "addresses.json",
+                REPO_ROOT / "assets" / "seal_logo.png",
+                out_dir,
+                bugs_file,
+            )
+            self.assertIn("TS3-01", index_with_bugs.read_text(encoding="utf-8"))
 
     def test_x86_decoder_handles_va_and_rel32_boundaries(self) -> None:
         # push 0x01011234 (68 34 12 01 01) + call rel32 (E8 11 22 33 44) + ret 4 (C2 04 00)
