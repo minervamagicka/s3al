@@ -130,19 +130,7 @@ def run_binary_census(pe: PeImage, state: dict) -> dict:
             return sorted_fns[idx]
         return None
 
-    # 1. Named vs unnamed vtables in .rdata
-    named_vt_slots: dict[int, list[str]] = defaultdict(list)
-    for vt_rva, vt_name in named_vts.items():
-        p = vt_rva
-        while p + 4 <= rdata_e:
-            tgt = struct.unpack_from("<I", raw, p)[0] - base
-            if not is_text(tgt):
-                break
-            if tgt in unnamed_fns:
-                named_vt_slots[tgt].append(vt_name)
-            p += 4
-
-    # 2. .CRT$XCU static initializers (NULL-bounded arrays near start of .rdata)
+    # 1. .CRT$XCU static initializers (NULL-bounded arrays near start of .rdata)
     # Detect these FIRST so they are excluded from unnamed C++ vtable counts!
     crt_inits: set[int] = set()
     crt_table_ranges: list[tuple[int, int]] = []
@@ -171,7 +159,80 @@ def run_binary_census(pe: PeImage, state: dict) -> dict:
     def in_crt_range(addr: int) -> bool:
         return any(lo <= addr < hi for lo, hi in crt_table_ranges)
 
-    # 2b. Unnamed C++ vtables in .rdata (>= 4 slots, excluding .CRT$XCU arrays)
+    # 1b. Opcode-validated .text immediate-VA vtable-start boundary detection
+    # Splits back-to-back MSVC 8.0 (-GR-) packed .rdata vtables with no NULL separator.
+    pe_data_va_re = re.compile(rb"[\x00-\xff]{2}(?:[\xf0-\xff]\x00|[\x00-\x3f]\x01)")
+
+    def has_valid_imm32_opcode(pos: int) -> bool:
+        if pos >= 1:
+            b1 = raw[pos - 1]
+            if b1 == 0x68 or (0xB8 <= b1 <= 0xBF) or b1 in (0x3D, 0xA1, 0xA3):
+                return True
+        if pos >= 2:
+            b2, modrm = raw[pos - 2], raw[pos - 1]
+            if b2 in (0x8B, 0x8D, 0x89, 0x39, 0x3B) and (modrm & 0xC7) == 0x05:
+                return True
+            if b2 in (0xC7, 0x81):
+                reg_op, mod, rm = (modrm >> 3) & 7, (modrm >> 6) & 3, modrm & 7
+                if ((b2 == 0xC7 and reg_op == 0) or (b2 == 0x81 and reg_op == 7)) and mod == 0 and rm not in (4, 5):
+                    return True
+        if pos >= 3:
+            b3, b2, b1 = raw[pos - 3], raw[pos - 2], raw[pos - 1]
+            if b3 == 0x0F and b2 in (0xB6, 0xB7, 0xBE, 0xBF) and (b1 & 0xC7) == 0x05:
+                return True
+            if b3 in (0xC7, 0x81):
+                reg_op, mod, rm = (b2 >> 3) & 7, (b2 >> 6) & 3, b2 & 7
+                if (b3 == 0xC7 and reg_op == 0) or (b3 == 0x81 and reg_op == 7):
+                    if (mod == 0 and rm == 4 and (b1 & 7) != 5) or (mod == 1 and rm != 4):
+                        return True
+        if pos >= 4:
+            b4, b3 = raw[pos - 4], raw[pos - 3]
+            if b4 in (0xC7, 0x81):
+                reg_op, mod, rm = (b3 >> 3) & 7, (b3 >> 6) & 3, b3 & 7
+                if ((b4 == 0xC7 and reg_op == 0) or (b4 == 0x81 and reg_op == 7)) and mod == 1 and rm == 4:
+                    return True
+        if pos >= 6:
+            b6, b5 = raw[pos - 6], raw[pos - 5]
+            if b6 in (0xC7, 0x81):
+                reg_op, mod, rm = (b5 >> 3) & 7, (b5 >> 6) & 3, b5 & 7
+                if (b6 == 0xC7 and reg_op == 0) or (b6 == 0x81 and reg_op == 7):
+                    if (mod == 2 and rm != 4) or (mod == 0 and rm == 5):
+                        return True
+        if pos >= 7:
+            b7, b6 = raw[pos - 7], raw[pos - 6]
+            if b7 in (0xC7, 0x81):
+                reg_op, mod, rm = (b6 >> 3) & 7, (b6 >> 6) & 3, b6 & 7
+                if ((b7 == 0xC7 and reg_op == 0) or (b7 == 0x81 and reg_op == 7)) and mod == 2 and rm == 4:
+                    return True
+        return False
+
+    vt_boundary_set: set[int] = set(named_vts.keys())
+    for m in pe_data_va_re.finditer(raw, text_va, text_end):
+        pos = m.start()
+        if not has_valid_imm32_opcode(pos):
+            continue
+        rv = struct.unpack_from("<I", raw, pos)[0] - base
+        if rdata_s <= rv <= rdata_e - 8 and (rv % 4 == 0) and not in_crt_range(rv):
+            s0 = struct.unpack_from("<I", raw, rv)[0] - base
+            s1 = struct.unpack_from("<I", raw, rv + 4)[0] - base
+            if s0 in all_fn_set and is_text(s1):
+                vt_boundary_set.add(rv)
+
+    # 2. Named vtables in .rdata (stop at packed vtable boundaries)
+    named_vt_slots: dict[int, list[str]] = defaultdict(list)
+    for vt_rva, vt_name in named_vts.items():
+        p = vt_rva
+        while p + 4 <= rdata_e:
+            if p > vt_rva and p in vt_boundary_set:
+                break
+            tgt = struct.unpack_from("<I", raw, p)[0] - base
+            if not is_text(tgt):
+                break
+            if tgt in unnamed_fns:
+                named_vt_slots[tgt].append(vt_name)
+            p += 4
+
+    # 2b. Unnamed C++ vtables in .rdata (>= 4 slots, excluding .CRT$XCU arrays, split on boundaries)
     unnamed_vts: list[tuple[int, list[int]]] = []
     unnamed_vt_slots: set[int] = set()
     p = rdata_s
@@ -179,19 +240,32 @@ def run_binary_census(pe: PeImage, state: dict) -> dict:
         v = struct.unpack_from("<I", raw, p)[0] - base
         if is_text(v):
             st = p
-            slots: list[int] = []
+            run_slots: list[int] = []
             while p + 4 <= rdata_e:
                 w = struct.unpack_from("<I", raw, p)[0] - base
                 if is_text(w):
-                    slots.append(w)
+                    run_slots.append(w)
                     p += 4
                 else:
                     break
-            if len(slots) >= 4 and slots[0] in all_fn_set and st not in named_vts and not in_crt_range(st):
-                unnamed_vts.append((st, slots))
-                for s in slots:
-                    if s in unnamed_fns:
-                        unnamed_vt_slots.add(s)
+            seg_st = st
+            seg_slots: list[int] = []
+            for idx_s, s in enumerate(run_slots):
+                addr = st + idx_s * 4
+                if idx_s > 0 and addr in vt_boundary_set:
+                    if len(seg_slots) >= 4 and seg_slots[0] in all_fn_set and seg_st not in named_vts and not in_crt_range(seg_st):
+                        unnamed_vts.append((seg_st, seg_slots))
+                        for ss in seg_slots:
+                            if ss in unnamed_fns:
+                                unnamed_vt_slots.add(ss)
+                    seg_st = addr
+                    seg_slots = []
+                seg_slots.append(s)
+            if len(seg_slots) >= 4 and seg_slots[0] in all_fn_set and seg_st not in named_vts and not in_crt_range(seg_st):
+                unnamed_vts.append((seg_st, seg_slots))
+                for ss in seg_slots:
+                    if ss in unnamed_fns:
+                        unnamed_vt_slots.add(ss)
         else:
             p += 4
 
