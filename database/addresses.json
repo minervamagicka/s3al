@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 31,
+  "db_revision": 32,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -49494,6 +49494,20 @@
       }
     },
     {
+      "id": 4511,
+      "name": "EAText_BmpFont_Construct",
+      "cpp_identifier": "EAText_BmpFont_Construct",
+      "kind": "function",
+      "signature": "void EAText_BmpFont_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAText BmpFont (tag 'UI/EAText/BmpFont/BmpTextureInfo')",
+      "rvas": {
+        "retail_167": "0x0004ED40",
+        "steam_167": "0x0004EE50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4564,
       "name": "EATextGlyphCache_Dtor",
       "cpp_identifier": "EATextGlyphCache_Dtor",
@@ -49545,6 +49559,20 @@
       "rvas": {
         "retail_167": "0x0005C5C0",
         "steam_167": "0x0005C420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4766,
+      "name": "EAText_PolygonGlyph_Construct",
+      "cpp_identifier": "EAText_PolygonGlyph_Construct",
+      "kind": "function",
+      "signature": "void EAText_PolygonGlyph_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAText PolygonGlyph (tag 'UI/EAText/PolygonGlyph')",
+      "rvas": {
+        "retail_167": "0x0005D5B0",
+        "steam_167": "0x0005D450",
         "ea_169": null,
         "origin_169": null
       }
@@ -49769,6 +49797,20 @@
       "rvas": {
         "retail_167": "0x000A3970",
         "steam_167": "0x000A3A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5742,
+      "name": "ResourceMan_DDF_Construct",
+      "cpp_identifier": "ResourceMan_DDF_Construct",
+      "kind": "function",
+      "signature": "void ResourceMan_DDF_Construct(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ResourceMan DDF reader (tags DDF/ETM/RDM)",
+      "rvas": {
+        "retail_167": "0x000A58C0",
+        "steam_167": "0x000A5500",
         "ea_169": null,
         "origin_169": null
       }
@@ -50021,6 +50063,20 @@
       "rvas": {
         "retail_167": "0x000AB900",
         "steam_167": "0x000AB670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5895,
+      "name": "PackedFile_IndexCompressed_AllocEntry",
+      "cpp_identifier": "PackedFile_IndexCompressed_AllocEntry",
+      "kind": "function",
+      "signature": "uint32_t * PackedFile_IndexCompressed_AllocEntry(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates 0x24-byte IndexCompressed entry",
+      "rvas": {
+        "retail_167": "0x000ABCA0",
+        "steam_167": "0x000ABAD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -50306,6 +50362,20 @@
       }
     },
     {
+      "id": 6193,
+      "name": "UTFXML_XmlReader_Construct",
+      "cpp_identifier": "UTFXML_XmlReader_Construct",
+      "kind": "function",
+      "signature": "void UTFXML_XmlReader_Construct(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs UTFXML XmlReader (tags EntityDecls/Attributes)",
+      "rvas": {
+        "retail_167": "0x000B8890",
+        "steam_167": "0x000B8480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6223,
       "name": "XmlParser_SetUserData",
       "cpp_identifier": "XmlParser_SetUserData",
@@ -50399,6 +50469,20 @@
       "rvas": {
         "retail_167": "0x000D0290",
         "steam_167": "0x000D01B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6663,
+      "name": "EAStdC_OSGlobal_Create",
+      "cpp_identifier": "EAStdC_OSGlobal_Create",
+      "kind": "function",
+      "signature": "int EAStdC_OSGlobal_Create(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & initializes 'Services/EAStdC/OSGlobal' (0x14 bytes)",
+      "rvas": {
+        "retail_167": "0x000D55D0",
+        "steam_167": "0x000D5440",
         "ea_169": null,
         "origin_169": null
       }
@@ -51309,6 +51393,34 @@
       "rvas": {
         "retail_167": "0x000EF870",
         "steam_167": "0x000EF2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7341,
+      "name": "UTFFoundation_EAIniFile_Construct",
+      "cpp_identifier": "UTFFoundation_EAIniFile_Construct",
+      "kind": "function",
+      "signature": "void UTFFoundation_EAIniFile_Construct(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAIniFile ('Services/UTFFoundation/EAIniFile')",
+      "rvas": {
+        "retail_167": "0x000F0C10",
+        "steam_167": "0x000F07C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7348,
+      "name": "UTFFoundation_EAIniFile_ConstructEx",
+      "cpp_identifier": "UTFFoundation_EAIniFile_ConstructEx",
+      "kind": "function",
+      "signature": "void UTFFoundation_EAIniFile_ConstructEx(uint8_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAIniFile with flags/allocator",
+      "rvas": {
+        "retail_167": "0x000F1DD0",
+        "steam_167": "0x000F1980",
         "ea_169": null,
         "origin_169": null
       }
@@ -53652,6 +53764,20 @@
       }
     },
     {
+      "id": 8747,
+      "name": "UTFWin_Grid_Create",
+      "cpp_identifier": "UTFWin_Grid_Create",
+      "kind": "function",
+      "signature": "uint32_t UTFWin_Grid_Create(int param_1,uint32_t *param_2,uint32_t *param_3,void *param_4,int param_5,int param_6)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Creates UI/UTFWin/Controls/Grid",
+      "rvas": {
+        "retail_167": "0x001312D0",
+        "steam_167": "0x00130ED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8749,
       "name": "UiGrid_SetCellWindow",
       "cpp_identifier": "UiGrid_SetCellWindow",
@@ -55864,6 +55990,20 @@
       }
     },
     {
+      "id": 9743,
+      "name": "LocalPoseBuffer_InitVertexAnimBlendWeights",
+      "cpp_identifier": "LocalPoseBuffer_InitVertexAnimBlendWeights",
+      "kind": "function",
+      "signature": "void LocalPoseBuffer_InitVertexAnimBlendWeights(void *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Animation/LocalPoseBuffer/mVertexAnimBlendWeights",
+      "rvas": {
+        "retail_167": "0x0015D420",
+        "steam_167": "0x0015D0C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9767,
       "name": "Routing_IsBoatSpeciesForPortalPermission",
       "cpp_identifier": "Routing_IsBoatSpeciesForPortalPermission",
@@ -57194,6 +57334,20 @@
       }
     },
     {
+      "id": 10339,
+      "name": "RigPose_InitVertexAnimBlendWeights",
+      "cpp_identifier": "RigPose_InitVertexAnimBlendWeights",
+      "kind": "function",
+      "signature": "void RigPose_InitVertexAnimBlendWeights(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Animation/RigPose/mVertexAnimBlendWeights",
+      "rvas": {
+        "retail_167": "0x00174DD0",
+        "steam_167": "0x00174CD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10384,
       "name": "Skeleton_ReadBoneTable",
       "cpp_identifier": "Skeleton_ReadBoneTable",
@@ -57259,6 +57413,20 @@
       "rvas": {
         "retail_167": "0x0017A8C0",
         "steam_167": "0x0017A500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10467,
+      "name": "ClipResource_InitIkInfo",
+      "cpp_identifier": "ClipResource_InitIkInfo",
+      "kind": "function",
+      "signature": "void ClipResource_InitIkInfo(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Animation/ClipResource & ClipIkInfo",
+      "rvas": {
+        "retail_167": "0x0017A900",
+        "steam_167": "0x0017A540",
         "ea_169": null,
         "origin_169": null
       }
@@ -65874,6 +66042,20 @@
       }
     },
     {
+      "id": 13540,
+      "name": "Texture_ReleaseD3DMember",
+      "cpp_identifier": "Texture_ReleaseD3DMember",
+      "kind": "function",
+      "signature": "void Texture_ReleaseD3DMember(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Short forwarder releasing D3D texture member at this+0x08",
+      "rvas": {
+        "retail_167": "0x0021A1D0",
+        "steam_167": "0x00219A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13545,
       "name": "Texture_Destruct",
       "cpp_identifier": "Texture_Destruct",
@@ -66238,6 +66420,20 @@
       }
     },
     {
+      "id": 13950,
+      "name": "PathPlanner_InitPortalAndFootprintMaps",
+      "cpp_identifier": "PathPlanner_InitPortalAndFootprintMaps",
+      "kind": "function",
+      "signature": "void PathPlanner_InitPortalAndFootprintMaps(char param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Routing/PathPlanner Portal/Footprint Load/Save maps",
+      "rvas": {
+        "retail_167": "0x0022CCE0",
+        "steam_167": "0x0022C670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13951,
       "name": "RoutingFootprintTable_Read",
       "cpp_identifier": "RoutingFootprintTable_Read",
@@ -66247,6 +66443,20 @@
       "rvas": {
         "retail_167": "0x0022D190",
         "steam_167": "0x0022CB20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13957,
+      "name": "RoutingQuadTree_InitFootprintMaps",
+      "cpp_identifier": "RoutingQuadTree_InitFootprintMaps",
+      "kind": "function",
+      "signature": "void RoutingQuadTree_InitFootprintMaps(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Routing/QuadTree FootprintKey/AddData/RemoveData maps",
+      "rvas": {
+        "retail_167": "0x0022DF30",
+        "steam_167": "0x0022D710",
         "ea_169": null,
         "origin_169": null
       }
@@ -67162,6 +67372,20 @@
       }
     },
     {
+      "id": 14517,
+      "name": "LooseQuadTree_ReinsertFromWrapper",
+      "cpp_identifier": "LooseQuadTree_ReinsertFromWrapper",
+      "kind": "function",
+      "signature": "void LooseQuadTree_ReinsertFromWrapper(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tail-jump thunk forwarding [this+0x04] to LooseQuadTree_Reinsert",
+      "rvas": {
+        "retail_167": "0x00282260",
+        "steam_167": "0x00281E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14530,
       "name": "PhysShape_DeletingDtor",
       "cpp_identifier": "PhysShape_DeletingDtor",
@@ -67213,6 +67437,20 @@
       "rvas": {
         "retail_167": "0x00285D80",
         "steam_167": "0x002859B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14568,
+      "name": "Realm_DestroyGroupFromWrapper",
+      "cpp_identifier": "Realm_DestroyGroupFromWrapper",
+      "kind": "function",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tail-jump thunk forwarding [this+0x08] to Realm_DestroyGroup",
+      "rvas": {
+        "retail_167": "0x00286EF0",
+        "steam_167": "0x00286B20",
         "ea_169": null,
         "origin_169": null
       }
@@ -69122,6 +69360,20 @@
       }
     },
     {
+      "id": 15933,
+      "name": "Material_TextureEntry_Alloc",
+      "cpp_identifier": "Material_TextureEntry_Alloc",
+      "kind": "function",
+      "signature": "void Material_TextureEntry_Alloc(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tier 7b: allocates 'Renderer/Material/TextureEntry'",
+      "rvas": {
+        "retail_167": "0x002CA340",
+        "steam_167": "0x002CA090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15937,
       "name": "MaterialShaderBinding_BuildTypedEntries",
       "cpp_identifier": "MaterialShaderBinding_BuildTypedEntries",
@@ -69313,6 +69565,20 @@
       "rvas": {
         "retail_167": "0x00731790",
         "steam_167": "0x002CF460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16067,
+      "name": "MeshPool_AllocVertexAndIndexBuffers",
+      "cpp_identifier": "MeshPool_AllocVertexAndIndexBuffers",
+      "kind": "function",
+      "signature": "uint32_t MeshPool_AllocVertexAndIndexBuffers(int *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Renderer/MeshPool VertexBuffer & IndexBuffer",
+      "rvas": {
+        "retail_167": "0x002CF6D0",
+        "steam_167": "0x002CF470",
         "ea_169": null,
         "origin_169": null
       }
@@ -70508,6 +70774,20 @@
       }
     },
     {
+      "id": 16487,
+      "name": "RenderSystem_CreateCubeStripRenderTargets",
+      "cpp_identifier": "RenderSystem_CreateCubeStripRenderTargets",
+      "kind": "function",
+      "signature": "void RenderSystem_CreateCubeStripRenderTargets(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates CubeStripRT & CubeStripDepthRT",
+      "rvas": {
+        "retail_167": "0x002E1990",
+        "steam_167": "0x002E1D70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16492,
       "name": "WorldContext_ReleaseFrontJob",
       "cpp_identifier": "WorldContext_ReleaseFrontJob",
@@ -70713,6 +70993,20 @@
       "rvas": {
         "retail_167": "0x002E3940",
         "steam_167": "0x002E3D20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16523,
+      "name": "SceneNode_Construct",
+      "cpp_identifier": "SceneNode_Construct",
+      "kind": "function",
+      "signature": "uint32_t SceneNode_Construct(int param_1,int *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs Renderer/Scene/SceneNode",
+      "rvas": {
+        "retail_167": "0x002E3BC0",
+        "steam_167": "0x002E3FA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -73014,6 +73308,20 @@
       }
     },
     {
+      "id": 17675,
+      "name": "MemoryDB_Construct",
+      "cpp_identifier": "MemoryDB_Construct",
+      "kind": "function",
+      "signature": "void MemoryDB_Construct(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ResourceSystem/MemoryDB (Index/RecordMap)",
+      "rvas": {
+        "retail_167": "0x0032B850",
+        "steam_167": "0x0032B8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17691,
       "name": "DBPF_ValidateHeader",
       "cpp_identifier": "DBPF_ValidateHeader",
@@ -73023,6 +73331,20 @@
       "rvas": {
         "retail_167": "0x0032C640",
         "steam_167": "0x0032C6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17705,
+      "name": "PackedStream_Construct",
+      "cpp_identifier": "PackedStream_Construct",
+      "kind": "function",
+      "signature": "void PackedStream_Construct(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ResourceSystem/PackedStream (Path/RecordMultiMap)",
+      "rvas": {
+        "retail_167": "0x0032CC50",
+        "steam_167": "0x0032CC60",
         "ea_169": null,
         "origin_169": null
       }
@@ -73779,6 +74101,20 @@
       "rvas": {
         "retail_167": "0x0033BC00",
         "steam_167": "0x0033BB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18032,
+      "name": "AssemblyManifestResource_Load",
+      "cpp_identifier": "AssemblyManifestResource_Load",
+      "kind": "function",
+      "signature": "bool AssemblyManifestResource_Load(uint32_t param_1,int *param_2,int *param_3,uint32_t *param_4,int param_5,uint32_t param_6)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Loads Scripting/AssemblyManifestResource",
+      "rvas": {
+        "retail_167": "0x0033BC60",
+        "steam_167": "0x0033BB90",
         "ea_169": null,
         "origin_169": null
       }
@@ -74633,6 +74969,20 @@
       "rvas": {
         "retail_167": "0x00346850",
         "steam_167": "0x00346650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18239,
+      "name": "ThreadJobManager_InitCancelObject",
+      "cpp_identifier": "ThreadJobManager_InitCancelObject",
+      "kind": "function",
+      "signature": "void ThreadJobManager_InitCancelObject(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/ThreadJobManager/mpCancelObject",
+      "rvas": {
+        "retail_167": "0x003476A0",
+        "steam_167": "0x003474A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -75795,6 +76145,20 @@
       "rvas": {
         "retail_167": "0x00369320",
         "steam_167": "0x00369240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18560,
+      "name": "GeneralAllocator_MallocGlobal",
+      "cpp_identifier": "GeneralAllocator_MallocGlobal",
+      "kind": "function",
+      "signature": "uint32_t GeneralAllocator_MallocGlobal(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tail-jump thunk calling GeneralAllocator_Malloc on global allocator",
+      "rvas": {
+        "retail_167": "0x003694A0",
+        "steam_167": "0x00369350",
         "ea_169": null,
         "origin_169": null
       }
@@ -77634,6 +77998,20 @@
       }
     },
     {
+      "id": 19046,
+      "name": "ShaderEffect_CreateVertexBuffer",
+      "cpp_identifier": "ShaderEffect_CreateVertexBuffer",
+      "kind": "function",
+      "signature": "uint32_t ShaderEffect_CreateVertexBuffer(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Shader/ShaderEffect VertexFormat & VertexBuffer",
+      "rvas": {
+        "retail_167": "0x0039B190",
+        "steam_167": "0x0039ADC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19055,
       "name": "ShaderLibrary_ConfigurePathsAndCapabilities",
       "cpp_identifier": "ShaderLibrary_ConfigurePathsAndCapabilities",
@@ -78782,6 +79160,34 @@
       }
     },
     {
+      "id": 19665,
+      "name": "SIGS_LoadCookieDatabase",
+      "cpp_identifier": "SIGS_LoadCookieDatabase",
+      "kind": "function",
+      "signature": "void SIGS_LoadCookieDatabase(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Loads SIGS/LoadCookieDatabase",
+      "rvas": {
+        "retail_167": "0x003C7EC0",
+        "steam_167": "0x003C7D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19695,
+      "name": "HttpClient_InitResponseStream",
+      "cpp_identifier": "HttpClient_InitResponseStream",
+      "kind": "function",
+      "signature": "int * HttpClient_InitResponseStream(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/HttpClient/mpResponseStream",
+      "rvas": {
+        "retail_167": "0x003C9180",
+        "steam_167": "0x003C9000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19755,
       "name": "DataClassResourceFactory_Construct",
       "cpp_identifier": "DataClassResourceFactory_Construct",
@@ -79029,6 +79435,20 @@
       "rvas": {
         "retail_167": "0x003CFF10",
         "steam_167": "0x003CFD10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19820,
+      "name": "HashLowercasedStringFNV1",
+      "cpp_identifier": "HashLowercasedStringFNV1",
+      "kind": "function",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Null-checked tail-jump wrapper to HashLowercasedBufferFNV1",
+      "rvas": {
+        "retail_167": "0x003D0000",
+        "steam_167": "0x003CFD80",
         "ea_169": null,
         "origin_169": null
       }
@@ -81423,6 +81843,20 @@
       "rvas": {
         "retail_167": "0x003E8F60",
         "steam_167": "0x003E8C90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20488,
+      "name": "StringBinder_InitStringBuffer",
+      "cpp_identifier": "StringBinder_InitStringBuffer",
+      "kind": "function",
+      "signature": "uint32_t StringBinder_InitStringBuffer(uint32_t param_1,void *param_2,int *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UI/StringBinder/mpStringBuffer",
+      "rvas": {
+        "retail_167": "0x003E93C0",
+        "steam_167": "0x003E90F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -86594,6 +87028,20 @@
       }
     },
     {
+      "id": 22702,
+      "name": "SimpleFileDownload_OpenStream",
+      "cpp_identifier": "SimpleFileDownload_OpenStream",
+      "kind": "function",
+      "signature": "uint32_t SimpleFileDownload_OpenStream(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Services/SimpleFileDownload pMemoryStream & pFile",
+      "rvas": {
+        "retail_167": "0x0047A150",
+        "steam_167": "0x0047ABD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22749,
       "name": "j_ves_icall_System_Environment_get_Platform",
       "cpp_identifier": "j_ves_icall_System_Environment_get_Platform",
@@ -86617,6 +87065,20 @@
       "rvas": {
         "retail_167": "0x0047E0F0",
         "steam_167": "0x0047EBF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22842,
+      "name": "ItemProxy_InitCCOverlays",
+      "cpp_identifier": "ItemProxy_InitCCOverlays",
+      "kind": "function",
+      "signature": "void ItemProxy_InitCCOverlays(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/ItemProxy mpUserCCOverlay & mpStoreCCOverlay",
+      "rvas": {
+        "retail_167": "0x0047FDF0",
+        "steam_167": "0x00480910",
         "ea_169": null,
         "origin_169": null
       }
@@ -87014,6 +87476,20 @@
       }
     },
     {
+      "id": 23218,
+      "name": "UploadThread_InitVidSettings",
+      "cpp_identifier": "UploadThread_InitVidSettings",
+      "kind": "function",
+      "signature": "uint32_t UploadThread_InitVidSettings(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/UploadThread/mpVidSettings",
+      "rvas": {
+        "retail_167": "0x004944C0",
+        "steam_167": "0x00495020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23249,
       "name": "SIGS_ContentManager_OpenArchiveFile",
       "cpp_identifier": "SIGS_ContentManager_OpenArchiveFile",
@@ -87051,6 +87527,48 @@
       "rvas": {
         "retail_167": "0x0049AA00",
         "steam_167": "0x0049B510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23298,
+      "name": "AVIParser_AllocChunkBuffer",
+      "cpp_identifier": "AVIParser_AllocChunkBuffer",
+      "kind": "function",
+      "signature": "uint32_t * AVIParser_AllocChunkBuffer(uint8_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/AVIParser chunk & chunk-buffer",
+      "rvas": {
+        "retail_167": "0x0049ADE0",
+        "steam_167": "0x0049B8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23314,
+      "name": "VideoConverter_CreateDecoder",
+      "cpp_identifier": "VideoConverter_CreateDecoder",
+      "kind": "function",
+      "signature": "uint32_t VideoConverter_CreateDecoder(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/VideoConverter OutputFile & MovieDecoder",
+      "rvas": {
+        "retail_167": "0x0049C660",
+        "steam_167": "0x0049D170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23327,
+      "name": "VideoConverter_CreateEncoders",
+      "cpp_identifier": "VideoConverter_CreateEncoders",
+      "kind": "function",
+      "signature": "uint8_t VideoConverter_CreateEncoders(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/VideoConverter VidEncoder/AudEncoder/MvEncoder/Resampler",
+      "rvas": {
+        "retail_167": "0x0049CDC0",
+        "steam_167": "0x0049D9D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -91363,6 +91881,20 @@
       "rvas": {
         "retail_167": "0x0051E230",
         "steam_167": "0x0051F910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25216,
+      "name": "Swarm_MapsDescription_Init",
+      "cpp_identifier": "Swarm_MapsDescription_Init",
+      "kind": "function",
+      "signature": "void Swarm_MapsDescription_Init(int param_1,int *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Swarm/MapsDescription ImageMap & MapOperation",
+      "rvas": {
+        "retail_167": "0x0051E390",
+        "steam_167": "0x0051FA70",
         "ea_169": null,
         "origin_169": null
       }
@@ -98074,6 +98606,20 @@
       }
     },
     {
+      "id": 27062,
+      "name": "ContentManager_InitContentPatch",
+      "cpp_identifier": "ContentManager_InitContentPatch",
+      "kind": "function",
+      "signature": "void ContentManager_InitContentPatch(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates ResourceSystem/DownloadContent/ContentManager/mpContentPatch",
+      "rvas": {
+        "retail_167": "0x00583810",
+        "steam_167": "0x00584EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27089,
       "name": "DownloadContentManagerService_Construct",
       "cpp_identifier": "DownloadContentManagerService_Construct",
@@ -98167,6 +98713,34 @@
       "rvas": {
         "retail_167": "0x0058B590",
         "steam_167": "0x0058CB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27227,
+      "name": "ContentManager_OpenPackageStream",
+      "cpp_identifier": "ContentManager_OpenPackageStream",
+      "kind": "function",
+      "signature": "uint8_t ContentManager_OpenPackageStream(uint32_t *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates ContentManager fs/fileData/memStream",
+      "rvas": {
+        "retail_167": "0x0058BA60",
+        "steam_167": "0x0058D040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27243,
+      "name": "ContentManager_InitEntitledClassnames",
+      "cpp_identifier": "ContentManager_InitEntitledClassnames",
+      "kind": "function",
+      "signature": "int * ContentManager_InitEntitledClassnames(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates DownloadContent/ContentManager/mEntitledClassnames",
+      "rvas": {
+        "retail_167": "0x0058CFA0",
+        "steam_167": "0x0058E580",
         "ea_169": null,
         "origin_169": null
       }
@@ -98405,6 +98979,20 @@
       "rvas": {
         "retail_167": "0x0059B560",
         "steam_167": "0x0059CD40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27418,
+      "name": "DownloadContent_CopyPackageContents",
+      "cpp_identifier": "DownloadContent_CopyPackageContents",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_CopyPackageContents(int *param_1,int *param_2,int param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scratch/DownloadContent/CopyPackageContents srcManifest/dstManifest",
+      "rvas": {
+        "retail_167": "0x0059BF80",
+        "steam_167": "0x0059D760",
         "ea_169": null,
         "origin_169": null
       }
@@ -98760,6 +99348,34 @@
       }
     },
     {
+      "id": 27636,
+      "name": "DownloadContent_InitExportContext",
+      "cpp_identifier": "DownloadContent_InitExportContext",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_InitExportContext(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scratch/DownloadContent/InitExportContext Manifest/KeySet/KeyPkgMap",
+      "rvas": {
+        "retail_167": "0x005ACC60",
+        "steam_167": "0x005AE4D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27638,
+      "name": "DownloadContent_ExportResource",
+      "cpp_identifier": "DownloadContent_ExportResource",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportResource(uint32_t param_1,int *******param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ExportResource packaging helper (keysToPackage/KeyRemapHashMap/knmKeyList)",
+      "rvas": {
+        "retail_167": "0x005AD300",
+        "steam_167": "0x005AEB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27655,
       "name": "GameVersion_Format",
       "cpp_identifier": "GameVersion_Format",
@@ -98951,6 +99567,20 @@
       "rvas": {
         "retail_167": "0x0009F180",
         "steam_167": "0x005C1F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27873,
+      "name": "DownloadContent_PresetRemapper_Init",
+      "cpp_identifier": "DownloadContent_PresetRemapper_Init",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_PresetRemapper_Init(uint32_t *param_1,int *param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scratch/DownloadContent/PresetRemapper presetRes/RemapKeys",
+      "rvas": {
+        "retail_167": "0x005C1300",
+        "steam_167": "0x005C2BC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -99838,6 +100468,20 @@
       }
     },
     {
+      "id": 28503,
+      "name": "WebKitWrap_InitGraphicsDevice",
+      "cpp_identifier": "WebKitWrap_InitGraphicsDevice",
+      "kind": "function",
+      "signature": "void WebKitWrap_InitGraphicsDevice(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/WebKitWrap/mpGraphicsDevice",
+      "rvas": {
+        "retail_167": "0x005E5440",
+        "steam_167": "0x005E6BF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28515,
       "name": "BrowserWin_DrawSelf",
       "cpp_identifier": "BrowserWin_DrawSelf",
@@ -99931,6 +100575,20 @@
       "rvas": {
         "retail_167": "0x005E9C70",
         "steam_167": "0x005EB420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28594,
+      "name": "BrowserWinView_CreateDynamicTexture",
+      "cpp_identifier": "BrowserWinView_CreateDynamicTexture",
+      "kind": "function",
+      "signature": "uint32_t BrowserWinView_CreateDynamicTexture(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] SIGS/BrowserWinView DynamicTexture & Image",
+      "rvas": {
+        "retail_167": "0x005EA8D0",
+        "steam_167": "0x005EC0A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -104220,6 +104878,20 @@
       }
     },
     {
+      "id": 30638,
+      "name": "Weather_Clouds_CreateBuffers",
+      "cpp_identifier": "Weather_Clouds_CreateBuffers",
+      "kind": "function",
+      "signature": "uint32_t Weather_Clouds_CreateBuffers(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Misc/Weather/Clouds VertexBuffer & IndexBuffer",
+      "rvas": {
+        "retail_167": "0x0064F2B0",
+        "steam_167": "0x00650B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30704,
       "name": "LotLayerCollection_TestPackedCell",
       "cpp_identifier": "LotLayerCollection_TestPackedCell",
@@ -105284,6 +105956,20 @@
       }
     },
     {
+      "id": 31345,
+      "name": "FloorFeatureRenderManager_CreateGeometry",
+      "cpp_identifier": "FloorFeatureRenderManager_CreateGeometry",
+      "kind": "function",
+      "signature": "void FloorFeatureRenderManager_CreateGeometry(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BurntTile/LeavesTile/PuddleGeometry",
+      "rvas": {
+        "retail_167": "0x006827A0",
+        "steam_167": "0x00684500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31346,
       "name": "ByteWorldGrid_ChangeLevelCount",
       "cpp_identifier": "ByteWorldGrid_ChangeLevelCount",
@@ -106040,6 +106726,20 @@
       }
     },
     {
+      "id": 31662,
+      "name": "FloorManager_InitUndersidePatternLayers",
+      "cpp_identifier": "FloorManager_InitUndersidePatternLayers",
+      "kind": "function",
+      "signature": "void FloorManager_InitUndersidePatternLayers(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UndersidePatternLayer & UndersidePatternRotationLayer",
+      "rvas": {
+        "retail_167": "0x00697F20",
+        "steam_167": "0x00699930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31665,
       "name": "FloorManager_ReadResources",
       "cpp_identifier": "FloorManager_ReadResources",
@@ -106357,6 +107057,20 @@
       "rvas": {
         "retail_167": "0x006A1F70",
         "steam_167": "0x006A3950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31816,
+      "name": "FloorRenderManager_Init",
+      "cpp_identifier": "FloorRenderManager_Init",
+      "kind": "function",
+      "signature": "void FloorRenderManager_Init(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] FloorRenderer & FloorTileRoomIDs",
+      "rvas": {
+        "retail_167": "0x006A2690",
+        "steam_167": "0x006A4070",
         "ea_169": null,
         "origin_169": null
       }
@@ -110053,6 +110767,20 @@
       "rvas": {
         "retail_167": "0x006F81A0",
         "steam_167": "0x006F9B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33071,
+      "name": "LotWaterRenderer_CreateBuffers",
+      "cpp_identifier": "LotWaterRenderer_CreateBuffers",
+      "kind": "function",
+      "signature": "uint32_t LotWaterRenderer_CreateBuffers(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LotWaterRenderer VertexBuffer & IndexBuffer",
+      "rvas": {
+        "retail_167": "0x006F87E0",
+        "steam_167": "0x006FA1A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -114734,6 +115462,20 @@
       }
     },
     {
+      "id": 35660,
+      "name": "Weather_Sky_CreateVertexFormats",
+      "cpp_identifier": "Weather_Sky_CreateVertexFormats",
+      "kind": "function",
+      "signature": "uint32_t Weather_Sky_CreateVertexFormats(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Misc/Weather/Sky VertexFormat & MoonVertexFormat",
+      "rvas": {
+        "retail_167": "0x00810020",
+        "steam_167": "0x00811640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35791,
       "name": "NameGuidMapsService_Dtor",
       "cpp_identifier": "NameGuidMapsService_Dtor",
@@ -115980,6 +116722,20 @@
       }
     },
     {
+      "id": 36584,
+      "name": "WallRenderManager_CreateGeometry",
+      "cpp_identifier": "WallRenderManager_CreateGeometry",
+      "kind": "function",
+      "signature": "void WallRenderManager_CreateGeometry(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] WallGeometry & CurvedWallGeometry",
+      "rvas": {
+        "retail_167": "0x0084D540",
+        "steam_167": "0x0084DB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36640,
       "name": "NestedMapChainsNext36_FreeNodes",
       "cpp_identifier": "NestedMapChainsNext36_FreeNodes",
@@ -116927,6 +117683,20 @@
       "rvas": {
         "retail_167": "0x00879A80",
         "steam_167": "0x00879BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37185,
+      "name": "WorldRenderManager_InitPreviewGeometry",
+      "cpp_identifier": "WorldRenderManager_InitPreviewGeometry",
+      "kind": "function",
+      "signature": "uint32_t WorldRenderManager_InitPreviewGeometry(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ObjectOutline & CurvedPoolPreview",
+      "rvas": {
+        "retail_167": "0x0087D3A0",
+        "steam_167": "0x0087D430",
         "ea_169": null,
         "origin_169": null
       }
@@ -119578,6 +120348,20 @@
       }
     },
     {
+      "id": 37952,
+      "name": "BlueprintHelper_RealizePartitions",
+      "cpp_identifier": "BlueprintHelper_RealizePartitions",
+      "kind": "function",
+      "signature": "void BlueprintHelper_RealizePartitions(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlueprintHelper/RealizePartitions undoables",
+      "rvas": {
+        "retail_167": "0x008A4280",
+        "steam_167": "0x008A4300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37954,
       "name": "UndoableFloorWall_Alloc",
       "cpp_identifier": "UndoableFloorWall_Alloc",
@@ -119587,6 +120371,20 @@
       "rvas": {
         "retail_167": "0x008A5280",
         "steam_167": "0x008A5300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37961,
+      "name": "BlueprintHelper_RealizeBlueprints",
+      "cpp_identifier": "BlueprintHelper_RealizeBlueprints",
+      "kind": "function",
+      "signature": "void BlueprintHelper_RealizeBlueprints(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlueprintHelper/RealizeBlueprints undoables",
+      "rvas": {
+        "retail_167": "0x008A6800",
+        "steam_167": "0x008A6880",
         "ea_169": null,
         "origin_169": null
       }
@@ -120147,6 +120945,20 @@
       "rvas": {
         "retail_167": "0x008DE570",
         "steam_167": "0x008DE680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38573,
+      "name": "UserToolFireplace_TryPlaceObject",
+      "cpp_identifier": "UserToolFireplace_TryPlaceObject",
+      "kind": "function",
+      "signature": "uint32_t UserToolFireplace_TryPlaceObject(void *param_1,uint32_t param_2,void *param_3,char param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UserToolFireplace TryPlaceObject (UndoableObject)",
+      "rvas": {
+        "retail_167": "0x008DFD00",
+        "steam_167": "0x008DFE10",
         "ea_169": null,
         "origin_169": null
       }
@@ -121916,6 +122728,20 @@
       }
     },
     {
+      "id": 39484,
+      "name": "UndoableObject_ApplyPresetXml",
+      "cpp_identifier": "UndoableObject_ApplyPresetXml",
+      "kind": "function",
+      "signature": "uint32_t * UndoableObject_ApplyPresetXml(int param_1,int *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UserTool/UndoableObject/PresetXml & World/DesignModeUtils helper",
+      "rvas": {
+        "retail_167": "0x009277A0",
+        "steam_167": "0x00927230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39486,
       "name": "ObjectUndoable_Construct",
       "cpp_identifier": "ObjectUndoable_Construct",
@@ -122168,6 +122994,20 @@
       }
     },
     {
+      "id": 39608,
+      "name": "Camera_SetProjectionModeAndCache",
+      "cpp_identifier": "Camera_SetProjectionModeAndCache",
+      "kind": "function",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Caches arg at this+0x50 and tail-jumps [this+0x7C] to Camera_SetProjectionMode",
+      "rvas": {
+        "retail_167": "0x0092C870",
+        "steam_167": "0x0092C5B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39625,
       "name": "UserToolWallPlacementHelper_DeletingDtor",
       "cpp_identifier": "UserToolWallPlacementHelper_DeletingDtor",
@@ -122317,6 +123157,20 @@
       "rvas": {
         "retail_167": "0x0093B8C0",
         "steam_167": "0x0093B660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39793,
+      "name": "UserToolWall_CreatePlacementHelper",
+      "cpp_identifier": "UserToolWall_CreatePlacementHelper",
+      "kind": "function",
+      "signature": "uint8_t UserToolWall_CreatePlacementHelper(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UserTool/Wall/WallPlacementHelper & UserToolUndoableWallDrag",
+      "rvas": {
+        "retail_167": "0x0093CAE0",
+        "steam_167": "0x0093C880",
         "ea_169": null,
         "origin_169": null
       }
@@ -144764,6 +145618,104 @@
       }
     },
     {
+      "id": 48890,
+      "name": "DirtySDK_CryptMD5_Init",
+      "cpp_identifier": "DirtySDK_CryptMD5_Init",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptMD5_Init(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] DirtySDK/SHA1-style hash init (0x67452301..0x10325476 at +0x48)",
+      "rvas": {
+        "retail_167": "0x00B78B40",
+        "steam_167": "0x00B781A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48905,
+      "name": "DirtySDK_CryptSha1_Init",
+      "cpp_identifier": "DirtySDK_CryptSha1_Init",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptSha1_Init(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] DirtySDK CryptSha1Init (0x67452301..0xc3d2e1f0)",
+      "rvas": {
+        "retail_167": "0x00B79510",
+        "steam_167": "0x00B78B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48906,
+      "name": "DirtySDK_CryptSha1_Update",
+      "cpp_identifier": "DirtySDK_CryptSha1_Update",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptSha1_Update(int *param_1,int param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] DirtySDK CryptSha1Update",
+      "rvas": {
+        "retail_167": "0x00B79550",
+        "steam_167": "0x00B78BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48907,
+      "name": "DirtySDK_CryptSha1_Final",
+      "cpp_identifier": "DirtySDK_CryptSha1_Final",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptSha1_Final(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] DirtySDK CryptSha1Final",
+      "rvas": {
+        "retail_167": "0x00B79600",
+        "steam_167": "0x00B78C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48919,
+      "name": "DirtySDK_CryptArc4_Reset",
+      "cpp_identifier": "DirtySDK_CryptArc4_Reset",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptArc4_Reset(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Zeroes 0x34-byte crypto context",
+      "rvas": {
+        "retail_167": "0x00B7A4D0",
+        "steam_167": "0x00B79B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48920,
+      "name": "DirtySDK_CryptHash_Update16",
+      "cpp_identifier": "DirtySDK_CryptHash_Update16",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptHash_Update16(uint32_t *param_1,char *param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] 16-byte block crypto update",
+      "rvas": {
+        "retail_167": "0x00B7A4F0",
+        "steam_167": "0x00B79B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48931,
+      "name": "DirtySDK_Base64_Decode",
+      "cpp_identifier": "DirtySDK_Base64_Decode",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_Base64_Decode(int param_1,int param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Base64 decoder using standard alphabet",
+      "rvas": {
+        "retail_167": "0x00B7AD30",
+        "steam_167": "0x00B7A390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48977,
       "name": "j_GetAdaptersInfo",
       "cpp_identifier": "j_GetAdaptersInfo",
@@ -144904,6 +145856,34 @@
       }
     },
     {
+      "id": 49013,
+      "name": "crt_alloca_probe_16",
+      "cpp_identifier": "crt_alloca_probe_16",
+      "kind": "function",
+      "signature": "void crt_alloca_probe_16(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _alloca_probe_16 (16-byte aligned stack probe)",
+      "rvas": {
+        "retail_167": "0x00B7F2B0",
+        "steam_167": "0x00B7E8D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49014,
+      "name": "crt_alloca_probe_8",
+      "cpp_identifier": "crt_alloca_probe_8",
+      "kind": "function",
+      "signature": "void crt_alloca_probe_8(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _alloca_probe_8 (8-byte aligned stack probe)",
+      "rvas": {
+        "retail_167": "0x00B7F2C6",
+        "steam_167": "0x00B7E8E6",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49015,
       "name": "crt_atexit_register",
       "cpp_identifier": "crt_atexit_register",
@@ -144913,6 +145893,76 @@
       "rvas": {
         "retail_167": "0x00B7F2DC",
         "steam_167": "0x00B7E8FC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49017,
+      "name": "crt_atexit",
+      "cpp_identifier": "crt_atexit",
+      "kind": "function",
+      "signature": "int crt_atexit(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT atexit wrapper",
+      "rvas": {
+        "retail_167": "0x00B7F381",
+        "steam_167": "0x00B7E9A1",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49018,
+      "name": "crt_alldiv",
+      "cpp_identifier": "crt_alldiv",
+      "kind": "function",
+      "signature": "uint64_t crt_alldiv(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _alldiv (signed 64-bit division)",
+      "rvas": {
+        "retail_167": "0x00B7F3A0",
+        "steam_167": "0x00B7E9C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49019,
+      "name": "crt_aulldiv",
+      "cpp_identifier": "crt_aulldiv",
+      "kind": "function",
+      "signature": "uint64_t crt_aulldiv(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _aulldiv (unsigned 64-bit division)",
+      "rvas": {
+        "retail_167": "0x00B7F480",
+        "steam_167": "0x00B7EAA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49020,
+      "name": "crt_allmul",
+      "cpp_identifier": "crt_allmul",
+      "kind": "function",
+      "signature": "int64_t crt_allmul(uint32_t param_1,int param_2,uint32_t param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _allmul (64-bit integer multiplication)",
+      "rvas": {
+        "retail_167": "0x00B7F520",
+        "steam_167": "0x00B7EB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49021,
+      "name": "crt_allrem",
+      "cpp_identifier": "crt_allrem",
+      "kind": "function",
+      "signature": "uint64_t crt_allrem(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _allrem (signed 64-bit remainder)",
+      "rvas": {
+        "retail_167": "0x00B7F560",
+        "steam_167": "0x00B7EB80",
         "ea_169": null,
         "origin_169": null
       }
@@ -144941,6 +145991,34 @@
       "rvas": {
         "retail_167": "0x00B7F656",
         "steam_167": "0x00B7EC76",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49024,
+      "name": "crt_aullrem",
+      "cpp_identifier": "crt_aullrem",
+      "kind": "function",
+      "signature": "uint64_t crt_aullrem(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _aullrem (unsigned 64-bit remainder)",
+      "rvas": {
+        "retail_167": "0x00B7F6D0",
+        "steam_167": "0x00B7ECF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49025,
+      "name": "crt_aulldvrm",
+      "cpp_identifier": "crt_aulldvrm",
+      "kind": "function",
+      "signature": "uint64_t crt_aulldvrm(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _aulldvrm (unsigned 64-bit div+rem)",
+      "rvas": {
+        "retail_167": "0x00B7F750",
+        "steam_167": "0x00B7ED70",
         "ea_169": null,
         "origin_169": null
       }
@@ -145039,6 +146117,20 @@
       "rvas": {
         "retail_167": "0x00B7F82C",
         "steam_167": "0x00B7EE4C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49033,
+      "name": "crt_chkstk",
+      "cpp_identifier": "crt_chkstk",
+      "kind": "function",
+      "signature": "void crt_chkstk(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _chkstk / _alloca_probe",
+      "rvas": {
+        "retail_167": "0x00B7F840",
+        "steam_167": "0x00B7EE60",
         "ea_169": null,
         "origin_169": null
       }
@@ -145198,6 +146290,34 @@
       }
     },
     {
+      "id": 49045,
+      "name": "crt_aullshr",
+      "cpp_identifier": "crt_aullshr",
+      "kind": "function",
+      "signature": "uint64_t crt_aullshr(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _aullshr (unsigned 64-bit logical right shift)",
+      "rvas": {
+        "retail_167": "0x00B7F8C0",
+        "steam_167": "0x00B7EEE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49046,
+      "name": "crt_alldvrm",
+      "cpp_identifier": "crt_alldvrm",
+      "kind": "function",
+      "signature": "uint64_t crt_alldvrm(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _alldvrm (signed 64-bit div+rem)",
+      "rvas": {
+        "retail_167": "0x00B7F8E0",
+        "steam_167": "0x00B7EF00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49047,
       "name": "j__CIfmod",
       "cpp_identifier": "j_CIfmod",
@@ -145207,6 +146327,20 @@
       "rvas": {
         "retail_167": "0x00B7F990",
         "steam_167": "0x00B7EFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49048,
+      "name": "crt_allshl",
+      "cpp_identifier": "crt_allshl",
+      "kind": "function",
+      "signature": "int64_t crt_allshl(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _allshl (64-bit left shift)",
+      "rvas": {
+        "retail_167": "0x00B7F9A0",
+        "steam_167": "0x00B7EFC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -145235,6 +146369,20 @@
       "rvas": {
         "retail_167": "0x00B7F9C6",
         "steam_167": "0x00B7EFE6",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49051,
+      "name": "crt_allshr",
+      "cpp_identifier": "crt_allshr",
+      "kind": "function",
+      "signature": "uint64_t crt_allshr(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _allshr (signed 64-bit arithmetic right shift)",
+      "rvas": {
+        "retail_167": "0x00B7F9D0",
+        "steam_167": "0x00B7EFF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -145534,6 +146682,20 @@
       }
     },
     {
+      "id": 49088,
+      "name": "crt_IsCppExceptionRecord",
+      "cpp_identifier": "crt_IsCppExceptionRecord",
+      "kind": "function",
+      "signature": "uint32_t crt_IsCppExceptionRecord(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT C++ EH record check (0xE06D7363, version 3)",
+      "rvas": {
+        "retail_167": "0x00B7FF90",
+        "steam_167": "0x00B7F5B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49090,
       "name": "j__amsg_exit",
       "cpp_identifier": "j_amsg_exit",
@@ -145562,6 +146724,34 @@
       }
     },
     {
+      "id": 49093,
+      "name": "crt_ValidateImageBase",
+      "cpp_identifier": "crt_ValidateImageBase",
+      "kind": "function",
+      "signature": "bool crt_ValidateImageBase(short *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _ValidateImageBase (MZ/PE32 0x10B magic check)",
+      "rvas": {
+        "retail_167": "0x00B80030",
+        "steam_167": "0x00B7F650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49094,
+      "name": "crt_FindPESection",
+      "cpp_identifier": "crt_FindPESection",
+      "kind": "function",
+      "signature": "int crt_FindPESection(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _FindPESection",
+      "rvas": {
+        "retail_167": "0x00B80060",
+        "steam_167": "0x00B7F680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49098,
       "name": "j__initterm",
       "cpp_identifier": "j_initterm",
@@ -145585,6 +146775,20 @@
       "rvas": {
         "retail_167": "0x00B80172",
         "steam_167": "0x00B7F792",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49100,
+      "name": "crt_setdefaultprecision",
+      "cpp_identifier": "crt_setdefaultprecision",
+      "kind": "function",
+      "signature": "void crt_setdefaultprecision(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC 8.0 CRT _setdefaultprecision (_controlfp_s 0x10000/0x30000)",
+      "rvas": {
+        "retail_167": "0x00B80178",
+        "steam_167": "0x00B7F798",
         "ea_169": null,
         "origin_169": null
       }
@@ -146416,6 +147620,20 @@
       }
     },
     {
+      "id": 49186,
+      "name": "StaticInit_XInputLoadLibrary",
+      "cpp_identifier": "StaticInit_XInputLoadLibrary",
+      "kind": "function",
+      "signature": "void StaticInit_XInputLoadLibrary(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CRT static initializer loading XInput library",
+      "rvas": {
+        "retail_167": "0x00B80780",
+        "steam_167": "0x00B7FDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49207,
       "name": "j_ElapsedClock_InitializeCalibrationScales",
       "cpp_identifier": "j_ElapsedClock_InitializeCalibrationScales",
@@ -146551,6 +147769,118 @@
       "rvas": {
         "retail_167": "0x00B90890",
         "steam_167": "0x00B8FEB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50736,
+      "name": "StaticTerm_FreeGlobal_01148e1c",
+      "cpp_identifier": "StaticTerm_FreeGlobal_01148e1c",
+      "kind": "function",
+      "signature": "void StaticTerm_FreeGlobal_01148e1c(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit freer for global 0x01148e1c",
+      "rvas": {
+        "retail_167": "0x00B91500",
+        "steam_167": "0x00B90B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50737,
+      "name": "StaticTerm_FreeGlobal_01148e2c",
+      "cpp_identifier": "StaticTerm_FreeGlobal_01148e2c",
+      "kind": "function",
+      "signature": "void StaticTerm_FreeGlobal_01148e2c(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit freer for global 0x01148e2c",
+      "rvas": {
+        "retail_167": "0x00B91520",
+        "steam_167": "0x00B90B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50738,
+      "name": "StaticTerm_FreeGlobal_01148e3c",
+      "cpp_identifier": "StaticTerm_FreeGlobal_01148e3c",
+      "kind": "function",
+      "signature": "void StaticTerm_FreeGlobal_01148e3c(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit freer for global 0x01148e3c",
+      "rvas": {
+        "retail_167": "0x00B91540",
+        "steam_167": "0x00B90B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50754,
+      "name": "StaticTerm_HashChainsNext12_0114da10",
+      "cpp_identifier": "StaticTerm_HashChainsNext12_0114da10",
+      "kind": "function",
+      "signature": "void StaticTerm_HashChainsNext12_0114da10(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit teardown calling HashChainsNext12_FreeNodes",
+      "rvas": {
+        "retail_167": "0x00B91780",
+        "steam_167": "0x00B90DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50767,
+      "name": "GlobalDualModeLock_Destruct",
+      "cpp_identifier": "GlobalDualModeLock_Destruct",
+      "kind": "function",
+      "signature": "void GlobalDualModeLock_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tail-jump static dtor forwarding global DualModeLock to DualModeLock_Destruct",
+      "rvas": {
+        "retail_167": "0x00B918E0",
+        "steam_167": "0x00B90F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50885,
+      "name": "StaticTerm_MapChainsNext8_01158de0",
+      "cpp_identifier": "StaticTerm_MapChainsNext8_01158de0",
+      "kind": "function",
+      "signature": "void StaticTerm_MapChainsNext8_01158de0(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit teardown calling MapChainsNext8_FreeNodes",
+      "rvas": {
+        "retail_167": "0x00B92600",
+        "steam_167": "0x00B91C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50892,
+      "name": "StaticTerm_MapChainsNext8_01158eb4",
+      "cpp_identifier": "StaticTerm_MapChainsNext8_01158eb4",
+      "kind": "function",
+      "signature": "void StaticTerm_MapChainsNext8_01158eb4(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit teardown calling MapChainsNext8_FreeNodes",
+      "rvas": {
+        "retail_167": "0x00B92710",
+        "steam_167": "0x00B91D30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50912,
+      "name": "StaticTerm_HashChainsNext4_011d1334",
+      "cpp_identifier": "StaticTerm_HashChainsNext4_011d1334",
+      "kind": "function",
+      "signature": "void StaticTerm_HashChainsNext4_011d1334(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit teardown calling HashChainsNext4_FreeNodes",
+      "rvas": {
+        "retail_167": "0x00B92AC0",
+        "steam_167": "0x00B920E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -154167,6 +155497,34 @@
       "rvas": {
         "retail_167": "0x00C42650",
         "steam_167": "0x00C41638",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51779,
+      "name": "vt_ResourceMan_DDF",
+      "cpp_identifier": "vt_ResourceMan_DDF",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for ResourceMan DDF",
+      "rvas": {
+        "retail_167": "0x00BB3430",
+        "steam_167": "0x00BB2420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51780,
+      "name": "vt_UTFFoundation_EAIniFile",
+      "cpp_identifier": "vt_UTFFoundation_EAIniFile",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for UTFFoundation EAIniFile",
+      "rvas": {
+        "retail_167": "0x00BBA260",
+        "steam_167": "0x00BB9220",
         "ea_169": null,
         "origin_169": null
       }
