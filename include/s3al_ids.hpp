@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 14u;
+inline constexpr uint32_t kDatabaseRevision = 15u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16343,10 +16343,40 @@ inline constexpr uint32_t jpeg_default_colorspace = 3847u;
 // RVAs: retail_167=0x0001F250, steam_167=0x0001F270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_set_defaults = 3848u;
 
+// [function] jpeg_CreateDecompress | void __cdecl jpeg_CreateDecompress(void *cinfo, int version, uint32_t structsize)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: verifies version 61 (0x3d) and initializes decompress struct
+// RVAs: retail_167=0x00020F90, steam_167=0x00020FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_CreateDecompress = 3878u;
+
 // [function] jpeg_destroy | void __cdecl jpeg_destroy(void *cinfo)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: invokes cinfo->mem->self_destruct and clears state
 // RVAs: retail_167=0x00021080, steam_167=0x000210A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_destroy = 3879u;
+
+// [function] jpeg_save_markers | void __cdecl jpeg_save_markers(void *cinfo, int marker_code, uint32_t length_limit)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: registers APPn/COM (0xFE) markers to save
+// RVAs: retail_167=0x00021090, steam_167=0x000210B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_save_markers = 3880u;
+
+// [function] jpeg_finish_decompress | int __cdecl jpeg_finish_decompress(void *cinfo)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: completes decompression pass (DSTATE_SCANNING/RAW_OK)
+// RVAs: retail_167=0x00021390, steam_167=0x000213B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_finish_decompress = 3883u;
+
+// [function] jpeg_read_header | int __cdecl jpeg_read_header(void *cinfo, int require_image)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: reads JPEG header tables (DSTATE_START/INHEADER)
+// RVAs: retail_167=0x00021460, steam_167=0x00021480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_read_header = 3884u;
+
+// [function] jpeg_read_scanlines | uint32_t __cdecl jpeg_read_scanlines(void *cinfo, uint8_t **scanlines, uint32_t max_lines)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: decompresses scanlines (DSTATE_SCANNING)
+// RVAs: retail_167=0x000215C0, steam_167=0x000215E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_read_scanlines = 3886u;
+
+// [function] jpeg_start_decompress | int __cdecl jpeg_start_decompress(void *cinfo)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: starts decompression output pass (DSTATE_READY)
+// RVAs: retail_167=0x00021660, steam_167=0x00021680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_decompress = 3887u;
 
 // [function] jpeg_output_message | void __cdecl jpeg_output_message(void *cinfo)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: default output_message callback
@@ -16377,6 +16407,31 @@ inline constexpr uint32_t jpeg_std_error = 3993u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: initializes JPEG pool/virtual array memory manager ('JPEGMEM')
 // RVAs: retail_167=0x0002D4A0, steam_167=0x0002D4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_memory_mgr = 4024u;
+
+// [function] EAGimex_JpegDecode | uint32_t * EAGimex_JpegDecode(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG decoder calling jpeg_std_error/jpeg_CreateDecompress
+// RVAs: retail_167=0x0002DAD0, steam_167=0x0002DAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegDecode = 4031u;
+
+// [function] EAGimex_JpegDecodeInfo | uint32_t EAGimex_JpegDecodeInfo(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG header/decode helper calling jpeg_std_error/jpeg_CreateDecompress
+// RVAs: retail_167=0x0002DD80, steam_167=0x0002DDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegDecodeInfo = 4032u;
+
+// [function] EAGimex_JpegEncode | uint32_t EAGimex_JpegEncode(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG encoder calling jpeg_std_error/jpeg_CreateCompress
+// RVAs: retail_167=0x0002E110, steam_167=0x0002E130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegEncode = 4035u;
+
+// [function] EAGimex_JpegEncodeEx | uint32_t EAGimex_JpegEncodeEx(int param_1,int param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG encoder (extended) calling jpeg_std_error/jpeg_CreateCompress
+// RVAs: retail_167=0x0002E130, steam_167=0x0002E150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegEncodeEx = 4036u;
+
+// [function] zlib_adler32 | uint32_t __cdecl zlib_adler32(uint32_t adler, const uint8_t *buf, uint32_t len)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: Adler-32 rolling checksum (BASE = 65521 / 0xFFF1)
+// RVAs: retail_167=0x000303E0, steam_167=0x00030400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_adler32 = 4079u;
 
 // [function] zlib_inflate_blocks | void zlib_inflate_blocks(uint32_t *param_1,int *param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -41978,6 +42033,11 @@ inline constexpr uint32_t AudioDsp_SndPlayer1_Init = 46962u;
 // RVAs: retail_167=0x001422A0, steam_167=0x00B1D820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HeightMap_GetSamplePayload = 47336u;
 
+// [function] AudioEncoder_Pcm_EncodeSamples | void AudioEncoder_Pcm_EncodeSamples(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] AudioEncoder_Pcm: checks sampling parameters
+// RVAs: retail_167=0x00B22060, steam_167=0x00B20C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_Pcm_EncodeSamples = 47405u;
+
 // [function] rad_start_session
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B48EB0, steam_167=0x00B48560, ea_169=unmapped, origin_169=unmapped
@@ -42278,6 +42338,21 @@ inline constexpr uint32_t lua_setallocf = 47936u;
 // RVAs: retail_167=0x00B4B870, steam_167=0x00B4AF20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t script_download = 47939u;
 
+// [function] RAD_ComputeDigest | void RAD_ComputeDigest(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: salted MD5/digest formatter ('%02x')
+// RVAs: retail_167=0x00B4B9F0, steam_167=0x00B4B0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ComputeDigest = 47941u;
+
+// [function] RAD_ParseMessageHeader | uint32_t RAD_ParseMessageHeader(int param_1,uint32_t *param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: parses 'timestamp'/'content_length'/'is_debug'/'expiration' header
+// RVAs: retail_167=0x00B4BA80, steam_167=0x00B4B130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ParseMessageHeader = 47942u;
+
+// [function] RAD_ToSession | uint32_t RAD_ToSession(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: unwraps 'RADSESSION*' userdata
+// RVAs: retail_167=0x00B4C1E0, steam_167=0x00B4B890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ToSession = 47946u;
+
 // [function] luaL_where | void __cdecl luaL_where(void *L, int lvl)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4C350, steam_167=0x00B4BA00, ea_169=unmapped, origin_169=unmapped
@@ -42417,6 +42492,11 @@ inline constexpr uint32_t luaL_checkoption = 47982u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: forwards to luaL_openlib(L, libname, l, 0)
 // RVAs: retail_167=0x00B4D290, steam_167=0x00B4C940, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaL_register = 47983u;
+
+// [function] RAD_ParseHttpUrl | uint32_t RAD_ParseHttpUrl(uint32_t param_1,int *param_2,uint32_t *param_3,uint32_t *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: parses 'http://' URL prefix
+// RVAs: retail_167=0x00B4D2B0, steam_167=0x00B4C960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ParseHttpUrl = 47984u;
 
 // [function] read_debug_error | void read_debug_error(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -43452,6 +43532,41 @@ inline constexpr uint32_t luaU_header = 48458u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: verifies precompiled header ('bad header')
 // RVAs: retail_167=0x00B61920, steam_167=0x00B60FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaU_LoadHeader = 48459u;
+
+// [function] LuaXML_WriteComment | void LuaXML_WriteComment(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits indented '<!--%s-->' comment
+// RVAs: retail_167=0x00B61FA0, steam_167=0x00B61680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_WriteComment = 48478u;
+
+// [function] LuaXML_WriteOpenTag | void LuaXML_WriteOpenTag(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits indented '<%s>' tag
+// RVAs: retail_167=0x00B62050, steam_167=0x00B616D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_WriteOpenTag = 48479u;
+
+// [function] LuaXML_WriteEscapedChar | void LuaXML_WriteEscapedChar(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: escapes control char as '&#x%02X;'
+// RVAs: retail_167=0x00B62260, steam_167=0x00B618B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_WriteEscapedChar = 48486u;
+
+// [function] LuaXML_WriteElement | void LuaXML_WriteElement(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<%s ... />' or '</%s>'
+// RVAs: retail_167=0x00B625F0, steam_167=0x00B61C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_WriteElement = 48492u;
+
+// [function] LuaXML_WriteAttribute | void LuaXML_WriteAttribute(int param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: formats %s='%s' or %s="%s"
+// RVAs: retail_167=0x00B62940, steam_167=0x00B61F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_WriteAttribute = 48497u;
+
+// [function] LuaXML_WriteDeclaration | void LuaXML_WriteDeclaration(int param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<?xml version="%s" encoding="%s" ...?>'
+// RVAs: retail_167=0x00B62B80, steam_167=0x00B621D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_WriteDeclaration = 48500u;
+
+// [function] LuaXML_ParseDeclaration | char * LuaXML_ParseDeclaration(uint32_t param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML parser: parses '<?xml version encoding standalone' header
+// RVAs: retail_167=0x00B64EF0, steam_167=0x00B64550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_ParseDeclaration = 48543u;
 
 // [function] LuaSocket_open_select | int __cdecl LuaSocket_open_select(void *L)
 // [verified: script binding table] Lua registration 'select' in LuaSocket_open table (0x00D3F5F0)

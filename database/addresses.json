@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 14,
+  "db_revision": 15,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -45742,6 +45742,20 @@
       }
     },
     {
+      "id": 3878,
+      "name": "jpeg_CreateDecompress",
+      "cpp_identifier": "jpeg_CreateDecompress",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_CreateDecompress(void *cinfo, int version, uint32_t structsize)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: verifies version 61 (0x3d) and initializes decompress struct",
+      "rvas": {
+        "retail_167": "0x00020F90",
+        "steam_167": "0x00020FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3879,
       "name": "jpeg_destroy",
       "cpp_identifier": "jpeg_destroy",
@@ -45751,6 +45765,76 @@
       "rvas": {
         "retail_167": "0x00021080",
         "steam_167": "0x000210A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3880,
+      "name": "jpeg_save_markers",
+      "cpp_identifier": "jpeg_save_markers",
+      "kind": "function",
+      "signature": "void __cdecl jpeg_save_markers(void *cinfo, int marker_code, uint32_t length_limit)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: registers APPn/COM (0xFE) markers to save",
+      "rvas": {
+        "retail_167": "0x00021090",
+        "steam_167": "0x000210B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3883,
+      "name": "jpeg_finish_decompress",
+      "cpp_identifier": "jpeg_finish_decompress",
+      "kind": "function",
+      "signature": "int __cdecl jpeg_finish_decompress(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: completes decompression pass (DSTATE_SCANNING/RAW_OK)",
+      "rvas": {
+        "retail_167": "0x00021390",
+        "steam_167": "0x000213B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3884,
+      "name": "jpeg_read_header",
+      "cpp_identifier": "jpeg_read_header",
+      "kind": "function",
+      "signature": "int __cdecl jpeg_read_header(void *cinfo, int require_image)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: reads JPEG header tables (DSTATE_START/INHEADER)",
+      "rvas": {
+        "retail_167": "0x00021460",
+        "steam_167": "0x00021480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3886,
+      "name": "jpeg_read_scanlines",
+      "cpp_identifier": "jpeg_read_scanlines",
+      "kind": "function",
+      "signature": "uint32_t __cdecl jpeg_read_scanlines(void *cinfo, uint8_t **scanlines, uint32_t max_lines)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: decompresses scanlines (DSTATE_SCANNING)",
+      "rvas": {
+        "retail_167": "0x000215C0",
+        "steam_167": "0x000215E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3887,
+      "name": "jpeg_start_decompress",
+      "cpp_identifier": "jpeg_start_decompress",
+      "kind": "function",
+      "signature": "int __cdecl jpeg_start_decompress(void *cinfo)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: starts decompression output pass (DSTATE_READY)",
+      "rvas": {
+        "retail_167": "0x00021660",
+        "steam_167": "0x00021680",
         "ea_169": null,
         "origin_169": null
       }
@@ -45835,6 +45919,76 @@
       "rvas": {
         "retail_167": "0x0002D4A0",
         "steam_167": "0x0002D4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4031,
+      "name": "EAGimex_JpegDecode",
+      "cpp_identifier": "EAGimex_JpegDecode",
+      "kind": "function",
+      "signature": "uint32_t * EAGimex_JpegDecode(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG decoder calling jpeg_std_error/jpeg_CreateDecompress",
+      "rvas": {
+        "retail_167": "0x0002DAD0",
+        "steam_167": "0x0002DAF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4032,
+      "name": "EAGimex_JpegDecodeInfo",
+      "cpp_identifier": "EAGimex_JpegDecodeInfo",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_JpegDecodeInfo(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG header/decode helper calling jpeg_std_error/jpeg_CreateDecompress",
+      "rvas": {
+        "retail_167": "0x0002DD80",
+        "steam_167": "0x0002DDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4035,
+      "name": "EAGimex_JpegEncode",
+      "cpp_identifier": "EAGimex_JpegEncode",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_JpegEncode(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG encoder calling jpeg_std_error/jpeg_CreateCompress",
+      "rvas": {
+        "retail_167": "0x0002E110",
+        "steam_167": "0x0002E130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4036,
+      "name": "EAGimex_JpegEncodeEx",
+      "cpp_identifier": "EAGimex_JpegEncodeEx",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_JpegEncodeEx(int param_1,int param_2,int param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG encoder (extended) calling jpeg_std_error/jpeg_CreateCompress",
+      "rvas": {
+        "retail_167": "0x0002E130",
+        "steam_167": "0x0002E150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4079,
+      "name": "zlib_adler32",
+      "cpp_identifier": "zlib_adler32",
+      "kind": "function",
+      "signature": "uint32_t __cdecl zlib_adler32(uint32_t adler, const uint8_t *buf, uint32_t len)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: Adler-32 rolling checksum (BASE = 65521 / 0xFFF1)",
+      "rvas": {
+        "retail_167": "0x000303E0",
+        "steam_167": "0x00030400",
         "ea_169": null,
         "origin_169": null
       }
@@ -117520,6 +117674,20 @@
       }
     },
     {
+      "id": 47405,
+      "name": "AudioEncoder_Pcm_EncodeSamples",
+      "cpp_identifier": "AudioEncoder_Pcm_EncodeSamples",
+      "kind": "function",
+      "signature": "void AudioEncoder_Pcm_EncodeSamples(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] AudioEncoder_Pcm: checks sampling parameters",
+      "rvas": {
+        "retail_167": "0x00B22060",
+        "steam_167": "0x00B20C80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47851,
       "name": "rad_start_session",
       "cpp_identifier": "rad_start_session",
@@ -118360,6 +118528,48 @@
       }
     },
     {
+      "id": 47941,
+      "name": "RAD_ComputeDigest",
+      "cpp_identifier": "RAD_ComputeDigest",
+      "kind": "function",
+      "signature": "void RAD_ComputeDigest(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: salted MD5/digest formatter ('%02x')",
+      "rvas": {
+        "retail_167": "0x00B4B9F0",
+        "steam_167": "0x00B4B0A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47942,
+      "name": "RAD_ParseMessageHeader",
+      "cpp_identifier": "RAD_ParseMessageHeader",
+      "kind": "function",
+      "signature": "uint32_t RAD_ParseMessageHeader(int param_1,uint32_t *param_2,int *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: parses 'timestamp'/'content_length'/'is_debug'/'expiration' header",
+      "rvas": {
+        "retail_167": "0x00B4BA80",
+        "steam_167": "0x00B4B130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47946,
+      "name": "RAD_ToSession",
+      "cpp_identifier": "RAD_ToSession",
+      "kind": "function",
+      "signature": "uint32_t RAD_ToSession(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: unwraps 'RADSESSION*' userdata",
+      "rvas": {
+        "retail_167": "0x00B4C1E0",
+        "steam_167": "0x00B4B890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47948,
       "name": "luaL_where",
       "cpp_identifier": "luaL_where",
@@ -118747,6 +118957,20 @@
       "rvas": {
         "retail_167": "0x00B4D290",
         "steam_167": "0x00B4C940",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47984,
+      "name": "RAD_ParseHttpUrl",
+      "cpp_identifier": "RAD_ParseHttpUrl",
+      "kind": "function",
+      "signature": "uint32_t RAD_ParseHttpUrl(uint32_t param_1,int *param_2,uint32_t *param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: parses 'http://' URL prefix",
+      "rvas": {
+        "retail_167": "0x00B4D2B0",
+        "steam_167": "0x00B4C960",
         "ea_169": null,
         "origin_169": null
       }
@@ -121645,6 +121869,104 @@
       "rvas": {
         "retail_167": "0x00B61920",
         "steam_167": "0x00B60FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48478,
+      "name": "LuaXML_WriteComment",
+      "cpp_identifier": "LuaXML_WriteComment",
+      "kind": "function",
+      "signature": "void LuaXML_WriteComment(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits indented '<!--%s-->' comment",
+      "rvas": {
+        "retail_167": "0x00B61FA0",
+        "steam_167": "0x00B61680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48479,
+      "name": "LuaXML_WriteOpenTag",
+      "cpp_identifier": "LuaXML_WriteOpenTag",
+      "kind": "function",
+      "signature": "void LuaXML_WriteOpenTag(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits indented '<%s>' tag",
+      "rvas": {
+        "retail_167": "0x00B62050",
+        "steam_167": "0x00B616D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48486,
+      "name": "LuaXML_WriteEscapedChar",
+      "cpp_identifier": "LuaXML_WriteEscapedChar",
+      "kind": "function",
+      "signature": "void LuaXML_WriteEscapedChar(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: escapes control char as '&#x%02X;'",
+      "rvas": {
+        "retail_167": "0x00B62260",
+        "steam_167": "0x00B618B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48492,
+      "name": "LuaXML_WriteElement",
+      "cpp_identifier": "LuaXML_WriteElement",
+      "kind": "function",
+      "signature": "void LuaXML_WriteElement(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<%s ... />' or '</%s>'",
+      "rvas": {
+        "retail_167": "0x00B625F0",
+        "steam_167": "0x00B61C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48497,
+      "name": "LuaXML_WriteAttribute",
+      "cpp_identifier": "LuaXML_WriteAttribute",
+      "kind": "function",
+      "signature": "void LuaXML_WriteAttribute(int param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: formats %s='%s' or %s=\"%s\"",
+      "rvas": {
+        "retail_167": "0x00B62940",
+        "steam_167": "0x00B61F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48500,
+      "name": "LuaXML_WriteDeclaration",
+      "cpp_identifier": "LuaXML_WriteDeclaration",
+      "kind": "function",
+      "signature": "void LuaXML_WriteDeclaration(int param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<?xml version=\"%s\" encoding=\"%s\" ...?>'",
+      "rvas": {
+        "retail_167": "0x00B62B80",
+        "steam_167": "0x00B621D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48543,
+      "name": "LuaXML_ParseDeclaration",
+      "cpp_identifier": "LuaXML_ParseDeclaration",
+      "kind": "function",
+      "signature": "char * LuaXML_ParseDeclaration(uint32_t param_1,int param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML parser: parses '<?xml version encoding standalone' header",
+      "rvas": {
+        "retail_167": "0x00B64EF0",
+        "steam_167": "0x00B64550",
         "ea_169": null,
         "origin_169": null
       }
