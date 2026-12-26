@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 36,
+  "db_revision": 37,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -44594,6 +44594,20 @@
       }
     },
     {
+      "id": 3355,
+      "name": "ArgScript_BlockCommandBase_DeletingDtor",
+      "cpp_identifier": "ArgScript_BlockCommandBase_DeletingDtor",
+      "kind": "function",
+      "signature": "void ArgScript_BlockCommandBase_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_ArgScript_BlockCommandBase.",
+      "rvas": {
+        "retail_167": "0x00006670",
+        "steam_167": "0x000066D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3378,
       "name": "ArgScriptParser_AddFunction",
       "cpp_identifier": "ArgScriptParser_AddFunction",
@@ -45667,6 +45681,20 @@
       "rvas": {
         "retail_167": "0x000113D0",
         "steam_167": "0x000114A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3662,
+      "name": "Canvas_Destruct",
+      "cpp_identifier": "Canvas_Destruct",
+      "kind": "function",
+      "signature": "void Canvas_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_Canvas.",
+      "rvas": {
+        "retail_167": "0x00011490",
+        "steam_167": "0x00011560",
         "ea_169": null,
         "origin_169": null
       }
@@ -49564,6 +49592,34 @@
       }
     },
     {
+      "id": 4603,
+      "name": "EAText_Font_Construct",
+      "cpp_identifier": "EAText_Font_Construct",
+      "kind": "function",
+      "signature": "void EAText_Font_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_EAText_Font.",
+      "rvas": {
+        "retail_167": "0x00055520",
+        "steam_167": "0x000553A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4604,
+      "name": "EAText_Font_DeletingDtor",
+      "cpp_identifier": "EAText_Font_DeletingDtor",
+      "kind": "function",
+      "signature": "void EAText_Font_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_EAText_Font.",
+      "rvas": {
+        "retail_167": "0x00055530",
+        "steam_167": "0x000553B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4611,
       "name": "EAText_LoadFontFile",
       "cpp_identifier": "EAText_LoadFontFile",
@@ -50110,6 +50166,20 @@
       }
     },
     {
+      "id": 5809,
+      "name": "PackedFileProvider_Destruct",
+      "cpp_identifier": "PackedFileProvider_Destruct",
+      "kind": "function",
+      "signature": "void PackedFileProvider_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_PackedFileProvider.",
+      "rvas": {
+        "retail_167": "0x000A8760",
+        "steam_167": "0x000A8440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5812,
       "name": "PackedFile_RemoveIndexedRecord",
       "cpp_identifier": "PackedFile_RemoveIndexedRecord",
@@ -50642,6 +50712,20 @@
       }
     },
     {
+      "id": 6521,
+      "name": "EACallStack_EntryCache_Construct",
+      "cpp_identifier": "EACallStack_EntryCache_Construct",
+      "kind": "function",
+      "signature": "void EACallStack_EntryCache_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_EACallStack_EntryCache (0x00BB6CC4).",
+      "rvas": {
+        "retail_167": "0x000CEAC0",
+        "steam_167": "0x000CE930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6532,
       "name": "EACallstack_FindSymbolFile",
       "cpp_identifier": "EACallstack_FindSymbolFile",
@@ -50698,6 +50782,20 @@
       }
     },
     {
+      "id": 6662,
+      "name": "EAProfiler_ProfileHelperTable_Destruct",
+      "cpp_identifier": "EAProfiler_ProfileHelperTable_Destruct",
+      "kind": "function",
+      "signature": "void EAProfiler_ProfileHelperTable_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_EAProfiler_ProfileHelperTable (0x00BB76E4).",
+      "rvas": {
+        "retail_167": "0x000D5510",
+        "steam_167": "0x000D5380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6663,
       "name": "EAStdC_OSGlobal_Create",
       "cpp_identifier": "EAStdC_OSGlobal_Create",
@@ -50707,6 +50805,20 @@
       "rvas": {
         "retail_167": "0x000D55D0",
         "steam_167": "0x000D5440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6665,
+      "name": "EAProfiler_ProfileHelperTable_Construct",
+      "cpp_identifier": "EAProfiler_ProfileHelperTable_Construct",
+      "kind": "function",
+      "signature": "void EAProfiler_ProfileHelperTable_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_EAProfiler_ProfileHelperTable (0x00BB76E4).",
+      "rvas": {
+        "retail_167": "0x000D56B0",
+        "steam_167": "0x000D54C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -51706,6 +51818,20 @@
       }
     },
     {
+      "id": 7349,
+      "name": "UTFFoundation_EAIniFile_DeletingDtor",
+      "cpp_identifier": "UTFFoundation_EAIniFile_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFFoundation_EAIniFile_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UTFFoundation_EAIniFile.",
+      "rvas": {
+        "retail_167": "0x000F1ED0",
+        "steam_167": "0x000F1A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7357,
       "name": "EAIO_OpenUrlInShell",
       "cpp_identifier": "EAIO_OpenUrlInShell",
@@ -52485,6 +52611,20 @@
       "rvas": {
         "retail_167": "0x00109DA0",
         "steam_167": "0x001099C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7859,
+      "name": "UTFWinRC_Destruct",
+      "cpp_identifier": "UTFWinRC_Destruct",
+      "kind": "function",
+      "signature": "void UTFWinRC_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UTFWinRC.",
+      "rvas": {
+        "retail_167": "0x00109E10",
+        "steam_167": "0x00109A30",
         "ea_169": null,
         "origin_169": null
       }
@@ -53540,6 +53680,20 @@
       }
     },
     {
+      "id": 8319,
+      "name": "WinComboBox_Destruct",
+      "cpp_identifier": "WinComboBox_Destruct",
+      "kind": "function",
+      "signature": "void WinComboBox_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_WinComboBox.",
+      "rvas": {
+        "retail_167": "0x0011D260",
+        "steam_167": "0x0011CDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8320,
       "name": "WinComboBox_CreateModalList",
       "cpp_identifier": "WinComboBox_CreateModalList",
@@ -53605,6 +53759,20 @@
       "rvas": {
         "retail_167": "0x0011E450",
         "steam_167": "0x0011DF40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8349,
+      "name": "ConsoleWindow_Destruct",
+      "cpp_identifier": "ConsoleWindow_Destruct",
+      "kind": "function",
+      "signature": "void ConsoleWindow_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_ConsoleWindow.",
+      "rvas": {
+        "retail_167": "0x0011EDA0",
+        "steam_167": "0x0011E920",
         "ea_169": null,
         "origin_169": null
       }
@@ -53890,6 +54058,20 @@
       }
     },
     {
+      "id": 8450,
+      "name": "FadeEffect_DeletingDtor",
+      "cpp_identifier": "FadeEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void FadeEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_FadeEffect.",
+      "rvas": {
+        "retail_167": "0x00122B80",
+        "steam_167": "0x00122650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8455,
       "name": "FrameDrawable_SelectStateRow",
       "cpp_identifier": "FrameDrawable_SelectStateRow",
@@ -53955,6 +54137,20 @@
       "rvas": {
         "retail_167": "0x00123900",
         "steam_167": "0x00123410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8479,
+      "name": "GlideEffect_DeletingDtor",
+      "cpp_identifier": "GlideEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void GlideEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_GlideEffect.",
+      "rvas": {
+        "retail_167": "0x00123B10",
+        "steam_167": "0x001235D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -54142,6 +54338,20 @@
       }
     },
     {
+      "id": 8707,
+      "name": "UiGrid_Destruct",
+      "cpp_identifier": "UiGrid_Destruct",
+      "kind": "function",
+      "signature": "void UiGrid_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UiGrid.",
+      "rvas": {
+        "retail_167": "0x0012BC90",
+        "steam_167": "0x0012B890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8728,
       "name": "WinGrid_Create",
       "cpp_identifier": "WinGrid_Create",
@@ -54198,6 +54408,20 @@
       }
     },
     {
+      "id": 8768,
+      "name": "ImageDrawable_DeletingDtor",
+      "cpp_identifier": "ImageDrawable_DeletingDtor",
+      "kind": "function",
+      "signature": "void ImageDrawable_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_ImageDrawable.",
+      "rvas": {
+        "retail_167": "0x001322D0",
+        "steam_167": "0x00131EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8769,
       "name": "ImageDrawable_Create",
       "cpp_identifier": "ImageDrawable_Create",
@@ -54207,6 +54431,20 @@
       "rvas": {
         "retail_167": "0x00132330",
         "steam_167": "0x00131F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8788,
+      "name": "ImageCursorProvider_Destruct",
+      "cpp_identifier": "ImageCursorProvider_Destruct",
+      "kind": "function",
+      "signature": "void ImageCursorProvider_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_ImageCursorProvider.",
+      "rvas": {
+        "retail_167": "0x00132A70",
+        "steam_167": "0x00132630",
         "ea_169": null,
         "origin_169": null
       }
@@ -54235,6 +54473,20 @@
       "rvas": {
         "retail_167": "0x00132D00",
         "steam_167": "0x001328C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8811,
+      "name": "InflateEffect_DeletingDtor",
+      "cpp_identifier": "InflateEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void InflateEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_InflateEffect.",
+      "rvas": {
+        "retail_167": "0x00132EF0",
+        "steam_167": "0x00132AC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -54408,6 +54660,20 @@
       }
     },
     {
+      "id": 8875,
+      "name": "UIEAUTFWinControlsWinMessageBox_Destruct",
+      "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_Destruct",
+      "kind": "function",
+      "signature": "void UIEAUTFWinControlsWinMessageBox_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UIEAUTFWinControlsWinMessageBox.",
+      "rvas": {
+        "retail_167": "0x00134620",
+        "steam_167": "0x00134240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8887,
       "name": "UIEAUTFWinControlsWinMessageBox_Construct",
       "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_Construct",
@@ -54445,6 +54711,20 @@
       "rvas": {
         "retail_167": "0x00134950",
         "steam_167": "0x00134590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8905,
+      "name": "ModulateEffect_DeletingDtor",
+      "cpp_identifier": "ModulateEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void ModulateEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_ModulateEffect.",
+      "rvas": {
+        "retail_167": "0x00134C90",
+        "steam_167": "0x00134840",
         "ea_169": null,
         "origin_169": null
       }
@@ -54571,6 +54851,20 @@
       "rvas": {
         "retail_167": "0x00135A00",
         "steam_167": "0x00135660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8979,
+      "name": "EAUTFWinControlsRotateEffect_DeletingDtor",
+      "cpp_identifier": "EAUTFWinControlsRotateEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void EAUTFWinControlsRotateEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_EAUTFWinControlsRotateEffect.",
+      "rvas": {
+        "retail_167": "0x00135C40",
+        "steam_167": "0x00135920",
         "ea_169": null,
         "origin_169": null
       }
@@ -55430,6 +55724,20 @@
       }
     },
     {
+      "id": 9171,
+      "name": "StaticRotate_DeletingDtor",
+      "cpp_identifier": "StaticRotate_DeletingDtor",
+      "kind": "function",
+      "signature": "void StaticRotate_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_StaticRotate.",
+      "rvas": {
+        "retail_167": "0x0013DA50",
+        "steam_167": "0x0013D7B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9172,
       "name": "StaticRotate_Create",
       "cpp_identifier": "StaticRotate_Create",
@@ -55822,6 +56130,20 @@
       }
     },
     {
+      "id": 9338,
+      "name": "UiTextEdit_Destruct",
+      "cpp_identifier": "UiTextEdit_Destruct",
+      "kind": "function",
+      "signature": "void UiTextEdit_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UiTextEdit.",
+      "rvas": {
+        "retail_167": "0x00142740",
+        "steam_167": "0x00142430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9339,
       "name": "UiTextEdit_ReplaceRange",
       "cpp_identifier": "UiTextEdit_ReplaceRange",
@@ -55976,6 +56298,20 @@
       }
     },
     {
+      "id": 9449,
+      "name": "WinTreeView_Destruct",
+      "cpp_identifier": "WinTreeView_Destruct",
+      "kind": "function",
+      "signature": "void WinTreeView_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_WinTreeView.",
+      "rvas": {
+        "retail_167": "0x00147D90",
+        "steam_167": "0x00147A60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9451,
       "name": "WinTreeView_OnMouseDown",
       "cpp_identifier": "WinTreeView_OnMouseDown",
@@ -56116,6 +56452,20 @@
       }
     },
     {
+      "id": 9475,
+      "name": "WatchWindow_Destruct",
+      "cpp_identifier": "WatchWindow_Destruct",
+      "kind": "function",
+      "signature": "void WatchWindow_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_WatchWindow.",
+      "rvas": {
+        "retail_167": "0x00148820",
+        "steam_167": "0x00148510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9477,
       "name": "WatchWindow_DrawSelf",
       "cpp_identifier": "WatchWindow_DrawSelf",
@@ -56153,6 +56503,34 @@
       "rvas": {
         "retail_167": "0x00148D90",
         "steam_167": "0x00148A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9482,
+      "name": "UTFWin_HitMaskBinder_Construct",
+      "cpp_identifier": "UTFWin_HitMaskBinder_Construct",
+      "kind": "function",
+      "signature": "void UTFWin_HitMaskBinder_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UTFWin_HitMaskBinder (0x00BC1A84).",
+      "rvas": {
+        "retail_167": "0x00148DE0",
+        "steam_167": "0x00148AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9484,
+      "name": "UTFWin_HitMaskBinder_Destruct",
+      "cpp_identifier": "UTFWin_HitMaskBinder_Destruct",
+      "kind": "function",
+      "signature": "void UTFWin_HitMaskBinder_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UTFWin_HitMaskBinder (0x00BC1A84).",
+      "rvas": {
+        "retail_167": "0x00148E20",
+        "steam_167": "0x00148B10",
         "ea_169": null,
         "origin_169": null
       }
@@ -56228,6 +56606,20 @@
       }
     },
     {
+      "id": 9515,
+      "name": "UTFWin_SerAutoUpdate_Construct",
+      "cpp_identifier": "UTFWin_SerAutoUpdate_Construct",
+      "kind": "function",
+      "signature": "void UTFWin_SerAutoUpdate_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UTFWin_SerAutoUpdate (0x00BC1D70).",
+      "rvas": {
+        "retail_167": "0x00149B20",
+        "steam_167": "0x00149830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9522,
       "name": "UiLayout_NotifyCallbackPairs",
       "cpp_identifier": "UiLayout_NotifyCallbackPairs",
@@ -56265,6 +56657,62 @@
       "rvas": {
         "retail_167": "0x00149DD0",
         "steam_167": "0x00149AE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9539,
+      "name": "UTFWin_SerializationService_Construct",
+      "cpp_identifier": "UTFWin_SerializationService_Construct",
+      "kind": "function",
+      "signature": "void UTFWin_SerializationService_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UTFWin_SerializationService (0x00BC1E28).",
+      "rvas": {
+        "retail_167": "0x0014A350",
+        "steam_167": "0x0014A060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9542,
+      "name": "UTFWin_SerializationService_DeletingDtor",
+      "cpp_identifier": "UTFWin_SerializationService_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFWin_SerializationService_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_UTFWin_SerializationService (0x00BC1E28).",
+      "rvas": {
+        "retail_167": "0x0014A3D0",
+        "steam_167": "0x0014A0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9547,
+      "name": "UTFWin_TextureBinder_Construct",
+      "cpp_identifier": "UTFWin_TextureBinder_Construct",
+      "kind": "function",
+      "signature": "void UTFWin_TextureBinder_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UTFWin_TextureBinder (0x00BC1E8C).",
+      "rvas": {
+        "retail_167": "0x0014A640",
+        "steam_167": "0x0014A320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9549,
+      "name": "UTFWin_TextureBinder_Destruct",
+      "cpp_identifier": "UTFWin_TextureBinder_Destruct",
+      "kind": "function",
+      "signature": "void UTFWin_TextureBinder_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UTFWin_TextureBinder (0x00BC1E8C).",
+      "rvas": {
+        "retail_167": "0x0014A680",
+        "steam_167": "0x0014A360",
         "ea_169": null,
         "origin_169": null
       }
@@ -56531,6 +56979,20 @@
       "rvas": {
         "retail_167": "0x0015D710",
         "steam_167": "0x0015D3B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9751,
+      "name": "TransEvalNode_DeletingDtor",
+      "cpp_identifier": "TransEvalNode_DeletingDtor",
+      "kind": "function",
+      "signature": "void TransEvalNode_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_TransEvalNode.",
+      "rvas": {
+        "retail_167": "0x0015D780",
+        "steam_167": "0x0015D420",
         "ea_169": null,
         "origin_169": null
       }
@@ -57348,6 +57810,20 @@
       }
     },
     {
+      "id": 10007,
+      "name": "TransformController_DeletingDtor",
+      "cpp_identifier": "TransformController_DeletingDtor",
+      "kind": "function",
+      "signature": "void TransformController_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_TransformController.",
+      "rvas": {
+        "retail_167": "0x0016BD30",
+        "steam_167": "0x0016B9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10015,
       "name": "TransitionController_Construct",
       "cpp_identifier": "TransitionController_Construct",
@@ -57390,6 +57866,20 @@
       }
     },
     {
+      "id": 10035,
+      "name": "TimeController_DeletingDtor",
+      "cpp_identifier": "TimeController_DeletingDtor",
+      "kind": "function",
+      "signature": "void TimeController_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_TimeController.",
+      "rvas": {
+        "retail_167": "0x0016CA00",
+        "steam_167": "0x0016C6B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10058,
       "name": "ReadUInt16AndAccumulateStatus",
       "cpp_identifier": "ReadUInt16AndAccumulateStatus",
@@ -57427,6 +57917,20 @@
       "rvas": {
         "retail_167": "0x0016D8A0",
         "steam_167": "0x0016D560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10081,
+      "name": "Sequence_Destruct",
+      "cpp_identifier": "Sequence_Destruct",
+      "kind": "function",
+      "signature": "void Sequence_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_Sequence.",
+      "rvas": {
+        "retail_167": "0x0016D9E0",
+        "steam_167": "0x0016D6A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -57581,6 +58085,20 @@
       "rvas": {
         "retail_167": "0x00170030",
         "steam_167": "0x0016FE70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10153,
+      "name": "AnimationHoldPoseController_DeletingDtor",
+      "cpp_identifier": "AnimationHoldPoseController_DeletingDtor",
+      "kind": "function",
+      "signature": "void AnimationHoldPoseController_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_AnimationHoldPoseController.",
+      "rvas": {
+        "retail_167": "0x00170190",
+        "steam_167": "0x0016FFD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -58841,6 +59359,34 @@
       "rvas": {
         "retail_167": "0x00184070",
         "steam_167": "0x00183C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10717,
+      "name": "Animation_TrackManager_Construct",
+      "cpp_identifier": "Animation_TrackManager_Construct",
+      "kind": "function",
+      "signature": "void Animation_TrackManager_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_Animation_TrackManager (0x00BCCAD8).",
+      "rvas": {
+        "retail_167": "0x00184290",
+        "steam_167": "0x00183E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10718,
+      "name": "Animation_TrackManager_DeletingDtor",
+      "cpp_identifier": "Animation_TrackManager_DeletingDtor",
+      "kind": "function",
+      "signature": "void Animation_TrackManager_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_Animation_TrackManager (0x00BCCAD8).",
+      "rvas": {
+        "retail_167": "0x001842C0",
+        "steam_167": "0x00183E60",
         "ea_169": null,
         "origin_169": null
       }
@@ -61128,6 +61674,20 @@
       }
     },
     {
+      "id": 11257,
+      "name": "VarMan_DeletingDtor",
+      "cpp_identifier": "VarMan_DeletingDtor",
+      "kind": "function",
+      "signature": "void VarMan_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_VarMan.",
+      "rvas": {
+        "retail_167": "0x001A0A60",
+        "steam_167": "0x001A03D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11270,
       "name": "DebugVarMan_Construct",
       "cpp_identifier": "DebugVarMan_Construct",
@@ -62584,6 +63144,34 @@
       }
     },
     {
+      "id": 11717,
+      "name": "CAS_CompositorCache_Construct",
+      "cpp_identifier": "CAS_CompositorCache_Construct",
+      "kind": "function",
+      "signature": "void CAS_CompositorCache_Construct(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 72: Constructor initializing vt_CAS_CompositorCache (0x00BE3608).",
+      "rvas": {
+        "retail_167": "0x001BC3D0",
+        "steam_167": "0x001BBB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11722,
+      "name": "CAS_CompositorCache_Destruct",
+      "cpp_identifier": "CAS_CompositorCache_Destruct",
+      "kind": "function",
+      "signature": "void CAS_CompositorCache_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_CAS_CompositorCache (0x00BE3608).",
+      "rvas": {
+        "retail_167": "0x001BC7C0",
+        "steam_167": "0x001BBF60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11726,
       "name": "CompositorCache_BuildKeyList",
       "cpp_identifier": "CompositorCache_BuildKeyList",
@@ -63270,6 +63858,20 @@
       }
     },
     {
+      "id": 11976,
+      "name": "CAS_FacialBlendResource_Destruct",
+      "cpp_identifier": "CAS_FacialBlendResource_Destruct",
+      "kind": "function",
+      "signature": "void CAS_FacialBlendResource_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_CAS_FacialBlendResource (0x00BE417C).",
+      "rvas": {
+        "retail_167": "0x001C62D0",
+        "steam_167": "0x001C5B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11979,
       "name": "FacialBlendResource_BuildKeyList",
       "cpp_identifier": "FacialBlendResource_BuildKeyList",
@@ -63279,6 +63881,20 @@
       "rvas": {
         "retail_167": "0x001C6540",
         "steam_167": "0x001C5DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11980,
+      "name": "CAS_FacialBlendResource_Construct",
+      "cpp_identifier": "CAS_FacialBlendResource_Construct",
+      "kind": "function",
+      "signature": "void CAS_FacialBlendResource_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_CAS_FacialBlendResource (0x00BE417C).",
+      "rvas": {
+        "retail_167": "0x001C69F0",
+        "steam_167": "0x001C6260",
         "ea_169": null,
         "origin_169": null
       }
@@ -65706,6 +66322,20 @@
       }
     },
     {
+      "id": 12900,
+      "name": "CompositorBlitOp_Construct",
+      "cpp_identifier": "CompositorBlitOp_Construct",
+      "kind": "function",
+      "signature": "void CompositorBlitOp_Construct(uint32_t param_1,float *param_2,float *param_3,float param_4,uint8_t param_5,uint8_t param_6,char param_7,uint8_t param_8,uint8_t param_9,float param_10,float param_11,uint32_t *param_12,uint32_t *param_13,uint8_t param_14)",
+      "comment": "Wave 73: Constructor initializing vt_CompositorBlitOp.",
+      "rvas": {
+        "retail_167": "0x001FB230",
+        "steam_167": "0x001FAC60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12908,
       "name": "CompositorFabricOp_ConstructPackedFields",
       "cpp_identifier": "CompositorFabricOp_ConstructPackedFields",
@@ -65715,6 +66345,20 @@
       "rvas": {
         "retail_167": "0x001FB870",
         "steam_167": "0x001FB290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12914,
+      "name": "CompositorFabricOp_Destruct",
+      "cpp_identifier": "CompositorFabricOp_Destruct",
+      "kind": "function",
+      "signature": "void CompositorFabricOp_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_CompositorFabricOp.",
+      "rvas": {
+        "retail_167": "0x001FBB20",
+        "steam_167": "0x001FB540",
         "ea_169": null,
         "origin_169": null
       }
@@ -65916,6 +66560,20 @@
       }
     },
     {
+      "id": 13048,
+      "name": "CAS_TextureCompositorResource_Construct",
+      "cpp_identifier": "CAS_TextureCompositorResource_Construct",
+      "kind": "function",
+      "signature": "void CAS_TextureCompositorResource_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_CAS_TextureCompositorResource (0x00BE7950).",
+      "rvas": {
+        "retail_167": "0x00200A30",
+        "steam_167": "0x002004C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13050,
       "name": "TextureCompositorResource_Construct",
       "cpp_identifier": "TextureCompositorResource_Construct",
@@ -65939,6 +66597,20 @@
       "rvas": {
         "retail_167": "0x00200AF0",
         "steam_167": "0x00200580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13072,
+      "name": "CAS_TextureCompositorResource_DeletingDtor",
+      "cpp_identifier": "CAS_TextureCompositorResource_DeletingDtor",
+      "kind": "function",
+      "signature": "void CAS_TextureCompositorResource_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_CAS_TextureCompositorResource (0x00BE7950).",
+      "rvas": {
+        "retail_167": "0x00201FD0",
+        "steam_167": "0x00201AF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66910,6 +67582,34 @@
       }
     },
     {
+      "id": 13378,
+      "name": "D3DFakeW32_DeletingDtor",
+      "cpp_identifier": "D3DFakeW32_DeletingDtor",
+      "kind": "function",
+      "signature": "void D3DFakeW32_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_D3DFakeW32.",
+      "rvas": {
+        "retail_167": "0x00212270",
+        "steam_167": "0x00211B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13381,
+      "name": "D3DDeviceFakeW32_DeletingDtor",
+      "cpp_identifier": "D3DDeviceFakeW32_DeletingDtor",
+      "kind": "function",
+      "signature": "void D3DDeviceFakeW32_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_D3DDeviceFakeW32.",
+      "rvas": {
+        "retail_167": "0x002122E0",
+        "steam_167": "0x00211BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13387,
       "name": "D3DDeviceFakeW32_Alloc",
       "cpp_identifier": "D3DDeviceFakeW32_Alloc",
@@ -67316,6 +68016,20 @@
       }
     },
     {
+      "id": 13598,
+      "name": "AStarGraphNode_Destruct",
+      "cpp_identifier": "AStarGraphNode_Destruct",
+      "kind": "function",
+      "signature": "void AStarGraphNode_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_AStarGraphNode.",
+      "rvas": {
+        "retail_167": "0x0021BB60",
+        "steam_167": "0x0021B490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13599,
       "name": "AStarGraphNode_DeletingDtor",
       "cpp_identifier": "AStarGraphNode_DeletingDtor",
@@ -67428,6 +68142,20 @@
       }
     },
     {
+      "id": 13732,
+      "name": "PrivateFootprint_Construct",
+      "cpp_identifier": "PrivateFootprint_Construct",
+      "kind": "function",
+      "signature": "void PrivateFootprint_Construct(uint32_t param_1)",
+      "comment": "Wave 73: Constructor initializing vt_PrivateFootprint.",
+      "rvas": {
+        "retail_167": "0x00224D30",
+        "steam_167": "0x00224540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13737,
       "name": "PathPlanner_DeletingDtor",
       "cpp_identifier": "PathPlanner_DeletingDtor",
@@ -67470,6 +68198,20 @@
       }
     },
     {
+      "id": 13756,
+      "name": "FootprintIface_FEBA98_DeletingDtor",
+      "cpp_identifier": "FootprintIface_FEBA98_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * FootprintIface_FEBA98_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_FootprintIface_FEBA98.",
+      "rvas": {
+        "retail_167": "0x00225610",
+        "steam_167": "0x00224DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13757,
       "name": "Footprint_DeletingDtor",
       "cpp_identifier": "Footprint_DeletingDtor",
@@ -67484,6 +68226,20 @@
       }
     },
     {
+      "id": 13764,
+      "name": "FootprintIface_FEBBC0_DeletingDtor",
+      "cpp_identifier": "FootprintIface_FEBBC0_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * FootprintIface_FEBBC0_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_FootprintIface_FEBBC0.",
+      "rvas": {
+        "retail_167": "0x002256C0",
+        "steam_167": "0x00224E70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13765,
       "name": "PrivateFootprint_DeletingDtor",
       "cpp_identifier": "PrivateFootprint_DeletingDtor",
@@ -67493,6 +68249,20 @@
       "rvas": {
         "retail_167": "0x002256D0",
         "steam_167": "0x00224E80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13769,
+      "name": "FootprintIface_FEB970_DeletingDtor",
+      "cpp_identifier": "FootprintIface_FEB970_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * FootprintIface_FEB970_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_FootprintIface_FEB970.",
+      "rvas": {
+        "retail_167": "0x00225730",
+        "steam_167": "0x00224EE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -67526,6 +68296,20 @@
       }
     },
     {
+      "id": 13778,
+      "name": "LotFloorFootprint_Construct",
+      "cpp_identifier": "LotFloorFootprint_Construct",
+      "kind": "function",
+      "signature": "void LotFloorFootprint_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_LotFloorFootprint.",
+      "rvas": {
+        "retail_167": "0x00225890",
+        "steam_167": "0x00225070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13781,
       "name": "LotFloorFootprint_DeletingDtor",
       "cpp_identifier": "LotFloorFootprint_DeletingDtor",
@@ -67540,6 +68324,20 @@
       }
     },
     {
+      "id": 13782,
+      "name": "LotWallFootprint_Construct",
+      "cpp_identifier": "LotWallFootprint_Construct",
+      "kind": "function",
+      "signature": "void LotWallFootprint_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_LotWallFootprint.",
+      "rvas": {
+        "retail_167": "0x00225900",
+        "steam_167": "0x002250E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13784,
       "name": "LotWallFootprint_DeletingDtor",
       "cpp_identifier": "LotWallFootprint_DeletingDtor",
@@ -67549,6 +68347,20 @@
       "rvas": {
         "retail_167": "0x00225940",
         "steam_167": "0x00225120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13832,
+      "name": "RoutingSearchPath_Destruct",
+      "cpp_identifier": "RoutingSearchPath_Destruct",
+      "kind": "function",
+      "signature": "void RoutingSearchPath_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_RoutingSearchPath.",
+      "rvas": {
+        "retail_167": "0x00226B40",
+        "steam_167": "0x00226380",
         "ea_169": null,
         "origin_169": null
       }
@@ -68324,6 +69136,20 @@
       }
     },
     {
+      "id": 14141,
+      "name": "Portal_Construct",
+      "cpp_identifier": "Portal_Construct",
+      "kind": "function",
+      "signature": "void Portal_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_Portal.",
+      "rvas": {
+        "retail_167": "0x0024F750",
+        "steam_167": "0x0024EEF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14142,
       "name": "Portal_Initialize",
       "cpp_identifier": "Portal_Initialize",
@@ -68814,6 +69640,20 @@
       }
     },
     {
+      "id": 14573,
+      "name": "PhysicsSimMsg_DeletingDtor",
+      "cpp_identifier": "PhysicsSimMsg_DeletingDtor",
+      "kind": "function",
+      "signature": "void PhysicsSimMsg_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_PhysicsSimMsg.",
+      "rvas": {
+        "retail_167": "0x00287250",
+        "steam_167": "0x00286E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14574,
       "name": "j_PhysicsWorld_UpdateShape",
       "cpp_identifier": "j_PhysicsWorld_UpdateShape",
@@ -68851,6 +69691,34 @@
       "rvas": {
         "retail_167": "0x002876D0",
         "steam_167": "0x00287310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14585,
+      "name": "Renderer_AnimatedTexture_Construct",
+      "cpp_identifier": "Renderer_AnimatedTexture_Construct",
+      "kind": "function",
+      "signature": "void Renderer_AnimatedTexture_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Renderer_AnimatedTexture (0x00BF106C).",
+      "rvas": {
+        "retail_167": "0x00287A40",
+        "steam_167": "0x00287650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14586,
+      "name": "Renderer_AnimatedTexture_Destruct",
+      "cpp_identifier": "Renderer_AnimatedTexture_Destruct",
+      "kind": "function",
+      "signature": "void Renderer_AnimatedTexture_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_Renderer_AnimatedTexture (0x00BF106C).",
+      "rvas": {
+        "retail_167": "0x00287A80",
+        "steam_167": "0x00287690",
         "ea_169": null,
         "origin_169": null
       }
@@ -69593,6 +70461,20 @@
       "rvas": {
         "retail_167": "0x002965D0",
         "steam_167": "0x002962B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14888,
+      "name": "GhostFixup_DeletingDtor",
+      "cpp_identifier": "GhostFixup_DeletingDtor",
+      "kind": "function",
+      "signature": "void GhostFixup_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_GhostFixup.",
+      "rvas": {
+        "retail_167": "0x00296610",
+        "steam_167": "0x002962F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -70914,6 +71796,20 @@
       }
     },
     {
+      "id": 15930,
+      "name": "Renderer_UnpackedMaterialItems_Construct",
+      "cpp_identifier": "Renderer_UnpackedMaterialItems_Construct",
+      "kind": "function",
+      "signature": "void Renderer_UnpackedMaterialItems_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Renderer_UnpackedMaterialItems (0x00BF6AD4).",
+      "rvas": {
+        "retail_167": "0x002CA220",
+        "steam_167": "0x002C9F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15933,
       "name": "Material_TextureEntry_Alloc",
       "cpp_identifier": "Material_TextureEntry_Alloc",
@@ -70923,6 +71819,20 @@
       "rvas": {
         "retail_167": "0x002CA340",
         "steam_167": "0x002CA090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15935,
+      "name": "Renderer_UnpackedMaterialItems_DeletingDtor",
+      "cpp_identifier": "Renderer_UnpackedMaterialItems_DeletingDtor",
+      "kind": "function",
+      "signature": "void Renderer_UnpackedMaterialItems_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_Renderer_UnpackedMaterialItems (0x00BF6AD4).",
+      "rvas": {
+        "retail_167": "0x002CA370",
+        "steam_167": "0x002CA0F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -71147,6 +72057,20 @@
       "rvas": {
         "retail_167": "0x002CFAC0",
         "steam_167": "0x002CF860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16072,
+      "name": "PooledMesh_DeletingDtor",
+      "cpp_identifier": "PooledMesh_DeletingDtor",
+      "kind": "function",
+      "signature": "void PooledMesh_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_PooledMesh.",
+      "rvas": {
+        "retail_167": "0x002CFB40",
+        "steam_167": "0x002CF8E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -73210,6 +74134,34 @@
       }
     },
     {
+      "id": 16858,
+      "name": "Renderer_SceneNode_Construct",
+      "cpp_identifier": "Renderer_SceneNode_Construct",
+      "kind": "function",
+      "signature": "void Renderer_SceneNode_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Renderer_SceneNode (0x00BFACDC).",
+      "rvas": {
+        "retail_167": "0x002FA5D0",
+        "steam_167": "0x002FA880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16859,
+      "name": "Renderer_SceneNode_Destruct",
+      "cpp_identifier": "Renderer_SceneNode_Destruct",
+      "kind": "function",
+      "signature": "void Renderer_SceneNode_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_Renderer_SceneNode (0x00BFACDC).",
+      "rvas": {
+        "retail_167": "0x002FA640",
+        "steam_167": "0x002FA8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16869,
       "name": "SceneObject_TestShadowMatrixSource",
       "cpp_identifier": "SceneObject_TestShadowMatrixSource",
@@ -73597,6 +74549,20 @@
       "rvas": {
         "retail_167": "0x00302B30",
         "steam_167": "0x00302B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17036,
+      "name": "SceneObjMgrListener_Construct",
+      "cpp_identifier": "SceneObjMgrListener_Construct",
+      "kind": "function",
+      "signature": "void SceneObjMgrListener_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_SceneObjMgrListener.",
+      "rvas": {
+        "retail_167": "0x00303500",
+        "steam_167": "0x00303510",
         "ea_169": null,
         "origin_169": null
       }
@@ -74624,6 +75590,20 @@
       }
     },
     {
+      "id": 17436,
+      "name": "Renderer_cResourceManager_Construct",
+      "cpp_identifier": "Renderer_cResourceManager_Construct",
+      "kind": "function",
+      "signature": "void Renderer_cResourceManager_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Renderer_cResourceManager (0x00BFD9F8).",
+      "rvas": {
+        "retail_167": "0x00320A00",
+        "steam_167": "0x00320A60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17447,
       "name": "SwarmSystemService_Init",
       "cpp_identifier": "SwarmSystemService_Init",
@@ -75114,6 +76094,20 @@
       }
     },
     {
+      "id": 17670,
+      "name": "MemoryDB_Destruct",
+      "cpp_identifier": "MemoryDB_Destruct",
+      "kind": "function",
+      "signature": "void MemoryDB_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_MemoryDB.",
+      "rvas": {
+        "retail_167": "0x0032B5C0",
+        "steam_167": "0x0032B660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17675,
       "name": "MemoryDB_Construct",
       "cpp_identifier": "MemoryDB_Construct",
@@ -75137,6 +76131,20 @@
       "rvas": {
         "retail_167": "0x0032C640",
         "steam_167": "0x0032C6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17701,
+      "name": "PackedStream_Destruct",
+      "cpp_identifier": "PackedStream_Destruct",
+      "kind": "function",
+      "signature": "void PackedStream_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_PackedStream.",
+      "rvas": {
+        "retail_167": "0x0032CAF0",
+        "steam_167": "0x0032CB00",
         "ea_169": null,
         "origin_169": null
       }
@@ -76481,6 +77489,20 @@
       "rvas": {
         "retail_167": "0x00341F10",
         "steam_167": "0x00341D70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18135,
+      "name": "UiScriptWindowProcedure_Destruct",
+      "cpp_identifier": "UiScriptWindowProcedure_Destruct",
+      "kind": "function",
+      "signature": "void UiScriptWindowProcedure_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UiScriptWindowProcedure.",
+      "rvas": {
+        "retail_167": "0x00342120",
+        "steam_167": "0x00341F10",
         "ea_169": null,
         "origin_169": null
       }
@@ -81470,6 +82492,20 @@
       }
     },
     {
+      "id": 19742,
+      "name": "HttpHeader_Destruct",
+      "cpp_identifier": "HttpHeader_Destruct",
+      "kind": "function",
+      "signature": "void HttpHeader_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_HttpHeader.",
+      "rvas": {
+        "retail_167": "0x003CBC00",
+        "steam_167": "0x003CBA50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19755,
       "name": "DataClassResourceFactory_Construct",
       "cpp_identifier": "DataClassResourceFactory_Construct",
@@ -83836,6 +84872,20 @@
       }
     },
     {
+      "id": 20316,
+      "name": "GlowModulateEffect_DeletingDtor",
+      "cpp_identifier": "GlowModulateEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void GlowModulateEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_GlowModulateEffect.",
+      "rvas": {
+        "retail_167": "0x003E44C0",
+        "steam_167": "0x003E4080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20330,
       "name": "GrowEffect_Construct",
       "cpp_identifier": "GrowEffect_Construct",
@@ -83845,6 +84895,20 @@
       "rvas": {
         "retail_167": "0x003E4660",
         "steam_167": "0x003E4250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20331,
+      "name": "GrowEffect_DeletingDtor",
+      "cpp_identifier": "GrowEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void GrowEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_GrowEffect.",
+      "rvas": {
+        "retail_167": "0x003E46B0",
+        "steam_167": "0x003E42A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -83957,6 +85021,20 @@
       "rvas": {
         "retail_167": "0x003E50E0",
         "steam_167": "0x003E4CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20371,
+      "name": "IconDrawable_DeletingDtor",
+      "cpp_identifier": "IconDrawable_DeletingDtor",
+      "kind": "function",
+      "signature": "void IconDrawable_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_IconDrawable.",
+      "rvas": {
+        "retail_167": "0x003E5420",
+        "steam_167": "0x003E5000",
         "ea_169": null,
         "origin_169": null
       }
@@ -84951,6 +86029,20 @@
       "rvas": {
         "retail_167": "0x001324E0",
         "steam_167": "0x003F23F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20733,
+      "name": "WindowCursorProvider_Destruct",
+      "cpp_identifier": "WindowCursorProvider_Destruct",
+      "kind": "function",
+      "signature": "void WindowCursorProvider_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_WindowCursorProvider.",
+      "rvas": {
+        "retail_167": "0x003F2D20",
+        "steam_167": "0x003F2930",
         "ea_169": null,
         "origin_169": null
       }
@@ -88330,6 +89422,20 @@
       }
     },
     {
+      "id": 21470,
+      "name": "RoutingPathImp_Construct",
+      "cpp_identifier": "RoutingPathImp_Construct",
+      "kind": "function",
+      "signature": "void RoutingPathImp_Construct(int param_1)",
+      "comment": "Wave 73: Constructor initializing vt_RoutingPathImp.",
+      "rvas": {
+        "retail_167": "0x0041F580",
+        "steam_167": "0x0041FA20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21473,
       "name": "ObjectField_AddressB0",
       "cpp_identifier": "ObjectField_AddressB0",
@@ -88890,6 +89996,20 @@
       }
     },
     {
+      "id": 21699,
+      "name": "Footprint_Construct",
+      "cpp_identifier": "Footprint_Construct",
+      "kind": "function",
+      "signature": "void Footprint_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_Footprint.",
+      "rvas": {
+        "retail_167": "0x00435E80",
+        "steam_167": "0x00436340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21729,
       "name": "Triangulation_Alloc",
       "cpp_identifier": "Triangulation_Alloc",
@@ -89123,6 +90243,34 @@
       "rvas": {
         "retail_167": "0x0044C4B0",
         "steam_167": "0x0044CF00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22031,
+      "name": "AnimatedSimBody_Construct",
+      "cpp_identifier": "AnimatedSimBody_Construct",
+      "kind": "function",
+      "signature": "void AnimatedSimBody_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_AnimatedSimBody (0x00C282EC).",
+      "rvas": {
+        "retail_167": "0x0044E5A0",
+        "steam_167": "0x0044EFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22037,
+      "name": "AnimatedSimBody_Destruct",
+      "cpp_identifier": "AnimatedSimBody_Destruct",
+      "kind": "function",
+      "signature": "void AnimatedSimBody_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_AnimatedSimBody (0x00C282EC).",
+      "rvas": {
+        "retail_167": "0x0044E860",
+        "steam_167": "0x0044F2B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -89478,6 +90626,20 @@
       }
     },
     {
+      "id": 22313,
+      "name": "Audio_AmbienceManager_Destruct",
+      "cpp_identifier": "Audio_AmbienceManager_Destruct",
+      "kind": "function",
+      "signature": "void Audio_AmbienceManager_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_Audio_AmbienceManager.",
+      "rvas": {
+        "retail_167": "0x004677A0",
+        "steam_167": "0x00468190",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22317,
       "name": "Audio_AmbienceManager_Construct",
       "cpp_identifier": "Audio_AmbienceManager_Construct",
@@ -89716,6 +90878,34 @@
       }
     },
     {
+      "id": 22420,
+      "name": "Audio_EventModifier_DeletingDtor",
+      "cpp_identifier": "Audio_EventModifier_DeletingDtor",
+      "kind": "function",
+      "signature": "void Audio_EventModifier_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_Audio_EventModifier (0x00C2A6C0).",
+      "rvas": {
+        "retail_167": "0x0046C120",
+        "steam_167": "0x0046CB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22421,
+      "name": "Audio_EventModifier_Construct",
+      "cpp_identifier": "Audio_EventModifier_Construct",
+      "kind": "function",
+      "signature": "void Audio_EventModifier_Construct(uint32_t param_1,short *param_2)",
+      "comment": "Wave 72: Constructor initializing vt_Audio_EventModifier (0x00C2A6C0).",
+      "rvas": {
+        "retail_167": "0x0046C170",
+        "steam_167": "0x0046CB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22424,
       "name": "AudioView_QueryFilteredSegmentHit",
       "cpp_identifier": "AudioView_QueryFilteredSegmentHit",
@@ -89809,6 +90999,34 @@
       "rvas": {
         "retail_167": "0x0046E630",
         "steam_167": "0x0046F120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22496,
+      "name": "Audio_PrimitiveWater_Construct",
+      "cpp_identifier": "Audio_PrimitiveWater_Construct",
+      "kind": "function",
+      "signature": "void Audio_PrimitiveWater_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Audio_PrimitiveWater (0x00C2B068).",
+      "rvas": {
+        "retail_167": "0x0046F640",
+        "steam_167": "0x00470130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22500,
+      "name": "Audio_PrimitiveWater_DeletingDtor",
+      "cpp_identifier": "Audio_PrimitiveWater_DeletingDtor",
+      "kind": "function",
+      "signature": "void Audio_PrimitiveWater_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_Audio_PrimitiveWater (0x00C2B068).",
+      "rvas": {
+        "retail_167": "0x0046F130",
+        "steam_167": "0x00470220",
         "ea_169": null,
         "origin_169": null
       }
@@ -90005,6 +91223,20 @@
       "rvas": {
         "retail_167": "0x0047E0F0",
         "steam_167": "0x0047EBF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22790,
+      "name": "SIGS_VideoItemProxy_Construct",
+      "cpp_identifier": "SIGS_VideoItemProxy_Construct",
+      "kind": "function",
+      "signature": "void SIGS_VideoItemProxy_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_SIGS_VideoItemProxy (0x00C2CC64) with tags ['Scratch/InstalledContentManager/contentName', 'SIGS/VideoItemProxy/name'].",
+      "rvas": {
+        "retail_167": "0x0047E620",
+        "steam_167": "0x0047F120",
         "ea_169": null,
         "origin_169": null
       }
@@ -90654,6 +91886,20 @@
       }
     },
     {
+      "id": 23323,
+      "name": "SIGS_VideoFrameResamplerYV12_Construct",
+      "cpp_identifier": "SIGS_VideoFrameResamplerYV12_Construct",
+      "kind": "function",
+      "signature": "void SIGS_VideoFrameResamplerYV12_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_SIGS_VideoFrameResamplerYV12 (0x00C322B4).",
+      "rvas": {
+        "retail_167": "0x0049CB40",
+        "steam_167": "0x0049D750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23327,
       "name": "VideoConverter_CreateEncoders",
       "cpp_identifier": "VideoConverter_CreateEncoders",
@@ -90677,6 +91923,20 @@
       "rvas": {
         "retail_167": "0x0049D2A0",
         "steam_167": "0x0049DFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23332,
+      "name": "SIGS_VideoFrameResamplerYV12_Destruct",
+      "cpp_identifier": "SIGS_VideoFrameResamplerYV12_Destruct",
+      "kind": "function",
+      "signature": "void SIGS_VideoFrameResamplerYV12_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_SIGS_VideoFrameResamplerYV12 (0x00C322B4).",
+      "rvas": {
+        "retail_167": "0x0049D310",
+        "steam_167": "0x0049E020",
         "ea_169": null,
         "origin_169": null
       }
@@ -90999,6 +92259,20 @@
       "rvas": {
         "retail_167": "0x004AEE90",
         "steam_167": "0x004AF9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23728,
+      "name": "AudioVoice_Destruct",
+      "cpp_identifier": "AudioVoice_Destruct",
+      "kind": "function",
+      "signature": "void AudioVoice_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_AudioVoice.",
+      "rvas": {
+        "retail_167": "0x004AF5E0",
+        "steam_167": "0x004B0140",
         "ea_169": null,
         "origin_169": null
       }
@@ -95666,6 +96940,20 @@
       }
     },
     {
+      "id": 25342,
+      "name": "Swarm_Sims3DecalManager_Construct",
+      "cpp_identifier": "Swarm_Sims3DecalManager_Construct",
+      "kind": "function",
+      "signature": "void Swarm_Sims3DecalManager_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Swarm_Sims3DecalManager (0x00C433C0).",
+      "rvas": {
+        "retail_167": "0x00525A00",
+        "steam_167": "0x00527070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25347,
       "name": "SwarmDecal_Alloc",
       "cpp_identifier": "SwarmDecal_Alloc",
@@ -95722,6 +97010,20 @@
       }
     },
     {
+      "id": 25438,
+      "name": "Swarm_cVisualEffect_Construct",
+      "cpp_identifier": "Swarm_cVisualEffect_Construct",
+      "kind": "function",
+      "signature": "void Swarm_cVisualEffect_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Swarm_cVisualEffect (0x00C43588).",
+      "rvas": {
+        "retail_167": "0x0052E3A0",
+        "steam_167": "0x0052FA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25465,
       "name": "SwarmDescription_Read",
       "cpp_identifier": "SwarmDescription_Read",
@@ -95759,6 +97061,20 @@
       "rvas": {
         "retail_167": "0x00532750",
         "steam_167": "0x00533CD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25525,
+      "name": "ComponentsService_Construct",
+      "cpp_identifier": "ComponentsService_Construct",
+      "kind": "function",
+      "signature": "void ComponentsService_Construct(void)",
+      "comment": "Wave 73: Constructor initializing vt_ComponentsService.",
+      "rvas": {
+        "retail_167": "0x005329F0",
+        "steam_167": "0x00533F70",
         "ea_169": null,
         "origin_169": null
       }
@@ -98074,6 +99390,20 @@
       }
     },
     {
+      "id": 25927,
+      "name": "Objects_FootprintComponent_Construct",
+      "cpp_identifier": "Objects_FootprintComponent_Construct",
+      "kind": "function",
+      "signature": "void Objects_FootprintComponent_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_Objects_FootprintComponent (0x00C448EC).",
+      "rvas": {
+        "retail_167": "0x00545A70",
+        "steam_167": "0x00546FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25930,
       "name": "FootprintPolygonVector_Clear",
       "cpp_identifier": "FootprintPolygonVector_Clear",
@@ -98097,6 +99427,20 @@
       "rvas": {
         "retail_167": "0x005462C0",
         "steam_167": "0x00547800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25935,
+      "name": "Objects_FootprintComponent_Destruct",
+      "cpp_identifier": "Objects_FootprintComponent_Destruct",
+      "kind": "function",
+      "signature": "void Objects_FootprintComponent_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_Objects_FootprintComponent (0x00C448EC).",
+      "rvas": {
+        "retail_167": "0x005463D0",
+        "steam_167": "0x00547910",
         "ea_169": null,
         "origin_169": null
       }
@@ -98760,6 +100104,20 @@
       }
     },
     {
+      "id": 26032,
+      "name": "ModelComponent_DeletingDtor",
+      "cpp_identifier": "ModelComponent_DeletingDtor",
+      "kind": "function",
+      "signature": "void ModelComponent_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_ModelComponent.",
+      "rvas": {
+        "retail_167": "0x005498B0",
+        "steam_167": "0x0054AE50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26041,
       "name": "ModelComponent_WriteSavedState",
       "cpp_identifier": "ModelComponent_WriteSavedState",
@@ -99166,6 +100524,20 @@
       }
     },
     {
+      "id": 26113,
+      "name": "ScriptComponent_DeletingDtor",
+      "cpp_identifier": "ScriptComponent_DeletingDtor",
+      "kind": "function",
+      "signature": "void ScriptComponent_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_ScriptComponent.",
+      "rvas": {
+        "retail_167": "0x0054E690",
+        "steam_167": "0x0054FC80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26116,
       "name": "ScriptComponent_LoadRawData",
       "cpp_identifier": "ScriptComponent_LoadRawData",
@@ -99539,6 +100911,20 @@
       "rvas": {
         "retail_167": "0x00551700",
         "steam_167": "0x00552CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26187,
+      "name": "SlotComponent_Destruct",
+      "cpp_identifier": "SlotComponent_Destruct",
+      "kind": "function",
+      "signature": "void SlotComponent_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_SlotComponent.",
+      "rvas": {
+        "retail_167": "0x00551770",
+        "steam_167": "0x00552D20",
         "ea_169": null,
         "origin_169": null
       }
@@ -100981,6 +102367,20 @@
       "rvas": {
         "retail_167": "0x0055E350",
         "steam_167": "0x0055F990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26480,
+      "name": "GameObjectComponent_DeletingDtor",
+      "cpp_identifier": "GameObjectComponent_DeletingDtor",
+      "kind": "function",
+      "signature": "void GameObjectComponent_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_GameObjectComponent.",
+      "rvas": {
+        "retail_167": "0x00889720",
+        "steam_167": "0x0055FC30",
         "ea_169": null,
         "origin_169": null
       }
@@ -102484,6 +103884,20 @@
       }
     },
     {
+      "id": 27170,
+      "name": "DownloadContent_ContentManager_Destruct",
+      "cpp_identifier": "DownloadContent_ContentManager_Destruct",
+      "kind": "function",
+      "signature": "void DownloadContent_ContentManager_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_DownloadContent_ContentManager (0x00C47EE8).",
+      "rvas": {
+        "retail_167": "0x00587930",
+        "steam_167": "0x00588F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27176,
       "name": "ContentManager_LoadSocialData",
       "cpp_identifier": "ContentManager_LoadSocialData",
@@ -102521,6 +103935,20 @@
       "rvas": {
         "retail_167": "0x00588B80",
         "steam_167": "0x0058A160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27208,
+      "name": "DownloadContent_ContentManager_Construct",
+      "cpp_identifier": "DownloadContent_ContentManager_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_ContentManager_Construct(uint32_t param_1,int param_2)",
+      "comment": "Wave 72: Constructor initializing vt_DownloadContent_ContentManager (0x00C47EE8).",
+      "rvas": {
+        "retail_167": "0x00589B70",
+        "steam_167": "0x0058B150",
         "ea_169": null,
         "origin_169": null
       }
@@ -102605,6 +104033,20 @@
       "rvas": {
         "retail_167": "0x0058FEA0",
         "steam_167": "0x00591480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27266,
+      "name": "ContentPatchRecord_DeletingDtor",
+      "cpp_identifier": "ContentPatchRecord_DeletingDtor",
+      "kind": "function",
+      "signature": "void ContentPatchRecord_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_ContentPatchRecord.",
+      "rvas": {
+        "retail_167": "0x005904B0",
+        "steam_167": "0x00591A90",
         "ea_169": null,
         "origin_169": null
       }
@@ -103982,6 +105424,34 @@
       }
     },
     {
+      "id": 27981,
+      "name": "DownloadContent_SimStorageManager_Destruct",
+      "cpp_identifier": "DownloadContent_SimStorageManager_Destruct",
+      "kind": "function",
+      "signature": "void DownloadContent_SimStorageManager_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_DownloadContent_SimStorageManager (0x00C516C8).",
+      "rvas": {
+        "retail_167": "0x005C90E0",
+        "steam_167": "0x005CA960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27984,
+      "name": "DownloadContent_SimStorageManager_Construct",
+      "cpp_identifier": "DownloadContent_SimStorageManager_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_SimStorageManager_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_DownloadContent_SimStorageManager (0x00C516C8).",
+      "rvas": {
+        "retail_167": "0x005C92C0",
+        "steam_167": "0x005CAB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27991,
       "name": "DownloadContent_DeleteCustomSim",
       "cpp_identifier": "DownloadContent_DeleteCustomSim",
@@ -104187,6 +105657,20 @@
       "rvas": {
         "retail_167": "0x005D3B90",
         "steam_167": "0x005D55E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28090,
+      "name": "CsvFile_ValueDbReader_DeletingDtor",
+      "cpp_identifier": "CsvFile_ValueDbReader_DeletingDtor",
+      "kind": "function",
+      "signature": "void CsvFile_ValueDbReader_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_CsvFile_ValueDbReader.",
+      "rvas": {
+        "retail_167": "0x005D3C70",
+        "steam_167": "0x005D56C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -104425,6 +105909,34 @@
       "rvas": {
         "retail_167": "0x005D7D80",
         "steam_167": "0x005D96D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28199,
+      "name": "VideoRecording_CompletedAudioBuffers_Destruct",
+      "cpp_identifier": "VideoRecording_CompletedAudioBuffers_Destruct",
+      "kind": "function",
+      "signature": "void VideoRecording_CompletedAudioBuffers_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_VideoRecording_CompletedAudioBuffers (0x00C52F54).",
+      "rvas": {
+        "retail_167": "0x005D8C40",
+        "steam_167": "0x005DA580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28200,
+      "name": "VideoRecording_CompletedAudioBuffers_Construct",
+      "cpp_identifier": "VideoRecording_CompletedAudioBuffers_Construct",
+      "kind": "function",
+      "signature": "void VideoRecording_CompletedAudioBuffers_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_VideoRecording_CompletedAudioBuffers (0x00C52F54).",
+      "rvas": {
+        "retail_167": "0x005D8C90",
+        "steam_167": "0x005DA5D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -104803,6 +106315,20 @@
       "rvas": {
         "retail_167": "0x005E9110",
         "steam_167": "0x005EA8C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28566,
+      "name": "BrowserWin_Destruct",
+      "cpp_identifier": "BrowserWin_Destruct",
+      "kind": "function",
+      "signature": "void BrowserWin_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_BrowserWin.",
+      "rvas": {
+        "retail_167": "0x005E92C0",
+        "steam_167": "0x005EAA70",
         "ea_169": null,
         "origin_169": null
       }
@@ -105223,6 +106749,20 @@
       "rvas": {
         "retail_167": "0x0061B260",
         "steam_167": "0x0061C930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29687,
+      "name": "PassportStartSimUpload_DeletingDtor",
+      "cpp_identifier": "PassportStartSimUpload_DeletingDtor",
+      "kind": "function",
+      "signature": "void PassportStartSimUpload_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_PassportStartSimUpload.",
+      "rvas": {
+        "retail_167": "0x0061B460",
+        "steam_167": "0x0061CB30",
         "ea_169": null,
         "origin_169": null
       }
@@ -108308,6 +109848,34 @@
       }
     },
     {
+      "id": 30042,
+      "name": "CTBlazeFriendsListChanged_DeletingDtor",
+      "cpp_identifier": "CTBlazeFriendsListChanged_DeletingDtor",
+      "kind": "function",
+      "signature": "void CTBlazeFriendsListChanged_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_CTBlazeFriendsListChanged.",
+      "rvas": {
+        "retail_167": "0x00627BF0",
+        "steam_167": "0x006292B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30047,
+      "name": "CrossroadsSendComment_DeletingDtor",
+      "cpp_identifier": "CrossroadsSendComment_DeletingDtor",
+      "kind": "function",
+      "signature": "void CrossroadsSendComment_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_CrossroadsSendComment.",
+      "rvas": {
+        "retail_167": "0x00627D40",
+        "steam_167": "0x00629400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30069,
       "name": "CrossroadsCacheDataThread_Run",
       "cpp_identifier": "CrossroadsCacheDataThread_Run",
@@ -109372,6 +110940,34 @@
       }
     },
     {
+      "id": 30669,
+      "name": "FenceLODCreator_ColumnTypes_Construct",
+      "cpp_identifier": "FenceLODCreator_ColumnTypes_Construct",
+      "kind": "function",
+      "signature": "void FenceLODCreator_ColumnTypes_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_FenceLODCreator_ColumnTypes (0x00C61068).",
+      "rvas": {
+        "retail_167": "0x00651590",
+        "steam_167": "0x00652C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30670,
+      "name": "FenceLODCreator_ColumnTypes_DeletingDtor",
+      "cpp_identifier": "FenceLODCreator_ColumnTypes_DeletingDtor",
+      "kind": "function",
+      "signature": "void FenceLODCreator_ColumnTypes_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_FenceLODCreator_ColumnTypes (0x00C61068).",
+      "rvas": {
+        "retail_167": "0x006515D0",
+        "steam_167": "0x00652C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30679,
       "name": "CurvedPoolHelper_MayPlaceCurvedPool",
       "cpp_identifier": "CurvedPoolHelper_MayPlaceCurvedPool",
@@ -109820,6 +111416,34 @@
       }
     },
     {
+      "id": 30938,
+      "name": "FenceLODCreator_FenceMap_Construct",
+      "cpp_identifier": "FenceLODCreator_FenceMap_Construct",
+      "kind": "function",
+      "signature": "void FenceLODCreator_FenceMap_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_FenceLODCreator_FenceMap (0x00C61D2C).",
+      "rvas": {
+        "retail_167": "0x00665C60",
+        "steam_167": "0x006673C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30939,
+      "name": "FenceLODCreator_FenceMap_DeletingDtor",
+      "cpp_identifier": "FenceLODCreator_FenceMap_DeletingDtor",
+      "kind": "function",
+      "signature": "void FenceLODCreator_FenceMap_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_FenceLODCreator_FenceMap (0x00C61D2C).",
+      "rvas": {
+        "retail_167": "0x00665CA0",
+        "steam_167": "0x00667400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30945,
       "name": "FencePostResourceKeyMap_Alloc",
       "cpp_identifier": "FencePostResourceKeyMap_Alloc",
@@ -110067,6 +111691,34 @@
       "rvas": {
         "retail_167": "0x00670540",
         "steam_167": "0x00671C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31150,
+      "name": "FenceSnowRenderer_Construct",
+      "cpp_identifier": "FenceSnowRenderer_Construct",
+      "kind": "function",
+      "signature": "void FenceSnowRenderer_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_FenceSnowRenderer (0x00C62378).",
+      "rvas": {
+        "retail_167": "0x00670AE0",
+        "steam_167": "0x00672340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31151,
+      "name": "FenceSnowRenderer_Destruct",
+      "cpp_identifier": "FenceSnowRenderer_Destruct",
+      "kind": "function",
+      "signature": "void FenceSnowRenderer_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_FenceSnowRenderer (0x00C62378).",
+      "rvas": {
+        "retail_167": "0x00670BB0",
+        "steam_167": "0x00672410",
         "ea_169": null,
         "origin_169": null
       }
@@ -110674,6 +112326,34 @@
       }
     },
     {
+      "id": 31395,
+      "name": "LotRenderer_FloorGeometry_Construct",
+      "cpp_identifier": "LotRenderer_FloorGeometry_Construct",
+      "kind": "function",
+      "signature": "void LotRenderer_FloorGeometry_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_LotRenderer_FloorGeometry (0x00C636E0).",
+      "rvas": {
+        "retail_167": "0x00686DC0",
+        "steam_167": "0x00688790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31399,
+      "name": "LotRenderer_FloorGeometry_Destruct",
+      "cpp_identifier": "LotRenderer_FloorGeometry_Destruct",
+      "kind": "function",
+      "signature": "void LotRenderer_FloorGeometry_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_LotRenderer_FloorGeometry (0x00C636E0).",
+      "rvas": {
+        "retail_167": "0x00687510",
+        "steam_167": "0x00688EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31406,
       "name": "SubsetQuads_Alloc",
       "cpp_identifier": "SubsetQuads_Alloc",
@@ -110753,6 +112433,34 @@
       "rvas": {
         "retail_167": "0x00688F20",
         "steam_167": "0x0068A890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31427,
+      "name": "World_FloorLODCreator_Construct",
+      "cpp_identifier": "World_FloorLODCreator_Construct",
+      "kind": "function",
+      "signature": "void World_FloorLODCreator_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_World_FloorLODCreator (0x00C63A58).",
+      "rvas": {
+        "retail_167": "0x00689AC0",
+        "steam_167": "0x0068B430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31428,
+      "name": "World_FloorLODCreator_Destruct",
+      "cpp_identifier": "World_FloorLODCreator_Destruct",
+      "kind": "function",
+      "signature": "void World_FloorLODCreator_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_World_FloorLODCreator (0x00C63A58).",
+      "rvas": {
+        "retail_167": "0x00689B10",
+        "steam_167": "0x0068B480",
         "ea_169": null,
         "origin_169": null
       }
@@ -111948,6 +113656,34 @@
       }
     },
     {
+      "id": 31859,
+      "name": "FloorThicknessLODCreator_Destruct",
+      "cpp_identifier": "FloorThicknessLODCreator_Destruct",
+      "kind": "function",
+      "signature": "void FloorThicknessLODCreator_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_FloorThicknessLODCreator (0x00C64E48).",
+      "rvas": {
+        "retail_167": "0x006A5FA0",
+        "steam_167": "0x006A79B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31860,
+      "name": "FloorThicknessLODCreator_Construct",
+      "cpp_identifier": "FloorThicknessLODCreator_Construct",
+      "kind": "function",
+      "signature": "void FloorThicknessLODCreator_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_FloorThicknessLODCreator (0x00C64E48).",
+      "rvas": {
+        "retail_167": "0x006A6010",
+        "steam_167": "0x006A7A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31878,
       "name": "HeightMap_Construct",
       "cpp_identifier": "HeightMap_Construct",
@@ -112013,6 +113749,20 @@
       "rvas": {
         "retail_167": "0x006A79B0",
         "steam_167": "0x006A9370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31902,
+      "name": "LotLayer_DeletingDtor",
+      "cpp_identifier": "LotLayer_DeletingDtor",
+      "kind": "function",
+      "signature": "void LotLayer_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_LotLayer.",
+      "rvas": {
+        "retail_167": "0x006A7B40",
+        "steam_167": "0x006A9500",
         "ea_169": null,
         "origin_169": null
       }
@@ -115415,6 +117165,34 @@
       "rvas": {
         "retail_167": "0x006F2A40",
         "steam_167": "0x006F4470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32942,
+      "name": "QuadGenerationData_DeletingDtor",
+      "cpp_identifier": "QuadGenerationData_DeletingDtor",
+      "kind": "function",
+      "signature": "void QuadGenerationData_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_QuadGenerationData (0x00C6AB0C).",
+      "rvas": {
+        "retail_167": "0x006F3B50",
+        "steam_167": "0x006F5580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32959,
+      "name": "QuadGenerationData_Construct",
+      "cpp_identifier": "QuadGenerationData_Construct",
+      "kind": "function",
+      "signature": "void QuadGenerationData_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_QuadGenerationData (0x00C6AB0C).",
+      "rvas": {
+        "retail_167": "0x006F51A0",
+        "steam_167": "0x006F6B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -118892,6 +120670,20 @@
       }
     },
     {
+      "id": 34238,
+      "name": "Renderer_Pond_Destruct",
+      "cpp_identifier": "Renderer_Pond_Destruct",
+      "kind": "function",
+      "signature": "void Renderer_Pond_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_Renderer_Pond (0x00C6EE10).",
+      "rvas": {
+        "retail_167": "0x0075E280",
+        "steam_167": "0x0075FB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34239,
       "name": "WorldPonds_HoldsPointAboveGround",
       "cpp_identifier": "WorldPonds_HoldsPointAboveGround",
@@ -118901,6 +120693,20 @@
       "rvas": {
         "retail_167": "0x0075E390",
         "steam_167": "0x0075FC40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34245,
+      "name": "Renderer_Pond_Construct",
+      "cpp_identifier": "Renderer_Pond_Construct",
+      "kind": "function",
+      "signature": "void Renderer_Pond_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Renderer_Pond (0x00C6EE10).",
+      "rvas": {
+        "retail_167": "0x0075ED30",
+        "steam_167": "0x007605E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -120236,6 +122042,20 @@
       }
     },
     {
+      "id": 35247,
+      "name": "RoofPolygon_Construct",
+      "cpp_identifier": "RoofPolygon_Construct",
+      "kind": "function",
+      "signature": "void RoofPolygon_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,uint32_t param_12,uint32_t param_13)",
+      "comment": "Wave 73: Constructor initializing vt_RoofPolygon.",
+      "rvas": {
+        "retail_167": "0x007F2E10",
+        "steam_167": "0x007F4280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35255,
       "name": "RoofHip_MaskAtPosition",
       "cpp_identifier": "RoofHip_MaskAtPosition",
@@ -120315,6 +122135,48 @@
       "rvas": {
         "retail_167": "0x007F9A00",
         "steam_167": "0x007FAED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35364,
+      "name": "HalfHippedRoofType_DeletingDtor",
+      "cpp_identifier": "HalfHippedRoofType_DeletingDtor",
+      "kind": "function",
+      "signature": "void HalfHippedRoofType_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_HalfHippedRoofType.",
+      "rvas": {
+        "retail_167": "0x007FA720",
+        "steam_167": "0x007FBB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35365,
+      "name": "DiagonalHalfHippedRoofType_DeletingDtor",
+      "cpp_identifier": "DiagonalHalfHippedRoofType_DeletingDtor",
+      "kind": "function",
+      "signature": "void DiagonalHalfHippedRoofType_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_DiagonalHalfHippedRoofType.",
+      "rvas": {
+        "retail_167": "0x007FA770",
+        "steam_167": "0x007FBBD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35370,
+      "name": "UserToolAddDiagonalGableWallLocators_DeletingDtor",
+      "cpp_identifier": "UserToolAddDiagonalGableWallLocators_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolAddDiagonalGableWallLocators_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolAddDiagonalGableWallLocators.",
+      "rvas": {
+        "retail_167": "0x007FA880",
+        "steam_167": "0x007FBDA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -120917,6 +122779,34 @@
       "rvas": {
         "retail_167": "0x00810020",
         "steam_167": "0x00811640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35758,
+      "name": "StairLODCreator_Construct",
+      "cpp_identifier": "StairLODCreator_Construct",
+      "kind": "function",
+      "signature": "void StairLODCreator_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_StairLODCreator (0x00C76E44).",
+      "rvas": {
+        "retail_167": "0x00819470",
+        "steam_167": "0x0081AA60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35759,
+      "name": "StairLODCreator_DeletingDtor",
+      "cpp_identifier": "StairLODCreator_DeletingDtor",
+      "kind": "function",
+      "signature": "void StairLODCreator_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_StairLODCreator (0x00C76E44).",
+      "rvas": {
+        "retail_167": "0x008194B0",
+        "steam_167": "0x0081AAA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -122224,6 +124114,34 @@
       }
     },
     {
+      "id": 36487,
+      "name": "WallSimplifiedData_Destruct",
+      "cpp_identifier": "WallSimplifiedData_Destruct",
+      "kind": "function",
+      "signature": "void WallSimplifiedData_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_WallSimplifiedData (0x00C78924).",
+      "rvas": {
+        "retail_167": "0x00849270",
+        "steam_167": "0x00849900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36493,
+      "name": "WallSimplifiedData_Construct",
+      "cpp_identifier": "WallSimplifiedData_Construct",
+      "kind": "function",
+      "signature": "void WallSimplifiedData_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_WallSimplifiedData (0x00C78924).",
+      "rvas": {
+        "retail_167": "0x00849640",
+        "steam_167": "0x00849BC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36534,
       "name": "WallGraph_AdmitProductKey",
       "cpp_identifier": "WallGraph_AdmitProductKey",
@@ -122625,6 +124543,34 @@
       "rvas": {
         "retail_167": "0x0085D530",
         "steam_167": "0x0085DA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36857,
+      "name": "FenceLODCreator_WindowTypes_Construct",
+      "cpp_identifier": "FenceLODCreator_WindowTypes_Construct",
+      "kind": "function",
+      "signature": "void FenceLODCreator_WindowTypes_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_FenceLODCreator_WindowTypes (0x00C79558).",
+      "rvas": {
+        "retail_167": "0x0085E540",
+        "steam_167": "0x0085EAE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36858,
+      "name": "FenceLODCreator_WindowTypes_DeletingDtor",
+      "cpp_identifier": "FenceLODCreator_WindowTypes_DeletingDtor",
+      "kind": "function",
+      "signature": "void FenceLODCreator_WindowTypes_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_FenceLODCreator_WindowTypes (0x00C79558).",
+      "rvas": {
+        "retail_167": "0x0085E580",
+        "steam_167": "0x0085EB20",
         "ea_169": null,
         "origin_169": null
       }
@@ -124646,6 +126592,20 @@
       }
     },
     {
+      "id": 37655,
+      "name": "FoundationProduct_Destruct",
+      "cpp_identifier": "FoundationProduct_Destruct",
+      "kind": "function",
+      "signature": "void FoundationProduct_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_FoundationProduct.",
+      "rvas": {
+        "retail_167": "0x00893D50",
+        "steam_167": "0x00893E00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37656,
       "name": "FoundationProduct_CountAuthoredAndInstalledPresets",
       "cpp_identifier": "FoundationProduct_CountAuthoredAndInstalledPresets",
@@ -125430,6 +127390,20 @@
       }
     },
     {
+      "id": 37772,
+      "name": "ObjectProduct_Destruct",
+      "cpp_identifier": "ObjectProduct_Destruct",
+      "kind": "function",
+      "signature": "void ObjectProduct_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_ObjectProduct.",
+      "rvas": {
+        "retail_167": "0x00898290",
+        "steam_167": "0x00898350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37773,
       "name": "ObjectProduct_CountAuthoredAndExtraPresets",
       "cpp_identifier": "ObjectProduct_CountAuthoredAndExtraPresets",
@@ -125733,6 +127707,20 @@
       "rvas": {
         "retail_167": "0x0089B050",
         "steam_167": "0x0089B160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37824,
+      "name": "CatalogProduct_DeletingDtor",
+      "cpp_identifier": "CatalogProduct_DeletingDtor",
+      "kind": "function",
+      "signature": "void CatalogProduct_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_CatalogProduct.",
+      "rvas": {
+        "retail_167": "0x0089AFD0",
+        "steam_167": "0x0089B1F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -126508,6 +128496,34 @@
       }
     },
     {
+      "id": 38267,
+      "name": "UserToolObject_SlotTestCandidate_Construct",
+      "cpp_identifier": "UserToolObject_SlotTestCandidate_Construct",
+      "kind": "function",
+      "signature": "void UserToolObject_SlotTestCandidate_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolObject_SlotTestCandidate (0x00C7F2B4).",
+      "rvas": {
+        "retail_167": "0x008CB280",
+        "steam_167": "0x008CB2A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38268,
+      "name": "UserToolObject_SlotTestCandidate_DeletingDtor",
+      "cpp_identifier": "UserToolObject_SlotTestCandidate_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolObject_SlotTestCandidate_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_UserToolObject_SlotTestCandidate (0x00C7F2B4).",
+      "rvas": {
+        "retail_167": "0x008CB2D0",
+        "steam_167": "0x008CB2F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38270,
       "name": "SlotValidationCache_StoreCandidate",
       "cpp_identifier": "SlotValidationCache_StoreCandidate",
@@ -126816,6 +128832,34 @@
       }
     },
     {
+      "id": 38438,
+      "name": "UserToolCurvedPool_Construct",
+      "cpp_identifier": "UserToolCurvedPool_Construct",
+      "kind": "function",
+      "signature": "void UserToolCurvedPool_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolCurvedPool (0x00C7FDA8).",
+      "rvas": {
+        "retail_167": "0x008D6AE0",
+        "steam_167": "0x008D6B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38439,
+      "name": "UserToolCurvedPool_Destruct",
+      "cpp_identifier": "UserToolCurvedPool_Destruct",
+      "kind": "function",
+      "signature": "void UserToolCurvedPool_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UserToolCurvedPool (0x00C7FDA8).",
+      "rvas": {
+        "retail_167": "0x008D6DD0",
+        "steam_167": "0x008D6E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38448,
       "name": "UserToolDebug_Construct",
       "cpp_identifier": "UserToolDebug_Construct",
@@ -126825,6 +128869,20 @@
       "rvas": {
         "retail_167": "0x008D74B0",
         "steam_167": "0x008D7510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38449,
+      "name": "UserToolDebug_DeletingDtor",
+      "cpp_identifier": "UserToolDebug_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolDebug_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolDebug.",
+      "rvas": {
+        "retail_167": "0x008D74F0",
+        "steam_167": "0x008D7550",
         "ea_169": null,
         "origin_169": null
       }
@@ -126979,6 +129037,34 @@
       "rvas": {
         "retail_167": "0x008DFF60",
         "steam_167": "0x008E0070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38575,
+      "name": "UserToolFireplace_Construct",
+      "cpp_identifier": "UserToolFireplace_Construct",
+      "kind": "function",
+      "signature": "void UserToolFireplace_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolFireplace (0x00C80EE8).",
+      "rvas": {
+        "retail_167": "0x008E0030",
+        "steam_167": "0x008E0140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38587,
+      "name": "UserToolFireplace_Destruct",
+      "cpp_identifier": "UserToolFireplace_Destruct",
+      "kind": "function",
+      "signature": "void UserToolFireplace_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UserToolFireplace (0x00C80EE8).",
+      "rvas": {
+        "retail_167": "0x008E0CE0",
+        "steam_167": "0x008E0DF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -127189,6 +129275,34 @@
       "rvas": {
         "retail_167": "0x008EC7E0",
         "steam_167": "0x008EC920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38680,
+      "name": "UserToolLevelFloorRect_Construct",
+      "cpp_identifier": "UserToolLevelFloorRect_Construct",
+      "kind": "function",
+      "signature": "void UserToolLevelFloorRect_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolLevelFloorRect (0x00C82DF8).",
+      "rvas": {
+        "retail_167": "0x008EC970",
+        "steam_167": "0x008ECAB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38681,
+      "name": "UserToolLevelFloorRect_Destruct",
+      "cpp_identifier": "UserToolLevelFloorRect_Destruct",
+      "kind": "function",
+      "signature": "void UserToolLevelFloorRect_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UserToolLevelFloorRect (0x00C82DF8).",
+      "rvas": {
+        "retail_167": "0x008ECA40",
+        "steam_167": "0x008ECB80",
         "ea_169": null,
         "origin_169": null
       }
@@ -128118,6 +130232,20 @@
       }
     },
     {
+      "id": 39062,
+      "name": "RoofPitch_Destruct",
+      "cpp_identifier": "RoofPitch_Destruct",
+      "kind": "function",
+      "signature": "void RoofPitch_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_RoofPitch.",
+      "rvas": {
+        "retail_167": "0x0090E970",
+        "steam_167": "0x0090EAB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39064,
       "name": "RoofPitch_Construct",
       "cpp_identifier": "RoofPitch_Construct",
@@ -128295,6 +130423,34 @@
       "rvas": {
         "retail_167": "0x00911390",
         "steam_167": "0x009114A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39116,
+      "name": "UserToolSledgeHammer_Construct",
+      "cpp_identifier": "UserToolSledgeHammer_Construct",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolSledgeHammer (0x00C850C8).",
+      "rvas": {
+        "retail_167": "0x00912860",
+        "steam_167": "0x00912970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39118,
+      "name": "UserToolSledgeHammer_Destruct",
+      "cpp_identifier": "UserToolSledgeHammer_Destruct",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UserToolSledgeHammer (0x00C850C8).",
+      "rvas": {
+        "retail_167": "0x00912EE0",
+        "steam_167": "0x00912FF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -128636,6 +130792,20 @@
       }
     },
     {
+      "id": 39225,
+      "name": "ToolUndoable_Destruct",
+      "cpp_identifier": "ToolUndoable_Destruct",
+      "kind": "function",
+      "signature": "void ToolUndoable_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_ToolUndoable.",
+      "rvas": {
+        "retail_167": "0x0091AFA0",
+        "steam_167": "0x0091B130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39251,
       "name": "UserToolUndoableBasement_Construct",
       "cpp_identifier": "UserToolUndoableBasement_Construct",
@@ -128692,6 +130862,20 @@
       }
     },
     {
+      "id": 39270,
+      "name": "UndoableCurvedPool_DeletingDtor",
+      "cpp_identifier": "UndoableCurvedPool_DeletingDtor",
+      "kind": "function",
+      "signature": "void UndoableCurvedPool_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UndoableCurvedPool.",
+      "rvas": {
+        "retail_167": "0x0091CD10",
+        "steam_167": "0x0091CEA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39288,
       "name": "UserToolUndoableDeckFoundation_Construct",
       "cpp_identifier": "UserToolUndoableDeckFoundation_Construct",
@@ -128706,6 +130890,48 @@
       }
     },
     {
+      "id": 39289,
+      "name": "UserToolUndoableDeckFoundation_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableDeckFoundation_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableDeckFoundation_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableDeckFoundation.",
+      "rvas": {
+        "retail_167": "0x0091D5C0",
+        "steam_167": "0x0091D750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39312,
+      "name": "UserToolUndoableFenceDesignMode_Construct",
+      "cpp_identifier": "UserToolUndoableFenceDesignMode_Construct",
+      "kind": "function",
+      "signature": "void UserToolUndoableFenceDesignMode_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolUndoableFenceDesignMode (0x00C86408).",
+      "rvas": {
+        "retail_167": "0x0091F610",
+        "steam_167": "0x0091F750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39313,
+      "name": "UserToolUndoableFenceDesignMode_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableFenceDesignMode_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableFenceDesignMode_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_UserToolUndoableFenceDesignMode (0x00C86408).",
+      "rvas": {
+        "retail_167": "0x0091F660",
+        "steam_167": "0x0091F7A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39329,
       "name": "UndoableFireplace_Construct",
       "cpp_identifier": "UndoableFireplace_Construct",
@@ -128715,6 +130941,20 @@
       "rvas": {
         "retail_167": "0x009200A0",
         "steam_167": "0x009201F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39330,
+      "name": "UndoableFireplace_DeletingDtor",
+      "cpp_identifier": "UndoableFireplace_DeletingDtor",
+      "kind": "function",
+      "signature": "void UndoableFireplace_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UndoableFireplace.",
+      "rvas": {
+        "retail_167": "0x009200D0",
+        "steam_167": "0x00920220",
         "ea_169": null,
         "origin_169": null
       }
@@ -128743,6 +130983,34 @@
       "rvas": {
         "retail_167": "0x00920B20",
         "steam_167": "0x00920A70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39344,
+      "name": "UserToolUndoableFloorEdgeDesignMode_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableFloorEdgeDesignMode_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableFloorEdgeDesignMode_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableFloorEdgeDesignMode.",
+      "rvas": {
+        "retail_167": "0x00920B80",
+        "steam_167": "0x00920AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39358,
+      "name": "UndoableFloorElevation_Destruct",
+      "cpp_identifier": "UndoableFloorElevation_Destruct",
+      "kind": "function",
+      "signature": "void UndoableFloorElevation_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UndoableFloorElevation.",
+      "rvas": {
+        "retail_167": "0x00921320",
+        "steam_167": "0x00921230",
         "ea_169": null,
         "origin_169": null
       }
@@ -128832,6 +131100,20 @@
       }
     },
     {
+      "id": 39388,
+      "name": "UserToolUndoableFloorPattern_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableFloorPattern_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableFloorPattern_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableFloorPattern.",
+      "rvas": {
+        "retail_167": "0x00922FB0",
+        "steam_167": "0x00922D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39406,
       "name": "UserToolUndoableFloorVisibility_Construct",
       "cpp_identifier": "UserToolUndoableFloorVisibility_Construct",
@@ -128841,6 +131123,20 @@
       "rvas": {
         "retail_167": "0x00923BE0",
         "steam_167": "0x00923980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39409,
+      "name": "UserToolUndoableFloorVisibility_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableFloorVisibility_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableFloorVisibility_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableFloorVisibility.",
+      "rvas": {
+        "retail_167": "0x00923C40",
+        "steam_167": "0x009239E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -128953,6 +131249,20 @@
       "rvas": {
         "retail_167": "0x00924230",
         "steam_167": "0x00923FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39421,
+      "name": "PaintUndoable_DeletingDtor",
+      "cpp_identifier": "PaintUndoable_DeletingDtor",
+      "kind": "function",
+      "signature": "void PaintUndoable_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_PaintUndoable.",
+      "rvas": {
+        "retail_167": "0x00924240",
+        "steam_167": "0x00923FE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -129168,6 +131478,20 @@
       }
     },
     {
+      "id": 39516,
+      "name": "ObjectDesignCommand_Destruct",
+      "cpp_identifier": "ObjectDesignCommand_Destruct",
+      "kind": "function",
+      "signature": "void ObjectDesignCommand_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_ObjectDesignCommand.",
+      "rvas": {
+        "retail_167": "0x00929500",
+        "steam_167": "0x00928F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39518,
       "name": "ObjectDesignCommand_ReapplyAndClearRows",
       "cpp_identifier": "ObjectDesignCommand_ReapplyAndClearRows",
@@ -129224,6 +131548,20 @@
       }
     },
     {
+      "id": 39528,
+      "name": "UserToolUndoableRoof_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableRoof_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoof_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableRoof.",
+      "rvas": {
+        "retail_167": "0x00929AF0",
+        "steam_167": "0x00929590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39529,
       "name": "UndoableRoof_CollectLevelsToRefresh",
       "cpp_identifier": "UndoableRoof_CollectLevelsToRefresh",
@@ -129233,6 +131571,62 @@
       "rvas": {
         "retail_167": "0x00929B40",
         "steam_167": "0x009295E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39546,
+      "name": "UserToolUndoableRoofPattern_Construct",
+      "cpp_identifier": "UserToolUndoableRoofPattern_Construct",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoofPattern_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolUndoableRoofPattern (0x00C87098).",
+      "rvas": {
+        "retail_167": "0x0092A830",
+        "steam_167": "0x0092A2D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39548,
+      "name": "UserToolUndoableRoofPattern_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableRoofPattern_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoofPattern_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_UserToolUndoableRoofPattern (0x00C87098).",
+      "rvas": {
+        "retail_167": "0x0092A880",
+        "steam_167": "0x0092A320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39554,
+      "name": "UserToolUndoableRoofPitch_Destruct",
+      "cpp_identifier": "UserToolUndoableRoofPitch_Destruct",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoofPitch_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UserToolUndoableRoofPitch (0x00C87168).",
+      "rvas": {
+        "retail_167": "0x0092AC50",
+        "steam_167": "0x0092A6F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39557,
+      "name": "UserToolUndoableRoofPitch_Construct",
+      "cpp_identifier": "UserToolUndoableRoofPitch_Construct",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoofPitch_Construct(uint32_t *param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolUndoableRoofPitch (0x00C87168).",
+      "rvas": {
+        "retail_167": "0x0092ACF0",
+        "steam_167": "0x0092A790",
         "ea_169": null,
         "origin_169": null
       }
@@ -129252,6 +131646,20 @@
       }
     },
     {
+      "id": 39570,
+      "name": "UserToolUndoableStairsDesignMode_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableStairsDesignMode_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableStairsDesignMode_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableStairsDesignMode.",
+      "rvas": {
+        "retail_167": "0x0092B490",
+        "steam_167": "0x0092AF30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39576,
       "name": "j_ToolUndoable_Begin",
       "cpp_identifier": "j_ToolUndoable_Begin",
@@ -129261,6 +131669,34 @@
       "rvas": {
         "retail_167": "0x00928DE0",
         "steam_167": "0x0092B3A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39585,
+      "name": "UserToolUndoableStiltedFoundationDesignMode_Construct",
+      "cpp_identifier": "UserToolUndoableStiltedFoundationDesignMode_Construct",
+      "kind": "function",
+      "signature": "void UserToolUndoableStiltedFoundationDesignMode_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_UserToolUndoableStiltedFoundationDesignMode (0x00C87368).",
+      "rvas": {
+        "retail_167": "0x0092BB70",
+        "steam_167": "0x0092B820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39586,
+      "name": "UserToolUndoableStiltedFoundationDesignMode_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableStiltedFoundationDesignMode_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableStiltedFoundationDesignMode_DeletingDtor(void)",
+      "comment": "Wave 72: Scalar deleting destructor writing vt_UserToolUndoableStiltedFoundationDesignMode (0x00C87368).",
+      "rvas": {
+        "retail_167": "0x0092BBD0",
+        "steam_167": "0x0092B880",
         "ea_169": null,
         "origin_169": null
       }
@@ -129392,6 +131828,20 @@
       }
     },
     {
+      "id": 39601,
+      "name": "TerrainSculptUndoable_Destruct",
+      "cpp_identifier": "TerrainSculptUndoable_Destruct",
+      "kind": "function",
+      "signature": "void TerrainSculptUndoable_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_TerrainSculptUndoable.",
+      "rvas": {
+        "retail_167": "0x0092C270",
+        "steam_167": "0x0092BFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39604,
       "name": "TerrainUndoable_ChangeGroundElevation",
       "cpp_identifier": "TerrainUndoable_ChangeGroundElevation",
@@ -129415,6 +131865,20 @@
       "rvas": {
         "retail_167": "0x0092C870",
         "steam_167": "0x0092C5B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39619,
+      "name": "UserToolWallPlacementHelper_Destruct",
+      "cpp_identifier": "UserToolWallPlacementHelper_Destruct",
+      "kind": "function",
+      "signature": "void UserToolWallPlacementHelper_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_UserToolWallPlacementHelper.",
+      "rvas": {
+        "retail_167": "0x0092CDA0",
+        "steam_167": "0x0092CB30",
         "ea_169": null,
         "origin_169": null
       }
@@ -129490,6 +131954,20 @@
       }
     },
     {
+      "id": 39675,
+      "name": "WallPlacementHelper_Destruct",
+      "cpp_identifier": "WallPlacementHelper_Destruct",
+      "kind": "function",
+      "signature": "void WallPlacementHelper_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_WallPlacementHelper.",
+      "rvas": {
+        "retail_167": "0x00930820",
+        "steam_167": "0x00930550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39717,
       "name": "UserToolUndoableWallpaper_Construct",
       "cpp_identifier": "UserToolUndoableWallpaper_Construct",
@@ -129504,6 +131982,20 @@
       }
     },
     {
+      "id": 39718,
+      "name": "UserToolUndoableWallpaper_DeletingDtor",
+      "cpp_identifier": "UserToolUndoableWallpaper_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolUndoableWallpaper_DeletingDtor(void)",
+      "comment": "Wave 73: Scalar deleting destructor for vt_UserToolUndoableWallpaper.",
+      "rvas": {
+        "retail_167": "0x00938600",
+        "steam_167": "0x00938340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39724,
       "name": "UInt32PairMap_Find",
       "cpp_identifier": "UInt32PairMap_Find",
@@ -129513,6 +132005,34 @@
       "rvas": {
         "retail_167": "0x0065B9B0",
         "steam_167": "0x00938B00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39725,
+      "name": "UndoableWater_Destruct",
+      "cpp_identifier": "UndoableWater_Destruct",
+      "kind": "function",
+      "signature": "void UndoableWater_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UndoableWater (0x00C88208).",
+      "rvas": {
+        "retail_167": "0x00938DC0",
+        "steam_167": "0x00938B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39730,
+      "name": "UndoableWater_Construct",
+      "cpp_identifier": "UndoableWater_Construct",
+      "kind": "function",
+      "signature": "void UndoableWater_Construct(int param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UndoableWater (0x00C88208).",
+      "rvas": {
+        "retail_167": "0x00938F20",
+        "steam_167": "0x00938CC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -129569,6 +132089,34 @@
       "rvas": {
         "retail_167": "0x00939600",
         "steam_167": "0x009393A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39763,
+      "name": "UserTool_Wall_Construct",
+      "cpp_identifier": "UserTool_Wall_Construct",
+      "kind": "function",
+      "signature": "void UserTool_Wall_Construct(uint32_t param_1)",
+      "comment": "Wave 72: Constructor initializing vt_UserTool_Wall (0x00C885D0).",
+      "rvas": {
+        "retail_167": "0x0093A360",
+        "steam_167": "0x0093A100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39767,
+      "name": "UserTool_Wall_Destruct",
+      "cpp_identifier": "UserTool_Wall_Destruct",
+      "kind": "function",
+      "signature": "void UserTool_Wall_Destruct(void)",
+      "comment": "Wave 72: Destructor writing vt_UserTool_Wall (0x00C885D0).",
+      "rvas": {
+        "retail_167": "0x0093A820",
+        "steam_167": "0x0093A5C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -131473,6 +134021,20 @@
       "rvas": {
         "retail_167": "0x00977820",
         "steam_167": "0x00977600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40645,
+      "name": "Scripting_XmlStringCache_Construct",
+      "cpp_identifier": "Scripting_XmlStringCache_Construct",
+      "kind": "function",
+      "signature": "void Scripting_XmlStringCache_Construct(void)",
+      "comment": "Wave 72: Constructor initializing vt_Scripting_XmlStringCache (0x00C8C28C).",
+      "rvas": {
+        "retail_167": "0x00977CE0",
+        "steam_167": "0x00977AC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -144675,6 +147237,20 @@
       "rvas": {
         "retail_167": "0x00AC7DD0",
         "steam_167": "0x00AC7CC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46212,
+      "name": "AppLoadingScreen_Destruct",
+      "cpp_identifier": "AppLoadingScreen_Destruct",
+      "kind": "function",
+      "signature": "void AppLoadingScreen_Destruct(void)",
+      "comment": "Wave 73: Destructor tearing down vt_AppLoadingScreen.",
+      "rvas": {
+        "retail_167": "0x00AC7F30",
+        "steam_167": "0x00AC7E20",
         "ea_169": null,
         "origin_169": null
       }
@@ -163757,6 +166333,1602 @@
       "rvas": {
         "retail_167": "0x00C7B6A0",
         "steam_167": "0x00C7A664",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51880,
+      "name": "vt_ArgScriptFunction",
+      "cpp_identifier": "vt_ArgScriptFunction",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ArgScriptFunction_DeletingDtor. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00B99FA4",
+        "steam_167": "0x00B98F9C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51881,
+      "name": "vt_ArgScriptCmd_If",
+      "cpp_identifier": "vt_ArgScriptCmd_If",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ArgScriptCmd_If_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00B9AB3C",
+        "steam_167": "0x00B99B34",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51882,
+      "name": "vt_EAText_Font",
+      "cpp_identifier": "vt_EAText_Font",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Shared base vtable written last by EAText_BmpFont/OutlineFont/PolygonFont destructors. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BA4140",
+        "steam_167": "0x00BA3138",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51883,
+      "name": "vt_ResourceMan_Database",
+      "cpp_identifier": "vt_ResourceMan_Database",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Shared base vtable written first by ResourceMan_DDF/PackedFile/MemoryDB/PackedStream ctors. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BB3208",
+        "steam_167": "0x00BB21F8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51884,
+      "name": "vt_PackedFileProvider",
+      "cpp_identifier": "vt_PackedFileProvider",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by PackedFile_InitializeProvider. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BB3610",
+        "steam_167": "0x00BB2600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51885,
+      "name": "vt_EACallStack_EntryCache",
+      "cpp_identifier": "vt_EACallStack_EntryCache",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by EACallStack_EntryCache slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BB6CC4",
+        "steam_167": "0x00BB5C90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51886,
+      "name": "vt_EAProfiler_ProfileHelperTable",
+      "cpp_identifier": "vt_EAProfiler_ProfileHelperTable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by EAProfiler_ProfileHelperTable slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BB76E4",
+        "steam_167": "0x00BB66AC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51887,
+      "name": "vt_RefPackCodec",
+      "cpp_identifier": "vt_RefPackCodec",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by RefPackCodec_ctor. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BBA058",
+        "steam_167": "0x00BB9018",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51888,
+      "name": "vt_UiEffectKind6",
+      "cpp_identifier": "vt_UiEffectKind6",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by UiEffectKind6_InitializeInterfaces. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BBBD20",
+        "steam_167": "0x00BBACC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51889,
+      "name": "vt_WinComboBox",
+      "cpp_identifier": "vt_WinComboBox",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by WinComboBox_InitializeControl. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BBCC60",
+        "steam_167": "0x00BBBC18",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51890,
+      "name": "vt_DialogDrawable",
+      "cpp_identifier": "vt_DialogDrawable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by DialogDrawable_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BBD4BC",
+        "steam_167": "0x00BBC49C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51891,
+      "name": "vt_UiGrid",
+      "cpp_identifier": "vt_UiGrid",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by UiGrid_InitializeFields. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BBE428",
+        "steam_167": "0x00BBD3F8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51892,
+      "name": "vt_ImageCursorProvider",
+      "cpp_identifier": "vt_ImageCursorProvider",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ImageCursorProvider_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BBE770",
+        "steam_167": "0x00BBD790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51893,
+      "name": "vt_StaticRotate",
+      "cpp_identifier": "vt_StaticRotate",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by StaticRotate_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BC0640",
+        "steam_167": "0x00BBF648",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51894,
+      "name": "vt_UiStdDrawable",
+      "cpp_identifier": "vt_UiStdDrawable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by UiStdDrawable_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BC0840",
+        "steam_167": "0x00BBF7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51895,
+      "name": "vt_UiTextEdit",
+      "cpp_identifier": "vt_UiTextEdit",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by UiTextEdit_InitializeFields. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BC1038",
+        "steam_167": "0x00BBFFD8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51896,
+      "name": "vt_UTFWin_HitMaskBinder",
+      "cpp_identifier": "vt_UTFWin_HitMaskBinder",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UTFWin_HitMaskBinder slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BC1A84",
+        "steam_167": "0x00BC0A24",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51897,
+      "name": "vt_UTFWin_SerAutoUpdate",
+      "cpp_identifier": "vt_UTFWin_SerAutoUpdate",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UTFWin_SerAutoUpdate slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BC1D70",
+        "steam_167": "0x00BC0D10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51898,
+      "name": "vt_UTFWin_SerializationService",
+      "cpp_identifier": "vt_UTFWin_SerializationService",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UTFWin_SerializationService slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BC1E28",
+        "steam_167": "0x00BC0DC8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51899,
+      "name": "vt_UTFWin_TextureBinder",
+      "cpp_identifier": "vt_UTFWin_TextureBinder",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UTFWin_TextureBinder slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BC1E8C",
+        "steam_167": "0x00BC0E2C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51900,
+      "name": "vt_AnimationTimeScaleController",
+      "cpp_identifier": "vt_AnimationTimeScaleController",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by AnimationTimeScaleController_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BC3140",
+        "steam_167": "0x00BC20C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51901,
+      "name": "vt_AnimationHoldPoseController",
+      "cpp_identifier": "vt_AnimationHoldPoseController",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by AnimationHoldPoseController_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BC31E0",
+        "steam_167": "0x00BC2178",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51902,
+      "name": "vt_AnimationProceduralMotionController",
+      "cpp_identifier": "vt_AnimationProceduralMotionController",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by AnimationProceduralMotionController_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BC3248",
+        "steam_167": "0x00BC21E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51903,
+      "name": "vt_Animation_TrackManager",
+      "cpp_identifier": "vt_Animation_TrackManager",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Animation_TrackManager slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BCCAD8",
+        "steam_167": "0x00BCBA70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51904,
+      "name": "vt_CommandDispatcher",
+      "cpp_identifier": "vt_CommandDispatcher",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by CommandDispatcher_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BCCEF4",
+        "steam_167": "0x00BCBE94",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51905,
+      "name": "vt_CAS_CompositorCache",
+      "cpp_identifier": "vt_CAS_CompositorCache",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by CAS_CompositorCache slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BE3608",
+        "steam_167": "0x00BE2580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51906,
+      "name": "vt_CAS_FacialBlendResource",
+      "cpp_identifier": "vt_CAS_FacialBlendResource",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by CAS_FacialBlendResource slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BE417C",
+        "steam_167": "0x00BE30FC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51907,
+      "name": "vt_CompositorClearOp",
+      "cpp_identifier": "vt_CompositorClearOp",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by CompositorClearOp_ConstructPackedFields. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BE72F0",
+        "steam_167": "0x00BE6278",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51908,
+      "name": "vt_CompositorBlitOp",
+      "cpp_identifier": "vt_CompositorBlitOp",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by CompositorBlitOp_ConstructPackedFields. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BE7348",
+        "steam_167": "0x00BE62D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51909,
+      "name": "vt_CompositorFabricOp",
+      "cpp_identifier": "vt_CompositorFabricOp",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by CompositorFabricOp_ConstructPackedFields. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BE7460",
+        "steam_167": "0x00BE63E8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51910,
+      "name": "vt_CAS_TextureCompositorResource",
+      "cpp_identifier": "vt_CAS_TextureCompositorResource",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by CAS_TextureCompositorResource slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BE7950",
+        "steam_167": "0x00BE68D8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51911,
+      "name": "vt_Footprint",
+      "cpp_identifier": "vt_Footprint",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by Footprint_DeletingDtor. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BECB20",
+        "steam_167": "0x00BEBA98",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51912,
+      "name": "vt_PhysicsSimMsg",
+      "cpp_identifier": "vt_PhysicsSimMsg",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by PhysicsSimMsg_ctor. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BF0EC0",
+        "steam_167": "0x00BEFE50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51913,
+      "name": "vt_TextureCompositorFixup",
+      "cpp_identifier": "vt_TextureCompositorFixup",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Shared base vtable written first by SimHeadIsolationModifier/PaintingFixup/GhostFixup/TexCompFixupLOD ctors. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BF0FDC",
+        "steam_167": "0x00BEFF6C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51914,
+      "name": "vt_Renderer_AnimatedTexture",
+      "cpp_identifier": "vt_Renderer_AnimatedTexture",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Renderer_AnimatedTexture slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BF106C",
+        "steam_167": "0x00BEFFFC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51915,
+      "name": "vt_GhostFixup",
+      "cpp_identifier": "vt_GhostFixup",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by GhostFixup_InitializeStyleAndFlags. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BF3C30",
+        "steam_167": "0x00BF2BA8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51916,
+      "name": "vt_Renderer_UnpackedMaterialItems",
+      "cpp_identifier": "vt_Renderer_UnpackedMaterialItems",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Renderer_UnpackedMaterialItems slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BF6AD4",
+        "steam_167": "0x00BF5A54",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51917,
+      "name": "vt_RenderComponent",
+      "cpp_identifier": "vt_RenderComponent",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by RenderComponent_InitializeSceneModel. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BFA840",
+        "steam_167": "0x00BF97F8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51918,
+      "name": "vt_Renderer_SceneNode",
+      "cpp_identifier": "vt_Renderer_SceneNode",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Renderer_SceneNode slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BFACDC",
+        "steam_167": "0x00BF9C94",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51919,
+      "name": "vt_TexCompFixupLOD",
+      "cpp_identifier": "vt_TexCompFixupLOD",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by TexCompFixupLOD_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BFAF88",
+        "steam_167": "0x00BF9F3C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51920,
+      "name": "vt_Renderer_cResourceManager",
+      "cpp_identifier": "vt_Renderer_cResourceManager",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Renderer_cResourceManager slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00BFD9F8",
+        "steam_167": "0x00BFC990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51921,
+      "name": "vt_MemoryDB",
+      "cpp_identifier": "vt_MemoryDB",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by MemoryDB_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BFE660",
+        "steam_167": "0x00BFD5F8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51922,
+      "name": "vt_PackedStream",
+      "cpp_identifier": "vt_PackedStream",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by PackedStream_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BFE800",
+        "steam_167": "0x00BFD790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51923,
+      "name": "vt_TypedFactory",
+      "cpp_identifier": "vt_TypedFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by TypedFactory_ctor. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00BFEB88",
+        "steam_167": "0x00BFDB18",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51924,
+      "name": "vt_UiScriptWindowProcedure",
+      "cpp_identifier": "vt_UiScriptWindowProcedure",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by UiScriptWindowProcedure_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C021C8",
+        "steam_167": "0x00C01158",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51925,
+      "name": "vt_ThreadJobManager",
+      "cpp_identifier": "vt_ThreadJobManager",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ThreadJobManager_InitCancelObject. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C03CFC",
+        "steam_167": "0x00C02C8C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51926,
+      "name": "vt_PointDestination",
+      "cpp_identifier": "vt_PointDestination",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by PointDestination_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C05238",
+        "steam_167": "0x00C041C8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51927,
+      "name": "vt_SlotArrayDestination",
+      "cpp_identifier": "vt_SlotArrayDestination",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by SlotArrayDestination_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C0528C",
+        "steam_167": "0x00C0421C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51928,
+      "name": "vt_RouteGoal",
+      "cpp_identifier": "vt_RouteGoal",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by RouteGoal_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C05498",
+        "steam_167": "0x00C04428",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51929,
+      "name": "vt_TreeTemplate",
+      "cpp_identifier": "vt_TreeTemplate",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by TreeTemplate_ConstructDefault. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C1728C",
+        "steam_167": "0x00C16214",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51930,
+      "name": "vt_HttpHeader",
+      "cpp_identifier": "vt_HttpHeader",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by HttpHeader_InitHeaders. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C188DC",
+        "steam_167": "0x00C17860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51931,
+      "name": "vt_ReflectedType",
+      "cpp_identifier": "vt_ReflectedType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ReflectedType_InitializeHeader. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C1B280",
+        "steam_167": "0x00C1A208",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51932,
+      "name": "vt_PersistWriter",
+      "cpp_identifier": "vt_PersistWriter",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by PersistWriter_ConstructStorage. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C1B290",
+        "steam_167": "0x00C1A218",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51933,
+      "name": "vt_WindowCursorProvider",
+      "cpp_identifier": "vt_WindowCursorProvider",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by WindowCursorProvider_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C1FAF8",
+        "steam_167": "0x00C1EAB8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51934,
+      "name": "vt_Sacs_WalkerClipMonitor",
+      "cpp_identifier": "vt_Sacs_WalkerClipMonitor",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by Sacs_WalkerClipMonitor_InitRequestList. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C21380",
+        "steam_167": "0x00C20348",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51935,
+      "name": "vt_AnimatedSimBody",
+      "cpp_identifier": "vt_AnimatedSimBody",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by AnimatedSimBody slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C282EC",
+        "steam_167": "0x00C27294",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51936,
+      "name": "vt_AnimatedStairsBody",
+      "cpp_identifier": "vt_AnimatedStairsBody",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by AnimatedStairsBody_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C283E8",
+        "steam_167": "0x00C27390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51937,
+      "name": "vt_Audio_EventModifier",
+      "cpp_identifier": "vt_Audio_EventModifier",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Audio_EventModifier slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C2A6C0",
+        "steam_167": "0x00C296B8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51938,
+      "name": "vt_Audio_PrimitiveWater",
+      "cpp_identifier": "vt_Audio_PrimitiveWater",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Audio_PrimitiveWater slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C2B068",
+        "steam_167": "0x00C2A060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51939,
+      "name": "vt_SIGS_VideoItemProxy",
+      "cpp_identifier": "vt_SIGS_VideoItemProxy",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by SIGS_VideoItemProxy slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C2CC64",
+        "steam_167": "0x00C2BC34",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51940,
+      "name": "vt_SIGS_VideoFrameResamplerYV12",
+      "cpp_identifier": "vt_SIGS_VideoFrameResamplerYV12",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by SIGS_VideoFrameResamplerYV12 slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C322B4",
+        "steam_167": "0x00C31294",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51941,
+      "name": "vt_AudioVoice",
+      "cpp_identifier": "vt_AudioVoice",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by AudioVoice_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C3B948",
+        "steam_167": "0x00C3A930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51942,
+      "name": "vt_Swarm_Sims3DecalManager",
+      "cpp_identifier": "vt_Swarm_Sims3DecalManager",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Swarm_Sims3DecalManager slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C433C0",
+        "steam_167": "0x00C423A8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51943,
+      "name": "vt_Swarm_cVisualEffect",
+      "cpp_identifier": "vt_Swarm_cVisualEffect",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Swarm_cVisualEffect slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C43588",
+        "steam_167": "0x00C42570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51944,
+      "name": "vt_GameObjectComponent",
+      "cpp_identifier": "vt_GameObjectComponent",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Shared base vtable written by Animation/Effect/Steering/SpeedTreeTreeData component ctors/dtors. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C44278",
+        "steam_167": "0x00C43260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51945,
+      "name": "vt_ObjectSoundComponent",
+      "cpp_identifier": "vt_ObjectSoundComponent",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ObjectSound_ConstructComponent. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C44628",
+        "steam_167": "0x00C43610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51946,
+      "name": "vt_Objects_FootprintComponent",
+      "cpp_identifier": "vt_Objects_FootprintComponent",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Objects_FootprintComponent slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C448EC",
+        "steam_167": "0x00C438E8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51947,
+      "name": "vt_ModelComponent",
+      "cpp_identifier": "vt_ModelComponent",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ModelComponent_ConstructDefaultState. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C44BD0",
+        "steam_167": "0x00C43BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51948,
+      "name": "vt_SlotComponent",
+      "cpp_identifier": "vt_SlotComponent",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by SlotComponent_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C45338",
+        "steam_167": "0x00C44320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51949,
+      "name": "vt_DownloadContent_ContentManager",
+      "cpp_identifier": "vt_DownloadContent_ContentManager",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by DownloadContent_ContentManager slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C47EE8",
+        "steam_167": "0x00C46EE8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51950,
+      "name": "vt_Sims3PackEntryStream",
+      "cpp_identifier": "vt_Sims3PackEntryStream",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by Sims3PackEntryStream_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C50A1C",
+        "steam_167": "0x00C4F9F4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51951,
+      "name": "vt_DownloadContent_SimStorageManager",
+      "cpp_identifier": "vt_DownloadContent_SimStorageManager",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by DownloadContent_SimStorageManager slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C516C8",
+        "steam_167": "0x00C506A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51952,
+      "name": "vt_VideoRecording_CompletedAudioBuffers",
+      "cpp_identifier": "vt_VideoRecording_CompletedAudioBuffers",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by VideoRecording_CompletedAudioBuffers slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C52F54",
+        "steam_167": "0x00C51EDC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51953,
+      "name": "vt_FenceLODCreator_ColumnTypes",
+      "cpp_identifier": "vt_FenceLODCreator_ColumnTypes",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by FenceLODCreator_ColumnTypes slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C61068",
+        "steam_167": "0x00C60000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51954,
+      "name": "vt_FenceLODCreator_FenceMap",
+      "cpp_identifier": "vt_FenceLODCreator_FenceMap",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by FenceLODCreator_FenceMap slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C61D2C",
+        "steam_167": "0x00C60CC4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51955,
+      "name": "vt_FenceSnowRenderer",
+      "cpp_identifier": "vt_FenceSnowRenderer",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by FenceSnowRenderer slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C62378",
+        "steam_167": "0x00C61318",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51956,
+      "name": "vt_ByteWorldGrid",
+      "cpp_identifier": "vt_ByteWorldGrid",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ByteWorldGrid_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C63204",
+        "steam_167": "0x00C621A4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51957,
+      "name": "vt_UInt16WorldGrid",
+      "cpp_identifier": "vt_UInt16WorldGrid",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by UInt16WorldGrid_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C63210",
+        "steam_167": "0x00C621B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51958,
+      "name": "vt_LotRenderer_FloorGeometry",
+      "cpp_identifier": "vt_LotRenderer_FloorGeometry",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by LotRenderer_FloorGeometry slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C636E0",
+        "steam_167": "0x00C62680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51959,
+      "name": "vt_World_FloorLODCreator",
+      "cpp_identifier": "vt_World_FloorLODCreator",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by World_FloorLODCreator slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C63A58",
+        "steam_167": "0x00C629F8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51960,
+      "name": "vt_FloorThicknessLODCreator",
+      "cpp_identifier": "vt_FloorThicknessLODCreator",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by FloorThicknessLODCreator slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C64E48",
+        "steam_167": "0x00C63DF4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51961,
+      "name": "vt_FourWordGrid",
+      "cpp_identifier": "vt_FourWordGrid",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by FourWordGrid_InitializeStorage. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C660F0",
+        "steam_167": "0x00C650A4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51962,
+      "name": "vt_Lot",
+      "cpp_identifier": "vt_Lot",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by Lot_ctor. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C662A0",
+        "steam_167": "0x00C65268",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51963,
+      "name": "vt_QuadGenerationData",
+      "cpp_identifier": "vt_QuadGenerationData",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by QuadGenerationData slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C6AB0C",
+        "steam_167": "0x00C69AE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51964,
+      "name": "vt_Renderer_Pond",
+      "cpp_identifier": "vt_Renderer_Pond",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Renderer_Pond slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C6EE10",
+        "steam_167": "0x00C6DDF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51965,
+      "name": "vt_RoofPolygon",
+      "cpp_identifier": "vt_RoofPolygon",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by RoofPolygon_ConstructThreeProperties. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C736A8",
+        "steam_167": "0x00C724B8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51966,
+      "name": "vt_StairLODCreator",
+      "cpp_identifier": "vt_StairLODCreator",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by StairLODCreator slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C76E44",
+        "steam_167": "0x00C75E04",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51967,
+      "name": "vt_WallSimplifiedData",
+      "cpp_identifier": "vt_WallSimplifiedData",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by WallSimplifiedData slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C78924",
+        "steam_167": "0x00C778D4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51968,
+      "name": "vt_FenceLODCreator_WindowTypes",
+      "cpp_identifier": "vt_FenceLODCreator_WindowTypes",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by FenceLODCreator_WindowTypes slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C79558",
+        "steam_167": "0x00C78508",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51969,
+      "name": "vt_CatalogProduct",
+      "cpp_identifier": "vt_CatalogProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Shared base vtable written first by CatalogProduct_ConstructCommonDefaults. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7CA50",
+        "steam_167": "0x00C7BA18",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51970,
+      "name": "vt_TerrainBrushProduct",
+      "cpp_identifier": "vt_TerrainBrushProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by TerrainBrushProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7CA94",
+        "steam_167": "0x00C7BA5C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51971,
+      "name": "vt_CurvedPoolProduct",
+      "cpp_identifier": "vt_CurvedPoolProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by CurvedPoolProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7CAB8",
+        "steam_167": "0x00C7BA80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51972,
+      "name": "vt_FoundationProduct",
+      "cpp_identifier": "vt_FoundationProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by FoundationProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7CB38",
+        "steam_167": "0x00C7BB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51973,
+      "name": "vt_ObjectProduct",
+      "cpp_identifier": "vt_ObjectProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ObjectProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7D184",
+        "steam_167": "0x00C7C14C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51974,
+      "name": "vt_RoofPatternProduct",
+      "cpp_identifier": "vt_RoofPatternProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by RoofPatternProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7D300",
+        "steam_167": "0x00C7C2C8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51975,
+      "name": "vt_ToolProxyProduct",
+      "cpp_identifier": "vt_ToolProxyProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ToolProxyProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7D390",
+        "steam_167": "0x00C7C358",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51976,
+      "name": "vt_WallStyleProduct",
+      "cpp_identifier": "vt_WallStyleProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by WallStyleProduct_Construct. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C7D3B4",
+        "steam_167": "0x00C7C37C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51977,
+      "name": "vt_UserToolObject_SlotTestCandidate",
+      "cpp_identifier": "vt_UserToolObject_SlotTestCandidate",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolObject_SlotTestCandidate slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C7F2B4",
+        "steam_167": "0x00C7E274",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51978,
+      "name": "vt_UserToolCurvedPool",
+      "cpp_identifier": "vt_UserToolCurvedPool",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolCurvedPool slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C7FDA8",
+        "steam_167": "0x00C7ED68",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51979,
+      "name": "vt_UserToolFireplace",
+      "cpp_identifier": "vt_UserToolFireplace",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolFireplace slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C80EE8",
+        "steam_167": "0x00C7FEB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51980,
+      "name": "vt_UserToolLevelFloorRect",
+      "cpp_identifier": "vt_UserToolLevelFloorRect",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolLevelFloorRect slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C82DF8",
+        "steam_167": "0x00C81DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51981,
+      "name": "vt_UserToolSledgeHammer",
+      "cpp_identifier": "vt_UserToolSledgeHammer",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolSledgeHammer slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C850C8",
+        "steam_167": "0x00C84088",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51982,
+      "name": "vt_ToolUndoable",
+      "cpp_identifier": "vt_ToolUndoable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Shared base vtable written first by ToolUndoable_Initialize and last by UserToolUndoable* dtors. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C85E00",
+        "steam_167": "0x00C84DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51983,
+      "name": "vt_UserToolUndoableFenceDesignMode",
+      "cpp_identifier": "vt_UserToolUndoableFenceDesignMode",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolUndoableFenceDesignMode slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C86408",
+        "steam_167": "0x00C853C8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51984,
+      "name": "vt_PaintUndoable",
+      "cpp_identifier": "vt_PaintUndoable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by PaintUndoable_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C86AF0",
+        "steam_167": "0x00C85AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51985,
+      "name": "vt_ObjectDesignCommand",
+      "cpp_identifier": "vt_ObjectDesignCommand",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by ObjectDesignCommand_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C86E68",
+        "steam_167": "0x00C85E28",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51986,
+      "name": "vt_UserToolUndoableRoofPattern",
+      "cpp_identifier": "vt_UserToolUndoableRoofPattern",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolUndoableRoofPattern slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C87098",
+        "steam_167": "0x00C86058",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51987,
+      "name": "vt_UserToolUndoableRoofPitch",
+      "cpp_identifier": "vt_UserToolUndoableRoofPitch",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolUndoableRoofPitch slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C87168",
+        "steam_167": "0x00C86128",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51988,
+      "name": "vt_UserToolUndoableStiltedFoundationDesignMode",
+      "cpp_identifier": "vt_UserToolUndoableStiltedFoundationDesignMode",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserToolUndoableStiltedFoundationDesignMode slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C87368",
+        "steam_167": "0x00C86328",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51989,
+      "name": "vt_TerrainSculptUndoable",
+      "cpp_identifier": "vt_TerrainSculptUndoable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by TerrainSculptUndoable_Initialize. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00C87498",
+        "steam_167": "0x00C86458",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51990,
+      "name": "vt_UndoableWater",
+      "cpp_identifier": "vt_UndoableWater",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UndoableWater slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C88208",
+        "steam_167": "0x00C871C8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51991,
+      "name": "vt_UserTool_Wall",
+      "cpp_identifier": "vt_UserTool_Wall",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by UserTool_Wall slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C885D0",
+        "steam_167": "0x00C87590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51992,
+      "name": "vt_Scripting_XmlStringCache",
+      "cpp_identifier": "vt_Scripting_XmlStringCache",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 72: Steam-matched vtable proven by Scripting_XmlStringCache slash-tagged ctor/dtor.",
+      "rvas": {
+        "retail_167": "0x00C8C28C",
+        "steam_167": "0x00C8B24C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51993,
+      "name": "vt_AppLoadingScreen",
+      "cpp_identifier": "vt_AppLoadingScreen",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 71: Proven by AppLoadingScreen_ConstructState. [Steam 1-to-1 bijection]",
+      "rvas": {
+        "retail_167": "0x00CF5A50",
+        "steam_167": "0x00CF4A10",
         "ea_169": null,
         "origin_169": null
       }
