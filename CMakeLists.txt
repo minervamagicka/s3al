@@ -117,4 +117,17 @@ if(S3AL_BUILD_TESTS)
         NAME s3al_test_database
         COMMAND s3al_test_database "${CMAKE_CURRENT_SOURCE_DIR}/dist/s3al.bin"
     )
+
+    if(S3AL_BUILD_RUNTIME AND WIN32)
+        add_executable(s3al_test_client tests/test_client_integration.cpp)
+        target_link_libraries(s3al_test_client PRIVATE s3al::client)
+        add_dependencies(s3al_test_client s3al_runtime)
+        if(MSVC)
+            target_compile_options(s3al_test_client PRIVATE /W4 /permissive- /EHsc /utf-8)
+        endif()
+        add_test(
+            NAME s3al_test_client
+            COMMAND s3al_test_client
+        )
+    endif()
 endif()

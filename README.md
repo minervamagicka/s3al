@@ -3,6 +3,8 @@
 
   # Sims 3 Address Library (`s3al`)
   *Universal `.asi` mod compatibility across every PC version of The Sims 3.*
+
+  [**Browse Symbols Online (`minervamagicka.github.io/s3al`) &rarr;**](https://minervamagicka.github.io/s3al/)
 </div>
 
 ---
@@ -43,6 +45,7 @@ That's it. You literally do not have to worry about anything else here, go and b
 `s3al` uses a hybrid single-header + runtime design, to make this as easy as possible to use.
 - **Zero `.lib` linking required**, just `#include <s3al.hpp>`.
 - **Load-order immune**, so if your `.asi` loads alphabetically *before* `s3al.asi`, `s3al.hpp` automatically loads and initializes `s3al.asi` on demand via `LoadLibraryW`.
+- **EA App 1.69 `.ooa` unpacking-aware**, via `s3al::on_code_ready(...)`—runs immediately on Retail/Steam 1.67, or defers automatically until `.ooa` finishes decrypting `.text` before `WinMain` on 1.69 (even if the player uses `version.dll` as their ASI loader!).
 - **Lock-free $O(\log N)$ lookups**, plus `s3al::Relocation<T>` wrappers for zero-overhead cached function/pointer calls.
 
 But how do you use s3al, you may be asking...
@@ -84,12 +87,15 @@ void OnModAttach() {
         return;
     }
 
-    // Resolve addresses directly or through Relocation<T>:
-    uintptr_t addr = ExeEntryPoint.address();
+    // Install inline hooks / byte patches inside on_code_ready() so they run immediately
+    // on Retail/Steam 1.67, or right after .ooa decrypts .text on EA App / Origin 1.69:
+    s3al::on_code_ready([] {
+        uintptr_t addr = ExeEntryPoint.address();
 
-    // Or resolve ad-hoc typed function / data pointers:
-    // auto fn = s3al::resolve_fn<void(__cdecl*)(int)>(1234);
-    // auto* ptr = s3al::resolve_ptr<uint32_t>(1235);
+        // Or resolve ad-hoc typed function / data pointers:
+        // auto fn = s3al::resolve_fn<void(__cdecl*)(int)>(1234);
+        // auto* ptr = s3al::resolve_ptr<uint32_t>(1235);
+    });
 }
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
@@ -113,9 +119,9 @@ All address data lives in human-readable JSON under [`database/`](database/) so 
 > **Golden Rule of IDs:** Once an `id` is published in a release, **never delete or reuse it**. Renaming `name` or `cpp_identifier` as reverse engineering improves is 100% safe and won't break existing compiled `.asi` mods!
 
 > **Important Note on EA App 1.69 (`.ooa` Encryption)**
-> Unlike Retail 1.67 and Steam 1.67 (whose `.text` sections are completely unencrypted on disk), **EA App 1.69 (`TS3.exe`)** uses EA's `.ooa` (`Core/Activation.dll`) wrapper, which AES-encrypts `.text`, `.rdata`, and `.data` on disk and decrypts them in memory at startup before resolving the game's imports (`d3d9.dll`, etc.).
+> Unlike Retail 1.67 and Steam 1.67 (whose `.text` sections are completely unencrypted on disk), **EA App 1.69 (`TS3.exe`)** uses EA's `.ooa` (`Core/Activation.dll`) wrapper, which AES-encrypts `.text` and `.data` on disk and decrypts them in memory at startup before resolving the game's imports (`d3d9.dll`, etc.).
 > - **For Reverse Engineers (Ghidra):** Do **not** load `TS3.exe` (1.69) directly from disk into Ghidra, because its `.text` section is encrypted until launched. Launch the game once and dump the unpacked `TS3.exe` process from memory (e.g. with Scylla / x32dbg), *then* import that unpacked dump into Ghidra for Version Tracking!
-> - **For `.asi` Modders & Players:** Use `d3d9.dll` (or Ultimate ASI Loader's delayed/OEP hook mode) rather than `version.dll` so inline hooks and memory patches apply *after* `.ooa` finishes decrypting `.text` in memory. (`s3al` itself fingerprints the unencrypted PE header, so `s3al::resolve()` works at any stage!)
+> - **For `.asi` Modders:** Wrap any code that reads, hooks, or patches `.text`/`.data` inside **`s3al::on_code_ready([] { ... })`**. (`s3al::resolve()` works at any stage, and `s3al::on_code_ready` automatically waits until `.ooa` finishes unpacking `.text` and resolving all IAT entries before `WinMainCRTStartup`!)
 
 ### 1. Capture an Executable Fingerprint
 
@@ -126,19 +132,27 @@ python tools/inspect_exe.py "C:\Path\To\EA\TS3.exe"      --update-key ea_169
 python tools/inspect_exe.py "C:\Path\To\Origin\TS3.exe"  --update-key origin_169
 ```
 
-### 2. Export Symbols from Ghidra & Merge
+### 2. Import & Export Symbols with Ghidra
 
-1. Open your analyzed `TS3W.exe` / `TS3.exe` in Ghidra (use Ghidra's **Version Tracking** or **BinDiff** to propagate matches from Retail 1.67 to Steam 1.67 and EA 1.69).
-2. In Ghidra's **Script Manager**, add `tools/ghidra` as a script directory and run **`export_s3al.py`**.
-3. Merge the exported JSON into `database/addresses.json` (preserving all existing IDs and assigning new sequential IDs to new symbols):
-   ```powershell
-   python tools/import_symbols.py retail_export.json
-   ```
-   Symbols are matched by name. If you renamed one in Ghidra, change its `name` in `addresses.json` first, otherwise the import is refused. It is also refused if one name (e.g. an overload) appears at two addresses.
+- **Pull `s3al` symbols into Ghidra (`s3al` &rarr; Ghidra):** In Ghidra's **Script Manager**, add `tools/ghidra` and run **`import_s3al.py`**. By default, it preserves any custom names you already reversed locally and prints a diff report!
+- **Export new symbols from Ghidra (Ghidra &rarr; `s3al`):**
+  1. Open your analyzed `TS3W.exe` / unpacked `TS3.exe` in Ghidra (use Ghidra's **Version Tracking** or **BinDiff** to propagate matches across builds).
+  2. Run **`export_s3al.py`** from Ghidra's Script Manager.
+  3. Merge the exported JSON into `database/addresses.json` (preserving all existing IDs and assigning new sequential IDs to new symbols):
+     ```powershell
+     python tools/import_symbols.py retail_export.json
+     ```
+     Symbols are matched by name. If you renamed one in Ghidra, change its `name` in `addresses.json` first, otherwise the import is refused. It is also refused if one name (e.g. an overload) appears at two addresses.
 
-### 3. Compile `s3al.bin` & Regenerate `include/s3al_ids.hpp`
+### 3. Query Symbols & Compile `s3al.bin`
 
 ```powershell
+# Look up any Ghidra VA (0x00400000+), RVA, crash-log offset, ID, or keyword:
+python tools/query_db.py 0x00F7FD51
+python tools/query_db.py --search entry
+python tools/query_db.py --stats
+
+# Compile dist/s3al.bin and regenerate include/s3al_ids.hpp:
 python tools/build_db.py
 python tools/build_db.py --dump dist/s3al.bin
 ```

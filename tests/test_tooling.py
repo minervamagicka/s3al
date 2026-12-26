@@ -14,7 +14,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 import build_db  # noqa: E402
+import build_site  # noqa: E402
 import import_symbols  # noqa: E402
+import query_db  # noqa: E402
 
 
 class S3alToolingTests(unittest.TestCase):
@@ -238,6 +240,51 @@ class S3alToolingTests(unittest.TestCase):
             past_end = {"id": 1, "name": "SymA", "rvas": {"steam_167": "0x00E5A000"}}
             with self.assertRaisesRegex(ValueError, "steam_167.*outside the image"):
                 self._build_header(Path(tmp), past_end)
+            in_pe_header = {"id": 1, "name": "SymA", "rvas": {"steam_167": "0x00000400"}}
+            with self.assertRaisesRegex(ValueError, "steam_167.*inside the PE header"):
+                self._build_header(Path(tmp), in_pe_header)
+
+    def test_query_db_va_rva_and_nearest_lookup(self) -> None:
+        versions, addresses_doc = query_db.load_db(
+            REPO_ROOT / "database" / "versions.json",
+            REPO_ROOT / "database" / "addresses.json",
+        )
+        entries = addresses_doc["addresses"]
+
+        # Exact lookup via Ghidra 0x00400000-based VA on Retail 1.67 (0x00400000 + 0x00B7FD51)
+        exact_va, _ = query_db.lookup_by_address(versions, entries, 0x00F7FD51)
+        self.assertEqual([e["id"] for e in exact_va], [1])
+
+        # Exact lookup via raw RVA on Steam 1.67 (0x00B7F371)
+        exact_rva, _ = query_db.lookup_by_address(versions, entries, 0x00B7F371)
+        self.assertEqual([e["id"] for e in exact_rva], [1])
+
+        # Nearest preceding symbol lookup (+0x1F past Retail 1.67 ExeEntryPoint VA)
+        exact_none, nearest = query_db.lookup_by_address(versions, entries, 0x00F7FD51 + 0x1F)
+        self.assertEqual(exact_none, [])
+        self.assertEqual(nearest["retail_167"]["entry"]["id"], 1)
+        self.assertEqual(nearest["retail_167"]["offset"], 0x1F)
+
+        stats = query_db.compute_stats(versions, addresses_doc)
+        self.assertEqual(stats["total_entries"], 1)
+        self.assertEqual(stats["versions"]["retail_167"]["mapped_count"], 1)
+
+    def test_build_site_generates_static_explorer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "site"
+            index_path = build_site.build_site(
+                REPO_ROOT / "database" / "versions.json",
+                REPO_ROOT / "database" / "addresses.json",
+                REPO_ROOT / "assets" / "seal_logo.png",
+                out_dir,
+            )
+            self.assertTrue(index_path.exists())
+            self.assertTrue((out_dir / "seal_logo.png").exists())
+            html = index_path.read_text(encoding="utf-8")
+            self.assertIn("ExeEntryPoint", html)
+            self.assertIn("retail_167", html)
+
+
 
 
 if __name__ == "__main__":

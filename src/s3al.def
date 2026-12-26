@@ -12,4 +12,6 @@ EXPORTS
     s3al_resolve_id
     s3al_resolve_rva_by_name
     s3al_resolve_name
+    s3al_is_code_ready
+    s3al_on_code_ready
     s3al_notify_error

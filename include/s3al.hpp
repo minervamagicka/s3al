@@ -61,6 +61,11 @@ typedef uint32_t(__cdecl* s3al_resolve_rva_fn)(uint32_t id);
 typedef uintptr_t(__cdecl* s3al_resolve_id_fn)(uint32_t id);
 typedef uint32_t(__cdecl* s3al_resolve_rva_by_name_fn)(const char* name);
 typedef uintptr_t(__cdecl* s3al_resolve_name_fn)(const char* name);
+typedef void(__cdecl* s3al_code_ready_callback_fn)(void* user_data);
+typedef int32_t(__cdecl* s3al_is_code_ready_fn)(void);
+typedef int32_t(__cdecl* s3al_on_code_ready_fn)(
+    s3al_code_ready_callback_fn callback,
+    void* user_data);
 typedef void(__cdecl* s3al_notify_error_fn)(
     const char* mod_name,
     uint32_t required_db_revision,
@@ -118,6 +123,8 @@ struct ApiTable {
     s3al_resolve_id_fn resolve_id = nullptr;
     s3al_resolve_rva_by_name_fn resolve_rva_by_name = nullptr;
     s3al_resolve_name_fn resolve_name = nullptr;
+    s3al_is_code_ready_fn is_code_ready = nullptr;
+    s3al_on_code_ready_fn on_code_ready = nullptr;
     s3al_notify_error_fn notify_error = nullptr;
 };
 
@@ -242,6 +249,10 @@ inline const ApiTable& bind_runtime() noexcept {
             ::GetProcAddress(mod, "s3al_resolve_rva_by_name"));
         tbl.resolve_name =
             reinterpret_cast<s3al_resolve_name_fn>(::GetProcAddress(mod, "s3al_resolve_name"));
+        tbl.is_code_ready =
+            reinterpret_cast<s3al_is_code_ready_fn>(::GetProcAddress(mod, "s3al_is_code_ready"));
+        tbl.on_code_ready =
+            reinterpret_cast<s3al_on_code_ready_fn>(::GetProcAddress(mod, "s3al_on_code_ready"));
         tbl.notify_error =
             reinterpret_cast<s3al_notify_error_fn>(::GetProcAddress(mod, "s3al_notify_error"));
 
@@ -399,6 +410,62 @@ inline uintptr_t resolve_checked(
 inline uintptr_t resolve_name(const char* symbol_name) noexcept {
     const auto& api = detail::bind_runtime();
     return (api.bind_status == Status::Ok && api.resolve_name) ? api.resolve_name(symbol_name) : 0;
+}
+
+// Returns true if the game's .text / .data sections are unpacked and safe to read, patch, or hook.
+// Always true on Retail 1.67 and Steam 1.67; on EA App / Origin 1.69 (.ooa), becomes true once
+// Core/Activation.dll finishes decrypting .text and resolving imports before WinMainCRTStartup.
+inline bool is_code_ready() noexcept {
+    const auto& api = detail::bind_runtime();
+    if (api.bind_status != Status::Ok) {
+        return false;
+    }
+    return api.is_code_ready ? (api.is_code_ready() != 0) : true;
+}
+
+// Runs `callback(user_data)` immediately if `.text` is already unpacked, or automatically defers it
+// until the exact moment `.ooa` finishes decrypting `.text` (before WinMain runs) on EA/Origin 1.69.
+inline bool on_code_ready(s3al_code_ready_callback_fn callback, void* user_data = nullptr) noexcept {
+    if (!callback) {
+        return false;
+    }
+    const auto& api = detail::bind_runtime();
+    if (api.bind_status != Status::Ok) {
+        return false;
+    }
+    if (api.on_code_ready) {
+        return api.on_code_ready(callback, user_data) != 0;
+    }
+    callback(user_data);
+    return true;
+}
+
+namespace detail {
+
+template <typename Decayed>
+struct CodeReadyThunk {
+    static void __cdecl invoke(void* ctx) {
+        auto* callable = static_cast<Decayed*>(ctx);
+        (*callable)();
+        delete callable;
+    }
+};
+
+}  // namespace detail
+
+// Convenience C++17 overload accepting any zero-argument lambda or callable:
+//   s3al::on_code_ready([] { InstallHooks(); });
+template <
+    typename Fn,
+    std::enable_if_t<std::is_invocable_v<std::decay_t<Fn>&>, int> = 0>
+inline bool on_code_ready(Fn&& fn) {
+    using Decayed = std::decay_t<Fn>;
+    auto* heap_fn = new Decayed(std::forward<Fn>(fn));
+    const bool ok = on_code_ready(&detail::CodeReadyThunk<Decayed>::invoke, heap_fn);
+    if (!ok) {
+        delete heap_fn;
+    }
+    return ok;
 }
 
 // Resolves a permanent numeric ID directly to a typed pointer (global variable, vtable, patch site).

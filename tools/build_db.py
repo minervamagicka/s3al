@@ -173,6 +173,10 @@ def build_database(
             for vkey in version_keys
         ]
         for vkey, rva, size_img in zip(version_keys, rva_row, image_sizes):
+            if 0 < rva < 0x1000:
+                raise ValueError(
+                    f"id[{entry_id}].rvas.{vkey} 0x{rva:08X} lies inside the PE header (< 0x1000)"
+                )
             if size_img and rva >= size_img:  # size is 0 until the build is fingerprinted
                 raise ValueError(
                     f"id[{entry_id}].rvas.{vkey} 0x{rva:08X} is outside the image "

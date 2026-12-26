@@ -12,15 +12,54 @@
 #include <atomic>
 #include <cstdarg>
 #include <cstdio>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
 #include <string>
 #include <unordered_set>
+#include <vector>
+
+extern "C" typedef void(__cdecl* s3al_code_ready_callback_fn)(void* user_data);
 
 namespace {
 
 constexpr uint32_t kApiVersion = 1;
+
+// Minimal NT loader notification definitions for observing .ooa import resolution
+// without linking ntdll.lib or touching DRM code.
+struct NtUnicodeString {
+    USHORT Length;
+    USHORT MaximumLength;
+    PWSTR Buffer;
+};
+
+struct LdrDllLoadedNotificationData {
+    ULONG Flags;
+    const NtUnicodeString* FullDllName;
+    const NtUnicodeString* BaseDllName;
+    PVOID DllBase;
+    ULONG SizeOfImage;
+};
+
+union LdrDllNotificationData {
+    LdrDllLoadedNotificationData Loaded;
+    LdrDllLoadedNotificationData Unloaded;
+};
+
+using PfnLdrDllNotification =
+    VOID(CALLBACK*)(ULONG NotificationReason, const LdrDllNotificationData* NotificationData, PVOID Context);
+using PfnLdrRegisterDllNotification =
+    LONG(NTAPI*)(ULONG Flags, PfnLdrDllNotification NotificationFunction, PVOID Context, PVOID* Cookie);
+using PfnLdrUnregisterDllNotification = LONG(NTAPI*)(PVOID Cookie);
+using PfnGetSystemTimeAsFileTime = VOID(WINAPI*)(LPFILETIME lpSystemTimeAsFileTime);
+
+constexpr ULONG kLdrDllNotificationReasonLoaded = 1;
+
+struct PendingCallback {
+    s3al_code_ready_callback_fn fn = nullptr;
+    void* user_data = nullptr;
+};
 
 struct RuntimeConfig {
     std::string force_version = "auto";
@@ -47,6 +86,16 @@ struct RuntimeState {
 
     bool init_dialog_shown = false;
     std::unordered_set<uint64_t> shown_missing_dialogs;
+
+    // .ooa delayed decryption tracking (EA App / Origin 1.69)
+    std::atomic<bool> code_ready{false};
+    bool has_ooa_section = false;
+    uintptr_t* crt_hook_iat_slot = nullptr;
+    uintptr_t* last_named_iat_slot = nullptr;
+    bool crt_iat_hook_installed = false;
+    PfnGetSystemTimeAsFileTime orig_get_system_time = nullptr;
+    PVOID ldr_notification_cookie = nullptr;
+    std::vector<PendingCallback> pending_callbacks;
 };
 
 RuntimeState& state() {
@@ -121,7 +170,12 @@ RuntimeConfig load_ini_config(const std::filesystem::path& ini_path) {
     return cfg;
 }
 
-bool read_host_pe_fingerprint(uintptr_t module_base, s3al::ExeFingerprint* out_fp) {
+bool read_host_pe_fingerprint(
+    uintptr_t module_base,
+    s3al::ExeFingerprint* out_fp,
+    bool* out_has_ooa,
+    uint32_t* out_rdata_rva,
+    uint32_t* out_rdata_size) {
     if (!module_base || !out_fp) {
         return false;
     }
@@ -140,7 +194,224 @@ bool read_host_pe_fingerprint(uintptr_t module_base, s3al::ExeFingerprint* out_f
     out_fp->time_date_stamp = nt->FileHeader.TimeDateStamp;
     out_fp->size_of_image = nt->OptionalHeader.SizeOfImage;
     out_fp->entry_point_rva = nt->OptionalHeader.AddressOfEntryPoint;
+
+    if (out_has_ooa) *out_has_ooa = false;
+    if (out_rdata_rva) *out_rdata_rva = 0;
+    if (out_rdata_size) *out_rdata_size = 0;
+
+    const IMAGE_SECTION_HEADER* sec = IMAGE_FIRST_SECTION(nt);
+    for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i) {
+        if (std::memcmp(sec[i].Name, ".ooa\0\0\0\0", 5) == 0) {
+            if (out_has_ooa) *out_has_ooa = true;
+        } else if (std::memcmp(sec[i].Name, ".rdata\0\0", 7) == 0) {
+            if (out_rdata_rva) *out_rdata_rva = sec[i].VirtualAddress;
+            if (out_rdata_size) {
+                *out_rdata_size =
+                    sec[i].Misc.VirtualSize ? sec[i].Misc.VirtualSize : sec[i].SizeOfRawData;
+            }
+        }
+    }
     return true;
+}
+
+bool is_resolved_iat_value(uintptr_t val, uintptr_t host_base, uint32_t size_of_image) noexcept {
+    if (val == 0) {
+        return false;
+    }
+    // Unresolved 32-bit ordinal import (0x80000000..0x8000FFFF)
+    if ((val & 0xFFFF0000u) == 0x80000000u) {
+        return false;
+    }
+    // Unresolved IMAGE_IMPORT_BY_NAME RVA (< SizeOfImage)
+    if (val < static_cast<uintptr_t>(size_of_image)) {
+        return false;
+    }
+    // Any address inside the host image itself is not an external DLL export
+    if (val >= host_base && val < host_base + static_cast<uintptr_t>(size_of_image)) {
+        return false;
+    }
+    return true;
+}
+
+void unregister_ldr_notification_locked(RuntimeState& st) {
+    if (!st.ldr_notification_cookie) {
+        return;
+    }
+    if (HMODULE ntdll = ::GetModuleHandleW(L"ntdll.dll")) {
+        auto unregister_fn = reinterpret_cast<PfnLdrUnregisterDllNotification>(
+            ::GetProcAddress(ntdll, "LdrUnregisterDllNotification"));
+        if (unregister_fn) {
+            unregister_fn(st.ldr_notification_cookie);
+        }
+    }
+    st.ldr_notification_cookie = nullptr;
+}
+
+VOID WINAPI hooked_GetSystemTimeAsFileTime(LPFILETIME lpSystemTimeAsFileTime);
+
+bool try_install_crt_iat_hook_locked(RuntimeState& st) {
+    if (st.crt_iat_hook_installed || !st.crt_hook_iat_slot) {
+        return st.crt_iat_hook_installed;
+    }
+    const uintptr_t current_val = *st.crt_hook_iat_slot;
+    if (!is_resolved_iat_value(current_val, st.host_base, st.host_fp.size_of_image)) {
+        return false;
+    }
+
+    DWORD old_protect = 0;
+    if (!::VirtualProtect(
+            st.crt_hook_iat_slot, sizeof(uintptr_t), PAGE_READWRITE, &old_protect)) {
+        return false;
+    }
+
+    st.orig_get_system_time = reinterpret_cast<PfnGetSystemTimeAsFileTime>(current_val);
+    *st.crt_hook_iat_slot = reinterpret_cast<uintptr_t>(&hooked_GetSystemTimeAsFileTime);
+
+    DWORD dummy = 0;
+    ::VirtualProtect(st.crt_hook_iat_slot, sizeof(uintptr_t), old_protect, &dummy);
+    st.crt_iat_hook_installed = true;
+    write_log(
+        st,
+        "Installed one-shot post-.ooa CRT startup hook on GetSystemTimeAsFileTime IAT slot (0x%08X).",
+        static_cast<unsigned>(reinterpret_cast<uintptr_t>(st.crt_hook_iat_slot)));
+    return true;
+}
+
+VOID WINAPI hooked_GetSystemTimeAsFileTime(LPFILETIME lpSystemTimeAsFileTime) {
+    PfnGetSystemTimeAsFileTime orig_fn = nullptr;
+    std::vector<PendingCallback> callbacks_to_run;
+
+    {
+        auto& st = state();
+        std::lock_guard<std::mutex> lock(st.mutex);
+        orig_fn = st.orig_get_system_time;
+
+        if (st.crt_hook_iat_slot && orig_fn) {
+            DWORD old_protect = 0;
+            if (::VirtualProtect(
+                    st.crt_hook_iat_slot, sizeof(uintptr_t), PAGE_READWRITE, &old_protect)) {
+                *st.crt_hook_iat_slot = reinterpret_cast<uintptr_t>(orig_fn);
+                DWORD dummy = 0;
+                ::VirtualProtect(st.crt_hook_iat_slot, sizeof(uintptr_t), old_protect, &dummy);
+            }
+        }
+
+        unregister_ldr_notification_locked(st);
+        st.code_ready.store(true, std::memory_order_release);
+        callbacks_to_run.swap(st.pending_callbacks);
+        write_log(
+            st,
+            "Host .text/.data unpacking complete; running %u deferred on_code_ready callback(s).",
+            static_cast<unsigned>(callbacks_to_run.size()));
+    }
+
+    if (orig_fn) {
+        orig_fn(lpSystemTimeAsFileTime);
+    } else {
+        ::GetSystemTimeAsFileTime(lpSystemTimeAsFileTime);
+    }
+
+    for (const auto& cb : callbacks_to_run) {
+        if (cb.fn) {
+            cb.fn(cb.user_data);
+        }
+    }
+}
+
+VOID CALLBACK on_ldr_dll_notification(
+    ULONG reason,
+    const LdrDllNotificationData* /*data*/,
+    PVOID /*context*/) {
+    if (reason != kLdrDllNotificationReasonLoaded) {
+        return;
+    }
+    auto& st = state();
+    if (st.code_ready.load(std::memory_order_acquire)) {
+        return;
+    }
+    std::lock_guard<std::mutex> lock(st.mutex);
+    if (try_install_crt_iat_hook_locked(st)) {
+        unregister_ldr_notification_locked(st);
+    }
+}
+
+void setup_code_ready_tracking_locked(
+    RuntimeState& st,
+    bool has_ooa,
+    uint32_t rdata_rva,
+    uint32_t rdata_size) {
+    st.has_ooa_section = has_ooa;
+    if (!has_ooa || rdata_rva == 0 || rdata_size < sizeof(uintptr_t) * 4) {
+        st.code_ready.store(true, std::memory_order_release);
+        return;
+    }
+
+    // Scan the unencrypted .rdata IAT groups to locate:
+    //  1. last_named_iat_slot (to test whether all 24 IAT groups have already been resolved)
+    //  2. crt_hook_iat_slot   (GetSystemTimeAsFileTime, called first in WinMainCRTStartup)
+    uintptr_t real_get_sys_time = 0;
+    if (HMODULE k32 = ::GetModuleHandleW(L"kernel32.dll")) {
+        real_get_sys_time =
+            reinterpret_cast<uintptr_t>(::GetProcAddress(k32, "GetSystemTimeAsFileTime"));
+    }
+
+    const uint32_t max_scan_bytes = rdata_size < 0x4000u ? rdata_size : 0x4000u;
+    const size_t max_slots = max_scan_bytes / sizeof(uintptr_t);
+    auto* slots = reinterpret_cast<uintptr_t*>(st.host_base + rdata_rva);
+
+    size_t idx = 0;
+    while (idx < max_slots && slots[idx] != 0) {
+        while (idx < max_slots && slots[idx] != 0) {
+            const uintptr_t val = slots[idx];
+            const bool resolved =
+                is_resolved_iat_value(val, st.host_base, st.host_fp.size_of_image);
+            const bool unresolved_name_rva =
+                (val >= rdata_rva && val + 24 < rdata_rva + rdata_size);
+
+            if (resolved || unresolved_name_rva) {
+                st.last_named_iat_slot = &slots[idx];
+            }
+
+            if (!st.crt_hook_iat_slot) {
+                if (resolved && real_get_sys_time != 0 && val == real_get_sys_time) {
+                    st.crt_hook_iat_slot = &slots[idx];
+                } else if (unresolved_name_rva) {
+                    const char* sym_name =
+                        reinterpret_cast<const char*>(st.host_base + val + 2);
+                    if (std::strcmp(sym_name, "GetSystemTimeAsFileTime") == 0) {
+                        st.crt_hook_iat_slot = &slots[idx];
+                    }
+                }
+            }
+            ++idx;
+        }
+        ++idx;  // step past group's null terminator
+    }
+
+    // If the final IAT group is already resolved, .ooa unpacking has completely finished!
+    if (st.last_named_iat_slot &&
+        is_resolved_iat_value(*st.last_named_iat_slot, st.host_base, st.host_fp.size_of_image)) {
+        st.code_ready.store(true, std::memory_order_release);
+        write_log(st, "Detected .ooa section; host .text and IAT are already unpacked.");
+        return;
+    }
+
+    write_log(
+        st,
+        "Detected .ooa section with encrypted/unpacking .text; deferring on_code_ready callbacks until CRT startup.");
+
+    // If GetSystemTimeAsFileTime (Group 5) is already resolved (e.g. d3d9.dll loaded at Group 19),
+    // install the one-shot IAT hook immediately; otherwise watch DLL loads until Group 5 resolves.
+    if (!try_install_crt_iat_hook_locked(st)) {
+        if (HMODULE ntdll = ::GetModuleHandleW(L"ntdll.dll")) {
+            auto register_fn = reinterpret_cast<PfnLdrRegisterDllNotification>(
+                ::GetProcAddress(ntdll, "LdrRegisterDllNotification"));
+            if (register_fn) {
+                register_fn(
+                    0, &on_ldr_dll_notification, nullptr, &st.ldr_notification_cookie);
+            }
+        }
+    }
 }
 
 bool read_file_bytes(const std::filesystem::path& path, std::vector<uint8_t>* out_bytes) {
@@ -179,13 +450,18 @@ void ensure_initialized_locked(RuntimeState& st) {
     st.host_base = reinterpret_cast<uintptr_t>(host_mod);
     st.host_exe_path = get_module_path(host_mod).wstring();
 
-    if (!read_host_pe_fingerprint(st.host_base, &st.host_fp)) {
+    bool has_ooa = false;
+    uint32_t rdata_rva = 0;
+    uint32_t rdata_size = 0;
+    if (!read_host_pe_fingerprint(st.host_base, &st.host_fp, &has_ooa, &rdata_rva, &rdata_size)) {
         st.status = s3al::StatusCode::kUnsupportedGameExe;
         st.status_message = "Failed to read host executable PE headers in memory.";
         write_log(st, "ERROR: %s", st.status_message.c_str());
         st.ready.store(true, std::memory_order_release);
         return;
     }
+
+    setup_code_ready_tracking_locked(st, has_ooa, rdata_rva, rdata_size);
 
     write_log(
         st,
@@ -375,6 +651,47 @@ uintptr_t __cdecl s3al_resolve_name(const char* name) {
     auto& st = ensure_initialized();
     const uint32_t rva = s3al_resolve_rva_by_name(name);
     return rva != 0 ? (st.host_base + static_cast<uintptr_t>(rva)) : 0;
+}
+
+int32_t __cdecl s3al_is_code_ready() {
+    auto& st = ensure_initialized();
+    if (st.code_ready.load(std::memory_order_acquire)) {
+        return 1;
+    }
+    // Re-check final IAT slot in case unpacking completed without hitting our hook
+    std::lock_guard<std::mutex> lock(st.mutex);
+    if (!st.code_ready.load(std::memory_order_relaxed) && st.last_named_iat_slot &&
+        is_resolved_iat_value(*st.last_named_iat_slot, st.host_base, st.host_fp.size_of_image)) {
+        unregister_ldr_notification_locked(st);
+        st.code_ready.store(true, std::memory_order_release);
+    }
+    return st.code_ready.load(std::memory_order_relaxed) ? 1 : 0;
+}
+
+int32_t __cdecl s3al_on_code_ready(s3al_code_ready_callback_fn callback, void* user_data) {
+    if (!callback) {
+        return 0;
+    }
+    auto& st = ensure_initialized();
+    if (s3al_is_code_ready() != 0) {
+        callback(user_data);
+        return 1;
+    }
+
+    bool invoke_now = false;
+    {
+        std::lock_guard<std::mutex> lock(st.mutex);
+        if (st.code_ready.load(std::memory_order_relaxed)) {
+            invoke_now = true;
+        } else {
+            st.pending_callbacks.push_back(PendingCallback{callback, user_data});
+        }
+    }
+
+    if (invoke_now) {
+        callback(user_data);
+    }
+    return 1;
 }
 
 void __cdecl s3al_notify_error(
