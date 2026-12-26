@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 21,
+  "db_revision": 22,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -45714,6 +45714,90 @@
       }
     },
     {
+      "id": 3789,
+      "name": "jpeg_rgb_ycc_start",
+      "cpp_identifier": "jpeg_rgb_ycc_start",
+      "kind": "function",
+      "signature": "void jpeg_rgb_ycc_start(void *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jccolor.c: rgb_ycc_start lookup table builder",
+      "rvas": {
+        "retail_167": "0x0001A960",
+        "steam_167": "0x0001A980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3790,
+      "name": "jpeg_rgb_ycc_convert",
+      "cpp_identifier": "jpeg_rgb_ycc_convert",
+      "kind": "function",
+      "signature": "void jpeg_rgb_ycc_convert(int param_1,uint32_t *param_2,int *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jccolor.c: JCS_RGB -> JCS_YCbCr converter",
+      "rvas": {
+        "retail_167": "0x0001AA40",
+        "steam_167": "0x0001AA60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3791,
+      "name": "jpeg_rgb_gray_convert",
+      "cpp_identifier": "jpeg_rgb_gray_convert",
+      "kind": "function",
+      "signature": "void jpeg_rgb_gray_convert(int param_1,uint32_t *param_2,int *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jccolor.c: JCS_RGB -> JCS_GRAYSCALE converter",
+      "rvas": {
+        "retail_167": "0x0001AB60",
+        "steam_167": "0x0001AB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3792,
+      "name": "jpeg_cmyk_ycck_convert",
+      "cpp_identifier": "jpeg_cmyk_ycck_convert",
+      "kind": "function",
+      "signature": "void jpeg_cmyk_ycck_convert(uint8_t *param_1,uint32_t *param_2,int *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jccolor.c: JCS_CMYK -> JCS_YCCK converter",
+      "rvas": {
+        "retail_167": "0x0001AC10",
+        "steam_167": "0x0001AC30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3793,
+      "name": "jpeg_grayscale_convert",
+      "cpp_identifier": "jpeg_grayscale_convert",
+      "kind": "function",
+      "signature": "void jpeg_grayscale_convert(int param_1,uint32_t *param_2,int *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jccolor.c: grayscale pass-through converter",
+      "rvas": {
+        "retail_167": "0x0001AD60",
+        "steam_167": "0x0001AD80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3794,
+      "name": "jpeg_null_convert",
+      "cpp_identifier": "jpeg_null_convert",
+      "kind": "function",
+      "signature": "void jpeg_null_convert(int param_1,int *param_2,int param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jccolor.c: null same-colorspace converter",
+      "rvas": {
+        "retail_167": "0x0001ADC0",
+        "steam_167": "0x0001ADE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3795,
       "name": "jinit_color_converter",
       "cpp_identifier": "jinit_color_converter",
@@ -45798,6 +45882,20 @@
       }
     },
     {
+      "id": 3810,
+      "name": "jpeg_huff_encode_start_pass",
+      "cpp_identifier": "jpeg_huff_encode_start_pass",
+      "kind": "function",
+      "signature": "void jpeg_huff_encode_start_pass(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jchuff.c: start_pass_huff_encoder",
+      "rvas": {
+        "retail_167": "0x0001CA20",
+        "steam_167": "0x0001CA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3811,
       "name": "jinit_huff_encoder",
       "cpp_identifier": "jinit_huff_encoder",
@@ -45835,6 +45933,90 @@
       "rvas": {
         "retail_167": "0x0001CDE0",
         "steam_167": "0x0001CE00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3824,
+      "name": "jpeg_write_file_header",
+      "cpp_identifier": "jpeg_write_file_header",
+      "kind": "function",
+      "signature": "void jpeg_write_file_header(int *param_1,uint32_t param_2,uint8_t *param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_file_header (+0x00)",
+      "rvas": {
+        "retail_167": "0x0001D900",
+        "steam_167": "0x0001D920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3825,
+      "name": "jpeg_write_frame_header",
+      "cpp_identifier": "jpeg_write_frame_header",
+      "kind": "function",
+      "signature": "void jpeg_write_frame_header(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_frame_header (+0x04)",
+      "rvas": {
+        "retail_167": "0x0001D970",
+        "steam_167": "0x0001D990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3826,
+      "name": "jpeg_write_scan_header",
+      "cpp_identifier": "jpeg_write_scan_header",
+      "kind": "function",
+      "signature": "void jpeg_write_scan_header(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_scan_header (+0x08)",
+      "rvas": {
+        "retail_167": "0x0001D9B0",
+        "steam_167": "0x0001D9D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3827,
+      "name": "jpeg_write_file_trailer",
+      "cpp_identifier": "jpeg_write_file_trailer",
+      "kind": "function",
+      "signature": "void jpeg_write_file_trailer(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_file_trailer (+0x0C)",
+      "rvas": {
+        "retail_167": "0x0001DA90",
+        "steam_167": "0x0001DAB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3828,
+      "name": "jpeg_write_tables_only",
+      "cpp_identifier": "jpeg_write_tables_only",
+      "kind": "function",
+      "signature": "void jpeg_write_tables_only(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_tables_only (+0x10)",
+      "rvas": {
+        "retail_167": "0x0001DB60",
+        "steam_167": "0x0001DB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3829,
+      "name": "jpeg_write_marker_header",
+      "cpp_identifier": "jpeg_write_marker_header",
+      "kind": "function",
+      "signature": "void jpeg_write_marker_header(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_marker_header (+0x14)",
+      "rvas": {
+        "retail_167": "0x0001DB80",
+        "steam_167": "0x0001DBA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -45961,6 +46143,104 @@
       "rvas": {
         "retail_167": "0x00020570",
         "steam_167": "0x00020590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3870,
+      "name": "jpeg_sep_downsample",
+      "cpp_identifier": "jpeg_sep_downsample",
+      "kind": "function",
+      "signature": "void jpeg_sep_downsample(int param_1,int *param_2,int param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: sep_downsample",
+      "rvas": {
+        "retail_167": "0x00020670",
+        "steam_167": "0x00020690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3871,
+      "name": "jpeg_int_downsample",
+      "cpp_identifier": "jpeg_int_downsample",
+      "kind": "function",
+      "signature": "void jpeg_int_downsample(int *param_1,int param_2,int *param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: int_downsample (generic integer ratio)",
+      "rvas": {
+        "retail_167": "0x00020700",
+        "steam_167": "0x00020720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3872,
+      "name": "jpeg_fullsize_downsample",
+      "cpp_identifier": "jpeg_fullsize_downsample",
+      "kind": "function",
+      "signature": "void jpeg_fullsize_downsample(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: fullsize_downsample (1:1)",
+      "rvas": {
+        "retail_167": "0x00020830",
+        "steam_167": "0x00020850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3873,
+      "name": "jpeg_h2v1_downsample",
+      "cpp_identifier": "jpeg_h2v1_downsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v1_downsample(int param_1,int param_2,uint32_t *param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: h2v1_downsample",
+      "rvas": {
+        "retail_167": "0x00020880",
+        "steam_167": "0x000208A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3874,
+      "name": "jpeg_h2v2_downsample",
+      "cpp_identifier": "jpeg_h2v2_downsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v2_downsample(int param_1,int param_2,uint32_t *param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: h2v2_downsample",
+      "rvas": {
+        "retail_167": "0x00020930",
+        "steam_167": "0x00020950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3875,
+      "name": "jpeg_h2v2_smooth_downsample",
+      "cpp_identifier": "jpeg_h2v2_smooth_downsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v2_smooth_downsample(int param_1,int param_2,int param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: h2v2_smooth_downsample",
+      "rvas": {
+        "retail_167": "0x00020A00",
+        "steam_167": "0x00020A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3876,
+      "name": "jpeg_fullsize_smooth_downsample",
+      "cpp_identifier": "jpeg_fullsize_smooth_downsample",
+      "kind": "function",
+      "signature": "void jpeg_fullsize_smooth_downsample(int param_1,int param_2,uint32_t *param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: fullsize_smooth_downsample",
+      "rvas": {
+        "retail_167": "0x00020C80",
+        "steam_167": "0x00020CA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -46106,6 +46386,76 @@
       }
     },
     {
+      "id": 3904,
+      "name": "jpeg_build_ycc_rgb_table",
+      "cpp_identifier": "jpeg_build_ycc_rgb_table",
+      "kind": "function",
+      "signature": "void jpeg_build_ycc_rgb_table(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdcolor.c: build_ycc_rgb_table()",
+      "rvas": {
+        "retail_167": "0x00022950",
+        "steam_167": "0x00022970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3905,
+      "name": "jpeg_ycc_rgb_convert",
+      "cpp_identifier": "jpeg_ycc_rgb_convert",
+      "kind": "function",
+      "signature": "void jpeg_ycc_rgb_convert(int param_1,int *param_2,int param_3,uint32_t *param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdcolor.c: JCS_YCbCr -> JCS_RGB converter",
+      "rvas": {
+        "retail_167": "0x00022A20",
+        "steam_167": "0x00022A40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3906,
+      "name": "jpeg_d_null_convert",
+      "cpp_identifier": "jpeg_d_null_convert",
+      "kind": "function",
+      "signature": "void jpeg_d_null_convert(int param_1,int param_2,int param_3,int *param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdcolor.c: decompression null same-colorspace converter",
+      "rvas": {
+        "retail_167": "0x00022B40",
+        "steam_167": "0x00022B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3907,
+      "name": "jpeg_d_gray_convert",
+      "cpp_identifier": "jpeg_d_gray_convert",
+      "kind": "function",
+      "signature": "void jpeg_d_gray_convert(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdcolor.c: decompression grayscale converter",
+      "rvas": {
+        "retail_167": "0x00022BD0",
+        "steam_167": "0x00022BF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3908,
+      "name": "jpeg_ycck_cmyk_convert",
+      "cpp_identifier": "jpeg_ycck_cmyk_convert",
+      "kind": "function",
+      "signature": "void jpeg_ycck_cmyk_convert(int param_1,int *param_2,int param_3,uint32_t *param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdcolor.c: JCS_YCCK -> JCS_CMYK converter",
+      "rvas": {
+        "retail_167": "0x00022C00",
+        "steam_167": "0x00022C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3909,
       "name": "jinit_color_deconverter",
       "cpp_identifier": "jinit_color_deconverter",
@@ -46120,6 +46470,20 @@
       }
     },
     {
+      "id": 3910,
+      "name": "jpeg_idct_start_pass",
+      "cpp_identifier": "jpeg_idct_start_pass",
+      "kind": "function",
+      "signature": "void jpeg_idct_start_pass(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jddctmgr.c: start_pass selecting IDCT method & multiplier table",
+      "rvas": {
+        "retail_167": "0x00022EF0",
+        "steam_167": "0x00022F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3911,
       "name": "jinit_inverse_dct",
       "cpp_identifier": "jinit_inverse_dct",
@@ -46129,6 +46493,34 @@
       "rvas": {
         "retail_167": "0x00023210",
         "steam_167": "0x00023230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3916,
+      "name": "jpeg_huff_decode_mcu",
+      "cpp_identifier": "jpeg_huff_decode_mcu",
+      "kind": "function",
+      "signature": "uint32_t jpeg_huff_decode_mcu(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c: decode_mcu",
+      "rvas": {
+        "retail_167": "0x00023700",
+        "steam_167": "0x00023720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3917,
+      "name": "jpeg_huff_decode_start_pass",
+      "cpp_identifier": "jpeg_huff_decode_start_pass",
+      "kind": "function",
+      "signature": "void jpeg_huff_decode_start_pass(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c: start_pass_huff_decoder",
+      "rvas": {
+        "retail_167": "0x00023B40",
+        "steam_167": "0x00023B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -46274,6 +46666,118 @@
       }
     },
     {
+      "id": 3980,
+      "name": "jpeg_upsample_start_pass",
+      "cpp_identifier": "jpeg_upsample_start_pass",
+      "kind": "function",
+      "signature": "void jpeg_upsample_start_pass(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: start_pass_upsample",
+      "rvas": {
+        "retail_167": "0x00028410",
+        "steam_167": "0x00028430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3981,
+      "name": "jpeg_sep_upsample",
+      "cpp_identifier": "jpeg_sep_upsample",
+      "kind": "function",
+      "signature": "void jpeg_sep_upsample(int param_1,int param_2,int *param_3,uint32_t param_4,int param_5,int *param_6,int param_7)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: sep_upsample",
+      "rvas": {
+        "retail_167": "0x00028430",
+        "steam_167": "0x00028450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3982,
+      "name": "jpeg_fullsize_upsample",
+      "cpp_identifier": "jpeg_fullsize_upsample",
+      "kind": "function",
+      "signature": "void jpeg_fullsize_upsample(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: fullsize_upsample (1:1)",
+      "rvas": {
+        "retail_167": "0x00028500",
+        "steam_167": "0x00028520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3983,
+      "name": "jpeg_int_upsample",
+      "cpp_identifier": "jpeg_int_upsample",
+      "kind": "function",
+      "signature": "void jpeg_int_upsample(int param_1,uint32_t *param_2,uint32_t *param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: int_upsample (generic integer ratio)",
+      "rvas": {
+        "retail_167": "0x00028510",
+        "steam_167": "0x00028530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3984,
+      "name": "jpeg_h2v1_upsample",
+      "cpp_identifier": "jpeg_h2v1_upsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v1_upsample(int param_1,uint32_t param_2,int param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: h2v1_upsample",
+      "rvas": {
+        "retail_167": "0x000285F0",
+        "steam_167": "0x00028610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3985,
+      "name": "jpeg_h2v2_upsample",
+      "cpp_identifier": "jpeg_h2v2_upsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v2_upsample(int param_1,uint32_t param_2,uint32_t *param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: h2v2_upsample",
+      "rvas": {
+        "retail_167": "0x00028650",
+        "steam_167": "0x00028670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3986,
+      "name": "jpeg_h2v1_fancy_upsample",
+      "cpp_identifier": "jpeg_h2v1_fancy_upsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v1_fancy_upsample(int param_1,int param_2,int param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: h2v1_fancy_upsample",
+      "rvas": {
+        "retail_167": "0x000286C0",
+        "steam_167": "0x000286E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3987,
+      "name": "jpeg_h2v2_fancy_upsample",
+      "cpp_identifier": "jpeg_h2v2_fancy_upsample",
+      "kind": "function",
+      "signature": "void jpeg_h2v2_fancy_upsample(int param_1,int param_2,uint32_t *param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdsample.c: h2v2_fancy_upsample",
+      "rvas": {
+        "retail_167": "0x00028790",
+        "steam_167": "0x000287B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3988,
       "name": "jinit_upsampler",
       "cpp_identifier": "jinit_upsampler",
@@ -46395,6 +46899,90 @@
       "rvas": {
         "retail_167": "0x0002ABC0",
         "steam_167": "0x0002ABE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3997,
+      "name": "jpeg_idct_float",
+      "cpp_identifier": "jpeg_idct_float",
+      "kind": "function",
+      "signature": "void jpeg_idct_float(int param_1,int param_2,short *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jidctflt.c: floating-point 8x8 inverse DCT",
+      "rvas": {
+        "retail_167": "0x0002AEE0",
+        "steam_167": "0x0002AF00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3998,
+      "name": "jpeg_idct_ifast",
+      "cpp_identifier": "jpeg_idct_ifast",
+      "kind": "function",
+      "signature": "void jpeg_idct_ifast(int param_1,int param_2,short *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jidctfst.c: fast integer 8x8 inverse DCT",
+      "rvas": {
+        "retail_167": "0x0002B350",
+        "steam_167": "0x0002B370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3999,
+      "name": "jpeg_idct_islow",
+      "cpp_identifier": "jpeg_idct_islow",
+      "kind": "function",
+      "signature": "void jpeg_idct_islow(int param_1,int param_2,short *param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jidctint.c: accurate integer 8x8 inverse DCT",
+      "rvas": {
+        "retail_167": "0x0002B770",
+        "steam_167": "0x0002B790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4000,
+      "name": "jpeg_idct_4x4",
+      "cpp_identifier": "jpeg_idct_4x4",
+      "kind": "function",
+      "signature": "void jpeg_idct_4x4(int param_1,int param_2,int param_3,int *param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jidctred.c: reduced 4x4 inverse DCT",
+      "rvas": {
+        "retail_167": "0x0002BCC0",
+        "steam_167": "0x0002BCE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4001,
+      "name": "jpeg_idct_2x2",
+      "cpp_identifier": "jpeg_idct_2x2",
+      "kind": "function",
+      "signature": "void jpeg_idct_2x2(int param_1,int param_2,int param_3,int *param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jidctred.c: reduced 2x2 inverse DCT",
+      "rvas": {
+        "retail_167": "0x0002C350",
+        "steam_167": "0x0002C370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4002,
+      "name": "jpeg_idct_1x1",
+      "cpp_identifier": "jpeg_idct_1x1",
+      "kind": "function",
+      "signature": "void jpeg_idct_1x1(int param_1,int param_2,uint16_t *param_3,int *param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jidctred.c: reduced 1x1 DC-only inverse DCT",
+      "rvas": {
+        "retail_167": "0x0002C7D0",
+        "steam_167": "0x0002C7F0",
         "ea_169": null,
         "origin_169": null
       }
