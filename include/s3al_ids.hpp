@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 20u;
+inline constexpr uint32_t kDatabaseRevision = 21u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -42028,6 +42028,11 @@ inline constexpr uint32_t GC_printf = 44278u;
 // RVAs: retail_167=0x00A4E1A0, steam_167=0x00A4DEB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_err_printf = 44279u;
 
+// [function] GC_write | void GC_write(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: writes string to stderr ('write to stderr failed')
+// RVAs: retail_167=0x00A4E250, steam_167=0x00A4DF60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_write = 44280u;
+
 // [function] Pool_BuildAndPublishClassHead
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A4EA90, steam_167=0x00A4E7A0, ea_169=unmapped, origin_169=unmapped
@@ -42203,6 +42208,11 @@ inline constexpr uint32_t ves_icall_System_AppDomain_InternalIsFinalizingForUnlo
 // RVAs: retail_167=0x00A66DC0, steam_167=0x00A66AD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_assembly_getrootdir = 44481u;
 
+// [function] mono_set_dirs_from_exe | void mono_set_dirs_from_exe(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: derives 'lib'/'..'/'etc' paths via GetModuleFileNameW
+// RVAs: retail_167=0x00A66DF0, steam_167=0x00A66B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_set_dirs_from_exe = 44483u;
+
 // [function] ves_icall_System_Threading_Interlocked_Increment_intRef | void ves_icall_System_Threading_Interlocked_Increment_intRef(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Increment(int&)
 // RVAs: retail_167=0x00ABA490, steam_167=0x00A66E10, ea_169=unmapped, origin_169=unmapped
@@ -42237,6 +42247,11 @@ inline constexpr uint32_t j_GC_enable = 44541u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A69AF0, steam_167=0x00A69810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_gc_pending_finalizers = 44548u;
+
+// [function] mono_class_inflate_generic_type_lookup | int * mono_class_inflate_generic_type_lookup(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono class.c: asserts 'context->class_inst == gclass->inst'
+// RVAs: retail_167=0x00A69ED0, steam_167=0x00A69BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_inflate_generic_type_lookup = 44558u;
 
 // [function] mono_ptr_class_get | int * mono_ptr_class_get(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: creates pointer type ('%s*'), called by Type.MakePointerType
@@ -42287,6 +42302,11 @@ inline constexpr uint32_t mono_type_full_name = 44643u;
 // [verified: script binding table] Mono corlib internal call: System.ConsoleDriver::Isatty
 // RVAs: retail_167=0x00A71870, steam_167=0x00A71580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_ConsoleDriver_Isatty = 44646u;
+
+// [function] mono_debugger_cleanup_domain | void mono_debugger_cleanup_domain(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono mono-debug-debugger.c: frees domain debug tables under mono_debugger_lock
+// RVAs: retail_167=0x00A725B0, steam_167=0x00A722C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_debugger_cleanup_domain = 44662u;
 
 // [function] mono_decimal_incr | void mono_decimal_incr(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,int param_8,int *param_9,int *param_10)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalIncr
@@ -44338,6 +44358,11 @@ inline constexpr uint32_t mono_marshal_asany = 45309u;
 // RVAs: retail_167=0x00A95D90, steam_167=0x00A95A80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_ftnptr_to_delegate = 45319u;
 
+// [function] mono_cominterop_get_proxy | uint8_t * mono_cominterop_get_proxy(uint8_t *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: invokes Mono.Interop.ComInteropProxy::CacheProxy
+// RVAs: retail_167=0x00A99480, steam_167=0x00A99170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_cominterop_get_proxy = 45328u;
+
 // [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure | void ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure(int param_1,uint32_t *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStructure(intptr,object)
 // RVAs: retail_167=0x00A99D60, steam_167=0x00A99A50, ea_169=unmapped, origin_169=unmapped
@@ -44357,6 +44382,11 @@ inline constexpr uint32_t mono_marshal_free_asany = 45333u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A99FC0, steam_167=0x00A99CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_marshal_init = 45334u;
+
+// [function] mono_metadata_compute_field_size | void mono_metadata_compute_field_size(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono metadata: asserts MONO_TABLE_METHOD / MONO_TABLE_TYPEDEF row-size formula
+// RVAs: retail_167=0x00A9BD60, steam_167=0x00A9BA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_compute_field_size = 45373u;
 
 // [function] mono_metadata_packing_from_typedef | int mono_metadata_packing_from_typedef(int param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -45998,6 +46028,11 @@ inline constexpr uint32_t LuaRADCritSec_delete = 47873u;
 // RVAs: retail_167=0x00B4A500, steam_167=0x00B49BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaopen_radthread = 47874u;
 
+// [function] lua_index2adr | uint32_t * lua_index2adr(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c index2adr()
+// RVAs: retail_167=0x00B4A5C0, steam_167=0x00B49C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_index2adr = 47875u;
+
 // [function] lua_checkstack | int __cdecl lua_checkstack(void *L, int extra)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: checks LUAI_MAXCSTACK (0x800) and grows stack
 // RVAs: retail_167=0x00B4A640, steam_167=0x00B49CF0, ea_169=unmapped, origin_169=unmapped
@@ -46022,6 +46057,11 @@ inline constexpr uint32_t lua_gettop = 47880u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4A760, steam_167=0x00B49E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_settop = 47881u;
+
+// [function] lua_remove | void lua_remove(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_remove()
+// RVAs: retail_167=0x00B4A7B0, steam_167=0x00B49E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_remove = 47882u;
 
 // [function] lua_insert | void __cdecl lua_insert(void *L, int idx)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -46068,10 +46108,20 @@ inline constexpr uint32_t lua_isstring = 47890u;
 // RVAs: retail_167=0x00B4AA20, steam_167=0x00B4A0D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_rawequal = 47891u;
 
+// [function] lua_lessthan | uint32_t lua_lessthan(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_lessthan()
+// RVAs: retail_167=0x00B4AA60, steam_167=0x00B4A110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_lessthan = 47892u;
+
 // [function] lua_tonumber | double __cdecl lua_tonumber(void *L, int idx)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4AAA0, steam_167=0x00B4A150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_tonumber = 47893u;
+
+// [function] lua_tointeger | int lua_tointeger(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_tointeger()
+// RVAs: retail_167=0x00B4AAE0, steam_167=0x00B4A190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_tointeger = 47894u;
 
 // [function] lua_toboolean | int __cdecl lua_toboolean(void *L, int idx)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -46118,15 +46168,30 @@ inline constexpr uint32_t lua_pushnumber = 47903u;
 // RVAs: retail_167=0x00B4AD60, steam_167=0x00B4A410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_pushinteger = 47904u;
 
+// [function] lua_pushlstring | void lua_pushlstring(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_pushlstring() (type LUA_TSTRING=4)
+// RVAs: retail_167=0x00B4AD80, steam_167=0x00B4A430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushlstring = 47905u;
+
 // [function] lua_pushstring | void __cdecl lua_pushstring(void *L, const char *s)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4ADC0, steam_167=0x00B4A470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_pushstring = 47906u;
 
+// [function] lua_pushvfstring | void lua_pushvfstring(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_pushvfstring()
+// RVAs: retail_167=0x00B4AE30, steam_167=0x00B4A4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushvfstring = 47907u;
+
 // [function] lua_pushfstring | const char * __cdecl lua_pushfstring(void *L, const char *fmt, ...)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4AE60, steam_167=0x00B4A510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_pushfstring = 47908u;
+
+// [function] lua_pushcclosure | void lua_pushcclosure(int param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_pushcclosure()
+// RVAs: retail_167=0x00B4AE90, steam_167=0x00B4A540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushcclosure = 47909u;
 
 // [function] lua_pushboolean | void __cdecl lua_pushboolean(void *L, int b)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -46153,10 +46218,20 @@ inline constexpr uint32_t lua_gettable = 47913u;
 // RVAs: retail_167=0x00B4AFD0, steam_167=0x00B4A680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_getfield = 47914u;
 
+// [function] lua_rawget | void lua_rawget(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_rawget() (calls luaH_get)
+// RVAs: retail_167=0x00B4B030, steam_167=0x00B4A6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_rawget = 47915u;
+
 // [function] lua_rawgeti | void __cdecl lua_rawgeti(void *L, int idx, int n)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4B070, steam_167=0x00B4A720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_rawgeti = 47916u;
+
+// [function] lua_createtable | void lua_createtable(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_createtable() (type LUA_TTABLE=5)
+// RVAs: retail_167=0x00B4B0B0, steam_167=0x00B4A760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_createtable = 47917u;
 
 // [function] lua_getmetatable | int __cdecl lua_getmetatable(void *L, int objindex)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -46168,15 +46243,35 @@ inline constexpr uint32_t lua_getmetatable = 47918u;
 // RVAs: retail_167=0x00B4B150, steam_167=0x00B4A800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_getfenv = 47919u;
 
+// [function] lua_settable | void lua_settable(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_settable() (calls luaV_settable)
+// RVAs: retail_167=0x00B4B1C0, steam_167=0x00B4A870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_settable = 47920u;
+
+// [function] lua_setfield | void lua_setfield(int param_1,uint32_t param_2,char *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_setfield() (calls luaS_newlstr + luaV_settable)
+// RVAs: retail_167=0x00B4B1F0, steam_167=0x00B4A8A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_setfield = 47921u;
+
 // [function] lua_rawset | void __cdecl lua_rawset(void *L, int idx)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4B250, steam_167=0x00B4A900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_rawset = 47922u;
 
+// [function] lua_rawseti | void lua_rawseti(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_rawseti() (calls luaH_setnum + luaC_barriert)
+// RVAs: retail_167=0x00B4B2C0, steam_167=0x00B4A970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_rawseti = 47923u;
+
 // [function] lua_setmetatable | int __cdecl lua_setmetatable(void *L, int objindex)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4B330, steam_167=0x00B4A9E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_setmetatable = 47924u;
+
+// [function] lua_setfenv | uint32_t lua_setfenv(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_setfenv() (handles func=6, udata=7, thread=8)
+// RVAs: retail_167=0x00B4B3E0, steam_167=0x00B4AA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_setfenv = 47925u;
 
 // [function] lua_call | void __cdecl lua_call(void *L, int nargs, int nresults)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -46222,6 +46317,11 @@ inline constexpr uint32_t lua_concat = 47935u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: sets G(L)->frealloc and G(L)->ud
 // RVAs: retail_167=0x00B4B780, steam_167=0x00B4AE30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_setallocf = 47936u;
+
+// [function] lua_newuserdata | int lua_newuserdata(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lapi.c lua_newuserdata() (type LUA_TUSERDATA=7)
+// RVAs: retail_167=0x00B4B7A0, steam_167=0x00B4AE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_newuserdata = 47937u;
 
 // [function] script_download | int script_download(int param_1,uint32_t param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -46273,6 +46373,16 @@ inline constexpr uint32_t luaL_getmetafield = 47952u;
 // RVAs: retail_167=0x00B4C4E0, steam_167=0x00B4BB90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaL_callmeta = 47953u;
 
+// [function] luaL_findtable | char * luaL_findtable(uint32_t param_1,uint32_t param_2,char *param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lauxlib.c luaL_findtable()
+// RVAs: retail_167=0x00B4C540, steam_167=0x00B4BBF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_findtable = 47954u;
+
+// [function] luaL_emptybuffer | void luaL_emptybuffer(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lauxlib.c emptybuffer()
+// RVAs: retail_167=0x00B4C630, steam_167=0x00B4BCE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_emptybuffer = 47955u;
+
 // [function] luaL_prepbuffer | int * luaL_prepbuffer(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: empties buffer if needed and returns B->p
 // RVAs: retail_167=0x00B4C6B0, steam_167=0x00B4BD60, ea_169=unmapped, origin_169=unmapped
@@ -46302,6 +46412,11 @@ inline constexpr uint32_t luaL_buffinit = 47960u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: stores reference in table at idx
 // RVAs: retail_167=0x00B4C840, steam_167=0x00B4BEF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaL_ref = 47961u;
+
+// [function] luaL_errfile | uint32_t luaL_errfile(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lauxlib.c errfile()
+// RVAs: retail_167=0x00B4C950, steam_167=0x00B4C000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_errfile = 47963u;
 
 // [function] luaL_loadfile | int __cdecl luaL_loadfile(void *L, const char *filename)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -46403,6 +46518,16 @@ inline constexpr uint32_t LuaIO_read = 48015u;
 // RVAs: retail_167=0x00B4FED0, steam_167=0x00B4F560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Decrement_intRef = 48053u;
 
+// [function] luaO_rawequalObj | bool luaO_rawequalObj(double *param_1,double *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lobject.c luaO_rawequalObj()
+// RVAs: retail_167=0x00B50080, steam_167=0x00B4F710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_rawequalObj = 48059u;
+
+// [function] luaO_pushvfstring | int luaO_pushvfstring(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lobject.c luaO_pushvfstring()
+// RVAs: retail_167=0x00B501E0, steam_167=0x00B4F870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_pushvfstring = 48062u;
+
 // [function] luaD_throw_oom_or_err | void luaD_throw_oom_or_err(int param_1,uint32_t param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: pushes 'not enough memory' / 'error in error handling'
 // RVAs: retail_167=0x00B50610, steam_167=0x00B4FCA0, ea_169=unmapped, origin_169=unmapped
@@ -46423,10 +46548,45 @@ inline constexpr uint32_t luaD_call = 48083u;
 // RVAs: retail_167=0x00B51420, steam_167=0x00B50AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_growstack = 48089u;
 
+// [function] lua_newstate | uint32_t * lua_newstate(void *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lstate.c lua_newstate() (allocates 0x178-byte LG)
+// RVAs: retail_167=0x00B51620, steam_167=0x00B50CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_newstate = 48093u;
+
+// [function] luaC_step | uint32_t luaC_step(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lgc.c luaC_step() (GCthreshold <= totalbytes guard)
+// RVAs: retail_167=0x00B525B0, steam_167=0x00B51C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_step = 48115u;
+
+// [function] luaC_barrierf | void luaC_barrierf(int param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lgc.c luaC_barrierf()
+// RVAs: retail_167=0x00B526A0, steam_167=0x00B51D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_barrierf = 48117u;
+
+// [function] luaC_barriert | void luaC_barriert(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lgc.c luaC_barriert()
+// RVAs: retail_167=0x00B526E0, steam_167=0x00B51D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_barriert = 48118u;
+
+// [function] lua_getstack | uint32_t lua_getstack(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c lua_getstack()
+// RVAs: retail_167=0x00B527E0, steam_167=0x00B51E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_getstack = 48122u;
+
 // [function] luaG_typeerror_src | void luaG_typeerror_src(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: builds chunk source info ('=[C]', 'main', 'Lua')
 // RVAs: retail_167=0x00B52860, steam_167=0x00B51EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_typeerror_src = 48123u;
+
+// [function] luaG_runerror | void luaG_runerror(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c luaG_runerror()
+// RVAs: retail_167=0x00B531D0, steam_167=0x00B52860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_runerror = 48134u;
+
+// [function] lua_getinfo | uint32_t lua_getinfo(int param_1,char *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c lua_getinfo()
+// RVAs: retail_167=0x00B53350, steam_167=0x00B529E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_getinfo = 48136u;
 
 // [function] luaG_typeerror | void luaG_typeerror(int param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: raises 'attempt to %s a %s value'
@@ -46468,15 +46628,40 @@ inline constexpr uint32_t luaH_next = 48162u;
 // RVAs: retail_167=0x00B55830, steam_167=0x00B54EC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_rehash = 48168u;
 
+// [function] luaH_new | int luaH_new(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ltable.c luaH_new()
+// RVAs: retail_167=0x00B558F0, steam_167=0x00B54F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_new = 48169u;
+
+// [function] luaH_get | void * luaH_get(int param_1,double *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ltable.c luaH_get()
+// RVAs: retail_167=0x00B55A80, steam_167=0x00B55110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_get = 48173u;
+
 // [function] luaH_set | void luaH_set(uint32_t param_1,int param_2,double *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: table key insert ('table index is nil'/'NaN')
 // RVAs: retail_167=0x00B55B30, steam_167=0x00B551C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_set = 48174u;
 
+// [function] luaH_setnum | void luaH_setnum(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ltable.c luaH_setnum()
+// RVAs: retail_167=0x00B55BA0, steam_167=0x00B55230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_setnum = 48175u;
+
 // [function] luaH_newkey | void luaH_newkey(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: inserts new key ('table index is nil'/'NaN')
 // RVAs: retail_167=0x00B55CF0, steam_167=0x00B55380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_newkey = 48178u;
+
+// [function] luaS_newlstr | void luaS_newlstr(int param_1,uint8_t *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lstring.c luaS_newlstr()
+// RVAs: retail_167=0x00B562E0, steam_167=0x00B55970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaS_newlstr = 48185u;
+
+// [function] luaS_newudata | void luaS_newudata(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lstring.c luaS_newudata()
+// RVAs: retail_167=0x00B56420, steam_167=0x00B55AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaS_newudata = 48186u;
 
 // [function] LuaMath_abs | int __cdecl LuaMath_abs(void *L)
 // [verified: script binding table] Lua registration 'abs' in LuaMath table (0x00D3DF70)
