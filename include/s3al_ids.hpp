@@ -77929,12 +77929,12 @@ inline constexpr uint32_t j_dllonexit = 49076u;
 inline constexpr uint32_t j_lock = 49077u;
 
 // [function] crt_SEH_prolog4 | void crt_SEH_prolog4(uint32_t param_1,int param_2)
-// Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __SEH_prolog4 (sehprolg4.asm): allocates negative stack delta param_2, saves EBX/ESI/EDI, writes _DAT_011b02f0 XORed frame cookie, and links the SEH4 record into fs:[0]; called by crt_atexit_register and ExeEntryPoint.
+// Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __SEH_prolog4 (MSVC CRT SEH4 helper): allocates negative stack delta param_2, saves EBX/ESI/EDI, writes _DAT_011b02f0 XORed frame cookie, and links the SEH4 record into fs:[0]; called by crt_atexit_register and ExeEntryPoint.
 // RVAs: retail_167=0x00B7FD90, steam_167=0x00B7F3B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t crt_SEH_prolog4 = 49078u;
 
 // [function] crt_SEH_epilog4 | void crt_SEH_epilog4(void)
-// Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __SEH_epilog4 (sehprolg4.asm): unlinks the SEH4 frame by restoring *unaff_FS_OFFSET from unaff_EBP[-4] and restores the return address into *unaff_EBP; called by crt_atexit_register and 0x00B7FC1E.
+// Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __SEH_epilog4 (MSVC CRT SEH4 helper): unlinks the SEH4 frame by restoring *unaff_FS_OFFSET from unaff_EBP[-4] and restores the return address into *unaff_EBP; called by crt_atexit_register and 0x00B7FC1E.
 // RVAs: retail_167=0x00B7FDD5, steam_167=0x00B7F3F5, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t crt_SEH_epilog4 = 49079u;
 
