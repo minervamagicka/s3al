@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 48,
+  "db_revision": 49,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -214064,6 +214064,20 @@
       }
     },
     {
+      "id": 48735,
+      "name": "DirtySDK_SocketClose",
+      "cpp_identifier": "DirtySDK_SocketClose",
+      "kind": "function",
+      "signature": "void DirtySDK_SocketClose(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Wraps DirtySDK_Socket_CloseInternal(1) between DirtySDK_SocketOpen and DirtySDK_SocketBind, called by ProtoSSL destroy/connect/disconnect.",
+      "rvas": {
+        "retail_167": "0x00B6E870",
+        "steam_167": "0x00B6DED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48736,
       "name": "DirtySDK_SocketBind",
       "cpp_identifier": "DirtySDK_SocketBind",
@@ -216290,6 +216304,104 @@
       }
     },
     {
+      "id": 48910,
+      "name": "DirtySDK_CryptAes_InvKeySchedule",
+      "cpp_identifier": "DirtySDK_CryptAes_InvKeySchedule",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_InvKeySchedule(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Applies DirtySDK_CryptAes_InvMixColumns across expanded round key words 4..Nr*4 when initialized for decryption by 0x00B7A250.",
+      "rvas": {
+        "retail_167": "0x00B798E0",
+        "steam_167": "0x00B78F40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48911,
+      "name": "DirtySDK_CryptAes_EncryptBlock",
+      "cpp_identifier": "DirtySDK_CryptAes_EncryptBlock",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_EncryptBlock(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Forward AES block encryption starting with AddRoundKey at in_ECX+2 and iterating Nr rounds using S-box table UNK_01141778.",
+      "rvas": {
+        "retail_167": "0x00B79910",
+        "steam_167": "0x00B78F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48912,
+      "name": "DirtySDK_CryptAes_EncryptCbc",
+      "cpp_identifier": "DirtySDK_CryptAes_EncryptCbc",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_EncryptCbc(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CBC encryption loop loading the 16-byte IV from state offset 0x1e4..0x1f3 and invoking DirtySDK_CryptAes_EncryptBlock (0x00B79910).",
+      "rvas": {
+        "retail_167": "0x00B79AB0",
+        "steam_167": "0x00B79110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48913,
+      "name": "DirtySDK_CryptAes_DecryptBlock",
+      "cpp_identifier": "DirtySDK_CryptAes_DecryptBlock",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_DecryptBlock(int param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Inverse AES block decryption starting from final round key at in_EAX+Nr*8+10 and stepping backward through Nr rounds.",
+      "rvas": {
+        "retail_167": "0x00B79D40",
+        "steam_167": "0x00B793A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48914,
+      "name": "DirtySDK_CryptAes_DecryptCbc",
+      "cpp_identifier": "DirtySDK_CryptAes_DecryptCbc",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_DecryptCbc(uint32_t param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CBC decryption loop loading the 16-byte IV from state offset 0x1e4..0x1f3 and invoking DirtySDK_CryptAes_DecryptBlock (0x00B79D40).",
+      "rvas": {
+        "retail_167": "0x00B79F90",
+        "steam_167": "0x00B795F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48915,
+      "name": "DirtySDK_CryptAes_Init",
+      "cpp_identifier": "DirtySDK_CryptAes_Init",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Zeroes the 500-byte AES context, runs DirtySDK_CryptAes_KeySchedule, and applies InvKeySchedule (0x00B798E0) when param_4 == 1; called by ProtoSSL_SendChangeCipher/RecvChangeCipher.",
+      "rvas": {
+        "retail_167": "0x00B7A250",
+        "steam_167": "0x00B798B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48917,
+      "name": "DirtySDK_CryptAes_Decrypt",
+      "cpp_identifier": "DirtySDK_CryptAes_Decrypt",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptAes_Decrypt(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Public AES decrypt wrapper forwarding to 0x00B79F90, called by DirtySDK_ProtoSSL_RecvRecord.",
+      "rvas": {
+        "retail_167": "0x00B7A2B0",
+        "steam_167": "0x00B79910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48919,
       "name": "DirtySDK_CryptArc4_Reset",
       "cpp_identifier": "DirtySDK_CryptArc4_Reset",
@@ -216332,6 +216444,76 @@
       }
     },
     {
+      "id": 48922,
+      "name": "DirtySDK_CryptRSA_Add",
+      "cpp_identifier": "DirtySDK_CryptRSA_Add",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_Add(int param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Multi-precision unsigned addition over 16-bit big-endian limbs with carry propagation, called by DirtySDK_CryptRSA_ModMul (0x00B7A690).",
+      "rvas": {
+        "retail_167": "0x00B7A5F0",
+        "steam_167": "0x00B79C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48923,
+      "name": "DirtySDK_CryptRSA_Sub",
+      "cpp_identifier": "DirtySDK_CryptRSA_Sub",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_Sub(int param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Multi-precision unsigned subtraction over 16-bit big-endian limbs with borrow propagation, called by DirtySDK_CryptRSA_ModMul (0x00B7A690).",
+      "rvas": {
+        "retail_167": "0x00B7A640",
+        "steam_167": "0x00B79CA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48924,
+      "name": "DirtySDK_CryptRSA_ModMul",
+      "cpp_identifier": "DirtySDK_CryptRSA_ModMul",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_ModMul(uint32_t param_1,int param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Bit-by-bit modular multiplication using 512-byte work buffers and DirtySDK_CryptRSA_Add/Sub, called by DirtySDK_CryptRSA_ModExp (0x00B7A850).",
+      "rvas": {
+        "retail_167": "0x00B7A690",
+        "steam_167": "0x00B79CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48925,
+      "name": "DirtySDK_CryptRSA_BytesToLimbs",
+      "cpp_identifier": "DirtySDK_CryptRSA_BytesToLimbs",
+      "kind": "function",
+      "signature": "int DirtySDK_CryptRSA_BytesToLimbs(uint8_t *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Converts a big-endian byte array into zero-padded 16-bit big-endian limbs for DirtySDK_CryptRSA_ModExp (0x00B7A850).",
+      "rvas": {
+        "retail_167": "0x00B7A7B0",
+        "steam_167": "0x00B79E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48926,
+      "name": "DirtySDK_CryptRSA_ModExp",
+      "cpp_identifier": "DirtySDK_CryptRSA_ModExp",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_ModExp(uint8_t *param_1,uint32_t param_2,int param_3,int param_4)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Modular exponentiation converting inputs via 0x00B7A7B0 and squaring/multiplying via 0x00B7A690 with fast paths for exponents 3 and 0x11.",
+      "rvas": {
+        "retail_167": "0x00B7A850",
+        "steam_167": "0x00B79EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48927,
       "name": "DirtySDK_CryptRSA_Init",
       "cpp_identifier": "DirtySDK_CryptRSA_Init",
@@ -216341,6 +216523,48 @@
       "rvas": {
         "retail_167": "0x00B7AC00",
         "steam_167": "0x00B7A260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48928,
+      "name": "DirtySDK_CryptRSA_InitMaster",
+      "cpp_identifier": "DirtySDK_CryptRSA_InitMaster",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_InitMaster(int *param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Applies PKCS#1 v1.5 type-2 padding (0x00, 0x02, nonzero LCG bytes seeded with DirtySDK_NetTick and *0x10dcd, 0x00) into CryptRSAT+8; called by DirtySDK_ProtoSSL_SendClientKey.",
+      "rvas": {
+        "retail_167": "0x00B7AC60",
+        "steam_167": "0x00B7A2C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48929,
+      "name": "DirtySDK_CryptRSA_InitSignature",
+      "cpp_identifier": "DirtySDK_CryptRSA_InitSignature",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_InitSignature(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Copies signature bytes into the CryptRSA work buffer via memcpy tail-call, called by DirtySDK_ProtoSSL_VerifyCertSignature adjacent to InitMaster and Encrypt.",
+      "rvas": {
+        "retail_167": "0x00B7ACF0",
+        "steam_167": "0x00B7A350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48930,
+      "name": "DirtySDK_CryptRSA_Encrypt",
+      "cpp_identifier": "DirtySDK_CryptRSA_Encrypt",
+      "kind": "function",
+      "signature": "void DirtySDK_CryptRSA_Encrypt(uint32_t *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Performs in-place modular exponentiation on CryptRSAT work buffer (param_1+2) via 0x00B7A850; called by ProtoSSL_VerifyCertSignature and ProtoSSL_SendClientKey.",
+      "rvas": {
+        "retail_167": "0x00B7AD00",
+        "steam_167": "0x00B7A360",
         "ea_169": null,
         "origin_169": null
       }
@@ -216360,6 +216584,20 @@
       }
     },
     {
+      "id": 48932,
+      "name": "DirtySDK_ProtoUpnp_IntToStr",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_IntToStr",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoUpnp_IntToStr(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Formats an integer into the 16-byte static buffer at 0x121e8ec using '%d' via DirtySDK_ds_snzprintf for ProtoUpnpControl.",
+      "rvas": {
+        "retail_167": "0x00B7AEC0",
+        "steam_167": "0x00B7A520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48933,
       "name": "DirtySDK_ProtoUpnp_BuildUrl",
       "cpp_identifier": "DirtySDK_ProtoUpnp_BuildUrl",
@@ -216369,6 +216607,132 @@
       "rvas": {
         "retail_167": "0x00B7AEE0",
         "steam_167": "0x00B7A540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48934,
+      "name": "DirtySDK_ProtoUpnp_ResetDiscovery",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_ResetDiscovery",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_ResetDiscovery(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Zeroes the 0xa74-byte ProtoUpnp device state at +0x34 and primes the 15-second discovery timer at +0x18 via DirtySDK_NetTick()-15000.",
+      "rvas": {
+        "retail_167": "0x00B7AF40",
+        "steam_167": "0x00B7A5A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48935,
+      "name": "DirtySDK_ProtoUpnp_SendDiscovery",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_SendDiscovery",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_SendDiscovery(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Binds the ProtoUpnp UDP socket if needed and sends the 0x84-byte SSDP discovery packet at UNK_01141d20 via ProtoUdp_SendTo.",
+      "rvas": {
+        "retail_167": "0x00B7AF70",
+        "steam_167": "0x00B7A5D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48937,
+      "name": "DirtySDK_ProtoUpnp_GetHostText",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_GetHostText",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_GetHostText(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Formats the configured host IPv4 address at state+0xab4 using DirtySDK_SocketInAddrGetText, or emits an empty string if unset.",
+      "rvas": {
+        "retail_167": "0x00B7B0D0",
+        "steam_167": "0x00B7A730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48938,
+      "name": "DirtySDK_ProtoUpnp_HttpReset",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_HttpReset",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_HttpReset(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Clears the 0x4000-byte HTTP receive buffer at +0x130d, marks HTTP busy (+0xac8=1), and disables keep-alive ('keep' / 0x6b656570) via DirtySDK_ProtoHttp_Control.",
+      "rvas": {
+        "retail_167": "0x00B7B0F0",
+        "steam_167": "0x00B7A750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48939,
+      "name": "DirtySDK_ProtoUpnp_HttpRecv",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_HttpRecv",
+      "kind": "function",
+      "signature": "int DirtySDK_ProtoUpnp_HttpRecv(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Calls DirtySDK_ProtoHttp_Update and DirtySDK_ProtoHttp_RecvAll into the 0x4000-byte buffer at +0x130d, returning 0 on wait (-3) or clearing state on completion.",
+      "rvas": {
+        "retail_167": "0x00B7B140",
+        "steam_167": "0x00B7A7A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48940,
+      "name": "DirtySDK_ProtoUpnp_SoapBegin",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_SoapBegin",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_SoapBegin(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Appends the SOAP header via ProtoHttp_Control 'apnd' (0x61706e64), writes the envelope opening into +0xb0d, and copies the action name to +0xacd.",
+      "rvas": {
+        "retail_167": "0x00B7B1A0",
+        "steam_167": "0x00B7A800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48941,
+      "name": "DirtySDK_ProtoUpnp_SoapAddParam",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_SoapAddParam",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_SoapAddParam(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Appends an empty or valued XML parameter tag into the 0x800-byte SOAP request buffer at +0xb0d updating length at +0xaac.",
+      "rvas": {
+        "retail_167": "0x00B7B230",
+        "steam_167": "0x00B7A890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48942,
+      "name": "DirtySDK_ProtoUpnp_SoapEnd",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_SoapEnd",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_SoapEnd(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Appends the closing SOAP envelope using the stored action name at +0xacd into the 0x800-byte request buffer at +0xb0d.",
+      "rvas": {
+        "retail_167": "0x00B7B280",
+        "steam_167": "0x00B7A8E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48943,
+      "name": "DirtySDK_ProtoUpnp_SoapPost",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_SoapPost",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_SoapPost(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Resets HTTP state via 0x00B7B0F0 and posts the assembled SOAP buffer (+0xb0d, len +0xaac) to the active service control URL via DirtySDK_ProtoHttp_Post.",
+      "rvas": {
+        "retail_167": "0x00B7B2C0",
+        "steam_167": "0x00B7A920",
         "ea_169": null,
         "origin_169": null
       }
@@ -216430,6 +216794,174 @@
       }
     },
     {
+      "id": 48948,
+      "name": "DirtySDK_ProtoUpnp_Status",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_Status",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoUpnp_Status(int *param_1,int param_2,int *param_3,int param_4)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): FourCC status dispatcher ('body', 'ctrl', 'disc', 'dnam', 'durn', 'extn', 'extp', 'idle', 'intp') called by DirtySDK_NetConnStatus.",
+      "rvas": {
+        "retail_167": "0x00B7B890",
+        "steam_167": "0x00B7AEF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48949,
+      "name": "DirtySDK_ProtoUpnp_Control",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_Control",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoUpnp_Control(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): FourCC control dispatcher ('abrt', 'extp', 'host', 'intp', 'ldur', 'port', 'spam') with 'csid'/'trpg'/'Description'/'ServiceDesc' strings driving SOAP requests.",
+      "rvas": {
+        "retail_167": "0x00B7BA10",
+        "steam_167": "0x00B7B070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48950,
+      "name": "DirtySDK_ProtoUpnp_Update",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_Update",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_Update(int param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Advances the ProtoUpnp queued macro commands and discovery state machine, sending SSDP packets every 15000ms and polling ProtoUdp.",
+      "rvas": {
+        "retail_167": "0x00B7BF40",
+        "steam_167": "0x00B7B5A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48951,
+      "name": "DirtySDK_ProtoUpnp_Idle",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_Idle",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_Idle(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): NetConn idle callback forwarding singleton _DAT_0121e8fc to DirtySDK_ProtoUpnp_Update (0x00B7BF40).",
+      "rvas": {
+        "retail_167": "0x00B7C1E0",
+        "steam_167": "0x00B7B840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48952,
+      "name": "DirtySDK_ProtoUpnp_Create",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_Create",
+      "kind": "function",
+      "signature": "int * DirtySDK_ProtoUpnp_Create(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Refcounted singleton constructor allocating 0x5310 bytes with DirtySDK tag 'pupp' (0x70757070), creating ProtoUdp/ProtoHttp, and registering the idle callback.",
+      "rvas": {
+        "retail_167": "0x00B7C1F0",
+        "steam_167": "0x00B7B850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48953,
+      "name": "DirtySDK_ProtoUpnp_Destroy",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_Destroy",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_Destroy(int *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Refcounted destructor called by DirtySDK_NetConnShutdown that destroys ProtoHttp/ProtoUdp, unregisters the idle callback, and frees tag 'pupp' (0x70757070).",
+      "rvas": {
+        "retail_167": "0x00B7C360",
+        "steam_167": "0x00B7B9C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48954,
+      "name": "DirtySDK_NetConnIdleAdd",
+      "cpp_identifier": "DirtySDK_NetConnIdleAdd",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_NetConnIdleAdd(int param_1,int param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Adds a (callback, data) pair to the 32-entry table at 0x121e900; called by DirtySDK_ProtoHttpManager_Create and ProtoUpnp_Create.",
+      "rvas": {
+        "retail_167": "0x00B7C3B0",
+        "steam_167": "0x00B7BA10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48955,
+      "name": "DirtySDK_NetConnIdleDel",
+      "cpp_identifier": "DirtySDK_NetConnIdleDel",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_NetConnIdleDel(int param_1,int param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Removes a matching (callback, data) pair from the 32-entry table at 0x121e900; called by DirtySDK_ProtoHttpManager_Destroy and ProtoUpnp_Destroy.",
+      "rvas": {
+        "retail_167": "0x00B7C400",
+        "steam_167": "0x00B7BA60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48956,
+      "name": "DirtySDK_NetConnIdleShutdown",
+      "cpp_identifier": "DirtySDK_NetConnIdleShutdown",
+      "kind": "function",
+      "signature": "void DirtySDK_NetConnIdleShutdown(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Clears all 32 entries in the idle callback table 0x121e900..0x121ea00; called by DirtySDK_NetConnShutdown.",
+      "rvas": {
+        "retail_167": "0x00B7C450",
+        "steam_167": "0x00B7BAB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48957,
+      "name": "DirtySDK_ds_secstotime",
+      "cpp_identifier": "DirtySDK_ds_secstotime",
+      "kind": "function",
+      "signature": "uint32_t * DirtySDK_ds_secstotime(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Converts epoch seconds since 1970 (0x7b2, 0x15180 s/day, Gregorian leap-year rules) into calendar fields at param_1.",
+      "rvas": {
+        "retail_167": "0x00B7C470",
+        "steam_167": "0x00B7BAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48958,
+      "name": "DirtySDK_ds_timetosecs",
+      "cpp_identifier": "DirtySDK_ds_timetosecs",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ds_timetosecs(int *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Binary-searches uint32 epoch seconds using DirtySDK_ds_secstotime (0x00B7C470) to convert broken-down calendar time to epoch seconds.",
+      "rvas": {
+        "retail_167": "0x00B7C620",
+        "steam_167": "0x00B7BC80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48959,
+      "name": "DirtySDK_ds_strtotime",
+      "cpp_identifier": "DirtySDK_ds_strtotime",
+      "kind": "function",
+      "signature": "void DirtySDK_ds_strtotime(uint8_t *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Parses HTTP date strings matching weekday abbreviations at _DAT_011aff74 and converts via ds_timetosecs (0x00B7C620); called by DirtySDK_ProtoHttp_ParseResponse.",
+      "rvas": {
+        "retail_167": "0x00B7C6B0",
+        "steam_167": "0x00B7BD10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48960,
       "name": "DirtySDK_ProtoUdp_Create",
       "cpp_identifier": "DirtySDK_ProtoUdp_Create",
@@ -216439,6 +216971,104 @@
       "rvas": {
         "retail_167": "0x00B7CAB0",
         "steam_167": "0x00B7C110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48961,
+      "name": "DirtySDK_ProtoUdp_RecvFrom",
+      "cpp_identifier": "DirtySDK_ProtoUdp_RecvFrom",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoUdp_RecvFrom(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Acquires NetCrit, dequeues a packet and 16-byte sockaddr from the ProtoUdp ring buffer (+0xc), and releases NetCrit; called by ProtoUpnp_Update.",
+      "rvas": {
+        "retail_167": "0x00B7CB60",
+        "steam_167": "0x00B7C1C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48962,
+      "name": "DirtySDK_ProtoUdp_SendTo",
+      "cpp_identifier": "DirtySDK_ProtoUdp_SendTo",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoUdp_SendTo(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Forwards datagram transmission to DirtySDK_SocketSendto on the ProtoUdp socket handle (*param_1).",
+      "rvas": {
+        "retail_167": "0x00B7CC00",
+        "steam_167": "0x00B7C260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48963,
+      "name": "DirtySDK_ProtoUdp_Update",
+      "cpp_identifier": "DirtySDK_ProtoUdp_Update",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUdp_Update(int *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Calls NetCritTry and drains DirtySDK_SocketRecvfrom packets into the ProtoUdp ring buffer with optional IP/port filtering.",
+      "rvas": {
+        "retail_167": "0x00B7CC30",
+        "steam_167": "0x00B7C290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48964,
+      "name": "DirtySDK_ProtoUdp_Bind",
+      "cpp_identifier": "DirtySDK_ProtoUdp_Bind",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoUdp_Bind(int *param_1,uint32_t param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Closes any existing socket via SocketClose, opens an AF_INET/SOCK_DGRAM socket via DirtySDK_SocketOpen(2,2,0), and binds it to param_2 port.",
+      "rvas": {
+        "retail_167": "0x00B7CD20",
+        "steam_167": "0x00B7C380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48965,
+      "name": "DirtySDK_ProtoUdp_Destroy",
+      "cpp_identifier": "DirtySDK_ProtoUdp_Destroy",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUdp_Destroy(int *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Closes the ProtoUdp socket, kills the critical section at param_1+1, and frees memory with tag 'pudp' (0x70756470).",
+      "rvas": {
+        "retail_167": "0x00B7CDB0",
+        "steam_167": "0x00B7C410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48966,
+      "name": "DirtySDK_XmlParseEntity",
+      "cpp_identifier": "DirtySDK_XmlParseEntity",
+      "kind": "function",
+      "signature": "void DirtySDK_XmlParseEntity(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Decodes XML character entities (#x hex, # decimal, 'amp'->'&', etc.) for DirtySDK_XmlItemGetString.",
+      "rvas": {
+        "retail_167": "0x00B7CE00",
+        "steam_167": "0x00B7C460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48967,
+      "name": "DirtySDK_XmlSkipTag",
+      "cpp_identifier": "DirtySDK_XmlSkipTag",
+      "kind": "function",
+      "signature": "char * DirtySDK_XmlSkipTag(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Advances past an XML opening tag to its body content, returning NULL for self-closing '/>' tags; called by DirtySDK_XmlItemGetString.",
+      "rvas": {
+        "retail_167": "0x00B7CEF0",
+        "steam_167": "0x00B7C550",
         "ea_169": null,
         "origin_169": null
       }
@@ -216481,6 +217111,48 @@
       "rvas": {
         "retail_167": "0x00B7CFB0",
         "steam_167": "0x00B7C610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48971,
+      "name": "DirtySDK_XmlStep",
+      "cpp_identifier": "DirtySDK_XmlStep",
+      "kind": "function",
+      "signature": "void DirtySDK_XmlStep(uint32_t param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Thin wrapper invoking DirtySDK_XmlSkipElement with a dummy output flag to step past the current element; called by DirtySDK_ProtoUpnp_ParseDesc.",
+      "rvas": {
+        "retail_167": "0x00B7D190",
+        "steam_167": "0x00B7C7F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48972,
+      "name": "DirtySDK_XmlFind",
+      "cpp_identifier": "DirtySDK_XmlFind",
+      "kind": "function",
+      "signature": "char * DirtySDK_XmlFind(char *param_1,char *param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Searches an XML document by dot-delimited tag path while skipping '<?' and '<!' nodes; called by ProtoUpnp_ParseError and ParseDesc.",
+      "rvas": {
+        "retail_167": "0x00B7D1B0",
+        "steam_167": "0x00B7C810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48973,
+      "name": "DirtySDK_XmlNext",
+      "cpp_identifier": "DirtySDK_XmlNext",
+      "kind": "function",
+      "signature": "uint8_t * DirtySDK_XmlNext(uint8_t *param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Skips the current element via DirtySDK_XmlSkipElement and matches the next sibling sharing the same tag name; called by DirtySDK_ProtoUpnp_ParseDesc.",
+      "rvas": {
+        "retail_167": "0x00B7D370",
+        "steam_167": "0x00B7C9D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -217396,6 +218068,20 @@
       }
     },
     {
+      "id": 49070,
+      "name": "crt_pre_c_init",
+      "cpp_identifier": "crt_pre_c_init",
+      "kind": "function",
+      "signature": "uint32_t crt_pre_c_init(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT crtexe.c pre_c_init: sets GUI app type via __set_app_type(2), encodes -1 into onexit pointers, copies _fmode/_commode/_adjust_fdiv, calls __setusermatherr when __defaultmatherr is 0, calls crt_setdefaultprecision, and configures th",
+      "rvas": {
+        "retail_167": "0x00B7FC6F",
+        "steam_167": "0x00B7F28F",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49071,
       "name": "j_ldexp",
       "cpp_identifier": "j_ldexp",
@@ -217433,6 +218119,20 @@
       "rvas": {
         "retail_167": "0x00B7FD68",
         "steam_167": "0x00B7F388",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49074,
+      "name": "crt_security_check_cookie",
+      "cpp_identifier": "crt_security_check_cookie",
+      "kind": "function",
+      "signature": "void crt_security_check_cookie(uint8_t param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __security_check_cookie merged with __report_gsfailure: returns if ECX equals cookie _DAT_011b02f0, otherwise records EFLAGS and CPU context into _DAT_01221c20; called by /GS-protected functions 0x00B7EAD0, 0x00B7EF20, and 0x00B805",
+      "rvas": {
+        "retail_167": "0x00B7FD6E",
+        "steam_167": "0x00B7F38E",
         "ea_169": null,
         "origin_169": null
       }
@@ -217480,6 +218180,62 @@
       }
     },
     {
+      "id": 49078,
+      "name": "crt_SEH_prolog4",
+      "cpp_identifier": "crt_SEH_prolog4",
+      "kind": "function",
+      "signature": "void crt_SEH_prolog4(uint32_t param_1,int param_2)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __SEH_prolog4 (sehprolg4.asm): allocates negative stack delta param_2, saves EBX/ESI/EDI, writes _DAT_011b02f0 XORed frame cookie, and links the SEH4 record into fs:[0]; called by crt_atexit_register and ExeEntryPoint.",
+      "rvas": {
+        "retail_167": "0x00B7FD90",
+        "steam_167": "0x00B7F3B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49079,
+      "name": "crt_SEH_epilog4",
+      "cpp_identifier": "crt_SEH_epilog4",
+      "kind": "function",
+      "signature": "void crt_SEH_epilog4(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __SEH_epilog4 (sehprolg4.asm): unlinks the SEH4 frame by restoring *unaff_FS_OFFSET from unaff_EBP[-4] and restores the return address into *unaff_EBP; called by crt_atexit_register and 0x00B7FC1E.",
+      "rvas": {
+        "retail_167": "0x00B7FDD5",
+        "steam_167": "0x00B7F3F5",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49080,
+      "name": "crt_has_osfxsr_set",
+      "cpp_identifier": "crt_has_osfxsr_set",
+      "kind": "function",
+      "signature": "void crt_has_osfxsr_set(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT has_osfxsr_set helper called by CPUID/SSE2 probe 0x00B7FE5C: uses SEH4 frame (s3al_fn_49078/s3al_fn_49079) with filter 0x00B7FE29 checking STATUS_ACCESS_VIOLATION (0xC0000005) and STATUS_ILLEGAL_INSTRUCTION (0xC000001D), setting re",
+      "rvas": {
+        "retail_167": "0x00B7FE0C",
+        "steam_167": "0x00B7F42C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49084,
+      "name": "crt_sse2_available_init",
+      "cpp_identifier": "crt_sse2_available_init",
+      "kind": "function",
+      "signature": "uint32_t crt_sse2_available_init(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __sse2_available_init (.CRT$XIC initializer): invokes CPUID/OSFXSR SSE2 detection helper 0x00B7FE5C, stores the result in _DAT_01235374, and returns 0.",
+      "rvas": {
+        "retail_167": "0x00B7FEBC",
+        "steam_167": "0x00B7F4DC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49087,
       "name": "j__time32",
       "cpp_identifier": "j_time32",
@@ -217503,6 +218259,20 @@
       "rvas": {
         "retail_167": "0x00B7FF90",
         "steam_167": "0x00B7F5B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49089,
+      "name": "crt_CxxSetUnhandledExceptionFilter",
+      "cpp_identifier": "crt_CxxSetUnhandledExceptionFilter",
+      "kind": "function",
+      "signature": "uint32_t crt_CxxSetUnhandledExceptionFilter(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __CxxSetUnhandledExceptionFilter (unhandld.cpp): registers crt_IsCppExceptionRecord via SetUnhandledExceptionFilter and returns 0.",
+      "rvas": {
+        "retail_167": "0x00B7FFCD",
+        "steam_167": "0x00B7F5ED",
         "ea_169": null,
         "origin_169": null
       }
@@ -217564,6 +218334,20 @@
       }
     },
     {
+      "id": 49095,
+      "name": "crt_IsNonwritableInCurrentImage",
+      "cpp_identifier": "crt_IsNonwritableInCurrentImage",
+      "kind": "function",
+      "signature": "uint32_t crt_IsNonwritableInCurrentImage(int param_1)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT _IsNonwritableInCurrentImage (pesect.c): calls crt_ValidateImageBase(0x400000) and crt_FindPESection(0x400000, param_1 - 0x400000) and returns ~(section->Characteristics >> 31) & 1; called by ExeEntryPoint.",
+      "rvas": {
+        "retail_167": "0x00B800B0",
+        "steam_167": "0x00B7F6D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49098,
       "name": "j__initterm",
       "cpp_identifier": "j_initterm",
@@ -217601,6 +218385,20 @@
       "rvas": {
         "retail_167": "0x00B80178",
         "steam_167": "0x00B7F798",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49102,
+      "name": "crt_security_init_cookie",
+      "cpp_identifier": "crt_security_init_cookie",
+      "kind": "function",
+      "signature": "void crt_security_init_cookie(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): MSVC CRT __security_init_cookie (gs_support.c): checks default sentinel 0xbb40e64e (fallback 0xbb40e64f), mixes GetSystemTimeAsFileTime, GetCurrentProcessId, GetCurrentThreadId, GetTickCount, and QueryPerformanceCounter into _DAT_011b02f0, ",
+      "rvas": {
+        "retail_167": "0x00B801A4",
+        "steam_167": "0x00B7F7C4",
         "ea_169": null,
         "origin_169": null
       }
@@ -218432,6 +219230,20 @@
       }
     },
     {
+      "id": 49171,
+      "name": "SimdMasks_InitializeAllOnesMask",
+      "cpp_identifier": "SimdMasks_InitializeAllOnesMask",
+      "kind": "function",
+      "signature": "void SimdMasks_InitializeAllOnesMask(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Dynamic initializer immediately following 0x00B80590:SimdMasks_InitializeXyzKeepMask that fills the 16-byte vector mask at 0x011b0680..0x011b068f with four 0xffffffff words.",
+      "rvas": {
+        "retail_167": "0x00B805C0",
+        "steam_167": "0x00B7FBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49186,
       "name": "StaticInit_XInputLoadLibrary",
       "cpp_identifier": "StaticInit_XInputLoadLibrary",
@@ -218441,6 +219253,48 @@
       "rvas": {
         "retail_167": "0x00B80780",
         "steam_167": "0x00B7FDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49189,
+      "name": "StaticInit_ProfileHelperServices",
+      "cpp_identifier": "StaticInit_ProfileHelperServices",
+      "kind": "function",
+      "signature": "void StaticInit_ProfileHelperServices(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CRT dynamic initializer that registers ProfileHelperServices via s3al_fn_7494(0x2ecd39a2, ProfileHelperServices_Init) and schedules cleanup with crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B807B0",
+        "steam_167": "0x00B7FDD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49190,
+      "name": "StaticInit_EAStdC_OSGlobal",
+      "cpp_identifier": "StaticInit_EAStdC_OSGlobal",
+      "kind": "function",
+      "signature": "void StaticInit_EAStdC_OSGlobal(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CRT dynamic initializer that registers EAStdC OSGlobal via s3al_fn_7494(0x1f8352d, EAStdC_OSGlobal_Create) and schedules cleanup with crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B807E0",
+        "steam_167": "0x00B7FE00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49191,
+      "name": "StaticInit_ReadDirectoryChangesW",
+      "cpp_identifier": "StaticInit_ReadDirectoryChangesW",
+      "kind": "function",
+      "signature": "void StaticInit_ReadDirectoryChangesW(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CRT dynamic initializer that loads 'kernel32.dll' via LoadLibraryA, resolves 'ReadDirectoryChangesW' via GetProcAddress, and registers cleanup with crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B80810",
+        "steam_167": "0x00B7FE30",
         "ea_169": null,
         "origin_169": null
       }
@@ -218460,6 +219314,34 @@
       }
     },
     {
+      "id": 49222,
+      "name": "StaticInit_GlobalDualModeLock",
+      "cpp_identifier": "StaticInit_GlobalDualModeLock",
+      "kind": "function",
+      "signature": "void StaticInit_GlobalDualModeLock(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CRT dynamic initializer that constructs the global dual-mode lock via s3al_fn_6999(0, 1) and registers GlobalDualModeLock_Destruct with crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B80B90",
+        "steam_167": "0x00B801B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49227,
+      "name": "StaticInit_ElapsedClock",
+      "cpp_identifier": "StaticInit_ElapsedClock",
+      "kind": "function",
+      "signature": "void StaticInit_ElapsedClock(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): CRT dynamic initializer that invokes ElapsedClock_ConstructAndOptionallyStart(5, 0) and registers its destructor via crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B80BF0",
+        "steam_167": "0x00B80210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49275,
       "name": "StaticInit_UTFFoundation_EASharedLibrary",
       "cpp_identifier": "StaticInit_UTFFoundation_EASharedLibrary",
@@ -218469,6 +219351,34 @@
       "rvas": {
         "retail_167": "0x00B81240",
         "steam_167": "0x00B80860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49342,
+      "name": "GameConfig_DynamicInit",
+      "cpp_identifier": "GameConfig_DynamicInit",
+      "kind": "function",
+      "signature": "void GameConfig_DynamicInit(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Calls GameConfig_Construct() and registers its exit destructor via crt_atexit(s3al_fn_50862).",
+      "rvas": {
+        "retail_167": "0x00B81EF0",
+        "steam_167": "0x00B81510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49488,
+      "name": "ScreenCaptureEffects_EffectBin_StaticInit",
+      "cpp_identifier": "ScreenCaptureEffects_EffectBin_StaticInit",
+      "kind": "function",
+      "signature": "void ScreenCaptureEffects_EffectBin_StaticInit(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Static initializer calling ScreenCaptureEffects_EffectBin_Init and registering its destructor via crt_atexit(s3al_fn_50936).",
+      "rvas": {
+        "retail_167": "0x00B83640",
+        "steam_167": "0x00B82C60",
         "ea_169": null,
         "origin_169": null
       }
@@ -218516,6 +219426,34 @@
       }
     },
     {
+      "id": 49564,
+      "name": "TexMipDropCfg_Init",
+      "cpp_identifier": "TexMipDropCfg_Init",
+      "kind": "function",
+      "signature": "void * TexMipDropCfg_Init(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Zero-initializes the 12-byte global g_TexMipDropCfg struct and returns &g_TexMipDropCfg.",
+      "rvas": {
+        "retail_167": "0x00B84550",
+        "steam_167": "0x00B83B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49565,
+      "name": "TexMipDropCfgAlt_Init",
+      "cpp_identifier": "TexMipDropCfgAlt_Init",
+      "kind": "function",
+      "signature": "void * TexMipDropCfgAlt_Init(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Zero-initializes the 12-byte global g_TexMipDropCfgAlt struct and returns &g_TexMipDropCfgAlt.",
+      "rvas": {
+        "retail_167": "0x00B84560",
+        "steam_167": "0x00B83B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49569,
       "name": "Misc_Camera_Host_InitStrings",
       "cpp_identifier": "Misc_Camera_Host_InitStrings",
@@ -218525,6 +219463,20 @@
       "rvas": {
         "retail_167": "0x00B847C0",
         "steam_167": "0x00B83DE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49573,
+      "name": "EATrace_TempTraceHelperMap_StaticInit",
+      "cpp_identifier": "EATrace_TempTraceHelperMap_StaticInit",
+      "kind": "function",
+      "signature": "void EATrace_TempTraceHelperMap_StaticInit(void)",
+      "comment": "Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Dynamic static initializer calling EATrace_TempTraceHelperMap_Construct, clearing DAT_011d4f70, and registering cleanup via crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B84840",
+        "steam_167": "0x00B83E60",
         "ea_169": null,
         "origin_169": null
       }
