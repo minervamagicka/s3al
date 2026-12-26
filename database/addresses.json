@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 22,
+  "db_revision": 23,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -45602,6 +45602,34 @@
       }
     },
     {
+      "id": 3641,
+      "name": "WindowCanvas_FillRect",
+      "cpp_identifier": "WindowCanvas_FillRect",
+      "kind": "function",
+      "signature": "uint32_t WindowCanvas_FillRect(int param_1,uint32_t param_2,uint32_t param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls USER32!FillRect",
+      "rvas": {
+        "retail_167": "0x000105A0",
+        "steam_167": "0x00010670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3647,
+      "name": "WindowCanvas_ResizeClientArea",
+      "cpp_identifier": "WindowCanvas_ResizeClientArea",
+      "kind": "function",
+      "signature": "void WindowCanvas_ResizeClientArea(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls GetMenu, AdjustWindowRectEx, MoveWindow",
+      "rvas": {
+        "retail_167": "0x000109C0",
+        "steam_167": "0x00010A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3661,
       "name": "WindowCanvas_InitializeFields",
       "cpp_identifier": "WindowCanvas_InitializeFields",
@@ -45611,6 +45639,20 @@
       "rvas": {
         "retail_167": "0x000113D0",
         "steam_167": "0x000114A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3665,
+      "name": "WindowCanvas_SetWindowPosAndShow",
+      "cpp_identifier": "WindowCanvas_SetWindowPosAndShow",
+      "kind": "function",
+      "signature": "void WindowCanvas_SetWindowPosAndShow(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls SetWindowPos and ShowWindow",
+      "rvas": {
+        "retail_167": "0x000116A0",
+        "steam_167": "0x00011770",
         "ea_169": null,
         "origin_169": null
       }
@@ -49480,6 +49522,20 @@
       }
     },
     {
+      "id": 6844,
+      "name": "EAIO_GetSpecialFolderPathW",
+      "cpp_identifier": "EAIO_GetSpecialFolderPathW",
+      "kind": "function",
+      "signature": "uint32_t EAIO_GetSpecialFolderPathW(int param_1,short *param_2,char param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resolves Windows special folder via SHELL32!SHGetFolderPathW",
+      "rvas": {
+        "retail_167": "0x000DC2D0",
+        "steam_167": "0x000DC100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6858,
       "name": "Stream_ReadBoolean",
       "cpp_identifier": "Stream_ReadBoolean",
@@ -49825,6 +49881,76 @@
       "rvas": {
         "retail_167": "0x000E4500",
         "steam_167": "0x000E3F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7185,
+      "name": "Clipboard_SetData",
+      "cpp_identifier": "Clipboard_SetData",
+      "kind": "function",
+      "signature": "uint8_t Clipboard_SetData(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] OpenClipboard -> EmptyClipboard -> SetClipboardData -> CloseClipboard",
+      "rvas": {
+        "retail_167": "0x000E9960",
+        "steam_167": "0x000E93E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7193,
+      "name": "Clipboard_DestroyViewerWindow",
+      "cpp_identifier": "Clipboard_DestroyViewerWindow",
+      "kind": "function",
+      "signature": "uint32_t Clipboard_DestroyViewerWindow(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ChangeClipboardChain -> DestroyWindow",
+      "rvas": {
+        "retail_167": "0x000E9CF0",
+        "steam_167": "0x000E9750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7198,
+      "name": "Clipboard_UnregisterViewer",
+      "cpp_identifier": "Clipboard_UnregisterViewer",
+      "kind": "function",
+      "signature": "uint32_t Clipboard_UnregisterViewer(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ChangeClipboardChain -> DestroyWindow",
+      "rvas": {
+        "retail_167": "0x000E9FB0",
+        "steam_167": "0x000E9A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7200,
+      "name": "Clipboard_GetData",
+      "cpp_identifier": "Clipboard_GetData",
+      "kind": "function",
+      "signature": "uint8_t Clipboard_GetData(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] OpenClipboard -> IsClipboardFormatAvailable -> GetClipboardData -> CloseClipboard",
+      "rvas": {
+        "retail_167": "0x000EA040",
+        "steam_167": "0x000E9AA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7201,
+      "name": "Clipboard_ViewerWndProc",
+      "cpp_identifier": "Clipboard_ViewerWndProc",
+      "kind": "function",
+      "signature": "uint32_t Clipboard_ViewerWndProc(uint32_t param_1,int param_2,int param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Clipboard viewer WndProc (GetWindowLongA -> SendMessageA -> DefWindowProcA)",
+      "rvas": {
+        "retail_167": "0x000EA120",
+        "steam_167": "0x000E9B80",
         "ea_169": null,
         "origin_169": null
       }
@@ -50413,6 +50539,20 @@
       "rvas": {
         "retail_167": "0x000FFF10",
         "steam_167": "0x000FFCE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7641,
+      "name": "NetSocket_CreateWithIoctl",
+      "cpp_identifier": "NetSocket_CreateWithIoctl",
+      "kind": "function",
+      "signature": "uint8_t NetSocket_CreateWithIoctl(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Creates socket via WSASocketA and configures via WSAIoctl",
+      "rvas": {
+        "retail_167": "0x00102200",
+        "steam_167": "0x00101FD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66602,6 +66742,90 @@
       }
     },
     {
+      "id": 16120,
+      "name": "VBUF_WriteChunk",
+      "cpp_identifier": "VBUF_WriteChunk",
+      "kind": "function",
+      "signature": "void VBUF_WriteChunk(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'VBUF' (0x46554256) chunk header & payload",
+      "rvas": {
+        "retail_167": "0x002D0F00",
+        "steam_167": "0x002D0CA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16121,
+      "name": "IBUF_WriteChunk",
+      "cpp_identifier": "IBUF_WriteChunk",
+      "kind": "function",
+      "signature": "void IBUF_WriteChunk(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'IBUF' (0x46554249) chunk header & indices",
+      "rvas": {
+        "retail_167": "0x002D1000",
+        "steam_167": "0x002D0DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16123,
+      "name": "VRTF_WriteChunk",
+      "cpp_identifier": "VRTF_WriteChunk",
+      "kind": "function",
+      "signature": "void VRTF_WriteChunk(int *param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'VRTF' vertex-format chunk",
+      "rvas": {
+        "retail_167": "0x002D1510",
+        "steam_167": "0x002D12B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16124,
+      "name": "MATD_WriteChunk",
+      "cpp_identifier": "MATD_WriteChunk",
+      "kind": "function",
+      "signature": "void MATD_WriteChunk(int param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'MATD' (0x4454414D) material-def chunk",
+      "rvas": {
+        "retail_167": "0x002D1640",
+        "steam_167": "0x002D13E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16136,
+      "name": "MODL_WriteChunk",
+      "cpp_identifier": "MODL_WriteChunk",
+      "kind": "function",
+      "signature": "void MODL_WriteChunk(int param_1,int *param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'MODL' model chunk",
+      "rvas": {
+        "retail_167": "0x002D1C80",
+        "steam_167": "0x002D1A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16141,
+      "name": "MLOD_WriteChunk",
+      "cpp_identifier": "MLOD_WriteChunk",
+      "kind": "function",
+      "signature": "void MLOD_WriteChunk(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL serializer: writes 'MLOD' model-LOD chunk",
+      "rvas": {
+        "retail_167": "0x002D2450",
+        "steam_167": "0x002D2250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16216,
       "name": "MaterialSetResource_QueryInterface",
       "cpp_identifier": "MaterialSetResource_QueryInterface",
@@ -66611,6 +66835,34 @@
       "rvas": {
         "retail_167": "0x002D7550",
         "steam_167": "0x002D7880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16218,
+      "name": "VBUF_DecodeChunk",
+      "cpp_identifier": "VBUF_DecodeChunk",
+      "kind": "function",
+      "signature": "uint32_t VBUF_DecodeChunk(int *param_1,uint32_t *param_2,char param_3,int *param_4,uint32_t *param_5,uint8_t *param_6)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL reader: validates/decodes 'VBUF' vertex buffer chunk",
+      "rvas": {
+        "retail_167": "0x002D75C0",
+        "steam_167": "0x002D78F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16220,
+      "name": "IBUF_DecodeChunk",
+      "cpp_identifier": "IBUF_DecodeChunk",
+      "kind": "function",
+      "signature": "uint32_t IBUF_DecodeChunk(int *param_1,uint32_t param_2,char param_3,int *param_4,uint32_t *param_5,uint8_t *param_6,uint8_t *param_7,int *param_8)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RCOL reader: validates/decodes 'IBUF' index buffer chunk",
+      "rvas": {
+        "retail_167": "0x002D78D0",
+        "steam_167": "0x002D7C00",
         "ea_169": null,
         "origin_169": null
       }
@@ -69845,6 +70097,20 @@
       "rvas": {
         "retail_167": "0x00329D80",
         "steam_167": "0x00329E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17691,
+      "name": "DBPF_ValidateHeader",
+      "cpp_identifier": "DBPF_ValidateHeader",
+      "kind": "function",
+      "signature": "uint32_t DBPF_ValidateHeader(int *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Checks 'DBPF' magic (0x46504244), version>=2, indexCount<0x7FFFFFF, offsets",
+      "rvas": {
+        "retail_167": "0x0032C640",
+        "steam_167": "0x0032C6E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -75520,6 +75786,20 @@
       }
     },
     {
+      "id": 19838,
+      "name": "Registry_WriteWideValue",
+      "cpp_identifier": "Registry_WriteWideValue",
+      "kind": "function",
+      "signature": "uint32_t Registry_WriteWideValue(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RegOpenKeyExA/RegCreateKeyA -> RegSetValueExW -> RegCloseKey",
+      "rvas": {
+        "retail_167": "0x003D0790",
+        "steam_167": "0x003D0510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19853,
       "name": "VariationWords_Lookup1999",
       "cpp_identifier": "VariationWords_Lookup1999",
@@ -76934,6 +77214,20 @@
       }
     },
     {
+      "id": 20186,
+      "name": "InputMan_UpdateCursorClip",
+      "cpp_identifier": "InputMan_UpdateCursorClip",
+      "kind": "function",
+      "signature": "bool InputMan_UpdateCursorClip(char param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Clamps cursor rect to monitor via GetMonitorInfoA + ClipCursor",
+      "rvas": {
+        "retail_167": "0x003DD5A0",
+        "steam_167": "0x003DD2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20193,
       "name": "CollectionsManagerService_GetDependencies",
       "cpp_identifier": "CollectionsManagerService_GetDependencies",
@@ -77886,6 +78180,20 @@
       }
     },
     {
+      "id": 20614,
+      "name": "InputMan_UnregisterDeviceNotify",
+      "cpp_identifier": "InputMan_UnregisterDeviceNotify",
+      "kind": "function",
+      "signature": "void InputMan_UnregisterDeviceNotify(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls USER32!UnregisterDeviceNotification",
+      "rvas": {
+        "retail_167": "0x003EE270",
+        "steam_167": "0x003EDFE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20617,
       "name": "DebugDebugUIMgrHook_Construct",
       "cpp_identifier": "DebugDebugUIMgrHook_Construct",
@@ -78292,6 +78600,20 @@
       }
     },
     {
+      "id": 20739,
+      "name": "UI_CreateCursorIconFromResource",
+      "cpp_identifier": "UI_CreateCursorIconFromResource",
+      "kind": "function",
+      "signature": "void UI_CreateCursorIconFromResource(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Creates cursor/icon handle via USER32!CreateIconFromResource",
+      "rvas": {
+        "retail_167": "0x003F2F00",
+        "steam_167": "0x003F2B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20740,
       "name": "WindowsHardwareCursorResource_VSlot3",
       "cpp_identifier": "WindowsHardwareCursorResource_VSlot3",
@@ -78385,6 +78707,20 @@
       "rvas": {
         "retail_167": "0x003F3540",
         "steam_167": "0x003F30E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20754,
+      "name": "UI_LoadSystemCursor",
+      "cpp_identifier": "UI_LoadSystemCursor",
+      "kind": "function",
+      "signature": "uint32_t UI_LoadSystemCursor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Loads cursor resource via USER32!LoadCursorA",
+      "rvas": {
+        "retail_167": "0x003F3930",
+        "steam_167": "0x003F3450",
         "ea_169": null,
         "origin_169": null
       }
@@ -82431,6 +82767,20 @@
       "rvas": {
         "retail_167": "0x0047CF80",
         "steam_167": "0x0047DAF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22861,
+      "name": "Network_IsInternetConnected",
+      "cpp_identifier": "Network_IsInternetConnected",
+      "kind": "function",
+      "signature": "bool Network_IsInternetConnected(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Queries WININET!InternetGetConnectedState",
+      "rvas": {
+        "retail_167": "0x00481470",
+        "steam_167": "0x00481F90",
         "ea_169": null,
         "origin_169": null
       }
@@ -93244,6 +93594,48 @@
       }
     },
     {
+      "id": 27322,
+      "name": "Crypto_EncryptData",
+      "cpp_identifier": "Crypto_EncryptData",
+      "kind": "function",
+      "signature": "bool Crypto_EncryptData(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CryptoAPI: CryptCreateHash -> CryptHashData -> CryptDeriveKey -> CryptEncrypt",
+      "rvas": {
+        "retail_167": "0x00593DF0",
+        "steam_167": "0x00595410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27323,
+      "name": "Crypto_DecryptData",
+      "cpp_identifier": "Crypto_DecryptData",
+      "kind": "function",
+      "signature": "bool Crypto_DecryptData(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CryptoAPI: CryptCreateHash -> CryptHashData -> CryptDeriveKey -> CryptDecrypt",
+      "rvas": {
+        "retail_167": "0x00593F10",
+        "steam_167": "0x00595530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27330,
+      "name": "Crypto_VerifySignature",
+      "cpp_identifier": "Crypto_VerifySignature",
+      "kind": "function",
+      "signature": "bool Crypto_VerifySignature(uint8_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int *param_6)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CryptoAPI: CryptImportKey -> CryptCreateHash -> CryptHashData -> CryptVerifySignatureA",
+      "rvas": {
+        "retail_167": "0x00594780",
+        "steam_167": "0x00596000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27344,
       "name": "Inventory_CopyScriptTail",
       "cpp_identifier": "Inventory_CopyScriptTail",
@@ -93323,6 +93715,34 @@
       "rvas": {
         "retail_167": "0x00599260",
         "steam_167": "0x0059AA50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27361,
+      "name": "ResourceType_IsRefTracked",
+      "cpp_identifier": "ResourceType_IsRefTracked",
+      "kind": "function",
+      "signature": "int ResourceType_IsRefTracked(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource type switch referencing TYPE_REFS (0x05ED1226)",
+      "rvas": {
+        "retail_167": "0x005993F0",
+        "steam_167": "0x0059ABE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27368,
+      "name": "ResourceType_IsCatalogObject",
+      "cpp_identifier": "ResourceType_IsCatalogObject",
+      "kind": "function",
+      "signature": "int ResourceType_IsCatalogObject(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource type switch matching OBJD (0x319E4F1D) and related types",
+      "rvas": {
+        "retail_167": "0x00599A60",
+        "steam_167": "0x0059B250",
         "ea_169": null,
         "origin_169": null
       }
@@ -94835,6 +95255,104 @@
       "rvas": {
         "retail_167": "0x000EDC40",
         "steam_167": "0x005F21D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28820,
+      "name": "HttpRequest_ReadFile",
+      "cpp_identifier": "HttpRequest_ReadFile",
+      "kind": "function",
+      "signature": "uint32_t HttpRequest_ReadFile(int param_1,int param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Reads HTTP response bytes via WININET!InternetReadFile",
+      "rvas": {
+        "retail_167": "0x005F3510",
+        "steam_167": "0x005F4D20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28823,
+      "name": "HttpRequest_CloseHandle",
+      "cpp_identifier": "HttpRequest_CloseHandle",
+      "kind": "function",
+      "signature": "void HttpRequest_CloseHandle(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Closes WinINet handle via InternetCloseHandle",
+      "rvas": {
+        "retail_167": "0x005F3630",
+        "steam_167": "0x005F4E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28828,
+      "name": "HttpRequest_AbortAndClose",
+      "cpp_identifier": "HttpRequest_AbortAndClose",
+      "kind": "function",
+      "signature": "void HttpRequest_AbortAndClose(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Clears callback via InternetSetStatusCallback and calls InternetCloseHandle",
+      "rvas": {
+        "retail_167": "0x005F3C30",
+        "steam_167": "0x005F5440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28830,
+      "name": "HttpRequest_EndRequest",
+      "cpp_identifier": "HttpRequest_EndRequest",
+      "kind": "function",
+      "signature": "void HttpRequest_EndRequest(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Completes HTTP request via WININET!HttpEndRequestA",
+      "rvas": {
+        "retail_167": "0x005F3D50",
+        "steam_167": "0x005F5560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28831,
+      "name": "HttpRequest_ReadResponseLoop",
+      "cpp_identifier": "HttpRequest_ReadResponseLoop",
+      "kind": "function",
+      "signature": "int HttpRequest_ReadResponseLoop(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Loops WININET!InternetReadFile until response complete",
+      "rvas": {
+        "retail_167": "0x005F3D80",
+        "steam_167": "0x005F5590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28832,
+      "name": "HttpRequest_WriteBody",
+      "cpp_identifier": "HttpRequest_WriteBody",
+      "kind": "function",
+      "signature": "uint32_t HttpRequest_WriteBody(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Uploads HTTP body bytes via WININET!InternetWriteFile",
+      "rvas": {
+        "retail_167": "0x005F3E40",
+        "steam_167": "0x005F5650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28847,
+      "name": "HttpRequest_QueryResponseHeaders",
+      "cpp_identifier": "HttpRequest_QueryResponseHeaders",
+      "kind": "function",
+      "signature": "void HttpRequest_QueryResponseHeaders(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Queries HTTP response metadata via WININET!HttpQueryInfoA",
+      "rvas": {
+        "retail_167": "0x005F4420",
+        "steam_167": "0x005F5C70",
         "ea_169": null,
         "origin_169": null
       }
@@ -129224,6 +129742,20 @@
       }
     },
     {
+      "id": 46995,
+      "name": "Audio_ScanForTagOrRiffHeader",
+      "cpp_identifier": "Audio_ScanForTagOrRiffHeader",
+      "kind": "function",
+      "signature": "uint32_t Audio_ScanForTagOrRiffHeader(uint8_t *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scans byte buffer for 'TAG', 'ID3', or 'RIFF' header signatures",
+      "rvas": {
+        "retail_167": "0x00B03150",
+        "steam_167": "0x00B02460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47336,
       "name": "HeightMap_GetSamplePayload",
       "cpp_identifier": "HeightMap_GetSamplePayload",
@@ -130801,6 +131333,20 @@
       "rvas": {
         "retail_167": "0x00B4F4F0",
         "steam_167": "0x00B4EB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48041,
+      "name": "RAD_CloseSocket",
+      "cpp_identifier": "RAD_CloseSocket",
+      "kind": "function",
+      "signature": "void RAD_CloseSocket(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Closes socket via WS2_32!closesocket and checks WSAGetLastError",
+      "rvas": {
+        "retail_167": "0x00B4FBD0",
+        "steam_167": "0x00B4F260",
         "ea_169": null,
         "origin_169": null
       }
@@ -134908,6 +135454,20 @@
       }
     },
     {
+      "id": 48984,
+      "name": "crt_format_time64_asctime",
+      "cpp_identifier": "crt_format_time64_asctime",
+      "kind": "function",
+      "signature": "char * crt_format_time64_asctime(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Formats current time via _time64/_localtime64/asctime",
+      "rvas": {
+        "retail_167": "0x00B7DC60",
+        "steam_167": "0x00B7D280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49007,
       "name": "j_memcpy",
       "cpp_identifier": "j_memcpy",
@@ -134987,6 +135547,20 @@
       "rvas": {
         "retail_167": "0x00B7F2A4",
         "steam_167": "0x00B7E8C4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49015,
+      "name": "crt_atexit_register",
+      "cpp_identifier": "crt_atexit_register",
+      "kind": "function",
+      "signature": "void crt_atexit_register(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers exit handler via MSVCR80!_onexit",
+      "rvas": {
+        "retail_167": "0x00B7F2DC",
+        "steam_167": "0x00B7E8FC",
         "ea_169": null,
         "origin_169": null
       }
@@ -135491,6 +136065,20 @@
       "rvas": {
         "retail_167": "0x00B7FA40",
         "steam_167": "0x00B7F060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49065,
+      "name": "crt_init_wgetmainargs",
+      "cpp_identifier": "crt_init_wgetmainargs",
+      "kind": "function",
+      "signature": "void crt_init_wgetmainargs(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls MSVCR80!__wgetmainargs and _amsg_exit(8) on failure",
+      "rvas": {
+        "retail_167": "0x00B7FA46",
+        "steam_167": "0x00B7F066",
         "ea_169": null,
         "origin_169": null
       }
