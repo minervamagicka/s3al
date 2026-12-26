@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 56u;
+inline constexpr uint32_t kDatabaseRevision = 57u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -85033,6 +85033,11 @@ inline constexpr uint32_t ScriptCompositorRequestsCompletedNotifier_DeletingDtor
 // RVAs: retail_167=0x00AC24E0, steam_167=0x00AC2370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptSimRequestsCompletedNotifier_Notify = 46087u;
 
+// [function] ScriptSimRequestsCompletedNotifier_HandleMessage | uint32_t ScriptSimRequestsCompletedNotifier_HandleMessage(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sandwiched between ScriptSimRequestsCompletedNotifier_Notify (0x00AC24E0) and ScriptSimRequestsCompletedNotifier_DeletingDtor (0x00AC25B0); handles message IDs -0x2e67f41e (ScriptHost_GetWorld vtable+0x124) and -0x2b571a33 (SimService_Get +
+// RVAs: retail_167=0x00AC2530, steam_167=0x00AC23C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptSimRequestsCompletedNotifier_HandleMessage = 46088u;
+
 // [function] ScriptSimRequestsCompletedNotifier_DeletingDtor | void ScriptSimRequestsCompletedNotifier_DeletingDtor(uint8_t param_1)
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Exclusive slot 0 scalar deleting destructor of vt_ScriptSimRequestsCompletedNotifier.
 // RVAs: retail_167=0x00AC25B0, steam_167=0x00AC2440, ea_169=unmapped, origin_169=unmapped
@@ -85323,6 +85328,11 @@ inline constexpr uint32_t AppLoadingScreen_LoadInstalledPresentation = 46222u;
 // RVAs: retail_167=0x00AC90B0, steam_167=0x00AC8F50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_GameUtils_GameUtils_UnregisterCheats = 46223u;
 
+// [function] GameUtils_SetGameTimeScaleCheat | uint32_t GameUtils_SetGameTimeScaleCheat(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Cheat handler near GameUtils_UnregisterCheats matching hash 0x144d098c that maps an optional integer argument (< 9, type tag 9) via arg * 0.125 * -0.95 + 1.0 (default 0.05) and calls GameUtils_SetGameTimeScale while atomically updating comm
+// RVAs: retail_167=0x00AC9230, steam_167=0x00AC90D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_SetGameTimeScaleCheat = 46227u;
+
 // [function] DirectTargetOf_GameUtils_GameUtils_RegisterCheats | undefined __stdcall DirectTargetOf_GameUtils_GameUtils_RegisterCheats(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AC9610, steam_167=0x00AC94B0, ea_169=unmapped, origin_169=unmapped
@@ -85413,15 +85423,205 @@ inline constexpr uint32_t j_D3DXGetShaderSize = 46269u;
 // RVAs: retail_167=0x00ACCBE2, steam_167=0x00ACC1F2, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_DirectDrawCreateEx = 46270u;
 
+// [function] AudioDsp_AllpassFilter_ProcessBlock | void AudioDsp_AllpassFilter_ProcessBlock(int param_1,float param_2,float param_3,int param_4,int param_5,int param_6,int param_7,int param_8)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Schroeder allpass filter loop (w = x - g * d; y = (g * w + d) * gain) with 1e-18 denormal flush.
+// RVAs: retail_167=0x00ACCC50, steam_167=0x00ACC260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_AllpassFilter_ProcessBlock = 46275u;
+
+// [function] AudioDsp_Butterworth_CalcCoefficients | void AudioDsp_Butterworth_CalcCoefficients(uint32_t param_1,float param_2,uint32_t param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes Butterworth biquad coefficients using tan pre-warping (param_4 == 0/1) and pow; called by AudioDsp_HighPassButterworth_Process and AudioDsp_LowPassButterworth_Process.
+// RVAs: retail_167=0x00ACD110, steam_167=0x00ACC720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Butterworth_CalcCoefficients = 46278u;
+
+// [function] AudioDsp_Butterworth_Reset | void AudioDsp_Butterworth_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zeroes both 0x14-byte-per-stage Butterworth buffers at offsets +0x2c and +0x2e; called by AudioDsp_HighPassButterworth_Process and AudioDsp_LowPassButterworth_Process.
+// RVAs: retail_167=0x00ACD5C0, steam_167=0x00ACCBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Butterworth_Reset = 46279u;
+
+// [function] AudioDsp_Butterworth_ProcessBlock | void AudioDsp_Butterworth_ProcessBlock(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs cascaded Butterworth biquad stages over the audio buffer descriptor at param_1 + 0x3000c; called by AudioDsp_HighPassButterworth_Process and AudioDsp_LowPassButterworth_Process.
+// RVAs: retail_167=0x00ACD600, steam_167=0x00ACCC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Butterworth_ProcessBlock = 46280u;
+
+// [function] AudioDsp_ClampFloatBuffer | void AudioDsp_ClampFloatBuffer(float *param_1,float param_2,float param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps a float sample buffer against threshold param_3 (range param_2..param_3) with a 16-byte-aligned SIMD path gated by DAT_01200f7c; called by 0x00AF06E0.
+// RVAs: retail_167=0x00ACDEB0, steam_167=0x00ACD4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ClampFloatBuffer = 46281u;
+
+// [function] AudioDsp_ScaleFloatBuffer_Simd | void AudioDsp_ScaleFloatBuffer_Simd(float *param_1,float *param_2,float param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Unrolled SSE/aligned loop computing param_1[i] = param_2[i] * param_3; dispatched from 0x00AD1370 when DAT_01200f7c != 0.
+// RVAs: retail_167=0x00AD1310, steam_167=0x00AD0920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ScaleFloatBuffer_Simd = 46292u;
+
+// [function] AudioDsp_ScaleFloatBufferRamp | void AudioDsp_ScaleFloatBufferRamp(float *param_1,float *param_2,float param_3,float param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Multiplies float buffer by a linearly ramped gain (param_3 + i * param_4); called by AudioDsp_Gain_Process and AudioDsp_MatrixPanner_Process.
+// RVAs: retail_167=0x00AD1500, steam_167=0x00AD0B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ScaleFloatBufferRamp = 46294u;
+
+// [function] rw_audio_core_Delay_MixFeedback | void rw_audio_core_Delay_MixFeedback(int param_1,float param_2,int param_3,int param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Steady-state delay feedback mixer computing out = dry + delayIn * feedback and storing delayIn; called by 0x00AD2470.
+// RVAs: retail_167=0x00AD2110, steam_167=0x00AD1720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Delay_MixFeedback = 46305u;
+
+// [function] rw_audio_core_Delay_MixFeedbackCrossfade | void rw_audio_core_Delay_MixFeedbackCrossfade(int param_1,float param_2,float param_3,int param_4,int param_5,int param_6,int param_7,float *param_8,int param_9)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Crossfading delay feedback mixer interpolating between old and new delay taps/feedback gains using ramp weights param_7[i]; called by 0x00AD2470.
+// RVAs: retail_167=0x00AD2230, steam_167=0x00AD1840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Delay_MixFeedbackCrossfade = 46306u;
+
+// [function] rw_audio_core_Delay_ProcessFeedback | void rw_audio_core_Delay_ProcessFeedback(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches delay feedback mixing to 0x00AD2110 (steady state) or 0x00AD2230 (crossfade); called by rw_audio_core_Delay_Process.
+// RVAs: retail_167=0x00AD2470, steam_167=0x00AD1A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Delay_ProcessFeedback = 46307u;
+
+// [function] rw_audio_core_Delay_ResetFeedback | void rw_audio_core_Delay_ResetFeedback(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zeroes current (+0x10) and previous (+0x14) delay feedback gain fields; called by rw_audio_core_Delay_Process.
+// RVAs: retail_167=0x00AD24E0, steam_167=0x00AD1AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Delay_ResetFeedback = 46308u;
+
+// [function] rw_audio_core_Delay_SetFeedback | void rw_audio_core_Delay_SetFeedback(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Saves previous feedback at +0x14 and stores new feedback at +0x10 clamped to [-0.99f, 0.99f] (0xbf7d70a4/0x3f7d70a4); called by rw_audio_core_Delay_Process.
+// RVAs: retail_167=0x00AD24F0, steam_167=0x00AD1B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Delay_SetFeedback = 46309u;
+
+// [function] AudioDsp_DelayLine_Init | void AudioDsp_DelayLine_Init(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zero-initializes the 0x39-byte delay-line state structure; called by AudioDsp_Delay_Init.
+// RVAs: retail_167=0x00AD2560, steam_167=0x00AD1B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_DelayLine_Init = 46310u;
+
+// [function] AudioDsp_DelayLine_SetDelay | void AudioDsp_DelayLine_SetDelay(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates delay length at +0x28, preserves prior value at +0x2c, and sets dirty flag at +0x38; called by rw_audio_core_Delay_Process.
+// RVAs: retail_167=0x00AD25A0, steam_167=0x00AD1BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_DelayLine_SetDelay = 46311u;
+
+// [function] AudioDsp_DelayLine_Reset | void AudioDsp_DelayLine_Reset(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Resets delay-line runtime fields (+0x20, +0x34, +0x24, +0x28, +0x38) from configured defaults; called by rw_audio_core_Delay_Process.
+// RVAs: retail_167=0x00AD26F0, steam_167=0x00AD1D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_DelayLine_Reset = 46315u;
+
+// [function] Cpu_IsCpuidSupported | uint32_t Cpu_IsCpuidSupported(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Checks x86 CPUID instruction support by flipping the EFLAGS ID bit (0x200000).
+// RVAs: retail_167=0x00AD2710, steam_167=0x00AD1D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Cpu_IsCpuidSupported = 46316u;
+
+// [function] Cpu_QueryCpuid | uint64_t Cpu_QueryCpuid(uint32_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Executes the x86 cpuid instruction for leaf param_2 and writes register outputs to param_1.
+// RVAs: retail_167=0x00AD2740, steam_167=0x00AD1D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Cpu_QueryCpuid = 46317u;
+
+// [function] AudioDsp_Fft_InitTables | uint32_t AudioDsp_Fft_InitTables(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes cos/sin twiddle tables via cos/sin and builds the bit-reversal index table for param_1[0] bits.
+// RVAs: retail_167=0x00AD2EC0, steam_167=0x00AD24D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Fft_InitTables = 46324u;
+
+// [function] AudioDsp_Fft_Forward | void AudioDsp_Fft_Forward(float *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Unscaled FFT routine over N = 1 << (int)param_1[0] using table descriptors in param_1.
+// RVAs: retail_167=0x00AD2FC0, steam_167=0x00AD25D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Fft_Forward = 46325u;
+
+// [function] AudioDsp_Fft_Inverse | void AudioDsp_Fft_Inverse(float *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Inverse FFT routine matching 0x00AD2FC0 with 1.0f / (float)N normalization where N = 1 << (int)param_1[0].
+// RVAs: retail_167=0x00AD3990, steam_167=0x00AD2FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Fft_Inverse = 46326u;
+
+// [function] AudioDsp_ApplyHammingWindowHalf | void AudioDsp_ApplyHammingWindowHalf(float *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a symmetric Hamming window (0.54 - 0.46 * cos(...)) over the first param_2 / 2 + 1 coefficients.
+// RVAs: retail_167=0x00AD4380, steam_167=0x00AD3990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ApplyHammingWindowHalf = 46327u;
+
+// [function] AudioDsp_Fir64_Reset | void AudioDsp_Fir64_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zeroes the FIR delay/history buffer at offset *this of size channels * length; called by AudioDsp_BandPassFir64_Process, AudioDsp_HighPassFir64_Process, and AudioDsp_LowPassFir64_Process.
+// RVAs: retail_167=0x00AD4400, steam_167=0x00AD3A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Fir64_Reset = 46328u;
+
+// [function] AudioDsp_ConvertFloatToInt16 | void AudioDsp_ConvertFloatToInt16(short *param_1,float *param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts float audio samples to 16-bit signed PCM via ROUND(sample * 32767.0f) with an aligned unrolled path.
+// RVAs: retail_167=0x00AD4770, steam_167=0x00AD3D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ConvertFloatToInt16 = 46331u;
+
+// [function] AudioDsp_ConvertFloatToInt32 | void AudioDsp_ConvertFloatToInt32(uint64_t *param_1,float *param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts float audio samples to 32-bit signed PCM via ROUND(sample * 2.1474835e+09f) with an aligned SSE path gated by DAT_01200f7c.
+// RVAs: retail_167=0x00AD4830, steam_167=0x00AD3E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ConvertFloatToInt32 = 46332u;
+
+// [function] AudioDsp_GainFader_ProcessLinear | uint32_t AudioDsp_GainFader_ProcessLinear(float *param_1,int param_2,float param_3,float param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a linear gain fade with step (param_4 - param_3) / param_6; called by AudioDsp_GainFader_Process.
+// RVAs: retail_167=0x00AD4990, steam_167=0x00AD3FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_GainFader_ProcessLinear = 46333u;
+
+// [function] AudioDsp_GainFader_ProcessSine | uint32_t AudioDsp_GainFader_ProcessSine(float *param_1,int param_2,float param_3,float param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a quarter-sine gain fade using angle increment 3.1415927 / (2 * param_6); called by AudioDsp_GainFader_Process.
+// RVAs: retail_167=0x00AD5290, steam_167=0x00AD48A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_GainFader_ProcessSine = 46335u;
+
+// [function] AudioDsp_Iir2_Process | void AudioDsp_Iir2_Process(float *param_1,float *param_2,float *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Processes a 256-sample (0x100) block through a 2nd-order IIR (biquad) filter using 5 coefficients and 4 state floats; called by AudioDsp_BandPassIir2_Process, AudioDsp_HighPassIir2_Process, and AudioDsp_HighShelfIir2_Process.
+// RVAs: retail_167=0x00AD5610, steam_167=0x00AD4C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Iir2_Process = 46336u;
+
+// [function] AudioDsp_Iir2_Reset | void AudioDsp_Iir2_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zeroes the 4-float biquad state vector; called by AudioDsp_BandPassIir2_Process, AudioDsp_HighPassIir2_Process, AudioDsp_HighShelfIir2_Process, and AudioDsp_LowPassIir2_Process.
+// RVAs: retail_167=0x00AD58D0, steam_167=0x00AD4EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Iir2_Reset = 46337u;
+
+// [function] AudioDsp_AddScaledFloatBuffer | void AudioDsp_AddScaledFloatBuffer(float *param_1,float *param_2,float param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Accumulates param_2[i] * param_3 into param_1[i] with a 16-byte-aligned fast path gated by DAT_01200f7c.
+// RVAs: retail_167=0x00AD5CA0, steam_167=0x00AD52B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_AddScaledFloatBuffer = 46340u;
+
+// [function] AudioDsp_AddScaledFloatBufferRamp | void AudioDsp_AddScaledFloatBufferRamp(float *param_1,float *param_2,float param_3,float param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Accumulates a linearly gain-ramped float buffer into destination matching 0x00AD1500's ramp structure.
+// RVAs: retail_167=0x00AD5EE0, steam_167=0x00AD54F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_AddScaledFloatBufferRamp = 46341u;
+
+// [function] AudioDsp_Send_MixMatrix | void AudioDsp_Send_MixMatrix(int param_1,int param_2,float param_3,int param_4,int param_5,uint32_t param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Channel-layout send mixer reading packed dst/src/weight entries from 0x010f6fea/0x010f7040 and mixing via 0x00AD5CA0; called by AudioDsp_Send_Process.
+// RVAs: retail_167=0x00AD6670, steam_167=0x00AD5C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Send_MixMatrix = 46351u;
+
+// [function] AudioDsp_Send_MixMatrixRamp | void AudioDsp_Send_MixMatrixRamp(int param_1,int param_2,float param_3,float param_4,int param_5,int param_6,uint32_t param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Ramped channel-layout send mixer using tables 0x010f6fea/0x010f7040 and mixing via 0x00AD5EE0 with step factor 0.015384615; called by AudioDsp_Send_Process.
+// RVAs: retail_167=0x00AD6710, steam_167=0x00AD5D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Send_MixMatrixRamp = 46352u;
+
+// [function] AudioDsp_MixChannels | void AudioDsp_MixChannels(uint32_t *param_1,int param_2,float param_3,uint32_t param_4,uint32_t param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Handles 1/2/4/6-channel upmix/downmix matrix routing using lookup tables at 0x010f6fea/0x010f7040/0x010f6fec; called by AudioDsp_SignalTap_Process and AudioDsp_Rechannel_Process.
+// RVAs: retail_167=0x00AD67E0, steam_167=0x00AD5E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_MixChannels = 46353u;
+
 // [function] AudioDsp_AllocAligned | void AudioDsp_AllocAligned(uint32_t param_1,uint32_t param_2,uint32_t param_3,int *param_4)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Dispatches aligned allocation via allocator vtable+4 (flags=1, alignOffset=0), falling back to *(in_ECX+0x14); called by AudioDsp_*_Init.
 // RVAs: retail_167=0x00AD7BE0, steam_167=0x00AD7200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_AllocAligned = 46373u;
 
+// [function] rw_audio_core_Butterworth_GetSize | int rw_audio_core_Butterworth_GetSize(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes total 8-byte-aligned instance byte size for a Butterworth filter with param_1 sections (0x30 header plus two 0x14-byte-per-section arrays); called by AudioDsp_Butterworth_GetSize and both HighPass/LowPass Butterworth constructors.
+// RVAs: retail_167=0x00AD8090, steam_167=0x00AD76A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Butterworth_GetSize = 46387u;
+
+// [function] rw_audio_core_Butterworth_Construct | int rw_audio_core_Butterworth_Construct(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes Butterworth filter section count at +0x28 and 8-byte-aligned array offsets at +0x2c/+0x2e, zeroing both 0x14*param_2 buffers; called by rw_audio_core_HighPassButterworth_Construct and rw_audio_core_LowPassButterworth_Construct.
+// RVAs: retail_167=0x00AD80B0, steam_167=0x00AD76C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Butterworth_Construct = 46388u;
+
+// [function] rw_audio_core_Collection_ReleaseNode | void rw_audio_core_Collection_ReleaseNode(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Unlinks node *param_1 from the active doubly linked list at +0x10, pushes it onto the free list at +0xc, decrements count +0x14, and clears back-pointers; adjacent to rw_audio_core_Collection_AllocateNodeBlock.
+// RVAs: retail_167=0x00AD8100, steam_167=0x00AD7710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Collection_ReleaseNode = 46389u;
+
 // [function] rw_audio_core_Collection_AllocateNodeBlock | uint32_t rw_audio_core_Collection_AllocateNodeBlock(int param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by allocator tag 'rw::audio::core::Collection: NodeBlock'; allocates a node block, links it into the collection block list, and pushes nodes onto the free list.
 // RVAs: retail_167=0x00AD8160, steam_167=0x00AD7770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_Collection_AllocateNodeBlock = 46390u;
+
+// [function] rw_audio_core_Collection_Clear | void rw_audio_core_Collection_Clear(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Drains all nodes from the active list at +0x10 back onto the free list at +0xc while decrementing count +0x14; adjacent to rw_audio_core_Collection_AllocateNodeBlock.
+// RVAs: retail_167=0x00AD8200, steam_167=0x00AD7810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Collection_Clear = 46391u;
+
+// [function] rw_audio_core_Collection_FreeAllNodeBlocks | void rw_audio_core_Collection_FreeAllNodeBlocks(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Pops every node block from the list (head +0x0, tail +0x4, count +0x8), frees each via allocator vtable +0xc, and zeroes fields 0..6; adjacent to rw_audio_core_Collection_AllocateNodeBlock.
+// RVAs: retail_167=0x00AD8270, steam_167=0x00AD7880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Collection_FreeAllNodeBlocks = 46392u;
 
 // [function] rw_audio_core_DelayLine_Init | uint32_t rw_audio_core_DelayLine_Init(int param_1,int param_2,int param_3)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by allocator tag 'rw::audio::core::DelayLine::DelayBuffer'; allocates aligned delay buffer and initializes DelayLine fields, called by AudioDsp_Delay_Init and AudioDsp_ReverbModel1_Init.
@@ -85433,35 +85633,455 @@ inline constexpr uint32_t rw_audio_core_DelayLine_Init = 46397u;
 // RVAs: retail_167=0x00AD8600, steam_167=0x00AD7C10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_DelayLine_Resize = 46398u;
 
+// [function] rw_audio_core_DelayLine_Read | int rw_audio_core_DelayLine_Read(uint32_t *param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between rw_audio_core_DelayLine_Init (0x00AD8560) and rw_audio_core_DelayLine_Resize (0x00AD8600); copies param_4 4-byte samples from circular delay buffer starting param_3 samples behind param_1[3] with wraparound using (this+0x14 - this+0
+// RVAs: retail_167=0x00AD87C0, steam_167=0x00AD7E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_DelayLine_Read = 46400u;
+
 // [function] AudioDsp_FFT_AllocInstance | uint32_t AudioDsp_FFT_AllocInstance(int param_1,char param_2)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by 0x80-aligned allocator tag 'FFT instance'; computes power-of-two FFT sizes and internal section offsets.
 // RVAs: retail_167=0x00AD8A60, steam_167=0x00AD80B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_FFT_AllocInstance = 46404u;
+
+// [function] AudioDsp_FFT_ForwardReal | void AudioDsp_FFT_ForwardReal(uint32_t *param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs real-valued forward FFT by running half-size complex FFT s3al_fn_46405 followed by twiddle unpack using tables at param_1[3]/param_1[4]; adjacent to AudioDsp_FFT_AllocInstance and called by AudioDsp_ReverbIR1_Process helper 0x00ADC
+// RVAs: retail_167=0x00AD9950, steam_167=0x00AD8FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_FFT_ForwardReal = 46406u;
+
+// [function] AudioDsp_FFT_InverseReal | void AudioDsp_FFT_InverseReal(uint32_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs inverse real-FFT pack butterfly pass using twiddle tables at param_1[3]/param_1[4] with size 1<<(*param_1+1); adjacent to AudioDsp_FFT_AllocInstance and called by AudioDsp_ReverbIR1_Process helper 0x00ADC380.
+// RVAs: retail_167=0x00ADA940, steam_167=0x00AD9F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_FFT_InverseReal = 46408u;
+
+// [function] rw_audio_core_Fir64_GetStateSize | int rw_audio_core_Fir64_GetStateSize(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Returns param_1 * param_2 * 4 + 8 bytes for 8-byte-aligned Fir64 history buffer state; called by AudioDsp_BandPassFir64_GetSize, AudioDsp_Fir64_GetSize, and Fir64 constructors.
+// RVAs: retail_167=0x00ADAA70, steam_167=0x00ADA0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Fir64_GetStateSize = 46409u;
+
+// [function] rw_audio_core_Fir64_Construct | short * rw_audio_core_Fir64_Construct(uint32_t param_1,int param_2,int param_3,short *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Aligns and zeroes the per-channel Fir64 float history buffer and stores tap count, byte stride, and channel count; called by BandPassFir64, HighPassFir64, and LowPassFir64 constructors.
+// RVAs: retail_167=0x00ADAA90, steam_167=0x00ADA0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Fir64_Construct = 46410u;
+
+// [function] rw_audio_core_Fir64_Process | void rw_audio_core_Fir64_Process(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Prepends stored per-channel Fir64 history samples to input and invokes the FIR64 kernel s3al_fn_46330; called by AudioDsp_BandPassFir64_Process, HighPassFir64_Process, and LowPassFir64_Process.
+// RVAs: retail_167=0x00ADAAE0, steam_167=0x00ADA130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Fir64_Process = 46411u;
+
+// [function] rw_audio_core_Collection_Add | uint32_t rw_audio_core_Collection_Add(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Grows the node pool via rw_audio_core_Collection_AllocateNodeBlock when empty, pops a free node, stores param_1, and links it into the active doubly-linked list at this+0x10.
+// RVAs: retail_167=0x00ADB370, steam_167=0x00ADA9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Collection_Add = 46431u;
 
 // [function] AudioDsp_RegisterNode | void AudioDsp_RegisterNode(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers an audio DSP processing callback node
 // RVAs: retail_167=0x00ADBC90, steam_167=0x00ADB2A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_RegisterNode = 46443u;
 
+// [function] rw_audio_core_Dac_ThreadProc | uint32_t rw_audio_core_Dac_ThreadProc(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: DAC worker thread entry point passed to EAThread_Create by 0x00ADCFB0 (called from rw_audio_core_Dac_Construct); invokes thread loop s3al_fn_46430 and returns 0.
+// RVAs: retail_167=0x00ADBFD0, steam_167=0x00ADB5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Dac_ThreadProc = 46447u;
+
+// [function] AudioDsp_SwapEndian16 | void AudioDsp_SwapEndian16(uint64_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Byte-swaps an array of 16-bit PCM samples with an MMX psllw fast path gated on DAT_01200f7c.
+// RVAs: retail_167=0x00ADC300, steam_167=0x00ADB910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_SwapEndian16 = 46450u;
+
 // [function] rw_audio_core_System_CreateInstance | int rw_audio_core_System_CreateInstance(int *param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Creates the rw::audio::core::System singleton allocating 'rw::audio::core::CommandBuffer' and 'rw::audio::core::System::mpObjectIdRegistry'; called by AudioFactories_Register.
 // RVAs: retail_167=0x00ADCC00, steam_167=0x00ADC210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_System_CreateInstance = 46455u;
+
+// [function] rw_audio_core_Dac_StartThread | void rw_audio_core_Dac_StartThread(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes thread state via EAThread_Thread_Construct and spawns DAC thread 0x00ADBFD0 via EAThread_Create; called directly by rw_audio_core_Dac_Construct.
+// RVAs: retail_167=0x00ADCFB0, steam_167=0x00ADC5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Dac_StartThread = 46457u;
+
+// [function] MpegLayer3_BitReader_Refill | void MpegLayer3_BitReader_Refill(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Refills the MSB-first MPEG Layer III bit buffer (this+0x24, bit count this+0x28, byte ptr this+0x18) until at least 24 bits are buffered.
+// RVAs: retail_167=0x00ADD410, steam_167=0x00ADCA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_BitReader_Refill = 46463u;
+
+// [function] MpegLayer3_BitReader_ReadBits | uint32_t MpegLayer3_BitReader_ReadBits(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads param_1 MSB-first bits from the MPEG Layer III bit buffer at this+0x18/+0x24/+0x28.
+// RVAs: retail_167=0x00ADD450, steam_167=0x00ADCA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_BitReader_ReadBits = 46464u;
+
+// [function] MpegLayer3_BitReader_Init | void MpegLayer3_BitReader_Init(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes the MPEG Layer III bit reader pointers at this+0x18/+0x1c/+0x20 to param_1 and clears bit buffer and bit count at this+0x24/+0x28.
+// RVAs: retail_167=0x00ADD510, steam_167=0x00ADCB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_BitReader_Init = 46467u;
+
+// [function] MpegLayer3_Reset | uint32_t MpegLayer3_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sets samples-per-frame to 1152 (0x480) for MPEG-1 or 576 (0x240) when LSF flag this+0x2f is set, and resets synth filterbank indices at this+0x2c/+0x2d to 1.
+// RVAs: retail_167=0x00ADD790, steam_167=0x00ADCDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_Reset = 46470u;
+
+// [function] MpegLayer3_SynthDct64Float | void MpegLayer3_SynthDct64Float(float *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: 64-point float DCT butterfly for the MPEG Layer III synthesis filterbank using exact cosine constants 0.500603, 0.50547093, 0.5154473, 0.5310426, and 0.5531039.
+// RVAs: retail_167=0x00ADD7B0, steam_167=0x00ADCDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_SynthDct64Float = 46471u;
+
+// [function] MpegLayer3_SynthFilterbankFloat | void MpegLayer3_SynthFilterbankFloat(int param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Float polyphase synthesis filterbank: steps ring index at this+0x2c+ch mod 16, calls MpegLayer3_SynthDct64Float, and applies the 16-tap window table at 0x010f7628.
+// RVAs: retail_167=0x00ADE750, steam_167=0x00ADDD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_SynthFilterbankFloat = 46472u;
+
+// [function] MpegLayer3_SynthDct64Fixed | void MpegLayer3_SynthDct64Fixed(uint16_t *param_1,uint16_t *param_2,uint64_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Fixed-point 16-bit 64-point DCT butterfly invoked by MpegLayer3_SynthFilterbankFixed (0x00ADF400).
+// RVAs: retail_167=0x00ADEA70, steam_167=0x00ADE080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_SynthDct64Fixed = 46473u;
+
+// [function] MpegLayer3_SynthFilterbankFixed | void MpegLayer3_SynthFilterbankFixed(int param_1,int param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Fixed-point polyphase synthesis filterbank: steps ring index mod 16, calls MpegLayer3_SynthDct64Fixed, and applies window table at 0x010f8368 via pmaddwd.
+// RVAs: retail_167=0x00ADF400, steam_167=0x00ADEA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_SynthFilterbankFixed = 46474u;
+
+// [function] MpegLayer3_ReadScaleFactorsMpeg1 | void MpegLayer3_ReadScaleFactorsMpeg1(int param_1,uint16_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MPEG-1 Layer III scalefactors (III_get_scale_factors_1) using adjacent 16-byte slen1/slen2 tables at 0x010f9e40 and 0x010f9e50, handling mixed/short block_type 2.
+// RVAs: retail_167=0x00AE0360, steam_167=0x00ADF970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReadScaleFactorsMpeg1 = 46476u;
+
+// [function] MpegLayer3_ReadRawScaleFactorsMpeg2 | void MpegLayer3_ReadRawScaleFactorsMpeg2(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes MPEG-2/2.5 LSF Layer III scalefactor bit widths (scalefac_compress < 400 divided by 5) and reads raw scalefactor bytes into param_3, checking intensity stereo mode_ext 1/3.
+// RVAs: retail_167=0x00AE0A30, steam_167=0x00AE0040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReadRawScaleFactorsMpeg2 = 46477u;
+
+// [function] MpegLayer3_ReadScaleFactorsMpeg2 | void MpegLayer3_ReadScaleFactorsMpeg2(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Calls MpegLayer3_ReadRawScaleFactorsMpeg2 and unpacks raw MPEG-2/2.5 scalefactor bytes into the ushort array at this+0xd0+ch*0x7c.
+// RVAs: retail_167=0x00AE0C60, steam_167=0x00AE0270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReadScaleFactorsMpeg2 = 46478u;
+
+// [function] EALayer3_Init | uint32_t EALayer3_Init(uint8_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Opens an EALayer3 stream by invoking virtual header parser slot +4 on the first byte, validating via s3al_fn_46468, and allocating the ch*0x900 aligned synth buffer via AudioDsp_AllocAligned.
+// RVAs: retail_167=0x00AE0E70, steam_167=0x00AE0480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_Init = 46480u;
+
+// [function] MpegLayer3_DecodeMsStereo | void MpegLayer3_DecodeMsStereo(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes Mid-Side stereo across a 576-sample (0x240 float) MPEG Layer III granule using (M+S)*0.70710677 and (M-S)*0.70710677 with an aligned path gated on DAT_01200f7c.
+// RVAs: retail_167=0x00AE1320, steam_167=0x00AE0930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeMsStereo = 46484u;
+
+// [function] MpegLayer3_IntensityStereoGain | void MpegLayer3_IntensityStereoGain(uint32_t param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes left/right MPEG-2/2.5 intensity stereo gain pairs from table 0x010fa578 based on parity of is_pos (ISO 13818-3 III_i_stereo_k_values).
+// RVAs: retail_167=0x00AE1490, steam_167=0x00AE0AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_IntensityStereoGain = 46485u;
+
+// [function] MpegLayer3_DecodeJointStereo | void MpegLayer3_DecodeJointStereo(uint8_t *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs MPEG Layer III joint stereo decoding (MS stereo when mode_ext&2, intensity stereo when mode_ext&1) calling MpegLayer3_DecodeMsStereo and MpegLayer3_IntensityStereoGain.
+// RVAs: retail_167=0x00AE1510, steam_167=0x00AE0B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeJointStereo = 46486u;
+
+// [function] MpegLayer3_ReorderShortBlock | void MpegLayer3_ReorderShortBlock(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reorders short-block (block_type == 2) spectral lines for the +0x70 Layer 3 decoder state, handling mixed_block_flag; called by 0x00AEC640 and 0x00AEC7D0.
+// RVAs: retail_167=0x00AE2630, steam_167=0x00AE1C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReorderShortBlock = 46487u;
+
+// [function] EALayer3_TransposeSubbandsToSimd | void EALayer3_TransposeSubbandsToSimd(uint32_t param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Transposes 32x18 subband samples (stride 0x12 floats = 0x48 bytes) into 4-wide SIMD AoSoA layout for hybrid IMDCT; called by 0x00AEB490, 0x00AEC640, 0x00AEC7D0, and 0x00AED310.
+// RVAs: retail_167=0x00AE2D40, steam_167=0x00AE2350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_TransposeSubbandsToSimd = 46489u;
+
+// [function] EALayer3_Imdct12x4 | void EALayer3_Imdct12x4(float *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 4-subband SIMD 12-point IMDCT (zeroes 0x240 bytes = 4x36 floats) with SSE/alignment guard on DAT_01200f7c, falling back to 4 calls of 0x00AE2FB0.
+// RVAs: retail_167=0x00AE34B0, steam_167=0x00AE25C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_Imdct12x4 = 46490u;
+
+// [function] MpegLayer3_HybridImdct | void MpegLayer3_HybridImdct(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates channels * 0x900 overlap buffer via AudioDsp_AllocAligned if null and runs Layer 3 mixed/long/short IMDCT and overlap-add for the +0x70 decoder state.
+// RVAs: retail_167=0x00AE3820, steam_167=0x00AE2930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_HybridImdct = 46491u;
+
+// [function] EALayer3_BitReader_Refill | void EALayer3_BitReader_Refill(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Refills the MSB-first 32-bit bit buffer (+0x2c, count +0x30, byte ptr +0x20) until at least 25 (0x19) bits are loaded; called by 0x00AE4120.
+// RVAs: retail_167=0x00AE4010, steam_167=0x00AE3230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_BitReader_Refill = 46494u;
+
+// [function] EALayer3_BitReader_ReadBits | uint32_t EALayer3_BitReader_ReadBits(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads param_1 MSB-first bits from the bit buffer (+0x2c, count +0x30, byte ptr +0x20), refilling byte-by-byte as needed.
+// RVAs: retail_167=0x00AE4050, steam_167=0x00AE3270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_BitReader_ReadBits = 46495u;
+
+// [function] EALayer3_ParseCompactSideInfo | uint32_t EALayer3_ParseCompactSideInfo(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses side info for the compact-header Layer 3 decoder (+0x3b lsf == 0 path refills bits via 0x00AE4010 and extracts 4-bit scfsi flags per channel); called by 0x00AED310.
+// RVAs: retail_167=0x00AE4120, steam_167=0x00AE3340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ParseCompactSideInfo = 46500u;
+
+// [function] EALayer3_ReadScaleFactorsMpeg1 | void EALayer3_ReadScaleFactorsMpeg1(int param_1,uint16_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MPEG-1 Layer 3 scalefactors for the +0x154 decoder state using bit-width tables at 0x010faa10/0x010faa20 and BitReader_ReadBits (0x00AE4050).
+// RVAs: retail_167=0x00AE44B0, steam_167=0x00AE36D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ReadScaleFactorsMpeg1 = 46501u;
+
+// [function] EALayer3_DecodeSlenMpeg2 | void EALayer3_DecodeSlenMpeg2(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes ISO/IEC 13818-3 MPEG-2 scalefac_compress slen bit-length partitions (< 400, (sflen >> 4) / 5 and % 5) for the +0x154 decoder state; called by 0x00AE4DD0.
+// RVAs: retail_167=0x00AE4B90, steam_167=0x00AE3DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_DecodeSlenMpeg2 = 46502u;
+
+// [function] EALayer3_ReadScaleFactorsMpeg2 | void EALayer3_ReadScaleFactorsMpeg2(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MPEG-2/2.5 Layer 3 scalefactors for the +0x154 decoder state, calling 0x00AE4B90 and unpacking 21 long-block or 3x12 short-block scalefactors.
+// RVAs: retail_167=0x00AE4DD0, steam_167=0x00AE3FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ReadScaleFactorsMpeg2 = 46503u;
+
+// [function] EALayer3_DequantPow43 | void EALayer3_DequantPow43(uint32_t param_1,short *param_2,float *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes x^(4/3) dequantization power approximation from 16-bit quantized samples via MSB index (0xd - iVar3, clamped to 8) and 4-float polynomial table 0x010fae80.
+// RVAs: retail_167=0x00AE51C0, steam_167=0x00AE43E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_DequantPow43 = 46506u;
+
+// [function] EALayer3_DecodeMsStereo | void EALayer3_DecodeMsStereo(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs Layer 3 mid-side stereo butterfly across 0x240 floats (576 samples) using 0.70710677 (1/sqrt(2)) with SSE alignment guard on DAT_01200f7c.
+// RVAs: retail_167=0x00AE55E0, steam_167=0x00AE4800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_DecodeMsStereo = 46508u;
+
+// [function] EALayer3_SetIntensityStereoRatios | void EALayer3_SetIntensityStereoRatios(uint32_t param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sets left/right Layer 3 intensity stereo gain factors (1.0f or lookup in 0x010fb138 indexed by (is_pos >> 1) + lsf * 0x20) separated by 0x900 bytes (576 floats).
+// RVAs: retail_167=0x00AE5740, steam_167=0x00AE4960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_SetIntensityStereoRatios = 46509u;
+
+// [function] EALayer3_DecodeStereo | void EALayer3_DecodeStereo(short *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches Layer 3 joint-stereo decoding (intensity stereo when mode == 1 and mode_ext & 1, mid-side stereo via 0x00AE55E0 when mode_ext & 2).
+// RVAs: retail_167=0x00AE57C0, steam_167=0x00AE49E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_DecodeStereo = 46510u;
+
+// [function] EALayer3_ReorderShortBlock | void EALayer3_ReorderShortBlock(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reorders short-block (block_type == 2) spectral lines for the +0x154 Layer 3 decoder state, handling mixed_block_flag; called by 0x00AEB490 and 0x00AED310.
+// RVAs: retail_167=0x00AE6460, steam_167=0x00AE5680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ReorderShortBlock = 46511u;
+
+// [function] EALayer3_Antialias | float * EALayer3_Antialias(int param_1,int param_2,float *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs ISO 11172-3 Layer 3 antialias butterfly using constants 0.8574929 and -0.51449573 on the +0x154 decoder state; called by 0x00AEB490 and 0x00AED310.
+// RVAs: retail_167=0x00AE6950, steam_167=0x00AE5B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_Antialias = 46512u;
+
+// [function] EALayer3_Imdct36 | void EALayer3_Imdct36(float *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes long-block 36-point IMDCT (18 spectral lines stride 4, indices 0..0x44); called by 0x00AE3820, 0x00AE7520, and 0x00AE8150.
+// RVAs: retail_167=0x00AE6B80, steam_167=0x00AE5DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_Imdct36 = 46513u;
+
+// [function] EALayer3_OverlapAdd | void EALayer3_OverlapAdd(float *param_1,float *param_2,float *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs Layer 3 IMDCT overlap-add between current output and saved overlap buffer with SSE alignment guard on DAT_01200f7c; called by 0x00AE3820 and 0x00AE8150.
+// RVAs: retail_167=0x00AE7EF0, steam_167=0x00AE7110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_OverlapAdd = 46515u;
+
+// [function] EALayer3_HybridImdct | void EALayer3_HybridImdct(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs Layer 3 mixed/long/short IMDCT (0x00AE6B80, 0x00AE2FB0, 0x00AE34B0) and overlap-add (0x00AE7EF0) into overlap buffer at +0x2c4 for the +0x154 decoder state.
+// RVAs: retail_167=0x00AE8150, steam_167=0x00AE7370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_HybridImdct = 46516u;
+
+// [function] EALayer3_InvertOddSamples | void EALayer3_InvertOddSamples(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies Layer 3 frequency inversion in alternate interleaved layout, multiplying odd samples (+0x14, +0x1c, +0x34, +0x3c, ...) by -1.0; called by 0x00AED310.
+// RVAs: retail_167=0x00AE82A0, steam_167=0x00AE74C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_InvertOddSamples = 46517u;
+
+// [function] EALayer3_InvertOddSubbands | uint32_t EALayer3_InvertOddSubbands(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Negates odd frequency lines in odd subbands across 0x900 bytes (576 floats = 32x18) by -1.0 for Layer 3 frequency inversion.
+// RVAs: retail_167=0x00AE39D0, steam_167=0x00AE7580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_InvertOddSubbands = 46518u;
+
+// [function] EALayer3_TransposeSubbandsForSynth | void EALayer3_TransposeSubbandsForSynth(uint32_t *param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Transposes 4-wide SIMD subband blocks (stride 0x48 floats = 4x18) into synthesis-ready order; called by 0x00AED310.
+// RVAs: retail_167=0x00AE8360, steam_167=0x00AE7690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_TransposeSubbandsForSynth = 46519u;
+
+// [function] EALayer3_SynthDct32 | void EALayer3_SynthDct32(float *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 32-point MPEG synthesis DCT butterfly using exact ISO 11172-3 constants 0.500603, 0.50547093, 0.5154473, 0.5310426, and 0.5531039; called by 0x00AE9380.
+// RVAs: retail_167=0x00AE83E0, steam_167=0x00AE7710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_SynthDct32 = 46520u;
+
+// [function] EALayer3_SynthPolyphase | void EALayer3_SynthPolyphase(int param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs MPEG Layer 3 polyphase synthesis filterbank: updates 16-slot ring buffer, calls SynthDct32 (0x00AE83E0), and convolves 16 taps with window table 0x010fb500.
+// RVAs: retail_167=0x00AE9380, steam_167=0x00AE86B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_SynthPolyphase = 46521u;
+
+// [function] EALayer3_ParseMpegHeader | uint32_t EALayer3_ParseMpegHeader(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses 32-bit MPEG audio frame header (checks 0xffe00000 syncword, extracts version/lsf, layer, protection_bit, bitrate_index, padding, mode, mode_ext, copyright, original).
+// RVAs: retail_167=0x00AE9D60, steam_167=0x00AE9090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ParseMpegHeader = 46524u;
+
+// [function] EALayer3_ReadMpegFrameHeader | uint32_t EALayer3_ReadMpegFrameHeader(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads big-endian 32-bit MPEG frame header from stream pointer +0x28 via 0x00AE9D60 and advances +0x28 by frame size (+0x10); called by 0x00AEB490.
+// RVAs: retail_167=0x00AE9F30, steam_167=0x00AE9260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ReadMpegFrameHeader = 46525u;
+
+// [function] EALayer3_PeekMpegFrameHeader | int EALayer3_PeekMpegFrameHeader(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Validates the next big-endian 32-bit MPEG frame header via 0x00AE9D60 without advancing the stream pointer; called by 0x00AED7F0.
+// RVAs: retail_167=0x00AE9F90, steam_167=0x00AE92C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_PeekMpegFrameHeader = 46526u;
+
+// [function] EALayer3Mpeg_ParseSideInfo | uint32_t EALayer3Mpeg_ParseSideInfo(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses MPEG Layer 3 side info (9-bit main_data_begin, 3/5-bit private_bits, and 4-bit scfsi per channel) via BitReader_ReadBits (0x00AE4050); called by 0x00AEB490.
+// RVAs: retail_167=0x00AEA010, steam_167=0x00AE9340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_ParseSideInfo = 46530u;
+
+// [function] EALayer3Mpeg_ReadScaleFactorsMpeg1 | void EALayer3Mpeg_ReadScaleFactorsMpeg1(int param_1,uint16_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MPEG-1 Layer 3 scalefactors for the +0x188 decoder state honoring scfsi flags at sideInfo + 4 + ch*4 and bit-width tables 0x010faa10/0x010faa20.
+// RVAs: retail_167=0x00AEA3B0, steam_167=0x00AE96E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_ReadScaleFactorsMpeg1 = 46531u;
+
+// [function] EALayer3Mpeg_DecodeSlenMpeg2 | void EALayer3Mpeg_DecodeSlenMpeg2(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes ISO/IEC 13818-3 MPEG-2 scalefac_compress slen bit-length partitions (< 400, (sflen >> 4) / 5 and % 5) for the +0x188 decoder state; called by 0x00AEAA90.
+// RVAs: retail_167=0x00AEA850, steam_167=0x00AE9B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_DecodeSlenMpeg2 = 46532u;
+
+// [function] EALayer3Mpeg_ReadScaleFactorsMpeg2 | void EALayer3Mpeg_ReadScaleFactorsMpeg2(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MPEG-2/2.5 Layer 3 scalefactors for the +0x188 decoder state, calling 0x00AEA850 and unpacking 21 long-block or 3x12 short-block scalefactors.
+// RVAs: retail_167=0x00AEAA90, steam_167=0x00AE9DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_ReadScaleFactorsMpeg2 = 46533u;
+
+// [function] EALayer3Mpeg_Dequantize | void EALayer3Mpeg_Dequantize(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dequantizes Layer 3 spectral samples for the +0x188 decoder state using band table 0x010faf92 and calling DequantPow43 (0x00AE51C0); called by 0x00AEB490.
+// RVAs: retail_167=0x00AEAC00, steam_167=0x00AE9F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_Dequantize = 46534u;
+
+// [function] EALayer3Mpeg_DecodeFrame | uint32_t EALayer3Mpeg_DecodeFrame(int param_1,uint32_t param_2,uint32_t param_3,int param_4,int param_5,uint8_t param_6,uint32_t param_7,uint32_t param_8,uint8_t param_9)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes one MPEG-header Layer 3 frame via ReadMpegFrameHeader (0x00AE9F30), ParseSideInfo (0x00AEA010), scalefactors, dequantize, hybrid IMDCT, and polyphase synthesis.
+// RVAs: retail_167=0x00AEB490, steam_167=0x00AEA7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_DecodeFrame = 46535u;
+
+// [function] EALayer3Mpeg_ResetState | uint32_t EALayer3Mpeg_ResetState(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Resets frame sample count (0x480 for MPEG-1, 0x240 for MPEG-2), granule count (2 or 1), and granule/frame counters; called by 0x00AED7F0.
+// RVAs: retail_167=0x00AEB8A0, steam_167=0x00AEABD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_ResetState = 46536u;
+
+// [function] EaXas_DecodeBlock | void EaXas_DecodeBlock(uint8_t *param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes an EA-XAS ADPCM block: reads 4-bit filter index (*param_1 & 0xf) into coefficient pair table 0x010fe130 and 12-bit signed initial sample scaled by 3.0517578e-05 (1/32768).
+// RVAs: retail_167=0x00AEB9A0, steam_167=0x00AEACD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EaXas_DecodeBlock = 46543u;
+
+// [function] MpegLayer3_OpenStream | uint32_t MpegLayer3_OpenStream(uint8_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Opens a Layer 3 stream on the vtable-backed +0x70 decoder, parsing big-endian 32-bit header via vtable+4 and initializing via 0x00AE468/vtable+0x10.
+// RVAs: retail_167=0x00AEBE90, steam_167=0x00AEB1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_OpenStream = 46546u;
+
+// [function] MpegLayer3_Dequantize | void MpegLayer3_Dequantize(int param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dequantizes Layer 3 spectral samples for the +0x70 decoder state using band table 0x010fa3d2; called by 0x00AEC640 and 0x00AEC7D0.
+// RVAs: retail_167=0x00AEBF20, steam_167=0x00AEB250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_Dequantize = 46547u;
+
+// [function] MpegLayer3_DecodeMonoFrame | uint32_t MpegLayer3_DecodeMonoFrame(uint8_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a single-channel Layer 3 frame on the +0x70 decoder state, running side info, scalefactors, dequant, reorder, antialias, hybrid IMDCT, and 18-sample synth loop.
+// RVAs: retail_167=0x00AEC640, steam_167=0x00AEB970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeMonoFrame = 46548u;
+
+// [function] MpegLayer3_DecodeMultiChannelFrame | uint32_t MpegLayer3_DecodeMultiChannelFrame(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a multichannel Layer 3 frame on the +0x70 decoder state, looping over *(byte *)(ecx + 0x3c) channels.
+// RVAs: retail_167=0x00AEC7D0, steam_167=0x00AEBB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeMultiChannelFrame = 46549u;
+
+// [function] MpegLayer3_DecodeFrame | void MpegLayer3_DecodeFrame(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a Layer 3 frame on the +0x70 decoder, parsing the header via vtable+4 and dispatching mono (0x00AEC640) or multichannel (0x00AEC7D0) decoding.
+// RVAs: retail_167=0x00AECA10, steam_167=0x00AEBD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeFrame = 46550u;
+
+// [function] EALayer3_Dequantize | void EALayer3_Dequantize(int param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dequantizes Layer 3 spectral samples for the +0x154 compact decoder state using (0xff - global_gain) and DequantPow43 (0x00AE51C0); called by 0x00AED310.
+// RVAs: retail_167=0x00AECAD0, steam_167=0x00AEBE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_Dequantize = 46553u;
+
+// [function] EALayer3_OpenCompactStream | uint32_t EALayer3_OpenCompactStream(uint8_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes compact-header Layer 3 decoder state (0x240 = 576 samples/granule, resets bit reader at +0x2c/+0x30, invokes 0x00AE9D60).
+// RVAs: retail_167=0x00AED2B0, steam_167=0x00AEC5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_OpenCompactStream = 46554u;
+
+// [function] EALayer3_DecodeCompactFrame | uint32_t EALayer3_DecodeCompactFrame(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes one compact-header Layer 3 frame via ParseCompactHeader (0x00AE4F30), ParseCompactSideInfo (0x00AE4120), scalefactors, and granule DSP stages.
+// RVAs: retail_167=0x00AED310, steam_167=0x00AEC640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_DecodeCompactFrame = 46555u;
+
+// [function] EALayer3Mpeg_OpenStream | uint32_t EALayer3Mpeg_OpenStream(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Opens an MPEG-header Layer 3 stream: validates header via PeekMpegFrameHeader (0x00AE9F90), clears channels * 0x900 overlap buffer, and calls ResetState (0x00AEB8A0).
+// RVAs: retail_167=0x00AED7F0, steam_167=0x00AECB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_OpenStream = 46561u;
+
+// [function] EaXas_Decode | void EaXas_Decode(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes queued EA-XAS input buffers advancing by 0x4c-byte (76-byte) blocks per 128 samples (0x80) and calling EaXas_DecodeBlock (0x00AEB9A0).
+// RVAs: retail_167=0x00AEE1A0, steam_167=0x00AED4D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EaXas_Decode = 46568u;
+
+// [function] EALayer3Mpeg_DecodeQueue | uint32_t EALayer3Mpeg_DecodeQueue(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes queued 0x14-byte MPEG-header Layer 3 input blocks, calling OpenStream (0x00AED7F0) on new segments and dispatching frame decoding via 0x00AEB490.
+// RVAs: retail_167=0x00AEE440, steam_167=0x00AED710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3Mpeg_DecodeQueue = 46573u;
 
 // [function] EALayer3_InitCoreInstances | uint32_t EALayer3_InitCoreInstances(int param_1,uint8_t param_2)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Allocates 16-byte-aligned core instance buffers of size 0x2e0 per stereo pair tagged 'EALayer3Core Instances' and populates the instance pointer array at param_1+0x3c.
 // RVAs: retail_167=0x00AEECC0, steam_167=0x00AEDFF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EALayer3_InitCoreInstances = 46579u;
 
+// [function] EALayer3_ConvertPcm16BEToFloat | void EALayer3_ConvertPcm16BEToFloat(uint32_t *param_1,uint8_t *param_2,int param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Deinterleaves stereo big-endian signed 16-bit PCM bytes into two planar float output arrays using CONCAT11 byte swaps; sits in the EALayer3 codec block near EALayer3_InitCoreInstances.
+// RVAs: retail_167=0x00AEEF10, steam_167=0x00AEE240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ConvertPcm16BEToFloat = 46581u;
+
+// [function] EALayer3_ReadPcm16BEBlock | int EALayer3_ReadPcm16BEBlock(uint8_t *param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a big-endian sample-count and offset header followed by big-endian 16-bit PCM samples converted to float per channel; sits in the EALayer3 codec block near EALayer3_InitCoreInstances.
+// RVAs: retail_167=0x00AEF1C0, steam_167=0x00AEE4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ReadPcm16BEBlock = 46582u;
+
+// [function] EALayer3_ParseV2FrameHeader | uint32_t EALayer3_ParseV2FrameHeader(uint8_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses a 2-byte or extended 6-byte EALayer3 v2 frame header extracting frame size (& 0xfff), channel flag (>> 0xe & 1), extended bit (0x80), mode (>> 6 & 3), and sample count (>> 0x14 & 0x3ff).
+// RVAs: retail_167=0x00AEF280, steam_167=0x00AEE5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_ParseV2FrameHeader = 46583u;
+
+// [function] Pcm16BE_ConvertRangeToFloat | void Pcm16BE_ConvertRangeToFloat(int param_1,int param_2,uint16_t *param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts a strided range of big-endian signed 16-bit PCM samples (byte-swapped via CONCAT11) to float scaled by 3.0517578e-05 (1/32768); called by 0x00AEF480 and 0x00AEF5A0.
+// RVAs: retail_167=0x00AEF350, steam_167=0x00AEE680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm16BE_ConvertRangeToFloat = 46584u;
+
+// [function] Pcm16BE_ConvertToFloat | void Pcm16BE_ConvertToFloat(uint32_t param_1,uint16_t *param_2,float *param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Unrolled 8-sample big-endian signed 16-bit PCM to float converter (tail delegated to 0x00AEF350); called by 0x00AEF5A0.
+// RVAs: retail_167=0x00AEF480, steam_167=0x00AEE7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm16BE_ConvertToFloat = 46585u;
+
+// [function] Pcm16BE_Decode | int Pcm16BE_Decode(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes queued 0x14-byte big-endian 16-bit PCM input blocks using Pcm16BE_ConvertToFloat (0x00AEF480) and Pcm16BE_ConvertRangeToFloat (0x00AEF350).
+// RVAs: retail_167=0x00AEF5A0, steam_167=0x00AEE8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm16BE_Decode = 46586u;
+
+// [function] AudioDsp_AiffWriter_WriteExtended80 | void AudioDsp_AiffWriter_WriteExtended80(uint8_t *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a uint32 sample rate as a 10-byte big-endian IEEE 754 80-bit extended-precision float (exponent bias 0x3ffe); called by AudioDsp_AiffWriter_WriteHeader.
+// RVAs: retail_167=0x00AEFF00, steam_167=0x00AEF230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_AiffWriter_WriteExtended80 = 46596u;
+
 // [function] AudioDsp_AiffWriter_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'AiffWriter' processing callback
 // RVAs: retail_167=0x00AEFF80, steam_167=0x00AEF2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_AiffWriter_Process = 46598u;
 
+// [function] AudioDsp_AiffWriter_GetDescriptor | uint32_t AudioDsp_AiffWriter_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the AiffWriter DSP descriptor at 0x11a42fc via s3al_fn_46347(0x11a42c8, 0x11a4300, 0x11a4330); immediately follows AudioDsp_AiffWriter_Process and called by plugin registrar 0x00AD6C90.
+// RVAs: retail_167=0x00AEFFD0, steam_167=0x00AEF300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_AiffWriter_GetDescriptor = 46599u;
+
+// [function] AudioDsp_BandPassFir64_UpdateCoeffs | void AudioDsp_BandPassFir64_UpdateCoeffs(float param_1,float param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 64-tap windowed-sinc bandpass FIR coefficients ((sin-sin)/(n*pi), center (w2-w1)/pi) and applies window s3al_fn_46327; called by AudioDsp_BandPassFir64_Process.
+// RVAs: retail_167=0x00AF0010, steam_167=0x00AEF340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_BandPassFir64_UpdateCoeffs = 46601u;
+
+// [function] AudioDsp_BandPassIir2_UpdateCoeffs | void AudioDsp_BandPassIir2_UpdateCoeffs(float param_1,float param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order biquad bandpass IIR filter coefficients (a1, a2, b0, b1=0, b2) clamped to Q<=20.0; called by AudioDsp_BandPassIir2_Process.
+// RVAs: retail_167=0x00AF0160, steam_167=0x00AEF490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_BandPassIir2_UpdateCoeffs = 46604u;
+
+// [function] AudioDsp_BandPassIir2_GetDescriptor | uint32_t AudioDsp_BandPassIir2_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the BandPassIir2 DSP descriptor at 0x11a44a4 via s3al_fn_46347(0x11a4470, 0x11a44a8, 0); immediately follows 0x00AF0160 and precedes AudioDsp_Compressor1_GetSize, called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF0210, steam_167=0x00AEF540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_BandPassIir2_GetDescriptor = 46605u;
+
 // [function] AudioDsp_Compressor1_GetSize | uint32_t AudioDsp_Compressor1_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Compressor1 descriptor slot -4 returns fixed instance size 0xc0 bytes.
 // RVAs: retail_167=0x00AF0240, steam_167=0x00AEF570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Compressor1_GetSize = 46606u;
+
+// [function] AudioDsp_Compressor1_UpdateParams | void AudioDsp_Compressor1_UpdateParams(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps Compressor1 attack (0..10), release (0..30), and threshold (>= -500), converts dB via pow, and computes sample counts; called by AudioDsp_Compressor1_Process.
+// RVAs: retail_167=0x00AF0260, steam_167=0x00AEF590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Compressor1_UpdateParams = 46608u;
+
+// [function] AudioDsp_Compressor1_GetDescriptor | uint32_t AudioDsp_Compressor1_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the Compressor1 DSP descriptor at 0x11a4700 via s3al_fn_46347(0x11a450c, 0x11a4610, 0); immediately follows 0x00AF0260 and called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF03A0, steam_167=0x00AEF6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Compressor1_GetDescriptor = 46609u;
 
 // [function] AudioDsp_Delay_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'Delay' processing callback
@@ -85493,20 +86113,90 @@ inline constexpr uint32_t AudioDsp_GainFader_Process = 46629u;
 // RVAs: retail_167=0x00AF1060, steam_167=0x00AF03A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Gain_Process = 46631u;
 
+// [function] AudioDsp_Gain_GetDescriptor | uint32_t AudioDsp_Gain_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after AudioDsp_Gain_Process (0x00AF1060) and before AudioDsp_HighPassButterworth_Process (0x00AF1160), called by DSP registrar 0x00AD6C90; initializes static descriptor via s3al_fn_46347(0x11a4d2c, 0x11a4fa8, 0) and returns 0x11
+// RVAs: retail_167=0x00AF1120, steam_167=0x00AF0460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Gain_GetDescriptor = 46632u;
+
 // [function] AudioDsp_HighPassButterworth_Process | uint32_t AudioDsp_HighPassButterworth_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP HighPassButterworth descriptor slot -16 clamps cutoff below Nyquist and updates filter coefficients.
 // RVAs: retail_167=0x00AF1160, steam_167=0x00AF04A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_HighPassButterworth_Process = 46634u;
+
+// [function] AudioDsp_HighPassFir64_UpdateCoeffs | void AudioDsp_HighPassFir64_UpdateCoeffs(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 64-tap windowed-sinc highpass FIR coefficients ((sin-sin)/(n*pi), center 1-wc/pi) and applies window s3al_fn_46327; called by AudioDsp_HighPassFir64_Process.
+// RVAs: retail_167=0x00AF12D0, steam_167=0x00AF0610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighPassFir64_UpdateCoeffs = 46637u;
+
+// [function] AudioDsp_HighPassFir64_GetDescriptor | uint32_t AudioDsp_HighPassFir64_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the HighPassFir64 DSP descriptor at 0x11a510c via s3al_fn_46347(0x11a50d8, 0x11a5110, 0); immediately follows 0x00AF12D0 and called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF1390, steam_167=0x00AF06D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighPassFir64_GetDescriptor = 46638u;
+
+// [function] AudioDsp_HighPassIir2_UpdateCoeffs | void AudioDsp_HighPassIir2_UpdateCoeffs(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes RBJ biquad high-pass filter coefficients using cos/sin (caller AudioDsp_HighPassIir2_Process).
+// RVAs: retail_167=0x00AF13E0, steam_167=0x00AF0710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighPassIir2_UpdateCoeffs = 46640u;
+
+// [function] AudioDsp_HighShelfIir2_UpdateCoeffs | void AudioDsp_HighShelfIir2_UpdateCoeffs(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes RBJ biquad high-shelf filter coefficients using cos/sin/sqrt with slope factor 1.414214 (caller AudioDsp_HighShelfIir2_Process).
+// RVAs: retail_167=0x00AF14C0, steam_167=0x00AF07F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighShelfIir2_UpdateCoeffs = 46643u;
+
+// [function] AudioDsp_Limiter1_UpdateParams | void AudioDsp_Limiter1_UpdateParams(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps Limiter1 release (0..10), converts threshold via pow, computes attack/release sample counts, and calls s3al_fn_46290; called by AudioDsp_Limiter1_Process.
+// RVAs: retail_167=0x00AF15F0, steam_167=0x00AF0930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Limiter1_UpdateParams = 46646u;
+
+// [function] AudioDsp_Limiter1_GetDescriptor | uint32_t AudioDsp_Limiter1_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the Limiter1 DSP descriptor at 0x11a5400 via s3al_fn_46347(0x11a52ac, 0x11a5370, 0); immediately follows 0x00AF15F0 and precedes AudioDsp_LowPassButterworth_Process, called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF16E0, steam_167=0x00AF0A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Limiter1_GetDescriptor = 46647u;
 
 // [function] AudioDsp_LowPassButterworth_Process | uint32_t AudioDsp_LowPassButterworth_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP LowPassButterworth descriptor slot -16 bypasses above Nyquist and updates filter coefficients.
 // RVAs: retail_167=0x00AF1720, steam_167=0x00AF0A60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_LowPassButterworth_Process = 46649u;
 
+// [function] AudioDsp_LowPassButterworth_GetDescriptor | uint32_t AudioDsp_LowPassButterworth_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the LowPassButterworth DSP descriptor at 0x11a547c via s3al_fn_46347(0x11a5448, 0x11a5480, 0); immediately follows AudioDsp_LowPassButterworth_Process and precedes 0x00AF1890, called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF1850, steam_167=0x00AF0B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassButterworth_GetDescriptor = 46650u;
+
+// [function] AudioDsp_LowPassFir64_UpdateCoeffs | void AudioDsp_LowPassFir64_UpdateCoeffs(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 64-tap windowed-sinc lowpass FIR coefficients (sin/(n*pi), center wc/pi) and applies window s3al_fn_46327; called by AudioDsp_LowPassFir64_Process.
+// RVAs: retail_167=0x00AF1890, steam_167=0x00AF0BD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassFir64_UpdateCoeffs = 46652u;
+
+// [function] AudioDsp_LowPassFir64_GetDescriptor | uint32_t AudioDsp_LowPassFir64_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the LowPassFir64 DSP descriptor at 0x11a5568 via s3al_fn_46347(0x11a54e4, 0x11a5538, 0); immediately follows 0x00AF1890 and precedes 0x00AF1970, called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF1930, steam_167=0x00AF0C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassFir64_GetDescriptor = 46653u;
+
+// [function] AudioDsp_LowPassIir2_UpdateCoeffs | void AudioDsp_LowPassIir2_UpdateCoeffs(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order biquad lowpass IIR coefficients (a1, a2, b0, b1, b2) from cosine and sine terms; called by AudioDsp_LowPassIir2_Process.
+// RVAs: retail_167=0x00AF1970, steam_167=0x00AF0CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassIir2_UpdateCoeffs = 46655u;
+
+// [function] AudioDsp_LowPassIir2_GetDescriptor | uint32_t AudioDsp_LowPassIir2_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the LowPassIir2 DSP descriptor at 0x11a55c4 via s3al_fn_46347(0x11a5590, 0x11a55c8, 0); immediately follows 0x00AF1970 and precedes AudioDsp_MapChannels_Process, called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF1A10, steam_167=0x00AF0D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassIir2_GetDescriptor = 46656u;
+
+// [function] AudioDsp_LowShelfIir2_CalcCoefficients | void AudioDsp_LowShelfIir2_CalcCoefficients(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_LowShelfIir2_Process; implements textbook RBJ low-shelf biquad coefficient computation using cos, sin/1.414214, and sqrt into this+0x9c..0xa8+.
+// RVAs: retail_167=0x00AF1A50, steam_167=0x00AF0D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowShelfIir2_CalcCoefficients = 46658u;
+
 // [function] AudioDsp_MapChannels_Process | uint32_t AudioDsp_MapChannels_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP MapChannels descriptor slot -16 remaps input/output channels using the mapping table at *(uint16*)(this+0x24)+this.
 // RVAs: retail_167=0x00AF1BA0, steam_167=0x00AF0ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_MapChannels_Process = 46659u;
+
+// [function] AudioDsp_MapChannels_GetDescriptor | uint32_t AudioDsp_MapChannels_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after AudioDsp_MapChannels_Process (0x00AF1BA0) and 0x30 bytes before AudioDsp_MatrixPanner_GetSize (0x00AF1D40), called by 0x00AD6C90; initializes static descriptor via s3al_fn_46347(0x11a5ed8, 0x11a5f10, 0) and returns 0x11a5f
+// RVAs: retail_167=0x00AF1D10, steam_167=0x00AF1040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_MapChannels_GetDescriptor = 46660u;
 
 // [function] AudioDsp_MatrixPanner_GetSize | uint32_t AudioDsp_MatrixPanner_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP MatrixPanner descriptor slot -4 returns fixed instance size 0x78 bytes.
@@ -85518,6 +86208,11 @@ inline constexpr uint32_t AudioDsp_MatrixPanner_GetSize = 46661u;
 // RVAs: retail_167=0x00AF1D60, steam_167=0x00AF1090, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_MatrixPanner_Process = 46663u;
 
+// [function] AudioDsp_MatrixPanner_GetDescriptor | uint32_t AudioDsp_MatrixPanner_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after AudioDsp_MatrixPanner_Process (0x00AF1D60) and before AudioDsp_PacketPlayer_CalcInputSamples (0x00AF20A0), called by 0x00AD6C90; initializes static descriptor via s3al_fn_46347(0x11a6bd8, 0x11a6c20, 0) and returns 0x11a6d4
+// RVAs: retail_167=0x00AF1EB0, steam_167=0x00AF11E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_MatrixPanner_GetDescriptor = 46664u;
+
 // [function] AudioDsp_PacketPlayer_CalcInputSamples | uint32_t AudioDsp_PacketPlayer_CalcInputSamples(int param_1,uint32_t param_2,uint32_t param_3,uint16_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP PacketPlayer descriptor slot -12 stores requested output sample count at this+0x160 and returns 0 upstream samples.
 // RVAs: retail_167=0x00AF20A0, steam_167=0x00AF13D0, ea_169=unmapped, origin_169=unmapped
@@ -85528,20 +86223,110 @@ inline constexpr uint32_t AudioDsp_PacketPlayer_CalcInputSamples = 46668u;
 // RVAs: retail_167=0x00AF20F0, steam_167=0x00AF1420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D_GetSize = 46670u;
 
+// [function] AudioDsp_Pan2D_ComputeSpeakerMatrix | void AudioDsp_Pan2D_ComputeSpeakerMatrix(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_Pan2D_GetSize (0x00AF20F0) and AudioDsp_Pan2D1_GetSize (0x00AF22D0), called four times by 0x00AF21E0; computes inverse 2x2 speaker-pair panning matrix from sin/cos determinant into this+0x7c+param_1*0x10.
+// RVAs: retail_167=0x00AF2110, steam_167=0x00AF1440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_ComputeSpeakerMatrix = 46672u;
+
+// [function] AudioDsp_Pan2D_InitSpeakerAngles | void AudioDsp_Pan2D_InitSpeakerAngles(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by rw_audio_core_Pan2D_Construct; converts front/rear speaker angles from degrees to radians (0.017453292), caches 2*cos(angle) at +0x74/+0x78, and initializes all 4 speaker arcs via s3al_fn_46672.
+// RVAs: retail_167=0x00AF21E0, steam_167=0x00AF1510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_InitSpeakerAngles = 46673u;
+
 // [function] AudioDsp_Pan2D1_GetSize | uint32_t AudioDsp_Pan2D1_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Pan2D1 descriptor slot -4 returns fixed instance size 0x1b8 bytes.
 // RVAs: retail_167=0x00AF22D0, steam_167=0x00AF1600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D1_GetSize = 46674u;
+
+// [function] AudioDsp_Pan2D1_Invert2x2Matrix | void AudioDsp_Pan2D1_Invert2x2Matrix(float *param_1,float *param_2,float *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Inverts a 2x2 matrix defined by two 2D speaker basis vectors param_2 and param_3 into param_1; called 4 times by Pan2D1 speaker layout init 0x00AF2370.
+// RVAs: retail_167=0x00AF22F0, steam_167=0x00AF1620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_Invert2x2Matrix = 46676u;
+
+// [function] rw_audio_core_Pan2D1_InitSpeakerLayout | void rw_audio_core_Pan2D1_InitSpeakerLayout(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes speaker angle sin/cos unit vectors and inverts the 4 speaker-pair basis matrices via 0x00AF22F0; called directly by rw_audio_core_Pan2D1_Construct.
+// RVAs: retail_167=0x00AF2370, steam_167=0x00AF16A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Pan2D1_InitSpeakerLayout = 46677u;
+
+// [function] AudioDsp_Pan2D1_SetClampedVec2 | void AudioDsp_Pan2D1_SetClampedVec2(float param_1,float param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Stores a 2D panning vector and its squared length, normalizing onto the unit circle when length exceeds 1.0; adjacent to AudioDsp_Pan2D1_GetSize.
+// RVAs: retail_167=0x00AF24D0, steam_167=0x00AF1800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_SetClampedVec2 = 46678u;
+
+// [function] AudioDsp_Pan2D1_UpdatePan | void AudioDsp_Pan2D1_UpdatePan(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts azimuth degrees (-0.017453292 rad/deg) and distance to coordinates and updates pan state per mode at +0xcc (caller AudioDsp_Pan2D1_Process).
+// RVAs: retail_167=0x00AF2540, steam_167=0x00AF1870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_UpdatePan = 46679u;
+
+// [function] AudioDsp_Pan2D1_CalcSpeakerGains | void AudioDsp_Pan2D1_CalcSpeakerGains(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Wraps source azimuth into [0, 2*pi) using floor(angle*0.15915494) and projects direction onto speaker-pair basis matrices; called by Pan2D1 gain updater 0x00AF3150.
+// RVAs: retail_167=0x00AF2D70, steam_167=0x00AF20A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_CalcSpeakerGains = 46681u;
+
+// [function] AudioDsp_Pan2D1_UpdateGains | void AudioDsp_Pan2D1_UpdateGains(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes target per-channel speaker gains for stereo (constant-power sqrt law) or surround via 0x00AF2D70; called twice by AudioDsp_Pan2D1_Process.
+// RVAs: retail_167=0x00AF3150, steam_167=0x00AF2480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_UpdateGains = 46682u;
+
+// [function] AudioDsp_Pan2D1_ProcessRamped | void AudioDsp_Pan2D1_ProcessRamped(int param_1,int param_2,int param_3,float param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes per-sample linear gain ramp deltas (* 0.015625 = 1/64) between previous and target speaker gains; called by AudioDsp_Pan2D1_Process.
+// RVAs: retail_167=0x00AF3310, steam_167=0x00AF2640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_ProcessRamped = 46683u;
+
+// [function] AudioDsp_Pan2D1_ProcessStatic | void AudioDsp_Pan2D1_ProcessStatic(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies constant-gain panning via s3al_fn_46293 over 0x100 samples for 4-channel ([0,2,3,4]) or 5-channel ([0,1,2,3,4]) output layouts; called by AudioDsp_Pan2D1_Process.
+// RVAs: retail_167=0x00AF3600, steam_167=0x00AF2930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_ProcessStatic = 46684u;
 
 // [function] AudioDsp_Pan2D1_Process | uint32_t AudioDsp_Pan2D1_Process(int param_1,int param_2,char param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Pan2D1 descriptor slot -16 checks cached pan parameters at this+0x60..0x70 and processes buffers.
 // RVAs: retail_167=0x00AF3800, steam_167=0x00AF2B30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D1_Process = 46685u;
 
+// [function] AudioDsp_Pan2D_CalcOmniGains | void AudioDsp_Pan2D_CalcOmniGains(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called twice by AudioDsp_Pan2D_Process; computes normalized base/omni speaker gains at +0xbc..+0xcc using channel count (6 for 5.1 center weight +0x38) and cached 2*cos(angle) values at +0x74/+0x78.
+// RVAs: retail_167=0x00AF3A00, steam_167=0x00AF2D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_CalcOmniGains = 46687u;
+
+// [function] AudioDsp_Pan2D_CalcTargetGains | void AudioDsp_Pan2D_CalcTargetGains(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called twice by AudioDsp_Pan2D_Process; computes target per-channel gains at +0xd4.. for stereo (channelCount==2) or surround by scaling base gains at +0xbc.. by sqrt terms.
+// RVAs: retail_167=0x00AF3AD0, steam_167=0x00AF2E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_CalcTargetGains = 46688u;
+
+// [function] AudioDsp_Pan2D_ApplyRampedGains | void AudioDsp_Pan2D_ApplyRampedGains(int param_1,int param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by AudioDsp_Pan2D_Process; computes per-sample gain ramping deltas (target-current)*0.015625 (1/64) from target gains at +0xd4 and current gains in param_3.
+// RVAs: retail_167=0x00AF4040, steam_167=0x00AF3370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_ApplyRampedGains = 46689u;
+
 // [function] AudioDsp_Pan2D_Process | uint32_t AudioDsp_Pan2D_Process(int param_1,int param_2,char param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Pan2D descriptor slot -16 converts azimuth angle (this+0x28 * 0.017453292) and processes buffers.
 // RVAs: retail_167=0x00AF42F0, steam_167=0x00AF3620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D_Process = 46690u;
+
+// [function] AudioDsp_Pan3D_ResampleAndFilter | void AudioDsp_Pan3D_ResampleAndFilter(int param_1,float *param_2,float *param_3,float param_4,float *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs 256-sample 16.16 fixed-point linear-interpolated delay resampling followed by a biquad IIR filter with 1e-18 anti-denormal offset (called by 0x00AF4900 from AudioDsp_Pan3D_Process).
+// RVAs: retail_167=0x00AF46C0, steam_167=0x00AF39F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan3D_ResampleAndFilter = 46695u;
+
+// [function] AudioDsp_Pan3D_ReadDelayBuffer | void AudioDsp_Pan3D_ReadDelayBuffer(int param_1,float param_2,float param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies a sample window from circular delay buffer +0x84 of length +0x9c with wrap-around handling (called by 0x00AF4900 from AudioDsp_Pan3D_Process).
+// RVAs: retail_167=0x00AF4800, steam_167=0x00AF3B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan3D_ReadDelayBuffer = 46696u;
+
+// [function] AudioDsp_Pan3D_CopyMonoToStereo | void AudioDsp_Pan3D_CopyMonoToStereo(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Scales mono input by gain*0.707 into left/right 256-sample buffers and zeroes the remaining 4 channels (caller AudioDsp_Pan3D_Process).
+// RVAs: retail_167=0x00AF4CB0, steam_167=0x00AF3FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan3D_CopyMonoToStereo = 46698u;
+
+// [function] AudioDsp_CalcLowPassBiquadCoeffs | void AudioDsp_CalcLowPassBiquadCoeffs(int param_1,float param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order Butterworth low-pass biquad coefficients via tan() and 1.414, zeroing when cutoff < 0.001.
+// RVAs: retail_167=0x00AF4D70, steam_167=0x00AF40A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_CalcLowPassBiquadCoeffs = 46699u;
+
+// [function] AudioDsp_CalcLowShelfBiquadCoeffs | void AudioDsp_CalcLowShelfBiquadCoeffs(float *param_1,uint32_t param_2,float param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order low-shelf biquad coefficients via tan(), sqrt(2*G), and 1.414, returning identity when |gain| < 0.001.
+// RVAs: retail_167=0x00AF4E40, steam_167=0x00AF4170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_CalcLowShelfBiquadCoeffs = 46700u;
 
 // [function] AudioDsp_SndPlayer_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'SndPlayer' processing callback
@@ -85563,6 +86348,16 @@ inline constexpr uint32_t AudioDsp_Pause_Process = 46709u;
 // RVAs: retail_167=0x00AF5DD0, steam_167=0x00AF5100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_PeakingIir2_GetSize = 46711u;
 
+// [function] AudioDsp_PeakingIir2_CalcCoefficients | void AudioDsp_PeakingIir2_CalcCoefficients(uint32_t param_1,uint32_t param_2,float param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_PeakingIir2_Process; implements textbook RBJ peaking EQ biquad coefficient formulas (alpha=sin/(2*Q), A=sqrt) writing a1/a2/b0/b1/b2 to this+0xa4..0xb4.
+// RVAs: retail_167=0x00AF5DF0, steam_167=0x00AF5120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_PeakingIir2_CalcCoefficients = 46713u;
+
+// [function] AudioDsp_PeakingIir2_GetDescriptor | uint32_t AudioDsp_PeakingIir2_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the PeakingIir2 DSP descriptor at 0x11a7984 via s3al_fn_46347(0x11a7950, 0x11a7988, 0); follows AudioDsp_PeakingIir2_GetSize and called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF5EB0, steam_167=0x00AF51E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_PeakingIir2_GetDescriptor = 46714u;
+
 // [function] AudioDsp_RawPuller2_CalcInputSamples | uint32_t AudioDsp_RawPuller2_CalcInputSamples(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP RawPuller2 descriptor slot -12 stores requested sample count at this+0x30 and returns 0 upstream samples.
 // RVAs: retail_167=0x00AF5FA0, steam_167=0x00AF52D0, ea_169=unmapped, origin_169=unmapped
@@ -85573,10 +86368,20 @@ inline constexpr uint32_t AudioDsp_RawPuller2_CalcInputSamples = 46719u;
 // RVAs: retail_167=0x00AF5FB0, steam_167=0x00AF52E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_RawPuller2_Process = 46720u;
 
+// [function] AudioDsp_RawPuller2_GetDescriptor | uint32_t AudioDsp_RawPuller2_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after AudioDsp_RawPuller2_Process (0x00AF5FB0) and 0x40 bytes before AudioDsp_Rechannel_Process (0x00AF60F0), called by 0x00AD6C90; initializes static descriptor via s3al_fn_46347(0x11a7a1c, 0x11a7ae0, 0x11a7ba0) and returns 0x1
+// RVAs: retail_167=0x00AF60B0, steam_167=0x00AF53E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_RawPuller2_GetDescriptor = 46721u;
+
 // [function] AudioDsp_Rechannel_Process | uint32_t AudioDsp_Rechannel_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Rechannel descriptor slot -16 converts up to 6 channels between input and output buffers.
 // RVAs: retail_167=0x00AF60F0, steam_167=0x00AF5430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Rechannel_Process = 46723u;
+
+// [function] AudioDsp_Resample_SetRatio | void AudioDsp_Resample_SetRatio(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_Resample_CalcInputSamples; clamps resample ratio to 4.0f (0x40800000 / 0x40000 in 16.16 fixed-point via *65536.0) and stores clamped float (+0x30), raw float (+0x34), and fixed-point step (+0x3c).
+// RVAs: retail_167=0x00AF6210, steam_167=0x00AF5550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Resample_SetRatio = 46726u;
 
 // [function] AudioDsp_ReverbIR1_GetSize | uint32_t AudioDsp_ReverbIR1_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP ReverbIR1 descriptor slot -4 returns fixed instance size 0xec bytes.
@@ -85593,6 +86398,21 @@ inline constexpr uint32_t AudioDsp_ReverbIR1_Process = 46732u;
 // RVAs: retail_167=0x00AF6950, steam_167=0x00AF5C90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_ReverbModel1_GetSize = 46735u;
 
+// [function] AudioDsp_ReverbModel1_Reset | void AudioDsp_ReverbModel1_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Placed 0x10 bytes after AudioDsp_ReverbModel1_GetSize (0x00AF6950); iterates 6 primary plus *(byte*)(this+0x439) secondary delay lines via s3al_fn_46399 and conditionally clears this+0x13c via s3al_fn_46442.
+// RVAs: retail_167=0x00AF6960, steam_167=0x00AF5CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ReverbModel1_Reset = 46736u;
+
+// [function] AudioDsp_ReverbModel1_CalcDelayTimes | uint32_t AudioDsp_ReverbModel1_CalcDelayTimes(float *param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps room size parameter to [2.0, 83.3] and evenly distributes 6 delay times between size/1.25 and 1.2*size (capped at 100.0); adjacent to AudioDsp_ReverbModel1_GetSize.
+// RVAs: retail_167=0x00AF69D0, steam_167=0x00AF5D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ReverbModel1_CalcDelayTimes = 46737u;
+
+// [function] AudioDsp_ReverbModel1_CalcDelayLengths | int AudioDsp_ReverbModel1_CalcDelayLengths(float param_1,uint32_t *param_2,float param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_ReverbModel1_GetSize (0x00AF6950) and AudioDsp_SubMix_GetSize (0x00AF6F60); computes 6 reverb delay lengths using speed of sound 344.8 m/s and 48000.0 Hz sample rate clamp.
+// RVAs: retail_167=0x00AF6AB0, steam_167=0x00AF5DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ReverbModel1_CalcDelayLengths = 46738u;
+
 // [function] AudioDsp_SubMix_GetSize | uint32_t AudioDsp_SubMix_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP SubMix descriptor slot -4 returns fixed instance size 0x90 bytes.
 // RVAs: retail_167=0x00AF6F60, steam_167=0x00AF62A0, ea_169=unmapped, origin_169=unmapped
@@ -85607,6 +86427,11 @@ inline constexpr uint32_t AudioDsp_Route_GetSize = 46743u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'SampleCapture' processing callback
 // RVAs: retail_167=0x00AF7010, steam_167=0x00AF6350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_SampleCapture_Process = 46748u;
+
+// [function] rw_audio_core_SampleCapture_Resample | void rw_audio_core_SampleCapture_Resample(float *param_1,int *param_2,int *param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Unrolled-by-8 fixed-point 16.16 phase-accumulator resampling loop over float sample buffer; called by rw_audio_core_SampleCapture_Process.
+// RVAs: retail_167=0x00AF7050, steam_167=0x00AF6390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SampleCapture_Resample = 46749u;
 
 // [function] AudioDsp_SinePlayer_CalcInputSamples | uint32_t AudioDsp_SinePlayer_CalcInputSamples(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP SinePlayer descriptor slot -12 stores requested sample count at this+0x40 and returns 0 upstream samples.
@@ -85623,25 +86448,80 @@ inline constexpr uint32_t AudioDsp_SinePlayer_Process = 46756u;
 // RVAs: retail_167=0x00AF7720, steam_167=0x00AF6A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Snd9Service_GetSize = 46758u;
 
+// [function] AudioDsp_Snd9Service_InitMixer | void AudioDsp_Snd9Service_InitMixer(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_Snd9Service_Process; initializes a Mixer_Init parameter struct from rounded sample rate param_1, callback s3al_fn_46967, and globals DAT_0120be0a/DAT_0120be0f/DAT_0120be10 before calling Mixer_Init.
+// RVAs: retail_167=0x00AF7780, steam_167=0x00AF6AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9Service_InitMixer = 46761u;
+
 // [function] AudioDsp_Snd9Service_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'Snd9Service' processing callback
 // RVAs: retail_167=0x00AF77D0, steam_167=0x00AF6B00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Snd9Service_Process = 46762u;
+
+// [function] rw_audio_core_SndPlayer1_ParseStreamHeader | void rw_audio_core_SndPlayer1_ParseStreamHeader(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads EA SNR/SNS audio stream bitstream header fields via s3al_fn_23417 (4-bit codec, 6-bit channels-1, 18-bit sampleRate, 2-bit type, 1-bit loop flag, 29-bit numSamples, optional 32-bit loopStart) into SndPlayer1 slot structs.
+// RVAs: retail_167=0x00AF7A10, steam_167=0x00AF6D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SndPlayer1_ParseStreamHeader = 46767u;
+
+// [function] rw_audio_core_SndPlayer1_CalcStartOffset | uint32_t rw_audio_core_SndPlayer1_CalcStartOffset(int param_1,double param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes sample start offset within a 256-sample block from timestamp delta param_2 - *(double*)(param_1+0x30000); called by rw_audio_core_SndPlayer1_Process.
+// RVAs: retail_167=0x00AF7BE0, steam_167=0x00AF6F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SndPlayer1_CalcStartOffset = 46769u;
 
 // [function] AudioDsp_SndPlayer1_CalcInputSamples | uint32_t AudioDsp_SndPlayer1_CalcInputSamples(int param_1,uint32_t param_2,uint32_t param_3,uint16_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP SndPlayer1 descriptor slot -12 stores requested output sample count at this+0x1c0 and returns 0 upstream samples.
 // RVAs: retail_167=0x00AF7DF0, steam_167=0x00AF7120, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_SndPlayer1_CalcInputSamples = 46771u;
 
+// [function] rw_audio_core_SndPlayer1_AdvanceQueue | void rw_audio_core_SndPlayer1_AdvanceQueue(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Advances the SndPlayer1 ring-buffer slot index (+0x1c9 modulo +0x1ca) and copies active playback fields when state (+0x2a) is neither 0 nor 4; called twice by rw_audio_core_SndPlayer1_Process.
+// RVAs: retail_167=0x00AF7E10, steam_167=0x00AF7140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SndPlayer1_AdvanceQueue = 46772u;
+
+// [function] AudioDsp_SubMix_LinkNode | uint32_t AudioDsp_SubMix_LinkNode(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller rw_audio_core_SubMix_Construct; links this+0x2c as an intrusive doubly-linked list node at the head of _DAT_0120bb90 and sets flag *(this+0x8e)=1.
+// RVAs: retail_167=0x00AF7ED0, steam_167=0x00AF7200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_SubMix_LinkNode = 46775u;
+
 // [function] AudioDsp_SubMix_Process | uint32_t AudioDsp_SubMix_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP SubMix descriptor slot -16 zeroes or copies active mixed channel buffers (0x400 bytes each) and swaps buffers.
 // RVAs: retail_167=0x00AF7FA0, steam_167=0x00AF72D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_SubMix_Process = 46777u;
 
+// [function] AudioDsp_SubMix_GetDescriptor | uint32_t AudioDsp_SubMix_GetDescriptor(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the SubMix DSP descriptor at 0x11a8684 via s3al_fn_46347(0x11a8650, 0x11a8688, 0); immediately follows AudioDsp_SubMix_Process and called by 0x00AD6C90.
+// RVAs: retail_167=0x00AF80B0, steam_167=0x00AF73E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_SubMix_GetDescriptor = 46778u;
+
+// [function] rw_audio_core_TimeStretch_ComputeDriftOffset | float rw_audio_core_TimeStretch_ComputeDriftOffset(float *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates time-stretch drift accumulator using (1-ratio)*windowSize and returns +/-hopSize or 0.0 (caller rw_audio_core_TimeStretch_Process).
+// RVAs: retail_167=0x00AF82B0, steam_167=0x00AF75E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_TimeStretch_ComputeDriftOffset = 46782u;
+
+// [function] rw_audio_core_TimeStretch_AppendFrames | void rw_audio_core_TimeStretch_AppendFrames(uint32_t param_1,uint32_t param_2,int param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Compacts buffered samples via j_memmove and appends two window-sized frames with optional crossfade (caller rw_audio_core_TimeStretch_Process).
+// RVAs: retail_167=0x00AF8380, steam_167=0x00AF76B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_TimeStretch_AppendFrames = 46783u;
+
+// [function] AudioDsp_DotProductF32 | double AudioDsp_DotProductF32(float *param_1,float *param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes float32 dot product with 4-way unrolled fast path gated on alignment flag DAT_01200f7c and scalar fallback.
+// RVAs: retail_167=0x00AF84E0, steam_167=0x00AF7810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_DotProductF32 = 46784u;
+
+// [function] rw_audio_core_TimeStretch_OverlapAdd | void rw_audio_core_TimeStretch_OverlapAdd(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,char param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies param_3 floats into the output channel buffer and overlap-adds from param_2 when enabled (caller rw_audio_core_TimeStretch_Process).
+// RVAs: retail_167=0x00AF86F0, steam_167=0x00AF7A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_TimeStretch_OverlapAdd = 46786u;
+
 // [function] AudioDsp_VuMeter_GetSize | uint32_t AudioDsp_VuMeter_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP VuMeter descriptor slot -4 returns fixed instance size 0x150 bytes.
 // RVAs: retail_167=0x00AF8A30, steam_167=0x00AF7D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_VuMeter_GetSize = 46791u;
+
+// [function] AudioDsp_VuMeter_Reset | void AudioDsp_VuMeter_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_VuMeter_GetSize (0x00AF8A30) and AudioDsp_VuMeter_Process (0x00AF8B00) and called by AudioDsp_VuMeter_Init; zeroes 18 (0x12) meter accumulators at this+0x40 (stride 8) and state fields at this+0xe8..0x140.
+// RVAs: retail_167=0x00AF8A50, steam_167=0x00AF7D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_VuMeter_Reset = 46793u;
 
 // [function] AudioDsp_VuMeter_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'VuMeter' processing callback
@@ -85743,6 +86623,11 @@ inline constexpr uint32_t AudioDsp_PacketPlayer_DeletingDtor = 46823u;
 // RVAs: retail_167=0x00AFA2B0, steam_167=0x00AF95E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_PacketPlayer_GetSize = 46824u;
 
+// [function] AudioDsp_PacketPlayer_EnqueuePacket | uint32_t AudioDsp_PacketPlayer_EnqueuePacket(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_PacketPlayer_GetSize (0x00AFA2B0) and AudioDsp_Pan3D_GetSize (0x00AFA7E0); command handler returning size 0xc that appends packet node param_1+8 (next at +0xc) to queue head +0x140 and tail +0x144.
+// RVAs: retail_167=0x00AFA3A0, steam_167=0x00AF96D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_PacketPlayer_EnqueuePacket = 46826u;
+
 // [function] AudioDsp_Pan3D_GetSize | int AudioDsp_Pan3D_GetSize(int *param_1)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Pan3D descriptor slot -4 returns 0x3c8 or rounded param*0x54+0x128 instance size.
 // RVAs: retail_167=0x00AFA7E0, steam_167=0x00AF9B10, ea_169=unmapped, origin_169=unmapped
@@ -85817,6 +86702,11 @@ inline constexpr uint32_t AudioDsp_Snd9Service_Init = 46857u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP SndPlayer1 descriptor slot -4 returns aligned channels*4+0x1d7 plus param*0x30 instance size.
 // RVAs: retail_167=0x00AFBE60, steam_167=0x00AFB190, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_SndPlayer1_GetSize = 46859u;
+
+// [function] rw_audio_core_SndPlayer1_AllocSlot | uint32_t rw_audio_core_SndPlayer1_AllocSlot(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_SndPlayer1_GetSize (0x00AFBE60) and rw_audio_core_SndPlayer1_Process (0x00AFC120); claims a free slot (state 0) from the 20-entry table at this+0x69 (stride 0x10) and advances cursor this+0x1cd modulo 0x14.
+// RVAs: retail_167=0x00AFBF50, steam_167=0x00AFB280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SndPlayer1_AllocSlot = 46861u;
 
 // [function] rw_audio_core_SndPlayer1_Process | uint32_t rw_audio_core_SndPlayer1_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Table entry at -16 from 'SndPlayer1'; processes active sound player voice queue using mix context param_2 and calls s3al_fn_46770.
@@ -85978,6 +86868,11 @@ inline constexpr uint32_t rw_audio_core_ReverbIR1_Construct = 46910u;
 // RVAs: retail_167=0x00AFE620, steam_167=0x00AFD970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_Route_Construct = 46912u;
 
+// [function] AudioDsp_SampleCapture_DispatchCommand | void AudioDsp_SampleCapture_DispatchCommand(int param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between rw_audio_core_Route_Construct (0x00AFE620) and rw_audio_core_SampleCapture_Process (0x00AFE740); command dispatcher queuing AudioDsp_SampleCapture_Init (command 0, size 0x20) and s3al_fn_46747 (command 1, size 8) into the DSP comman
+// RVAs: retail_167=0x00AFE6C0, steam_167=0x00AFDA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_SampleCapture_DispatchCommand = 46915u;
+
 // [function] rw_audio_core_SampleCapture_Process | uint32_t rw_audio_core_SampleCapture_Process(uint32_t *param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Table entry at -16 from 'SampleCapture'; reads sample rate from param_2+0x30018 and captures samples from mix buffer at param_2+0x3000c.
 // RVAs: retail_167=0x00AFE740, steam_167=0x00AFDA90, ea_169=unmapped, origin_169=unmapped
@@ -85992,6 +86887,11 @@ inline constexpr uint32_t rw_audio_core_Send_Construct = 46917u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Table entry at -8 from 'SinePlayer'; sets vtable 0x0111ecd4 and initializes phase/frequency fields to 0.
 // RVAs: retail_167=0x00AFED10, steam_167=0x00AFE060, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_SinePlayer_Construct = 46920u;
+
+// [function] rw_audio_core_SndPlayer1_Reset | void rw_audio_core_SndPlayer1_Reset(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Alphabetically between rw_audio_core_SinePlayer_Construct (0x00AFED10) and rw_audio_core_SubMix_Construct (0x00AFEE50); iterates all *(byte*)(this+0x1ca) active voice entries (stride 0x30), releases each via s3al_fn_46863, and resets counts
+// RVAs: retail_167=0x00AFEDB0, steam_167=0x00AFE100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SndPlayer1_Reset = 46922u;
 
 // [function] rw_audio_core_SubMix_Construct | uint32_t rw_audio_core_SubMix_Construct(uint32_t *param_1,uint32_t *param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Table entry at -8 from 'SubMix'; sets vtable 0x0111ece4, copies optional submix name, and allocates zeroed outChannels<<10 buffer via AudioDsp_AllocAligned.
@@ -86018,6 +86918,11 @@ inline constexpr uint32_t AudioDsp_AiffWriter_WriteHeader = 46928u;
 // RVAs: retail_167=0x00AFFE50, steam_167=0x00AFF1A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_AiffWriter_Process = 46929u;
 
+// [function] rw_audio_core_Dac_InitDirectSound | uint32_t rw_audio_core_Dac_InitDirectSound(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by rw_audio_core_Dac_Construct to create the DirectSound object, call SetCooperativeLevel (vtable +0x18, DSSCL_PRIORITY=2) with the foreground/desktop window, and probe supported formats.
+// RVAs: retail_167=0x00AFFFB0, steam_167=0x00AFF300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Dac_InitDirectSound = 46930u;
+
 // [function] AudioDsp_PacketPlayer_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'PacketPlayer' processing callback
 // RVAs: retail_167=0x00B00210, steam_167=0x00AFF560, ea_169=unmapped, origin_169=unmapped
@@ -86043,10 +86948,20 @@ inline constexpr uint32_t AudioDsp_PacketPlayer_Init = 46947u;
 // RVAs: retail_167=0x00B010A0, steam_167=0x00B003F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_ReverbModel1_Init = 46950u;
 
+// [function] rw_audio_core_SndPlayer1_CreateDecoder | uint32_t rw_audio_core_SndPlayer1_CreateDecoder(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Looks up the codec factory in table UNK_0111ea80 indexed by stream codec (+0x48) via s3al_fn_46302 and constructs a decoder instance via s3al_fn_46396 for SndPlayer1 slot param_1; called by AudioDsp_SndPlayer1_Process.
+// RVAs: retail_167=0x00B018A0, steam_167=0x00B00BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_SndPlayer1_CreateDecoder = 46955u;
+
 // [function] rw_audio_core_Dac_Construct | uint32_t rw_audio_core_Dac_Construct(uint32_t *param_1)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Table entry at -8 from 'Dac'; sets vtable 0x0111eae0, initializes DAC device via s3al_fn_46394/46420, and allocates 0x30080-byte mix buffer via AudioDsp_AllocAligned.
 // RVAs: retail_167=0x00B019F0, steam_167=0x00B00D40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t rw_audio_core_Dac_Construct = 46956u;
+
+// [function] rw_audio_core_Dac_SetSampleRate | uint32_t rw_audio_core_Dac_SetSampleRate(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by 0x00B021C0 after rw_audio_core_Dac_Construct (0x00B019F0); snaps *(float*)(param_1+8) to supported rate table 0x1207324 (DAT_01207306), stores rate at this+0x30 and graph+0xc4, and writes frame period 256.0/rate to graph+0xc0 and
+// RVAs: retail_167=0x00B01CB0, steam_167=0x00B01000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Dac_SetSampleRate = 46958u;
 
 // [function] AudioDsp_SndPlayer1_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'SndPlayer1' processing callback
@@ -86058,30 +86973,270 @@ inline constexpr uint32_t AudioDsp_SndPlayer1_Process = 46961u;
 // RVAs: retail_167=0x00B01FF0, steam_167=0x00B01340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_SndPlayer1_Init = 46962u;
 
+// [function] rw_audio_core_Dac_DispatchCommand | void rw_audio_core_Dac_DispatchCommand(int param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Caller of 0x00B01CB0 and 0x00B01D40; queries table 0x120730c (DAT_01207358) for command 0 and enqueues command packets into *(graph+0x20)+*(graph+0xb8) for commands 1 and 2.
+// RVAs: retail_167=0x00B021C0, steam_167=0x00B01510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rw_audio_core_Dac_DispatchCommand = 46963u;
+
 // [function] j_memcpy_alt
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to j_memcpy (0x00B7F286)
 // RVAs: retail_167=0x00B02310, steam_167=0x00B01660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_memcpy_alt = 46964u;
+
+// [function] Snd9_CentsToPitchRatio | int Snd9_CentsToPitchRatio(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts cents to Q12 fixed-point pitch ratio 2^(cents/1200) using 0x4b0 cents/octave and LUTs at 0x11a97f0/0x11a98f0.
+// RVAs: retail_167=0x00B02610, steam_167=0x00B01900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_CentsToPitchRatio = 46970u;
+
+// [function] Snd9_UpdateVoicePitch | void Snd9_UpdateVoicePitch(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies optional modulation table +0x78 to voice cents +0x7c in _DAT_0120be88, calls Snd9_CentsToPitchRatio, and updates pitch ratio +0x82.
+// RVAs: retail_167=0x00B026B0, steam_167=0x00B019A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_UpdateVoicePitch = 46971u;
+
+// [function] Snd_MpegDecoder_ReadBits | uint32_t Snd_MpegDecoder_ReadBits(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Refills the MSB-first 32-bit bit cache (+0x30, bit count +0x34, byte ptr +0x24) and extracts the top param_1 bits; sibling of 0x00B24B30 next to Snd_MpegDecoder_ParseFrameHeader.
+// RVAs: retail_167=0x00B24B70, steam_167=0x00B01A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_MpegDecoder_ReadBits = 46973u;
+
+// [function] Snd9_FindVoiceChildSlot | int Snd9_FindVoiceChildSlot(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Searches a parent voice's 5 child slots at +6 in _DAT_0120be88 for param_1, returning the 1-based slot index or 0.
+// RVAs: retail_167=0x00B02790, steam_167=0x00B01AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_FindVoiceChildSlot = 46974u;
+
+// [function] Snd9_Player_CloseStreamCallback | void Snd9_Player_CloseStreamCallback(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Invokes backend close callback vtable+0x3c and unlinks intrusive stream node +0x64 from _DAT_0120c278.
+// RVAs: retail_167=0x00B028F0, steam_167=0x00B01C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Player_CloseStreamCallback = 46976u;
+
+// [function] Snd9_Player_Pause | uint32_t Snd9_Player_Pause(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Pauses player guarded by DAT_0120be2c, setting pause flag +0x40=1 and delegating to backend vtable+0x08/0x2c or setting state +0x58=1.
+// RVAs: retail_167=0x00B029C0, steam_167=0x00B01D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Player_Pause = 46978u;
+
+// [function] Snd9_Player_Resume | uint32_t Snd9_Player_Resume(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Resumes player guarded by DAT_0120be2c, clearing pause flag +0x40=0 and delegating to backend vtable+0x0c/0x2c or setting state +0x58 from 1 to 2.
+// RVAs: retail_167=0x00B02A40, steam_167=0x00B01D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Player_Resume = 46979u;
+
+// [function] Snd9_Player_Stop | uint32_t Snd9_Player_Stop(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Stops player by unlinking list nodes, freeing stream via s3al_fn_3267, invoking backend vtable+0x10, and resetting handle and state.
+// RVAs: retail_167=0x00B02AB0, steam_167=0x00B01E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Player_Stop = 46980u;
+
+// [function] Snd9_Player_GetState | uint32_t Snd9_Player_GetState(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Gets player state via backend vtable+0x2c or polls stream status s3al_fn_3254 and stops on EOF state 3 (caller AudioCustomUserPlayer_GetProperty).
+// RVAs: retail_167=0x00B02CD0, steam_167=0x00B02020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Player_GetState = 46987u;
 
 // [function] Audio_FindFourCCChunk | char * Audio_FindFourCCChunk(char *param_1,uint32_t param_2,int param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Scans a buffer for a big-endian 4CC chunk tag, requiring a nonzero size field for 'data'; called by AiffPlayer_Create and WavePlayer_Create.
 // RVAs: retail_167=0x00B02E40, steam_167=0x00B02150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_FindFourCCChunk = 46991u;
 
+// [function] Audio_DecodeIeee80Extended | double Audio_DecodeIeee80Extended(uint8_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a 10-byte big-endian IEEE 754 80-bit extended float via j_ldexp with exponent biases 0x401e/0x403e; called by AiffPlayer_Create and AIFF COMM (0x434f4d4d) parser 0x00B13AE0.
+// RVAs: retail_167=0x00B02EC0, steam_167=0x00B021D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_DecodeIeee80Extended = 46992u;
+
+// [function] Audio_ValidateMp3FrameHeader | uint32_t Audio_ValidateMp3FrameHeader(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Identifies 'TAG' (0x54414700 -> -1), 'ID3' (0x49443300 -> -2), and 'RIFF' (0x52494646 -> -3), or validates MPEG audio sync (0xffe00000), bitrate index, and sample rate index bits.
+// RVAs: retail_167=0x00B02FA0, steam_167=0x00B022B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_ValidateMp3FrameHeader = 46993u;
+
+// [function] Audio_ParseMp3FrameHeader | int Audio_ParseMp3FrameHeader(uint8_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Calls 0x00B02FA0 and unpacks MPEG audio version, layer, bitrate (table 0x11a97d2), sample rate (table 0x11a9930), padding, and channel count into param_2; called by Mp3Player_BufferCallback.
+// RVAs: retail_167=0x00B03010, steam_167=0x00B02320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_ParseMp3FrameHeader = 46994u;
+
 // [function] Audio_ScanForTagOrRiffHeader | uint32_t Audio_ScanForTagOrRiffHeader(uint8_t *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scans byte buffer for 'TAG', 'ID3', or 'RIFF' header signatures
 // RVAs: retail_167=0x00B03150, steam_167=0x00B02460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_ScanForTagOrRiffHeader = 46995u;
+
+// [function] MpegAudio_EstimateDuration | uint32_t MpegAudio_EstimateDuration(int param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Estimates MPEG audio duration in seconds from byte count, bitrate, sample rate (+0x98), and Layer III/II/I frame sample counts 1152.0, 576.0, and 384.0.
+// RVAs: retail_167=0x00B032F0, steam_167=0x00B02600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegAudio_EstimateDuration = 46999u;
+
+// [function] Snd9_UpdateVoiceVolume | void Snd9_UpdateVoiceVolume(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes voice gain in _DAT_0120be88 from +0x42, +0x2b, and +0x38 scaled by 1/(127*127) with optional envelope +0x74 and curve table +0x70.
+// RVAs: retail_167=0x00B03440, steam_167=0x00B02790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_UpdateVoiceVolume = 47003u;
+
+// [function] Snd9_FastCos | double Snd9_FastCos(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates a degree-12 Taylor polynomial approximation of cos(x) with 2*pi range reduction.
+// RVAs: retail_167=0x00B034E0, steam_167=0x00B02830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_FastCos = 47004u;
+
+// [function] Snd9_FastSin | double Snd9_FastSin(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates a degree-13 Taylor polynomial approximation of sin(x) with 2*pi range reduction.
+// RVAs: retail_167=0x00B035A0, steam_167=0x00B028F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_FastSin = 47005u;
+
+// [function] Snd9_FindNextVoiceInGroup | uint32_t Snd9_FindNextVoiceInGroup(int param_1,int *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Finds the next active voice in _DAT_0120be88 sharing group byte +0x24 with active flag +0x69==1 and non-negative handle.
+// RVAs: retail_167=0x00B03670, steam_167=0x00B029C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_FindNextVoiceInGroup = 47006u;
+
+// [function] Snd9_FindStreamSlotByVoice | int Snd9_FindStreamSlotByVoice(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Scans slot table 0x120c1dc validating voice handles against _DAT_0120be88 to locate the slot matching voice index param_1.
+// RVAs: retail_167=0x00B03700, steam_167=0x00B02A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_FindStreamSlotByVoice = 47007u;
+
+// [function] Snd9_QueueStreamConsumeEvent | void Snd9_QueueStreamConsumeEvent(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Validates slot ID byte +0x42, decrements remaining count +0x4c, and enqueues event type 0 for callback +0x54 into 0x120bedc.
+// RVAs: retail_167=0x00B039F0, steam_167=0x00B02D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_QueueStreamConsumeEvent = 47010u;
+
+// [function] Snd9_DispatchStreamCallbacks | void Snd9_DispatchStreamCallbacks(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Drains the 0x120bedc event queue invoking callback +0x54 for type 0 or +0x50 otherwise (caller AudioDsp_Snd9Service_Process).
+// RVAs: retail_167=0x00B03A40, steam_167=0x00B02D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_DispatchStreamCallbacks = 47011u;
+
+// [function] AudioDsp_GrowAlignedBuffer | void AudioDsp_GrowAlignedBuffer(int *param_1,int *param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Grows an array capacity by doubling until >= param_3, allocating 16-byte-aligned memory via AudioDsp_AllocAligned and copying old data.
+// RVAs: retail_167=0x00B03B10, steam_167=0x00B02E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_GrowAlignedBuffer = 47013u;
+
+// [function] Snd9_Lock | void Snd9_Lock(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Acquires the Snd9 global lock via callback _DAT_01200c28+0x40 or falls back to EnterCriticalSection on _DAT_01200c28+0x4c.
+// RVAs: retail_167=0x00B03BC0, steam_167=0x00B02F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Lock = 47015u;
+
+// [function] Snd9_Unlock | void Snd9_Unlock(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Releases the Snd9 global lock via callback _DAT_01200c28+0x44 or falls back to LeaveCriticalSection on _DAT_01200c28+0x4c.
+// RVAs: retail_167=0x00B03BD0, steam_167=0x00B02F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_Unlock = 47016u;
+
+// [function] Snd9_TranslateErrorCode | uint32_t Snd9_TranslateErrorCode(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Translates upstream negative status codes (0xffffffed..0xfffffffa) to Snd9 error codes (-1..-11).
+// RVAs: retail_167=0x00B03BE0, steam_167=0x00B02F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_TranslateErrorCode = 47017u;
+
+// [function] Snd9_InitVoicePool | uint32_t Snd9_InitVoicePool(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates 16-byte-aligned Snd9 voice pool _DAT_0120be88 (0x84-byte entries) and initializes per-voice float arrays at +0x64 to 1.0f.
+// RVAs: retail_167=0x00B03CA0, steam_167=0x00B02FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd9_InitVoicePool = 47020u;
+
+// [function] MpegAudio_AllocOverlapBuffer | void MpegAudio_AllocOverlapBuffer(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates and zeroes the MPEG audio overlap buffer (channels*0x900 for MPEG-1 or channels*0x480 when _DAT_0120c264!=0).
+// RVAs: retail_167=0x00B041F0, steam_167=0x00B030D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegAudio_AllocOverlapBuffer = 47022u;
+
+// [function] MpegAudio_ReadAndParseHeader | uint32_t MpegAudio_ReadAndParseHeader(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a big-endian 32-bit MPEG frame header, invokes virtual header parser vtable+4, and advances buffer pointer by 4 bytes.
+// RVAs: retail_167=0x00B04400, steam_167=0x00B032E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegAudio_ReadAndParseHeader = 47024u;
+
+// [function] MpegAudio_FreeOverlapBuffer | uint32_t MpegAudio_FreeOverlapBuffer(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees the MPEG audio overlap buffer +0x50 via _DAT_0120bdf8 when allocated flag +0x47 is set and clears +0x47/+0x4c.
+// RVAs: retail_167=0x00B044B0, steam_167=0x00B03340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegAudio_FreeOverlapBuffer = 47025u;
+
+// [function] MpegLayer3_ReadBits | uint32_t MpegLayer3_ReadBits(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads param_1 bits MSB-first from a 2048-byte (& 0x7ff) circular MPEG Layer III bit-reservoir buffer at +0x10.
+// RVAs: retail_167=0x00B044D0, steam_167=0x00B03360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReadBits = 47026u;
+
+// [function] MpegLayer3_ReadScaleFactors | void MpegLayer3_ReadScaleFactors(int param_1,uint16_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MPEG-1 Layer III scalefactors using slen1/slen2 tables at 0x01124298/0x011242a8 with scfsi and short-block handling.
+// RVAs: retail_167=0x00B048E0, steam_167=0x00B03770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReadScaleFactors = 47028u;
+
+// [function] MpegLayer3_ReadLsfScaleFactors | void MpegLayer3_ReadLsfScaleFactors(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes MPEG-2 LSF Layer III scalefac_compress using base-5/base-4 decomposition into scalefactor bit-lengths.
+// RVAs: retail_167=0x00B04D70, steam_167=0x00B03C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ReadLsfScaleFactors = 47029u;
+
+// [function] MpegLayer3_UnpackLsfScaleFactors | void MpegLayer3_UnpackLsfScaleFactors(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Calls MpegLayer3_ReadLsfScaleFactors (0x00B04D70) and unpacks 21 long-block or 12x3 deinterleaved short-block scalefactors.
+// RVAs: retail_167=0x00B04F90, steam_167=0x00B03E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_UnpackLsfScaleFactors = 47030u;
+
+// [function] MpegLayer3_DecodeHuffmanAndRequantize | void MpegLayer3_DecodeHuffmanAndRequantize(int param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes MPEG Layer III Huffman coefficients using scalefactor band table 0x0112c75a and requantizes samples with float10 math.
+// RVAs: retail_167=0x00B05100, steam_167=0x00B03F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeHuffmanAndRequantize = 47031u;
+
+// [function] MpegAudio_InitLayerParams | uint32_t MpegAudio_InitLayerParams(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes MPEG audio output byte size (channels*0x300/0x900/0x480) and Layer III granule count (2 vs 1) from layer and LSF flag.
+// RVAs: retail_167=0x00B05690, steam_167=0x00B04520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegAudio_InitLayerParams = 47032u;
+
+// [function] EALayer3_Imdct12 | void EALayer3_Imdct12(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes short-block 12-point IMDCT (9x4 = 36 outputs, stride 0xc floats); called by 0x00AE34B0, 0x00AE3820, and 0x00AE8150.
+// RVAs: retail_167=0x00AE2FB0, steam_167=0x00B088B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALayer3_Imdct12 = 47037u;
+
+// [function] Pcm16BEDecoder_Decode | void Pcm16BEDecoder_Decode(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes 16-bit big-endian interleaved PCM samples (stride +2, byte-swapped via CONCAT11) into per-channel planar int16 output buffers and decrements remaining count at this+0x0c.
+// RVAs: retail_167=0x00B0C7D0, steam_167=0x00B0B390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm16BEDecoder_Decode = 47049u;
+
+// [function] PcmDecoder_Feed | uint32_t PcmDecoder_Feed(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Shared input setup for the Pcm16/Pcm24 decoder cluster (0x00B0C7D0..0x00B0C980), storing source pointer (+0x04), metadata (+0x10), and remaining sample count (+0x0c) when idle.
+// RVAs: retail_167=0x00B0C8D0, steam_167=0x00B0B410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PcmDecoder_Feed = 47050u;
+
+// [function] Pcm16LEDecoder_Decode | void Pcm16LEDecoder_Decode(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes 16-bit little-endian interleaved PCM samples (stride +2) directly into per-channel planar int16 output buffers and decrements remaining count at this+0x0c.
+// RVAs: retail_167=0x00B0C850, steam_167=0x00B0B440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm16LEDecoder_Decode = 47051u;
+
+// [function] Pcm24BEDecoder_Decode | void Pcm24BEDecoder_Decode(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes 24-bit big-endian interleaved PCM samples (stride +3) by packing bytes[0..1] via CONCAT11 into per-channel planar int16 output buffers.
+// RVAs: retail_167=0x00B0C900, steam_167=0x00B0B4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm24BEDecoder_Decode = 47052u;
+
+// [function] Pcm24LEDecoder_Decode | void Pcm24LEDecoder_Decode(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes 24-bit little-endian interleaved PCM samples (stride +3) by copying the upper 16 bits at offset +1 into per-channel planar int16 output buffers.
+// RVAs: retail_167=0x00B0C980, steam_167=0x00B0B540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm24LEDecoder_Decode = 47053u;
+
+// [function] AudioPcm_DecodeS8ToS16Planar | void AudioPcm_DecodeS8ToS16Planar(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes interleaved signed 8-bit PCM bytes (*src << 8) into per-channel 16-bit PCM buffers using the channel count at this+0x14.
+// RVAs: retail_167=0x00B0CA00, steam_167=0x00B0B5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioPcm_DecodeS8ToS16Planar = 47055u;
+
+// [function] AudioPcm_DecodeU8ToS16Planar | void AudioPcm_DecodeU8ToS16Planar(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes interleaved unsigned 8-bit PCM bytes ((*src - 0x80) * 0x100) into per-channel 16-bit PCM buffers using the channel count at this+0x14.
+// RVAs: retail_167=0x00B0CA90, steam_167=0x00B0B650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioPcm_DecodeU8ToS16Planar = 47056u;
+
+// [function] AudioMixer_ResampleCubic | void AudioMixer_ResampleCubic(int param_1,int param_2,int param_3,int *param_4,uint32_t *param_5,int param_6,uint32_t param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Performs 4-tap Catmull-Rom cubic interpolation resampling with 16.16 fixed-point phase (1.5258e-05 scale) in the AudioMixer band adjacent to AudioMixer_InsertSortedNode and AudioMixer_LowpassFilter_Process.
+// RVAs: retail_167=0x00B0CB10, steam_167=0x00B0B6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_ResampleCubic = 47057u;
 
 // [function] AudioMixer_InsertSortedNode | void AudioMixer_InsertSortedNode(int *param_1,int param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Inserts a node into the doubly-linked list (next +0x08, prev +0x10) sorted ascending by ushort at +0x18; called by AudioMixer_SetLowpassFilter and AudioMixer_InitChannelDecoder.
 // RVAs: retail_167=0x00B0CC10, steam_167=0x00B0B7D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioMixer_InsertSortedNode = 47058u;
 
+// [function] AudioMixer_RemoveListNode | void AudioMixer_RemoveListNode(int *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Unlinks param_2 from the intrusive doubly-linked list at *param_1 (next at +0x8, prev at +0x10); called by AudioMixer_SetLowpassFilter and adjacent to AudioMixer_InsertSortedNode.
+// RVAs: retail_167=0x00B0CC50, steam_167=0x00B0B810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_RemoveListNode = 47059u;
+
+// [function] AudioMixer_FilterSymmetricFir9 | void AudioMixer_FilterSymmetricFir9(float *param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a 4x-unrolled symmetric 9-tap FIR filter using delay line param_1[0..7] and coefficients param_1[8..0xc] between AudioMixer_InsertSortedNode and AudioMixer_LowpassFilter_Process.
+// RVAs: retail_167=0x00B0CCA0, steam_167=0x00B0B860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_FilterSymmetricFir9 = 47060u;
+
 // [function] AudioMixer_LowpassFilter_Process | int AudioMixer_LowpassFilter_Process(int param_1,int param_2,uint32_t *param_3,uint32_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: DSP callback installed by AudioMixer_SetLowpassFilter that pulls upstream samples, seeds filter state at +0x1c when FLT_MAX, and invokes the filter loop.
 // RVAs: retail_167=0x00B0CF10, steam_167=0x00B0BAD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioMixer_LowpassFilter_Process = 47061u;
+
+// [function] AudioMixer_RampOut16 | void AudioMixer_RampOut16(float *param_1,float *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Fades out *param_1 linearly over 16 samples using 16/17 (0.9411765) down to 1/17 (0.05882353), accumulating into param_2[0..15] and zeroing *param_1.
+// RVAs: retail_167=0x00B0D4F0, steam_167=0x00B0C0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_RampOut16 = 47067u;
+
+// [function] AudioMixer_MixRamp16 | void AudioMixer_MixRamp16(float param_1,float param_2,float *param_3,float *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Accumulates 16 samples of param_3 scaled by a linear gain ramp from param_1 to param_2 (step 1/17 = 0.05882353) into param_4.
+// RVAs: retail_167=0x00B0D5E0, steam_167=0x00B0C1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_MixRamp16 = 47068u;
 
 // [function] AudioMixer_DefaultAlloc | void AudioMixer_DefaultAlloc(uint32_t param_1)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Default 16-byte-aligned allocator callback registered in Mixer_Init (_DAT_0120bdf0) forwarding to AudioDsp_AllocAligned.
@@ -86093,20 +87248,60 @@ inline constexpr uint32_t AudioMixer_DefaultAlloc = 47070u;
 // RVAs: retail_167=0x00B0D900, steam_167=0x00B0C4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioMixer_DefaultFree = 47071u;
 
+// [function] AudioMixer_Shutdown | void AudioMixer_Shutdown(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after AudioMixer_DefaultAlloc (0x00B0D8E0) and AudioMixer_DefaultFree (0x00B0D900); frees _DAT_0120bddc, 0x120bd80..0x120bd88, and 0x120bd90 arrays via s3al_fn_46374 and leaves critical section at _DAT_01200c28+0x4c.
+// RVAs: retail_167=0x00B0D920, steam_167=0x00B0C4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_Shutdown = 47072u;
+
 // [function] AudioMixer_SetLowpassFilter | void AudioMixer_SetLowpassFilter(int param_1,float param_2)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Lazily allocates 'Mixer Lowpass Filter State' (0x28 bytes) for a mixer channel (stride 0x5c) and updates cutoff from sample rate * normalized freq.
 // RVAs: retail_167=0x00B0DAF0, steam_167=0x00B0C6B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioMixer_SetLowpassFilter = 47075u;
+
+// [function] AudioDsp_CrossfadeLinear | void AudioDsp_CrossfadeLinear(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Linearly crossfades two float buffers with per-sample step +/- 1.0 / param_3 in a 4x-unrolled loop.
+// RVAs: retail_167=0x00B0DCB0, steam_167=0x00B0C870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_CrossfadeLinear = 47077u;
 
 // [function] mono_class_get_nesting_type | uint32_t mono_class_get_nesting_type(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_nesting_type: returns klass->nested_in (+0x28), used for '%s+%s' formatting in 0x00A72420.
 // RVAs: retail_167=0x00A6BA00, steam_167=0x00B0D470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_get_nesting_type = 47095u;
 
+// [function] AudioDsp_DetectCpuSimdFeatures | uint32_t AudioDsp_DetectCpuSimdFeatures(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Uses GetVersionExA (excluding Win95) and CPUID leaves 0, 1 (EDX bit 25 -> SSE flag 0x02), and 0x80000001 (EDX bit 31 -> 3DNow! flag 0x04) for Snd9 config setup (0x00B0F230, 0x00B10360).
+// RVAs: retail_167=0x00B0EC20, steam_167=0x00B0D810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_DetectCpuSimdFeatures = 47098u;
+
+// [function] AudioDsp_Snd9_UpdateDryGains | void AudioDsp_Snd9_UpdateDryGains(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Scales per-speaker pan weights (_DAT_0120bbe0 + voice*0x18) by byte volume (+99), float gain (+0x48), and 0.007874016f (1/127) into mixer channel dry gains (_DAT_0120bddc + voice*0x5c + 0x1c) and marks dirty flag.
+// RVAs: retail_167=0x00B0F1B0, steam_167=0x00B0DDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_UpdateDryGains = 47101u;
+
+// [function] AudioDsp_Snd9_ApplyConfig | uint32_t AudioDsp_Snd9_ApplyConfig(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies pending Snd9 config globals (0x0120be1c..0x0120be28) when initialized (DAT_0120be2c != 0), otherwise checks SSE via 0x00B0EC20 to set bit 1 of DAT_0120be33.
+// RVAs: retail_167=0x00B0F230, steam_167=0x00B0DE20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_ApplyConfig = 47102u;
+
+// [function] AudioDsp_Snd9_UpdateVoicePitch | uint32_t AudioDsp_Snd9_UpdateVoicePitch(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 16.16 fixed-point resample rate from voice sample rate (+0x20), 4.12 pitch multiplier (+0x82), and mixer output rate (_DAT_01200c28+0xc4), applying it to all sub-channels via s3al_fn_47076.
+// RVAs: retail_167=0x00B0F310, steam_167=0x00B0DF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_UpdateVoicePitch = 47104u;
+
+// [function] AudioMixer_SetVoiceLowpassCutoffHz | void AudioMixer_SetVoiceLowpassCutoffHz(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts cutoff Hz to normalized Nyquist frequency (1.0 / (sampleRate * 0.5)) * param_2 and applies AudioMixer_SetLowpassFilter to each channel in the voice entry.
+// RVAs: retail_167=0x00B0F3B0, steam_167=0x00B0DFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_SetVoiceLowpassCutoffHz = 47105u;
+
 // [function] GenericPlayerPrivate_Create | uint32_t GenericPlayerPrivate_Create(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Allocates 'GenericPlayerPrivate Instance' under audio lock, initializes default gain/rate/state fields, and returns 0 or -2.
 // RVAs: retail_167=0x00B0F6D0, steam_167=0x00B0E2C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GenericPlayerPrivate_Create = 47109u;
+
+// [function] GenericPlayerPrivate_BufferComplete | void GenericPlayerPrivate_BufferComplete(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between GenericPlayerPrivate_Create (0x00B0F6D0) and AiffPlayer_BufferCallback (0x00B0F9D0); finds completed buffer in the 4-slot table at param_2+0xc8, frees slot buffer param_2+0xd8+i*4, transitions state +0xc to 3 when drained, and calls
+// RVAs: retail_167=0x00B0F950, steam_167=0x00B0E540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GenericPlayerPrivate_BufferComplete = 47112u;
 
 // [function] AiffPlayer_BufferCallback | void AiffPlayer_BufferCallback(int param_1,int *param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Streaming buffer completion callback registered in AiffPlayer_Create refilling from the 4-buffer queue and updating playback state to finished when exhausted.
@@ -86123,10 +87318,90 @@ inline constexpr uint32_t Mp3Player_BufferCallback = 47115u;
 // RVAs: retail_167=0x00B0FEE0, steam_167=0x00B0EAD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WavePlayer_BufferCallback = 47120u;
 
+// [function] AudioMixer_SetHandleLowpassCutoffHz | uint32_t AudioMixer_SetHandleLowpassCutoffHz(uint32_t param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Validates an audio handle against _DAT_0120be88/DAT_0120be2c and applies AudioMixer_SetVoiceLowpassCutoffHz (s3al_fn_47105) to each sub-voice returned by s3al_fn_47006.
+// RVAs: retail_167=0x00B10070, steam_167=0x00B0EC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_SetHandleLowpassCutoffHz = 47122u;
+
+// [function] AudioPlayer_RegisterSlot | int AudioPlayer_RegisterSlot(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Thread-safely registers an audio player instance (called by AiffPlayer_Create and Mp3Player_Create) into the global slot array at 0x120c1dc up to DAT_0120be0e.
+// RVAs: retail_167=0x00B101E0, steam_167=0x00B0EDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioPlayer_RegisterSlot = 47124u;
+
+// [function] AudioDsp_Snd9_ClearStreamSlot | uint32_t AudioDsp_Snd9_ClearStreamSlot(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Checks Snd9 init flag DAT_0120be2c and clears the stream slot pointer at 0x120c1dc + param_1*4 under critical section s3al_fn_46370/s3al_fn_46371.
+// RVAs: retail_167=0x00B10280, steam_167=0x00B0EE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_ClearStreamSlot = 47125u;
+
+// [function] AudioDsp_Snd9_StopVoiceHandle | uint32_t AudioDsp_Snd9_StopVoiceHandle(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Validates DAT_0120be2c and generational voice handle against _DAT_0120be88 (stride 0x84), then iterates linked sub-voices via s3al_fn_47006 and stops each via s3al_fn_47106.
+// RVAs: retail_167=0x00B102C0, steam_167=0x00B0EEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_StopVoiceHandle = 47126u;
+
+// [function] AudioDsp_Snd9_GetConfig | uint32_t AudioDsp_Snd9_GetConfig(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Lazily initializes the 7-dword Snd9 configuration struct at DAT_0120be00 (calling 0x00B0EC20 for CPU SIMD flags) and copies it to param_1.
+// RVAs: retail_167=0x00B10360, steam_167=0x00B0EF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_GetConfig = 47127u;
+
+// [function] AudioDsp_Snd9_SetConfig | uint32_t AudioDsp_Snd9_SetConfig(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Writes the 7-dword Snd9 configuration struct (DAT_0120be04..0x120be18), clamps speaker/voice counts to 0x20 and 0xff, mirrors pending defaults, and calls 0x00B0F230.
+// RVAs: retail_167=0x00B10420, steam_167=0x00B0F010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_SetConfig = 47128u;
+
+// [function] AudioDsp_Snd9_Shutdown | uint32_t AudioDsp_Snd9_Shutdown(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Verifies DAT_0120be2c == 1, calls teardown hooks (_DAT_0120be78..0x120be84), frees pan and voice tables (_DAT_0120c25c, _DAT_0120bbe0, _DAT_0120be88, _DAT_0120be8c) under lock, and resets DAT_0120be2c.
+// RVAs: retail_167=0x00B104E0, steam_167=0x00B0F0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_Shutdown = 47129u;
+
+// [function] AudioDsp_Snd9_UpdateVoiceGains | void AudioDsp_Snd9_UpdateVoiceGains(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Calls 0x00B0F1B0 to refresh dry speaker gains, then scales each aux/send bus gain (_DAT_011a9d24 count) by float voice gain (+0x48) into mixer channel send array (+0x38) and marks dirty flag.
+// RVAs: retail_167=0x00B105D0, steam_167=0x00B0F1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_UpdateVoiceGains = 47130u;
+
+// [function] AudioDsp_FirLowpass_InitCoeffs | void AudioDsp_FirLowpass_InitCoeffs(uint32_t param_1,int *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes normalized lowpass cutoff clamped to 0.8 (0x3f4ccccd) and fills symmetric sinc impulse response taps sin(k*pi*fc)/(k*pi) for k=1..4.
+// RVAs: retail_167=0x00B10B20, steam_167=0x00B0F710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_FirLowpass_InitCoeffs = 47136u;
+
 // [function] AudioMixer_InitChannelDecoder | void AudioMixer_InitChannelDecoder(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5,int param_6,uint32_t param_7,uint8_t param_8,uint32_t param_9,int param_10)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Resets mixer channel decoder/filter fields (+0x40..+0x58, stride 0x5c) and maps codec IDs for 'Mixer Decoder Instance Data' / 'Mixer Time Stretch Instance Data'.
 // RVAs: retail_167=0x00B10CB0, steam_167=0x00B0F8A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioMixer_InitChannelDecoder = 47137u;
+
+// [function] AudioDsp_ProcessOutputBlocks | void AudioDsp_ProcessOutputBlocks(int *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by AudioDsp_Snd9Service_Process to process DAT_0120bce1 output channel float buffers in chunks of up to 0x100 samples (0x400-byte stride).
+// RVAs: retail_167=0x00B11180, steam_167=0x00B0FD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ProcessOutputBlocks = 47139u;
+
+// [function] AudioDsp_Snd9_UpdateVoicePan | void AudioDsp_Snd9_UpdateVoicePan(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes per-speaker pan weights into _DAT_0120bbe0 + voice*0x18 (via s3al_fn_46968 for panned voices or direct routing when flag +0x1f is set) and calls 0x00B105D0 to update mixer gains.
+// RVAs: retail_167=0x00B116A0, steam_167=0x00B102D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_UpdateVoicePan = 47144u;
+
+// [function] AudioDsp_Snd9_StopAndFreeStream | uint32_t AudioDsp_Snd9_StopAndFreeStream(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Looks up stream object in 0x120c1dc + param_1*4, stops its voice handle via 0x00B102C0, releases via s3al_fn_47011, and frees attached channel buffers at piVar1[0x18..].
+// RVAs: retail_167=0x00B11CA0, steam_167=0x00B108D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_StopAndFreeStream = 47164u;
+
+// [function] AudioDsp_Snd9_UpdateVoices | void AudioDsp_Snd9_UpdateVoices(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by AudioDsp_Snd9Service_Process; increments frame counter _DAT_0120be34, invokes registered callbacks at 0x120be38, and updates active voices in _DAT_0120be88.
+// RVAs: retail_167=0x00B11D20, steam_167=0x00B10950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_UpdateVoices = 47165u;
+
+// [function] AudioDsp_Snd9_InitVoiceChannels | uint32_t AudioDsp_Snd9_InitVoiceChannels(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes each sub-channel of voice param_1 via AudioMixer_InitChannelDecoder and applies pan (0x00B116A0), pitch (0x00B0F310), and voice parameters (s3al_fn_47145, s3al_fn_47105).
+// RVAs: retail_167=0x00B12230, steam_167=0x00B10E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9_InitVoiceChannels = 47169u;
+
+// [function] MpegAudio_ParseFrame | bool MpegAudio_ParseFrame(int param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Stream parser callback that sizes MPEG audio frames via s3al_fn_46994 and handles ID3v2 tags (0xfffffffe) by computing the 28-bit synchsafe size at bytes[6..9] plus the 10-byte header.
+// RVAs: retail_167=0x00B12520, steam_167=0x00B110F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegAudio_ParseFrame = 47174u;
+
+// [function] EaXaDecoder_DecodeUncompressedBlock | void EaXaDecoder_DecodeUncompressedBlock(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Checks 0xEE raw block marker, reads two big-endian int16 predictor history samples as floats (+4, +8), then decodes big-endian int16 PCM samples into float output (+0x10).
+// RVAs: retail_167=0x00B13170, steam_167=0x00B11D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EaXaDecoder_DecodeUncompressedBlock = 47186u;
 
 // [function] AiffPlayer_Create | int * AiffPlayer_Create(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Allocates and initializes a 0x310-byte audio player instance tagged 'AIFF Player Instance' and returns it.
@@ -86138,6 +87413,11 @@ inline constexpr uint32_t AiffPlayer_Create = 47195u;
 // RVAs: retail_167=0x00B14280, steam_167=0x00B12E50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Mp3Player_Create = 47196u;
 
+// [function] WavePlayer_ParseFmtChunk | uint32_t *WavePlayer_ParseFmtChunk(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int *param_6,uint32_t param_7,uint32_t *param_8)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Locates the WAV 'fmt ' chunk (0x666d7420) via Audio_FindFourCCChunk and extracts channel count, sample rate, and format fields for WavePlayer_Create.
+// RVAs: retail_167=0x00B14DB0, steam_167=0x00B13980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WavePlayer_ParseFmtChunk = 47202u;
+
 // [function] WavePlayer_Create | int * WavePlayer_Create(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Allocates and initializes a 0x310-byte audio player instance tagged 'WAVE Player Instance' (with 'Wave Player decode buffers') and returns it.
 // RVAs: retail_167=0x00B14F40, steam_167=0x00B13B10, ea_169=unmapped, origin_169=unmapped
@@ -86147,6 +87427,61 @@ inline constexpr uint32_t WavePlayer_Create = 47203u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Initializes audio mixer callbacks, config globals, voice state table, and aligned buffers tagged 'Mixer Ping Pong Temp Buf', 'Mixer Output Buffer', and 'Mixer Voice State'.
 // RVAs: retail_167=0x00B15DC0, steam_167=0x00B14990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Mixer_Init = 47214u;
+
+// [function] XasEncoder_EncodeSubblock32 | void XasEncoder_EncodeSubblock32(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes 32-sample float subblocks into 19-byte (0x13) XAS blocks per channel, testing 4 predictor filters (afStack_1f0[4], afStack_1e0[120]) with 1e+09 initial min error.
+// RVAs: retail_167=0x00B163B0, steam_167=0x00B14F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder_EncodeSubblock32 = 47218u;
+
+// [function] XasEncoder32_Encode | int XasEncoder32_Encode(int param_1,int param_2,int param_3,int *param_4,uint32_t param_5,uint32_t *param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Buffers float samples into 32-sample (0x20) frames per channel (ECX+0x1c), calls s3al_fn_47218, and outputs channels * 0x13 bytes.
+// RVAs: retail_167=0x00B16700, steam_167=0x00B152B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder32_Encode = 47219u;
+
+// [function] XasEncoder32_Flush | int XasEncoder32_Flush(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Repeats the last frame to pad remaining buffered samples (1..0x1f) to 32 (0x20) and encodes via s3al_fn_47218.
+// RVAs: retail_167=0x00B16840, steam_167=0x00B153F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder32_Flush = 47220u;
+
+// [function] XasEncoder_Interleave4Subblocks | void XasEncoder_Interleave4Subblocks(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Interleaves 4 19-byte (0x13) XAS subblocks into one 76-byte (0x4C) XAS block (four 4-byte headers at +0x00 followed by 15 four-byte payload rows at +0x10).
+// RVAs: retail_167=0x00B168F0, steam_167=0x00B154A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder_Interleave4Subblocks = 47221u;
+
+// [function] XasEncoder_EncodeBlock128 | void XasEncoder_EncodeBlock128(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes 128-sample float blocks (4 subblocks x 32) per channel into 76-byte (0x4C) interleaved XAS blocks via abStack_22c[76] and s3al_fn_47221.
+// RVAs: retail_167=0x00B16960, steam_167=0x00B15510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder_EncodeBlock128 = 47222u;
+
+// [function] XasEncoder128_Encode | int XasEncoder128_Encode(int param_1,int param_2,int param_3,int *param_4,uint32_t param_5,uint32_t *param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Buffers float samples into 128-sample (0x80) frames per channel (ECX+0x1c), calls s3al_fn_47222, and outputs channels * 0x4c bytes.
+// RVAs: retail_167=0x00B16D10, steam_167=0x00B158C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder128_Encode = 47223u;
+
+// [function] XasEncoder128_Flush | int XasEncoder128_Flush(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Repeats the last frame to pad remaining buffered samples (1..0x7f) to 128 (0x80) and encodes via s3al_fn_47222.
+// RVAs: retail_167=0x00B16E50, steam_167=0x00B15A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XasEncoder128_Flush = 47224u;
+
+// [function] Pcm16BeEncoder_Encode | int Pcm16BeEncoder_Encode(uint32_t param_1,uint8_t *param_2,int param_3,int *param_4,uint32_t param_5,uint32_t *param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Truncates channels * param_3 float samples (ECX+0x1c channels) via Compiler_TruncateX87ToLowInt32 and writes big-endian 16-bit PCM bytes (*param_4 = iVar2 * 2).
+// RVAs: retail_167=0x00B16FE0, steam_167=0x00B15BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Pcm16BeEncoder_Encode = 47229u;
+
+// [function] EaAudio_MemClear | uint64_t EaAudio_MemClear(uint64_t *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Aligns destination pointer to 8 bytes then zeroes memory in 32-byte and 8-byte chunks.
+// RVAs: retail_167=0x00B17050, steam_167=0x00B15C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EaAudio_MemClear = 47230u;
+
+// [function] AudioMixer_LowpassFilter_OnePoleIir | void AudioMixer_LowpassFilter_OnePoleIir(float *param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Processes a float buffer with a one-pole IIR filter y[n] = b0 * x[n] + a1 * y[n-1] storing feedback state in param_1[0] (called by AudioMixer_LowpassFilter_Process).
+// RVAs: retail_167=0x00B17160, steam_167=0x00B15D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_LowpassFilter_OnePoleIir = 47231u;
+
+// [function] AudioMixer_ResampleFloatLinear | uint64_t AudioMixer_ResampleFloatLinear(uint32_t param_1,int param_2,float *param_3,int *param_4,uint32_t *param_5,int param_6,uint32_t param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Preceding AudioMixer_MixFloatAddScaled_Scalar (0x00B17720) and called by 0x00B0D170; advances 32.32 fixed-point phase (posInt, posFrac) by (stepInt, stepFrac) and outputs linearly interpolated float samples using _DAT_011ab118.
+// RVAs: retail_167=0x00B17440, steam_167=0x00B16010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_ResampleFloatLinear = 47233u;
 
 // [function] AudioMixer_MixFloatAddScaled_Scalar | void AudioMixer_MixFloatAddScaled_Scalar(uint32_t param_1,float param_2,int param_3,int param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Mixer DSP callback registered in Mixer_Init (_DAT_0120bde0) performing 4-way unrolled scalar dst[i] += src[i] * gain accumulation.
@@ -86163,10 +87498,55 @@ inline constexpr uint32_t AudioMixer_MixFloatAddScaled_Aligned = 47236u;
 // RVAs: retail_167=0x00B17840, steam_167=0x00B16410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioMixer_ConvertInt16ToFloat = 47237u;
 
+// [function] AudioMixer_HasCpuid | uint32_t AudioMixer_HasCpuid(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: After AudioMixer_ConvertInt16ToFloat (0x00B17840) and called by 0x00B0EC20; flips EFLAGS ID bit 0x200000 to test CPUID instruction availability.
+// RVAs: retail_167=0x00B178C0, steam_167=0x00B16490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_HasCpuid = 47238u;
+
+// [function] AudioMixer_Cpuid | uint64_t AudioMixer_Cpuid(uint32_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after 0x00B178C0 and called by 0x00B0EC20; invokes cpuid intrinsics for leaves 0 through 9 and stores results into param_1.
+// RVAs: retail_167=0x00B178DD, steam_167=0x00B164AD, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioMixer_Cpuid = 47239u;
+
 // [function] RWMovieEventLogger_Dump | void RWMovieEventLogger_Dump(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Dumps the RWMovie event logger to 'RWMovieEventsLog.txt' with banner 'EVENT LOGGER DUMP ----------------------------------' and capacity warning '**Entries log capacity reached. Increase number of entries**'.
 // RVAs: retail_167=0x00B17A40, steam_167=0x00B16610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RWMovieEventLogger_Dump = 47245u;
+
+// [function] VideoFrame_CalcPlaneSizes | void VideoFrame_CalcPlaneSizes(int param_1,int param_2,int param_3,int param_4,uint32_t *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes packed or planar byte sizes across three planes for YUV 4:2:0 (w*h + two w*h/4 or 1.5*w*h), RGB24 (3*w*h), and RGB32 (4*w*h) video frames.
+// RVAs: retail_167=0x00B183B0, steam_167=0x00B16F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VideoFrame_CalcPlaneSizes = 47247u;
+
+// [function] RWFS_ReadExactSync | uint32_t RWFS_ReadExactSync(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Submits a synchronous file read via RWFS_ReadRequest_Init and s3al_fn_3189, returning 1 when the bytes read equal param_4.
+// RVAs: retail_167=0x00B18440, steam_167=0x00B17010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RWFS_ReadExactSync = 47248u;
+
+// [function] MoviePlayer_Pause | void MoviePlayer_Pause(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Transitions state at ECX+0x22c from 1 to 2, calls vslot +0x28 on ECX+0x170 under DualModeLock_AcquireUntilTick, and calls s3al_fn_3297 (called by ObjectVideoManager_UpdatePlaybackRows).
+// RVAs: retail_167=0x00B18BE0, steam_167=0x00B177B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MoviePlayer_Pause = 47257u;
+
+// [function] SList_GetAt | int * SList_GetAt(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Returns the node at index param_1 in a singly-linked list (+0x4 head, +0x8 tail, +0xc count), walking via virtual next (+0xc) with a tail fast-path.
+// RVAs: retail_167=0x00B18F90, steam_167=0x00B17B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_GetAt = 47269u;
+
+// [function] SList_Find | int * SList_Find(char *param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Searches a singly-linked list from head (+0x4) via virtual next (+0xc), matching each node's virtual key against param_1 using optional comparator param_2.
+// RVAs: retail_167=0x00B18FD0, steam_167=0x00B17BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_Find = 47270u;
+
+// [function] SList_GetPrevious | int * SList_GetPrevious(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Walks a singly-linked list from head (+0x4) via virtual next (+0xc) to find the predecessor node of param_1 (nearby SList_Append).
+// RVAs: retail_167=0x00B19050, steam_167=0x00B17C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_GetPrevious = 47271u;
+
+// [function] SList_Contains | char SList_Contains(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Walks the list from head *(in_ECX+0x4) (count at +0xc) via virtual slot +0xc to check whether node param_1 is contained; adjacent to SList_Append and SList_InsertAfter.
+// RVAs: retail_167=0x00B190A0, steam_167=0x00B17C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_Contains = 47272u;
 
 // [function] SList_Append | uint32_t SList_Append(int *param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by 'SNode' allocations and tail-linking into head (+4) and tail (+0xc) fields within the SList method cluster preceding SList::Sort.
@@ -86188,6 +87568,21 @@ inline constexpr uint32_t SList_InsertAt = 47277u;
 // RVAs: retail_167=0x00B196D0, steam_167=0x00B182A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SList_InsertBefore = 47278u;
 
+// [function] SList_Remove | uint32_t SList_Remove(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: After SList_InsertBefore (0x00B196D0); finds predecessor via s3al_fn_47271, unlinks param_1 updating head (+4) and tail (+8), invokes node destructor vcall, and decrements count (+0xc).
+// RVAs: retail_167=0x00B19850, steam_167=0x00B18420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_Remove = 47279u;
+
+// [function] SList_Clear | void SList_Clear(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Walks all nodes in the SList from head (+0x4), optionally invokes callback param_1 on each item, frees nodes via allocator (+0x10 vtable +0xc), and resets head/tail/count.
+// RVAs: retail_167=0x00B199C0, steam_167=0x00B18590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_Clear = 47281u;
+
+// [function] SList_Reverse | uint32_t SList_Reverse(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between SList_InsertBefore (0x00B196D0) and SList_Sort (0x00B19AC0); reverses singly-linked node pointers via vtable +0xc/+0x10 and swaps head (+4) and tail (+8).
+// RVAs: retail_167=0x00B19A20, steam_167=0x00B185F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SList_Reverse = 47282u;
+
 // [function] SList_Sort | int SList_Sort(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by allocator tag 'SList::Sort temp'; copies SNode pointers into a temp array, sorts via comparator callback, and relinks the list.
 // RVAs: retail_167=0x00B19AC0, steam_167=0x00B18690, ea_169=unmapped, origin_169=unmapped
@@ -86203,6 +87598,16 @@ inline constexpr uint32_t SList_Permute = 47285u;
 // RVAs: retail_167=0x00B1A970, steam_167=0x00B19560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MovieDecoder_AcquireVideoFrameCallback = 47303u;
 
+// [function] MoviePlayer_Resume | void MoviePlayer_Resume(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Transitions state at ECX+0x22c from 2 to 1, calls vslot +0x2c on ECX+0x170 under DualModeLock_AcquireUntilTick, and refreshes timestamp via rdtsc() or s3al_fn_3294 (called by ObjectVideoManager_UpdatePlaybackRows).
+// RVAs: retail_167=0x00B1C870, steam_167=0x00B1B460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MoviePlayer_Resume = 47311u;
+
+// [function] MoviePlayer_Stop | uint32_t MoviePlayer_Stop(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sets state at ECX+0x22c to 3, posts semaphore when EAThread_GetStatus() returns 1, and drains queue at *(ECX+0x200)+8 under DualModeLock_AcquireUntilTick (called by ObjectVideoManager_HandleSoundStopped).
+// RVAs: retail_167=0x00B1C900, steam_167=0x00B1B4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MoviePlayer_Stop = 47312u;
+
 // [function] MoviePlayer2_Construct | void MoviePlayer2_Construct(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs rw::movie::MoviePlayer2 (called by 0x005D78E0 after allocating 0x2b0 bytes tagged 'MoviePlayer2'), initializing fields and registering 'MovieTimer object', 'VideoRenderableManager object', 'mVideoDecodeThreadMem', 'MoviePlayer2 P
 // RVAs: retail_167=0x00B1D350, steam_167=0x00B1BF40, ea_169=unmapped, origin_169=unmapped
@@ -86213,10 +87618,35 @@ inline constexpr uint32_t MoviePlayer2_Construct = 47317u;
 // RVAs: retail_167=0x00B1DC10, steam_167=0x00B1C800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MovieDecoder_VideoDecodeThreadFcn = 47319u;
 
+// [function] AviParser_ReadBitmapInfoHeader | uint32_t AviParser_ReadBitmapInfoHeader(int *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies a 40-byte (0x28, 10 DWORD) BITMAPINFOHEADER from a buffer pointer and remaining-size pair.
+// RVAs: retail_167=0x00B1EAB0, steam_167=0x00B1D6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AviParser_ReadBitmapInfoHeader = 47332u;
+
+// [function] AviParser_ReadWaveFormatEx | uint32_t AviParser_ReadWaveFormatEx(int *param_1,uint32_t *param_2,uint32_t param_3,uint32_t *param_4,uint32_t param_5,uint32_t param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a 16-byte base wave format header, optional cbSize at offset +0x10 when param_3 > 0x11, and up to param_6 trailing extra bytes.
+// RVAs: retail_167=0x00B1EAE0, steam_167=0x00B1D6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AviParser_ReadWaveFormatEx = 47333u;
+
 // [function] HeightMap_GetSamplePayload | void * HeightMap_GetSamplePayload(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001422A0, steam_167=0x00B1D820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HeightMap_GetSamplePayload = 47336u;
+
+// [function] Avi_CheckRiffSignature | bool Avi_CheckRiffSignature(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Returns param_1 != 0x46464952 ('RIFF'), yielding false/0 on signature match for the format probe at 0x00B18740.
+// RVAs: retail_167=0x00B1EC50, steam_167=0x00B1D850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Avi_CheckRiffSignature = 47338u;
+
+// [function] MovieEncoder_Avi_WriteBuffered | void MovieEncoder_Avi_WriteBuffered(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies param_2 bytes into the AVI write buffer (+0x8, capacity +0xc, cursor +0x10) via j_memcpy and flushes via s3al_fn_47334 when full.
+// RVAs: retail_167=0x00B1ECF0, steam_167=0x00B1D8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MovieEncoder_Avi_WriteBuffered = 47340u;
+
+// [function] MovieEncoder_Avi_WriteRepeatedByte | void MovieEncoder_Avi_WriteRepeatedByte(uint8_t param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Buffered writer loop filling param_2 bytes with param_1 via j_memset and flushing via s3al_fn_47334; called by MovieEncoder_Avi_WriteHeader.
+// RVAs: retail_167=0x00B1ED40, steam_167=0x00B1D930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MovieEncoder_Avi_WriteRepeatedByte = 47341u;
 
 // [function] MovieEncoder_Avi_WriteHeader | int MovieEncoder_Avi_WriteHeader(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Called from MovieEncoder_Avi_Start to configure audio format tags (raw PCM=1, IMA ADPCM=0x11) and write the RIFF/AVI header chunks.
@@ -86248,6 +87678,16 @@ inline constexpr uint32_t MovieEncoder_Avi_Shutdown = 47349u;
 // RVAs: retail_167=0x00B20520, steam_167=0x00B1F110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MovieEncoder_Avi_Start = 47350u;
 
+// [function] MovieEncoder_Avi_WriteAudioChunk | void MovieEncoder_Avi_WriteAudioChunk(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Writes an AVI stream audio chunk with FourCC 0x3130 ('01wb'), size header, padded payload, sample count update, and calls MovieEncoder_Avi_AddIndexEntry.
+// RVAs: retail_167=0x00B20780, steam_167=0x00B1F370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MovieEncoder_Avi_WriteAudioChunk = 47352u;
+
+// [function] MovieEncoder_Avi_WriteVideoChunk | void MovieEncoder_Avi_WriteVideoChunk(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Writes an AVI stream video chunk with FourCC 0x3030 ('00dc'), size header, padded payload, byte/frame counter updates, and calls MovieEncoder_Avi_AddIndexEntry.
+// RVAs: retail_167=0x00B20870, steam_167=0x00B1F460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MovieEncoder_Avi_WriteVideoChunk = 47353u;
+
 // [function] MovieEncoder_Avi_AllocateCompressionBuffer | void MovieEncoder_Avi_AllocateCompressionBuffer(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by 'AVI Compression Buffer' tag and free/allocate error strings; frees old buffer (+0x1c) and allocates new compression buffer in MovieEncoder_Avi_Init.
 // RVAs: retail_167=0x00B20950, steam_167=0x00B1F540, ea_169=unmapped, origin_169=unmapped
@@ -86257,6 +87697,21 @@ inline constexpr uint32_t MovieEncoder_Avi_AllocateCompressionBuffer = 47354u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_MovieEncoder_Avi slot 1: stores allocator param_1 at +0x04, computes timing interval 60000000/+0x3c, and allocates/initializes a Stopwatch object at +0x6c.
 // RVAs: retail_167=0x00B209D0, steam_167=0x00B1F5C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MovieEncoder_Avi_Init = 47355u;
+
+// [function] MovieDemux_Mvhd_ProbeHeader | uint32_t MovieDemux_Mvhd_ProbeHeader(int *param_1,int *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Probes offset 0 (*param_2 == 0) for the little-endian 'MVhd' FourCC magic (0x6468564d) used by EA movie containers.
+// RVAs: retail_167=0x00B20AE0, steam_167=0x00B1F6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MovieDemux_Mvhd_ProbeHeader = 47359u;
+
+// [function] Yuv420Frame_Allocate | void Yuv420Frame_Allocate(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates (width * height * 3) >> 1 bytes via ECX[9] and initializes Y, U, and V plane pointers with half-resolution chroma strides.
+// RVAs: retail_167=0x00B21480, steam_167=0x00B20090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Yuv420Frame_Allocate = 47375u;
+
+// [function] ColorConvert_BgrToYuv420 | void ColorConvert_BgrToYuv420(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,int param_8)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts a bottom-up packed RGB/BGR image ((height - 1) * stride, R channel at +2) into planar YUV 4:2:0 planes (param_4, param_5, param_6).
+// RVAs: retail_167=0x00B214F0, steam_167=0x00B20100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ColorConvert_BgrToYuv420 = 47376u;
 
 // [function] VideoEncoder_Vp6_PopulateConfig | void VideoEncoder_Vp6_PopulateConfig(int *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Calls Vp6_InitDefaultConfig(param_1) and populates the VP6 encoder configuration struct fields from this inside VideoEncoder_Vp6_Init.
@@ -86277,6 +87732,31 @@ inline constexpr uint32_t VideoEncoder_Vp6_Init = 47388u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] AudioEncoder_Pcm: checks sampling parameters
 // RVAs: retail_167=0x00B22060, steam_167=0x00B20C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioEncoder_Pcm_EncodeSamples = 47405u;
+
+// [function] ImaAdpcm_EncodeSample | void ImaAdpcm_EncodeSample(short param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a 16-bit PCM sample into a 4-bit IMA ADPCM nibble using step-index delta table 0x0112dd74, step-size table 0x0112dd98 clamped to 0..0x58, and predictor clamped to -0x8000..0x7fff.
+// RVAs: retail_167=0x00B222C0, steam_167=0x00B20EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImaAdpcm_EncodeSample = 47410u;
+
+// [function] ImaAdpcm_DecodeSample | uint16_t ImaAdpcm_DecodeSample(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a 4-bit IMA ADPCM nibble using step-index delta table 0x0112dd74, step-size table 0x0112dd98 clamped to 0..0x58, and predictor clamped to -0x8000..0x7fff.
+// RVAs: retail_167=0x00B223B0, steam_167=0x00B20FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImaAdpcm_DecodeSample = 47411u;
+
+// [function] ImaAdpcm_EncodeSamplesHighFirst | uint8_t * ImaAdpcm_EncodeSamplesHighFirst(uint16_t *param_1,int param_2,int param_3,uint8_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes pairs of 16-bit PCM samples via s3al_fn_47410 packing the first nibble in the high 4 bits (cVar1 << 4 | bVar2).
+// RVAs: retail_167=0x00B22440, steam_167=0x00B21060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImaAdpcm_EncodeSamplesHighFirst = 47412u;
+
+// [function] ImaAdpcm_EncodeSamplesLowFirst | uint8_t * ImaAdpcm_EncodeSamplesLowFirst(uint16_t *param_1,int param_2,int param_3,uint8_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes pairs of 16-bit PCM samples via s3al_fn_47410 packing the first nibble in the low 4 bits (bVar1 | cVar2 << 4).
+// RVAs: retail_167=0x00B224C0, steam_167=0x00B210E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImaAdpcm_EncodeSamplesLowFirst = 47413u;
+
+// [function] AudioDecoder_ImaAdpcm_DecodeNibbles | uint8_t * AudioDecoder_ImaAdpcm_DecodeNibbles(uint16_t *param_1,int param_2,int param_3,uint8_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes packed 4-bit IMA ADPCM nibbles (low then high) via s3al_fn_47411 into strided 16-bit PCM samples (nearby AudioDecoder_ImaAdpcm_Release).
+// RVAs: retail_167=0x00B225C0, steam_167=0x00B211E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDecoder_ImaAdpcm_DecodeNibbles = 47415u;
 
 // [function] AudioDecoder_ImaAdpcm_Release | void AudioDecoder_ImaAdpcm_Release(void)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: Shared release method on vt_AudioDecoder_FlvImaAdpcm[s2,s7] and vt_AudioDecoder_MsImaAdpcm[s2] releasing +0x48 via s3al_fn_3269 and freeing buffers +0x5c/+0x54 via the allocator at +4 vtbl+0xc.
@@ -86328,6 +87808,26 @@ inline constexpr uint32_t FlvImaAdpcm_InitState = 47434u;
 // RVAs: retail_167=0x00B22940, steam_167=0x00B21570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FlvImaAdpcm_ResetState = 47435u;
 
+// [function] FlvImaAdpcm_EncodeHeader | void FlvImaAdpcm_EncodeHeader(uint16_t *param_1,uint8_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between FlvImaAdpcm_ResetState (0x00B22940) and MsImaAdpcm_InitState (0x00B22C30); initializes step index 0 and step 7 and packs the 3-byte-per-channel FLV ADPCM block header with 0x80 flag.
+// RVAs: retail_167=0x00B22990, steam_167=0x00B215C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FlvImaAdpcm_EncodeHeader = 47436u;
+
+// [function] FlvImaAdpcm_ReadBlockHeader | uint16_t * FlvImaAdpcm_ReadBlockHeader(uint8_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a mono (3-byte) or stereo (5-byte) FLV IMA ADPCM block header into predictor/stepIndex/stepSize state using lookup table 0x0112dd98 and returns the header end pointer.
+// RVAs: retail_167=0x00B22A20, steam_167=0x00B21650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FlvImaAdpcm_ReadBlockHeader = 47437u;
+
+// [function] FlvImaAdpcm_EncodeBlock | uint8_t * FlvImaAdpcm_EncodeBlock(uint16_t *param_1,uint8_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a mono or stereo FLV IMA ADPCM block by writing the block header via s3al_fn_47436 and packing the remaining samples.
+// RVAs: retail_167=0x00B22AA0, steam_167=0x00B216D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FlvImaAdpcm_EncodeBlock = 47438u;
+
+// [function] FlvImaAdpcm_DecodeBlock | char * FlvImaAdpcm_DecodeBlock(char *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between FlvImaAdpcm_ResetState (0x00B22940) and MsImaAdpcm_InitState (0x00B22C30); parses header via s3al_fn_47437 and decodes mono samples via s3al_fn_47414 or stereo bit-shifted nibbles via s3al_fn_47411.
+// RVAs: retail_167=0x00B22B60, steam_167=0x00B21790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FlvImaAdpcm_DecodeBlock = 47439u;
+
 // [function] MsImaAdpcm_InitState | void MsImaAdpcm_InitState(uint32_t param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Initializes MS IMA ADPCM encoder state (predictors 0, step index 0, step size 7, channel count param_1) for sole caller MsImaAdcPCM_Alloc.
 // RVAs: retail_167=0x00B22C30, steam_167=0x00B21860, ea_169=unmapped, origin_169=unmapped
@@ -86337,6 +87837,26 @@ inline constexpr uint32_t MsImaAdpcm_InitState = 47440u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Resets MS IMA ADPCM encoder state (initial step index 0, step size 7, mono/stereo predictor seeded from PCM samples) for sole caller AudioEncoder_MsImaAdpcm_Encode.
 // RVAs: retail_167=0x00B22C60, steam_167=0x00B21890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MsImaAdpcm_ResetState = 47441u;
+
+// [function] MsImaAdpcm_EncodeHeader | short * MsImaAdpcm_EncodeHeader(short *param_1,short *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after MsImaAdpcm_ResetState (0x00B22C60); writes 4-byte-per-channel MS IMA ADPCM block header (int16 sample, uint8 step index, uint8 zero) and updates predictor state.
+// RVAs: retail_167=0x00B22CB0, steam_167=0x00B218E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MsImaAdpcm_EncodeHeader = 47442u;
+
+// [function] MsImaAdpcm_ReadBlockHeader | short * MsImaAdpcm_ReadBlockHeader(short *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a mono (4-byte) or stereo (8-byte) MS IMA ADPCM block header of 16-bit predictor and 8-bit step index using lookup table 0x0112dd98 and returns the advanced pointer.
+// RVAs: retail_167=0x00B22D00, steam_167=0x00B21930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MsImaAdpcm_ReadBlockHeader = 47443u;
+
+// [function] MsImaAdpcm_EncodeBlock | uint32_t MsImaAdpcm_EncodeBlock(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a mono (0x3f8 samples) or stereo (0x7f interleaved 8-sample groups) MS IMA ADPCM block after writing the header via s3al_fn_47442.
+// RVAs: retail_167=0x00B22D50, steam_167=0x00B21980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MsImaAdpcm_EncodeBlock = 47444u;
+
+// [function] MsImaAdpcm_DecodeBlock | void MsImaAdpcm_DecodeBlock(short *param_1,short *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: After MsImaAdpcm_ResetState (0x00B22C60); decodes mono (0x3f8 samples using step table 0x0112dd98) and stereo (0x7f groups of 8 samples via s3al_fn_47415) MS IMA ADPCM blocks.
+// RVAs: retail_167=0x00B22DE0, steam_167=0x00B21A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MsImaAdpcm_DecodeBlock = 47445u;
 
 // [function] AudioDecoder_FlvImaAdpcm_DeletingDtor | void AudioDecoder_FlvImaAdpcm_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for AudioDecoder_FlvImaAdpcm (vtable 0x0112defc), tearing down via DualModeLock_Destruct and resetting to base vtable 0x0113971c.
@@ -86383,6 +87903,26 @@ inline constexpr uint32_t AudioEncoder_MsImaAdpcm_Construct = 47456u;
 // RVAs: retail_167=0x00B23420, steam_167=0x00B22050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioEncoder_MsImaAdpcm_Init = 47457u;
 
+// [function] AudioEncoder_FlvImaAdpcm_EncodeBuffered | int AudioEncoder_FlvImaAdpcm_EncodeBuffered(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by AudioEncoder_FlvImaAdpcm_Encode to combine buffered partial samples at +0x24 with input samples and encode full blocks via s3al_fn_47438.
+// RVAs: retail_167=0x00B234C0, steam_167=0x00B220F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_FlvImaAdpcm_EncodeBuffered = 47458u;
+
+// [function] AudioEncoder_FlvImaAdpcm_Flush | int AudioEncoder_FlvImaAdpcm_Flush(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zero-pads any remaining buffered PCM samples at +0x24/+0x20, encodes the final block via s3al_fn_47438, and returns the encoded FLV IMA ADPCM block byte size.
+// RVAs: retail_167=0x00B235F0, steam_167=0x00B22220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_FlvImaAdpcm_Flush = 47459u;
+
+// [function] AudioEncoder_MsImaAdpcm_EncodeBlocks | int AudioEncoder_MsImaAdpcm_EncodeBlocks(int param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioEncoder_MsImaAdpcm_Init (0x00B23420) and AudioEncoder_FlvImaAdpcm_Construct (0x00B23810), called by AudioEncoder_MsImaAdpcm_Encode; buffers partial input in this+0x20 and encodes full 0x3f9-sample blocks (0x200 bytes/channel) v
+// RVAs: retail_167=0x00B23660, steam_167=0x00B22290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_MsImaAdpcm_EncodeBlocks = 47460u;
+
+// [function] AudioEncoder_MsImaAdpcm_Flush | int AudioEncoder_MsImaAdpcm_Flush(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Immediately after 0x00B23660 before AudioEncoder_FlvImaAdpcm_Construct (0x00B23810); zero-pads remaining samples in this+0x20 to 0x3f9 per channel, encodes via s3al_fn_47444, and returns channels << 9.
+// RVAs: retail_167=0x00B23760, steam_167=0x00B22390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_MsImaAdpcm_Flush = 47461u;
+
 // [function] AudioEncoder_FlvImaAdpcm_Construct | void AudioEncoder_FlvImaAdpcm_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs AudioEncoder_FlvImaAdpcm (called from VideoConverter_CreateEncoders) by installing vtable 0x0112e0c8 and zeroing codec/buffer fields.
 // RVAs: retail_167=0x00B23810, steam_167=0x00B22440, ea_169=unmapped, origin_169=unmapped
@@ -86398,10 +87938,80 @@ inline constexpr uint32_t AudioEncoder_FlvImaAdpcm_Encode = 47465u;
 // RVAs: retail_167=0x00B23940, steam_167=0x00B22570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioEncoder_MsImaAdpcm_Encode = 47467u;
 
+// [function] Flv_ReadUInt24BE | uint32_t Flv_ReadUInt24BE(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a 3-byte big-endian unsigned integer from the FLV stream and advances pointer and remaining count (called by Flv_ParseOnMetaData).
+// RVAs: retail_167=0x00B23A60, steam_167=0x00B22690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_ReadUInt24BE = 47470u;
+
+// [function] Flv_ReadUInt32BE | uint32_t Flv_ReadUInt32BE(int *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a 4-byte big-endian unsigned integer with byte-swap from the FLV stream and advances pointer and remaining count (called by Flv_ParseOnMetaData).
+// RVAs: retail_167=0x00B23AA0, steam_167=0x00B226D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_ReadUInt32BE = 47471u;
+
+// [function] Flv_ReadBe64 | uint32_t Flv_ReadBe64(int *param_1,uint32_t *param_2,uint64_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads 8 bytes with bounds check and byte-swaps via Endian_ByteSwap64 for FLV AMF0 callers (0x00B23BD0, 0x00B23CD0).
+// RVAs: retail_167=0x00B23AF0, steam_167=0x00B22720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_ReadBe64 = 47472u;
+
+// [function] Flv_AmfReadString | uint32_t Flv_AmfReadString(int *param_1,uint32_t *param_2,uint8_t *param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads a 2-byte big-endian length-prefixed, null-terminated string from an FLV buffer; called by Flv_ParseOnMetaData.
+// RVAs: retail_167=0x00B23B40, steam_167=0x00B22770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_AmfReadString = 47473u;
+
+// [function] Flv_AmfReadNumber | uint8_t Flv_AmfReadNumber(int *param_1,int *param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads an AMF0 Number tag (0x00) followed by an 8-byte big-endian double via 0x00B23AF0, rolling back on mismatch; called by Flv_ParseOnMetaData.
+// RVAs: retail_167=0x00B23BD0, steam_167=0x00B22800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_AmfReadNumber = 47474u;
+
+// [function] Flv_AmfReadBoolean | uint32_t Flv_AmfReadBoolean(int *param_1,int *param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads an AMF0 Boolean tag (0x01) followed by a 1-byte boolean flag, rolling back on mismatch; called by Flv_ParseOnMetaData.
+// RVAs: retail_167=0x00B23C20, steam_167=0x00B22850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_AmfReadBoolean = 47475u;
+
+// [function] Flv_Amf0_ReadString | uint32_t Flv_Amf0_ReadString(int *param_1,int *param_2,uint32_t param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Matches the AMF0 string type marker 0x02, reads the string via s3al_fn_47473, and rewinds stream state on failure (called by Flv_ParseOnMetaData).
+// RVAs: retail_167=0x00B23C80, steam_167=0x00B228B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_Amf0_ReadString = 47476u;
+
+// [function] Flv_Amf0_SkipValue | uint32_t Flv_Amf0_SkipValue(int *param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches on an AMF0 type tag byte (0=Number, 1=Boolean, etc.) and skips its value into scratch storage (called by Flv_ParseOnMetaData).
+// RVAs: retail_167=0x00B23CD0, steam_167=0x00B22900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_Amf0_SkipValue = 47477u;
+
+// [function] Flv_ReadHeader | uint32_t Flv_ReadHeader(uint32_t *param_1,uint32_t *param_2,uint8_t *param_3,uint8_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses the 9-byte FLV file header: signature/version UI32BE (_DAT_011ad330), audio/video flags (bit 2 and bit 0), and DataOffset UI32BE.
+// RVAs: retail_167=0x00B23E70, steam_167=0x00B22AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_ReadHeader = 47478u;
+
+// [function] Flv_ReadTagHeader | uint32_t Flv_ReadTagHeader(int *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses the 11-byte (0xb) FLV tag header: skips 4-byte PreviousTagSize, then reads TagType, 24-bit BE DataSize, 24-bit BE Timestamp, and TimestampExtended.
+// RVAs: retail_167=0x00B23EF0, steam_167=0x00B22B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_ReadTagHeader = 47479u;
+
 // [function] Flv_ParseOnMetaData | uint32_t Flv_ParseOnMetaData(uint32_t *param_1,uint32_t *param_2,int param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Parses an FLV AMF0 script tag matching 'onMetaData' and extracts metadata fields such as 'duration', 'lasttimestamp', 'lastkeyframetimestamp', 'width', and 'height'.
 // RVAs: retail_167=0x00B23FC0, steam_167=0x00B22BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Flv_ParseOnMetaData = 47480u;
+
+// [function] Flv_IsNotFlv1Magic | bool Flv_IsNotFlv1Magic(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Checks whether param_1 does not equal the little-endian 'FLV\x01' header magic (0x01564c46).
+// RVAs: retail_167=0x00B24300, steam_167=0x00B22F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_IsNotFlv1Magic = 47481u;
+
+// [function] Flv_ProbeHeader | uint32_t Flv_ProbeHeader(uint32_t *param_1,int *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Probes offset 0 (*param_2 == 0) for the byte-swapped FLV header signature/version matching _DAT_011ad330.
+// RVAs: retail_167=0x00B24310, steam_167=0x00B22F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Flv_ProbeHeader = 47482u;
+
+// [function] Snd_MpegDecoder_RefillBitCache | void Snd_MpegDecoder_RefillBitCache(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Refills the MSB-first 32-bit bit cache (+0x30, bit count +0x34, byte ptr +0x24) to at least 24 (0x18) bits; neighbor to Snd_MpegDecoder_ParseFrameHeader.
+// RVAs: retail_167=0x00B24B30, steam_167=0x00B237D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_MpegDecoder_RefillBitCache = 47490u;
+
+// [function] Cpu_HasMMX | uint32_t Cpu_HasMMX(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Executes cpuid leaf 1 inside an SEH frame and tests EDX bit 23 (0x800000) for MMX support.
+// RVAs: retail_167=0x00B04120, steam_167=0x00B23BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Cpu_HasMMX = 47494u;
 
 // [function] PolySynth_AllocHistory | void PolySynth_AllocHistory(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by allocator tags 'PolySynthHistoryF' (0x900*voices) and 'PolySynthHistoryS' (0x480*voices); allocates and zeroes history buffer at +0x50.
@@ -86412,6 +88022,26 @@ inline constexpr uint32_t PolySynth_AllocHistory = 47499u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: Shared by vt_Snd_CEALayer3DecF[s11/23] and vt_Snd_CEAXABLKDecf[s6/18]; validates MPEG sync mask 0xffe00000 and unpacks version, layer, bitrate index, padding, channel mode, and header flags.
 // RVAs: retail_167=0x00B24C40, steam_167=0x00B23CF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Snd_MpegDecoder_ParseFrameHeader = 47500u;
+
+// [function] Snd_CEAXABLKDecf_DecodeScaleFactors | void Snd_CEAXABLKDecf_DecodeScaleFactors(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes MPEG-2/2.5 Layer III scalefac_compress bit lengths ((s>>4)/5, (s>>4)%5, (s>>2)&3, s&3 for s < 400) in Snd_CEAXABLKDecf side-info at this+0x5c.
+// RVAs: retail_167=0x00B257C0, steam_167=0x00B248C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEAXABLKDecf_DecodeScaleFactors = 47505u;
+
+// [function] MpegLayer3_ScaleFloatBuffer | void MpegLayer3_ScaleFloatBuffer(float param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Multiplies an array of floats in place by param_1 with a 16-byte alignment prologue and 16-float unrolled loop.
+// RVAs: retail_167=0x00B07F30, steam_167=0x00B27A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_ScaleFloatBuffer = 47510u;
+
+// [function] MpegLayer3_DecodeMidSideStereo | void MpegLayer3_DecodeMidSideStereo(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Transforms two 576-float (0x240) MPEG Layer III granule channel buffers in place via (L+R)*0.70710677f and (L-R)*0.70710677f (1/sqrt(2)), the ISO 11172-3 MS stereo butterfly.
+// RVAs: retail_167=0x00B08260, steam_167=0x00B27D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MpegLayer3_DecodeMidSideStereo = 47512u;
+
+// [function] Snd_CEAXABLKDecf_Antialias | float * Snd_CEAXABLKDecf_Antialias(int param_1,int param_2,float *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies the MP3 Layer III antialiasing butterfly with cs[0]=0.8574929 and ca[0]=-0.51449573 across 31*18 (0x22e) or mixed-block (0x12) floats in Snd_CEAXABLKDecf.
+// RVAs: retail_167=0x00B2A1E0, steam_167=0x00B294A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEAXABLKDecf_Antialias = 47515u;
 
 // [function] Snd_CEAXABLKDecf_Construct | void Snd_CEAXABLKDecf_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs Snd::CEAXABLKDecf by installing vtable 0x01139650, calling s3al_fn_6999(0, 1), and zeroing decoder buffer and state fields.
@@ -86427,6 +88057,11 @@ inline constexpr uint32_t Snd_CEALayer3DecF_Construct = 47528u;
 // Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for Snd::CEALayer3DecF (vtable 0x0113963c), calling DualModeLock_Destruct and resetting to base vtable 0x0113971c.
 // RVAs: retail_167=0x00B2AE60, steam_167=0x00B2A510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Snd_CEALayer3DecF_DeletingDtor = 47529u;
+
+// [function] Snd_CEAXABLKDecf_ConstructAndInit | uint32_t Snd_CEAXABLKDecf_ConstructAndInit(int *param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Constructs an Snd_CEAXABLKDecf instance via Snd_CEAXABLKDecf_Construct and immediately invokes its init method (vtable +0x4) with the 5-word parameter block.
+// RVAs: retail_167=0x00B2AE90, steam_167=0x00B2A540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEAXABLKDecf_ConstructAndInit = 47530u;
 
 // [function] Snd_CEAXABLKDecf_DeletingDtor | void Snd_CEAXABLKDecf_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for Snd::CEAXABLKDecf (vtable 0x01139650), calling DualModeLock_Destruct and resetting to base vtable 0x0113971c.
@@ -86463,15 +88098,685 @@ inline constexpr uint32_t Snd_CEAXABLKDecf_Init = 47542u;
 // RVAs: retail_167=0x00B2C4A0, steam_167=0x00B2BB50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PacketManager_Init = 47551u;
 
+// [function] Vp6_FreeTmpBuffers | void Vp6_FreeTmpBuffers(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees the three 32-byte-aligned 128-byte VP6 block scratch buffers at offsets +0x244, +0x248, and +0x24c via s3al_fn_47584.
+// RVAs: retail_167=0x00B2CF60, steam_167=0x00B2C610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FreeTmpBuffers = 47568u;
+
+// [function] Vp6_AllocTmpBuffers | uint32_t Vp6_AllocTmpBuffers(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates three 32-byte-aligned 128-byte (64-short) VP6 scratch buffers at +0x244, +0x24c, and +0x248, freeing on failure.
+// RVAs: retail_167=0x00B2CFC0, steam_167=0x00B2C670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_AllocTmpBuffers = 47569u;
+
+// [function] Vp6_DeletePBInstance | void Vp6_DeletePBInstance(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees a VP6 PB_INSTANCE along with its temporary buffers, quantizer (+0x138), and YUV config (+0x1ac), clearing *param_1.
+// RVAs: retail_167=0x00B2D030, steam_167=0x00B2C6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DeletePBInstance = 47570u;
+
+// [function] Vp6_CreatePBInstance | int Vp6_CreatePBInstance(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates and zero-initializes a 0x43d0-byte 16-byte-aligned VP6 PB_INSTANCE, assigns DSP table 0x120c4e8, and calls s3al_fn_47569.
+// RVAs: retail_167=0x00B2D080, steam_167=0x00B2C730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_CreatePBInstance = 47571u;
+
+// [function] Vp6_InitLibrary | void Vp6_InitLibrary(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes global VP6 library state, selecting quantizer dispatch via s3al_fn_47607 and populating DSP function table 0x120c4e8 by SIMD caps.
+// RVAs: retail_167=0x00B2D150, steam_167=0x00B2C800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_InitLibrary = 47572u;
+
+// [function] Vp6_SetAllocator | void Vp6_SetAllocator(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Stores the global VP6 memory allocator interface pointer in _DAT_0120c4c4; called by ObjectVideoManager_TryInitializeResources.
+// RVAs: retail_167=0x00B2D170, steam_167=0x00B2C820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_SetAllocator = 47573u;
+
+// [function] VP6_Alloc | void VP6_Alloc(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates memory tagged with 'VP6' via the global allocator interface at vtable +0x8, falling back to malloc when unset.
+// RVAs: retail_167=0x00B2D180, steam_167=0x00B2C830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Alloc = 47574u;
+
+// [function] Vp6_MemoryFree | void Vp6_MemoryFree(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees memory via the custom VP6 allocator _DAT_0120c4c4 vtable slot +0xc, falling back to CRT free when unset.
+// RVAs: retail_167=0x00B2D1B0, steam_167=0x00B2C860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_MemoryFree = 47575u;
+
+// [function] Vp6_StartDecoder | uint32_t Vp6_StartDecoder(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Creates and initializes a VP6 decoder instance with frame dimensions, YUV config, quantizer, and frame info; called by YUVBuffer_Alloc.
+// RVAs: retail_167=0x00B2D1D0, steam_167=0x00B2C880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_StartDecoder = 47576u;
+
+// [function] Vp6_GetYUVConfig | void Vp6_GetYUVConfig(int param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Populates an output YUV_BUFFER_CONFIG struct with Y/UV dimensions, strides, and bordered plane pointers; called by VideoDecoder_Vp6_TransferData.
+// RVAs: retail_167=0x00B2D260, steam_167=0x00B2C910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_GetYUVConfig = 47577u;
+
+// [function] Vp6_DecodeFrame | uint32_t Vp6_DecodeFrame(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a single VP6 frame by initializing bitstream/bool readers, parsing the header, decoding frame data, and rotating frame buffers.
+// RVAs: retail_167=0x00B2D320, steam_167=0x00B2C9D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeFrame = 47578u;
+
+// [function] Vp6_StopDecoder | uint32_t Vp6_StopDecoder(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Shuts down a VP6 decoder instance, freeing its quantizer, YUV config, frame info, frame buffers, and PB_INSTANCE.
+// RVAs: retail_167=0x00B2D430, steam_167=0x00B2CAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_StopDecoder = 47580u;
+
+// [function] Vp6_DuckMalloc | void Vp6_DuckMalloc(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Thin VP6 duck_malloc wrapper forwarding allocations to s3al_fn_47574.
+// RVAs: retail_167=0x00B2D480, steam_167=0x00B2CB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DuckMalloc = 47581u;
+
+// [function] Vp6_DuckMemalign | void Vp6_DuckMemalign(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates an aligned VP6 buffer via s3al_fn_47574, storing the raw base pointer 4 bytes before the aligned address.
+// RVAs: retail_167=0x00B2D490, steam_167=0x00B2CB40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DuckMemalign = 47582u;
+
+// [function] Vp6_DuckFree | void Vp6_DuckFree(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees a VP6 allocation through _DAT_0120c4c4 vtable slot +0xc or CRT free when unset.
+// RVAs: retail_167=0x00B2D4C0, steam_167=0x00B2CB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DuckFree = 47583u;
+
+// [function] Vp6_DuckFreeAligned | void Vp6_DuckFreeAligned(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees a VP6 aligned allocation by reading the raw base pointer at param_1[-1] and releasing it via _DAT_0120c4c4 or CRT free.
+// RVAs: retail_167=0x00B2D4D0, steam_167=0x00B2CB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DuckFreeAligned = 47584u;
+
+// [function] Vp6_InitYuvBufferConfig | void Vp6_InitYuvBufferConfig(int *param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes VP6 fragment counts (width/8, height/8), strides, border width, and Y/U/V buffer offsets in a YUV config struct.
+// RVAs: retail_167=0x00B2D4E0, steam_167=0x00B2CB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_InitYuvBufferConfig = 47585u;
+
+// [function] Vp6_CreateYuvConfig | uint32_t * Vp6_CreateYuvConfig(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates and zeroes a 0x20-byte VP6 YUV config struct via s3al_fn_47581 and initializes it with s3al_fn_47585.
+// RVAs: retail_167=0x00B2D580, steam_167=0x00B2CC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_CreateYuvConfig = 47586u;
+
+// [function] Vp6_DeleteYuvConfig | void Vp6_DeleteYuvConfig(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees a VP6 YUV config struct via s3al_fn_47583 and clears *param_1.
+// RVAs: retail_167=0x00B2D5C0, steam_167=0x00B2CC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DeleteYuvConfig = 47587u;
+
+// [function] Vp6_InitQuantZigZag | void Vp6_InitQuantZigZag(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Assigns default zigzag scan table 0x113a528 at +0xc and computes the 64-entry inverse scan table from 0x113a428.
+// RVAs: retail_167=0x00B2D5E0, steam_167=0x00B2CC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_InitQuantZigZag = 47588u;
+
+// [function] Vp6_BuildDequantTables | void Vp6_BuildDequantTables(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Rebuilds the 64-entry VP6 dequantization lookup tables at param_1[0x14]/param_1[0x15] using QIndex tables 0x1139828/0x1139928/0x1139e28.
+// RVAs: retail_167=0x00B2D610, steam_167=0x00B2CCC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BuildDequantTables = 47589u;
+
+// [function] Vp6_UpdateQ | void Vp6_UpdateQ(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates VP6 quantizer state when QIndex changes, invoking the SIMD/C scan callback _DAT_0120c4cc and s3al_fn_47589.
+// RVAs: retail_167=0x00B2D720, steam_167=0x00B2CDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_UpdateQ = 47590u;
+
+// [function] Vp6_BuildQuantMatrices | void Vp6_BuildQuantMatrices(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Populates 64-entry VP6 quantizer rounding and reciprocal tables from 0x1139a28..0x113a228 for the active QIndex.
+// RVAs: retail_167=0x00B2D750, steam_167=0x00B2CE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BuildQuantMatrices = 47591u;
+
+// [function] Vp6_UpdateQuantizer | void Vp6_UpdateQuantizer(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates VP6 quantizer state without SIMD dispatch by rebuilding scan order, quant matrices (s3al_fn_47591), and dequant tables (s3al_fn_47589).
+// RVAs: retail_167=0x00B2DB20, steam_167=0x00B2D1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_UpdateQuantizer = 47592u;
+
+// [function] Vp6_QuantizeBlock | void Vp6_QuantizeBlock(int param_1,short *param_2,uint16_t *param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Quantizes an 8x8 DCT coefficient block into a 0x80-byte output using QIndex rounding/reciprocal tables and plane selector 0x113a628.
+// RVAs: retail_167=0x00B2DB70, steam_167=0x00B2D220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_QuantizeBlock = 47593u;
+
+// [function] Vp6_AllocQuantTmpBuffers | uint32_t Vp6_AllocQuantTmpBuffers(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reallocates two 32-byte-aligned 0x80-byte scratch buffers at +0x50 and +0x54 on a VP6 quantizer instance.
+// RVAs: retail_167=0x00B2DD80, steam_167=0x00B2D430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_AllocQuantTmpBuffers = 47594u;
+
+// [function] Vp6_DeleteQuantizer | void Vp6_DeleteQuantizer(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees the aligned scratch buffers (+0x50, +0x54) and the VP6 quantizer struct itself, clearing *param_1.
+// RVAs: retail_167=0x00B2DE10, steam_167=0x00B2D4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DeleteQuantizer = 47595u;
+
+// [function] Vp6_CreateQuantizer | int Vp6_CreateQuantizer(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates and zeroes a 0x888-byte VP6 quantizer struct and initializes its scratch buffers via s3al_fn_47594.
+// RVAs: retail_167=0x00B2DE60, steam_167=0x00B2D510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_CreateQuantizer = 47596u;
+
+// [function] Vp6_Copy8x8ToShort | void Vp6_Copy8x8ToShort(uint8_t *param_1,uint16_t *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies an 8x8 byte block with source stride param_3 into a contiguous 64-element 16-bit buffer.
+// RVAs: retail_167=0x00B2DEB0, steam_167=0x00B2D560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Copy8x8ToShort = 47597u;
+
+// [function] Vp6_Sub8x8Block | void Vp6_Sub8x8Block(uint8_t *param_1,short *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Subtracts an 8x8 16-bit prediction block from an 8x8 byte source block with stride param_3.
+// RVAs: retail_167=0x00B2DF10, steam_167=0x00B2D5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Sub8x8Block = 47598u;
+
+// [function] Vp6_FilterBlock1DShort | void Vp6_FilterBlock1DShort(uint8_t *param_1,int param_2,int param_3,int param_4,int param_5,uint32_t param_6,int *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a 1D 2-tap bilinear filter ((a*c0 + b*c1 + 64) >> 7) producing 16-bit samples.
+// RVAs: retail_167=0x00B2E0D0, steam_167=0x00B2D780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlock1DShort = 47600u;
+
+// [function] Vp6_FilterBlock2DShort | void Vp6_FilterBlock2DShort(uint8_t *param_1,int param_2,int param_3,int *param_4,int *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a separable 2D 2-tap bilinear filter (9-row horizontal pass into temp int[88], then vertical pass) outputting 16-bit samples.
+// RVAs: retail_167=0x00B2E140, steam_167=0x00B2D7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlock2DShort = 47601u;
+
+// [function] Vp6_FilterBlockBilinearShort | void Vp6_FilterBlockBilinearShort(uint8_t *param_1,uint8_t *param_2,int param_3,int param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches 1D horizontal, 1D vertical, or 2D bilinear filtering using tap table 0x11adc40 into a 16-bit 8x8 block.
+// RVAs: retail_167=0x00B2E340, steam_167=0x00B2D9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlockBilinearShort = 47602u;
+
+// [function] Vp6_FilterBlock2DByte | void Vp6_FilterBlock2DByte(uint8_t *param_1,int param_2,int param_3,int *param_4,int *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Applies a separable 2D 2-tap bilinear filter (9-row horizontal pass into temp int[88], then vertical pass) outputting 8-bit pixels.
+// RVAs: retail_167=0x00B2E520, steam_167=0x00B2DBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlock2DByte = 47603u;
+
+// [function] Vp6_FilterBlockBilinearByte | void Vp6_FilterBlockBilinearByte(uint8_t *param_1,uint8_t *param_2,int param_3,int param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches 1D horizontal, 1D vertical, or 2D bilinear filtering using tap table 0x11adc40 into an 8-bit 8x8 block.
+// RVAs: retail_167=0x00B2E720, steam_167=0x00B2DDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlockBilinearByte = 47604u;
+
+// [function] Vp6_Cpuid | void Vp6_Cpuid(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches x86 CPUID leaf queries based on the requested info index in EAX for VP6 runtime feature detection.
+// RVAs: retail_167=0x00B2EA10, steam_167=0x00B2E0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Cpuid = 47605u;
+
+// [function] Vp6_InitQuantDispatch | void Vp6_InitQuantDispatch(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Selects the VP6 quantizer scan setup callback (_DAT_0120c4cc) between SSE2 (s3al_fn_47641), MMX (s3al_fn_47640), and C (s3al_fn_47588).
+// RVAs: retail_167=0x00B2EA40, steam_167=0x00B2E0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_InitQuantDispatch = 47607u;
+
+// [function] Vp6_FreeFrameInfo | void Vp6_FreeFrameInfo(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees dynamically allocated VP6 frame-info arrays on PB_INSTANCE (*param_1, +0x45..0x47, +0xef..0xf2, +0x56..0x57, +0xfef).
+// RVAs: retail_167=0x00B2EA90, steam_167=0x00B2E140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FreeFrameInfo = 47608u;
+
+// [function] Vp6_AllocFrameInfo | uint32_t Vp6_AllocFrameInfo(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees existing frame info and allocates aligned VP6 frame-info buffers (0x300-byte aligned block plus fragment/plane arrays).
+// RVAs: retail_167=0x00B2EB90, steam_167=0x00B2E240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_AllocFrameInfo = 47609u;
+
+// [function] Vp6_FreeFrameBuffers | void Vp6_FreeFrameBuffers(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees the three aligned VP6 reference/output frame buffers at +0x220, +0x224, and +0x228 and clears active pointers +0x22c..+0x234.
+// RVAs: retail_167=0x00B2ED20, steam_167=0x00B2E3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FreeFrameBuffers = 47610u;
+
+// [function] Vp6_AllocFrameBuffers | uint32_t Vp6_AllocFrameBuffers(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates three 32-byte-aligned VP6 frame buffers sized YStride + param_2 and binds them to +0x220/+0x22c, +0x224/+0x230, and +0x228/+0x234.
+// RVAs: retail_167=0x00B2ED90, steam_167=0x00B2E440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_AllocFrameBuffers = 47611u;
+
+// [function] Vp6_InitFrameInfo | uint32_t Vp6_InitFrameInfo(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes VP6 fragment counts, plane sizes, 0x60-pixel UMV-bordered strides, and UV plane offsets inside PB_INSTANCE.
+// RVAs: retail_167=0x00B2EE30, steam_167=0x00B2E4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_InitFrameInfo = 47612u;
+
+// [function] Vp6_ExtendFrameBorder | void Vp6_ExtendFrameBorder(int *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Extends left, right, top, and bottom UMV borders of a VP6 frame plane using j_memset based on the YUV config border size.
+// RVAs: retail_167=0x00B2F030, steam_167=0x00B2E6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ExtendFrameBorder = 47613u;
+
+// [function] Vp6_BuildScanOrderTable | void Vp6_BuildScanOrderTable(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes the 64-entry VP6 coefficient scan order (+0x294) and band max lengths (+0x2d4) from 16 scan-band levels, handling profile version > 6.
+// RVAs: retail_167=0x00B2F370, steam_167=0x00B2EA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BuildScanOrderTable = 47615u;
+
+// [function] Vp6_BuildHuffmanTables | void Vp6_BuildHuffmanTables(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Builds VP6 DC and AC Huffman lookup tables for Y and UV planes via s3al_fn_47616/47617/47659/47660.
+// RVAs: retail_167=0x00B2F6C0, steam_167=0x00B2ED70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BuildHuffmanTables = 47618u;
+
+// [function] Vp6_ReadCoeffProbs | void Vp6_ReadCoeffProbs(int param_1,char param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes VP6 DC/AC coefficient probability updates from the bool coder (+0x160) using table 0x113af20, loading defaults on keyframes.
+// RVAs: retail_167=0x00B2F9F0, steam_167=0x00B2F0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReadCoeffProbs = 47619u;
+
+// [function] Vp6_ResetLeftContexts | void Vp6_ResetLeftContexts(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Resets the four 16-byte VP6 left-edge block context entries (+0xcc..+0x104) to default sentinel values (-1 and 4).
+// RVAs: retail_167=0x00B2FCB0, steam_167=0x00B2F360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ResetLeftContexts = 47620u;
+
+// [function] Vp6_ResetAboveContexts | void Vp6_ResetAboveContexts(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Resets the VP6 above-row Y and UV block context arrays (+0x108, +0x10c) across HFragments + 8 and UVHFragments + 8 entries.
+// RVAs: retail_167=0x00B2FD40, steam_167=0x00B2F3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ResetAboveContexts = 47621u;
+
+// [function] Vp6_UpdateBlockContext | void Vp6_UpdateBlockContext(int *param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates a VP6 neighbor block context struct with ref frame (+4), DC coefficient (+10), and plane id from 0x113aa10 (+8).
+// RVAs: retail_167=0x00B2FE90, steam_167=0x00B2F540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_UpdateBlockContext = 47622u;
+
+// [function] Vp6_DecodeBlockCoeffs | uint8_t Vp6_DecodeBlockCoeffs(int param_1,short *param_2,int param_3,uint8_t *param_4,uint8_t *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes quantized DCT coefficients for a VP6 8x8 block using the bool coder (+0x180), token probabilities (+0x420a), and s3al_fn_47614.
+// RVAs: retail_167=0x00B2FED0, steam_167=0x00B2F580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeBlockCoeffs = 47623u;
+
+// [function] Vp6_LoadAndDecodeFrame | void Vp6_LoadAndDecodeFrame(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes keyframe default probability tables (0x113b5c8) when FrameType (+0x43ca) is 0 and prepares VP6 frame decoding context.
+// RVAs: retail_167=0x00B30430, steam_167=0x00B2FAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_LoadAndDecodeFrame = 47624u;
+
+// [function] Vp6_StartBoolEncoder | void Vp6_StartBoolEncoder(uint32_t *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes a VP6 boolean range encoder struct with low=0, range=0xff, count=-24, pos=0, and output buffer pointer.
+// RVAs: retail_167=0x00B306B0, steam_167=0x00B2FD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_StartBoolEncoder = 47625u;
+
+// [function] Vp6_StopBoolEncoder | void Vp6_StopBoolEncoder(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Flushes the final 4 big-endian bytes of a VP6 boolean range encoder into its output buffer.
+// RVAs: retail_167=0x00B306E0, steam_167=0x00B2FD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_StopBoolEncoder = 47626u;
+
+// [function] Vp6_EncodeBool | void Vp6_EncodeBool(uint32_t *param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a single boolean symbol with probability param_3 (0..255) into a VP6 range encoder with renormalization and carry propagation.
+// RVAs: retail_167=0x00B30760, steam_167=0x00B2FE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_EncodeBool = 47627u;
+
+// [function] Vp6_EstimateBoolCost | void Vp6_EstimateBoolCost(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Accumulates fixed-point bit cost at +0x1c from the 256-entry probability cost table (0x113aad8 / 0x113aed4).
+// RVAs: retail_167=0x00B30800, steam_167=0x00B2FEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_EstimateBoolCost = 47628u;
+
+// [function] Vp6_StartBoolDecoder | void Vp6_StartBoolDecoder(uint32_t *param_1,uint8_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes a VP6 boolean range decoder struct with range=0xff, count=8, and loads the initial 4 big-endian bytes.
+// RVAs: retail_167=0x00B30830, steam_167=0x00B2FEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_StartBoolDecoder = 47629u;
+
+// [function] Vp6_DecodeValue | uint32_t Vp6_DecodeValue(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads an n-bit unsigned integer MSB-first via repeated calls to Vp6_DecodeBool128 (0x00B30F40).
+// RVAs: retail_167=0x00B32950, steam_167=0x00B2FF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeValue = 47630u;
+
+// [function] Vp6_BitReaderInit | void Vp6_BitReaderInit(uint32_t *param_1,uint8_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes an MSB-first big-endian VP6 bitstream reader by preloading 32 bits from param_2.
+// RVAs: retail_167=0x00B30890, steam_167=0x00B2FF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BitReaderInit = 47631u;
+
+// [function] Vp6_BitReaderReadBits | uint32_t Vp6_BitReaderReadBits(int *param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads param_2 bits MSB-first from a VP6 bitstream reader, refilling 4 big-endian bytes when remaining bits are insufficient.
+// RVAs: retail_167=0x00B308D0, steam_167=0x00B2FFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BitReaderReadBits = 47632u;
+
+// [function] Vp6_ReadFrameHeader | uint32_t Vp6_ReadFrameHeader(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Parses the VP6 frame header fields (frame type, quantizer, loop filter, version <= 7, interlaced flag, bool decoder, and partition 2 offset).
+// RVAs: retail_167=0x00B30960, steam_167=0x00B30040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReadFrameHeader = 47633u;
+
+// [function] Vp6_GetProcessorFlags | void Vp6_GetProcessorFlags(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Switch on CPU probe result matching On2 VP6 PROCTYPE enum values (1/3/6/7->MMX, 0xb->MMX+XMM, 0xc->MMX+XMM+WMT).
+// RVAs: retail_167=0x00B30BC0, steam_167=0x00B302A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_GetProcessorFlags = 47638u;
+
+// [function] Vp6_MachineSpecificConfig | void Vp6_MachineSpecificConfig(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Calls Vp6_GetProcessorFlags (0x00B30BC0) and populates the 65-entry IDCT table at 0x120c4e8 (<2, <0xb, >=0xb) plus DSP pointers 0x120c4d0..0x120c6f8.
+// RVAs: retail_167=0x00B30C80, steam_167=0x00B30360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_MachineSpecificConfig = 47639u;
+
+// [function] Vp6_DecodeBool | bool Vp6_DecodeBool(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: VP6 boolean arithmetic decoder: split=1+(((range-1)*prob)>>8), tests value>=split<<24, and renormalizes while range<0x80.
+// RVAs: retail_167=0x00B30EC0, steam_167=0x00B305A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeBool = 47642u;
+
+// [function] Vp6_BitReader_ReadBits | uint32_t Vp6_BitReader_ReadBits(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Big-endian bit-buffer reader on {bitsLeft, bitBuffer, pos} masking remaining bits and refilling 4 bytes big-endian when needed.
+// RVAs: retail_167=0x00B30FB0, steam_167=0x00B30690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BitReader_ReadBits = 47644u;
+
+// [function] Vp6_BitReader_ReadBit | uint32_t Vp6_BitReader_ReadBit(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Single-bit reader operating on the same big-endian {bitsLeft, bitBuffer, pos} struct as 0x00B30FB0 with 4-byte refill when bitsLeft==0.
+// RVAs: retail_167=0x00B31010, steam_167=0x00B306F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_BitReader_ReadBit = 47645u;
+
+// [function] Vp6_PredictDC | void Vp6_PredictDC(int *param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Matches neighbor reference frames via 0x0113aa10, averages both DCs or falls back to last DC, adds to block[0], and updates last DC.
+// RVAs: retail_167=0x00B310E0, steam_167=0x00B307C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_PredictDC = 47647u;
+
+// [function] Vp6_Huffman_DecodeSymbol | uint32_t Vp6_Huffman_DecodeSymbol(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes a Huffman symbol from the big-endian bit reader using a 6-bit fast lookup table (length stored in bits 12..15).
+// RVAs: retail_167=0x00B31160, steam_167=0x00B30840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Huffman_DecodeSymbol = 47648u;
+
+// [function] Vp6_DecodeBlock_Huffman | uint8_t Vp6_DecodeBlock_Huffman(int param_1,short *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Huffman block coefficient decoder calling 0x00B31160 with EOB/zero-run tracking at param_1+0x3f8c+plane*4 when param_1[0xae2]!=0.
+// RVAs: retail_167=0x00B31260, steam_167=0x00B30940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeBlock_Huffman = 47649u;
+
+// [function] Vp6_DecodeMbMode | int Vp6_DecodeMbMode(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes macroblock coding mode (0..9) using the same-mode probability at +0x407a and the 9-node probability tree at +0x40a2.
+// RVAs: retail_167=0x00B315B0, steam_167=0x00B30C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeMbMode = 47651u;
+
+// [function] Vp6_DecodeMotionVector | void Vp6_DecodeMotionVector(int param_1,short *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes (x,y) motion vector using probabilities at +0x400a/+0x400c/+0x400d and adds predictor at +0x44/+0x46 (golden) or +0x50/+0x52 (last).
+// RVAs: retail_167=0x00B316C0, steam_167=0x00B30DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeMotionVector = 47652u;
+
+// [function] Vp6_FindMvPredictors | void Vp6_FindMvPredictors(int param_1,int param_2,int param_3,uint8_t param_4,uint32_t *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Scans 12 neighbor macroblock offsets at +0x354 matching target ref frame via 0x0113aa10 to collect up to 2 unique non-zero MV predictors.
+// RVAs: retail_167=0x00B318F0, steam_167=0x00B30FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FindMvPredictors = 47653u;
+
+// [function] Vp6_MotionCompensateBlock | void Vp6_MotionCompensateBlock(int param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Selects golden (+0x230) or last (+0x234) frame via 0x0113aa10 and computes motion-compensated reference offset from MVs at +0x2c/+0x2e and shift/mask +0xb8/+0xbc.
+// RVAs: retail_167=0x00B31A00, steam_167=0x00B310E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_MotionCompensateBlock = 47654u;
+
+// [function] Vp6_ReconstructBlock | void Vp6_ReconstructBlock(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches block reconstruction on coding mode (+0x10): mode 0 from +0x234, MV modes (0x011397e8) via 0x00B31A00 and *_DAT_0120c6f4, else *_DAT_0120c6f8.
+// RVAs: retail_167=0x00B31B10, steam_167=0x00B311F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconstructBlock = 47655u;
+
+// [function] Vp6_DecodeAndReconstructBlock | void Vp6_DecodeAndReconstructBlock(int *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes one 8x8 block (via 0x00B31260 or bool decoder), runs DC prediction (0x00B310E0), updates neighbor state, and invokes IDCT (*_DAT_0120c4ec).
+// RVAs: retail_167=0x00B31BE0, steam_167=0x00B312C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeAndReconstructBlock = 47656u;
+
+// [function] Vp6_DecodeMbModeAndMvs | void Vp6_DecodeMbModeAndMvs(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Calls Vp6_FindMvPredictors (0x00B318F0) and Vp6_DecodeMbMode (0x00B315B0), writes mode to +0x210/+0x3bc/+0x10, and dispatches MV decoding per mode.
+// RVAs: retail_167=0x00B31DB0, steam_167=0x00B31490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeMbModeAndMvs = 47657u;
+
+// [function] Vp6_DecodeMacroBlock | void Vp6_DecodeMacroBlock(int param_1,int param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Decodes per-MB interlaced flag (+0xc4) when +0x1c4!=0, sets intra mode 1 or calls 0x00B31DB0 based on +0x43ca, and chooses block stride 8 or 1.
+// RVAs: retail_167=0x00B32070, steam_167=0x00B31750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeMacroBlock = 47658u;
+
+// [function] Vp6_Huffman_BuildTree | void Vp6_Huffman_BuildTree(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Builds a binary Huffman tree in a 192-int (64x3) node array from symbol frequencies, clamping zero counts to 1.
+// RVAs: retail_167=0x00B32330, steam_167=0x00B31A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Huffman_BuildTree = 47659u;
+
+// [function] Vp6_Huffman_BuildLut | void Vp6_Huffman_BuildLut(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Walks the 3-int-per-node Huffman tree for all 64 6-bit prefixes, packing (sym<<1|isLeaf)|(depth<<12) into the ushort lookup table.
+// RVAs: retail_167=0x00B324E0, steam_167=0x00B31BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Huffman_BuildLut = 47660u;
+
+// [function] Vp6_Huffman_AssignCodes | void Vp6_Huffman_AssignCodes(int param_1,uint32_t param_2,int param_3,int param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Recursively traverses the 3-int-per-node Huffman tree to assign bit codes and code lengths for each leaf symbol.
+// RVAs: retail_167=0x00B32560, steam_167=0x00B31C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Huffman_AssignCodes = 47661u;
+
+// [function] Vp6_DecodeMvProbs | void Vp6_DecodeMvProbs(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates MV probability table at +0x400a by decoding flags using 0x113b1b8 and reading 7-bit values doubled and clamped to at least 1.
+// RVAs: retail_167=0x00B32770, steam_167=0x00B31E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DecodeMvProbs = 47663u;
+
+// [function] Vp6_ComputeModeTreeProbs | void Vp6_ComputeModeTreeProbs(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Normalizes the 10-element mode frequency matrix at +0x4034 into binary decision tree probabilities ((freq*255)/total) at +0x40a3.
+// RVAs: retail_167=0x00B32980, steam_167=0x00B32030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ComputeModeTreeProbs = 47664u;
+
+// [function] Vp6_Idct1_C | void Vp6_Idct1_C(short *param_1,short *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: DC-only 1-coefficient IDCT C routine zero-filling 0x80 bytes when *param_1==0, else filling 64 shorts with ((*param_1 * *param_2 + 15) >> 5).
+// RVAs: retail_167=0x00B33E50, steam_167=0x00B33500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Idct1_C = 47667u;
+
+// [function] Vp6_ClampAndStoreBlock8x8_C | void Vp6_ClampAndStoreBlock8x8_C(uint8_t *param_1,short *param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps an 8x8 short residual block to [0, 255] and stores unsigned bytes using output stride param_3.
+// RVAs: retail_167=0x00B34A90, steam_167=0x00B34140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ClampAndStoreBlock8x8_C = 47673u;
+
+// [function] Vp6_ReconIntra_C | void Vp6_ReconIntra_C(int param_1,uint32_t param_2,short *param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Adds 0x80 (128) bias to 64 short IDCT residuals and calls Vp6_ClampAndStoreBlock8x8_C (0x00B34A90).
+// RVAs: retail_167=0x00B34BD0, steam_167=0x00B34280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconIntra_C = 47674u;
+
+// [function] Vp6_ReconInter_C | void Vp6_ReconInter_C(int param_1,uint32_t param_2,uint8_t *param_3,short *param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Adds an 8x8 uint8 prediction block (stride param_5) to 64 short residuals before clamping/storing via 0x00B34A90.
+// RVAs: retail_167=0x00B34C70, steam_167=0x00B34320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconInter_C = 47675u;
+
+// [function] Vp6_DequantizeZigZag_C | void Vp6_DequantizeZigZag_C(short *param_1,short *param_2,int *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Multiplies quantized short coefficients by dequant table in VP6 zigzag order into int[64] for Vp6_Idct64_C (0x00B35390).
+// RVAs: retail_167=0x00B34FA0, steam_167=0x00B34650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DequantizeZigZag_C = 47677u;
+
+// [function] Vp6_Idct64_C | void Vp6_Idct64_C(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Full 8x8 integer IDCT C routine calling Vp6_DequantizeZigZag_C (0x00B34FA0) into aiStack_100[64] with all-zero column skipping.
+// RVAs: retail_167=0x00B35390, steam_167=0x00B34A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Idct64_C = 47678u;
+
+// [function] Vp6_DequantizeZigZag10_C | void Vp6_DequantizeZigZag10_C(short *param_1,short *param_2,int *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zeroes int[64] and dequantizes only the first 10 VP6 zigzag coefficients for Vp6_Idct10_C (0x00B35840).
+// RVAs: retail_167=0x00B35790, steam_167=0x00B34E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_DequantizeZigZag10_C = 47679u;
+
+// [function] Vp6_Idct10_C | void Vp6_Idct10_C(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sparse 10-coefficient 8x8 integer IDCT C routine calling Vp6_DequantizeZigZag10_C (0x00B35790).
+// RVAs: retail_167=0x00B35840, steam_167=0x00B34EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Idct10_C = 47680u;
+
+// [function] Vp6_FilterBicubicH_MMX | void Vp6_FilterBicubicH_MMX(int param_1,uint32_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,uint64_t *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX horizontal 4-tap bicubic interpolation filter starting at param_1-1 with 4 weight qwords from param_7[0,2,4,6].
+// RVAs: retail_167=0x00B35E70, steam_167=0x00B35520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBicubicH_MMX = 47682u;
+
+// [function] Vp6_FilterBicubicV_MMX | void Vp6_FilterBicubicV_MMX(int param_1,uint32_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,uint64_t *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX vertical 4-tap bicubic interpolation filter starting at param_1-param_3 with 4 weight qwords from param_7[0,2,4,6].
+// RVAs: retail_167=0x00B35F50, steam_167=0x00B35600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBicubicV_MMX = 47683u;
+
+// [function] Vp6_FilterBilinearH_MMX | void Vp6_FilterBilinearH_MMX(uint64_t *param_1,uint32_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,uint64_t *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX horizontal 2-tap bilinear interpolation filter using 2 weight qwords from param_7[0,2].
+// RVAs: retail_167=0x00B36020, steam_167=0x00B356D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBilinearH_MMX = 47684u;
+
+// [function] Vp6_FilterBilinearV_MMX | void Vp6_FilterBilinearV_MMX(uint64_t *param_1,uint32_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,uint64_t *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX vertical 2-tap bilinear interpolation filter stepping by stride param_3 with 2 weight qwords from param_7[0,2].
+// RVAs: retail_167=0x00B360B0, steam_167=0x00B35760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBilinearV_MMX = 47685u;
+
+// [function] Vp6_FilterBilinear2D_MMX | void Vp6_FilterBilinear2D_MMX(uint64_t *param_1,uint64_t *param_2,int param_3,uint64_t *param_4,uint64_t *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX separable 2D bilinear interpolation filter using horizontal and vertical 2-tap weight pairs (param_4, param_5).
+// RVAs: retail_167=0x00B36130, steam_167=0x00B357E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBilinear2D_MMX = 47686u;
+
+// [function] Vp6_FilterBilinear_MMX | void Vp6_FilterBilinear_MMX(int param_1,int param_2,uint32_t param_3,int param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX bilinear filter dispatcher selecting H (0x00B36020), V (0x00B360B0), or 2D (0x00B36130) with weights at 0x11ae0a0.
+// RVAs: retail_167=0x00B36230, steam_167=0x00B358E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBilinear_MMX = 47687u;
+
+// [function] Vp6_FilterBicubic2D_MMX | void Vp6_FilterBicubic2D_MMX(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX separable 2D bicubic filter running 11 horizontal rows (0x00B35E70) into a stack buffer followed by 8 vertical rows (0x00B35F50).
+// RVAs: retail_167=0x00B362E0, steam_167=0x00B35990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBicubic2D_MMX = 47688u;
+
+// [function] Vp6_FilterBlock_MMX | void Vp6_FilterBlock_MMX(int param_1,int param_2,uint32_t param_3,int param_4,int param_5,int param_6,int param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX block interpolation dispatcher selecting bilinear (0x11ae0a0) or bicubic (0x11ae1a0) H/V/2D kernels based on param_7.
+// RVAs: retail_167=0x00B36340, steam_167=0x00B359F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlock_MMX = 47689u;
+
+// [function] Vp6_ReconIntra_MMX | void Vp6_ReconIntra_MMX(uint32_t param_1,uint64_t *param_2,uint64_t *param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX intra reconstruction packing 16-bit residuals via packsswb and XORing with 0x8080808080808080 (_DAT_011ae3b0).
+// RVAs: retail_167=0x00B36510, steam_167=0x00B35BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconIntra_MMX = 47690u;
+
+// [function] Vp6_ReconInter_MMX | void Vp6_ReconInter_MMX(uint32_t param_1,uint64_t *param_2,uint64_t *param_3,uint64_t *param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX inter reconstruction unpacking byte predictions, adding short residuals with paddsw, and writing with stride param_5.
+// RVAs: retail_167=0x00B36550, steam_167=0x00B35C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconInter_MMX = 47691u;
+
+// [function] Vp6_UnpackBlock8x8_MMX | void Vp6_UnpackBlock8x8_MMX(uint64_t *param_1,uint64_t *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Zero-extends an 8x8 uint8 block (stride param_3) into 16-bit lanes using mask 0xffff00ff00ff00ff; registered at _DAT_0120c4dc.
+// RVAs: retail_167=0x00B365B0, steam_167=0x00B35C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_UnpackBlock8x8_MMX = 47693u;
+
+// [function] Vp6_SubtractBlock8x8_MMX | void Vp6_SubtractBlock8x8_MMX(uint64_t *param_1,uint64_t *param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Subtracts an 8x8 short block from an 8x8 uint8 block (stride param_3); registered at _DAT_0120c4e4.
+// RVAs: retail_167=0x00B365F0, steam_167=0x00B35CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_SubtractBlock8x8_MMX = 47694u;
+
+// [function] Vp6_ReconInterFiltered_MMX | void Vp6_ReconInterFiltered_MMX(uint64_t *param_1,uint64_t *param_2,uint64_t *param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Adds two 8x8 short blocks row-by-row for motion-compensated reconstruction; registered at _DAT_0120c6f4.
+// RVAs: retail_167=0x00B36640, steam_167=0x00B35CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconInterFiltered_MMX = 47695u;
+
+// [function] Vp6_FilterBicubicH_SSE2 | void Vp6_FilterBicubicH_SSE2(int param_1,uint64_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,short *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 horizontal 4-tap bicubic filter called by 0x00B36BA0/0x00B36C00 with 4-tap weights at 0x11ae4d0.
+// RVAs: retail_167=0x00B36690, steam_167=0x00B35D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBicubicH_SSE2 = 47696u;
+
+// [function] Vp6_FilterBicubicV_SSE2 | void Vp6_FilterBicubicV_SSE2(int param_1,uint64_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,short *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 vertical 4-tap bicubic filter called by 0x00B36BA0/0x00B36C00 with 4-tap weights at 0x11ae4d0.
+// RVAs: retail_167=0x00B36730, steam_167=0x00B35DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBicubicV_SSE2 = 47697u;
+
+// [function] Vp6_FilterBilinear_SSE2 | void Vp6_FilterBilinear_SSE2(int param_1,int param_2,uint32_t param_3,int param_4,int param_5,int param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 bilinear filter dispatcher (_DAT_0120c4d0) selecting H/V/2D kernels using weight table 0x11ae3d0.
+// RVAs: retail_167=0x00B36AF0, steam_167=0x00B361A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBilinear_SSE2 = 47704u;
+
+// [function] Vp6_FilterBicubic2D_SSE2 | void Vp6_FilterBicubic2D_SSE2(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 separable 2D bicubic filter running 11 horizontal rows (0x00B36690) into a stack buffer followed by 8 vertical rows (0x00B36730).
+// RVAs: retail_167=0x00B36BA0, steam_167=0x00B36250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBicubic2D_SSE2 = 47705u;
+
+// [function] Vp6_FilterBlock_SSE2 | void Vp6_FilterBlock_SSE2(int param_1,int param_2,uint8_t (*param_3) [16],int param_4,int param_5,int param_6,int param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 block interpolation dispatcher (_DAT_0120c4e0) selecting bilinear or bicubic (0x11ae4d0) kernels based on param_7.
+// RVAs: retail_167=0x00B36C00, steam_167=0x00B362B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_FilterBlock_SSE2 = 47706u;
+
+// [function] Vp6_ReconIntra_SSE2 | void Vp6_ReconIntra_SSE2(uint32_t param_1,uint64_t *param_2,uint8_t (*param_3) [16],int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 intra reconstruction (_DAT_0120c6f8) applying packsswb and XORing with 0x8080808080808080 (_DAT_011ae6d0).
+// RVAs: retail_167=0x00B36D90, steam_167=0x00B36440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_ReconIntra_SSE2 = 47707u;
+
+// [function] VP6_DequantIDct1_MMX | void VP6_DequantIDct1_MMX(uint64_t *param_1,uint64_t *param_2,uint64_t *param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX DC-only dequant+IDCT multiplying input word 0 by quant word 0 with rounding (+15)>>5 and broadcasting the result across the 8x8 short output block, sharing callers 0x00B2D150/0x00B2E0C0/0x00B30C80 with adjacent VP6 SIMD routines near 0x
+// RVAs: retail_167=0x00B37720, steam_167=0x00B36DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_DequantIDct1_MMX = 47711u;
+
 // [function] Vp6_InitDefaultConfig | void Vp6_InitDefaultConfig(uint32_t *param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by 'firstpass.fpf' and default VP6 encoder parameter initialization invoked from the VideoEncoder_Vp6 setup area.
 // RVAs: retail_167=0x00B37790, steam_167=0x00B36E40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Vp6_InitDefaultConfig = 47712u;
 
+// [function] VP6_Encoder_AllocateFrameBuffers | void VP6_Encoder_AllocateFrameBuffers(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Aligns frame dimensions to multiples of 16 (+0xf & ~0xf at +0x1b4/+0x1b8), allocates VP6 encoder buffers (s3al_fn_47612/47727/47723) with cleanup on failure, and calls s3al_fn_47751.
+// RVAs: retail_167=0x00B378B0, steam_167=0x00B36F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Encoder_AllocateFrameBuffers = 47713u;
+
+// [function] VP6_Encoder_ApplyConfig | void VP6_Encoder_ApplyConfig(int param_1,uint32_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Copies VP6 encoder settings (including bitrate scaled by 0x400 and two-pass flags) from param_2 into encoder state param_1; called by 0x00B380C0 next to VP6_Encoder_Control.
+// RVAs: retail_167=0x00B37B60, steam_167=0x00B37210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Encoder_ApplyConfig = 47715u;
+
 // [function] VP6_Encoder_Control | uint32_t VP6_Encoder_Control(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: VP6 encoder control dispatcher handling quantizer (0x3f - q), option codes, sscanf "%d %d %d %d", and firstpass.fst stats strings.
 // RVAs: retail_167=0x00B38200, steam_167=0x00B378B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VP6_Encoder_Control = 47717u;
+
+// [function] VP6_Encoder_EncodeFrame | uint32_t VP6_Encoder_EncodeFrame(int param_1,int *param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a YUV 4:2:0 frame for a VP6 encoder instance near 0x00B38200:VP6_Encoder_Control: decrements frame-skip counter at +0xaf9c, reallocates buffer at +0xaf3c when (w*h*3)/2 changes, copies the 9-int YUV_BUFFER_CONFIG into +0x4414, and s
+// RVAs: retail_167=0x00B388F0, steam_167=0x00B37FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Encoder_EncodeFrame = 47719u;
+
+// [function] VP6_Encoder_Stop | uint32_t VP6_Encoder_Stop(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Stops and frees a VP6 encoder instance near 0x00B38200:VP6_Encoder_Control: calls VP6_TwoPass_WriteStats if +0xb2d8 is set, closes both stats files (+0xb2e0/+0xb2e4) via j_fclose, tears down encoder buffers, frees the instance handle, and r
+// RVAs: retail_167=0x00B38B70, steam_167=0x00B38220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Encoder_Stop = 47720u;
+
+// [function] Vp6_Encoder_FreeFrameBuffers | void Vp6_Encoder_FreeFrameBuffers(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees and nulls the 4 aligned VP6 encoder frame buffers at offsets +0x47e0, +0x47e8, +0x47f0, and +0xaf54.
+// RVAs: retail_167=0x00B38CC0, steam_167=0x00B38370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Encoder_FreeFrameBuffers = 47722u;
+
+// [function] Vp6_Encoder_AllocFrameBuffers | uint32_t Vp6_Encoder_AllocFrameBuffers(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes YUV frame size (+0x1f0 + 2*+0x1f4) and allocates 4 32-byte-aligned encoder frame buffers after calling 0x00B38CC0.
+// RVAs: retail_167=0x00B38D50, steam_167=0x00B38400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Encoder_AllocFrameBuffers = 47723u;
+
+// [function] Vp6_Encoder_Destroy | void Vp6_Encoder_Destroy(int *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Destroys a VP6 encoder instance by calling s3al_fn_47765(*param_1+0xaf3c), s3al_fn_47568, and s3al_fn_47583, then nulling *param_1.
+// RVAs: retail_167=0x00B38E20, steam_167=0x00B384D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Encoder_Destroy = 47724u;
+
+// [function] Vp6_Encoder_InitTables | void Vp6_Encoder_InitTables(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Called by VideoEncoder_Vp6_Initialize/Init; initializes abs (0x120d78c), square (0x120cf88), and VLC/extra-bits (0x12158a0) lookup tables.
+// RVAs: retail_167=0x00B39020, steam_167=0x00B386D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Encoder_InitTables = 47726u;
+
+// [function] Vp6_Encoder_AllocScratchBuffers | uint32_t Vp6_Encoder_AllocScratchBuffers(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Allocates 3 32-byte-aligned 0xa0-byte scratch buffers (+0x4a64/+0x4a54/+0x4a68) and a per-macroblock buffer (+0x214*4+0x20 at +0x995c).
+// RVAs: retail_167=0x00B39090, steam_167=0x00B38740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Encoder_AllocScratchBuffers = 47727u;
+
+// [function] Vp6_Encoder_InitMotionSearchOffsets | void Vp6_Encoder_InitMotionSearchOffsets(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Generates halving diamond-search (dx,dy) step pairs (16,8,4,2,1) at +0xb0a4/+0xb148 and converts them to linear offsets using stride +0x1bc.
+// RVAs: retail_167=0x00B39160, steam_167=0x00B38810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Vp6_Encoder_InitMotionSearchOffsets = 47728u;
+
+// [function] VP6_CalcSubPelRefPtrs | void VP6_CalcSubPelRefPtrs(int param_1,int param_2,int *param_3,int *param_4,short *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes two adjacent reference pixel pointers from shift +0xb8, mask +0xbc, and stride +0xc0 for VP6 sub-pixel motion compensation.
+// RVAs: retail_167=0x00B394E0, steam_167=0x00B38B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_CalcSubPelRefPtrs = 47731u;
+
+// [function] VP6_GetSubPelBlockInterError | void VP6_GetSubPelBlockInterError(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,short *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Filters an 8x8 sub-pixel reference block into scratch buffer 0x120d790 via _DAT_0120c4d0 and evaluates inter error via _DAT_0120cf84.
+// RVAs: retail_167=0x00B395A0, steam_167=0x00B38C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetSubPelBlockInterError = 47732u;
+
+// [function] VP6_GetBlockInterError | void VP6_GetBlockInterError(int param_1,uint32_t param_2,uint32_t param_3,short *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates 8x8 inter-block error via s3al_fn_47731, dispatching directly to _DAT_0120cf84 for integer MVs or s3al_fn_47732 for fractional MVs.
+// RVAs: retail_167=0x00B39600, steam_167=0x00B38CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetBlockInterError = 47733u;
+
+// [function] VP6_GetInterError8x8_C | int VP6_GetInterError8x8_C(uint8_t *param_1,int param_2,uint8_t *param_3,uint8_t *param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default C 8x8 inter-block error callback assigned to _DAT_0120cf84 in s3al_fn_47778, handling single-ref and averaged dual-ref comparisons.
+// RVAs: retail_167=0x00B39690, steam_167=0x00B38D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetInterError8x8_C = 47734u;
+
+// [function] VP6_GetSAD8x8_MMX | uint64_t VP6_GetSAD8x8_MMX(uint64_t *param_1,int param_2,uint64_t *param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX 8x8 SAD callback assigned to _DAT_0120cf80 in s3al_fn_47778 using psadbw over 8-byte row chunks.
+// RVAs: retail_167=0x00B398A0, steam_167=0x00B38F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetSAD8x8_MMX = 47735u;
+
+// [function] VP6_GetAvgBlockError8x8_C | void VP6_GetAvgBlockError8x8_C(uint8_t *param_1,int param_2,uint8_t *param_3,uint8_t *param_4,int param_5,uint32_t param_6,uint32_t param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default C 8x8 dual-ref averaged block error callback assigned to _DAT_0120c768 in s3al_fn_47778, accumulating table lookups from _DAT_0120d78c.
+// RVAs: retail_167=0x00B39930, steam_167=0x00B38FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetAvgBlockError8x8_C = 47736u;
+
+// [function] VP6_GetIntraError8x8_C | int VP6_GetIntraError8x8_C(uint8_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default C 8x8 intra-block variance/sum callback assigned to _DAT_0120cf7c in s3al_fn_47778, iterating across all 64 samples.
+// RVAs: retail_167=0x00B39A60, steam_167=0x00B39110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetIntraError8x8_C = 47737u;
+
+// [function] VP6_GetSAD16x16 | void VP6_GetSAD16x16(int param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default 16x16 SAD dispatcher assigned to _DAT_0120c778 in s3al_fn_47778, invoking _DAT_0120cf80 across the four 8x8 quadrants.
+// RVAs: retail_167=0x00B39CE0, steam_167=0x00B39390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetSAD16x16 = 47738u;
+
+// [function] VP6_GetAvgBlockError16x16 | void VP6_GetAvgBlockError16x16(int param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default 16x16 dual-ref averaged block error dispatcher assigned to _DAT_0120c77c in s3al_fn_47778, invoking _DAT_0120c768 across four 8x8 quadrants.
+// RVAs: retail_167=0x00B39D60, steam_167=0x00B39410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetAvgBlockError16x16 = 47739u;
+
+// [function] VP6_GetMBIntraError | int VP6_GetMBIntraError(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sums intra block error across the four luma block offsets at +0x74 using _DAT_0120cf7c.
+// RVAs: retail_167=0x00B39E00, steam_167=0x00B394B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetMBIntraError = 47740u;
+
+// [function] VP6_GetMBInterError | int VP6_GetMBInterError(int param_1,int param_2,int param_3,uint32_t param_4,int *param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes and sums inter error across the four luma blocks at +0x74 via s3al_fn_47733, writing per-block errors to param_5.
+// RVAs: retail_167=0x00B39E40, steam_167=0x00B394F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetMBInterError = 47741u;
+
+// [function] VP6_SearchMBMotionVector | void VP6_SearchMBMotionVector(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs full-pel and sub-pel motion search callbacks (+0xb378/+0xb37c/+0xb380) for a 16x16 macroblock, calls emms, and returns s3al_fn_47741 inter error.
+// RVAs: retail_167=0x00B3A580, steam_167=0x00B39C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SearchMBMotionVector = 47745u;
+
+// [function] VP6_SearchBlockMotionVector | void VP6_SearchBlockMotionVector(int param_1,int param_2,uint32_t param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs full-pel and sub-pel motion search callbacks (+0xb378/+0xb37c/+0xb380) for an 8x8 block and returns s3al_fn_47733 inter error.
+// RVAs: retail_167=0x00B3A780, steam_167=0x00B39E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SearchBlockMotionVector = 47748u;
+
+// [function] VP6_TwoPass_AccumulateStats | void VP6_TwoPass_AccumulateStats(double *param_1,double *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Increments frame count at param_1+0xe and accumulates 12 double fields ([0..6], [8..12]) and two int counters (+0x68, +0x6c) from param_2; adjacent to VP6_TwoPass_WriteStats and VP6_TwoPass_ReadStats.
+// RVAs: retail_167=0x00B3ACB0, steam_167=0x00B3A360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_TwoPass_AccumulateStats = 47752u;
+
+// [function] VP6_TwoPass_AverageStats | void VP6_TwoPass_AverageStats(double *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Divides the 12 double fields ([0..6], [8..12]) by the non-zero frame count at param_1+0xe; sibling of 0x00B3ACB0 adjacent to VP6_TwoPass_WriteStats and VP6_TwoPass_ReadStats.
+// RVAs: retail_167=0x00B3AD40, steam_167=0x00B3A3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_TwoPass_AverageStats = 47753u;
 
 // [function] VP6_TwoPass_WriteStats | void VP6_TwoPass_WriteStats(uint32_t param_1,uint64_t *param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Writes a 14-field VP6 two-pass stats record using j_fprintf with format '%8d %8d %8d %8d %12.04f ...'.
@@ -86482,6 +88787,321 @@ inline constexpr uint32_t VP6_TwoPass_WriteStats = 47754u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Reads a 14-field VP6 two-pass stats record using j_fscanf with format '%d %d %d %d %lg ...', called by VP6_Encoder_Control.
 // RVAs: retail_167=0x00B3AE20, steam_167=0x00B3A4D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VP6_TwoPass_ReadStats = 47755u;
+
+// [function] VP6_SetQIndex | void VP6_SetQIndex(uint32_t param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps Q-index to [+0x43e4, +0x43e8] (and [0x14, 0x3c] for non-key default mode) and stores the Q-index and 0x01139828 lookup entry into *+0x138.
+// RVAs: retail_167=0x00B3B560, steam_167=0x00B3AC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SetQIndex = 47761u;
+
+// [function] VP6_SelectQIndexForTargetBits | void VP6_SelectQIndexForTargetBits(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Scans Q-indices 0..63 via s3al_fn_47759 to match target bits per macroblock (param_2 / +0x1e4) and applies the closest index via s3al_fn_47761.
+// RVAs: retail_167=0x00B3B910, steam_167=0x00B3AFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SelectQIndexForTargetBits = 47762u;
+
+// [function] VP6_SetQuality | void VP6_SetQuality(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Converts a quality value in 0..63 to inverted VP6 Q-index (0x3f - param_2) at offsets +0x43e0 and +0x43e4.
+// RVAs: retail_167=0x00B3B9B0, steam_167=0x00B3B060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SetQuality = 47763u;
+
+// [function] VP6_PreProc_TemporalFilter | void VP6_PreProc_TemporalFilter(uint32_t *param_1,uint8_t *param_2,int param_3,int param_4,uint8_t param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Temporal noise-filter preprocessor assigned to _DAT_0120d898 in s3al_fn_47766, maintaining a 7-frame history ring buffer indexed modulo 7.
+// RVAs: retail_167=0x00B3B9D0, steam_167=0x00B3B080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PreProc_TemporalFilter = 47764u;
+
+// [function] VP6_PreProc_Free | void VP6_PreProc_Free(uint32_t *param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Frees the two preprocessor buffers stored at param_1[3] and param_1[4] via s3al_fn_47583 and clears their aligned pointers.
+// RVAs: retail_167=0x00B3BB00, steam_167=0x00B3B1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PreProc_Free = 47765u;
+
+// [function] VP6_PreProc_Init | uint32_t VP6_PreProc_Init(uint32_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Registers s3al_fn_47764 to _DAT_0120d898, allocates a 7-frame aligned history buffer and 0x41c reciprocal table (0x10000 / n for n=1..254).
+// RVAs: retail_167=0x00B3BB40, steam_167=0x00B3B1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PreProc_Init = 47766u;
+
+// [function] VP6_SetResampledDimensions | void VP6_SetResampledDimensions(int param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 16-pixel-aligned resampled frame dimensions from numerator/denominator ratios, calls s3al_fn_47713/s3al_fn_47718, and scales target bits at +0x446c.
+// RVAs: retail_167=0x00B3BD80, steam_167=0x00B3B430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SetResampledDimensions = 47768u;
+
+// [function] VP6_ConfigureSpatialResampling | void VP6_ConfigureSpatialResampling(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Selects VP6 spatial resampling ratios (5:4, 5:3, 2:1, or custom +0xaf28..+0xaf34) from quality level +0x443c and calls s3al_fn_47768.
+// RVAs: retail_167=0x00B3BE60, steam_167=0x00B3B510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_ConfigureSpatialResampling = 47769u;
+
+// [function] VP6_UpdateScanOrder | void VP6_UpdateScanOrder(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes nonzero-to-total ratios for coefficient positions 1..63 from the histogram at +0x45a8 and insertion-sorts them descending to update scan order.
+// RVAs: retail_167=0x00B3BFE0, steam_167=0x00B3B690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_UpdateScanOrder = 47770u;
+
+// [function] VP6_InitTokenTable | void VP6_InitTokenTable(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Populates the VP6 DCT coefficient-to-token and extra-bits table at 0x12158a0 (stride 0x10) across -2048..2047 with tokens 0..4 and categories 5..10.
+// RVAs: retail_167=0x00B3CFF0, steam_167=0x00B3C6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_InitTokenTable = 47775u;
+
+// [function] VP6_EstimateBlockCoeffBits | uint8_t VP6_EstimateBlockCoeffBits(int param_1,short *param_2,int param_3,int *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Estimates DCT token and extra-bit coding cost for an 8x8 quantized block using token LUT 0x12158a0, band map 0x0113a750, and extra-bit table 0x0113aee4.
+// RVAs: retail_167=0x00B3D550, steam_167=0x00B3CC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EstimateBlockCoeffBits = 47777u;
+
+// [function] VP6_GetBlockReconDistortion | int VP6_GetBlockReconDistortion(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Assigned to _DAT_0121d8a4 in s3al_fn_47778; measures difference between source (+0x47e4/+0x68) and reconstructed (+0x22c/+0xac) blocks via _DAT_0120cf88.
+// RVAs: retail_167=0x00B3E2C0, steam_167=0x00B3D970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetBlockReconDistortion = 47781u;
+
+// [function] VP6_SaveBlockCodingState | void VP6_SaveBlockCodingState(uint32_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Snapshots encoder state (0x32 dwords) and block coding context arrays (+0x42..+0x44) into scratch storage at +0x28a0 before RDO trial encoding.
+// RVAs: retail_167=0x00B3E3C0, steam_167=0x00B3DA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SaveBlockCodingState = 47782u;
+
+// [function] VP6_RestoreBlockCodingState | void VP6_RestoreBlockCodingState(uint32_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Restores encoder state and block coding context arrays (+0x42..+0x44) from scratch storage at +0x28a0 after RDO trial encoding (inverse of s3al_fn_47782).
+// RVAs: retail_167=0x00B3E520, steam_167=0x00B3DBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_RestoreBlockCodingState = 47783u;
+
+// [function] VP6_EvalBlockRDO | void VP6_EvalBlockRDO(int *param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5,int *param_6,int param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates single-block RDO by running predict (s3al_fn_47843), subtract, FDCT (_DAT_0120c4c8), bit-cost (s3al_fn_47777), dequant, IDCT dispatch (+0x94), reconstruct, and distortion (_DAT_0121d8a4).
+// RVAs: retail_167=0x00B3E680, steam_167=0x00B3DD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EvalBlockRDO = 47784u;
+
+// [function] VP6_CalcRDCost | int VP6_CalcRDCost(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes RD cost from distortion (param_3) and bit estimate (param_2) scaled by Q/complexity tables 0x0113cac8, 0x0113c8c8, and 0x0113c9c8.
+// RVAs: retail_167=0x00B3EB90, steam_167=0x00B3E240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_CalcRDCost = 47786u;
+
+// [function] VP6_PackBlockModeAndMV | void VP6_PackBlockModeAndMV(int param_1,int param_2,short *param_3,uint32_t param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Packs a 4-bit coding mode (bits 0..3) and 8-bit MV components (bits 4..11 and 12..19) into the block entry at *+0x158 + param_2*4.
+// RVAs: retail_167=0x00B3EBE0, steam_167=0x00B3E290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PackBlockModeAndMV = 47787u;
+
+// [function] VP6_PackMBModeAndMV | void VP6_PackMBModeAndMV(int param_1,int *param_2,uint32_t param_3,short *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Packs a shared 4-bit coding mode and 8-bit MV components into multiple block entries listed in param_2 inside the array at *+0x158.
+// RVAs: retail_167=0x00B3EF40, steam_167=0x00B3E5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PackMBModeAndMV = 47789u;
+
+// [function] VP6_EvalMBModeCandidate | void VP6_EvalMBModeCandidate(int param_1,uint32_t param_2,uint32_t param_3,uint16_t *param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t *param_8,uint32_t *param_9,uint16_t *param_10,uint32_t param_11,int *param_12,uint32_t *param_13,uint32_t *param_14)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates a macroblock coding mode candidate using mode cost s3al_fn_47822 scaled by +0x44b0, inter error s3al_fn_47741, and optional RDO trial via s3al_fn_47785.
+// RVAs: retail_167=0x00B3F120, steam_167=0x00B3E7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EvalMBModeCandidate = 47790u;
+
+// [function] VP6_SearchAndEvalMBMode | void VP6_SearchAndEvalMBMode(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t *param_7,uint32_t *param_8,uint16_t *param_9,int param_10,uint32_t param_11,int *param_12,uint32_t *param_13,uint32_t *param_14)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates a macroblock mode candidate by computing mode cost s3al_fn_47822 and invoking motion search wrapper s3al_fn_47745 or s3al_fn_47746.
+// RVAs: retail_167=0x00B3F280, steam_167=0x00B3E930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SearchAndEvalMBMode = 47791u;
+
+// [function] VP6_EvalSubBlockModeCandidate | void VP6_EvalSubBlockModeCandidate(int param_1,uint32_t param_2,uint32_t param_3,int param_4,int param_5,uint32_t param_6,uint16_t *param_7,uint32_t param_8,uint32_t *param_9,uint32_t *param_10,uint16_t *param_11,uint32_t *param_12)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates an 8x8 sub-block mode/MV candidate using mode cost s3al_fn_47823 scaled by +0x44b0 and optionally saves state via s3al_fn_47782 when RDO is enabled (+0x4494 >= 2).
+// RVAs: retail_167=0x00B3F4D0, steam_167=0x00B3EB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EvalSubBlockModeCandidate = 47792u;
+
+// [function] VP6_SearchAndEvalSubBlockMode | void VP6_SearchAndEvalSubBlockMode(int param_1,uint32_t param_2,uint32_t param_3,int param_4,int param_5,uint32_t param_6,uint32_t *param_7,uint32_t *param_8,uint16_t *param_9,uint32_t *param_10)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Evaluates an 8x8 sub-block mode candidate via motion search wrapper s3al_fn_47747/s3al_fn_47748 and MV-delta cost table +0x93c8.
+// RVAs: retail_167=0x00B3F680, steam_167=0x00B3ED30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SearchAndEvalSubBlockMode = 47793u;
+
+// [function] VP6_SelectBestSubBlockMode | void VP6_SelectBestSubBlockMode(int param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t *param_5,uint16_t *param_6,uint32_t *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Selects the best 8x8 sub-block mode in FOURMV coding by testing mode 0 (no MV) and nonzero predictor MV candidates via s3al_fn_47792.
+// RVAs: retail_167=0x00B3F8A0, steam_167=0x00B3EF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SelectBestSubBlockMode = 47794u;
+
+// [function] VP6_FDCT8x8_Core | void VP6_FDCT8x8_Core(short *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Core 8x8 integer forward DCT butterfly called by s3al_fn_47798, forming symmetric sums/diffs (p[0]+p[7], p[1]+p[2], p[3]+p[4], p[6]+p[5]) yielding exact DC and 4th harmonic.
+// RVAs: retail_167=0x00B41280, steam_167=0x00B40930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FDCT8x8_Core = 47797u;
+
+// [function] VP6_FDCT8x8_C | void VP6_FDCT8x8_C(int param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: C wrapper around s3al_fn_47797 that pre-scales all 64 samples by <<1, runs the 8x8 FDCT core, and post-scales outputs by >>1 rounded toward zero.
+// RVAs: retail_167=0x00B417F0, steam_167=0x00B40EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FDCT8x8_C = 47798u;
+
+// [function] VP6_FDCT8x8_MMX | void VP6_FDCT8x8_MMX(uint64_t *param_1,uint64_t *param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MMX 8x8 forward DCT implementation registered in s3al_fn_47778, performing psllw(..., 1) pre-scaling on 8-byte MMX halves.
+// RVAs: retail_167=0x00B41890, steam_167=0x00B40F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FDCT8x8_MMX = 47799u;
+
+// [function] VP6_FDCT8x8_SSE2 | void VP6_FDCT8x8_SSE2(uint8_t (*param_1) [16],uint8_t (*param_2) [16])
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 8x8 forward DCT implementation registered in s3al_fn_47778, operating on 16-byte XMM vectors.
+// RVAs: retail_167=0x00B422F0, steam_167=0x00B419A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FDCT8x8_SSE2 = 47800u;
+
+// [function] VP6_GetSAD16x16_SSE2 | int VP6_GetSAD16x16_SSE2(uint8_t (*param_1) [16],int param_2,uint8_t (*param_3) [16],int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SSE2 16x16 SAD callback assigned to _DAT_0120c778 in s3al_fn_47778 when CPU flag iStack_c != 0, using psadbw on 16-byte rows.
+// RVAs: retail_167=0x00B42A60, steam_167=0x00B42110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetSAD16x16_SSE2 = 47801u;
+
+// [function] VP6_GetAvgBlockError16x16_SIMD | int VP6_GetAvgBlockError16x16_SIMD(uint8_t (*param_1) [16],int param_2,uint8_t (*param_3) [16],uint8_t (*param_4) [16],int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 16x16 dual-ref averaged block error callback assigned to _DAT_0120c77c in s3al_fn_47778 when iStack_c != 0.
+// RVAs: retail_167=0x00B42BA0, steam_167=0x00B42250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetAvgBlockError16x16_SIMD = 47802u;
+
+// [function] VP6_GetIntraError8x8_SIMD | int VP6_GetIntraError8x8_SIMD(uint64_t *param_1,int param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 8x8 intra-block error callback assigned to _DAT_0120cf7c in s3al_fn_47778 when iStack_c != 0.
+// RVAs: retail_167=0x00B42C60, steam_167=0x00B42310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetIntraError8x8_SIMD = 47803u;
+
+// [function] VP6_GetInterError8x8_SIMD | int VP6_GetInterError8x8_SIMD(uint64_t *param_1,int param_2,uint64_t *param_3,uint64_t *param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 8x8 inter-block error callback assigned to _DAT_0120cf84 in s3al_fn_47778 when iStack_c != 0.
+// RVAs: retail_167=0x00B42DA0, steam_167=0x00B42450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetInterError8x8_SIMD = 47804u;
+
+// [function] VP6_FilterBlock2D_SIMD | int VP6_FilterBlock2D_SIMD(uint64_t *param_1,int param_2,uint8_t (*param_3) [16],int param_4,short *param_5,short *param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 2D separable 4-tap sub-pixel interpolation filter dispatched by s3al_fn_47808 when |ref2 - ref1| is stride +/- 1.
+// RVAs: retail_167=0x00B43170, steam_167=0x00B42820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FilterBlock2D_SIMD = 47805u;
+
+// [function] VP6_FilterBlockVert_SIMD | int VP6_FilterBlockVert_SIMD(uint64_t *param_1,int param_2,uint8_t (*param_3) [16],int param_4,uint32_t param_5,short *param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD vertical 4-tap sub-pixel interpolation filter dispatched by s3al_fn_47808 when |ref2 - ref1| == stride.
+// RVAs: retail_167=0x00B43250, steam_167=0x00B42900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FilterBlockVert_SIMD = 47806u;
+
+// [function] VP6_FilterBlockHoriz_SIMD | int VP6_FilterBlockHoriz_SIMD(uint64_t *param_1,int param_2,uint8_t (*param_3) [16],int param_4,uint32_t param_5,short *param_6)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD horizontal 4-tap sub-pixel interpolation filter dispatched by s3al_fn_47808 when |ref2 - ref1| == 1.
+// RVAs: retail_167=0x00B432D0, steam_167=0x00B42980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FilterBlockHoriz_SIMD = 47807u;
+
+// [function] VP6_FilterBlock_SIMD | int VP6_FilterBlock_SIMD(uint32_t param_1,uint32_t param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Dispatches 8x8 sub-pixel interpolation to s3al_fn_47807 (horiz), s3al_fn_47806 (vert), or s3al_fn_47805 (2D) using filter coefficient table 0x011ae3d0 (stride 0x20).
+// RVAs: retail_167=0x00B43360, steam_167=0x00B42A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_FilterBlock_SIMD = 47808u;
+
+// [function] VP6_SubtractBlock8x8_SIMD | void VP6_SubtractBlock8x8_SIMD(uint64_t *param_1,uint64_t *param_2,short *param_3,uint32_t param_4,uint32_t param_5,int param_6,int param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 8x8 block difference kernel assigned to _DAT_0120c774 in s3al_fn_47778 when iStack_c != 0, partner to C function s3al_fn_47812.
+// RVAs: retail_167=0x00B43440, steam_167=0x00B42AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SubtractBlock8x8_SIMD = 47809u;
+
+// [function] VP6_SubtractBlockIntra8x8_SIMD | void VP6_SubtractBlockIntra8x8_SIMD(uint64_t *param_1,short *param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 8x8 intra block difference kernel (src - 128) assigned to _DAT_0120c76c in s3al_fn_47778 when iStack_c != 0, using constant vector at 0x011ae920.
+// RVAs: retail_167=0x00B43490, steam_167=0x00B42B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SubtractBlockIntra8x8_SIMD = 47810u;
+
+// [function] VP6_SubtractBlockAvg8x8_SIMD | void VP6_SubtractBlockAvg8x8_SIMD(uint64_t *param_1,uint64_t *param_2,uint64_t *param_3,short *param_4,uint32_t param_5,uint32_t param_6,int param_7,int param_8)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: SIMD 8x8 dual-ref averaged block difference kernel assigned to _DAT_0120cf8c in s3al_fn_47778 when iStack_c != 0, partner to C function s3al_fn_47814.
+// RVAs: retail_167=0x00B434D0, steam_167=0x00B42B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SubtractBlockAvg8x8_SIMD = 47811u;
+
+// [function] VP6_SubtractBlock8x8_C | void VP6_SubtractBlock8x8_C(uint8_t *param_1,uint8_t *param_2,short *param_3,uint32_t param_4,uint32_t param_5,int param_6,int param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default C 8x8 block difference kernel assigned to _DAT_0120c774 in s3al_fn_47778, computing dst[i] = src[i] - pred[i].
+// RVAs: retail_167=0x00B43530, steam_167=0x00B42BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SubtractBlock8x8_C = 47812u;
+
+// [function] VP6_SubtractBlockIntra8x8_C | void VP6_SubtractBlockIntra8x8_C(uint8_t *param_1,short *param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default C 8x8 intra block difference kernel assigned to _DAT_0120c76c in s3al_fn_47778, computing dst[i] = src[i] - 0x80.
+// RVAs: retail_167=0x00B43780, steam_167=0x00B42E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SubtractBlockIntra8x8_C = 47813u;
+
+// [function] VP6_SubtractBlockAvg8x8_C | void VP6_SubtractBlockAvg8x8_C(uint8_t *param_1,uint8_t *param_2,uint8_t *param_3,short *param_4,uint32_t param_5,uint32_t param_6,int param_7,int param_8)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Default C 8x8 dual-ref averaged block difference kernel assigned to _DAT_0120cf8c in s3al_fn_47778, computing dst[i] = src[i] - (pred1[i] + pred2[i]) / 2.
+// RVAs: retail_167=0x00B43810, steam_167=0x00B42EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_SubtractBlockAvg8x8_C = 47814u;
+
+// [function] VP6_WriteSubBlockInterMode | void VP6_WriteSubBlockInterMode(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Maps sub-block inter coding mode {0->0, 2->1, 3->2, 4->3} and emits 2 raw bits to the bool coder at +0x4800 via s3al_fn_47833.
+// RVAs: retail_167=0x00B43BA0, steam_167=0x00B43250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_WriteSubBlockInterMode = 47815u;
+
+// [function] VP6_WriteMBMode | void VP6_WriteMBMode(int param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Bool-encodes one of 10 VP6 macroblock coding modes via s3al_fn_47627 using same-mode prob at +0x407a and tree 0x0113cb30 (terminated by node 9).
+// RVAs: retail_167=0x00B43C00, steam_167=0x00B432B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_WriteMBMode = 47816u;
+
+// [function] VP6_WriteMvComponent | void VP6_WriteMvComponent(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Bool-encodes a signed MV component using probs 0xcd/0x80/0xab/0x53/0xc7/0x8c/0x7d/0x68 and 7-bit raw magnitude (abs >> 2) for |mv| >= 28.
+// RVAs: retail_167=0x00B43E00, steam_167=0x00B434B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_WriteMvComponent = 47818u;
+
+// [function] VP6_EstimateMvComponentBits | uint32_t VP6_EstimateMvComponentBits(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Returns the bit-cost estimate for a signed MV component matching the exact branching thresholds (0, 4, 12, 16, 20, 28) of s3al_fn_47818.
+// RVAs: retail_167=0x00B43F10, steam_167=0x00B435C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EstimateMvComponentBits = 47819u;
+
+// [function] VP6_EncodeMBModeAndMV | void VP6_EncodeMBModeAndMV(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a macroblock mode via s3al_fn_47816, updates last mode at +0x210, and branches on modes 2, 6, and 7 (inter/golden/four-MV) for MV emission.
+// RVAs: retail_167=0x00B44790, steam_167=0x00B43E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EncodeMBModeAndMV = 47821u;
+
+// [function] VP6_GetModeCost | uint32_t VP6_GetModeCost(int param_1,int param_2,int param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Looks up the precomputed VP6 mode bit cost at offset 0x837c (same) or 0x83a4 (different, +10 stride) against the previous MB mode at offset 0x3bc with 3-MB border handling.
+// RVAs: retail_167=0x00B44930, steam_167=0x00B43FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_GetModeCost = 47822u;
+
+// [function] VP6_InitModeCostTable | void VP6_InitModeCostTable(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Builds the 10-entry same-mode (0x837c) and different-mode (0x83a4) cost tables by calling s3al_fn_47817 and storing cost accumulator 0x481c shifted right by 2.
+// RVAs: retail_167=0x00B449C0, steam_167=0x00B44070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_InitModeCostTable = 47824u;
+
+// [function] VP6_EncodeMVComponent | void VP6_EncodeMVComponent(int param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes or measures a VP6 motion-vector component delta, dispatching between bool coder s3al_fn_47627 and cost counter s3al_fn_47628 via flag 0x4818 with short-delta probabilities at 0x400a/0x400c.
+// RVAs: retail_167=0x00B44A30, steam_167=0x00B440E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EncodeMVComponent = 47825u;
+
+// [function] VP6_EncodeMotionVector | void VP6_EncodeMotionVector(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Selects predicted MV from offsets 0x44/0x46 (param_4==2) or 0x50/0x52 and encodes both X and Y components via s3al_fn_47825.
+// RVAs: retail_167=0x00B44EC0, steam_167=0x00B44570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EncodeMotionVector = 47826u;
+
+// [function] VP6_BuildMVCostTables | void VP6_BuildMVCostTables(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Enables cost-counting mode at offset 0x4818 and fills X/Y MV delta cost tables (offsets 0x93c4/0x93c8) for deltas -255..+255 (0x1ff entries) via s3al_fn_47825.
+// RVAs: retail_167=0x00B45A70, steam_167=0x00B45120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_BuildMVCostTables = 47830u;
+
+// [function] VP6_BuildTokenProbTree | void VP6_BuildTokenProbTree(uint32_t param_1,int *param_2,char *param_3,int *param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes the 11 (0xb) binary-tree node probabilities and split counts from a 12-token DCT histogram, splitting EOB+ZERO (indices 11 and 0) at the root node as in On2 VP6.
+// RVAs: retail_167=0x00B45F80, steam_167=0x00B45630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_BuildTokenProbTree = 47832u;
+
+// [function] VP6_BoolEncoder_WriteBits | void VP6_BoolEncoder_WriteBits(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Writes param_3 bits MSB-first to the VP6 boolean coder via s3al_fn_47627 using uniform probability 0x80 (128).
+// RVAs: retail_167=0x00B462A0, steam_167=0x00B45950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_BoolEncoder_WriteBits = 47833u;
+
+// [function] VP6_WriteFrameHeader | void VP6_WriteFrameHeader(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Writes the VP6 frame header: 1-bit frame type (0x43ca), 6-bit quantizer index (64-entry table at 0x01139828, fallback 0x1f), 1-bit separated-coeff flag (0x394), and on keyframes 5-bit version (0x1b0), 2-bit profile (0), and 1-bit interlace
+// RVAs: retail_167=0x00B462E0, steam_167=0x00B45990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_WriteFrameHeader = 47834u;
+
+// [function] VP6_Huffman_EncodeToken | void VP6_Huffman_EncodeToken(int param_1,int *param_2,uint32_t *param_3,uint8_t *param_4,int param_5,int param_6,uint8_t *param_7)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Writes a VP6 DCT token to the raw bitstream at offset 0x3ff8 via s3al_fn_47849 using Huffman tables, coding zero runs >=8 with an escape code plus 6-bit (run-8).
+// RVAs: retail_167=0x00B464C0, steam_167=0x00B45B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Huffman_EncodeToken = 47835u;
+
+// [function] VP6_Bool_EncodeToken | void VP6_Bool_EncodeToken(uint32_t param_1,uint32_t param_2,uint32_t *param_3,int param_4,uint8_t *param_5,uint8_t *param_6,char *param_7,int param_8)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Encodes a VP6 DCT token via bool coder s3al_fn_47627, coding zero runs >=8 with escape plus 6 bits using probabilities param_6[8..13] (VP6 14-entry zero_run_probs).
+// RVAs: retail_167=0x00B466B0, steam_167=0x00B45D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_Bool_EncodeToken = 47836u;
+
+// [function] VP6_PackCoefficientsHuffman | void VP6_PackCoefficientsHuffman(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates coeff probabilities (s3al_fn_47837/47838/47839), writes optional 8-bit field (0x39c), calls s3al_fn_47618, and packs MB coefficients from border offset 3 via Huffman token encoder s3al_fn_47835 (shown as caller of 0x00B464C0).
+// RVAs: retail_167=0x00B47D40, steam_167=0x00B473F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PackCoefficientsHuffman = 47840u;
+
+// [function] VP6_PackCoefficientsBool | void VP6_PackCoefficientsBool(uint32_t param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Updates coeff probabilities (s3al_fn_47837/47838/47839), writes optional 8-bit field (0x39c), and packs MB coefficients from border offset 3 via bool-coded token encoder s3al_fn_47836 (shown as caller of 0x00B466B0).
+// RVAs: retail_167=0x00B47FD0, steam_167=0x00B47680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PackCoefficientsBool = 47841u;
+
+// [function] VP6_PackFrame | void VP6_PackFrame(int param_1)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes VP6 header writer (0xaf58), bool coder (0x4800), and either coeff bool coder (0x4820) or Huffman writer (0x3ff8) via flag 0x2b88; sole caller of frame header, MV prob, and coefficient packing functions.
+// RVAs: retail_167=0x00B48250, steam_167=0x00B47900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PackFrame = 47842u;
+
+// [function] VP6_PredictBlock | void VP6_PredictBlock(int param_1,uint32_t param_2)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Generates the prediction block for MB mode at offset 0x10 via s3al_fn_47654/DAT_0120c4e4 or reference copy DAT_0120c774 from last (0x234) or golden (0x230) frame buffers.
+// RVAs: retail_167=0x00B48400, steam_167=0x00B47AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_PredictBlock = 47843u;
+
+// [function] VP6_ApplyDCPrediction | void VP6_ApplyDCPrediction(int param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes predicted DC from neighbor entries (param_3/param_4/param_5) using mode reference table 0x0113aa10 and subtracts quant-scaled prediction from residual block DC at offset 0x4a5c.
+// RVAs: retail_167=0x00B484F0, steam_167=0x00B47BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_ApplyDCPrediction = 47844u;
+
+// [function] VP6_EncodeBlock | void VP6_EncodeBlock(int *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Per-8x8-block VP6 encode pipeline: prediction (s3al_fn_47843), residual subtraction (DAT_0120c4d4), DC prediction (s3al_fn_47844), FDCT (DAT_0120c4c8), quantization (s3al_fn_47776), sparsity-dispatched IDCT (param_1[0x94]), and reconstructi
+// RVAs: retail_167=0x00B48580, steam_167=0x00B47C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EncodeBlock = 47845u;
+
+// [function] VP6_EncodeMacroblock | void VP6_EncodeMacroblock(int param_1,int param_2,int param_3)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Reads MB mode at offset 0x3fc0 with 3-MB border (param_2-3) and stride 0x21c, computes block offsets, and calls VP6_EncodeBlock (s3al_fn_47845) four times for the macroblock.
+// RVAs: retail_167=0x00B48680, steam_167=0x00B47D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VP6_EncodeMacroblock = 47846u;
 
 // [function] rad_start_session
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -92643,6 +95263,16 @@ inline constexpr uint32_t World_Host_InitStringTable = 49624u;
 // RVAs: retail_167=0x00B852B0, steam_167=0x00B848D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StaticInit_TreeRandomGlobalHandle = 49632u;
 
+// [function] SpeedTree_Matrices_RegisterAtExit | void SpeedTree_Matrices_RegisterAtExit(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MSVC dynamic initializer registering SpeedTree_Matrices_Destroy via crt_atexit.
+// RVAs: retail_167=0x00B85530, steam_167=0x00B84B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_Matrices_RegisterAtExit = 49647u;
+
+// [function] ElapsedClock_DynamicInitializer | void ElapsedClock_DynamicInitializer(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: MSVC dynamic initializer calling ElapsedClock_ConstructAndOptionallyStart(0,0) and registering its destructor (UNK_00f936c0) via crt_atexit.
+// RVAs: retail_167=0x00B85550, steam_167=0x00B84B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ElapsedClock_DynamicInitializer = 49649u;
+
 // [function] TransformBounds_InitializeMinimum | void TransformBounds_InitializeMinimum(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B8AB00, steam_167=0x00B8A120, ea_169=unmapped, origin_169=unmapped
@@ -92652,6 +95282,11 @@ inline constexpr uint32_t TransformBounds_InitializeMinimum = 50119u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B8AB20, steam_167=0x00B8A140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformBounds_InitializeMaximum = 50120u;
+
+// [function] StaticInit_JobRngSeed | void StaticInit_JobRngSeed(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Static initializer calling JobRng_Seed(0xffffffff).
+// RVAs: retail_167=0x00B8AB40, steam_167=0x00B8A160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_JobRngSeed = 50121u;
 
 // [function] UISound_Init_ui_photo_zoom_in_chp | void UISound_Init_ui_photo_zoom_in_chp(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Static initializer hashing UI sound event name 'ui_photo_zoom_in_chp' into a global 64-bit ID.
@@ -93272,6 +95907,11 @@ inline constexpr uint32_t TreeLeafFallManager_CreateEffect = 50652u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Creates and immediately closes named mutex 'TS3Patch_956BF9F2-CD47-4b95-919E-02FD9A1F5B3D', records GetLastError, and registers an atexit handler.
 // RVAs: retail_167=0x00B91260, steam_167=0x00B90880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TS3Patch_InitMutexCheck = 50714u;
+
+// [function] EAText_StyleManager_StaticTerm | void EAText_StyleManager_StaticTerm(void)
+// Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Static terminator called from EAText_InitStyleManager that resets the StyleManager vtable, walks the global bucket table decrementing entry refcounts at +0x278 and freeing via allocator vtable+0xc, and deletes the critical section at 0x11b2
+// RVAs: retail_167=0x00B914D0, steam_167=0x00B90AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleManager_StaticTerm = 50733u;
 
 // [function] StaticTerm_FreeGlobal_01148e1c | void StaticTerm_FreeGlobal_01148e1c(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit freer for global 0x01148e1c
