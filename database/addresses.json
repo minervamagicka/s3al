@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 3,
+  "db_revision": 4,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {

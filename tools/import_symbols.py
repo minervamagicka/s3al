@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
 Merges a Ghidra symbol export JSON (produced by tools/ghidra/export_s3al.py)
-or a CSV match table into database/addresses.json while preserving all permanent
-numeric IDs and assigning sequential new IDs to newly discovered symbols.
+into database/addresses.json while preserving all permanent numeric IDs.
+
+When a newly named function matches an already-indexed unnamed function in
+`database/functions.csv`, its permanent numeric ID and pre-matched cross-build RVAs
+are automatically promoted from `functions.csv` into `addresses.json`!
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -15,7 +19,17 @@ from pathlib import Path
 from build_db import parse_u32, sanitize_cpp_identifier
 
 
-def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: bool) -> None:
+def merge_ghidra_export(
+    addresses_path: Path,
+    export_path: Path,
+    bump_revision: bool,
+    functions_path: Path | None = None,
+) -> None:
+    if functions_path is None:
+        candidate = addresses_path.parent / "functions.csv"
+        if candidate.exists():
+            functions_path = candidate
+
     db = json.loads(addresses_path.read_text(encoding="utf-8"))
     export_doc = json.loads(export_path.read_text(encoding="utf-8"))
 
@@ -27,7 +41,25 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
         entry["name"]: entry for entry in addresses if entry.get("name")
     }
     known_count = len(addresses)
-    max_id = max((int(entry["id"]) for entry in addresses), default=0)
+
+    unnamed_rows: list[dict] = []
+    unnamed_fieldnames = ["id", "retail_167", "steam_167", "ea_169", "origin_169"]
+    unnamed_by_rva: dict[int, dict] = {}
+    if functions_path is not None and functions_path.exists():
+        with functions_path.open("r", encoding="utf-8", newline="") as fp:
+            reader = csv.DictReader(fp)
+            if reader.fieldnames:
+                unnamed_fieldnames = list(reader.fieldnames)
+            unnamed_rows = list(reader)
+        for row in unnamed_rows:
+            r = parse_u32(row.get(version_key), f"functions.csv[{row['id']}].{version_key}")
+            if r != 0:
+                unnamed_by_rva[r] = row
+
+    max_id = max(
+        [int(entry["id"]) for entry in addresses] + [int(r["id"]) for r in unnamed_rows],
+        default=0,
+    )
 
     # Symbols are matched by name, so one name at two addresses (e.g. overloads) is ambiguous.
     rvas_by_name: dict[str, set[int]] = {}
@@ -46,7 +78,9 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
         )
 
     added = 0
+    promoted = 0
     updated = 0
+    promoted_ids: set[int] = set()
 
     for sym in incoming_symbols:
         name = sym["name"].strip()
@@ -64,27 +98,41 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
             if sym.get("comment") and not existing.get("comment"):
                 existing["comment"] = sym["comment"]
         else:
-            max_id += 1
+            unnamed_match = unnamed_by_rva.get(rva_int)
+            if unnamed_match is not None and int(unnamed_match["id"]) not in promoted_ids:
+                entry_id = int(unnamed_match["id"])
+                promoted_ids.add(entry_id)
+                promoted += 1
+                carried_rvas = {
+                    k: (unnamed_match.get(k) or "").strip() or None
+                    for k in ("retail_167", "steam_167", "ea_169", "origin_169")
+                }
+                carried_rvas[version_key] = rva_hex
+            else:
+                max_id += 1
+                entry_id = max_id
+                carried_rvas = {
+                    "retail_167": None,
+                    "steam_167": None,
+                    "ea_169": None,
+                    "origin_169": None,
+                }
+                carried_rvas[version_key] = rva_hex
+
             new_entry = {
-                "id": max_id,
+                "id": entry_id,
                 "name": name,
                 "cpp_identifier": sanitize_cpp_identifier(name),
                 "kind": sym.get("kind", "function"),
                 "signature": sym.get("signature", ""),
                 "comment": sym.get("comment", ""),
-                "rvas": {
-                    "retail_167": None,
-                    "steam_167": None,
-                    "ea_169": None,
-                    "origin_169": None,
-                },
+                "rvas": carried_rvas,
             }
-            new_entry["rvas"][version_key] = rva_hex
             addresses.append(new_entry)
             by_name[name] = new_entry
             added += 1
 
-    # A new name at an address that already has an ID is most likely a rename, not a new symbol.
+    # A new name at an address that already has a NAMED ID in addresses.json is most likely a rename.
     owners = {
         parse_u32(entry.get("rvas", {}).get(version_key), f"id[{entry['id']}].rvas"): entry
         for entry in addresses[:known_count]
@@ -104,6 +152,13 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
             "change its name in addresses.json first:\n" + "\n".join(renamed)
         )
 
+    if promoted_ids and functions_path is not None:
+        remaining_rows = [r for r in unnamed_rows if int(r["id"]) not in promoted_ids]
+        with functions_path.open("w", encoding="utf-8", newline="") as fp:
+            writer = csv.DictWriter(fp, fieldnames=unnamed_fieldnames, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(remaining_rows)
+
     if (added > 0 or updated > 0) and bump_revision:
         db["db_revision"] = int(db.get("db_revision", 1)) + 1
 
@@ -112,7 +167,8 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
     addresses_path.write_text(json.dumps(db, indent=2) + "\n", encoding="utf-8")
     print(
         f"[s3al] Merged {export_path.name} ({version_key}): "
-        f"+{added} new, ~{updated} updated (total={len(addresses)}, rev={db.get('db_revision', 1)})"
+        f"+{added} named ({promoted} promoted from functions.csv), ~{updated} updated "
+        f"(named={len(addresses)}, rev={db.get('db_revision', 1)})"
     )
 
 
@@ -129,13 +185,24 @@ def main() -> int:
         help="Path to database/addresses.json",
     )
     parser.add_argument(
+        "--functions",
+        type=Path,
+        default=None,
+        help="Optional path to database/functions.csv",
+    )
+    parser.add_argument(
         "--no-bump",
         action="store_true",
         help="Do not increment db_revision when changes occur",
     )
     args = parser.parse_args()
 
-    merge_ghidra_export(args.addresses, args.export_json, bump_revision=not args.no_bump)
+    merge_ghidra_export(
+        args.addresses,
+        args.export_json,
+        bump_revision=not args.no_bump,
+        functions_path=args.functions,
+    )
     return 0
 
 

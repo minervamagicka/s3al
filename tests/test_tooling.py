@@ -260,11 +260,11 @@ class S3alToolingTests(unittest.TestCase):
         exact_rva, _ = query_db.lookup_by_address(versions, entries, 0x00B7F371)
         self.assertEqual([e["id"] for e in exact_rva], [1])
 
-        # Nearest preceding symbol lookup (+0x1F past Retail 1.67 ExeEntryPoint VA)
-        exact_none, nearest = query_db.lookup_by_address(versions, entries, 0x00F7FD51 + 0x1F)
+        # Nearest preceding symbol lookup (+0x05 inside 10-byte Retail 1.67 ExeEntryPoint)
+        exact_none, nearest = query_db.lookup_by_address(versions, entries, 0x00F7FD51 + 0x05)
         self.assertEqual(exact_none, [])
         self.assertEqual(nearest["retail_167"]["entry"]["id"], 1)
-        self.assertEqual(nearest["retail_167"]["offset"], 0x1F)
+        self.assertEqual(nearest["retail_167"]["offset"], 0x05)
 
         stats = query_db.compute_stats(versions, addresses_doc)
         self.assertGreaterEqual(stats["total_entries"], 1)
@@ -286,7 +286,7 @@ class S3alToolingTests(unittest.TestCase):
             self.assertIn("retail_167", html)
             self.assertIn("VER_LABELS", html)
 
-            # Verify balanced-bracket [verified: ...] badge extraction & sidecar bugs.json
+            # Verify balanced-bracket [verified: ...] badge extraction
             tier, detail, clean, docs = build_site.parse_comment_metadata(
                 10, "[verified: owner [this+0xC] check] Handler body <docs/55>"
             )
@@ -295,19 +295,88 @@ class S3alToolingTests(unittest.TestCase):
             self.assertEqual(clean, "Handler body")
             self.assertEqual(docs, ["docs/55"])
 
-            bugs_file = Path(tmp) / "bugs.json"
-            bugs_file.write_text(
-                json.dumps({"bugs": [{"address_id": 1, "bug_id": "TS3-01", "title": "Test bug"}]}),
+    def test_unnamed_functions_csv_build_and_promotion(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            addresses_path = tmp_path / "addresses.json"
+            functions_path = tmp_path / "functions.csv"
+            export_path = tmp_path / "retail_export.json"
+            out_bin = tmp_path / "s3al.bin"
+            out_hdr = tmp_path / "s3al_ids.hpp"
+
+            addresses_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "db_revision": 1,
+                        "addresses": [
+                            {
+                                "id": 1,
+                                "name": "ExeEntryPoint",
+                                "cpp_identifier": "ExeEntryPoint",
+                                "kind": "function",
+                                "rvas": {
+                                    "retail_167": "0x00B7FD51",
+                                    "steam_167": "0x00B7F371",
+                                    "ea_169": None,
+                                    "origin_169": None,
+                                },
+                            }
+                        ],
+                    }
+                ),
                 encoding="utf-8",
             )
-            index_with_bugs = build_site.build_site(
-                REPO_ROOT / "database" / "versions.json",
-                REPO_ROOT / "database" / "addresses.json",
-                REPO_ROOT / "assets" / "seal_logo.png",
-                out_dir,
-                bugs_file,
+            functions_path.write_text(
+                "id,retail_167,steam_167,ea_169,origin_169\n"
+                "500,0x00123450,0x00123000,,\n"
+                "501,0x00234560,0x00234000,,\n",
+                encoding="utf-8",
             )
-            self.assertIn("TS3-01", index_with_bugs.read_text(encoding="utf-8"))
+
+            # 1. Unnamed functions compile into s3al.bin (3 entries) but stay out of s3al_ids.hpp (1 named)
+            build_db.build_database(
+                REPO_ROOT / "database" / "versions.json",
+                addresses_path,
+                out_bin,
+                out_hdr,
+                functions_path,
+            )
+            blob = out_bin.read_bytes()
+            _, _, _, _, _, entry_cnt, name_cnt, _, _ = struct.unpack_from("<IHHIIIIII", blob, 0)
+            self.assertEqual(entry_cnt, 3)
+            self.assertEqual(name_cnt, 1)
+            hdr_text = out_hdr.read_text(encoding="utf-8")
+            self.assertIn("ExeEntryPoint = 1u;", hdr_text)
+            self.assertNotIn("500u", hdr_text)
+
+            # 2. Naming retail_167 0x00123450 promotes permanent ID #500 (carrying steam_167 0x00123000!)
+            export_path.write_text(
+                json.dumps(
+                    {
+                        "version_key": "retail_167",
+                        "symbols": [
+                            {"name": "CAS_RebuildThumbnails", "kind": "function", "rva": "0x00123450"}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            import_symbols.merge_ghidra_export(
+                addresses_path, export_path, bump_revision=True, functions_path=functions_path
+            )
+            merged_db = json.loads(addresses_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(merged_db["addresses"]), 2)
+            promoted = merged_db["addresses"][1]
+            self.assertEqual(promoted["id"], 500)
+            self.assertEqual(promoted["name"], "CAS_RebuildThumbnails")
+            self.assertEqual(promoted["rvas"]["retail_167"], "0x00123450")
+            self.assertEqual(promoted["rvas"]["steam_167"], "0x00123000")
+
+            # And #500 is removed from functions.csv while #501 remains
+            remaining_csv = functions_path.read_text(encoding="utf-8")
+            self.assertNotIn("500,", remaining_csv)
+            self.assertIn("501,", remaining_csv)
 
     def test_x86_decoder_handles_va_and_rel32_boundaries(self) -> None:
         # push 0x01011234 (68 34 12 01 01) + call rel32 (E8 11 22 33 44) + ret 4 (C2 04 00)

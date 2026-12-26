@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
 Generates a zero-dependency static HTML Symbol Browser from database/versions.json,
-database/addresses.json, and optional database/bugs.json for deployment to GitHub Pages.
+database/addresses.json, and optional database/functions.csv for GitHub Pages.
+
+Named entries carry full metadata and verification-evidence badges; unnamed indexed
+functions from `database/functions.csv` are packed as compact integer tuples so the
+entire ~50,000+ function index loads and filters instantaneously in the browser.
 
 Usage:
   python tools/build_site.py --out-dir site
@@ -16,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from build_db import parse_u32, sanitize_cpp_identifier
+from build_db import load_unnamed_functions_csv, parse_u32, sanitize_cpp_identifier
 
 GENERIC_VER_DETAILS = {
     "verified",
@@ -95,38 +99,10 @@ def parse_comment_metadata(eid: int, comment: str) -> tuple[str, str, str, list[
     else:
         tier = "structural"
 
-    # If the body comment was empty and the [verified: ...] clause contains specific
-    # structural facts (e.g. "0x11D6A78 + 59 * 0x24" or "descriptor +0x0C"), surface it!
     if not text and ver_detail and low not in GENERIC_VER_DETAILS:
         text = ver_detail
 
     return tier, ver_detail, text, doc_refs
-
-
-def load_bug_map(bugs_path: Path | None) -> tuple[dict[int, list[dict]], dict[str, list[dict]]]:
-    """
-    Loads optional `database/bugs.json` mapping symbol IDs or names to known TS3 engine bugs.
-    Format supported:
-      { "bugs": [ { "symbol": "Name", "id": 123, "bug_id": "BUG-1", "title": "...", "url": "..." } ] }
-    """
-    by_id: dict[int, list[dict]] = {}
-    by_name: dict[str, list[dict]] = {}
-    if not bugs_path or not bugs_path.exists():
-        return by_id, by_name
-
-    doc = json.loads(bugs_path.read_text(encoding="utf-8"))
-    for b in doc.get("bugs", []):
-        record = {
-            "label": (b.get("bug_id") or b.get("label") or "Engine Bug").strip(),
-            "title": (b.get("title") or b.get("summary") or "").strip(),
-            "url": (b.get("url") or "").strip(),
-        }
-        if b.get("address_id") is not None or isinstance(b.get("id"), int):
-            aid = int(b.get("address_id") if b.get("address_id") is not None else b["id"])
-            by_id.setdefault(aid, []).append(record)
-        elif b.get("symbol"):
-            by_name.setdefault(str(b["symbol"]).strip(), []).append(record)
-    return by_id, by_name
 
 
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -154,8 +130,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       --purple-soft: rgba(188, 140, 255, 0.14);
       --warn: #f2cc60;
       --warn-soft: rgba(242, 204, 96, 0.14);
-      --danger: #ff7b72;
-      --danger-soft: rgba(255, 123, 114, 0.15);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
@@ -247,8 +221,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
     .pill:hover { color: var(--text); background: var(--panel-hover); }
     .pill.active { background: var(--blue-soft); border-color: var(--blue); color: var(--text); }
-    .pill.bug-pill { border-color: rgba(255, 123, 114, 0.4); color: var(--danger); }
-    .pill.bug-pill.active { background: var(--danger-soft); border-color: var(--danger); color: #ffa198; }
     .legend {
       margin-top: 12px;
       padding: 9px 14px;
@@ -308,10 +280,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .id-cell { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
     .sym-header { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .sym-name { font-family: var(--mono); font-weight: 600; color: var(--text); word-break: break-all; }
+    .sym-name.unnamed { color: var(--muted); font-weight: 500; }
     .sym-sig { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
     .sym-note { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
     .tag-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .kind-tag, .ver-badge, .doc-badge, .bug-badge {
+    .kind-tag, .ver-badge, .doc-badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -331,6 +304,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .ver-bytes { background: var(--purple-soft); border-color: rgba(188, 140, 255, 0.35); color: var(--purple); }
     .ver-structural { background: var(--teal-soft); border-color: rgba(57, 210, 192, 0.3); color: #6ee7d8; }
     .ver-fn_entry { background: rgba(142, 163, 195, 0.12); border-color: rgba(142, 163, 195, 0.28); color: #b5c6df; }
+    .ver-bijection { background: rgba(88, 166, 255, 0.1); border-color: rgba(88, 166, 255, 0.28); color: #8fc3ff; }
     .ver-unverified { background: var(--warn-soft); border-color: rgba(242, 204, 96, 0.3); color: var(--warn); }
     .doc-badge {
       background: rgba(88, 166, 255, 0.09);
@@ -339,12 +313,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       font-weight: 500;
     }
     a.doc-badge:hover { color: var(--text); border-color: var(--blue); text-decoration: none; }
-    .bug-badge {
-      background: var(--danger-soft);
-      border: 1px solid rgba(255, 123, 114, 0.4);
-      color: var(--danger);
-    }
-    a.bug-badge:hover { color: #ffb3ad; border-color: var(--danger); text-decoration: none; }
     .addr {
       font-family: var(--mono);
       font-size: 0.81rem;
@@ -386,12 +354,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <img src="seal_logo.png" alt="s3al seal logo" />
         <div>
           <h1>Sims 3 Address Library (<code>s3al</code>)</h1>
-          <p>Interactive cross-version symbol &amp; address explorer for Sims 3 <code>.asi</code> modders</p>
+          <p>Interactive cross-version symbol &amp; full-binary function explorer for Sims 3 <code>.asi</code> modders</p>
         </div>
       </div>
       <div class="badges">
         <span class="badge green" id="rev-badge">DB Rev —</span>
-        <span class="badge" id="count-badge">0 Symbols</span>
+        <span class="badge" id="named-badge">0 Named</span>
+        <span class="badge" id="total-badge" style="display:none">0 Total Indexed</span>
         <a class="badge" href="https://github.com/minervamagicka/s3al" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
       </div>
     </header>
@@ -400,7 +369,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     <section class="controls">
       <div class="search-box">
-        <input id="search-input" type="search" placeholder="Search symbol, #ID, note, or paste a hex VA/RVA (0x0059AF50 or 0059af50)..." autocomplete="off" autofocus />
+        <input id="search-input" type="search" placeholder="Search symbol, #ID, note, or paste ANY Ghidra hex VA/RVA (0x0059AF50 or 0059af50)..." autocomplete="off" autofocus />
       </div>
       <div class="pill-group" id="kind-filters">
         <button class="pill active" data-kind="all">All</button>
@@ -418,8 +387,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <option value="bytes">&#10003; Exe Bytes</option>
         <option value="runtime">&#10003; Live / Emulator</option>
         <option value="fn_entry">&#10003; Ghidra Fn Entry</option>
+        <option value="bijection">&#10003; 1-to-1 CFG Bijection (Unnamed)</option>
       </select>
-      <button class="pill bug-pill" id="bug-filter" style="display:none" title="Show only symbols with documented TS3 engine bugs">Known Bugs</button>
+      <button class="pill" id="unnamed-toggle" style="display:none" title="Browse unnamed CFG-indexed functions (hex & #ID searches always include them automatically)">Include Unnamed</button>
       <div class="pill-group">
         <button class="pill active" id="mode-va" title="Show Ghidra Virtual Addresses (0x00400000 + RVA)">VA (0x400000+)</button>
         <button class="pill" id="mode-rva" title="Show Relative Virtual Addresses (offset from ImageBase)">RVA</button>
@@ -427,7 +397,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </section>
 
     <div class="legend">
-      <span><strong>About Verification Badges:</strong> Badges show how each <em>address</em> was proven (e.g. Mono <code>.data</code> binding table, decompile, exe bytes, or Ghidra function start). Symbol names are community/RE labels, not official EA debug symbols.</span>
+      <span><strong>About Verification Badges:</strong> Badges show how each <em>address</em> was proven (Mono <code>.data</code> binding table, decompile, exe bytes, Ghidra function start, or 1-to-1 Steam&harr;Retail CFG bijection). Paste <em>any</em> Ghidra hex address to find its permanent <code>s3al</code> ID!</span>
       <span>Hover any badge for exact proof details.</span>
     </div>
 
@@ -435,7 +405,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     <div class="status-row">
       <span id="results-summary">Loading symbols...</span>
-      <span>Click any hex address or <code>s3al::id::*</code> button to copy</span>
+      <span>Click any hex address or C++ SDK snippet to copy</span>
     </div>
 
     <div class="table-wrap">
@@ -466,13 +436,40 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       bytes: "\u2713 Exe Bytes",
       structural: "\u2713 Verified",
       fn_entry: "\u2713 Fn Entry",
+      bijection: "\u2713 Bijection",
       unverified: "Unverified",
     };
+
+    // Hydrate compact unnamed function tuples `[id, rva0, rva1, ...]`
+    const UNNAMED_ENTRIES = (DB.unnamed || []).map((row) => {
+      const id = row[0];
+      const rvas = row.slice(1);
+      const anchorRva = rvas[1] || rvas[0] || 0;
+      const anchorBase = (DB.versions[1] ? DB.versions[1].base : 0x400000);
+      const subLabel = anchorRva
+        ? ("sub_" + ((anchorBase + anchorRva) >>> 0).toString(16).toUpperCase().padStart(8, "0"))
+        : ("sub_id_" + id);
+      return {
+        id: id,
+        name: subLabel,
+        unnamed: true,
+        cpp: "",
+        kind: "function",
+        vtier: "bijection",
+        vdetail: "1-to-1 CFG & x86-32 instruction bijection across Steam 1.67 and DVD/Retail 1.67",
+        sig: "",
+        comment: "",
+        rvas: rvas,
+        search: id + " " + subLabel.toLowerCase(),
+      };
+    });
+
+    const ALL_ENTRIES = DB.entries.concat(UNNAMED_ENTRIES);
 
     let showVA = true;
     let activeKind = "all";
     let activeVer = "all";
-    let onlyBugs = false;
+    let showUnnamed = false;
     let filtered = [];
     let renderedCount = 0;
 
@@ -492,7 +489,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (/^0x[0-9a-fA-F]+$/.test(raw)) {
         return parseInt(raw, 16);
       }
-      // Bare 6-8 digit hex pasted from Ghidra / x32dbg (e.g. "0059af50" or "00446820")
       if (/^[0-9a-fA-F]{6,8}$/.test(raw)) {
         const hasHexLetter = /[a-fA-F]/.test(raw);
         const hasLeadingZero = raw.startsWith("0");
@@ -505,28 +501,31 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function initHeader() {
       document.getElementById("rev-badge").textContent = "DB Rev " + DB.db_revision;
-      document.getElementById("count-badge").textContent = DB.entries.length.toLocaleString() + " Symbols";
+      document.getElementById("named-badge").textContent = DB.entries.length.toLocaleString() + " Named";
 
-      const totalBugs = DB.entries.reduce((acc, e) => acc + (e.bugs && e.bugs.length ? 1 : 0), 0);
-      if (totalBugs > 0) {
-        const bugBtn = document.getElementById("bug-filter");
-        bugBtn.style.display = "inline-block";
-        bugBtn.textContent = "Known Bugs (" + totalBugs + ")";
+      if (UNNAMED_ENTRIES.length > 0) {
+        const totalBadge = document.getElementById("total-badge");
+        totalBadge.style.display = "inline-block";
+        totalBadge.textContent = ALL_ENTRIES.length.toLocaleString() + " Total Indexed";
+
+        const unBtn = document.getElementById("unnamed-toggle");
+        unBtn.style.display = "inline-block";
+        unBtn.textContent = "Include Unnamed (" + UNNAMED_ENTRIES.length.toLocaleString() + ")";
       }
 
       const cardsEl = document.getElementById("version-cards");
       const headEl = document.getElementById("table-head");
 
       DB.versions.forEach((v, idx) => {
-        const mapped = DB.entries.reduce((acc, e) => acc + (e.rvas[idx] ? 1 : 0), 0);
-        const pct = DB.entries.length ? ((mapped / DB.entries.length) * 100).toFixed(1) : "0.0";
+        const mappedTotal = ALL_ENTRIES.reduce((acc, e) => acc + (e.rvas[idx] ? 1 : 0), 0);
+        const pct = ALL_ENTRIES.length ? ((mappedTotal / ALL_ENTRIES.length) * 100).toFixed(1) : "0.0";
         const tdsText = v.tds ? ("PE " + hex32(v.tds)) : "Help Wanted (PE pending)";
 
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML =
           '<div class="card-title"><span>' + escapeHtml(v.display_name) + '</span><span>' + pct + '%</span></div>' +
-          '<div class="card-meta">' + escapeHtml(v.exe) + ' &bull; ' + escapeHtml(tdsText) + ' &bull; ' + mapped.toLocaleString() + ' mapped</div>' +
+          '<div class="card-meta">' + escapeHtml(v.exe) + ' &bull; ' + escapeHtml(tdsText) + ' &bull; ' + mappedTotal.toLocaleString() + ' mapped</div>' +
           '<div class="bar"><div style="width:' + pct + '%"></div></div>';
         cardsEl.appendChild(card);
 
@@ -559,7 +558,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         let bestDelta = null;
         let bestEntry = null;
         let bestRva = 0;
-        for (const e of DB.entries) {
+        for (const e of ALL_ENTRIES) {
           const erva = e.rvas[vIdx];
           if (!erva) continue;
           for (const c of cands) {
@@ -598,10 +597,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const plainIntVal = isPlainInt ? parseInt(raw, 10) : null;
       const needle = raw.toLowerCase();
 
-      filtered = DB.entries.filter((e) => {
+      // Automatically include unnamed functions whenever searching by hex address, #ID, plain ID,
+      // sub_XXXX, or when activeVer === 'bijection' or showUnnamed is enabled!
+      const pool = (
+        showUnnamed ||
+        activeVer === "bijection" ||
+        exactHashId !== null ||
+        hexVal !== null ||
+        isPlainInt ||
+        needle.startsWith("sub_")
+      ) ? ALL_ENTRIES : DB.entries;
+
+      filtered = pool.filter((e) => {
         if (activeKind !== "all" && e.kind !== activeKind) return false;
         if (activeVer !== "all" && e.vtier !== activeVer) return false;
-        if (onlyBugs && (!e.bugs || e.bugs.length === 0)) return false;
         if (!raw) return true;
 
         if (exactHashId !== null) return e.id === exactHashId;
@@ -613,11 +622,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           }
           return false;
         }
-        if (isPlainInt && e.id === plainIntVal) return true;
+        if (isPlainInt) {
+          if (e.id === plainIntVal) return true;
+          return !e.unnamed && e.search.includes(needle);
+        }
         return e.search.includes(needle);
       });
 
-      // Put exact numeric ID or exact name prefix matches at the top
       if (isPlainInt) {
         filtered.sort((a, b) => (a.id === plainIntVal ? -1 : b.id === plainIntVal ? 1 : a.id - b.id));
       }
@@ -626,7 +637,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const nearestLines = computeNearest(hexVal);
         if (nearestLines.length > 0) {
           nearestEl.innerHTML =
-            "<strong>No exact symbol at " + hex32(hexVal) + ".</strong> Nearest preceding symbol per build:" +
+            "<strong>No exact symbol at " + hex32(hexVal) + ".</strong> Nearest preceding indexed function/symbol per build:" +
             '<ul class="nearest-list">' + nearestLines.join("") + "</ul>";
           nearestEl.style.display = "block";
         }
@@ -646,17 +657,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const e = filtered[i];
         const tr = document.createElement("tr");
 
-        let bugHtml = "";
-        if (e.bugs && e.bugs.length) {
-          bugHtml = e.bugs.map((b) => {
-            const tip = b.title ? escapeHtml(b.title) : "Documented Sims 3 engine bug";
-            if (b.url) {
-              return '<a class="bug-badge" href="' + escapeHtml(b.url) + '" target="_blank" rel="noopener" title="' + tip + '">Bug: ' + escapeHtml(b.label) + "</a>";
-            }
-            return '<span class="bug-badge" title="' + tip + '">Bug: ' + escapeHtml(b.label) + "</span>";
-          }).join("");
-        }
-
         let docsHtml = "";
         if (e.docs && e.docs.length) {
           docsHtml = e.docs.map((d) => {
@@ -666,13 +666,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         const verLabel = VER_LABELS[e.vtier] || VER_LABELS.structural;
         const verTooltip = e.vdetail
-          ? ("Address verified via: " + e.vdetail + " (proves address; name is community/RE label)")
+          ? ("Address verified via: " + e.vdetail + (e.unnamed ? "" : " (proves address; name is community/RE label)"))
           : "Unverified community address";
 
+        const nameCls = e.unnamed ? "sym-name unnamed" : "sym-name";
         let html =
           '<td class="id-cell">#' + e.id + "</td>" +
           "<td>" +
-            '<div class="sym-header"><span class="sym-name">' + escapeHtml(e.name) + "</span>" + bugHtml + docsHtml + "</div>" +
+            '<div class="sym-header"><span class="' + nameCls + '">' + escapeHtml(e.name) + "</span>" + docsHtml + "</div>" +
             (e.sig ? '<div class="sym-sig">' + escapeHtml(e.sig) + "</div>" : "") +
             (e.comment ? '<div class="sym-note">' + escapeHtml(e.comment) + "</div>" : "") +
           "</td>" +
@@ -691,7 +692,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           }
         }
 
-        const cppToken = e.cpp ? ("s3al::id::" + e.cpp) : String(e.id);
+        const cppToken = e.cpp ? ("s3al::id::" + e.cpp) : ("s3al::resolve(" + e.id + "u)");
         html +=
           '<td><button class="copy-btn" data-copy="' + escapeHtml(cppToken) + '">' +
           escapeHtml(cppToken) + "</button></td>";
@@ -704,7 +705,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       renderedCount = end;
 
       document.getElementById("results-summary").textContent =
-        "Showing " + renderedCount.toLocaleString() + " of " + filtered.length.toLocaleString() + " matching symbol(s)";
+        "Showing " + renderedCount.toLocaleString() + " of " + filtered.length.toLocaleString() + " matching entry(s)";
       document.getElementById("load-more-btn").style.display =
         renderedCount < filtered.length ? "block" : "none";
     }
@@ -727,9 +728,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       runFilter();
     });
 
-    document.getElementById("bug-filter").addEventListener("click", (ev) => {
-      onlyBugs = !onlyBugs;
-      ev.currentTarget.classList.toggle("active", onlyBugs);
+    document.getElementById("unnamed-toggle").addEventListener("click", (ev) => {
+      showUnnamed = !showUnnamed;
+      ev.currentTarget.classList.toggle("active", showUnnamed);
       runFilter();
     });
 
@@ -769,11 +770,15 @@ def build_site(
     addresses_path: Path,
     logo_path: Path | None,
     out_dir: Path,
-    bugs_path: Path | None = None,
+    functions_path: Path | None = None,
 ) -> Path:
     versions_doc = json.loads(versions_path.read_text(encoding="utf-8"))
     addresses_doc = json.loads(addresses_path.read_text(encoding="utf-8"))
-    bugs_by_id, bugs_by_name = load_bug_map(bugs_path)
+
+    if functions_path is None:
+        default_csv = addresses_path.parent / "functions.csv"
+        if default_csv.exists():
+            functions_path = default_csv
 
     versions = []
     version_keys = []
@@ -801,15 +806,9 @@ def build_site(
         raw_comment = (item.get("comment") or "").strip()
         vtier, vdetail, clean_comment, doc_refs = parse_comment_metadata(eid, raw_comment)
 
-        entry_bugs = list(item.get("bugs") or [])
-        entry_bugs.extend(bugs_by_id.get(eid, []))
-        if name:
-            entry_bugs.extend(bugs_by_name.get(name, []))
-
         rvas_dict = item.get("rvas") or {}
         rvas = [parse_u32(rvas_dict.get(k), f"id[{eid}].{k}") for k in version_keys]
-        bug_text = " ".join(f"{b.get('label','')} {b.get('title','')}" for b in entry_bugs)
-        search_blob = f"{eid} {name} {cpp} {kind} {sig} {raw_comment} {bug_text}".lower()
+        search_blob = f"{eid} {name} {cpp} {kind} {sig} {raw_comment}".lower()
 
         row: dict = {
             "id": eid,
@@ -825,14 +824,20 @@ def build_site(
         }
         if doc_refs:
             row["docs"] = doc_refs
-        if entry_bugs:
-            row["bugs"] = entry_bugs
         entries.append(row)
+
+    unnamed_tuples: list[list[int]] = []
+    for u in load_unnamed_functions_csv(functions_path):
+        uid = int(u["id"])
+        urvas = u.get("rvas") or {}
+        tuple_row = [uid] + [parse_u32(urvas.get(k), f"csv[{uid}].{k}") for k in version_keys]
+        unnamed_tuples.append(tuple_row)
 
     payload = {
         "db_revision": int(addresses_doc.get("db_revision", 1)),
         "versions": versions,
         "entries": entries,
+        "unnamed": unnamed_tuples,
     }
 
     json_str = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
@@ -848,7 +853,8 @@ def build_site(
 
     print(
         f"[s3al] Built static Symbol Browser at {index_path} "
-        f"({len(entries)} symbols across {len(versions)} builds)"
+        f"({len(entries):,} named + {len(unnamed_tuples):,} unnamed = "
+        f"{len(entries) + len(unnamed_tuples):,} total across {len(versions)} builds)"
     )
     return index_path
 
@@ -867,9 +873,9 @@ def main() -> int:
         default=repo_root / "database" / "addresses.json",
     )
     parser.add_argument(
-        "--bugs",
+        "--functions",
         type=Path,
-        default=repo_root / "database" / "bugs.json",
+        default=None,
     )
     parser.add_argument(
         "--logo",
@@ -883,7 +889,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    build_site(args.versions, args.addresses, args.logo, args.out_dir, args.bugs)
+    build_site(args.versions, args.addresses, args.logo, args.out_dir, args.functions)
     return 0
 
 

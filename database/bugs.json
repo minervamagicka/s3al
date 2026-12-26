@@ -1,5 +1,0 @@
-{
-  "schema_version": 1,
-  "description": "Known vanilla Sims 3 engine bugs linked to s3al symbols (matched by `address_id` or `symbol`). Rendered as `Bug` badges and filterable in the Symbol Browser.",
-  "bugs": []
-}

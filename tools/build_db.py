@@ -10,6 +10,7 @@ Compiles database/versions.json and database/addresses.json into:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import struct
@@ -93,21 +94,55 @@ class StringTableBuilder:
         return bytes(self._buf)
 
 
+def load_unnamed_functions_csv(functions_path: Path | None) -> list[dict]:
+    if functions_path is None or not functions_path.exists():
+        return []
+    entries: list[dict] = []
+    with functions_path.open("r", encoding="utf-8", newline="") as fp:
+        reader = csv.DictReader(fp)
+        for row in reader:
+            row_id = int(row["id"])
+            rvas = {
+                k: (v.strip() or None)
+                for k, v in row.items()
+                if k != "id" and k is not None and v is not None
+            }
+            entries.append(
+                {
+                    "id": row_id,
+                    "name": "",
+                    "cpp_identifier": "",
+                    "kind": "function",
+                    "signature": "",
+                    "comment": "",
+                    "rvas": rvas,
+                }
+            )
+    return entries
+
+
 def build_database(
     versions_path: Path,
     addresses_path: Path,
     out_bin_path: Path,
     out_header_path: Path | None,
+    functions_path: Path | None = None,
 ) -> None:
     versions_doc = json.loads(versions_path.read_text(encoding="utf-8"))
     addresses_doc = json.loads(addresses_path.read_text(encoding="utf-8"))
+
+    if functions_path is None:
+        default_csv = addresses_path.parent / "functions.csv"
+        if default_csv.exists():
+            functions_path = default_csv
 
     versions = versions_doc.get("versions", [])
     if not versions:
         raise ValueError("versions.json must define at least one game version.")
 
     db_revision = int(addresses_doc.get("db_revision", 1))
-    raw_entries = addresses_doc.get("addresses", [])
+    unnamed_entries = load_unnamed_functions_csv(functions_path)
+    raw_entries = list(addresses_doc.get("addresses", [])) + unnamed_entries
 
     strings = StringTableBuilder()
 
@@ -407,6 +442,12 @@ def main() -> int:
         help="Path to addresses.json",
     )
     parser.add_argument(
+        "--functions",
+        type=Path,
+        default=None,
+        help="Optional path to functions.csv (defaults to functions.csv next to addresses.json if present)",
+    )
+    parser.add_argument(
         "--out-bin",
         type=Path,
         default=repo_root / "dist" / "s3al.bin",
@@ -440,6 +481,7 @@ def main() -> int:
         addresses_path=args.addresses,
         out_bin_path=args.out_bin,
         out_header_path=None if args.no_header else args.out_header,
+        functions_path=args.functions,
     )
     return 0
 

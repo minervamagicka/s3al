@@ -114,7 +114,8 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
 All address data lives in human-readable JSON under [`database/`](database/) so community contributors can submit Pull Requests cleanly to update the database and enhance compatibility.
 
 - [`database/versions.json`](database/versions.json), in-memory PE header fingerprints (`TimeDateStamp`, `SizeOfImage`, `AddressOfEntryPoint`) for each supported executable.
-- [`database/addresses.json`](database/addresses.json), master symbol & RVA registry (`address - 0x00400000`) keyed by permanent `uint32` ID.
+- [`database/addresses.json`](database/addresses.json), master named symbol & RVA registry (`address - 0x00400000`) keyed by permanent `uint32` ID (emits C++ constants into `include/s3al_ids.hpp`).
+- [`database/functions.csv`](database/functions.csv), SKSE-style full-binary index of unnamed 1-to-1 CFG-verified functions across builds (`s3al::resolve(id)` works immediately on any indexed function without waiting for a naming PR; naming one later via `import_symbols.py` promotes its permanent ID into `addresses.json`).
 
 > **Golden Rule of IDs:** Once an `id` is published in a release, **never delete or reuse it**. Renaming `name` or `cpp_identifier` as reverse engineering improves is 100% safe and won't break existing compiled `.asi` mods!
 
@@ -142,7 +143,7 @@ python tools/inspect_exe.py "C:\Path\To\Origin\TS3.exe"  --update-key origin_169
      ```powershell
      python tools/import_symbols.py retail_export.json
      ```
-     Symbols are matched by name. If you renamed one in Ghidra, change its `name` in `addresses.json` first, otherwise the import is refused. It is also refused if one name (e.g. an overload) appears at two addresses.
+     Symbols are matched by name. If a newly named function matches an unnamed entry in `database/functions.csv`, `import_symbols.py` automatically promotes its permanent ID (and pre-matched cross-build RVAs) into `addresses.json`. If you renamed an already-named symbol in Ghidra, change its `name` in `addresses.json` first, otherwise the import is refused. It is also refused if one name (e.g. an overload) appears at two addresses.
 
 ### 3. Query Symbols & Compile `s3al.bin`
 
