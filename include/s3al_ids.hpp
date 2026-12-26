@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 55u;
+inline constexpr uint32_t kDatabaseRevision = 56u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -19568,6 +19568,11 @@ inline constexpr uint32_t EAGimex_BlitIndexedToSurface16 = 4352u;
 // RVAs: retail_167=0x00045400, steam_167=0x00045430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_Factory_Construct = 4354u;
 
+// [function] ImageDecoder_DecodeFromStream | uint8_t ImageDecoder_DecodeFromStream(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Constructs ImageDecoder, binds stream via ImageDecoder_SetReadStream, decodes via s3al_fn_4361, and destructs; called by RadTextureFactory_CreateFromMemory and WorldTemplate_ReadMetadata.
+// RVAs: retail_167=0x000460E0, steam_167=0x00046110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_DecodeFromStream = 4362u;
+
 // [function] EAGimex_galloc | void EAGimex_galloc(uint32_t param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Calls EAAllocator_AllocTagged with tag 'UI/EAGimex/galloc'; called by EAGimex_JpegAbout, EAGimex_JpegOpen, and EAGimex_JpegDecode.
 // RVAs: retail_167=0x00046150, steam_167=0x00046180, ea_169=unmapped, origin_169=unmapped
@@ -19577,6 +19582,11 @@ inline constexpr uint32_t EAGimex_galloc = 4363u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Frees memory via Memory_FreeIfNonNull and returns 1 following the EA Gimex gfree contract; adjacent to EAGimex_galloc and called by EAGimex_JpegEncode.
 // RVAs: retail_167=0x00046170, steam_167=0x000461A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_gfree = 4364u;
+
+// [function] EAIO_IStream_ReadBytes | uint32_t EAIO_IStream_ReadBytes(int *param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns 0 for negative byte count and otherwise invokes IStream vslot +0x30 (Read); paired with neighbor EAIO_IStream_WriteBytes.
+// RVAs: retail_167=0x00046190, steam_167=0x000461C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_IStream_ReadBytes = 4365u;
 
 // [function] EAIO_IStream_WriteBytes | int EAIO_IStream_WriteBytes(int *param_1,uint32_t param_2,int param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Wraps IStream vslot +0x38 (Write) and returns param_3 on success or 0 on failure; called by jpeg_empty_output_buffer and jpeg_term_destination.
@@ -19598,6 +19608,16 @@ inline constexpr uint32_t crt_VectorConstructorIterator = 4378u;
 // RVAs: retail_167=0x000466E0, steam_167=0x00046710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t crt_ehvec_dtor = 4379u;
 
+// [function] String16_EqualsCStr | uint32_t String16_EqualsCStr(uint8_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near String16_Equals; compares null-terminated UTF-16 C-string against eastl::string16 begin/end pair by length check then dword/byte comparison.
+// RVAs: retail_167=0x000467E0, steam_167=0x00046750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t String16_EqualsCStr = 4380u;
+
+// [function] String16_CompareN | int String16_CompareN(uint16_t *param_1,uint16_t *param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near String16_Equals; lexicographically compares two UTF-16 character spans of length param_3, returning -1, 0, or 1.
+// RVAs: retail_167=0x000468B0, steam_167=0x00046820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t String16_CompareN = 4381u;
+
 // [function] EALocale_StringToLCID | uint32_t EALocale_StringToLCID(uint32_t *param_1,uint32_t *param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Scans locale-to-LCID table containing 'en-us^0000' (falling back to GetUserDefaultLCID) and parses hex LCID via NumericText_ParseInt64.
 // RVAs: retail_167=0x000468F0, steam_167=0x00046860, ea_169=unmapped, origin_169=unmapped
@@ -19612,6 +19632,11 @@ inline constexpr uint32_t EALocale_LookupLanguageCode = 4383u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Scans country mapping table containing 'Australia,australia^aus' using CString_CompareInsensitiveW and returns the code after '^'.
 // RVAs: retail_167=0x00046AA0, steam_167=0x00046A10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EALocale_LookupCountryCode = 4384u;
+
+// [function] EASTL_FixedString16_CopyConstruct_Cap16 | void EASTL_FixedString16_CopyConstruct_Cap16(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Adjacent to EASTL_FixedString16_ConstructFromCStr_Cap16; initializes inline 16-char16_t buffer (in_ECX+5..in_ECX+0xd), copies allocator, and assigns source range.
+// RVAs: retail_167=0x00046BE0, steam_167=0x00046BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString16_CopyConstruct_Cap16 = 4387u;
 
 // [function] EASTL_FixedString16_ConstructFromCStr_Cap16 | void EASTL_FixedString16_ConstructFromCStr_Cap16(short *param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs an 'EASTL fixed_string' of 16 char16_t inline capacity (offsets +5..+0xd dwords) from a null-terminated UTF-16 string.
@@ -19643,6 +19668,11 @@ inline constexpr uint32_t MessageDispatch_GetCurrent = 4446u;
 // RVAs: retail_167=0x0004CC20, steam_167=0x0004CBD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InsertQueuedMessageByPriority = 4456u;
 
+// [function] EAMessageServer_RemoveAllHandlers | uint32_t EAMessageServer_RemoveAllHandlers(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by EAMessageServer_Dtor; acquires g_EAMessageServerLock when flag 0xb0 is set and drains all non-empty handler table buckets at offset 0x5c.
+// RVAs: retail_167=0x0004CD80, steam_167=0x0004CD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAMessageServer_RemoveAllHandlers = 4457u;
+
 // [function] EAMessageServer_Dtor | void __thiscall EAMessageServer_Dtor(void *this)
 // [verified: disassembly] Destructor for EAMessageServer_vtable
 // RVAs: retail_167=0x0004D550, steam_167=0x0004D500, ea_169=unmapped, origin_169=unmapped
@@ -19653,10 +19683,25 @@ inline constexpr uint32_t EAMessageServer_Dtor = 4459u;
 // RVAs: retail_167=0x0004D5D0, steam_167=0x0004D580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAMessageServer_DeletingDtor = 4460u;
 
+// [function] EAText_GetFontServer | int * EAText_GetFontServer(char param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Lazily allocates 0x5338 bytes from DefaultAllocator(), constructs the default FontServer via EAText_FontServer_Construct, AddRefs it, and caches it at _DAT_011b238c.
+// RVAs: retail_167=0x0004D8E0, steam_167=0x0004D890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GetFontServer = 4464u;
+
 // [function] EAText_SetFontServer | int * EAText_SetFontServer(int *param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Sets global FontServer pointer _DAT_011b238c, returning previous value and shutting down/freeing default server _DAT_011b2390; called by EATextService_Init/Shutdown and FontServerProxy_Construct/Destruct.
 // RVAs: retail_167=0x0004D980, steam_167=0x0004D930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_SetFontServer = 4467u;
+
+// [function] EAText_DestroyFontServer | void EAText_DestroyFontServer(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Shuts down (vslot +0xc), destroys (vslot +0), and frees the default FontServer singleton _DAT_011b2390, clearing _DAT_011b238c when matching.
+// RVAs: retail_167=0x0004D9F0, steam_167=0x0004D9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_DestroyFontServer = 4468u;
+
+// [function] EAText_InitStyleManager | void EAText_InitStyleManager(char param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Lazily constructs the static EAText StyleManager singleton with crt_atexit registration and stores it in _DAT_011b2398 when param_1 is non-zero.
+// RVAs: retail_167=0x0004DA50, steam_167=0x0004DA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_InitStyleManager = 4469u;
 
 // [function] EAText_BmpFont_GetGlyphCache | uint32_t EAText_BmpFont_GetGlyphCache(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText BmpFont::GetGlyphCache at slot 25: returns mpGlyphCache at this + 0x194, notified by slots 29 and 30.
@@ -19673,6 +19718,16 @@ inline constexpr uint32_t EAText_BmpFont_GetFontDescription = 4473u;
 // RVAs: retail_167=0x0004DB10, steam_167=0x0004DAC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_BmpFont_GetFontMetrics = 4474u;
 
+// [function] EAText_IsCharZeroWidth | uint32_t EAText_IsCharZeroWidth(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches EA::Text::IsCharZeroWidth code points (0x200b-0x200f, 0x202a-0x202e, 0x2060-0x2063, 0x2028, 0xad, 0x34f, 0xfeff).
+// RVAs: retail_167=0x0004DB80, steam_167=0x0004DB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_IsCharZeroWidth = 4478u;
+
+// [function] EAText_TextStyle_Construct | void EAText_TextStyle_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches EA::Text::TextStyle layout: zeroes 32-char16 family name, sets mfWeight=400.0f (0x43c80000), stretch/scales=1.0f, mColor=0xffffffff, and bg=0xff000000.
+// RVAs: retail_167=0x0004DBE0, steam_167=0x0004DBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextStyle_Construct = 4479u;
+
 // [function] EAText_BmpFont_SetAllocator | void EAText_BmpFont_SetAllocator(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::SetAllocator at slot 1: calls base s3al_fn_8930 and sets allocator pointers at +0x11c, +0x140, and +0x188.
 // RVAs: retail_167=0x0004DC40, steam_167=0x0004DC10, ea_169=unmapped, origin_169=unmapped
@@ -19687,6 +19742,11 @@ inline constexpr uint32_t EAText_BmpFont_GetBitmapFormat = 4481u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText BmpFont::GetBmpTextureInfo at slot 28: bounds-checks index and returns entry from vector +0x14c/+0x150.
 // RVAs: retail_167=0x0004DCA0, steam_167=0x0004DC70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_BmpFont_GetBmpTextureInfo = 4483u;
+
+// [function] EAText_BmpFont_GlyphMap_Rehash | void EAText_BmpFont_GlyphMap_Rehash(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near EAText_BmpFont_GetBmpTextureInfo; allocates (n+1)*4 bucket array with 0xffffffff sentinel and rehashes BmpFont glyph nodes (next link at +0x1c).
+// RVAs: retail_167=0x0004DDA0, steam_167=0x0004DD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BmpFont_GlyphMap_Rehash = 4486u;
 
 // [function] EAText_BmpFont_GetGlyphIdsChar16 | int EAText_BmpFont_GetGlyphIdsChar16(uint16_t *param_1,uint32_t *param_2,uint32_t *param_3,char param_4,int param_5,char param_6)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: 6-parameter UTF-16 GetGlyphIds overload performing RB-tree glyph lookup at this+0x174/+0x17c immediately before EAText_BmpFont_IsCharSupported.
@@ -19723,6 +19783,11 @@ inline constexpr uint32_t EAText_BmpFont_GetKerning = 4497u;
 // RVAs: retail_167=0x0004E500, steam_167=0x0004E560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_BmpFont_FindGlyphMetrics = 4498u;
 
+// [function] EAText_BmpFont_KerningMap_Insert | void EAText_BmpFont_KerningMap_Insert(uint32_t param_1,int param_2,uint16_t *param_3,char param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near EAText_BmpFont_GetKerning; compares (ushort, ushort) key pair, allocates 0x1c-byte RB-tree node, and inserts via eastl RB-tree helper s3al_fn_6982.
+// RVAs: retail_167=0x0004E660, steam_167=0x0004E6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BmpFont_KerningMap_Insert = 4500u;
+
 // [function] EAText_BmpFont_Destruct | void EAText_BmpFont_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor writing vt_EAText_BmpFont
 // RVAs: retail_167=0x0004E7E0, steam_167=0x0004E840, ea_169=unmapped, origin_169=unmapped
@@ -19758,25 +19823,185 @@ inline constexpr uint32_t EAText_BmpFont_Open = 4517u;
 // RVAs: retail_167=0x0004FFE0, steam_167=0x0004FF00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_BmpFont_SetBmpTextureInfo = 4519u;
 
+// [function] EAText_TextRunIterator_GetChar | uint32_t EAText_TextRunIterator_GetChar(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns the current UTF-16 code unit at *(in_ECX+0xc) while offset in_ECX+0x18 is less than in_ECX+0x14, or 0xffff otherwise.
+// RVAs: retail_167=0x00050080, steam_167=0x0004FFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextRunIterator_GetChar = 4520u;
+
+// [function] EAText_TextRunIterator_SetPosition | void EAText_TextRunIterator_SetPosition(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks across 8-byte (ptr, len) text runs in [in_ECX[0], in_ECX[1]) to position current char pointer in_ECX[3] and index in_ECX[6].
+// RVAs: retail_167=0x000500A0, steam_167=0x0004FFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextRunIterator_SetPosition = 4521u;
+
+// [function] EAText_TextRunIterator_Advance | void EAText_TextRunIterator_Advance(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances the current UTF-16 character pointer (+0x0c) by 2 bytes across 8-byte TextRun entries (+0x08..+0x04), skipping empty runs and clamping at end.
+// RVAs: retail_167=0x00050120, steam_167=0x00050040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextRunIterator_Advance = 4522u;
+
+// [function] EAText_WordBreak_IsALetter | uint32_t EAText_WordBreak_IsALetter(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Unicode UAX #29 ALetter predicate testing s3al_fn_4946 || 0x00a0 || 0x05f3 while excluding Katakana ranges (0x30a0..0x30ff, 0x3031..0x3035, 0x31f0..0x31ff) and scripts 0x32/0x1d/0x19.
+// RVAs: retail_167=0x000501C0, steam_167=0x000500E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_WordBreak_IsALetter = 4524u;
+
+// [function] EAText_WordBreak_IsMidNum | uint32_t EAText_WordBreak_IsMidNum(short param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches the exact Unicode UAX #29 MidNum code points: 0x2c, 0x2e, 0x3b, 0x37e, 0x589, 0x60d, 0x2044, 0xfe10, 0xfe13, and 0xfe14.
+// RVAs: retail_167=0x00050240, steam_167=0x00050160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_WordBreak_IsMidNum = 4525u;
+
+// [function] EAText_WordBreak_IsNumeric | uint32_t EAText_WordBreak_IsNumeric(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Unicode UAX #29 Numeric digit ranges (0x30..0x39, 0x660..0x669, 0x6f0..0x6f9, 0x966..0x96f, 0xe50..0xe59) plus 0x66b and 0x66c.
+// RVAs: retail_167=0x00050290, steam_167=0x000501B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_WordBreak_IsNumeric = 4526u;
+
+// [function] EAText_IsCharCategory | bool EAText_IsCharCategory(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls s3al_fn_4945 to retrieve the character category and tests (1 << (cat & 0x1f)) & param_2 != 0.
+// RVAs: retail_167=0x000503B0, steam_167=0x000502D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_IsCharCategory = 4529u;
+
+// [function] EAText_CharacterBreakIterator_GetPrevCharBreak | int EAText_CharacterBreakIterator_GetPrevCharBreak(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rewinds to position 0 and iterates s3al_fn_4530 to locate and seek to the preceding character break position before the current index (+0x18).
+// RVAs: retail_167=0x000505A0, steam_167=0x000504C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_CharacterBreakIterator_GetPrevCharBreak = 4532u;
+
+// [function] EAText_WordBreakIterator_GetNextWordBreak | uint32_t EAText_WordBreakIterator_GetNextWordBreak(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances through character breaks skipping U+200C/U+200D to find the next word break; called by EAText_WordBreakIterator_GetPrevWordBreak (0x00051510) with flag 3.
+// RVAs: retail_167=0x00050670, steam_167=0x00050590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_WordBreakIterator_GetNextWordBreak = 4534u;
+
+// [function] EAText_SentenceBreakIterator_GetNextSentenceBreak | uint32_t EAText_SentenceBreakIterator_GetNextSentenceBreak(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances through character breaks handling '\\n' (0x0a), U+200C/U+200D, and sentence break category check (s3al_fn_4945 == 2); called by EAText_SentenceBreakIterator_GetPrevSentenceBreak.
+// RVAs: retail_167=0x00050B00, steam_167=0x00050A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_SentenceBreakIterator_GetNextSentenceBreak = 4535u;
+
+// [function] EAText_LineBreakIterator_GetNextLineBreak | int EAText_LineBreakIterator_GetNextLineBreak(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls EAText_GetLineBreakCategory, maps categories 0x1c/0x20 to 0x1d and 0x21..0x24 to 0x0b, and advances the TextRunIterator to compute the next line break.
+// RVAs: retail_167=0x00051130, steam_167=0x00051050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineBreakIterator_GetNextLineBreak = 4536u;
+
+// [function] EAText_WordBreakIterator_GetPrevWordBreak | int EAText_WordBreakIterator_GetPrevWordBreak(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rewinds to 0 and iterates EAText_WordBreakIterator_GetNextWordBreak(3) until reaching or passing the saved position (+0x18), then seeks to the prior break.
+// RVAs: retail_167=0x00051510, steam_167=0x00051430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_WordBreakIterator_GetPrevWordBreak = 4538u;
+
+// [function] EAText_SentenceBreakIterator_GetPrevSentenceBreak | int EAText_SentenceBreakIterator_GetPrevSentenceBreak(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rewinds to 0 and iterates EAText_SentenceBreakIterator_GetNextSentenceBreak() until reaching or passing the saved position (+0x18), then seeks to the prior break.
+// RVAs: retail_167=0x00051560, steam_167=0x00051480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_SentenceBreakIterator_GetPrevSentenceBreak = 4539u;
+
+// [function] EAText_GlyphCache_AllocateTextureArea | uint32_t EAText_GlyphCache_AllocateTextureArea(uint32_t param_1,uint32_t param_2,int param_3,uint32_t *param_4,uint32_t *param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a glyph rectangle inside an EAText TextureInfo by scanning mColumnCount at +0xe0, column widths at +0xe1, y-offsets at +0x54, height at +0x4c, and padding at this+0xec aligned to 4 bytes.
+// RVAs: retail_167=0x000516B0, steam_167=0x000515D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_AllocateTextureArea = 4543u;
+
 // [function] UIEAWebkitGlyphCache_DestroyTexture | uint32_t UIEAWebkitGlyphCache_DestroyTexture(int param_1)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Frees texture memory *(param_1+0x38) through allocator this+8 vtable+0xc with size mnSize*mnSize*(4 for format 0x20/0x21 else 1), matching EAText GlyphCache DestroyTexture (vt_UIEAWebkitGlyphCache slot 10/25).
 // RVAs: retail_167=0x000518B0, steam_167=0x000517D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAWebkitGlyphCache_DestroyTexture = 4545u;
+
+// [function] EAText_GlyphCache_Init | int EAText_GlyphCache_Init(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Stores max texture count at this+0x58, invokes virtual texture creation (vtable+0x34) param_2 times, and atomically increments init counter at this+0x118.
+// RVAs: retail_167=0x00051A70, steam_167=0x00051990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_Init = 4550u;
+
+// [function] EAText_GlyphCache_SetOption | void EAText_GlyphCache_SetOption(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Handles GlyphCache option IDs 0..4, 99, and 100..199; case 2 sets auto-texture-create flag at this+0xe8 checked by 0x00051BF0.
+// RVAs: retail_167=0x00051AB0, steam_167=0x000519D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_SetOption = 4551u;
+
+// [function] EAText_GlyphCache_GetTextureInfo | uint32_t EAText_GlyphCache_GetTextureInfo(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Bounds-checks index param_1 against texture info pointer vector [this+0x34, this+0x38) and returns entry or 0.
+// RVAs: retail_167=0x00051BC0, steam_167=0x00051AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_GetTextureInfo = 4553u;
+
+// [function] EAText_GlyphCache_GetTextureInfoCount | int EAText_GlyphCache_GetTextureInfoCount(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns count of entries in texture info pointer vector (this+0x38 - this+0x34) >> 2.
+// RVAs: retail_167=0x00051BE0, steam_167=0x00051B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_GetTextureInfoCount = 4554u;
 
 // [function] EAText_HashTable_FreeNodes | void EAText_HashTable_FreeNodes(int param_1,uint32_t param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Clears a hash bucket array by freeing 0x20-byte nodes (next at +0x1c) via allocator *(in_ECX+0x1c) vtable+0xc; called by EAText_BmpFont_Destruct and EATextGlyphCache_Dtor.
 // RVAs: retail_167=0x0004DCD0, steam_167=0x00051B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_HashTable_FreeNodes = 4555u;
 
+// [function] EAText_GlyphCache_AddGlyphTexture | uint32_t EAText_GlyphCache_AddGlyphTexture(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks critical section this+0xf8, searches writable textures (+0x101) via vtable+0x5c, and creates a new texture via vtable+0x34 when this+0xe8 is set and count < this+0x58.
+// RVAs: retail_167=0x00051BF0, steam_167=0x00051B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_AddGlyphTexture = 4556u;
+
+// [function] EAText_GlyphCache_WriteTextureArea | void EAText_GlyphCache_WriteTextureArea(int param_1,uint8_t *param_2,uint32_t param_3,uint8_t *param_4,uint8_t *param_5,uint32_t param_6,uint8_t *param_7,uint32_t param_8,int param_9)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks critical section this+0xf8 and writes glyph pixel/block data (handling DXT3 format param_4==3 with 4-pixel blocks) into the destination texture buffer.
+// RVAs: retail_167=0x00051D50, steam_167=0x00051CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_WriteTextureArea = 4558u;
+
+// [function] EAText_GlyphCache_ClearTextureImage | void EAText_GlyphCache_ClearTextureImage(int param_1,int param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks critical section this+0xf8 and clears texture buffer for DXT3 (param_3==3, writing 0,0,0xffffffff,0 per 4x4 block) or 8-bit (param_3==8) formats.
+// RVAs: retail_167=0x000523A0, steam_167=0x00052310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_ClearTextureImage = 4559u;
+
+// [function] EAText_GlyphTextureMap_Rehash | void EAText_GlyphTextureMap_Rehash(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rehashes glyph map nodes (next pointer at node[7]) into a new bucket array using ((uint16_t)key.glyphId + key.font * 0x10000) % bucketCount.
+// RVAs: retail_167=0x00052510, steam_167=0x00052480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphTextureMap_Rehash = 4561u;
+
+// [function] EAText_GlyphCache_Shutdown | int EAText_GlyphCache_Shutdown(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Atomically decrements in_ECX[0x46] and at zero calls EAText_HashTable_FreeNodes, destroys/releases each texture page in in_ECX[0xd..0xe], and clears the vector.
+// RVAs: retail_167=0x000525D0, steam_167=0x00052540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_Shutdown = 4562u;
+
+// [function] EAText_GlyphCache_RemoveFont | void EAText_GlyphCache_RemoveFont(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Iterates mGlyphTextureMap buckets and erases all glyph entries whose Font* key (*piVar4) matches param_1 via s3al_fn_4560.
+// RVAs: retail_167=0x00052640, steam_167=0x000525B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_RemoveFont = 4563u;
+
 // [function] EATextGlyphCache_Dtor | void __thiscall EATextGlyphCache_Dtor(void *this)
 // [verified: disassembly] Destructor for EATextGlyphCache_vtable
 // RVAs: retail_167=0x000527D0, steam_167=0x00052740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EATextGlyphCache_Dtor = 4564u;
 
+// [function] EAText_GlyphTextureMap_Find | void EAText_GlyphTextureMap_Find(uint32_t *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Hash table lookup in EAText_GlyphTextureMap hashing (*key * 0x10000 + *(uint16*)(key+4)) modulo bucket count at this+8 and walking node next pointers at dword offset 7.
+// RVAs: retail_167=0x00052850, steam_167=0x000527C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphTextureMap_Find = 4565u;
+
+// [function] EAText_GlyphCache_GetGlyphTextureInfo | uint32_t EAText_GlyphCache_GetGlyphTextureInfo(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks critical section in_ECX+0xf8, looks up the glyph entry via s3al_fn_4565, and copies the 20-byte GlyphTextureInfo value out on hit.
+// RVAs: retail_167=0x00052AE0, steam_167=0x00052A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_GetGlyphTextureInfo = 4568u;
+
+// [function] EAText_GlyphCache_SetGlyphTextureInfo | uint32_t EAText_GlyphCache_SetGlyphTextureInfo(uint32_t param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls s3al_fn_4569 to find or insert the (Font*, GlyphId) entry and copies 20 bytes from param_2 into it.
+// RVAs: retail_167=0x00052D00, steam_167=0x00052B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_SetGlyphTextureInfo = 4570u;
+
+// [function] EAText_GlyphCache_AddGlyph | uint32_t EAText_GlyphCache_AddGlyph(uint32_t param_1,int *param_2,uint32_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks in_ECX+0x3e, allocates/creates texture storage via vslots +0x40/+0x44, writes glyph pixels via vslot +0x50, and registers the entry via s3al_fn_4569.
+// RVAs: retail_167=0x00052D50, steam_167=0x00052BD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphCache_AddGlyph = 4571u;
+
+// [function] EAText_BlendARGB | uint32_t EAText_BlendARGB(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Alpha-blends source ARGB pixel param_1 over destination param_2 using fixed-point ((x + 1) + ((x + 1) >> 8)) >> 8 division by 255.
+// RVAs: retail_167=0x000531E0, steam_167=0x00053060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BlendARGB = 4575u;
+
 // [function] EAText_CreateInstructionList | int EAText_CreateInstructionList(char *param_1,int param_2,uint32_t param_3,int *param_4)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Parses line-delimited EAText effect instructions ('SetExpansion', 'SetGlyphMinAlpha', 'SetGlyphColor', 'SetGlyphOffset', 'SetGlyphHSpace', 'SetGlyphVSpace') into a fixed-capacity instruction array.
 // RVAs: retail_167=0x000532E0, steam_167=0x00053160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_CreateInstructionList = 4576u;
+
+// [function] EAText_EffectsProcessor_BuildBrush | void EAText_EffectsProcessor_BuildBrush(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Builds brush kernel (dx, dy, alpha) triples at this+(i+0x51)*3 when this+0xf2==0x7f, clamping brush size this+0x30 to 0xd.
+// RVAs: retail_167=0x00053C70, steam_167=0x00053AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_BuildBrush = 4589u;
+
+// [function] EAText_EffectsProcessor_ApplyCurve | void EAText_EffectsProcessor_ApplyCurve(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Applies one of three 20-byte-aligned 16-segment lookup curves (0xfa4000, 0xfa3fec, 0xfa3fd8) with 0.0625f linear interpolation over 8-bit bitmap at this+0x2f4.
+// RVAs: retail_167=0x00053F60, steam_167=0x00053DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsProcessor_ApplyCurve = 4591u;
+
+// [function] EAText_EffectsState_Init | void EAText_EffectsState_Init(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes default EffectsState fields (2, 0xff000000, 0xc, 0.5f, 1.0f) and creates 40-int (0x28) instruction list at param_2+0x40 via EAText_CreateInstructionList.
+// RVAs: retail_167=0x000546E0, steam_167=0x00054560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_EffectsState_Init = 4595u;
 
 // [function] EAText_Font_Construct | void EAText_Font_Construct(void)
 // Wave 73: Constructor initializing vt_EAText_Font.
@@ -19798,6 +20023,11 @@ inline constexpr uint32_t EAText_Font_AddRef = 4605u;
 // RVAs: retail_167=0x00055560, steam_167=0x000553E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_Font_Release = 4606u;
 
+// [function] EAText_Font_ConstructWithAllocator | void EAText_Font_ConstructWithAllocator(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by BmpFont, PolygonFont, and OutlineFont constructors; sets vtable 0x00fa4140, assigns passed/default allocator, clears fields, and zeroes refcount.
+// RVAs: retail_167=0x000555A0, steam_167=0x00055420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Font_ConstructWithAllocator = 4607u;
+
 // [function] EAText_Font_SetupSupportedScripts | void EAText_Font_SetupSupportedScripts(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Probes representative Unicode code points (0x621/0x641 Arabic, 0x401/0x414 Cyrillic, 0x909/0x92a Devanagari, 0x391 Greek) via vslot +0x40 to populate script bitmask flags; called by EAText_BmpFont_Open.
 // RVAs: retail_167=0x000555E0, steam_167=0x00055460, ea_169=unmapped, origin_169=unmapped
@@ -19813,10 +20043,20 @@ inline constexpr uint32_t EAText_LoadFontFile = 4611u;
 // RVAs: retail_167=0x00055900, steam_167=0x00055780, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_FontServer_SetOption = 4612u;
 
+// [function] EAText_FontServer_CreateNewFont | int * EAText_FontServer_CreateNewFont(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates and constructs BmpFont (type 1, 0x1c0 bytes), OutlineFont (type 2, 0x2b8 bytes), or PolygonFont (type 4, 0x198 bytes) using allocator at +0x0c and calls AddRef (vtable+8).
+// RVAs: retail_167=0x00055A00, steam_167=0x00055880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontServer_CreateNewFont = 4616u;
+
 // [function] Utf16String_MakeLower | void Utf16String_MakeLower(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Converts each UTF-16 code unit below 0x100 in the [begin, end) buffer to lowercase via tolower; called by EAIO_NormalizeUNCPath and CASUtils_TextSearchAddKeyword.
 // RVAs: retail_167=0x000EC9E0, steam_167=0x00055930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf16String_MakeLower = 4617u;
+
+// [function] EAIO_Path_IsFilePathSeparator | uint32_t EAIO_Path_IsFilePathSeparator(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns 1 if character param_1 is a path separator ('\\' = 0x5c, '/' = 0x2f, or ':' = 0x3a), else 0; called by EAIO_GetSpecialFolderPathW.
+// RVAs: retail_167=0x00055AB0, steam_167=0x00055970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_IsFilePathSeparator = 4618u;
 
 // [function] MemoryStream_Destruct | void MemoryStream_Destruct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Destructor for MemoryStream (vtable 0x00BB6C00) releasing its MemoryBacking reference and restoring IStream vtable 0x00faaa04.
@@ -19858,6 +20098,11 @@ inline constexpr uint32_t EASTL_FixedList_Construct_Node380_Cap4 = 4630u;
 // RVAs: retail_167=0x00055E00, steam_167=0x00055CA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_FontServer_Init = 4632u;
 
+// [function] EAText_FontServer_FaceMap_Rehash | void EAText_FontServer_FaceMap_Rehash(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable rehash for EAText FontServer FaceMap using FNV-1a (0x811c9dc5, 0x1000193) over UTF-16 key strings into preallocated buckets at this+0x30 with node links at dword offset 0x1f6.
+// RVAs: retail_167=0x00055EF0, steam_167=0x00055D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontServer_FaceMap_Rehash = 4634u;
+
 // [function] EAText_FontServer_EnumerateFonts | uint32_t EAText_FontServer_EnumerateFonts(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Locks CS, iterates hash table +0x28c and face lists +0x50, copying 0x74-byte FontDescription entries up to param_1.
 // RVAs: retail_167=0x00056220, steam_167=0x000560C0, ea_169=unmapped, origin_169=unmapped
@@ -19868,10 +20113,40 @@ inline constexpr uint32_t EAText_FontServer_EnumerateFonts = 4638u;
 // RVAs: retail_167=0x00056960, steam_167=0x00056760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_FixedString16_ConstructFromCStr_Cap48 = 4648u;
 
+// [function] EASTL_String16HashTable_Find | void EASTL_String16HashTable_Find(int *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable find returning (mpNode, mpBucket) iterator using FNV-1 (0x811c9dc5/0x1000193) over UTF-16 key and String16_Equals.
+// RVAs: retail_167=0x00056BC0, steam_167=0x000569C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String16HashTable_Find = 4653u;
+
 // [function] EASTL_FixedString16_ConstructFill_Cap129 | void EASTL_FixedString16_ConstructFill_Cap129(uint32_t param_1,uint16_t *param_2)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs an 'EASTL fixed_string' of 129 char16_t inline capacity (+0x14..+0x116 bytes) filled with a repeated UTF-16 character.
 // RVAs: retail_167=0x00056C60, steam_167=0x00056A60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_FixedString16_ConstructFill_Cap129 = 4654u;
+
+// [function] EASTL_String16HashTable_InsertKey | void EASTL_String16HashTable_InsertKey(int *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable insert returning (mpNode, mpBucket, inserted) using FNV-1 over UTF-16 key, String16_Equals, and next link at node+0x20.
+// RVAs: retail_167=0x00056CB0, steam_167=0x00056AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String16HashTable_InsertKey = 4655u;
+
+// [function] EASTL_RBTreeUInt32_InsertUnique | void EASTL_RBTreeUInt32_InsertUnique(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL rbtree unique insertion for uint32 key at node+0x10, checking mAnchor.mpNodeLeft and calling s3al_fn_6982 to rebalance.
+// RVAs: retail_167=0x00056DB0, steam_167=0x00056BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTreeUInt32_InsertUnique = 4656u;
+
+// [function] EAText_FontServer_FreeHashNode | void EAText_FontServer_FreeHashNode(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees a FontServer hash table node by destroying its value (s3al_fn_4673), releasing heap-allocated String16 key, and returning it to the fixed_node_pool (+0x1c/+0x24/+0x28).
+// RVAs: retail_167=0x00058D30, steam_167=0x00058B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontServer_FreeHashNode = 4681u;
+
+// [function] EAText_FontServer_ClearHashBuckets | void EAText_FontServer_ClearHashBuckets(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears all buckets in the FontServer hash table (next offset 0x1f6 dwords / 0x7d8); called by EAText_FontServer_Destruct and EAText_FontServer_Shutdown.
+// RVAs: retail_167=0x00058D90, steam_167=0x00058B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontServer_ClearHashBuckets = 4682u;
+
+// [function] EAText_FontServer_EraseHashNode | int * EAText_FontServer_EraseHashNode(int *param_1,int param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Erases a node from the FontServer hash table (next offset 0x7d8), advances the returned iterator, calls s3al_fn_4681 to free it, and decrements element count.
+// RVAs: retail_167=0x00058E20, steam_167=0x00058C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontServer_EraseHashNode = 4683u;
 
 // [function] EAText_FontServer_Shutdown | uint32_t EAText_FontServer_Shutdown(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Called by EAText_FontServer_Destruct; clears face table (s3al_fn_4682), frees 0xb0-byte nodes at +0x51e4, and clears +0x8.
@@ -19883,6 +20158,11 @@ inline constexpr uint32_t EAText_FontServer_Shutdown = 4685u;
 // RVAs: retail_167=0x000591A0, steam_167=0x00058FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_FontServer_Destruct = 4688u;
 
+// [function] EAText_FontServer_FaceMap_FindOrInsert | uint32_t * EAText_FontServer_FaceMap_FindOrInsert(uint32_t param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable insert-key for EAText FontServer FaceMap hashing UTF-16 keys with FNV-1a, calling HashGrowth_SelectPrimeCapacity, s3al_fn_4687, and s3al_fn_4634, and linking nodes at +0x7d8.
+// RVAs: retail_167=0x000593C0, steam_167=0x000591C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontServer_FaceMap_FindOrInsert = 4690u;
+
 // [function] EAText_FontServer_Construct | void EAText_FontServer_Construct(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for EAText_FontServer (vtable 0x00BAAAC8, EASTL tag 'UI/EAText/FontServer/{EffectDataList,FaceMap,FaceArray}')
 // RVAs: retail_167=0x000594B0, steam_167=0x000592B0, ea_169=unmapped, origin_169=unmapped
@@ -19892,6 +20172,16 @@ inline constexpr uint32_t EAText_FontServer_Construct = 4691u;
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_EAText_FontServer.
 // RVAs: retail_167=0x00059590, steam_167=0x00059390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_FontServer_DeletingDtor = 4692u;
+
+// [function] EAText_TextRunIterator_GetCharAt | uint32_t EAText_TextRunIterator_GetCharAt(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Indexes across 8-byte (ptr, len) text runs to return the UTF-16 code unit at param_1, or 0xffff if out of range.
+// RVAs: retail_167=0x000598B0, steam_167=0x000596B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextRunIterator_GetCharAt = 4694u;
+
+// [function] EAText_OutlineFont_ReadStreamCallback | uint32_t EAText_OutlineFont_ReadStreamCallback(int *param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks stream via vslot +0x28 and reads param_2 bytes via vslot +0x30, returning 0 on full read or -1 on failure; passed as stream callback by 0x0005B760.
+// RVAs: retail_167=0x0005B200, steam_167=0x0005B070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OutlineFont_ReadStreamCallback = 4715u;
 
 // [function] EAText_OutlineFont_SetOption | void EAText_OutlineFont_SetOption(uint32_t param_1,int param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::SetOption at slot 8: switches on option IDs 1..5 to set bool/uint16 option fields at +0x12a..+0x13c.
@@ -19918,6 +20208,11 @@ inline constexpr uint32_t EAText_OutlineFont_GetFontDescription = 4719u;
 // RVAs: retail_167=0x0005B3B0, steam_167=0x0005B200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_SetEffect = 4721u;
 
+// [function] EAText_OutlineFont_PrepareEffects | void EAText_OutlineFont_PrepareEffects(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates the 0x37c-byte EffectsProcessor at this+0x134 if absent and switches on effect type at this+0x7c; called from EAText_OutlineFont_GetFontMetrics, GetGlyphMetrics, and RenderGlyphBitmap.
+// RVAs: retail_167=0x0005B450, steam_167=0x0005B2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OutlineFont_PrepareEffects = 4722u;
+
 // [function] EAText_GlyphMetricsEntry_Init | void EAText_GlyphMetricsEntry_Init(uint16_t *param_1,uint32_t *param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Initializes a glyph cache entry with a 16-bit GlyphId at +0 and a 20-byte GlyphMetrics struct at +4; called by EAText_OutlineFont_GetGlyphMetrics and RenderGlyphBitmap.
 // RVAs: retail_167=0x0005B700, steam_167=0x0005B550, ea_169=unmapped, origin_169=unmapped
@@ -19933,6 +20228,11 @@ inline constexpr uint32_t HitMaskResource_DeletingDtor = 4725u;
 // RVAs: retail_167=0x0005B730, steam_167=0x0005B590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_SetAllocator = 4726u;
 
+// [function] EAText_FaceData_Create | uint32_t * EAText_FaceData_Create(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x30-byte refcounted font face wrapper with critical section, sets refcount at +0x2c to 1, and opens face from stream or path.
+// RVAs: retail_167=0x0005B760, steam_167=0x0005B5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FaceData_Create = 4727u;
+
 // [function] EAText_OutlineFont_IsCharSupported | bool EAText_OutlineFont_IsCharSupported(uint16_t param_1,uint32_t param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::IsCharSupported at slot 16: returns true for < 0x80, checks script bitmask at +0x14, or calls s3al_fn_5373.
 // RVAs: retail_167=0x0005BA70, steam_167=0x0005B8D0, ea_169=unmapped, origin_169=unmapped
@@ -19942,6 +20242,16 @@ inline constexpr uint32_t EAText_OutlineFont_IsCharSupported = 4730u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText OutlineFont::DoneGlyphBitmap at slot 22: releases glyph via s3al_fn_5365 and tail-calls LeaveCriticalSection().
 // RVAs: retail_167=0x0005BB20, steam_167=0x0005B980, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_DoneGlyphBitmap = 4731u;
+
+// [function] EAText_FaceData_Release | int EAText_FaceData_Release(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Decrements refcount at +0x2c and on zero tears down face/library handles, deletes critical section at +8, and frees via allocator at +0x28.
+// RVAs: retail_167=0x0005BC60, steam_167=0x0005BAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FaceData_Release = 4734u;
+
+// [function] EAText_OutlineFont_SetFaceData | void EAText_OutlineFont_SetFaceData(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Performs refcounted assignment to this+0x138, incrementing param_1+0x2c and releasing the previous handle via 0x0005BC60.
+// RVAs: retail_167=0x0005BCC0, steam_167=0x0005BB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OutlineFont_SetFaceData = 4735u;
 
 // [function] EAText_OutlineFont_GetFontMetrics | uint32_t EAText_OutlineFont_GetFontMetrics(uint32_t *param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::GetFontMetrics at slot 12: lazily computes and copies 0x11 dwords (FontMetrics) from this + 0x94 when stream +0xc is open.
@@ -19958,6 +20268,11 @@ inline constexpr uint32_t EAText_OutlineFont_GetKerning = 4737u;
 // RVAs: retail_167=0x0005C0E0, steam_167=0x0005BF40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_SetTransform = 4739u;
 
+// [function] EAText_GlyphMap_AllocateNode | void EAText_GlyphMap_AllocateNode(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by 0x0005C2D0; allocates a 0x1c-byte hash node via member allocator, copies 6 dwords of glyph metrics payload, and zeroes next pointer.
+// RVAs: retail_167=0x0005C140, steam_167=0x0005BFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphMap_AllocateNode = 4740u;
+
 // [function] EAText_OutlineFont_Close | uint32_t EAText_OutlineFont_Close(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::Close at slot 7: called by EAText_OutlineFont_Destruct; frees font face/buffer handles at +0x134, +0x2ac, +0x2b4, +0x138, +0x2a8.
 // RVAs: retail_167=0x0005C190, steam_167=0x0005BFF0, ea_169=unmapped, origin_169=unmapped
@@ -19967,6 +20282,11 @@ inline constexpr uint32_t EAText_OutlineFont_Close = 4741u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Hashes a uint16 glyph ID into the chained hash table (node chain at +0x18) and returns an iterator pair; called by EAText_OutlineFont and EAText_PolygonFont glyph metric/bitmap lookups.
 // RVAs: retail_167=0x0005C270, steam_167=0x0005C0D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_GlyphCache_Find = 4742u;
+
+// [function] EAText_GlyphMap_InsertValue | void EAText_GlyphMap_InsertValue(uint32_t *param_1,uint16_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by EAText_OutlineFont_GetGlyphMetrics and EAText_ParseFontStyle; hashes ushort key, checks prime growth via HashGrowth_SelectPrimeCapacity, allocates node, and links it.
+// RVAs: retail_167=0x0005C2D0, steam_167=0x0005C130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphMap_InsertValue = 4743u;
 
 // [function] EAText_OutlineFont_Destruct | void EAText_OutlineFont_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor writing vt_EAText_OutlineFont
@@ -19993,10 +20313,20 @@ inline constexpr uint32_t EAText_ParseFontStyle = 4748u;
 // RVAs: retail_167=0x0005C8C0, steam_167=0x0005C720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_GetGlyphMetrics = 4749u;
 
+// [function] EAText_GlyphMap_GetOrInsert | int EAText_GlyphMap_GetOrInsert(uint16_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by EAText_OutlineFont_RenderGlyphBitmap; looks up ushort glyph key via EAText_GlyphCache_Find, default-inserts zeroed metrics if missing, and returns value pointer.
+// RVAs: retail_167=0x0005CB00, steam_167=0x0005C960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GlyphMap_GetOrInsert = 4750u;
+
 // [function] EAText_OutlineFont_RenderGlyphBitmap | uint32_t EAText_OutlineFont_RenderGlyphBitmap(uint32_t param_1,uint32_t param_2,float param_3,float param_4)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Locks CS, handles kGlyphIdZeroWidth (0xfffe), and populates GlyphBitmap fields (EAText::Font slot 21).
 // RVAs: retail_167=0x0005CCD0, steam_167=0x0005CB30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_RenderGlyphBitmap = 4753u;
+
+// [function] EAText_PolygonFont_ReadBigEndianFloat | double EAText_PolygonFont_ReadBigEndianFloat(uint8_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called 4 times by EAText_PolygonFont_OpenStream; assembles 4 input bytes in big-endian order into a 32-bit float.
+// RVAs: retail_167=0x0005D090, steam_167=0x0005CEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_PolygonFont_ReadBigEndianFloat = 4754u;
 
 // [function] EAText_PolygonFont_SetOption | void EAText_PolygonFont_SetOption(int param_1,int param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::SetOption at slot 8: handles option 0x12d to toggle boolean flag at +0x20.
@@ -20028,6 +20358,11 @@ inline constexpr uint32_t EAText_PolygonFont_SetAllocator = 4760u;
 // RVAs: retail_167=0x0005D170, steam_167=0x0005D010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_PolygonFont_Open = 4761u;
 
+// [function] EAText_PolygonFont_GlyphMap_Rehash | void EAText_PolygonFont_GlyphMap_Rehash(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near EAText_PolygonFont_Open; allocates (n+1)*4 bucket array with 0xffffffff sentinel and rehashes ushort-keyed glyph map nodes.
+// RVAs: retail_167=0x0005D1D0, steam_167=0x0005D070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_PolygonFont_GlyphMap_Rehash = 4762u;
+
 // [function] EAText_PolygonFont_GetGlyphIdsChar16 | int EAText_PolygonFont_GetGlyphIdsChar16(uint16_t *param_1,uint32_t *param_2,uint32_t *param_3,char param_4,int param_5,char param_6)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: 6-parameter UTF-16 GetGlyphIds overload performing RB-tree glyph lookup at this+0x158/+0x160 between EAText_PolygonFont_Open and EAText_PolygonFont_IsCharSupported.
 // RVAs: retail_167=0x0005D280, steam_167=0x0005D120, ea_169=unmapped, origin_169=unmapped
@@ -20047,6 +20382,16 @@ inline constexpr uint32_t EAText_PolygonFont_IsCharSupported = 4765u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAText PolygonGlyph (tag 'UI/EAText/PolygonGlyph')
 // RVAs: retail_167=0x0005D5B0, steam_167=0x0005D450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_PolygonGlyph_Construct = 4766u;
+
+// [function] EAText_PolygonFont_GlyphMap_Find | void EAText_PolygonFont_GlyphMap_Find(uint32_t *param_1,uint16_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near EAText_PolygonGlyph_Construct; looks up ushort key mod bucket count walking node chain at +8 and writes node/prev pointers into iterator output.
+// RVAs: retail_167=0x0005D600, steam_167=0x0005D4A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_PolygonFont_GlyphMap_Find = 4767u;
+
+// [function] EAText_PolygonFont_GlyphMap_InsertValue | void EAText_PolygonFont_GlyphMap_InsertValue(uint32_t *param_1,uint16_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near EAText_PolygonFont_GetGlyphMetrics; hashes ushort key, allocates 0xc-byte node if absent, checks prime growth via HashGrowth_SelectPrimeCapacity, and inserts.
+// RVAs: retail_167=0x0005D660, steam_167=0x0005D500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_PolygonFont_GlyphMap_InsertValue = 4768u;
 
 // [function] EAText_PolygonFont_GetGlyphMetrics | uint32_t EAText_PolygonFont_GetGlyphMetrics(uint8_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: EAText Font::GetGlyphMetrics at slot 13: looks up glyph in map +0x108/+0x10c and copies 5 dwords (GlyphMetrics) to output.
@@ -20078,80 +20423,815 @@ inline constexpr uint32_t EAText_PolygonFont_Destruct = 4778u;
 // RVAs: retail_167=0x0005E260, steam_167=0x0005E100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_PolygonFont_DeletingDtor = 4780u;
 
+// [function] EASTL_Vector_Elem2_Resize | void EASTL_Vector_Elem2_Resize(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL vector resize for 2-byte elements zero-filling on growth via s3al_fn_4777 and shrinking via memmove; called by EAText_PolygonFont_OpenStream.
+// RVAs: retail_167=0x0005E280, steam_167=0x0005E120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem2_Resize = 4781u;
+
 // [function] EAText_PolygonFont_OpenStream | uint8_t EAText_PolygonFont_OpenStream(int *param_1,uint32_t param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Parses PolygonFont stream descriptors ('Family', 'Size', 'Style', 'italic', 'oblique') under a critical section and calls EAText_Font_SetupSupportedScripts.
 // RVAs: retail_167=0x0005E2E0, steam_167=0x0005E180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_PolygonFont_OpenStream = 4782u;
+
+// [function] EAText_Strcmp16 | int EAText_Strcmp16(uint16_t *param_1,uint16_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Compares two NUL-terminated UTF-16 ushort* strings two code units per iteration, returning -1, 0, or 1 (called by s3al_fn_4787).
+// RVAs: retail_167=0x0005EE40, steam_167=0x0005ECE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Strcmp16 = 4785u;
+
+// [function] EAText_FontStyle_Construct | void EAText_FontStyle_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the 0x224-byte FontStyle base struct: 8x32 UTF-16 family name array (0x200 bytes), mfSize=12.0f (0x41400000), mfWeight=400.0f (0x43c80000), and scale floats 1.0f.
+// RVAs: retail_167=0x0005EE80, steam_167=0x0005ED20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontStyle_Construct = 4786u;
+
+// [function] EAText_FontStyle_Equals | uint32_t EAText_FontStyle_Equals(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Compares FontStyle fields from offset 0x200 onward (mfSize, mStyle, mfWeight, etc.) and family names via s3al_fn_4785.
+// RVAs: retail_167=0x0005EEF0, steam_167=0x0005ED90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontStyle_Equals = 4787u;
 
 // [function] TextStyle_Initialize | undefined2 * __fastcall TextStyle_Initialize(undefined2 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0005EFE0, steam_167=0x0005EE80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextStyle_Initialize = 4788u;
 
+// [function] EAText_TextStyle_Copy | void EAText_TextStyle_Copy(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Copies 0x9e dwords (0x278 bytes) of a TextStyle struct from param_1 into in_ECX (called by UiTextEdit_DrawSelf).
+// RVAs: retail_167=0x0005F090, steam_167=0x0005EF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextStyle_Copy = 4789u;
+
+// [function] EAText_TextStyle_Equals | uint32_t EAText_TextStyle_Equals(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls s3al_fn_4787 (FontStyle_Equals) and compares remaining TextStyle fields starting at offset 0x224.
+// RVAs: retail_167=0x0005F0B0, steam_167=0x0005EF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextStyle_Equals = 4790u;
+
 // [function] Hash_Fnv1_32 | uint32_t Hash_Fnv1_32(uint8_t *param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Standard 32-bit FNV-1 hash (offset basis 0x811c9dc5, prime 0x01000193, returning 0 on NULL or empty C-string).
 // RVAs: retail_167=0x0005F250, steam_167=0x0005F0F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Hash_Fnv1_32 = 4791u;
+
+// [function] EAText_StyleManager_AdvanceUnusedStyleId | void EAText_StyleManager_AdvanceUnusedStyleId(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances EAText::StyleManager's next style ID counter (+0xfc) until finding an unused ID in the style hash map (+0x10/+0x14).
+// RVAs: retail_167=0x0005F650, steam_167=0x0005F3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleManager_AdvanceUnusedStyleId = 4795u;
+
+// [function] EAText_StyleManager_AddStyle | uint32_t EAText_StyleManager_AddStyle(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks the critical section (+0x100) and registers a TextStyle in EAText::StyleManager via UInt32PairMap_Find; called by ConsoleWindow_Construct and WatchWindow_Construct.
+// RVAs: retail_167=0x0005F6D0, steam_167=0x0005F420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleManager_AddStyle = 4796u;
+
+// [function] EAText_StyleManager_Destruct | void EAText_StyleManager_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAText::StyleManager destructor restoring vtable 0x00fab03c, releasing refcounted styles (+0x278) via allocator vslot +0xc, and deleting the critical section.
+// RVAs: retail_167=0x0005F870, steam_167=0x0005F5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleManager_Destruct = 4797u;
 
 // [function] EAText_StyleManager_Construct | void EAText_StyleManager_Construct(int param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by EATextService_Construct; sets vtables, initializes the style map tagged 'UI/EAText/mStyleMap', and calls InitializeCriticalSection.
 // RVAs: retail_167=0x0005FA50, steam_167=0x0005F7A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_StyleManager_Construct = 4799u;
 
+// [function] EAText_StyleManager_DeletingDtor | void EAText_StyleManager_DeletingDtor(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scalar deleting destructor for EAText::StyleManager calling s3al_fn_4797 and conditionally freeing memory.
+// RVAs: retail_167=0x0005FAA0, steam_167=0x0005F7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleManager_DeletingDtor = 4800u;
+
+// [function] EAText_TextStyleReader_ReportError | void EAText_TextStyleReader_ReportError(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Increments error count (+0x4d4), invokes error callback (+0x4c8) with line number (+0x28) and context (+0x4cc), and records result code (+0x4d0) in TextStyleReader.
+// RVAs: retail_167=0x0005FAC0, steam_167=0x0005F810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextStyleReader_ReportError = 4801u;
+
+// [function] EAText_StyleReader_ReadChar | int EAText_StyleReader_ReadChar(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads and consumes one byte from the EAText style reader buffer [in_ECX[0], in_ECX[1]), returning 0 at EOF.
+// RVAs: retail_167=0x0005FBF0, steam_167=0x0005F940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ReadChar = 4805u;
+
+// [function] EAText_StyleReader_MatchChar | uint32_t EAText_StyleReader_MatchChar(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes the next byte in the EAText style reader buffer only if it equals param_1.
+// RVAs: retail_167=0x0005FC10, steam_167=0x0005F960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_MatchChar = 4806u;
+
+// [function] EAText_StyleReader_MatchString | uint8_t EAText_StyleReader_MatchString(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches and consumes a literal C-string prefix at the EAText style reader cursor [in_ECX[0], in_ECX[1]).
+// RVAs: retail_167=0x0005FC30, steam_167=0x0005F980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_MatchString = 4807u;
+
+// [function] EAText_StyleReader_UpperBound | int EAText_StyleReader_UpperBound(int param_1,int param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary-searches an 8-byte key-value table with s3al_fn_4803 comparator for the upper bound matching *param_3.
+// RVAs: retail_167=0x0005FC80, steam_167=0x0005F9D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_UpperBound = 4808u;
+
+// [function] EAText_StyleReader_LowerBound | int EAText_StyleReader_LowerBound(int param_1,int param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary-searches an 8-byte key-value table with s3al_fn_4804 comparator for the lower bound matching *param_3.
+// RVAs: retail_167=0x0005FCD0, steam_167=0x0005FA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_LowerBound = 4809u;
+
+// [function] EAText_StyleReader_SkipToEndOfStatement | uint32_t EAText_StyleReader_SkipToEndOfStatement(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances the EAText style reader cursor until ';' or '}' while updating line count (in_ECX[3]) and line start (in_ECX[2]) on CR/LF.
+// RVAs: retail_167=0x0005FD20, steam_167=0x0005FA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_SkipToEndOfStatement = 4810u;
+
+// [function] EAText_StyleReader_SkipLine | void EAText_StyleReader_SkipLine(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances the EAText style reader cursor past the next CR, LF, or CRLF sequence and updates line tracking fields.
+// RVAs: retail_167=0x0005FD90, steam_167=0x0005FAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_SkipLine = 4811u;
+
+// [function] EAText_StyleReader_SkipPastString | uint32_t EAText_StyleReader_SkipPastString(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances the EAText style reader cursor until the target substring param_1 matches while tracking CR/LF line numbers.
+// RVAs: retail_167=0x0005FEC0, steam_167=0x0005FC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_SkipPastString = 4813u;
+
+// [function] EAText_StyleReader_EqualRange | int * EAText_StyleReader_EqualRange(int *param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes the equal_range over an 8-byte EAText style keyword table using s3al_fn_4804/s3al_fn_4803 and helpers 0x0005FC80/0x0005FCD0.
+// RVAs: retail_167=0x0005FF60, steam_167=0x0005FCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_EqualRange = 4814u;
+
+// [function] EAText_StyleReader_ScanChar | uint32_t EAText_StyleReader_ScanChar(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes param_1 if it matches the current style reader character and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x00060150, steam_167=0x0005FEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanChar = 4817u;
+
+// [function] EAText_StyleReader_ScanIdentStart | uint32_t EAText_StyleReader_ScanIdentStart(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes an identifier start character ([a-zA-Z_]) and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x00060180, steam_167=0x0005FED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanIdentStart = 4818u;
+
+// [function] EAText_StyleReader_ScanIdentChar | uint32_t EAText_StyleReader_ScanIdentChar(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes an identifier body character ([a-zA-Z0-9_-]) and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x000601C0, steam_167=0x0005FF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanIdentChar = 4819u;
+
+// [function] EAText_StyleReader_ScanSign | uint32_t EAText_StyleReader_ScanSign(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes a numeric sign character ('-' or '+') and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x00060210, steam_167=0x0005FF60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanSign = 4820u;
+
+// [function] EAText_StyleReader_ScanDigit | uint32_t EAText_StyleReader_ScanDigit(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes a decimal digit ([0-9]) and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x00060250, steam_167=0x0005FFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanDigit = 4821u;
+
+// [function] EAText_StyleReader_ScanHexPrefix | uint32_t EAText_StyleReader_ScanHexPrefix(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes a hex prefix character ('x' or 'X') and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x00060280, steam_167=0x0005FFD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanHexPrefix = 4822u;
+
+// [function] EAText_StyleReader_ScanHexDigit | uint32_t EAText_StyleReader_ScanHexDigit(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes a hexadecimal digit ([0-9a-fA-F]) and appends it to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x000602C0, steam_167=0x00060010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanHexDigit = 4823u;
+
+// [function] EAText_StyleReader_ScanDigits | void EAText_StyleReader_ScanDigits(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Consumes consecutive decimal digits ([0-9]*) and appends each to the token buffer via s3al_fn_3538.
+// RVAs: retail_167=0x00060300, steam_167=0x00060050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanDigits = 4824u;
+
+// [function] EAText_StyleReader_ScanUntilChar | int EAText_StyleReader_ScanUntilChar(char param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears the token buffer (in_ECX[4..5]) and scans characters into it via s3al_fn_3538 until delimiter param_1 is consumed.
+// RVAs: retail_167=0x00060340, steam_167=0x00060090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ScanUntilChar = 4825u;
+
+// [function] EAText_StyleReader_MatchToken | uint32_t EAText_StyleReader_MatchToken(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches token type param_1 at +0x24, swaps the current and previous token strings (+0x10/+0x34), and advances via s3al_fn_4826.
+// RVAs: retail_167=0x000608A0, steam_167=0x000605F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_MatchToken = 4829u;
+
+// [function] EAText_StyleReader_MatchKeyword | uint32_t EAText_StyleReader_MatchKeyword(uint8_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches identifier token (type 3) against C-string param_1 and advances via s3al_fn_4826; called by EAText_ReadFontSize.
+// RVAs: retail_167=0x000608E0, steam_167=0x00060630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_MatchKeyword = 4830u;
+
+// [function] EAText_StyleReader_ReadFloat | uint32_t EAText_StyleReader_ReadFloat(float *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a float token (type 6 or 4) with strtod and advances the lexer via s3al_fn_4826.
+// RVAs: retail_167=0x00060930, steam_167=0x00060680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ReadFloat = 4831u;
+
+// [function] EAText_StyleReader_ReadUint32 | uint32_t EAText_StyleReader_ReadUint32(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a decimal (type 4) or hex (type 5) unsigned integer token with strtoul and advances the lexer via s3al_fn_4826.
+// RVAs: retail_167=0x00060970, steam_167=0x000606C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ReadUint32 = 4832u;
+
+// [function] EAText_StyleReader_ReadFontFamilies | bool EAText_StyleReader_ReadFontFamilies(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads up to 8 font family name entries of 0x40 bytes (UTF-16[32]) from token types 3/7 and null-terminates remaining slots.
+// RVAs: retail_167=0x00060CB0, steam_167=0x00060A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleReader_ReadFontFamilies = 4834u;
+
 // [function] EAText_ReadFontSize | uint8_t EAText_ReadFontSize(int param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Parses CSS font-size values (default 12.0f, 'larger' * 1.15f, 'smaller' / 1.15f) near EAText_TextStyleReader_Construct.
 // RVAs: retail_167=0x00061360, steam_167=0x000610B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_ReadFontSize = 4849u;
+
+// [function] EAText_TextStyleReader_ReadProperty | bool EAText_TextStyleReader_ReadProperty(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a style property declaration (reporting error 0x2600008 on failure, matching colon token 10, advancing lexer, and dispatching to style field readers at this+0x228).
+// RVAs: retail_167=0x00061580, steam_167=0x000612D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_TextStyleReader_ReadProperty = 4851u;
+
+// [function] EASTL_FixedString8HashTable_InsertKey | void EASTL_FixedString8HashTable_InsertKey(int *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL fixed_hashtable insert returning (mpNode, mpBucket, inserted) using FNV-1 over narrow string key, eastl_string_Equals, and next link at node+0x38.
+// RVAs: retail_167=0x00061F70, steam_167=0x00061CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString8HashTable_InsertKey = 4853u;
+
+// [function] EASTL_FixedString8HashTable_ClearBuckets | void EASTL_FixedString8HashTable_ClearBuckets(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears all buckets of the narrow fixed_string hash table (next offset 0xe dwords / 0x38), freeing non-inline string buffers (begin != node+0x10) and pooling nodes.
+// RVAs: retail_167=0x00062070, steam_167=0x00061DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString8HashTable_ClearBuckets = 4854u;
+
+// [function] EASTL_FixedString8HashTable_GetOrInsert | int EASTL_FixedString8HashTable_GetOrInsert(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements operator[] on the narrow fixed_string hash table, returning value ref at node+0x34 or inserting a default entry via s3al_fn_4853.
+// RVAs: retail_167=0x00062100, steam_167=0x00061E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString8HashTable_GetOrInsert = 4855u;
 
 // [function] EAText_TextStyleReader_Construct | void EAText_TextStyleReader_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAText_TextStyleReader.
 // RVAs: retail_167=0x000623F0, steam_167=0x00062140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_TextStyleReader_Construct = 4858u;
 
+// [function] EAText_Typesetter_GetDefaultTextStyle | int EAText_Typesetter_GetDefaultTextStyle(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns pointer to the embedded default TextStyle at Typesetter+0xfc (mLayoutSettings+0xf8); called by UiTextEdit_DrawSelf and UiTextService_DrawStyledString.
+// RVAs: retail_167=0x000624D0, steam_167=0x00062220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_GetDefaultTextStyle = 4860u;
+
+// [function] EAText_Typesetter_ShapeText | void EAText_Typesetter_ShapeText(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Dispatches text shaping by EAText Script enum (Arabic=2, Hangul=0x16, Hebrew=0x18, Thai=0x32, 12 Indic scripts -> s3al_fn_5025, default -> s3al_fn_5018).
+// RVAs: retail_167=0x00062500, steam_167=0x00062250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeText = 4863u;
+
+// [function] EAText_Typesetter_GetGlyphsForChar | uint32_t EAText_Typesetter_GetGlyphsForChar(short *param_1,uint32_t param_2,int param_3,uint16_t *param_4,int *param_5,uint32_t param_6,uint32_t param_7)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Maps U+FFFC (signed -4) to glyph 0xFFFF and otherwise retrieves glyphs via IFont vtable slot +0x3c (GetGlyphIds).
+// RVAs: retail_167=0x000625E0, steam_167=0x00062330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_GetGlyphsForChar = 4864u;
+
+// [function] EAText_Typesetter_PlaceGlyph | void EAText_Typesetter_PlaceGlyph(int param_1,float param_2,float *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Populates a GlyphLayoutInfo struct (penX, penY, advance, X1/Y1/X2/Y2) from penX and GlyphMetrics using Y-direction factor at this+0x378.
+// RVAs: retail_167=0x00062680, steam_167=0x000623D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_PlaceGlyph = 4865u;
+
+// [function] EAText_Typesetter_MirrorGlyphs | void EAText_Typesetter_MirrorGlyphs(uint32_t param_1,uint32_t param_2,float param_3,float param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Mirrors a range of 0x20-byte GlyphLayoutInfo entries horizontally (penX, advance, X1, X2) around param_3 + param_4 for RTL reordering.
+// RVAs: retail_167=0x00062700, steam_167=0x00062450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_MirrorGlyphs = 4866u;
+
+// [function] EAText_LineLayout_GetGlyphIndexFromCharIndex | int EAText_LineLayout_GetGlyphIndexFromCharIndex(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Looks up a glyph index from a char index in LineLayout::mGlyphIndexArray (+0x7c..+0x80), defaulting to mGlyphArray.size() (+0x34..+0x38).
+// RVAs: retail_167=0x000628E0, steam_167=0x00062630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_GetGlyphIndexFromCharIndex = 4867u;
+
+// [function] EAText_LineLayout_GetGlyphRangeFromCharRange | void EAText_LineLayout_GetGlyphRangeFromCharRange(uint32_t param_1,uint32_t param_2,int *param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resolves a [charBegin, charEnd) range to [glyphBegin, glyphEnd) using LineLayout::mGlyphIndexArray (+0x7c..+0x80) and mGlyphArray (+0x34..+0x38).
+// RVAs: retail_167=0x00062910, steam_167=0x00062660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_GetGlyphRangeFromCharRange = 4868u;
+
+// [function] EAText_LineLayout_CalculateVisibleSpace | int EAText_LineLayout_CalculateVisibleSpace(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Trims trailing 0x20/0xA0/0x3000 spaces in LineLayout to compute mnVisibleSpaceCount (+0xb0) and mfVisibleSpace (+0xb8) from GlyphLayoutInfo (+0x64).
+// RVAs: retail_167=0x00062BB0, steam_167=0x00062900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_CalculateVisibleSpace = 4870u;
+
+// [function] EAText_LineLayout_GetTextPositionFromDisplayPosition | int EAText_LineLayout_GetTextPositionFromDisplayPosition(float param_1,uint32_t param_2,char param_3,int param_4,int *param_5,int param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Hit-tests display X against LineLayout::mGlyphLayoutInfoArray (+0x64..+0x68) for both LTR and RTL glyph spans.
+// RVAs: retail_167=0x00062C50, steam_167=0x000629A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_GetTextPositionFromDisplayPosition = 4871u;
+
+// [function] EAText_LineLayout_GetDisplayPositionFromTextPosition | void EAText_LineLayout_GetDisplayPositionFromTextPosition(uint32_t param_1,int param_2,float *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes display point for a text char index using LineLayout::mGlyphIndexArray (+0x7c), mGlyphLayoutInfoArray (+0x64), and mGlyphInfoArray (+0x4c).
+// RVAs: retail_167=0x00062E10, steam_167=0x00062B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_GetDisplayPositionFromTextPosition = 4872u;
+
+// [function] EAText_Typesetter_SetDefaultTextStyle | void EAText_Typesetter_SetDefaultTextStyle(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Copies a default TextStyle into Typesetter+0xfc via s3al_fn_4789 and updates the style stack top (+0x384) and active style pointer (+0x3b8).
+// RVAs: retail_167=0x00062F90, steam_167=0x00062CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_SetDefaultTextStyle = 4875u;
+
 // [function] EASTL_FixedList_Construct_Node16_Cap16 | void EASTL_FixedList_Construct_Node16_Cap16(int *param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs an 'EASTL fixed_list' sentinel and 'EASTL fixed_pool' of 16 nodes of 16 bytes (0x100 total, 0x10 stride).
 // RVAs: retail_167=0x000631D0, steam_167=0x00062EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_FixedList_Construct_Node16_Cap16 = 4880u;
+
+// [function] EAText_FontSelection_GetMetricsBounds | void EAText_FontSelection_GetMetricsBounds(int param_1,float *param_2,float *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Iterates an RBTree FontSelection, queries 0x44-byte FontMetrics via vslot +0x30 on each Font*, and computes max/min vertical extents.
+// RVAs: retail_167=0x000632C0, steam_167=0x00062FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_FontSelection_GetMetricsBounds = 4883u;
+
+// [function] eastl_string16_set_capacity | void eastl_string16_set_capacity(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resizes/reallocates an eastl::basic_string<uint16_t> buffer via allocator vtable +0x08/+0x0c with memmove and null terminator.
+// RVAs: retail_167=0x00063AB0, steam_167=0x000637C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_string16_set_capacity = 4887u;
+
+// [function] EAText_LineLayout_Construct | void EAText_LineLayout_Construct(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Constructs LineLayout (called by EAText_Typesetter_Construct), initializing the allocator and vector members at matching offsets to Clear/Destruct.
+// RVAs: retail_167=0x00063E50, steam_167=0x00063B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_Construct = 4892u;
+
+// [function] EAText_LineLayout_Destruct | void EAText_LineLayout_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Destroys LineLayout by releasing its vector buffers at +0x94, +0x7c, +0x64, +0x4c, and +0x34 via allocator vtable +0x0c.
+// RVAs: retail_167=0x00063F80, steam_167=0x00063C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LineLayout_Destruct = 4894u;
+
+// [function] eastl_string16_resize | void eastl_string16_resize(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resizes an eastl::basic_string<uint16_t>, erasing trailing chars with null-move when shrinking or calling s3al_fn_4890 when growing.
+// RVAs: retail_167=0x00064090, steam_167=0x00063DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_string16_resize = 4895u;
+
+// [function] eastl_string16_push_back | void eastl_string16_push_back(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Appends a uint16_t code unit and null terminator to an eastl::basic_string<uint16_t>, growing capacity via s3al_fn_4887 when full.
+// RVAs: retail_167=0x000640F0, steam_167=0x00063E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_string16_push_back = 4896u;
+
+// [function] EAText_Typesetter_AddTextRun | void EAText_Typesetter_AddTextRun(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Appends a text run schedule item (type 0, length, offset, current style +0x3b8, text pointer) in EAText::Typesetter and resets line state 2 to 0.
+// RVAs: retail_167=0x00064CD0, steam_167=0x00064BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_AddTextRun = 4910u;
 
 // [function] EAText_Typesetter_JustifyLine | void EAText_Typesetter_JustifyLine(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Computes remaining line space (0x3bc - 0x4d0) and collects stretchable space character indices (0x20, 0xa0, 0x3000, Thai 0x200b) into an EASTL fixed_vector<uint, 64>.
 // RVAs: retail_167=0x000652D0, steam_167=0x000651A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_Typesetter_JustifyLine = 4914u;
 
+// [function] EASTL_RBTree_Assign | void EASTL_RBTree_Assign(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL rbtree copy-assignment operator clearing destination tree, deep-copying nodes via s3al_fn_4906, and updating leftmost/rightmost anchor links.
+// RVAs: retail_167=0x00065460, steam_167=0x00065330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTree_Assign = 4915u;
+
+// [function] EASTL_Vector_Resize_Size12 | void EASTL_Vector_Resize_Size12(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL vector::resize for 12-byte elements, calling zero-fill insert (s3al_fn_4900) or tail erase (s3al_fn_19243).
+// RVAs: retail_167=0x000654F0, steam_167=0x000653C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Resize_Size12 = 4916u;
+
+// [function] EASTL_Vector_Resize_Size8 | void EASTL_Vector_Resize_Size8(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL vector::resize for 8-byte elements, calling zero-fill insert (s3al_fn_4901) or tail erase (s3al_fn_18458).
+// RVAs: retail_167=0x00065570, steam_167=0x00065440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Resize_Size8 = 4917u;
+
+// [function] EASTL_Vector_Resize_Size32 | void EASTL_Vector_Resize_Size32(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL vector::resize for 32-byte elements, calling zero-fill insert (s3al_fn_4902) or tail erase (s3al_fn_4898).
+// RVAs: retail_167=0x000655D0, steam_167=0x000654A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Resize_Size32 = 4918u;
+
+// [function] EAText_Typesetter_Destruct | void EAText_Typesetter_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called from WindowManager_dtor; releases mSchedule (stride 0x2c at +0x3cc), inline-buffered vectors at +0x4ec/+0x384, LineLayout via s3al_fn_4894, and +0x24 via s3al_fn_4703.
+// RVAs: retail_167=0x000659F0, steam_167=0x000658C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_Destruct = 4922u;
+
+// [function] EAText_Typesetter_Reset | void EAText_Typesetter_Reset(char param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called from ConsoleWindow_DrawSelf and UiTextEdit_DrawSelf; resets Typesetter schedule pointers and counters (+0x3cc..+0x4e8) when param_1 is nonzero and resets current line indices unconditionally.
+// RVAs: retail_167=0x00065F10, steam_167=0x00065DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_Reset = 4926u;
+
+// [function] EAText_LayoutSettings_Assign | void EAText_LayoutSettings_Assign(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Copy-assigns EAText::LayoutSettings, copying scalar fields, FontSelection RBTree (s3al_fn_4915), TextStyle (s3al_fn_4789), and trailing flags; called by EAText_Typesetter_Construct and EATextRenderer_Init.
+// RVAs: retail_167=0x00066420, steam_167=0x000662F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LayoutSettings_Assign = 4929u;
+
 // [function] EAText_Typesetter_Construct | void EAText_Typesetter_Construct(int param_1)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAText_Typesetter.
 // RVAs: retail_167=0x00066910, steam_167=0x000667E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_Typesetter_Construct = 4932u;
+
+// [function] EAText_Typesetter_ProcessLine | void EAText_Typesetter_ProcessLine(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Processes the current line in EAText::Typesetter and resizes line layout vectors to mLineCharCount (+0x4c4); called after AddTextRun by ConsoleWindow_DrawSelf and UiTextEdit_DrawSelf.
+// RVAs: retail_167=0x00066AC0, steam_167=0x00066990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ProcessLine = 4933u;
+
+// [function] EAText_Typesetter_LayoutLine | int EAText_Typesetter_LayoutLine(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Lays out a single line in EAText::Typesetter with unlimited width (0x47c35000 = 100000.0f), calling Reset, AddTextRun, ProcessLine, and returning glyph count.
+// RVAs: retail_167=0x00066C50, steam_167=0x00066B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_LayoutLine = 4934u;
+
+// [function] EAText_GetSpaceProperties | uint32_t EAText_GetSpaceProperties(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Maps Unicode space/control code points (0x20, 0x09, 0x0a..0x0d, 0xa0, 0x2000..0x200d, 0x2060, 0x3000) to EAText space property flags.
+// RVAs: retail_167=0x00066D20, steam_167=0x00066BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GetSpaceProperties = 4935u;
+
+// [function] EAText_IsSpace | uint32_t EAText_IsSpace(uint32_t param_1,uint32_t param_2,char param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Tests space property bitmask from s3al_fn_4935 against param_2, requiring either any bit or all bits depending on param_3.
+// RVAs: retail_167=0x00066DC0, steam_167=0x00066C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_IsSpace = 4936u;
+
+// [function] EAText_GetMirrorChar | uint16_t EAText_GetMirrorChar(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary searches sorted UTF-16 mirror-pair table (_DAT_011497e8, max index _DAT_011497ec) near EAText_GetBidiClass, returning the paired codepoint or input unchanged.
+// RVAs: retail_167=0x00066DF0, steam_167=0x00066CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GetMirrorChar = 4937u;
+
+// [function] EAText_IsCharIdeographic | uint32_t EAText_IsCharIdeographic(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns true for Unicode CJK ideograph ranges (0x3400..0x4db5, 0x4e00..0x9fbb, 0xf900..0xfa2d, 0xfa70..0xfad9) and ideographic symbols/numerals.
+// RVAs: retail_167=0x00066E50, steam_167=0x00066D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_IsCharIdeographic = 4938u;
 
 // [function] EAText_GetBidiClass | uint32_t EAText_GetBidiClass(uint16_t param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Unicode UAX #9 bidi class lookup over UTF-16 codepoint ranges (CJK/Hangul, Hebrew, Arabic, Thai marks, WS, CS, ET, BN) matching EAText GetBidiClass.
 // RVAs: retail_167=0x00066EC0, steam_167=0x00066D90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_GetBidiClass = 4939u;
 
+// [function] EAText_IsCharSTerm | uint32_t EAText_IsCharSTerm(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns true for Unicode STerm sentence-terminal punctuation (!, ., ?, Armenian, Arabic, Syriac, Devanagari, and Myanmar terminals).
+// RVAs: retail_167=0x00067080, steam_167=0x00066F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_IsCharSTerm = 4940u;
+
+// [function] EAText_GetHangulSyllableType | int EAText_GetHangulSyllableType(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns Hangul syllable type 1..5 for Jamo ranges 0x1100..0x11ff and composed syllables 0xac00..0xd7a3 using (c - 0xac00) % 28.
+// RVAs: retail_167=0x000671B0, steam_167=0x00067080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GetHangulSyllableType = 4941u;
+
 // [function] EAText_GetLineBreakCategory | int EAText_GetLineBreakCategory(uint16_t param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Unicode UAX #14 line break category lookup over UTF-16 ranges (Hangul H2/H3 mod 0x1c, JL/JV/JT jamo, CJK ID, CM marks) matching EAText GetLineBreakCategory.
 // RVAs: retail_167=0x00067210, steam_167=0x000670E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_GetLineBreakCategory = 4942u;
+
+// [function] EAText_GetCombiningClass | uint8_t EAText_GetCombiningClass(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary-searches 0x72 packed (start, count, ccc) entries at 0x114b618 for BMP code points in 0x0300..0x30ff.
+// RVAs: retail_167=0x000673F0, steam_167=0x000672C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GetCombiningClass = 4943u;
+
+// [function] EAText_UpperBoundCharRange | void EAText_UpperBoundCharRange(int param_1,int param_2,uint16_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Upper-bound binary search over 8-byte range structs keyed by uint16 start codepoint for EAText character category lookup.
+// RVAs: retail_167=0x00067460, steam_167=0x00067330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_UpperBoundCharRange = 4944u;
+
+// [function] EAText_GetCharCategory | uint8_t EAText_GetCharCategory(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Looks up a UTF-16 codepoint's EAText character category using upper-bound table (0x1149dc0..0x114b618) with optional per-range bitmask.
+// RVAs: retail_167=0x000674A0, steam_167=0x00067370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_GetCharCategory = 4945u;
+
+// [function] EAText_IsCharCombining | uint32_t EAText_IsCharCombining(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks if a UTF-16 codepoint is a combining mark via EAText_GetCharCategory mask 0x43e0 and explicit Greek/Hebrew/Arabic/Thai marks (0x0345, 0x05b0..0x05c7, 0x0670, 0x06ed, 0x0e31, 0x0e4d, 0xfb1e).
+// RVAs: retail_167=0x00067540, steam_167=0x00067410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_IsCharCombining = 4946u;
+
+// [function] EAText_BidiClassify | uint8_t EAText_BidiClassify(uint16_t *param_1,int param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls EAText_GetBidiClass on each UTF-16 char, stores the 5-bit bidi class in AnalysisInfo (+8, mask 0xf80, stride 0xc), and returns 1 if RTL class 2 or 5 is present.
+// RVAs: retail_167=0x000676D0, steam_167=0x000675A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BidiClassify = 4948u;
+
+// [function] EAText_BidiResolveExplicit | uint32_t EAText_BidiResolveExplicit(int param_1,int param_2,uint32_t param_3,int param_4,int param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Recursive UAX #9 explicit embedding/override resolver switching on control classes 0xe/0xf, capping embedding level at 0xf, and tagging removed controls with 0x500 (class 10).
+// RVAs: retail_167=0x00067740, steam_167=0x00067610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BidiResolveExplicit = 4949u;
+
+// [function] EAText_BidiResolveWeak | void EAText_BidiResolveWeak(uint32_t param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): UAX #9 weak-type resolution pass tracking embedding level across BN entries (0x500), rewriting trailing BN class to the embedding direction, and initializing direction 2-(level&1).
+// RVAs: retail_167=0x000678F0, steam_167=0x000677C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BidiResolveWeak = 4950u;
+
+// [function] EAText_Bidi_ResolveNeutral | void EAText_Bidi_ResolveNeutral(uint32_t *param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Unicode Bidi Algorithm neutral type resolution (N1-N2) using neutral action table at 0x00fac048 and paragraph embedding parity.
+// RVAs: retail_167=0x00067B30, steam_167=0x00067A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bidi_ResolveNeutral = 4951u;
+
+// [function] EAText_Bidi_ResolveImplicit | void EAText_Bidi_ResolveImplicit(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Unicode Bidi Algorithm implicit embedding level resolution (I1-I2) adding deltas from table at 0x00fac0bc into the 4-bit level field.
+// RVAs: retail_167=0x00067CB0, steam_167=0x00067B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bidi_ResolveImplicit = 4952u;
+
+// [function] EAText_Bidi_Resolve | void EAText_Bidi_Resolve(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Top-level Unicode Bidi Algorithm driver invoking classify (s3al_fn_4948), explicit (s3al_fn_4949), weak (s3al_fn_4950), neutral (s3al_fn_4951), and implicit (s3al_fn_4952) passes.
+// RVAs: retail_167=0x00067D10, steam_167=0x00067BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bidi_Resolve = 4953u;
 
 // [function] EAText_Bitmap32_Init | bool EAText_Bitmap32_Init(int param_1,int param_2)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes a 32-bit-per-pixel EAText bitmap buffer (size w*h*4, stride w*4) using tag 'UI/EAText/Bitmap8'.
 // RVAs: retail_167=0x00067D90, steam_167=0x00067C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_Bitmap32_Init = 4954u;
 
+// [function] EAText_Bitmap32_GetPixelClamped | uint32_t EAText_Bitmap32_GetPixelClamped(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clamps (param_1, param_2) to [0, width-1] x [0, height-1] and reads the 32-bit pixel at *in_ECX + (width*y + x)*4.
+// RVAs: retail_167=0x00067E00, steam_167=0x00067CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap32_GetPixelClamped = 4955u;
+
+// [function] EAText_Bitmap32_Clear | void EAText_Bitmap32_Clear(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Zero-fills in_ECX[2] rows of in_ECX[1]*4 bytes each, advancing by 4-byte-aligned stride in_ECX[3] & ~3.
+// RVAs: retail_167=0x00067E50, steam_167=0x00067CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap32_Clear = 4956u;
+
+// [function] EAText_Bitmap_Shutdown | void EAText_Bitmap_Shutdown(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees bitmap pixel buffer *in_ECX via allocator in_ECX[5] (vslot +0xc) and zeroes fields in_ECX[0..4].
+// RVAs: retail_167=0x00067D60, steam_167=0x00067D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap_Shutdown = 4957u;
+
 // [function] EAText_Bitmap8_Init | bool EAText_Bitmap8_Init(int param_1,int param_2)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes an 8-bit-per-pixel EAText bitmap buffer (size w*h, stride w) using tag 'UI/EAText/Bitmap8'.
 // RVAs: retail_167=0x00067E90, steam_167=0x00067D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_Bitmap8_Init = 4958u;
+
+// [function] EAText_Bitmap8_Clear | void EAText_Bitmap8_Clear(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Zero-fills in_ECX[2] rows of in_ECX[1] bytes each, advancing by byte stride in_ECX[3].
+// RVAs: retail_167=0x00067EF0, steam_167=0x00067DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap8_Clear = 4959u;
+
+// [function] EAText_Bitmap32_Construct | void EAText_Bitmap32_Construct(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Constructs an EAText 32-bit bitmap, assigning allocator (+0x14, defaulting via s3al_fn_4461) and initializing dimensions via EAText_Bitmap32_Init.
+// RVAs: retail_167=0x00067F20, steam_167=0x00067DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap32_Construct = 4960u;
+
+// [function] EAText_Bitmap8_Construct | void EAText_Bitmap8_Construct(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Constructs an EAText 8-bit bitmap, assigning allocator (+0x14, defaulting via s3al_fn_4461) and initializing dimensions via EAText_Bitmap8_Init.
+// RVAs: retail_167=0x00067F80, steam_167=0x00067E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap8_Construct = 4961u;
+
+// [function] EAText_OTF_ReadUInt16 | void EAText_OTF_ReadUInt16(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Thin wrapper calling Stream_ReadUInt16 on the OTF mpStream field at +0x134.
+// RVAs: retail_167=0x00068010, steam_167=0x00067EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadUInt16 = 4964u;
+
+// [function] EAText_OTF_ReadUInt16Array | void EAText_OTF_ReadUInt16Array(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Thin wrapper calling Stream_ReadUInt16Array on the OTF mpStream field at +0x134.
+// RVAs: retail_167=0x00068030, steam_167=0x00067F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadUInt16Array = 4965u;
+
+// [function] EAText_OTF_LoadOffsetTable | uint32_t EAText_OTF_LoadOffsetTable(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads the 12-byte SFNT offset table from mpStream (+0x134), checks big-endian sfntVersion == 0x00010000, zeroes the 0x50-byte table array, and reads 16-byte table records.
+// RVAs: retail_167=0x00068050, steam_167=0x00067F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_LoadOffsetTable = 4966u;
+
+// [function] EAText_OTF_LoadHeadTable | uint32_t EAText_OTF_LoadHeadTable(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads the 0x40-byte OpenType head table from mpStream (+0x134), byte-swaps magicNumber at +0x6c, and verifies it equals 0x5f0f3cf5.
+// RVAs: retail_167=0x00068240, steam_167=0x00068110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_LoadHeadTable = 4967u;
+
+// [function] EAText_OtfClassDefTable_GetGlyphClass | uint16_t EAText_OtfClassDefTable_GetGlyphClass(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Looks up a glyph ID in an OpenType ClassDef table (format 1 direct array or format 2 6-byte ClassRangeRecord list), returning 0 when absent.
+// RVAs: retail_167=0x000682A0, steam_167=0x00068170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OtfClassDefTable_GetGlyphClass = 4968u;
+
+// [function] EAText_OtfCoverageTable_GetCoverageIndex | uint32_t EAText_OtfCoverageTable_GetCoverageIndex(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Looks up a glyph ID in an OpenType Coverage table (format 1 glyph array or format 2 6-byte RangeRecord list), returning 0xffffffff when absent.
+// RVAs: retail_167=0x00068310, steam_167=0x000681E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OtfCoverageTable_GetCoverageIndex = 4969u;
+
+// [function] EAText_OtfScriptList_GetLangSys | int * EAText_OtfScriptList_GetLangSys(int *param_1,int *param_2,char param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Searches an OpenType ScriptList (stride 0x1c) for a script tag while remembering 'DFLT' (0x44464c54) as fallback, then matches an optional LangSys tag (stride 0x14).
+// RVAs: retail_167=0x000683A0, steam_167=0x00068270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OtfScriptList_GetLangSys = 4970u;
+
+// [function] EAText_OTF_Construct | void EAText_OTF_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called from EAText_OutlineFont_Construct; initializes the 0x50-byte table directory, 0x40-byte head table, 0x48-byte GSUB/table block, mpStream (+0x134), and embedded stack allocator.
+// RVAs: retail_167=0x00068480, steam_167=0x00068350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_Construct = 4971u;
+
+// [function] EAText_OTF_IsScriptSupported | uint32_t EAText_OTF_IsScriptSupported(char *param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Packs 4-byte script/language tags, returns true for scripts other than 'arab' (0x61726162) and 'deva' (0x64657661), and queries s3al_fn_4970 for those two.
+// RVAs: retail_167=0x00068580, steam_167=0x00068450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_IsScriptSupported = 4972u;
+
+// [function] EAText_OTF_Destruct | void EAText_OTF_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called from EAText_OutlineFont_Destruct; releases mpStream (+0x134) via vtable +8 and destroys the embedded EAStackAllocator.
+// RVAs: retail_167=0x00068820, steam_167=0x000686F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_Destruct = 4979u;
+
+// [function] EAText_OTF_ReadClassDefTable | uint32_t EAText_OTF_ReadClassDefTable(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks mpStream (+0x134) and reads an OpenType ClassDef table in format 1 (startGlyph, glyphCount, uint16 array) or format 2 (count of 6-byte ClassRangeRecords).
+// RVAs: retail_167=0x00068860, steam_167=0x00068730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadClassDefTable = 4980u;
+
+// [function] EAText_OTF_ReadCoverageTable | uint32_t EAText_OTF_ReadCoverageTable(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks mpStream (+0x134) and reads an OpenType Coverage table in format 1 (uint16 glyph array) or format 2 (count of 6-byte RangeRecords).
+// RVAs: retail_167=0x00068990, steam_167=0x00068860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadCoverageTable = 4981u;
+
+// [function] EAText_OTF_ReadScriptList | uint32_t EAText_OTF_ReadScriptList(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks mpStream (+0x134), reads scriptCount, allocates 0x1c-byte OtfScript records, and reads each 4-byte script tag and uint16 table offset.
+// RVAs: retail_167=0x00068AA0, steam_167=0x00068970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadScriptList = 4982u;
+
+// [function] EAText_OTF_ReadFeatureList | uint32_t EAText_OTF_ReadFeatureList(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks mpStream (+0x134), reads featureCount, and allocates 0x10-byte OtfFeature records from the embedded stack allocator (+0x140..+0x148) for LoadGsubTable.
+// RVAs: retail_167=0x00068EF0, steam_167=0x00068DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadFeatureList = 4983u;
+
+// [function] EAText_OTF_ReadGsubSubTable | uint32_t EAText_OTF_ReadGsubSubTable(uint32_t param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by ReadLookupList; parses OpenType GSUB lookup subtables including SingleSubst format 1 (delta uint16) and format 2 (count and uint16 substitute array).
+// RVAs: retail_167=0x000690D0, steam_167=0x00068FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadGsubSubTable = 4984u;
+
+// [function] EAText_OTF_ReadLookupList | uint32_t EAText_OTF_ReadLookupList(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by LoadGsubTable for the third GSUB header offset (+0xf0); reads lookupCount and allocates 0x10-byte OtfLookup records before reading subtables via s3al_fn_4984.
+// RVAs: retail_167=0x00069EF0, steam_167=0x00069DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_ReadLookupList = 4985u;
+
+// [function] EAText_OTF_LoadGsubTable | uint32_t EAText_OTF_LoadGsubTable(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads the 0x24-byte GSUB header at offset +0x54 and byte-swaps the three uint16 offsets to ScriptList (+0xec), FeatureList (+0xee), and LookupList (+0xf0), invoking their readers.
+// RVAs: retail_167=0x0006A2A0, steam_167=0x0006A170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_LoadGsubTable = 4986u;
+
+// [function] EAText_OTF_GetFeatureLookups | void EAText_OTF_GetFeatureLookups(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls OtfScriptList_GetLangSys (s3al_fn_4970) and matches requested feature records (stride 0x5c) against the LangSys feature index array to collect their lookups.
+// RVAs: retail_167=0x0006A370, steam_167=0x0006A440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_GetFeatureLookups = 4988u;
+
+// [function] EAText_OTF_Load | uint32_t EAText_OTF_Load(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the 0x200-byte EAStackAllocator, sets mpStream (+0x134), and calls LoadOffsetTable, LoadHeadTable, s3al_fn_4989, and LoadGsubTable.
+// RVAs: retail_167=0x0006A780, steam_167=0x0006A850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_OTF_Load = 4990u;
+
+// [function] EAText_AssignArabicCharForms | void EAText_AssignArabicCharForms(int param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Classifies Arabic joining types over U+0620..U+06FF, U+0750..U+077F, and U+200D (skipping transparent class 5) to assign contextual joining flags.
+// RVAs: retail_167=0x0006A800, steam_167=0x0006A8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_AssignArabicCharForms = 4991u;
+
+// [function] EAText_Gsub_MatchGlyphSequence | int EAText_Gsub_MatchGlyphSequence(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches a target uint16 glyph sequence against the glyph buffer (+0x34) while skipping glyphs whose class byte (+0x4c+5) is masked by param_5, returning consumed count or -1.
+// RVAs: retail_167=0x0006AA00, steam_167=0x0006AAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Gsub_MatchGlyphSequence = 4992u;
+
+// [function] EAText_Gsub_ApplyLigature | void EAText_Gsub_ApplyLigature(int param_1,int param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Collapses param_3 glyphs into a single ligature glyph using memmove on the glyph array (+0x34) and shifting GlyphInfo (+0x4c), updating cluster/ligature bitfields (0x100, << 0xc).
+// RVAs: retail_167=0x0006AA90, steam_167=0x0006AB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Gsub_ApplyLigature = 4993u;
+
+// [function] EAText_Gsub_ApplyMultipleSubst | void EAText_Gsub_ApplyMultipleSubst(int param_1,int param_2,uint16_t *param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expands a single glyph in place to param_4 replacement glyphs in the glyph (+0x34) and GlyphInfo (+0x4c) arrays, setting cluster count (<< 8) and index (<< 5) bitfields.
+// RVAs: retail_167=0x0006AD40, steam_167=0x0006AE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Gsub_ApplyMultipleSubst = 4997u;
+
+// [function] EAText_Gsub_ApplyLookup | int EAText_Gsub_ApplyLookup(int param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks feature/glyph flags and lookup ignore mask (0xff0e), queries OtfCoverageTable_GetCoverageIndex (s3al_fn_4969), and dispatches GSUB substitution subtable types.
+// RVAs: retail_167=0x0006AE50, steam_167=0x0006AF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Gsub_ApplyLookup = 4998u;
+
+// [function] EAText_Gsub_ApplyFeatures | void EAText_Gsub_ApplyFeatures(int param_1,uint32_t param_2,int *param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Iterates feature entries (stride 0x5c) and their lookup pointer vectors (+8..+0xc), calling EAText_Gsub_ApplyLookup (s3al_fn_4998) across all glyphs in the run.
+// RVAs: retail_167=0x0006B020, steam_167=0x0006B0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Gsub_ApplyFeatures = 4999u;
+
+// [function] EAText_InitArabicFeatures | void EAText_InitArabicFeatures(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Populates 10 Arabic OpenType feature entries with tags 'ccmp', 'isol', 'fina', 'medi', 'init', 'rlig', 'calt', 'liga', 'cswh' and joining flags 1/2/4/8 before resolving lookups via s3al_fn_4988.
+// RVAs: retail_167=0x0006B960, steam_167=0x0006BA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_InitArabicFeatures = 5011u;
+
+// [function] EAText_Typesetter_GetGeneralCluster | uint32_t EAText_Typesetter_GetGeneralCluster(int param_1,uint32_t param_2,short *param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads from Typesetter mCharArray (+0x41c), applying password char (+0x3ca when +0x360==1), NBSP-to-space, newline-to-ZWSP (U+200B), and control-char normalization.
+// RVAs: retail_167=0x0006BE40, steam_167=0x0006BF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_GetGeneralCluster = 5014u;
+
+// [function] EAText_Typesetter_ShapeGeneralCluster | void EAText_Typesetter_ShapeGeneralCluster(int param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by ShapeGeneral; maps general-script chars via s3al_fn_4864, appends glyphs via s3al_fn_5016, and runs positioning/kerning via s3al_fn_5013.
+// RVAs: retail_167=0x0006C2F0, steam_167=0x0006C3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeGeneralCluster = 5017u;
+
+// [function] EAText_Typesetter_ShapeGeneral | void EAText_Typesetter_ShapeGeneral(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Loops over [param_1, param_2) calling GetGeneralCluster (s3al_fn_5014) and ShapeGeneralCluster (s3al_fn_5017) to shape general-script text runs.
+// RVAs: retail_167=0x0006C3B0, steam_167=0x0006C480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeGeneral = 5018u;
+
+// [function] EAText_Typesetter_ShapeHangulCluster | uint16_t * EAText_Typesetter_ShapeHangulCluster(int param_1,uint32_t param_2,uint16_t *param_3,uint32_t param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by ShapeHangul; shapes Hangul clusters using dotted circle (U+25CC) and Hangul single dot tone mark (U+302E) via s3al_fn_4864.
+// RVAs: retail_167=0x0006C400, steam_167=0x0006C4D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeHangulCluster = 5019u;
+
+// [function] EAText_Typesetter_ShapeHangul | void EAText_Typesetter_ShapeHangul(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Loops char-by-char over [param_1, param_2) reading mCharArray (+0x41c) and calling ShapeHangulCluster (s3al_fn_5019) with mode 3.
+// RVAs: retail_167=0x0006C730, steam_167=0x0006C800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeHangul = 5020u;
+
+// [function] EAText_Hebrew_ShapeGlyphs | int EAText_Hebrew_ShapeGlyphs(int param_1,uint32_t param_2,uint32_t param_3,int param_4,int *param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans Hebrew chars using class table 0x00fac000, inserts dotted circle (U+25CC) after leading class-2 combining marks, and maps glyphs via s3al_fn_4864.
+// RVAs: retail_167=0x0006C780, steam_167=0x0006C850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Hebrew_ShapeGlyphs = 5021u;
+
+// [function] EAText_Typesetter_ShapeHebrewCluster | void EAText_Typesetter_ShapeHebrewCluster(int param_1,uint32_t param_2,uint16_t *param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Dispatches U+0590..U+05FF Hebrew chars to EAText_Hebrew_ShapeGlyphs (s3al_fn_5021), appends glyphs via s3al_fn_5016, and runs positioning via s3al_fn_5013.
+// RVAs: retail_167=0x0006C820, steam_167=0x0006C8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeHebrewCluster = 5022u;
+
+// [function] EAText_Typesetter_GetHebrewCluster | uint32_t EAText_Typesetter_GetHebrewCluster(int param_1,int param_2,uint16_t *param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Collects up to 32 Hebrew chars (U+0590..U+05FF) from mCharArray (+0x41c) using class table 0x00fac000 and transition matrix 0x00fac600.
+// RVAs: retail_167=0x0006C910, steam_167=0x0006C9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_GetHebrewCluster = 5023u;
+
+// [function] EAText_Typesetter_ShapeHebrew | void EAText_Typesetter_ShapeHebrew(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Loops over [param_1, param_2) calling GetHebrewCluster (s3al_fn_5023) and ShapeHebrewCluster (s3al_fn_5022) to shape Hebrew text runs.
+// RVAs: retail_167=0x0006CA00, steam_167=0x0006CAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeHebrew = 5024u;
+
+// [function] EAText_Thai_GetPairAction | uint32_t EAText_Thai_GetPairAction(uint16_t param_1,uint16_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Maps two chars in U+0E00..U+0EFF through Thai class table 0x00fab840 and 20x20 WTT composition table 0x00fac940, returning the pair action byte.
+// RVAs: retail_167=0x0006CA60, steam_167=0x0006CB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Thai_GetPairAction = 5026u;
+
+// [function] EAText_Typesetter_ShapeThaiGlyphs | uint16_t ******* EAText_Typesetter_ShapeThaiGlyphs(int param_1,uint16_t ******param_2,uint32_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Shapes Thai character clusters (U+0E00..U+0E7F) using the Thai glyph shaping table at 0x00faccd0.
+// RVAs: retail_167=0x0006CAC0, steam_167=0x0006CB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeThaiGlyphs = 5027u;
+
+// [function] EAText_Typesetter_ShapeThaiCluster | uint16_t * EAText_Typesetter_ShapeThaiCluster(int param_1,uint32_t param_2,uint16_t *param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Dispatches U+0E00..U+0EFF Thai clusters to ShapeThaiGlyphs (s3al_fn_5027), appends glyphs via s3al_fn_5016, and runs positioning via s3al_fn_5013.
+// RVAs: retail_167=0x0006D5D0, steam_167=0x0006D6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeThaiCluster = 5028u;
+
+// [function] EAText_Typesetter_GetThaiCluster | uint32_t EAText_Typesetter_GetThaiCluster(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Collects up to 32 Thai chars from mCharArray (+0x41c), breaking on script/font change (s3al_fn_4784) or when Thai_GetPairAction (s3al_fn_5026) is not 'C'.
+// RVAs: retail_167=0x0006D6B0, steam_167=0x0006D780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_GetThaiCluster = 5029u;
+
+// [function] EAText_Typesetter_ShapeThai | void EAText_Typesetter_ShapeThai(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Loops over [param_1, param_2) calling GetThaiCluster (s3al_fn_5029) and ShapeThaiCluster (s3al_fn_5028) to shape Thai text runs.
+// RVAs: retail_167=0x0006D770, steam_167=0x0006D840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Typesetter_ShapeThai = 5030u;
+
+// [function] squish_WriteColourBlock | void squish_WriteColourBlock(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Packs two 16-bit RGB565 endpoints and 16 2-bit palette indices into an 8-byte DXT1 colour block (libsquish colourblock.cpp).
+// RVAs: retail_167=0x0006D850, steam_167=0x0006D920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_WriteColourBlock = 5032u;
+
+// [function] squish_ComputeWeightedCovariance | void squish_ComputeWeightedCovariance(float *param_1,int param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes the 6-float symmetric 3x3 weighted covariance matrix for up to 16 RGB points; called by squish_ClusterFit_ctor before squish_ComputePrincipleComponent (libsquish maths.cpp).
+// RVAs: retail_167=0x0006D8E0, steam_167=0x0006D9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_ComputeWeightedCovariance = 5033u;
+
+// [function] squish_SingleColourFit_ComputeEndPoints | void squish_SingleColourFit_ComputeEndPoints(int param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Finds best DXT1 endpoints across 3 channel lookup tables using 1/31 (0.032258064) and 1/63 (0.015873017) inverse scales to minimize squared error at +0x2c (libsquish singlecolourfit.cpp).
+// RVAs: retail_167=0x0006E000, steam_167=0x0006E0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_SingleColourFit_ComputeEndPoints = 5034u;
+
+// [function] squish_ColourSet_RemapIndices | void squish_ColourSet_RemapIndices(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Remaps 16 block indices through the int table at +0x104, emitting index 3 for unmapped (-1) transparent pixels (libsquish colourset.cpp).
+// RVAs: retail_167=0x0006E140, steam_167=0x0006E210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_ColourSet_RemapIndices = 5035u;
+
+// [function] squish_WriteColourBlock4 | void squish_WriteColourBlock4(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Swaps endpoints and flips index bit 0 (^ 1 & 3) when a < b, zeroes indices when a == b, and delegates to squish_WriteColourBlock (libsquish colourblock.cpp).
+// RVAs: retail_167=0x0006E180, steam_167=0x0006E250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_WriteColourBlock4 = 5036u;
+
+// [function] squish_GetMultiplicity1Evector | void squish_GetMultiplicity1Evector(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes cofactors of (Sym3x3 - evalue*I) and extracts the eigenvector from the maximum-magnitude row; called by squish_ComputePrincipleComponent (libsquish maths.cpp).
+// RVAs: retail_167=0x0006E220, steam_167=0x0006E2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_GetMultiplicity1Evector = 5037u;
+
+// [function] squish_GetMultiplicity2Evector | void squish_GetMultiplicity2Evector(float param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Finds the largest-magnitude entry of (Sym3x3 - evalue*I) and returns a vector orthogonal to that row; called by squish_ComputePrincipleComponent (libsquish maths.cpp).
+// RVAs: retail_167=0x0006E3E0, steam_167=0x0006E4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_GetMultiplicity2Evector = 5038u;
+
+// [function] squish_ComputePrincipleComponent | uint32_t * squish_ComputePrincipleComponent(uint32_t *param_1,float *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Solves the depressed cubic characteristic polynomial (1/3, 2/27, 1/27, 1/4, FLT_EPSILON=1.1920929e-07) of a Sym3x3 matrix to obtain its principal eigenvector (libsquish maths.cpp).
+// RVAs: retail_167=0x0006E580, steam_167=0x0006E650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_ComputePrincipleComponent = 5039u;
+
+// [function] squish_SingleColourFit_ctor | void squish_SingleColourFit_ctor(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes vtable 0x00fae55c, converts RGB floats at +4/+8/+0xc to clamped rounded bytes at +0xc/+0xd/+0xe, and sets best error to 0x7fffffff (libsquish singlecolourfit.cpp).
+// RVAs: retail_167=0x0006E8A0, steam_167=0x0006E970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_SingleColourFit_ctor = 5040u;
+
+// [function] squish_SingleColourFit_Compress4 | void squish_SingleColourFit_Compress4(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Runs 4-colour single-colour fit using lookup tables 0x00facd28/0x00fad928, updating best block via RemapIndices and WriteColourBlock4 when error improves (libsquish singlecolourfit.cpp).
+// RVAs: retail_167=0x0006E950, steam_167=0x0006EA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_SingleColourFit_Compress4 = 5041u;
+
+// [function] squish_ColourSet_ctor | void squish_ColourSet_ctor(int param_1,int param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Copies a 4x4 RGBA block bounded by param_3*4 bytes and deduplicates pixels while populating remap (+0x104) and transparency flag (+0x144) (libsquish colourset.cpp).
+// RVAs: retail_167=0x0006E9C0, steam_167=0x0006EA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_ColourSet_ctor = 5042u;
+
+// [function] squish_ClusterFit_ctor | void squish_ClusterFit_ctor(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes vtable 0x00fae568, Rec.709 metric weights (0.2126, 0.7152, 0.0722), and best error FLT_MAX (0x7f7fffff), then computes covariance and principal axis (libsquish clusterfit.cpp).
+// RVAs: retail_167=0x0006EB30, steam_167=0x0006EC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t squish_ClusterFit_ctor = 5043u;
 
 // [function] IStream_Release | int IStream_Release(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Decrements reference count at in_ECX[3] in vt_IStream slot 17, calling slot 0 and allocator +0x2c slot 3 when reaching zero.
 // RVAs: retail_167=0x00070810, steam_167=0x000708C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IStream_Release = 5048u;
 
+// [function] EAStdC_Strlcpy | uint32_t EAStdC_Strlcpy(int param_1,char *param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA::StdC::Strlcpy for narrow strings: copies up to capacity-1 bytes, NUL-terminates, and returns full source length; called by EAIO_MakeTempPathName.
+// RVAs: retail_167=0x00070850, steam_167=0x00070900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Strlcpy = 5049u;
+
+// [function] EAStdC_Strlcpy8To16 | int EAStdC_Strlcpy8To16(uint16_t *param_1,uint8_t *param_2,uint32_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA::StdC::Strlcpy widening up to param_4 narrow bytes to UTF-16 output with capacity limit param_3 and NUL termination; called by EAText_ParseFontStyle.
+// RVAs: retail_167=0x00070920, steam_167=0x000709D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Strlcpy8To16 = 5051u;
+
+// [function] EAStdC_Strlwr16 | void EAStdC_Strlwr16(short *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): In-place ASCII uppercase-to-lowercase conversion over a NUL-terminated UTF-16 string (EA::StdC::Strlwr).
+// RVAs: retail_167=0x00070980, steam_167=0x00070A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Strlwr16 = 5052u;
+
+// [function] EAText_Stricmp8 | int EAText_Stricmp8(char *param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Performs ASCII case-insensitive comparison of 8-bit strings by adding 0x20 to characters in 0x41..0x5A.
+// RVAs: retail_167=0x000709B0, steam_167=0x00070A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Stricmp8 = 5053u;
+
+// [function] EAText_Stricmp16 | int EAText_Stricmp16(uint16_t *param_1,uint16_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Performs ASCII case-insensitive comparison of 16-bit strings (0x41..0x5A folded by +0x20); called by EAText_LoadFontFile.
+// RVAs: retail_167=0x00070A00, steam_167=0x00070AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Stricmp16 = 5054u;
+
+// [function] EAStdC_Strnicmp | int EAStdC_Strnicmp(char *param_1,char *param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Bounded ASCII case-insensitive string comparison returning char difference (EA::StdC::Strnicmp) near EAStdC_SplitTokenDelimited.
+// RVAs: retail_167=0x00070A60, steam_167=0x00070B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Strnicmp = 5055u;
+
+// [function] EAStdC_Stristr | char * EAStdC_Stristr(char *param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Case-insensitive ASCII substring search folding 'A'..'Z' via (byte)(c + 0xbf) < 0x1a.
+// RVAs: retail_167=0x00070AC0, steam_167=0x00070B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Stristr = 5056u;
+
 // [function] EAStdC_FindLineEnd | void EAStdC_FindLineEnd(uint8_t *param_1,uint8_t *param_2,uint32_t *param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Scans [param_1, param_2) for CR/LF and writes the next-line start (skipping CRLF/LFCR via (*p ^ *next) == 7) to *param_3; called by EAText_CreateInstructionList and EACallstack_AddressRepLookupSet_AddDatabaseFile.
 // RVAs: retail_167=0x000FFEB0, steam_167=0x00070C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStdC_FindLineEnd = 5058u;
+
+// [function] EAStdC_SplitTokenDelimited16 | uint32_t EAStdC_SplitTokenDelimited16(short *param_1,uint32_t param_2,short param_3,short *param_4,uint32_t param_5,int *param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): UTF-16 counterpart of neighbor EAStdC_SplitTokenDelimited; copies characters up to delimiter param_3 and adds 2 per char to *param_6.
+// RVAs: retail_167=0x00070BD0, steam_167=0x00070CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_SplitTokenDelimited16 = 5059u;
 
 // [function] EAStdC_SplitTokenDelimited | char EAStdC_SplitTokenDelimited(char *param_1,uint32_t param_2,char param_3,char *param_4,uint32_t param_5,int *param_6)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Matches EA::StdC::SplitTokenDelimited (6-arg signature, delimiter param_3, token buffer, and advancing cursor pointer) called by EAText_CreateInstructionList.
@@ -20167,6 +21247,21 @@ inline constexpr uint32_t XmlCursor_MapExpatError = 5061u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00070F50, steam_167=0x00071060, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlCursor_GetRawElementName = 5066u;
+
+// [function] XmlCursor_GetAttributeValue | uint32_t XmlCursor_GetAttributeValue(uint16_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks the current XmlCursor node at this+0x48 has type 1 and scans attrCount at +0x28 over UTF-16 attribute pairs at +0x24; called by UIService_LoadCursorSet.
+// RVAs: retail_167=0x00070F60, steam_167=0x00071070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlCursor_GetAttributeValue = 5067u;
+
+// [function] XmlCursor_EnqueueToken | void XmlCursor_EnqueueToken(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Populates an XmlCursor token node at +0x14..+0x20 from Expat position getters s3al_fn_6232..6235 and appends it to the FIFO list at this+0x40/+0x44; called by XmlCursor_On* handlers.
+// RVAs: retail_167=0x00070FF0, steam_167=0x00071100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlCursor_EnqueueToken = 5068u;
+
+// [function] XmlCursor_Destruct | void XmlCursor_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Releases stream at +0x3c via vslot +8, destroys parser at +0, invokes MemoryBacking_ReleaseReference, and calls EAStackAllocator_Free(0).
+// RVAs: retail_167=0x00071050, steam_167=0x00071160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlCursor_Destruct = 5069u;
 
 // [function] XmlCursor_PumpParser | bool __thiscall XmlCursor_PumpParser(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20233,10 +21328,40 @@ inline constexpr uint32_t XmlCursor_InstallHandlers = 5082u;
 // RVAs: retail_167=0x000718B0, steam_167=0x000719C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlCursor_ConstructEntry = 5083u;
 
+// [function] XmlCursor_ReadTextTokens | uint32_t XmlCursor_ReadTextTokens(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near XmlCursor_AdvanceToken; pops consecutive type-4 text tokens, appends UTF-16 text slices, and frees arena block when token list empties.
+// RVAs: retail_167=0x00071940, steam_167=0x00071A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlCursor_ReadTextTokens = 5084u;
+
 // [function] UTFXml_UnescapeEntity | uint32_t UTFXml_UnescapeEntity(uint16_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '&amp;', '&quot;', '&apos;'
 // RVAs: retail_167=0x000719F0, steam_167=0x00071B00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXml_UnescapeEntity = 5085u;
+
+// [function] XMLWriter_CloseCurrentState | uint8_t XMLWriter_CloseCurrentState(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Closes the open XMLWriter state at this+0x0c (states 1/2/3 emit 1/2/3-byte delimiters via vslot +0x30) and resets state to 0.
+// RVAs: retail_167=0x00071B20, steam_167=0x00071C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_CloseCurrentState = 5086u;
+
+// [function] XMLWriter_BeginProcessingInstruction | uint32_t XMLWriter_BeginProcessingInstruction(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Closes pending element via s3al_fn_5086, writes 2-char PI opener and target string unaff_ESI, clears +9, and sets state in_ECX[3] = 2.
+// RVAs: retail_167=0x00071B80, steam_167=0x00071C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_BeginProcessingInstruction = 5087u;
+
+// [function] XMLWriter_EndProcessingInstruction | uint32_t XMLWriter_EndProcessingInstruction(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears +9, resets state in_ECX[3] to 0, and emits the 2-char PI terminator via vslot +0x30 when closing state 2.
+// RVAs: retail_167=0x00071BF0, steam_167=0x00071D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_EndProcessingInstruction = 5088u;
+
+// [function] XMLWriter_AppendAttribute | uint32_t XMLWriter_AppendAttribute(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): In element state 1 or PI state 2, writes separator, attribute name via vslot +0x2c, escaped value, and closing quote.
+// RVAs: retail_167=0x00071C30, steam_167=0x00071D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_AppendAttribute = 5089u;
+
+// [function] XMLWriter_AppendAttributeF | uint32_t XMLWriter_AppendAttributeF(int *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): In element state 1 or PI state 2, formats the attribute value into a 512-byte stack buffer via s3al_fn_7389 before writing it.
+// RVAs: retail_167=0x00071CC0, steam_167=0x00071DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_AppendAttributeF = 5090u;
 
 // [function] UTFXml_ParseCData | uint32_t UTFXml_ParseCData(short *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '<![CDATA['
@@ -20258,10 +21383,645 @@ inline constexpr uint32_t XMLWriter_Construct = 5095u;
 // RVAs: retail_167=0x00071F40, steam_167=0x00072050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XMLWriter_Destruct = 5096u;
 
+// [function] XMLWriter_WriteNewlineAndIndent | uint32_t XMLWriter_WriteNewlineAndIndent(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): When XMLWriter pretty-print flag at this+8 is set, emits line-ending bytes and this[5]*this[4] indent spaces in chunks up to 0x43 via vslot +0x30.
+// RVAs: retail_167=0x00071F60, steam_167=0x00072070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_WriteNewlineAndIndent = 5097u;
+
+// [function] XMLWriter_BeginElement | uint32_t XMLWriter_BeginElement(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls XMLWriter_CloseCurrentState and XMLWriter_WriteNewlineAndIndent, writes 1-byte '<' via vslot +0x30, invokes vslot +0x2c, increments depth at this+0x10, and sets state to 1.
+// RVAs: retail_167=0x00072020, steam_167=0x00072130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_BeginElement = 5098u;
+
+// [function] XMLWriter_EndElement | uint32_t XMLWriter_EndElement(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Decrements depth in_ECX[4]; emits 2-char self-closing suffix in state 1, closes CDATA in state 3, or emits closing tag prefix and element name in state 0.
+// RVAs: retail_167=0x00072080, steam_167=0x00072190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_EndElement = 5099u;
+
+// [function] XMLWriter_WriteComment | bool XMLWriter_WriteComment(short *param_1,char param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Writes an XML comment via output vslot +0x30 with 5-byte prefix (0x00fae760) while splitting/collapsing '-' (0x2d) characters; near XMLWriter_Destruct.
+// RVAs: retail_167=0x00072150, steam_167=0x00072260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_WriteComment = 5100u;
+
+// [function] XMLWriter_SetOutputStream | void XMLWriter_SetOutputStream(int *param_1,uint8_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns a ref-counted output stream at +0x1c via vtable AddRef (+4) / Release (+8) and sets boolean flag at +8; called by XMLWriter_Create.
+// RVAs: retail_167=0x00072220, steam_167=0x00072330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_SetOutputStream = 5101u;
+
+// [function] TT_Round_To_Double_Grid | uint32_t TT_Round_To_Double_Grid(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rounds a 26.6 distance to the nearest 0.5-pixel double-grid multiple ((x+comp+0x10)&~0x1f); bound to TrueType opcode 0x3d (RTDG) in 0x00077BD0.
+// RVAs: retail_167=0x00076AB0, steam_167=0x00076BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Round_To_Double_Grid = 5119u;
+
+// [function] TT_Round_Down_To_Grid | uint32_t TT_Round_Down_To_Grid(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rounds a 26.6 distance down to a grid multiple ((x+comp)&~0x3f); bound to TrueType opcode 0x7d (RDTG) in 0x00077BD0.
+// RVAs: retail_167=0x00076AE0, steam_167=0x00076BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Round_Down_To_Grid = 5120u;
+
+// [function] TT_Round_Up_To_Grid | uint32_t TT_Round_Up_To_Grid(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rounds a 26.6 distance up to a grid multiple ((x+comp+0x3f)&~0x3f); bound to TrueType opcode 0x7c (RUTG) in 0x00077BD0.
+// RVAs: retail_167=0x00076B10, steam_167=0x00076C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Round_Up_To_Grid = 5121u;
+
+// [function] TT_Round_To_Grid | uint32_t TT_Round_To_Grid(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rounds a 26.6 distance to the nearest grid multiple ((x+comp+0x20)&~0x3f); bound to TrueType opcode 0x18 (RTG) in 0x00077BD0.
+// RVAs: retail_167=0x00076B40, steam_167=0x00076C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Round_To_Grid = 5122u;
+
+// [function] TT_Round_To_Half_Grid | uint32_t TT_Round_To_Half_Grid(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Rounds a 26.6 distance to the nearest half-grid multiple (((x+comp)&~0x3f)+0x20); bound to TrueType opcode 0x19 (RTHG) in 0x00077BD0.
+// RVAs: retail_167=0x00076B70, steam_167=0x00076C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Round_To_Half_Grid = 5123u;
+
+// [function] TT_Round_Super | uint32_t TT_Round_Super(int param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Performs TrueType super-rounding using period mask (+0x74), phase (+0x7e), and threshold (+0x80) with sign-flip clamping to phase.
+// RVAs: retail_167=0x00076BC0, steam_167=0x00076CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Round_Super = 5124u;
+
+// [function] TT_Direct_Move | uint8_t * TT_Direct_Move(int param_1,int *param_2,int param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Moves a glyph zone point along the freedom vector (+0x18/+0x1a) scaled by free-dot-proj (+0x40, fast-path 0x4000) and sets X/Y touch flags (1/2).
+// RVAs: retail_167=0x00076CB0, steam_167=0x00076DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Direct_Move = 5126u;
+
+// [function] TT_Direct_Move_X | int TT_Direct_Move_X(uint32_t param_1,int *param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Moves a glyph zone point along the X axis and sets the TOUCH_X flag (| 1).
+// RVAs: retail_167=0x00076DB0, steam_167=0x00076EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Direct_Move_X = 5127u;
+
+// [function] TT_Direct_Move_Y | int TT_Direct_Move_Y(uint32_t param_1,int param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Moves a glyph zone point along the Y axis and sets the TOUCH_Y flag (| 2).
+// RVAs: retail_167=0x00076DE0, steam_167=0x00076EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Direct_Move_Y = 5128u;
+
+// [function] TT_Project | int TT_Project(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Projects (dx, dy) onto the TrueType projection vector (+0x14, +0x16) using F2Dot14 fixed-point multiplies.
+// RVAs: retail_167=0x00076E10, steam_167=0x00076F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Project = 5129u;
+
+// [function] TT_DualProject | int TT_DualProject(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Projects (dx, dy) onto the TrueType dual projection vector (+0x1c, +0x1e) using F2Dot14 fixed-point multiplies.
+// RVAs: retail_167=0x00076E40, steam_167=0x00076F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_DualProject = 5130u;
+
+// [function] TT_Project_Y | uint32_t TT_Project_Y(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns dy (param_3); bound as projection function when projection vector is set to (0, 0x4000) by 0x00077320 and 0x000773A0.
+// RVAs: retail_167=0x00076E80, steam_167=0x00076F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Project_Y = 5132u;
+
+// [function] TT_Current_Ratio | int TT_Current_Ratio(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes the current projection aspect ratio from x_ratio (+0xb8) and y_ratio (+0xbc) weighted by squared projection vector components (+0x14, +0x16).
+// RVAs: retail_167=0x00076E90, steam_167=0x00076FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Current_Ratio = 5133u;
+
+// [function] TT_Read_CVT | uint32_t TT_Read_CVT(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads an entry from the TrueType Control Value Table array at *(exc+8)[index].
+// RVAs: retail_167=0x00076F10, steam_167=0x00077020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Read_CVT = 5134u;
+
+// [function] TT_Read_CVT_Stretched | int TT_Read_CVT_Stretched(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads a CVT entry scaled by TT_Current_Ratio with rounding ((MulFix(v*2, ratio)+1)>>1).
+// RVAs: retail_167=0x00076F30, steam_167=0x00077040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Read_CVT_Stretched = 5135u;
+
+// [function] TT_Move_CVT_Stretched | void TT_Move_CVT_Stretched(int param_1,uint32_t param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Adds a delta to cvt[index], dividing by TT_Current_Ratio when flag exc+0xb6 is clear and ratio is neither 0 nor 0x10000.
+// RVAs: retail_167=0x00076F90, steam_167=0x000770A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Move_CVT_Stretched = 5138u;
+
+// [function] TT_Execute_Bytecode | void TT_Execute_Bytecode(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Dispatches TrueType bytecode opcodes through the handler table at *(exc+0x8c) from param_2 until param_3.
+// RVAs: retail_167=0x000770F0, steam_167=0x00077200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Execute_Bytecode = 5140u;
+
+// [function] TT_Run_Instructions | int TT_Run_Instructions(int param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4,int param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes TrueType interpreter execution state (F2Dot14 unity 0x4000) and invokes the bytecode execution loop.
+// RVAs: retail_167=0x00077140, steam_167=0x00077250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Run_Instructions = 5141u;
+
+// [function] TT_Compute_Funcs_DotProduct | void TT_Compute_Funcs_DotProduct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes F2Dot14 dot product of freedom (+0x18/+0x1a) and projection (+0x14/+0x16) vectors into +0x40, clamping magnitudes below 0x3ff to +/-0x4000.
+// RVAs: retail_167=0x000772C0, steam_167=0x000773D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Compute_Funcs_DotProduct = 5142u;
+
+// [function] TT_Set_Vectors_Y | void TT_Set_Vectors_Y(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Sets both projection and freedom vectors to Y (0, 0x4000) and binds TT_Direct_Move_Y and TT_Project_Y.
+// RVAs: retail_167=0x00077320, steam_167=0x00077430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Set_Vectors_Y = 5143u;
+
+// [function] TT_Set_Vectors_X | void TT_Set_Vectors_X(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Sets both projection and freedom vectors to X (0x4000, 0) and binds TT_Direct_Move_X and X-projection.
+// RVAs: retail_167=0x00077360, steam_167=0x00077470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Set_Vectors_X = 5144u;
+
+// [function] TT_Ins_SPVTCA | void TT_Ins_SPVTCA(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SPVTCA (axis selected by opcode bit 0) setting projection vector to X or Y and binding TT_Direct_Move and projection callbacks.
+// RVAs: retail_167=0x000773A0, steam_167=0x000774B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SPVTCA = 5145u;
+
+// [function] TT_Ins_SFVTCA | void TT_Ins_SFVTCA(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SFVTCA (axis selected by opcode bit 0) setting freedom vector to X or Y and binding TT_Direct_Move.
+// RVAs: retail_167=0x00077420, steam_167=0x00077530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SFVTCA = 5146u;
+
+// [function] TT_Ins_SPVTL | void TT_Ins_SPVTL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SPVTL by popping two point indices, normalizing the delta vector into the projection vector (+0x14, +0x16).
+// RVAs: retail_167=0x00077490, steam_167=0x000775A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SPVTL = 5147u;
+
+// [function] TT_Ins_SDPVTL | void TT_Ins_SDPVTL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SDPVTL by normalizing two points into the projection vector (+0x14, +0x16) and reading original coordinates for the dual projection vector.
+// RVAs: retail_167=0x00077540, steam_167=0x00077650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SDPVTL = 5148u;
+
+// [function] TT_Ins_SFVTL | void TT_Ins_SFVTL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SFVTL by popping two point indices and normalizing the delta vector into the freedom vector (+0x18, +0x1a).
+// RVAs: retail_167=0x00077670, steam_167=0x00077780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SFVTL = 5149u;
+
+// [function] TT_Ins_SPVFS | void TT_Ins_SPVFS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SPVFS by popping two F2Dot14 components into the projection vector (+0x14, +0x16) and updating callbacks.
+// RVAs: retail_167=0x00077710, steam_167=0x00077820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SPVFS = 5150u;
+
+// [function] TT_Ins_SFVFS | void TT_Ins_SFVFS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SFVFS by popping two F2Dot14 components into the freedom vector (+0x18, +0x1a) and updating callbacks.
+// RVAs: retail_167=0x00077750, steam_167=0x00077860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SFVFS = 5151u;
+
+// [function] TT_Ins_GPV | void TT_Ins_GPV(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType GPV by pushing projection vector components (+0x14, +0x16) onto the interpreter stack.
+// RVAs: retail_167=0x00077780, steam_167=0x00077890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_GPV = 5152u;
+
+// [function] TT_Ins_GFV | void TT_Ins_GFV(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType GFV by pushing freedom vector components (+0x18, +0x1a) onto the interpreter stack.
+// RVAs: retail_167=0x000777B0, steam_167=0x000778C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_GFV = 5153u;
+
+// [function] TT_Ins_SFVTPV | void TT_Ins_SFVTPV(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SFVTPV by copying projection vector (+0x14) to freedom vector (+0x18), setting dot product to 0x4000, and binding TT_Direct_Move.
+// RVAs: retail_167=0x000777E0, steam_167=0x000778F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SFVTPV = 5154u;
+
+// [function] TT_Ins_ISECT | void TT_Ins_ISECT(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType ISECT by computing the intersection of two line segments specified by point indices from zone pointers zp0 (+0x08) and zp1 (+0x0c).
+// RVAs: retail_167=0x00077800, steam_167=0x00077910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_ISECT = 5155u;
+
+// [function] TT_Ins_SRP_SLOOP | void TT_Ins_SRP_SLOOP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Handles TrueType opcodes 0x10 (SRP0), 0x11 (SRP1), 0x12 (SRP2), and 0x17 (SLOOP), writing state registers at +0x30/+0x34/+0x38/+0x3e.
+// RVAs: retail_167=0x00077B20, steam_167=0x00077C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SRP_SLOOP = 5160u;
+
+// [function] TT_Ins_SZP | void TT_Ins_SZP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Handles TrueType opcodes 0x13 (SZP0), 0x14 (SZP1), 0x15 (SZP2), and 0x16 (SZPS), indexing zone array (+0x24) with stride 0x2c.
+// RVAs: retail_167=0x00077B80, steam_167=0x00077C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SZP = 5161u;
+
+// [function] TT_Ins_SetRoundState | void TT_Ins_SetRoundState(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Handles TrueType rounding-state opcodes 0x18 (RTG), 0x19 (RTHG), 0x3d (RTDG), 0x7a (ROFF), 0x7c (RUTG), and 0x7d (RDTG).
+// RVAs: retail_167=0x00077BD0, steam_167=0x00077CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SetRoundState = 5162u;
+
+// [function] TT_Set_SuperRound | void TT_Set_SuperRound(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Decodes TrueType SROUND/S45ROUND period bits (0xc0) using 2.30 constants sqrt(2)/4 (0x16a09e66), sqrt(2)/2 (0x2d413ccd), and sqrt(2) (0x5a82799a).
+// RVAs: retail_167=0x00077CB0, steam_167=0x00077DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Set_SuperRound = 5163u;
+
+// [function] TT_Ins_DUP | void TT_Ins_DUP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType DUP by duplicating the top element of the interpreter stack at +0x20.
+// RVAs: retail_167=0x00077E50, steam_167=0x00077F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_DUP = 5165u;
+
+// [function] TT_Ins_CLEAR | void TT_Ins_CLEAR(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType CLEAR by resetting stack pointer (+0x20) to the base stored at **(param_1+0x28).
+// RVAs: retail_167=0x00077E70, steam_167=0x00077F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_CLEAR = 5166u;
+
+// [function] TT_Ins_SWAP | void TT_Ins_SWAP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType SWAP by exchanging the top two elements on the interpreter stack (+0x20).
+// RVAs: retail_167=0x00077E80, steam_167=0x00077F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_SWAP = 5167u;
+
+// [function] TT_Ins_DEPTH | void TT_Ins_DEPTH(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType DEPTH by pushing (sp - stack_base) >> 2 onto the interpreter stack.
+// RVAs: retail_167=0x00077EB0, steam_167=0x00077FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_DEPTH = 5168u;
+
+// [function] TT_Ins_CINDEX | void TT_Ins_CINDEX(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements TrueType CINDEX by replacing the popped 1-based index k with stack element sp[-k].
+// RVAs: retail_167=0x00077ED0, steam_167=0x00077FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TT_Ins_CINDEX = 5169u;
+
+// [function] fnt_MINDEX | void fnt_MINDEX(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MINDEX (0x26): pops index k from stack at +0x20, shifts down k entries, and moves the k-th entry to top of stack.
+// RVAs: retail_167=0x00077EF0, steam_167=0x00078000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MINDEX = 5170u;
+
+// [function] fnt_ROLL | void fnt_ROLL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c ROLL (0x8a): rotates top three elements on the interpreter stack at +0x20.
+// RVAs: retail_167=0x00077F30, steam_167=0x00078040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_ROLL = 5171u;
+
+// [function] fnt_MDAP | void fnt_MDAP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MDAP (0x2e/0x2f): pops point, sets rp0=rp1 (+0x30/+0x34), and touches zp0 point (+0x08) optionally rounding via gs+0x70 when opcode bit 0 is set.
+// RVAs: retail_167=0x00077F60, steam_167=0x00078070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MDAP = 5172u;
+
+// [function] fnt_MIAP | void fnt_MIAP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MIAP (0x3e/0x3f): pops CVT index via +0x54 and point, sets rp0=rp1, and initializes twilight zone point (+0x24) along projection vector (+0x14/+0x16).
+// RVAs: retail_167=0x00077FE0, steam_167=0x000780F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MIAP = 5173u;
+
+// [function] fnt_IUP | void fnt_IUP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c IUP (0x30/0x31): selects X or Y coordinate arrays and touch bit (1 or 2) in zp2 (+0x10) by opcode bit 0 and loops over contours via sp/ep arrays.
+// RVAs: retail_167=0x000780C0, steam_167=0x000781D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_IUP = 5174u;
+
+// [function] fnt_SHP | void fnt_SHP(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SHP (0x32/0x33): computes displacement from reference point via 0x00078390 and shifts looped zp2 points via 0x00078490.
+// RVAs: retail_167=0x00078500, steam_167=0x00078610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SHP = 5177u;
+
+// [function] fnt_SHC | void fnt_SHC(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SHC (0x34/0x35): computes displacement via 0x00078390 and shifts all points in popped contour of zp2 except the reference point.
+// RVAs: retail_167=0x00078540, steam_167=0x00078650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SHC = 5178u;
+
+// [function] fnt_SHZ | void fnt_SHZ(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SHZ (0x36/0x37): computes displacement via 0x00078390 and shifts all points in popped zone (stride 0x2c) except the reference point.
+// RVAs: retail_167=0x00078600, steam_167=0x00078710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SHZ = 5179u;
+
+// [function] fnt_SHPIX | void fnt_SHPIX(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SHPIX (0x38): pops pixel magnitude, projects along freedom vector (+0x18/+0x1a), and shifts looped points via 0x00078490.
+// RVAs: retail_167=0x00078730, steam_167=0x00078840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SHPIX = 5180u;
+
+// [function] fnt_IP | void fnt_IP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c IP (0x39): computes current/original projected span between zp0[rp1] and zp1[rp2] and interpolation ratio (default 0x10000) via s3al_fn_5512.
+// RVAs: retail_167=0x00078780, steam_167=0x00078890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_IP = 5181u;
+
+// [function] fnt_MSIRP | void fnt_MSIRP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MSIRP (0x3a/0x3b): pops distance and point, positioning twilight zone zp1 point relative to zp0[rp0] along projection vector (+0x14/+0x16).
+// RVAs: retail_167=0x000788C0, steam_167=0x000789D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MSIRP = 5182u;
+
+// [function] fnt_ALIGNRP | void fnt_ALIGNRP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c ALIGNRP (0x3c): loops over stack points (+0x3e) and moves each zp1 point by negative projected offset from zp0[rp0].
+// RVAs: retail_167=0x00078990, steam_167=0x00078AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_ALIGNRP = 5183u;
+
+// [function] fnt_ALIGNPTS | void fnt_ALIGNPTS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c ALIGNPTS (0x27): pops two points, projects their difference, and moves them toward their midpoint by half-projection each.
+// RVAs: retail_167=0x00078A10, steam_167=0x00078B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_ALIGNPTS = 5184u;
+
+// [function] fnt_FLIPPT | void fnt_FLIPPT(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c FLIPPT (0x80): loops over stack points (+0x3e) toggling bit 0 of the onCurve flag array at zp0+0x18.
+// RVAs: retail_167=0x00078AA0, steam_167=0x00078BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_FLIPPT = 5186u;
+
+// [function] fnt_FLIPRGON | void fnt_FLIPRGON(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c FLIPRGON (0x81): sets bit 0 of onCurve flag array (zp0+0x18) across the popped [low, high] point range.
+// RVAs: retail_167=0x00078AE0, steam_167=0x00078BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_FLIPRGON = 5187u;
+
+// [function] fnt_FLIPRGOFF | void fnt_FLIPRGOFF(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c FLIPRGOFF (0x82): clears bit 0 of onCurve flag array (zp0+0x18) across the popped [low, high] point range.
+// RVAs: retail_167=0x00078B20, steam_167=0x00078C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_FLIPRGOFF = 5188u;
+
+// [function] fnt_SCANCTRL | void fnt_SCANCTRL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SCANCTRL (0x85): pops scan control flags into low 16 bits of gs+0x64.
+// RVAs: retail_167=0x00078B60, steam_167=0x00078C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SCANCTRL = 5189u;
+
+// [function] fnt_SCANTYPE | void fnt_SCANTYPE(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SCANTYPE (0x8d): maps TrueType dropout mode 0..7 into gs+0x66 scanType bitflags.
+// RVAs: retail_167=0x00078B80, steam_167=0x00078C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SCANTYPE = 5190u;
+
+// [function] fnt_INSTCTRL | void fnt_INSTCTRL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c INSTCTRL (0x8e): pops selector (1 or 2) and value, updating corresponding instruction control bit in gs+0x68 when gs+0xc8 is non-zero.
+// RVAs: retail_167=0x00078BF0, steam_167=0x00078D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_INSTCTRL = 5191u;
+
+// [function] fnt_PUSHB | void fnt_PUSHB(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c PUSHB (0xb0..0xb7): reads (opCode - 0xb0 + 1) unsigned bytes from insPtr and pushes them onto the stack at param_1[8].
+// RVAs: retail_167=0x00078FD0, steam_167=0x000790E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_PUSHB = 5194u;
+
+// [function] fnt_NPUSHB | void fnt_NPUSHB(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c NPUSHB (0x40): reads count byte from insPtr and pushes that many unsigned bytes onto the stack at param_1[8].
+// RVAs: retail_167=0x00079010, steam_167=0x00079120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_NPUSHB = 5195u;
+
+// [function] fnt_PUSHW | void fnt_PUSHW(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c PUSHW (0xb8..0xbf): invokes word-push helper 0x00078F60(0) directly without advancing past a count byte.
+// RVAs: retail_167=0x00079050, steam_167=0x00079160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_PUSHW = 5196u;
+
+// [function] fnt_NPUSHW | void fnt_NPUSHW(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c NPUSHW (0x41): advances insPtr past the count byte and invokes word-push helper 0x00078F60(0).
+// RVAs: retail_167=0x00079070, steam_167=0x00079180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_NPUSHW = 5197u;
+
+// [function] fnt_WS | void fnt_WS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c WS (0x42): pops value and index and writes into storage area array at gs+0x04.
+// RVAs: retail_167=0x00079090, steam_167=0x000791A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_WS = 5198u;
+
+// [function] fnt_RS | void fnt_RS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c RS (0x43): pops index and pushes value read from storage area array at gs+0x04.
+// RVAs: retail_167=0x000790B0, steam_167=0x000791C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_RS = 5199u;
+
+// [function] fnt_WCVTP | void fnt_WCVTP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c WCVTP (0x44): pops pixel value and index, dividing by scale (s3al_fn_5133) when non-unit via s3al_fn_5512, and stores into CVT at gs+0x08.
+// RVAs: retail_167=0x000790D0, steam_167=0x000791E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_WCVTP = 5200u;
+
+// [function] fnt_WCVTF | void fnt_WCVTF(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c WCVTF (0x70): pops FUnit value and index, scales via gs+0x98 callback, and stores into CVT at gs+0x08.
+// RVAs: retail_167=0x00079120, steam_167=0x00079230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_WCVTF = 5201u;
+
+// [function] fnt_RCVT | void fnt_RCVT(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c RCVT (0x45): pops CVT index and pushes value returned by GetCVTEntry callback at +0x54.
+// RVAs: retail_167=0x00079150, steam_167=0x00079260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_RCVT = 5202u;
+
+// [function] fnt_GC | void fnt_GC(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c GC (0x46/0x47): pops point index and projects current (+0x48) or original (+0x4c) zp2 coordinate depending on opcode bit 0.
+// RVAs: retail_167=0x00079180, steam_167=0x00079290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_GC = 5203u;
+
+// [function] fnt_SCFS | void fnt_SCFS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SCFS (0x48): pops target coordinate and point index, moving zp2 point by (target - proj) and updating twilight ox/oy when zp2 is twilight zone.
+// RVAs: retail_167=0x000791E0, steam_167=0x000792F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SCFS = 5204u;
+
+// [function] fnt_MD | void fnt_MD(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MD (0x49/0x4a): pops two point indices and pushes projected distance between zp0 and zp1 using current (+0x48) or original (+0x4c) coordinates.
+// RVAs: retail_167=0x00079240, steam_167=0x00079350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MD = 5205u;
+
+// [function] fnt_MPPEM | void fnt_MPPEM(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MPPEM (0x4b): pushes PPEM from gs+0x0c, scaled by s3al_fn_5133 when gs+0xb6 is zero.
+// RVAs: retail_167=0x000792F0, steam_167=0x00079400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MPPEM = 5206u;
+
+// [function] fnt_MPS | void fnt_MPS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MPS (0x4c): pushes point size value from gs+0x0e.
+// RVAs: retail_167=0x00079340, steam_167=0x00079450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MPS = 5207u;
+
+// [function] fnt_GETINFO | void fnt_GETINFO(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c GETINFO (0x88): pops query bitmask and returns engine version (1) plus rotated (0x100) and stretched (0x200) flags from gs+0xb7.
+// RVAs: retail_167=0x00079360, steam_167=0x00079470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_GETINFO = 5208u;
+
+// [function] fnt_FLIPON | void fnt_FLIPON(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c FLIPON (0x4d): sets auto_flip flag byte at gs+0x8a to 1.
+// RVAs: retail_167=0x000793B0, steam_167=0x000794C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_FLIPON = 5209u;
+
+// [function] fnt_FLIPOFF | void fnt_FLIPOFF(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c FLIPOFF (0x4e): clears auto_flip flag byte at gs+0x8a to 0.
+// RVAs: retail_167=0x000793C0, steam_167=0x000794D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_FLIPOFF = 5210u;
+
+// [function] fnt_POP | void fnt_POP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c POP (0x21): decrements interpreter stack pointer at +0x20 by 4 bytes.
+// RVAs: retail_167=0x000793D0, steam_167=0x000794E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_POP = 5211u;
+
+// [function] fnt_SkipCode | void fnt_SkipCode(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c fnt_SkipCode: advances instruction pointer past inline data of NPUSHB (0x40), NPUSHW (0x41), PUSHB (0xb0..0xb7), and PUSHW (0xb8..0xbf).
+// RVAs: retail_167=0x00079650, steam_167=0x00079760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SkipCode = 5214u;
+
+// [function] fnt_IF | void fnt_IF(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c IF (0x58): pops condition and when zero skips nested IF (0x58)/EIF (0x59) blocks via fnt_SkipCode until matching ELSE (0x1b) or EIF.
+// RVAs: retail_167=0x00079730, steam_167=0x00079840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_IF = 5216u;
+
+// [function] fnt_ELSE | void fnt_ELSE(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c ELSE (0x1b): skips forward across nested IF (0x58)/EIF (0x59) blocks via fnt_SkipCode until depth reaches zero.
+// RVAs: retail_167=0x00079780, steam_167=0x00079890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_ELSE = 5217u;
+
+// [function] fnt_JMPR | void fnt_JMPR(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c JMPR (0x1c): pops relative offset and adds (offset - 1) to instruction pointer.
+// RVAs: retail_167=0x000797C0, steam_167=0x000798D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_JMPR = 5218u;
+
+// [function] fnt_JROT | void fnt_JROT(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c JROT (0x78): pops condition and relative offset, adding (offset - 1) to instruction pointer when condition is non-zero.
+// RVAs: retail_167=0x000797E0, steam_167=0x000798F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_JROT = 5219u;
+
+// [function] fnt_JROF | void fnt_JROF(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c JROF (0x79): pops condition and relative offset, adding (offset - 1) to instruction pointer when condition is zero.
+// RVAs: retail_167=0x00079810, steam_167=0x00079920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_JROF = 5220u;
+
+// [function] fnt_ROUND | void fnt_ROUND(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c ROUND (0x68..0x6b): pops value and pushes result of calling active gs->Round callback at gs+0x70 with zero engine compensation.
+// RVAs: retail_167=0x00079840, steam_167=0x00079950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_ROUND = 5221u;
+
+// [function] fnt_MDRP | void fnt_MDRP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MDRP (0xc0..0xdf): pops single point and measures original projected distance from zp0[rp0] using OldProject (+0x4c) on twilight ox/oy or oox/ooy.
+// RVAs: retail_167=0x00079880, steam_167=0x00079990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MDRP = 5223u;
+
+// [function] fnt_MIRP | void fnt_MIRP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c MIRP (0xe0..0xff): pops CVT entry via +0x54 and applies single-width cut-in snap using gs+0x5c and GetSingleWidth callback (+0x58).
+// RVAs: retail_167=0x00079A00, steam_167=0x00079B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_MIRP = 5224u;
+
+// [function] fnt_CALL | void fnt_CALL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c CALL (0x2b): pops function index, looks up entry in gs->func table (+0x90), and executes range via interpreter callback (+0x50).
+// RVAs: retail_167=0x00079C70, steam_167=0x00079D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_CALL = 5225u;
+
+// [function] fnt_FDEF | void fnt_FDEF(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c FDEF (0x2c): pops function index, records program base/offset in gs->func table (+0x90), and skips instructions via fnt_SkipCode until ENDF (0x2d).
+// RVAs: retail_167=0x00079CB0, steam_167=0x00079DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_FDEF = 5226u;
+
+// [function] fnt_LOOPCALL | void fnt_LOOPCALL(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c LOOPCALL (0x2a): pops function index and count, invoking the gs->func entry (+0x90) via interpreter callback (+0x50) count times.
+// RVAs: retail_167=0x00079D20, steam_167=0x00079E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_LOOPCALL = 5227u;
+
+// [function] fnt_IDEF | void fnt_IDEF(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c IDEF (0x89): pops opcode and registers or updates its program index and start offset inside the gs->idef table (+0x94, count +0xca).
+// RVAs: retail_167=0x00079DF0, steam_167=0x00079F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_IDEF = 5229u;
+
+// [function] fnt_UTP | void fnt_UTP(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c UTP (0x29): pops point index and clears X (0xfe) and/or Y (0xfd) touch bits in zp0+0x28 per active freedom vector components.
+// RVAs: retail_167=0x00079EC0, steam_167=0x00079FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_UTP = 5230u;
+
+// [function] fnt_SDB | void fnt_SDB(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SDB (0x5e): pops delta_base value and writes it to gs+0x82.
+// RVAs: retail_167=0x00079EF0, steam_167=0x0007A000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SDB = 5231u;
+
+// [function] fnt_SDS | void fnt_SDS(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SDS (0x5f): pops delta_shift value and writes it to gs+0x84.
+// RVAs: retail_167=0x00079F10, steam_167=0x0007A020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SDS = 5232u;
+
+// [function] fnt_DELTAP1 | void fnt_DELTAP1(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c DELTAP1 (0x5d): dispatches to DELTA helper 0x00079F30 with MovePoint (+0x44), delta_base (gs+0x82), and delta_shift (gs+0x84).
+// RVAs: retail_167=0x0007A000, steam_167=0x0007A110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_DELTAP1 = 5234u;
+
+// [function] fnt_DELTAP2 | void fnt_DELTAP2(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c DELTAP2 (0x71): dispatches to DELTA helper 0x00079F30 with MovePoint (+0x44), delta_base + 0x10, and delta_shift.
+// RVAs: retail_167=0x0007A030, steam_167=0x0007A140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_DELTAP2 = 5235u;
+
+// [function] fnt_DELTAP3 | void fnt_DELTAP3(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c DELTAP3 (0x72): dispatches to DELTA helper 0x00079F30 with MovePoint (+0x44), delta_base + 0x20, and delta_shift.
+// RVAs: retail_167=0x0007A060, steam_167=0x0007A170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_DELTAP3 = 5236u;
+
+// [function] fnt_DELTAC1 | void fnt_DELTAC1(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c DELTAC1 (0x73): dispatches to DELTA helper 0x00079F30 with CVT delta callback s3al_fn_5138, delta_base (gs+0x82), and delta_shift.
+// RVAs: retail_167=0x0007A090, steam_167=0x0007A1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_DELTAC1 = 5237u;
+
+// [function] fnt_DELTAC2 | void fnt_DELTAC2(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c DELTAC2 (0x74): dispatches to DELTA helper 0x00079F30 with CVT delta callback s3al_fn_5138, delta_base + 0x10, and delta_shift.
+// RVAs: retail_167=0x0007A0C0, steam_167=0x0007A1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_DELTAC2 = 5238u;
+
+// [function] fnt_DELTAC3 | void fnt_DELTAC3(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c DELTAC3 (0x75): dispatches to DELTA helper 0x00079F30 with CVT delta callback s3al_fn_5138, delta_base + 0x20, and delta_shift.
+// RVAs: retail_167=0x0007A0F0, steam_167=0x0007A200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_DELTAC3 = 5239u;
+
+// [function] fnt_SROUND | void fnt_SROUND(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c SROUND (0x76): pops super-round parameter, invokes s3al_fn_5163(1), and sets gs->Round (+0x70) to s3al_fn_5124.
+// RVAs: retail_167=0x0007A150, steam_167=0x0007A260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_SROUND = 5241u;
+
+// [function] fnt_S45ROUND | void fnt_S45ROUND(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): TrueType fnt.c S45ROUND (0x77): pops super-round parameter, invokes s3al_fn_5163(0), and sets gs->Round (+0x70) to s3al_fn_5125.
+// RVAs: retail_167=0x0007A180, steam_167=0x0007A290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t fnt_S45ROUND = 5242u;
+
+// [function] T2K_Delete_GlyphClass | void T2K_Delete_GlyphClass(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): T2K glyph.c Delete_GlyphClass: releases point, contour (when not inline at +5), component, hint, and GlyphClass buffers via tsiMemObject fast-free slots (0x50/0x54/0x5c) and s3al_fn_5505.
+// RVAs: retail_167=0x0007AE10, steam_167=0x0007AF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Delete_GlyphClass = 5248u;
+
+// [function] T2K_Glyph_NewEmpty | uint32_t *T2K_Glyph_NewEmpty(uint32_t param_1,uint32_t param_2,short param_3,short param_4,short param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x78-byte Font Fusion GlyphClass and 0x34-byte initial point/contour buffer with curveType=2 (overridden to 3 by cubic loaders 0x0007F8C0 and 0x00082E70).
+// RVAs: retail_167=0x0007B010, steam_167=0x0007B120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_NewEmpty = 5251u;
+
+// [function] PFR_Glyph_FlipContourDirection | void PFR_Glyph_FlipContourDirection(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reverses contour point order in GlyphClass arrays (+0x36 contourCount, +0x3c sp, +0x40 ep, +0x44 oox, +0x48 ooy, +0x4c onCurve); called by PFR glyph loader 0x0007F8C0.
+// RVAs: retail_167=0x0007C700, steam_167=0x0007C810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PFR_Glyph_FlipContourDirection = 5265u;
+
+// [function] T2K_IsPFRFont | uint32_t T2K_IsPFRFont(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks the 3-byte 'P','F','R' magic signature at the start of the font stream and returns 1 if matched; called by 0x000813C0.
+// RVAs: retail_167=0x00080FC0, steam_167=0x000810D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_IsPFRFont = 5290u;
+
+// [function] T2K_IsOTFFont | bool T2K_IsOTFFont(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks for OpenType header (00 01 00 00, 00 02 00 00, or 'OTTO') and presence of 'DSIG' (0x44534947) or 'CFF ' (0x43464620) tables; called by 0x000813C0.
+// RVAs: retail_167=0x00081020, steam_167=0x00081130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_IsOTFFont = 5291u;
+
+// [function] T2K_IsTTFFont | bool T2K_IsTTFFont(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks for TrueType header (00 01 00 00 or 00 02 00 00) and presence of 'loca' (0x6c6f6361), 'sloc' (0x736c6f63), or 'EBDT' (0x45424454) tables; called by 0x000813C0.
+// RVAs: retail_167=0x00081130, steam_167=0x00081240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_IsTTFFont = 5292u;
+
+// [function] T2K_IsType1Font | uint32_t T2K_IsType1Font(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans the first 16 bytes of the font stream for the PostScript '%!' magic sequence indicating a Type 1 font; called by 0x000813C0.
+// RVAs: retail_167=0x000812D0, steam_167=0x000813E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_IsType1Font = 5293u;
+
+// [function] T2K_DetectFontFormat | int T2K_DetectFontFormat(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Detects Font Fusion font format by invoking OTF (7), TTF (2), PFR (3), 0x16, and Type 1 (1, else -1) format checks; called by 0x00081420.
+// RVAs: retail_167=0x000813C0, steam_167=0x000814D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_DetectFontFormat = 5295u;
+
+// [function] T2K_GetFontFormat | uint32_t T2K_GetFontFormat(int param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): j__setjmp3 error-handling wrapper around T2K_DetectFontFormat (0x000813C0); called by EAText_ParseFontStyle.
+// RVAs: retail_167=0x00081420, steam_167=0x00081530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_GetFontFormat = 5296u;
+
+// [function] T2K_Glyph_GetMaxY | void T2K_Glyph_GetMaxY(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes the maximum short Y coordinate across GlyphClass::ooy (+0x48) for pointCount (+0x38); called by Type1_ParsePrivateDict.
+// RVAs: retail_167=0x00081470, steam_167=0x00081580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_GetMaxY = 5297u;
+
+// [function] T2K_Glyph_GetMinY | void T2K_Glyph_GetMinY(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes the minimum short Y coordinate across GlyphClass::ooy (+0x48) for pointCount (+0x38); called by Type1_ParsePrivateDict.
+// RVAs: retail_167=0x000814A0, steam_167=0x000815B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_GetMinY = 5298u;
+
+// [function] Type1_Glyph_FlipContourDirection | void Type1_Glyph_FlipContourDirection(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reverses contour point order in GlyphClass arrays (+0x36 contourCount, +0x3c sp, +0x40 ep, +0x44 oox, +0x48 ooy, +0x4c onCurve); called by Type1 (0x00082E70) and CFF (0x00088950) loaders.
+// RVAs: retail_167=0x000814D0, steam_167=0x000815E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_Glyph_FlipContourDirection = 5299u;
+
+// [function] Type1_ParseShort | int Type1_ParseShort(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a signed decimal integer into a short from a byte pointer; called by Type1_MatchGlyphNameByIndex and 0x00081630.
+// RVAs: retail_167=0x000815D0, steam_167=0x000816E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ParseShort = 5300u;
+
+// [function] Type1_ParseFixed16 | int Type1_ParseFixed16(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a decimal/fractional/scientific string into a 16.16 fixed-point integer (0x10000 scale), using Type1_ParseShort for exponents.
+// RVAs: retail_167=0x00081630, steam_167=0x00081740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ParseFixed16 = 5301u;
+
+// [function] Type1_ParsePrecedingInt | short Type1_ParsePrecedingInt(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Walks backward over spaces (0x20) and ASCII digits to parse the decimal integer preceding a Type 1 binary block marker (e.g. RD).
+// RVAs: retail_167=0x00081730, steam_167=0x00081840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ParsePrecedingInt = 5302u;
+
+// [function] Type1_DecryptEexec | int Type1_DecryptEexec(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Type 1 eexec decryption routine seeded with standard key 0xd971 (55665), checking first 4 bytes for ASCII hex encoding.
+// RVAs: retail_167=0x000817A0, steam_167=0x000818B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_DecryptEexec = 5303u;
+
+// [function] Type1_FindTokenAfter | int Type1_FindTokenAfter(int param_1,char *param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Searches buffer [param_3, param_4) for substring param_2 and returns pointer immediately after the match for Type 1 dictionary parsing.
+// RVAs: retail_167=0x00081A60, steam_167=0x00081B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_FindTokenAfter = 5304u;
+
 // [function] Type1_LookupStandardGlyphName | uint32_t Type1_LookupStandardGlyphName(uint8_t *param_1,uint16_t *param_2,uint16_t *param_3,uint16_t *param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Linearly searches the Type 1 glyph name table at 0x00fafe4c (containing '.notdef', stride 0x10) and writes matched glyph metadata to three ushort out-parameters.
 // RVAs: retail_167=0x00081B70, steam_167=0x00081C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Type1_LookupStandardGlyphName = 5306u;
+
+// [function] Type1_ParseCharString | void Type1_ParseCharString(uint32_t *param_1,int param_2,int param_3,int param_4,uint32_t *param_5,int param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Type 1 CharString bytecode parser decoding standard number ranges (32..246 as b0-139, 247..250 two-byte positive).
+// RVAs: retail_167=0x00081DB0, steam_167=0x00081EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ParseCharString = 5310u;
+
+// [function] Type1_LoadGlyph | int Type1_LoadGlyph(uint32_t *param_1,uint16_t param_2,uint16_t *param_3,uint16_t *param_4,int param_5,uint32_t param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Loads a Type 1 glyph outline by index into a T2K_Glyph_NewEmpty object (curveType=3), skipping lenIV (+0x28) bytes before decoding the charstring via s3al_fn_5310.
+// RVAs: retail_167=0x00082E70, steam_167=0x00082F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_LoadGlyph = 5312u;
+
+// [function] Type1_ParseIntArray | int Type1_ParseIntArray(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a bracketed Type 1 Private dictionary integer array ([...]) via s3al_fn_5304 and s3al_fn_5300; called by Type1_ParsePrivateDict.
+// RVAs: retail_167=0x00083010, steam_167=0x00083120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ParseIntArray = 5313u;
 
 // [function] Type1_ExtractFontName | uint8_t * Type1_ExtractFontName(uint32_t *param_1,uint32_t param_2,short param_3)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Searches a Type 1 font dictionary for '/FamilyName' (param_3==3) or '/FullName' (param_3==4) and copies the parenthesized string (up to 0x50 bytes) into a newly allocated buffer.
@@ -20288,10 +22048,345 @@ inline constexpr uint32_t Type1_MatchGlyphNameByIndex = 5321u;
 // RVAs: retail_167=0x00083AA0, steam_167=0x00083BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Type1_ParseEncodingAndCharStrings = 5322u;
 
+// [function] Type1_Destroy | void Type1_Destroy(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Destroys a Type 1 font object by deleting its GlyphClass (+0x1cc), freeing charstring/encoding buffers (+0x34..+0x44), and releasing the sub-object at +0x21c.
+// RVAs: retail_167=0x00084A10, steam_167=0x00084B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_Destroy = 5327u;
+
+// [function] T2K_InputStream_ReadUInt8 | uint8_t T2K_InputStream_ReadUInt8(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads one unsigned byte from a Font Fusion InputStream (callback, direct memory, or buffered via s3al_fn_5435) and raises error 0x2728 on read failure.
+// RVAs: retail_167=0x00084A90, steam_167=0x00084BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_ReadUInt8 = 5328u;
+
+// [function] CFF_ReadIntOperand | uint32_t CFF_ReadIntOperand(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Decodes a CFF Type 2 DICT integer operand starting with operator byte 0x1c; called by CFF DICT parsers 0x00085AB0 and 0x00085C80.
+// RVAs: retail_167=0x000852E0, steam_167=0x000853F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_ReadIntOperand = 5333u;
+
+// [function] CFF_Index_Create | uint32_t * CFF_Index_Create(void *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x14-byte CFF INDEX struct (+0x0c offsets, +0x10 count), reads the entry count via s3al_fn_5437, and reads offset entries from the stream.
+// RVAs: retail_167=0x000858B0, steam_167=0x000859C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_Index_Create = 5334u;
+
+// [function] CFF_Index_GetString | int CFF_Index_GetString(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads and null-terminates the string at the given index from a 0x14-byte CFF INDEX struct (+0x04 dataOffset, +0x0c offsets, +0x10 count); called by CFF_CompareStringId.
+// RVAs: retail_167=0x00085A10, steam_167=0x00085B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_Index_GetString = 5335u;
+
 // [function] CFF_CompareStringId | bool CFF_CompareStringId(uint32_t *param_1,uint8_t *param_2,uint16_t param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Callback passed to s3al_fn_5517 comparing a string against CFF's 391 standard strings (0..0x186 at 0x00fb1040, anchored by '.notdef') or custom string table entries (>= 0x187).
 // RVAs: retail_167=0x00088760, steam_167=0x00088870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CFF_CompareStringId = 5342u;
+
+// [function] CFF_FreeFont | void CFF_FreeFont(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees CFF font sub-tables and structures (offsets +0xdd, +0xf4, +0xde, +0x13b, +0x13c, +0x13e) using s3al_fn_5505.
+// RVAs: retail_167=0x00088820, steam_167=0x00088930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_FreeFont = 5343u;
+
+// [function] CFF_LoadGlyph | int CFF_LoadGlyph(uint32_t *param_1,uint32_t param_2,uint16_t *param_3,uint16_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Loads a glyph from the CFF CharStrings INDEX (param_1[0x13e]), sets glyph type 3, and executes the Type 2 charstring interpreter (s3al_fn_5339).
+// RVAs: retail_167=0x00088950, steam_167=0x00088A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_LoadGlyph = 5344u;
+
+// [function] CFF_ShellSortUInt16Pairs | void CFF_ShellSortUInt16Pairs(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Shell-sorts an array of 4-byte (uint16 key, uint16 value) pairs in ascending key order for CFF lookup tables.
+// RVAs: retail_167=0x00088B80, steam_167=0x00088C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_ShellSortUInt16Pairs = 5345u;
+
+// [function] CFF_LookupUInt16Pair | uint32_t CFF_LookupUInt16Pair(uint16_t *param_1,uint16_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary searches the sorted 4-byte (uint16 key, uint16 value) array at in_EAX+0x210 (count at +0xc), writing value to *param_1 and returning 1 in AL if found.
+// RVAs: retail_167=0x00088C40, steam_167=0x00088D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CFF_LookupUInt16Pair = 5346u;
+
+// [function] T2K_New | uint32_t * T2K_New(int param_1,int param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates and initializes a 0xa34-byte Bitstream Font Fusion T2K instance with magic sentinels 0x5a1234a5 and 0xa5fedc5a under j__setjmp3; called by EAText_ParseFontStyle.
+// RVAs: retail_167=0x0008A890, steam_167=0x0008A9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New = 5356u;
+
+// [function] T2K_SetTransform | void T2K_SetTransform(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Sets the 2x2 transformation matrix (+0x08..+0x14), computes the identity flag (+0x1c) against 0x10000, updates x/y ppem (+0x128/+0x12c), and optionally notifies s3al_fn_5357.
+// RVAs: retail_167=0x0008AB30, steam_167=0x0008AC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SetTransform = 5359u;
+
+// [function] T2K_TransformVectorX | void T2K_TransformVectorX(int param_1,short param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scales an X component by +0x138 and transforms it by matrix row (t00, t10) at +0x08/+0x10 via s3al_fn_5509 when non-identity (+0x1c == 0).
+// RVAs: retail_167=0x0008AB90, steam_167=0x0008ACA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_TransformVectorX = 5360u;
+
+// [function] T2K_TransformVectorY | void T2K_TransformVectorY(int param_1,short param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scales a Y component by +0x13c and transforms it by matrix row (t01, t11) at +0x0c/+0x14 via s3al_fn_5509 when non-identity (+0x1c == 0).
+// RVAs: retail_167=0x0008ABF0, steam_167=0x0008AD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_TransformVectorY = 5361u;
+
+// [function] T2K_RenderGlyph | void T2K_RenderGlyph(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint16_t param_6,int *param_7)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): T2K_RenderGlyph validates tsiMemObject magic -0x55ffaaff (0xaa005501) with error 0x2723, guards via j__setjmp3, sets greyScaleLevel at font+0xd0 and cmd flags, and is called by EAText_OutlineFont_GetGlyphMetrics.
+// RVAs: retail_167=0x0008CA00, steam_167=0x0008CB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_RenderGlyph = 5368u;
+
+// [function] T2K_SetNameString | void T2K_SetNameString(int param_1,uint32_t param_2,uint32_t param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): T2K_SetNameString frees name buffers at t+0x50/t+0x54 under j__setjmp3, dispatches to Type1_ExtractFontName for Type1 fonts (font+0x20), and is called by EAText_ParseFontStyle.
+// RVAs: retail_167=0x0008CBE0, steam_167=0x0008CCF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SetNameString = 5369u;
+
+// [function] T2K_Delete | void T2K_Delete(int *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): T2K_Delete checks T2K magic stamps 0x5a1234a5 and -0x5a0123a6 (0xa5fedc5a) with error 0x2717, releases glyph/bitmap/name buffers respecting fast-alloc flag mem+0x9c, and is called by EAText_OutlineFont_Close.
+// RVAs: retail_167=0x0008CCE0, steam_167=0x0008CDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Delete = 5370u;
+
+// [function] T2K_GetGlyphIndex | uint32_t T2K_GetGlyphIndex(int param_1,uint32_t param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): T2K_GetGlyphIndex calls s3al_fn_5496(t->font, charCode) under j__setjmp3 and is called by EAText_ParseFontStyle.
+// RVAs: retail_167=0x0008CE30, steam_167=0x0008CF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_GetGlyphIndex = 5371u;
+
+// [function] T2K_SBIT_ReadBigGlyphMetrics | void T2K_SBIT_ReadBigGlyphMetrics(uint16_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called exclusively for EBDT imageFormat cases 6 and 7 (big glyph metrics) in 0x00090F30 to read metrics from InputStream.
+// RVAs: retail_167=0x0008E870, steam_167=0x0008E9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_ReadBigGlyphMetrics = 5383u;
+
+// [function] T2K_SBIT_ReadSmallGlyphMetrics | void T2K_SBIT_ReadSmallGlyphMetrics(uint16_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called exclusively for EBDT imageFormat cases 1 and 2 (small glyph metrics, setting param_3[9]=1) in 0x00090F30 to read metrics from InputStream.
+// RVAs: retail_167=0x0008EE00, steam_167=0x0008EF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_ReadSmallGlyphMetrics = 5384u;
+
+// [function] T2K_SBIT_FindClosestStrike | int T2K_SBIT_FindClosestStrike(uint16_t param_1,uint16_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans bitmapSizeTable array (stride 0x38, ppemX/ppemY at +0x30/+0x31) picking closest strike with 4x penalty for smaller sizes.
+// RVAs: retail_167=0x0008F180, steam_167=0x0008F2C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_FindClosestStrike = 5385u;
+
+// [function] T2K_SBIT_FindStrike | int T2K_SBIT_FindStrike(int param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Searches bitmapSizeTable array (stride 0x38, ppemX/ppemY at +0x30/+0x31) for an exact strike match, falling back to 0x0008F180.
+// RVAs: retail_167=0x0008F1F0, steam_167=0x0008F330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_FindStrike = 5386u;
+
+// [function] T2K_SBIT_GetLineMetrics | void T2K_SBIT_GetLineMetrics(uint32_t param_1,uint32_t param_2,uint16_t param_3,uint32_t param_4,uint32_t *param_5,uint32_t *param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls 0x0008F1F0 to locate an SBIT strike and scales signed-byte line metrics at +0x14/+0x15 by requestedPPEM / actualPPEM.
+// RVAs: retail_167=0x0008F370, steam_167=0x0008F4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_GetLineMetrics = 5387u;
+
+// [function] T2K_SBIT_FindGlyphLocation | bool T2K_SBIT_FindGlyphLocation(int param_1,uint32_t param_2,uint32_t param_3,uint16_t param_4,uint32_t param_5,uint32_t param_6,int *param_7)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls 0x0008F1F0, checks glyph range +0x2c/+0x2e, scans indexSubTableArray (+0x34, stride 8), writes bitDepth/flags (+0x32/+0x33), and seeks InputStream to image data.
+// RVAs: retail_167=0x0008F760, steam_167=0x0008F8A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_FindGlyphLocation = 5388u;
+
+// [function] T2K_SBIT_ReadBitmapData | int T2K_SBIT_ReadBitmapData(int param_1,int param_2,int param_3,int param_4,char param_5,int param_6,int *param_7,int param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates zeroed rowBytes*height buffer and decodes bit-aligned (param_5==0, e.g. 2bpp) or byte-aligned EBDT bitmap pixels from InputStream.
+// RVAs: retail_167=0x0008F9B0, steam_167=0x0008FAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_ReadBitmapData = 5389u;
+
+// [function] T2K_SBIT_ScaleBitmap | void T2K_SBIT_ScaleBitmap(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scales EBDT bitmap dimensions by target/actual PPEM (3x width for LCD flags 0xc000) and dispatches to byte (0x00090A80) or bit (0x00090B60) scalers.
+// RVAs: retail_167=0x00090CC0, steam_167=0x00090E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_ScaleBitmap = 5394u;
+
+// [function] T2K_SBIT_GetGlyphBitmap | void T2K_SBIT_GetGlyphBitmap(uint32_t *param_1,uint32_t param_2,int *param_3,int *param_4,int param_5,uint32_t param_6,int param_7,int param_8,uint32_t param_9)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeks to EBDT glyph offset and switches on imageFormat (*(uint16*)(param_3+0x12)) cases 1..7, calling small (0x0008EE00) and big (0x0008E870) metric readers.
+// RVAs: retail_167=0x00090F30, steam_167=0x00091070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SBIT_GetGlyphBitmap = 5395u;
+
+// [function] T2K_ScanConv_InitOrGrowEdgePool | void T2K_ScanConv_InitOrGrowEdgePool(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes or doubles the tsiScanConv edge block table at +0x21fc (inline 32-entry table at +0x217c, capacity +0x2200, index +0x2204).
+// RVAs: retail_167=0x000913A0, steam_167=0x000914E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_InitOrGrowEdgePool = 5396u;
+
+// [function] T2K_ScanConv_FreeEdgePool | void T2K_ScanConv_FreeEdgePool(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees all tsiScanConv edge blocks in +0x21fc[1..count], frees heap table if not inline +0x217c, and zeroes capacity +0x2200.
+// RVAs: retail_167=0x00091530, steam_167=0x00091670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_FreeEdgePool = 5397u;
+
+// [function] T2K_ScanConv_ComputeBounds | void T2K_ScanConv_ComputeBounds(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes exact pixel bounding box over non-empty scanline edge lists at sc+0xd4 between ymin (+0xdc) and ymax (+0xe0) on 0x40 (26.6) pixel grid.
+// RVAs: retail_167=0x00091590, steam_167=0x000916D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_ComputeBounds = 5398u;
+
+// [function] T2K_ScanConv_ComputeControlBounds | void T2K_ScanConv_ComputeControlBounds(int param_1,int *param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes xmin, xmax, ymin, ymax of control point X/Y arrays and stores them at tsiScanConv offsets +0x40, +0x44, +0x48, +0x4c.
+// RVAs: retail_167=0x000917C0, steam_167=0x00091900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_ComputeControlBounds = 5399u;
+
+// [function] T2K_ScanConv_AddLine | void T2K_ScanConv_AddLine(int param_1,int param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Inserts a line segment edge into tsiScanConv scanline buckets at 0x40 (26.6) pixel spacing with 0x20 half-pixel centers, allocating nodes via 0x000913A0.
+// RVAs: retail_167=0x00091830, steam_167=0x00091970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_AddLine = 5400u;
+
+// [function] T2K_ScanConv_FlattenQuadBezier | void T2K_ScanConv_FlattenQuadBezier(int param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Iteratively flattens a quadratic Bezier curve on stack aiStack_1c0 against tolerance sc+0x2208 and emits line edges via 0x00091830.
+// RVAs: retail_167=0x00091E10, steam_167=0x00091F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_FlattenQuadBezier = 5401u;
+
+// [function] T2K_ScanConv_FlattenCubicBezier | void T2K_ScanConv_FlattenCubicBezier(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,int param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Iteratively flattens a cubic Bezier curve on stack aiStack_240 against tolerance sc+0x2208 using de Casteljau midpoint subdivision.
+// RVAs: retail_167=0x00091FA0, steam_167=0x000920E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_FlattenCubicBezier = 5402u;
+
+// [function] T2K_ScanConv_SplitCubicBezier | void T2K_ScanConv_SplitCubicBezier(uint32_t param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,int param_8,int param_9)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Splits a cubic Bezier curve at midpoint (p0+3*(p1+p2)+p3+4)>>3 and passes both halves to 0x00091FA0.
+// RVAs: retail_167=0x000921F0, steam_167=0x00092330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_SplitCubicBezier = 5403u;
+
+// [function] T2K_ScanConv_TraceCubicContours | void T2K_ScanConv_TraceCubicContours(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Walks glyph contour point arrays (sp/ep/numContours at sc+0x887..0x889, x/y/onCurve at +0x88a..0x88c) and submits cubic Bezier edges via 0x000921F0.
+// RVAs: retail_167=0x00092310, steam_167=0x00092450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_TraceCubicContours = 5404u;
+
+// [function] T2K_ScanConv_TraceQuadContours | void T2K_ScanConv_TraceQuadContours(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Walks glyph contour point arrays (sp/ep/numContours at sc+0x887..0x889, x/y/onCurve at +0x88a..0x88c) and submits quadratic Bezier edges via 0x00091E10.
+// RVAs: retail_167=0x00092520, steam_167=0x00092660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_TraceQuadContours = 5405u;
+
+// [function] T2K_ScanConv_New | int T2K_ScanConv_New(uint32_t param_1,short param_2,uint32_t param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,char param_8,char param_9,char param_10,char param_11,int param_12,int param_13,int param_14,int param_15)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Fast-allocates 0x2238-byte tsiScanConv (s3al_fn_5506), stores mem at +0x2234, clamps flatness tolerance at +0x2208 to [2,0x10], and initializes dropout/winding flags.
+// RVAs: retail_167=0x00092840, steam_167=0x00092980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_New = 5406u;
+
+// [function] T2K_ScanConv_HasCloseCrossingPair | void T2K_ScanConv_HasCloseCrossingPair(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Traverses a sorted scanline edge list checking whether at least 2 crossings fall within [param_1-4, param_2+4] for dropout control.
+// RVAs: retail_167=0x00092AB0, steam_167=0x00092BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_HasCloseCrossingPair = 5407u;
+
+// [function] T2K_ScanConv_CheckDropout | uint32_t T2K_ScanConv_CheckDropout(uint32_t param_1,uint32_t param_2,int param_3,int param_4,int param_5,int param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks adjacent scanlines (+1/-1 at 0x40 units/pixel) via 0x00092AB0 to detect dropout-control pixels during scan conversion.
+// RVAs: retail_167=0x00092B10, steam_167=0x00092C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_CheckDropout = 5408u;
+
+// [function] T2K_ScanConv_RenderBitmap | void T2K_ScanConv_RenderBitmap(int param_1,uint32_t param_2,char param_3,void *param_4,uint32_t param_5,int param_6,int param_7,int param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes bounds via 0x00091590 if unset (+0x2c==0) and scan-converts tsiScanConv edge lists into a bitmap via callback param_4.
+// RVAs: retail_167=0x00092C10, steam_167=0x00092D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_RenderBitmap = 5409u;
+
+// [function] T2K_ScanConv_Delete | void T2K_ScanConv_Delete(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees edge pool (0x00091530), heap scanline buffers (+0x24, +0xd8, +0x168), and returns 0x2238-byte tsiScanConv to fast-alloc slot mem+0x60 or tsi_DeAllocMem.
+// RVAs: retail_167=0x000936A0, steam_167=0x000937E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_ScanConv_Delete = 5410u;
+
+// [function] T2K_Glyph_IntHypot | int T2K_Glyph_IntHypot(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes integer Euclidean length sqrt(x^2+y^2) via octagonal estimate max+|min|/2 and two Newton-Raphson iterations.
+// RVAs: retail_167=0x00093870, steam_167=0x000939B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_IntHypot = 5414u;
+
+// [function] T2K_Glyph_IntersectSegments | uint32_t T2K_Glyph_IntersectSegments(short param_1,short param_2,short param_3,short param_4,short param_5,short param_6,short *param_7,short *param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes 2D line segment intersection using 16.16 fixed-point division s3al_fn_5512, returning midpoint and 0 when parallel (denom==0).
+// RVAs: retail_167=0x000938D0, steam_167=0x00093A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_IntersectSegments = 5415u;
+
+// [function] T2K_Glyph_BuildStrokeCap | void T2K_Glyph_BuildStrokeCap(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t param_5,int param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Generates stroked line cap vertices using 0x00093870 (IntHypot), s3al_fn_5512 (FixDiv), and s3al_fn_5509 (FixMul) and appends via 0x000937A0.
+// RVAs: retail_167=0x000941E0, steam_167=0x00094320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_BuildStrokeCap = 5417u;
+
+// [function] T2K_Glyph_ReservePoints | void T2K_Glyph_ReservePoints(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reallocates GlyphClass point buffers via s3al_fn_5247 when capacity < needed and copies x, y, and onCurve arrays (+0x11..+0x14).
+// RVAs: retail_167=0x00094390, steam_167=0x000944D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_ReservePoints = 5418u;
+
+// [function] T2K_Glyph_AppendContour | void T2K_Glyph_AppendContour(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Increments GlyphClass numContours (+0x36), reserves points via 0x00094390, and appends contour coordinates from unaff_ESI.
+// RVAs: retail_167=0x000945B0, steam_167=0x000946F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_AppendContour = 5420u;
+
+// [function] T2K_Glyph_CreateStrokedOutline | uint32_t *T2K_Glyph_CreateStrokedOutline(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a new GlyphClass via s3al_fn_5251, allocates sp/ep contour index arrays, and strokes each contour of param_1 via 0x00094800.
+// RVAs: retail_167=0x00094CE0, steam_167=0x00094E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Glyph_CreateStrokedOutline = 5423u;
+
+// [function] T2K_SFNT_GetGlyphSubStream | uint32_t T2K_SFNT_GetGlyphSubStream(int param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads loca offsets for glyphIndex and glyphIndex+1 via s3al_fn_5477 and opens a glyf substream via s3al_fn_5441.
+// RVAs: retail_167=0x00095260, steam_167=0x000953A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_SFNT_GetGlyphSubStream = 5428u;
+
+// [function] T2K_Table_BinarySearchUInt16Map | uint16_t T2K_Table_BinarySearchUInt16Map(int param_1,uint16_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary searches sorted uint16 key array at *(param_1+0x10) (count at +8), returning mapped value at +0x14 or default at +0xc.
+// RVAs: retail_167=0x00095410, steam_167=0x00095550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Table_BinarySearchUInt16Map = 5430u;
+
+// [function] T2K_InputStream_FillCache | void T2K_InputStream_FillCache(int *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Refills InputStream inline 0x200-byte cache at param_1+0xd via read callback param_1[1], raising error 0x2728 on failure.
+// RVAs: retail_167=0x00095CD0, steam_167=0x00095E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_FillCache = 5434u;
+
+// [function] T2K_InputStream_RefillCache | uint32_t T2K_InputStream_RefillCache(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes clamped cache refill length from remaining bytes and calls T2K_InputStream_FillCache (0x00095CD0).
+// RVAs: retail_167=0x00095D40, steam_167=0x00095E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_RefillCache = 5435u;
+
+// [function] T2K_InputStream_ReadInt32 | uint32_t T2K_InputStream_ReadInt32(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads a big-endian 32-bit int from InputStream (RAM, cached callback, or direct callback), raising error 0x2728 on read failure.
+// RVAs: retail_167=0x00095D80, steam_167=0x00095EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_ReadInt32 = 5436u;
+
+// [function] T2K_InputStream_ReadInt16 | uint16_t T2K_InputStream_ReadInt16(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads a big-endian 16-bit int from InputStream (RAM, cached callback, or direct callback), raising error 0x2728 on read failure.
+// RVAs: retail_167=0x00095E20, steam_167=0x00095F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_ReadInt16 = 5437u;
+
+// [function] T2K_InputStream_ReadSegment | void T2K_InputStream_ReadSegment(int *param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads param_3 bytes from InputStream into param_2 via j_memcpy or callback param_1[1], raising error 0x2728 on read failure and 0x2729 past maxPos.
+// RVAs: retail_167=0x00095EC0, steam_167=0x00096000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_ReadSegment = 5438u;
+
+// [function] T2K_InputStream_GetSize | int T2K_InputStream_GetSize(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns InputStream byte size maxPos - posZero (*(param_1+0x220) - *(param_1+0x224)).
+// RVAs: retail_167=0x00095F40, steam_167=0x00096080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_GetSize = 5439u;
+
+// [function] T2K_InputStream_GetEntireStream | int T2K_InputStream_GetEntireStream(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Materializes a callback-backed InputStream into RAM (setting constructorType=1), reads maxPos bytes via callback, and returns base+posZero.
+// RVAs: retail_167=0x00095F60, steam_167=0x000960A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_GetEntireStream = 5440u;
+
+// [function] T2K_InputStream_NewSubStream | uint32_t *T2K_InputStream_NewSubStream(int param_1,uint32_t *param_2,int param_3,int param_4,int param_5,int *param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x23c-byte InputStream substream (constructorType=2) with shifted posZero/maxPos and primes cache via 0x00095CD0.
+// RVAs: retail_167=0x00095FD0, steam_167=0x00096110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_NewSubStream = 5441u;
+
+// [function] T2K_InputStream_NewFromCallback | uint32_t *T2K_InputStream_NewFromCallback(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int *param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x23c-byte callback-backed InputStream (constructorType=4) with read callback param_3, handle param_2, and j__setjmp3 error guard.
+// RVAs: retail_167=0x00096150, steam_167=0x00096290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_NewFromCallback = 5443u;
+
+// [function] T2K_InputStream_Rewind | void T2K_InputStream_Rewind(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resets InputStream pos (+0x21c) to posZero (+0x224) and invalidates cache if rewinding prior to cachePosition (+0x218).
+// RVAs: retail_167=0x000961F0, steam_167=0x00096330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_Rewind = 5444u;
+
+// [function] T2K_InputStream_Seek | void T2K_InputStream_Seek(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Sets InputStream pos (+0x21c) to posZero+param_2 and invalidates cache if seeking prior to cachePosition (+0x218).
+// RVAs: retail_167=0x00096220, steam_167=0x00096360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_Seek = 5445u;
+
+// [function] T2K_InputStream_Tell | int T2K_InputStream_Tell(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns current InputStream offset pos - posZero (*(param_1+0x21c) - *(param_1+0x224)).
+// RVAs: retail_167=0x00096250, steam_167=0x00096390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_Tell = 5446u;
+
+// [function] T2K_InputStream_Delete | void T2K_InputStream_Delete(uint32_t *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Deletes a 0x23c-byte InputStream under j__setjmp3, freeing owned RAM buffer when constructorType==1 and respecting fast-alloc slot mem+0x58.
+// RVAs: retail_167=0x00096270, steam_167=0x000963B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_Delete = 5447u;
+
+// [function] T2K_InputStream_NewFromMemory | uint32_t * T2K_InputStream_NewFromMemory(int param_1,uint32_t param_2,uint32_t param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x23c-byte memory-backed InputStream (constructorType=4) over buffer param_2 of length param_3 with j__setjmp3 error guard; called by 0x0005B760.
+// RVAs: retail_167=0x00096410, steam_167=0x00096550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_InputStream_NewFromMemory = 5449u;
+
+// [function] Int16HashTable_FindByString | uint32_t Int16HashTable_FindByString(int param_1,uint8_t *param_2,uint16_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Linear-probing lookup in an open-addressed (int16 key, int16 val) hash table (empty sentinel -1,-1) using base-256 string hash and compare callback (+0x18).
+// RVAs: retail_167=0x0009B770, steam_167=0x0009B880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Int16HashTable_FindByString = 5519u;
+
+// [function] Int16HashTable_Insert | void Int16HashTable_Insert(int param_1,uint32_t param_2,uint16_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Inserts or updates an (int16 key, int16 val) entry in the open-addressed hash table using s3al_fn_5518 or s3al_fn_5519; called by Type1_ParseEncodingAndCharStrings.
+// RVAs: retail_167=0x0009B880, steam_167=0x0009B990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Int16HashTable_Insert = 5520u;
+
+// [function] InputMan_Shutdown | uint32_t InputMan_Shutdown(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resets initialized flag at +0x2c, zeroes the four controller state fields (+0xec, +0x1ac, +0x26c, +0x32c) and +0x384, and releases/nulls the interface pointer at +0x380 via vtable+8.
+// RVAs: retail_167=0x0009BA80, steam_167=0x0009BB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_Shutdown = 5523u;
+
+// [function] InputMan_GetDevice | int InputMan_GetDevice(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns the input device slot pointer for type 1 index 0..3 (+0x40 stride 0xc0), type 2 index 0 (+0x350), or type 4 index 0 (+0x340).
+// RVAs: retail_167=0x0009BC10, steam_167=0x0009BD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_GetDevice = 5526u;
 
 // [function] InputMan_DetectXInputController | void InputMan_DetectXInputController(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Controller', 'XInput Controller', 'xbox'
@@ -20307,6 +22402,21 @@ inline constexpr uint32_t InputMan_DetectController = 5534u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Checks button transition short at +0xc (1 or -1 based on param_2) for input codes 2000..2023.
 // RVAs: retail_167=0x0009BF00, steam_167=0x0009C010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputMan_GetButtonState = 5536u;
+
+// [function] InputMan_GetModifierKeyFlags | uint8_t InputMan_GetModifierKeyFlags(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Queries Win32 GetAsyncKeyState for VK_SHIFT (0x10), VK_CONTROL (0x11), VK_MENU (0x12), and VK_LWIN/VK_RWIN (0x5B/0x5C) to pack modifier bits 0x01/0x02/0x04/0x10.
+// RVAs: retail_167=0x0009BF80, steam_167=0x0009C090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_GetModifierKeyFlags = 5538u;
+
+// [function] InputMan_GetKeyboardState | uint32_t InputMan_GetKeyboardState(uint8_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls Win32 GetKeyboardState into a 256-byte stack buffer and writes each key's high bit (>> 7) into the output byte array.
+// RVAs: retail_167=0x0009BFD0, steam_167=0x0009C0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_GetKeyboardState = 5539u;
+
+// [function] InputMan_SetCursorPos | uint32_t InputMan_SetCursorPos(int param_1,int param_2,char param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Sets cursor position via Win32 SetCursorPos either directly (param_3 == 0) or relative to GetCursorPos (param_3 != 0).
+// RVAs: retail_167=0x0009C110, steam_167=0x0009C220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_SetCursorPos = 5545u;
 
 // [function] InputMan_Set | uint32_t InputMan_Set(uint32_t param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Swaps global InputMan pointer _DAT_011c88b0 and returns previous value immediately after InputMan_Get (0x0009C2D0); called by InputService_Init and InputService_Shutdown.
@@ -20338,6 +22448,41 @@ inline constexpr uint32_t InputMan_GetAxisValue = 5552u;
 // RVAs: retail_167=0x0009CC20, steam_167=0x0009CD30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputMan_GetAllAxisValues = 5553u;
 
+// [function] InputMan_GetLockKeyToggleState | uint32_t InputMan_GetLockKeyToggleState(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near InputMan_GetAxisValue; checks VK_CAPITAL (0x14), VK_NUMLOCK (0x90), or VK_SCROLL (0x91) and returns toggle bit (GetKeyState & 1).
+// RVAs: retail_167=0x0009CD30, steam_167=0x0009CE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_GetLockKeyToggleState = 5554u;
+
+// [function] InputMan_GetCursorPos | uint32_t InputMan_GetCursorPos(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls Win32 GetCursorPos and writes X/Y coordinates to param_1/param_2, returning 1; neighbors are InputMan_* methods.
+// RVAs: retail_167=0x0009CD60, steam_167=0x0009CE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_GetCursorPos = 5555u;
+
+// [function] InputMan_DeletingDtor | void InputMan_DeletingDtor(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls InputMan_Destruct and conditionally frees this via Memory_FreeIfNonNull when (param_1 & 1) != 0.
+// RVAs: retail_167=0x0009CF10, steam_167=0x0009D020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_DeletingDtor = 5557u;
+
+// [function] InputMan_TriggerEntry_Less | bool InputMan_TriggerEntry_Less(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Strict weak ordering comparator for 20-byte trigger map entries (matching 0x0009E7F0): dword [0] asc, word +10 desc, word +12 desc, word +8 desc, dword [1] asc.
+// RVAs: retail_167=0x0009D050, steam_167=0x0009D160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerEntry_Less = 5560u;
+
+// [function] InputMan_TriggerMap_LowerBound | int InputMan_TriggerMap_LowerBound(int param_1,int param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Binary search (lower_bound) over stride-0x14 trigger map entries comparing the first uint32 key against *param_3.
+// RVAs: retail_167=0x0009E2F0, steam_167=0x0009E3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_LowerBound = 5591u;
+
+// [function] EASTL_MakeHeap_Stride20 | int EASTL_MakeHeap_Stride20(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL make_heap over 0x14-byte elements using 0x66666667 reciprocal division and sift-down s3al_fn_5579.
+// RVAs: retail_167=0x0009E3C0, steam_167=0x0009E490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_MakeHeap_Stride20 = 5593u;
+
+// [function] EASTL_SortHeap_Stride20 | int EASTL_SortHeap_Stride20(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL sort_heap repeatedly calling s3al_fn_5580 over 0x14-byte elements until fewer than two remain.
+// RVAs: retail_167=0x0009E450, steam_167=0x0009E520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_SortHeap_Stride20 = 5594u;
+
 // [function] InputMan_TriggerMap_Construct | void InputMan_TriggerMap_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for InputMan_TriggerMap (vtable 0x00BB1F80, EASTL tag 'Services/InputMan/Input/Manager/TriggerMap/{Entries,Groups}')
 // RVAs: retail_167=0x0009E4B0, steam_167=0x0009E580, ea_169=unmapped, origin_169=unmapped
@@ -20352,6 +22497,21 @@ inline constexpr uint32_t InputMan_TriggerMap_Destruct = 5596u;
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_InputMan_TriggerMap.
 // RVAs: retail_167=0x0009E570, steam_167=0x0009E640, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputMan_TriggerMap_DeletingDtor = 5597u;
+
+// [function] InputMan_TriggerMap_Read | uint32_t InputMan_TriggerMap_Read(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by TriggerMapFactory_ReadIfType; reads uint32 entry count and deserializes each trigger entry's fields via Stream_ReadUInt32 and Stream_ReadUInt16.
+// RVAs: retail_167=0x0009ED30, steam_167=0x0009EF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_Read = 5610u;
+
+// [function] InputMan_TriggerMap_Write | uint8_t InputMan_TriggerMap_Write(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by TriggerMapFactory_WriteIfType; gets count via s3al_fn_5573, writes it, and serializes each trigger entry's fields via Stream_WriteUInt32 and Stream_WriteUInt16.
+// RVAs: retail_167=0x0009EEA0, steam_167=0x0009F0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_Write = 5611u;
+
+// [function] Bytes_ToLower | void Bytes_ToLower(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Lowercases every byte in-place over the [begin, end) range (*in_ECX to in_ECX[1]) via tolower; sits immediately before Bytes_CompareCaseFolded.
+// RVAs: retail_167=0x0009EFD0, steam_167=0x0009F220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Bytes_ToLower = 5612u;
 
 // [function] Bytes_CompareCaseFolded | int Bytes_CompareCaseFolded(byte * param_1, byte * param_2, int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20408,6 +22568,11 @@ inline constexpr uint32_t UnsignedKey128_IsBefore = 5694u;
 // RVAs: retail_167=0x000A39F0, steam_167=0x000A3AD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_DDF_Open = 5697u;
 
+// [function] ResourceKey_Less | bool ResourceKey_Less(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Strict weak ordering comparator for 16-byte ResourceKey structs comparing dwords in order [0], [1], [3], [2] (matching 0x000A5560 and 0x000AF690).
+// RVAs: retail_167=0x000A3C10, steam_167=0x000A3CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_Less = 5700u;
+
 // [function] ResourceMan_DDF_SetLocation | bool ResourceMan_DDF_SetLocation(short *param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ResourceMan_DDF slot 11 stores the null-terminated UTF-16 path string param_1 into +0x1c when +0x18 == 0.
 // RVAs: retail_167=0x000A4400, steam_167=0x000A4370, ea_169=unmapped, origin_169=unmapped
@@ -20433,10 +22598,30 @@ inline constexpr uint32_t ResourceMan_DDF_RecordList_Construct = 5724u;
 // RVAs: retail_167=0x000A4C00, steam_167=0x000A48D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_DDF_CloseRecord = 5725u;
 
+// [function] EASTL_RBTree_FreeString16Nodes | void EASTL_RBTree_FreeString16Nodes(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Recursively destroys an RB-tree of 0x24-byte nodes each containing one UTF-16 basic_string at +0x10, freeing via allocator vtable +0xc.
+// RVAs: retail_167=0x000F08F0, steam_167=0x000A4A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTree_FreeString16Nodes = 5728u;
+
 // [function] ResourceMan_DDF_GetKeyList | int ResourceMan_DDF_GetKeyList(int *param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ResourceMan_DDF slot 12 locks under DualModeLock, iterates the entry list at +0x54, filters via param_1->vtable+0x04, and appends matching 4-dword resource keys.
 // RVAs: retail_167=0x000A4FD0, steam_167=0x000A4C10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_DDF_GetKeyList = 5731u;
+
+// [function] ResourceMan_DDF_Map_FreeSubtree | void ResourceMan_DDF_Map_FreeSubtree(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Recursively frees 0x48-byte RB-tree nodes in ResourceMan_DDF (called by ResourceMan_DDF_Destruct), releasing intrusive list interfaces, freeing heap wide strings, and deallocating via allocator +0x18.
+// RVAs: retail_167=0x000A5100, steam_167=0x000A4D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_DDF_Map_FreeSubtree = 5733u;
+
+// [function] ResourceMan_DDF_Map_Erase | void ResourceMan_DDF_Map_Erase(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Erases a node from the ResourceMan_DDF RB-tree using EASTL_RBTreeIncrement and s3al_fn_6983, destroys its list and wide string, and frees the 0x48-byte node via allocator +0x18.
+// RVAs: retail_167=0x000A5500, steam_167=0x000A5140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_DDF_Map_Erase = 5736u;
+
+// [function] ResourceMan_DDF_Map_Insert | void ResourceMan_DDF_Map_Insert(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Compares 16-byte ResourceKey in [0], [1], [3], [2] order, allocates a 0x48-byte node via allocator +0x18, constructs via s3al_fn_5730, and inserts into the ResourceMan_DDF RB-tree via s3al_fn_6982.
+// RVAs: retail_167=0x000A5560, steam_167=0x000A51A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_DDF_Map_Insert = 5737u;
 
 // [function] ResourceMan_DDF_DeleteRecord | uint8_t ResourceMan_DDF_DeleteRecord(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ResourceMan_DDF slot 16 acquires DualModeLock, checks there are no open handles on the entry, deletes the backing file via s3al_fn_6829, and removes the index entry via s3al_fn_5736.
@@ -20498,6 +22683,11 @@ inline constexpr uint32_t PackedFile_CreateModifiableIndex = 5761u;
 // RVAs: retail_167=0x000A6EB0, steam_167=0x000A6AE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedFileProvider_Shutdown = 5769u;
 
+// [function] PackedFile_AllocateSpace | bool PackedFile_AllocateSpace(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires g_PackedFileLock, verifies write flag 0x14 & 2, and calls HoleTable allocate s3al_fn_5910(size, 0) returning whether space was found.
+// RVAs: retail_167=0x000A7350, steam_167=0x000A6F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedFile_AllocateSpace = 5782u;
+
 // [function] PackedFile_DecodeResourceBuffer | uint PackedFile_DecodeResourceBuffer(void * this, undefined4 param_1, undefined4 param_2, int param_3, int param_4, undefined4 param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000A7730, steam_167=0x000A7360, ea_169=unmapped, origin_169=unmapped
@@ -20512,6 +22702,16 @@ inline constexpr uint32_t PackedFile_Seek = 5785u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000A7860, steam_167=0x000A7490, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedFile_ReadBytes = 5786u;
+
+// [function] PackedFile_GetSize | uint32_t PackedFile_GetSize(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires g_PackedFileLock and returns stream vslot +0x1c when memory-buffer flag this+0x264 is zero, otherwise returns buffer size at this+0x268.
+// RVAs: retail_167=0x000A78E0, steam_167=0x000A7510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedFile_GetSize = 5788u;
+
+// [function] DbpfIndex_FreeTreeNodes | void DbpfIndex_FreeTreeNodes(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Recursively frees 0x28-byte EASTL RB-tree nodes via allocator at this+0x18; called by PackedFileProvider_Destruct and PackedStream_Destruct.
+// RVAs: retail_167=0x000A7A70, steam_167=0x000A76A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DbpfIndex_FreeTreeNodes = 5793u;
 
 // [function] DBPF_PackedFile_Open | char DBPF_PackedFile_Open(uint32_t param_1,int param_2,char param_3)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: Shared s6/41 of vt_DatabaseProtectedPackage and vt_PackedFileProvider; validates access/creation flags (param_1 & 3, param_2 == 3 or 6) and updates active open mode flags under g_PackedFileLock.
@@ -20538,6 +22738,21 @@ inline constexpr uint32_t DbpfHeader_WriteVersion2 = 5799u;
 // RVAs: retail_167=0x000A8100, steam_167=0x000A7DE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedFile_ReadRawPayload = 5801u;
 
+// [function] PackedFile_WriteRawPayload | uint8_t PackedFile_WriteRawPayload(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires g_PackedFileLock, verifies flag this+0x1c & 2, seeks stream this+0x260 via vslot +0x28 to base+offset, and writes via vslot +0x38; sibling of PackedFile_ReadRawPayload.
+// RVAs: retail_167=0x000A8190, steam_167=0x000A7E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedFile_WriteRawPayload = 5802u;
+
+// [function] PackedFile_ReadRawByKey | uint8_t PackedFile_ReadRawByKey(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires g_PackedFileLock, looks up the record via this+0x2d0 vslot +0x28, clamps length to record size, calls PackedFile_EnsureOpen, and reads via PackedFile_ReadRawPayload.
+// RVAs: retail_167=0x000A8240, steam_167=0x000A7F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedFile_ReadRawByKey = 5803u;
+
+// [function] DBPF_PackedFile_TryCompressBuffer | uint32_t DBPF_PackedFile_TryCompressBuffer(uint32_t param_1,void *param_2,int *param_3,int *param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Guards input size within (0x31, 0x00f42401), invokes DBPF_PackedFile_Decompress2, and frees the output unless outSize/inSize is below threshold at this+0x2e4.
+// RVAs: retail_167=0x000A85E0, steam_167=0x000A82C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DBPF_PackedFile_TryCompressBuffer = 5806u;
+
 // [function] PackedFile_ReadAndDecodePayload | bool PackedFile_ReadAndDecodePayload(void * this, uint codecWord, uint payloadOffset, uint storedSize, uint memorySize, uint outputAddress)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000A86A0, steam_167=0x000A8380, ea_169=unmapped, origin_169=unmapped
@@ -20553,10 +22768,20 @@ inline constexpr uint32_t PackedFileProvider_Destruct = 5809u;
 // RVAs: retail_167=0x000A8800, steam_167=0x000A84E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_PackedFile_GetType = 5810u;
 
+// [function] PackedFileProvider_DeletingDtor | int PackedFileProvider_DeletingDtor(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls PackedFileProvider_Destruct and conditionally frees (this - 4) via EA_FreeObject when (param_1 & 1) != 0.
+// RVAs: retail_167=0x000A8810, steam_167=0x000A84F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedFileProvider_DeletingDtor = 5811u;
+
 // [function] PackedFile_RemoveIndexedRecord | undefined4 PackedFile_RemoveIndexedRecord(void * this, uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000A88C0, steam_167=0x000A85A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedFile_RemoveIndexedRecord = 5812u;
+
+// [function] DbpfIndex_InsertTreeNode | void DbpfIndex_InsertTreeNode(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Allocates a 0x28-byte RB-tree node via allocator at this+0x18, copies a 6-dword DBPF record to +0x10, links via s3al_fn_6982, and increments count at this+0x14.
+// RVAs: retail_167=0x000A8F60, steam_167=0x000A8C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DbpfIndex_InsertTreeNode = 5817u;
 
 // [function] PackedFileProvider_ScalarDeletingDtor | void PackedFileProvider_ScalarDeletingDtor(uint8_t param_1)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PackedFileProvider slot 0 matches sibling ScalarDeletingDtor, calling PackedFileProvider_Destruct and freeing if (param_1 & 1).
@@ -20593,6 +22818,11 @@ inline constexpr uint32_t PackedFile_LoadIndex = 5828u;
 // RVAs: retail_167=0x000A9E40, steam_167=0x000A9B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_PackedFile_WriteCompactLocked = 5829u;
 
+// [function] EASTL_PushHeap_PtrKey16 | void EASTL_PushHeap_PtrKey16(int param_1,int param_2,int param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL push_heap sift-up on a 4-byte pointer array comparing unsigned keys at *(ptr + 0x10).
+// RVAs: retail_167=0x000AA1F0, steam_167=0x000A9F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_PushHeap_PtrKey16 = 5839u;
+
 // [function] DBPF_IndexCompressed_GetTotalSize | int DBPF_IndexCompressed_GetTotalSize(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_DBPF_IndexCompressed slot 5 summing all inline 16-bit entry sizes (!= 0xffff at +0xc) and 32-bit overflow sizes in the vector at this+0x20.
 // RVAs: retail_167=0x000AA330, steam_167=0x000AA050, ea_169=unmapped, origin_169=unmapped
@@ -20618,6 +22848,16 @@ inline constexpr uint32_t DBPF_IndexCompressed_IsRangeFree = 5845u;
 // RVAs: retail_167=0x000AA560, steam_167=0x000AA280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexMap_FreeBuckets = 5847u;
 
+// [function] EASTL_AdjustHeap_Stride8 | void EASTL_AdjustHeap_Stride8(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL adjust_heap sift-down on an 8-byte pair array comparing *(uint*)(ptr + 8) and tail-calling s3al_fn_5840.
+// RVAs: retail_167=0x000AA620, steam_167=0x000AA340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_AdjustHeap_Stride8 = 5849u;
+
+// [function] EASTL_AdjustHeap_Stride16 | void EASTL_AdjustHeap_Stride16(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL adjust_heap sift-down on 0x10-byte elements comparing 64-bit unsigned keys at +0/+4.
+// RVAs: retail_167=0x000AA6A0, steam_167=0x000AA3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_AdjustHeap_Stride16 = 5850u;
+
 // [function] DBPF_IndexCompressed_FindEntry | uint32_t * DBPF_IndexCompressed_FindEntry(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_DBPF_IndexCompressed slot 10 looking up an entry via s3al_fn_5846 and unpacking offset, fileSize, memSize, and compression flag into this+0x54 (resolving 0xffff sizes from this+0x20).
 // RVAs: retail_167=0x000AA750, steam_167=0x000AA470, ea_169=unmapped, origin_169=unmapped
@@ -20627,6 +22867,16 @@ inline constexpr uint32_t DBPF_IndexCompressed_FindEntry = 5851u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Unlinks and frees a 0x28-byte hash node from DBPF_IndexMap and returns the next valid iterator; called by DBPF_IndexMap_RemoveEntry.
 // RVAs: retail_167=0x000AA850, steam_167=0x000AA570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexMap_EraseNode = 5854u;
+
+// [function] DBPF_IndexMap_Rehash | void DBPF_IndexMap_Rehash(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable rehash called by DbpfIndex_InsertFirstRecord; allocates (n + 1) * 4 buckets with 0xffffffff sentinel and rehashes nodes using (node[3] ^ node[0]) % newCount via next link node[8].
+// RVAs: retail_167=0x000AA9D0, steam_167=0x000AA730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DBPF_IndexMap_Rehash = 5858u;
+
+// [function] EASTL_MakeHeap_Stride16 | void EASTL_MakeHeap_Stride16(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL make_heap over 0x10-byte elements invoking sift-down s3al_fn_5850.
+// RVAs: retail_167=0x000AAC90, steam_167=0x000AA9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_MakeHeap_Stride16 = 5864u;
 
 // [function] DBPF_IndexMap_GetMaxEndOffset | void DBPF_IndexMap_GetMaxEndOffset(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_DBPF_IndexMap slot 6 traversing all hash map buckets to compute the maximum offset + size from node+0x10 and node+0x14.
@@ -20673,6 +22923,11 @@ inline constexpr uint32_t DBPF_IndexCompressed_GetCount = 5873u;
 // RVAs: retail_167=0x000AB280, steam_167=0x000AAFF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexCompressed_Destruct = 5874u;
 
+// [function] ResourceMan_PackedFile_HoleTable_Reset | void ResourceMan_PackedFile_HoleTable_Reset(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees RB-tree nodes at this+0x14 via s3al_fn_15084, resets sentinel at this+0x0c and count at this+0x1c; called from DBPF_PackedFile_Commit.
+// RVAs: retail_167=0x000AB300, steam_167=0x000AB070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_PackedFile_HoleTable_Reset = 5876u;
+
 // [function] DBPF_IndexCompressed_ScalarDeletingDestruct | void DBPF_IndexCompressed_ScalarDeletingDestruct(uint8_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Scalar deleting destructor on vt_DBPF_IndexCompressed slot 0 that calls destructor s3al_fn_5874 and frees this via s3al_fn_7099 when (param_1 & 1) != 0.
 // RVAs: retail_167=0x000AB830, steam_167=0x000AB5A0, ea_169=unmapped, origin_169=unmapped
@@ -20683,10 +22938,25 @@ inline constexpr uint32_t DBPF_IndexCompressed_ScalarDeletingDestruct = 5887u;
 // RVAs: retail_167=0x000AB850, steam_167=0x000AB5C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_PackedFile_HoleTable_Construct = 5888u;
 
+// [function] EASTL_Vector_Elem8_Reserve | void EASTL_Vector_Elem8_Reserve(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL vector reserve for 8-byte elements reallocating via s3al_fn_5878 and freeing old buffer via allocator at this+0x0c.
+// RVAs: retail_167=0x000AB890, steam_167=0x000AB600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem8_Reserve = 5889u;
+
 // [function] DbpfIndex_InsertFirstRecord | int * DbpfIndex_InsertFirstRecord(void * this, int * param_1, uint * param_2, uint ignoredStackWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000AB900, steam_167=0x000AB670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DbpfIndex_InsertFirstRecord = 5890u;
+
+// [function] EASTL_Vector_Elem8_Insert | void EASTL_Vector_Elem8_Insert(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL vector single-element insert for 8-byte elements handling self-aliasing adjustment and 2x capacity growth.
+// RVAs: retail_167=0x000ABAC0, steam_167=0x000AB770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem8_Insert = 5891u;
+
+// [function] EASTL_IntrosortLoop_Stride8 | void EASTL_IntrosortLoop_Stride8(int *param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL introsort_loop over 8-byte pairs using median-of-3 on *(uint*)(ptr + 8) and insertion threshold 0xe1 (28 elements).
+// RVAs: retail_167=0x000ABBE0, steam_167=0x000ABA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_IntrosortLoop_Stride8 = 5894u;
 
 // [function] PackedFile_IndexCompressed_AllocEntry | uint32_t * PackedFile_IndexCompressed_AllocEntry(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates 0x24-byte IndexCompressed entry
@@ -20718,10 +22988,40 @@ inline constexpr uint32_t DbpfIndex_FindExactRecord = 5901u;
 // RVAs: retail_167=0x000AC060, steam_167=0x000ABE90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexMap_RemoveEntry = 5902u;
 
+// [function] EASTL_Sort_Stride4 | void EASTL_Sort_Stride4(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL sort over 4-byte elements invoking introsort s3al_fn_5893 and 0x1c-element insertion sort s3al_fn_5832/5833.
+// RVAs: retail_167=0x000AC100, steam_167=0x000ABF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Sort_Stride4 = 5904u;
+
+// [function] EASTL_Sort_Stride8 | void EASTL_Sort_Stride8(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL sort over 8-byte elements invoking introsort s3al_fn_5894 and 0x1c-element insertion sort s3al_fn_5834/5835.
+// RVAs: retail_167=0x000AC180, steam_167=0x000ABFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Sort_Stride8 = 5905u;
+
+// [function] DBPF_IndexCompressed_FindOrInsert | void DBPF_IndexCompressed_FindOrInsert(uint32_t *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable find-or-insert for DBPF_IndexCompressed hashing (*k + k[1]) % buckets, calling HashGrowth_SelectPrimeCapacity, PackedFile_IndexCompressed_AllocEntry, and rehash s3al_fn_5856.
+// RVAs: retail_167=0x000AC200, steam_167=0x000AC030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DBPF_IndexCompressed_FindOrInsert = 5906u;
+
 // [function] DbpfIndex_ReadBuffer | undefined4 DbpfIndex_ReadBuffer(void * this, uint * param_1, uint param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000AC510, steam_167=0x000AC340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DbpfIndex_ReadBuffer = 5909u;
+
+// [function] ResourceMan_PackedFile_HoleTable_Allocate | int ResourceMan_PackedFile_HoleTable_Allocate(uint32_t param_1,char param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Best-fit scan over the HoleTable RB-tree of (offset +0x10, size +0x14) entries bounded by this+4 or 0x7fffffff, stopping immediately on exact match.
+// RVAs: retail_167=0x000AC6B0, steam_167=0x000AC4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_PackedFile_HoleTable_Allocate = 5910u;
+
+// [function] ResourceMan_PackedFile_HoleTable_Free | void ResourceMan_PackedFile_HoleTable_Free(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Inserts a (offset, size) free hole into the HoleTable RB-tree at this+0x0c and coalesces with the preceding hole when prevOffset + prevSize == offset.
+// RVAs: retail_167=0x000AC7E0, steam_167=0x000AC610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_PackedFile_HoleTable_Free = 5911u;
+
+// [function] ResourceMan_PackedFile_HoleTable_MergeAndClear | void ResourceMan_PackedFile_HoleTable_MergeAndClear(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Iterates a source HoleTable RB-tree at param_1+0x0c merging all (offset, size) nodes via s3al_fn_5911, then frees and resets the source tree.
+// RVAs: retail_167=0x000AC900, steam_167=0x000AC730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_PackedFile_HoleTable_MergeAndClear = 5912u;
 
 // [function] DbpfIndex_FindOrInsertRecord | int DbpfIndex_FindOrInsertRecord(void * this, uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20747,6 +23047,16 @@ inline constexpr uint32_t DBPF_IndexMap_ValidateEntries = 5921u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_DBPF_IndexCompressed slot 9 verifying every non-empty entry lies inside [param_2, param_3) and passes s3al_fn_5920(offset, size).
 // RVAs: retail_167=0x000AD0E0, steam_167=0x000ACF10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexCompressed_ValidateEntries = 5922u;
+
+// [function] EASTL_String8_ConstructFill | void EASTL_String8_ConstructFill(uint32_t param_1,uint32_t param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL basic_string<char> fill constructor allocating n+1 bytes, memset-filling n bytes, and writing the null terminator.
+// RVAs: retail_167=0x000AE9A0, steam_167=0x000AE7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String8_ConstructFill = 5966u;
+
+// [function] EASTL_String8_Find | int EASTL_String8_Find(int *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL basic_string<char>::find delegating subsequence search to s3al_fn_5963 and returning offset or -1.
+// RVAs: retail_167=0x000AEA00, steam_167=0x000AE820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String8_Find = 5967u;
 
 // [function] DBPFUtil_RunBuffer | int DBPFUtil_RunBuffer(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'ResourceSystem/ResourceMan/DBPFUtil/RunBuffer'
@@ -20778,10 +23088,40 @@ inline constexpr uint32_t Resource_SetKey = 5977u;
 // RVAs: retail_167=0x000AF290, steam_167=0x000AF130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceKey_Swap = 5979u;
 
+// [function] ResourceKeyRangeFilter_Construct | void ResourceKeyRangeFilter_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes inclusive ResourceKey range filter bounds covering type [0, -1], group [0, -1], and 64-bit instance [0, UINT64_MAX] used by ResourceKeyRangeFilter_IsMatch.
+// RVAs: retail_167=0x000AF2D0, steam_167=0x000AF170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKeyRangeFilter_Construct = 5980u;
+
+// [function] ResourceKeyRangeFilter_IsMatch | uint32_t ResourceKeyRangeFilter_IsMatch(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks a ResourceKey's 64-bit instance (+0..+7), type (+8), and group (+0xc) against the inclusive min/max bounds initialized by ResourceKeyRangeFilter_Construct.
+// RVAs: retail_167=0x000AF300, steam_167=0x000AF1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKeyRangeFilter_IsMatch = 5981u;
+
 // [function] ResourceKey_ParseUtf16Text | bool __cdecl ResourceKey_ParseUtf16Text(ushort * text, void * outKey)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000AF360, steam_167=0x000AF200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceKey_ParseUtf16Text = 5982u;
+
+// [function] ResourceKey_InsertionSort | void ResourceKey_InsertionSort(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Guarded insertion sort over 16-byte ResourceKey array (adjacent to ResourceKey_ParseUtf16Text) comparing dwords in order [0], [1], [3], [2].
+// RVAs: retail_167=0x000AF690, steam_167=0x000AF530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_InsertionSort = 5984u;
+
+// [function] ResourceKey_UnguardedInsertionSort | void ResourceKey_UnguardedInsertionSort(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Unguarded insertion sort over 16-byte ResourceKey array (adjacent to ResourceKey_ParseUtf16Text) comparing dwords in order [0], [1], [3], [2].
+// RVAs: retail_167=0x000AF740, steam_167=0x000AF5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_UnguardedInsertionSort = 5985u;
+
+// [function] ResourceKey_AdjacentFind | int * ResourceKey_AdjacentFind(int *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL adjacent_find over 16-byte ResourceKey range returning the first element equal on all four dwords to the following element, or param_2.
+// RVAs: retail_167=0x000AF7D0, steam_167=0x000AF670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_AdjacentFind = 5986u;
+
+// [function] ResourceKey_PartialSort | void ResourceKey_PartialSort(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL partial_sort over 16-byte ResourceKey array calling make_heap (s3al_fn_5992), adjust_heap (s3al_fn_5990) when less under [0], [1], [3], [2], and sort_heap (s3al_fn_5993).
+// RVAs: retail_167=0x000AFC90, steam_167=0x000AFB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_PartialSort = 5994u;
 
 // [function] ResourceSystem_ReplaceGlobalInterface | undefined4 __cdecl ResourceSystem_ReplaceGlobalInterface(undefined4 replacementInterface)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20797,6 +23137,11 @@ inline constexpr uint32_t ResourceMan_Init = 6000u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000AFEF0, steam_167=0x000AFDA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceManager_FindProviderForExactKey = 6002u;
+
+// [function] DualModeLock_LockOrUnlock | uint32_t DualModeLock_LockOrUnlock(char param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Releases via DualModeLock_Release when param_1 == 0, or acquires via WaitForSingleObject(+0x48, INFINITE) / EnterCriticalSection based on flag +0x6c and increments lock count +0x68.
+// RVAs: retail_167=0x000AFF10, steam_167=0x000AFDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DualModeLock_LockOrUnlock = 6003u;
 
 // [function] ResourceManager_FindProviderForExactKeyWithTag | void * __thiscall ResourceManager_FindProviderForExactKeyWithTag(void * resourceKey, void * outProviderTag)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20833,6 +23178,11 @@ inline constexpr uint32_t ResourceMan_UInt32StringMap_FindOrInsert = 6064u;
 // RVAs: retail_167=0x000B2050, steam_167=0x000B1E80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_ResourceKeyStringMap_FindOrInsert = 6065u;
 
+// [function] ResourceManager_FactoryMap_FindOrInsert | void ResourceManager_FactoryMap_FindOrInsert(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable find-or-insert keyed by uint32 modulo bucket count calling HashGrowth_SelectPrimeCapacity and allocating 0x20-byte nodes; called from ResourceManager_RegisterOrRemoveFactory.
+// RVAs: retail_167=0x000B24F0, steam_167=0x000B2320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceManager_FactoryMap_FindOrInsert = 6069u;
+
 // [function] ResourceMan_SetResourceKeyString | uint32_t ResourceMan_SetResourceKeyString(void)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_ResourceMan[s34]/vt_ResourceSystemService_Adj8[s34] acquires g_ResourceLock and inserts or updates an entry via ResourceMan_ResourceKeyStringMap_FindOrInsert using allocator tag 'ResourceSystem/ResourceMan/String'.
 // RVAs: retail_167=0x000B25D0, steam_167=0x000B2400, ea_169=unmapped, origin_169=unmapped
@@ -20867,6 +23217,16 @@ inline constexpr uint32_t ResourceMan_Construct = 6081u;
 // [verified: disassembly] Scalar deleting destructor in vt_ResourceMan
 // RVAs: retail_167=0x000B3770, steam_167=0x000B35A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_DeletingDtor = 6082u;
+
+// [function] UTFXML_XmlReader_IsEmptyElement | uint32_t UTFXML_XmlReader_IsEmptyElement(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches EA UTFXml XmlReader::IsEmptyElement: returns 1 when node type at +0x64 equals 2 (Element) and empty flag at +0x68 is nonzero.
+// RVAs: retail_167=0x000B40A0, steam_167=0x000B3EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_IsEmptyElement = 6094u;
+
+// [function] UTFXML_XmlReader_Parse | uint32_t UTFXML_XmlReader_Parse(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA UTFXml XmlReader::Parse: invokes content handler StartDocument (+0xc4 vtable+4), loops UTFXML_XmlReader_Read, dispatches StartElement with attribute pair count and EndElement for empty elements.
+// RVAs: retail_167=0x000B40D0, steam_167=0x000B3EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_Parse = 6095u;
 
 // [function] UTFXML_DomNode_GetValue | void * UTFXML_DomNode_GetValue(void)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: Shared by 18 UTFXML_DomNode-derived vtables; switches on node type at this+4 (cases 4, 5, 6, 7, 0xb, 0xc) returning this+8 or empty string &DAT_0114c198.
@@ -21018,6 +23378,11 @@ inline constexpr uint32_t UTFXML_DomProcessingInstruction_CopyOrInit = 6141u;
 // RVAs: retail_167=0x000B50A0, steam_167=0x000B4E60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomProcessingInstruction_Clone = 6142u;
 
+// [function] UTFXML_DomAttributeList_CopyRange | void UTFXML_DomAttributeList_CopyRange(int param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near UTFXML_DomPrologue_CopyConstruct; iterates linked list range allocating 0x38-byte nodes, copy-constructing via UTFXML_DomAttribute_CopyConstruct, and linking into list.
+// RVAs: retail_167=0x000B50D0, steam_167=0x000B4E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomAttributeList_CopyRange = 6143u;
+
 // [function] UTFXML_DomDocument_Clone | uint32_t * UTFXML_DomDocument_Clone(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_UTFXML_DomDocument slot 1 allocates 0x38 bytes tagged 'Services/UTFXML/DomDocument', copy-constructs via UTFXML_DomNode_CopyConstruct, and sets the DomDocument vtable.
 // RVAs: retail_167=0x000B5130, steam_167=0x000B4EF0, ea_169=unmapped, origin_169=unmapped
@@ -21053,10 +23418,35 @@ inline constexpr uint32_t UTFXML_DomDeclaration_Clone = 6149u;
 // RVAs: retail_167=0x000B52B0, steam_167=0x000B5070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlDomReader_Build = 6150u;
 
+// [function] UTFXML_DomElement_CopyConstruct | void UTFXML_DomElement_CopyConstruct(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called exclusively by UTFXML_DomElement_Clone; calls UTFXML_DomNode_CopyConstruct, sets vt_UTFXML_DomNode, and copies the embedded list at +0x38.
+// RVAs: retail_167=0x000B5620, steam_167=0x000B53E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomElement_CopyConstruct = 6151u;
+
 // [function] UTFXML_DomElement_Clone | uint32_t UTFXML_DomElement_Clone(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_UTFXML_DomNode slot 1 override allocates 0x4c bytes tagged 'Services/UTFXML/DomElement' and copy-constructs a DomElement via s3al_fn_6151.
 // RVAs: retail_167=0x000B5680, steam_167=0x000B5440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomElement_Clone = 6152u;
+
+// [function] UTFXML_ConvertEncoding | uint32_t UTFXML_ConvertEncoding(uint16_t *param_1,uint32_t param_2,int param_3,uint16_t *param_4,uint32_t *param_5,int param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA UTFXml ConvertEncoding: handles encoding ids 2 (UTF-16, len*2) and 3/4 (ASCII < 0x80 fast path) with j_memcpy when source and dest encodings match.
+// RVAs: retail_167=0x000B56B0, steam_167=0x000B5470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_ConvertEncoding = 6153u;
+
+// [function] UTFXML_WriteEncoded | uint32_t UTFXML_WriteEncoded(int *param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA UTFXml WriteEncoded: converts input in 256-byte stack chunks via 0x000B56B0 and writes each chunk through the stream vtable+0x38 slot.
+// RVAs: retail_167=0x000B5AE0, steam_167=0x000B58A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_WriteEncoded = 6154u;
+
+// [function] UTFXML_XmlTokenBuffer_AppendBytes | void UTFXML_XmlTokenBuffer_AppendBytes(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA UTFXml XmlTokenBuffer::AppendBytes: calls UTFXML_XmlTokenBuffer_ExpandBuffer when capacity is insufficient, copies bytes to in_ECX+0x10 via j_memcpy, and advances the cursor.
+// RVAs: retail_167=0x000B5B70, steam_167=0x000B5930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlTokenBuffer_AppendBytes = 6155u;
+
+// [function] UTFXML_XmlReader_AppendTokenBytes | void UTFXML_XmlReader_AppendTokenBytes(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Appends bytes to XmlReader's embedded XmlTokenBuffer at +0x7c (end +0x84, cursor +0x8c), calling UTFXML_XmlTokenBuffer_ExpandBuffer when needed.
+// RVAs: retail_167=0x000B5BE0, steam_167=0x000B59A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_AppendTokenBytes = 6157u;
 
 // [function] UTFXML_XmlTokenBuffer_FinishToken | uint32_t UTFXML_XmlTokenBuffer_FinishToken(int *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Null-terminates the active token (calling UTFXML_XmlTokenBuffer_ExpandBuffer if needed), writes optional length to *param_1, advances the base pointer, and returns the token start.
@@ -21073,10 +23463,55 @@ inline constexpr uint32_t UTFXML_XmlReader_StrDup = 6159u;
 // RVAs: retail_167=0x000B5CF0, steam_167=0x000B5AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlReader_ReadCharUTF8 = 6161u;
 
+// [function] UTFXML_InputStream_ReadChar | int UTFXML_InputStream_ReadChar(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads a character through the callback at +0x08, normalizes CR/CRLF/LF to 10, and updates line/column counters at +0x2c..+0x38 and last char at +0x28.
+// RVAs: retail_167=0x000B6050, steam_167=0x000B5E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_InputStream_ReadChar = 6164u;
+
 // [function] UTFXML_DetectEncoding | uint32_t UTFXML_DetectEncoding(uint32_t *param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Checks for UTF-8 BOM (advancing input pointer by 3) and XML declaration prefix '<?xm'; called by UTFXML_XmlReader_PushInputStream and UTFXML_XmlReader_PushInputBuffer.
 // RVAs: retail_167=0x000B60D0, steam_167=0x000B5E90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DetectEncoding = 6165u;
+
+// [function] UTFXML_XmlReader_PopInputStream | void UTFXML_XmlReader_PopInputStream(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Pops the top input stream node from stack at +0x14, frees its buffer if flag +0x1c is set, releases stream via vtable+8, frees node via allocator *in_ECX, and decrements depth at +0x10.
+// RVAs: retail_167=0x000B63D0, steam_167=0x000B6190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_PopInputStream = 6166u;
+
+// [function] UTFXML_XmlReader_ReadChar | void UTFXML_XmlReader_ReadChar(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads next decoded character into +0x5c via s3al_fn_6164, maps negative error codes (-4/-3/-2) to 0x2a7c0005/6/2, and pops the input stream via 0x004b63d0 on EOF (-1).
+// RVAs: retail_167=0x000B6420, steam_167=0x000B61E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_ReadChar = 6167u;
+
+// [function] UTFXML_XmlReader_SkipChar | uint32_t UTFXML_XmlReader_SkipChar(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): If current character at +0x5c equals param_1, advances via s3al_fn_6167 (ReadChar) and returns 1; otherwise returns 0.
+// RVAs: retail_167=0x000B64E0, steam_167=0x000B62A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_SkipChar = 6168u;
+
+// [function] UTFXML_XmlReader_SkipWS | uint8_t UTFXML_XmlReader_SkipWS(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Advances via s3al_fn_6167 (ReadChar) while current character at +0x5c is ASCII whitespace (0x20, 0x0d, 0x0a, 0x09), returning 1 if any was skipped.
+// RVAs: retail_167=0x000B6500, steam_167=0x000B62C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_SkipWS = 6169u;
+
+// [function] UTFXML_XmlReader_ParseEntityRef | uint32_t UTFXML_XmlReader_ParseEntityRef(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses an XML entity reference checking NameStartChar bitmap (0x114cb70, error 0x2a7c0008), appending NameChar bitmap (0x114cf70) chars via s3al_fn_6203, and checking for terminating ';' (0x3b).
+// RVAs: retail_167=0x000B6860, steam_167=0x000B6620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_ParseEntityRef = 6173u;
+
+// [function] UTFXML_XmlReader_ParseComment | uint32_t UTFXML_XmlReader_ParseComment(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches EA UTFXml XmlReader::ParseComment: parses -- through --> into UTFXML_XmlTokenBuffer_FinishToken, sets node type +0x64 to 4 (Comment), and sets error 0x2a7c000a on EOF.
+// RVAs: retail_167=0x000B6930, steam_167=0x000B66F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_ParseComment = 6174u;
+
+// [function] UTFXML_XmlReader_LookupNamespace | int UTFXML_XmlReader_LookupNamespace(uint8_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Searches for ':' (0x3a) in a qualified XML name, returning default namespace +0x24 if absent or matching the prefix against the namespace list at +0x20.
+// RVAs: retail_167=0x000B6A20, steam_167=0x000B67E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_LookupNamespace = 6175u;
+
+// [function] UTFXML_XmlReader_ExpandNamespacePrefix | char * UTFXML_XmlReader_ExpandNamespacePrefix(int param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Strips any existing ':' prefix from an XML name and prepends the namespace URI at ns+0x08 followed by ':' into the token buffer via UTFXML_XmlTokenBuffer_ExpandBuffer.
+// RVAs: retail_167=0x000B6B30, steam_167=0x000B68F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_ExpandNamespacePrefix = 6176u;
 
 // [function] UTFXML_XmlReader_PushInputStream | void UTFXML_XmlReader_PushInputStream(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Pushes an input stream and 0x2000-byte default buffer onto the XML reader stack with tags 'Services/UTFXML/XmlReader/InputStream' and error codes 0x2a7c0007/0x2a7c0003.
@@ -21088,6 +23523,16 @@ inline constexpr uint32_t UTFXML_XmlReader_PushInputStream = 6177u;
 // RVAs: retail_167=0x000B6D40, steam_167=0x000B6B00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlReader_PushInputBuffer = 6178u;
 
+// [function] UTFXML_XmlReader_ResolveNamespaces | void UTFXML_XmlReader_ResolveNamespaces(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by UTFXML_XmlReader_ParseElement; resolves and expands namespace prefixes for the element name at +0x6c and each attribute name in the pair vector at +0x94..+0x98.
+// RVAs: retail_167=0x000B6EB0, steam_167=0x000B6C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_ResolveNamespaces = 6179u;
+
+// [function] UTFXML_XmlReader_Destruct | void UTFXML_XmlReader_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Destroys XmlReader internal containers (calls s3al_fn_6183, frees vector at +0x94, calls s3al_fn_6195, clears and frees entity hashtable bucket array at +0x30 when count +0x34 > 1).
+// RVAs: retail_167=0x000B74D0, steam_167=0x000B7200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_Destruct = 6185u;
+
 // [function] UTFXML_XmlReader_InitDefaultEntities | void UTFXML_XmlReader_InitDefaultEntities(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Called by UTFXML_XmlReader_Construct to populate the default XML entity table including 'apos' and 'quot'.
 // RVAs: retail_167=0x000B7780, steam_167=0x000B7370, ea_169=unmapped, origin_169=unmapped
@@ -21097,6 +23542,11 @@ inline constexpr uint32_t UTFXML_XmlReader_InitDefaultEntities = 6188u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Called by UTFXML_XmlReader_Read to parse '<!...>' declarations matching 'DOCTYPE', 'ENTITY', 'ELEMENT', 'ATTLIST', 'NOTATION', and 'SYSTEM'.
 // RVAs: retail_167=0x000B7820, steam_167=0x000B7410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlReader_ParseDeclaration = 6189u;
+
+// [function] UTFXML_XmlReader_ParseProcessingInstruction | uint32_t UTFXML_XmlReader_ParseProcessingInstruction(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by UTFXML_XmlReader_Read; compares PI target name against "xml" at top level and sets UTFXml error codes 0x2a7c000f/0x2a7c0008 on missing name.
+// RVAs: retail_167=0x000B7C90, steam_167=0x000B7880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_ParseProcessingInstruction = 6190u;
 
 // [function] UTFXML_XmlReader_ParseElement | uint8_t UTFXML_XmlReader_ParseElement(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Near UTFXML_XmlReader_Construct with 'xmlns' string; handles closing '/' flag, element name parsing via s3al_fn_6171, whitespace skip, and '>' closing check.
@@ -21113,15 +23563,80 @@ inline constexpr uint32_t UTFXML_XmlReader_Read = 6192u;
 // RVAs: retail_167=0x000B8890, steam_167=0x000B8480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlReader_Construct = 6193u;
 
+// [function] UTFXML_XmlTokenBuffer_Clear | void UTFXML_XmlTokenBuffer_Clear(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EA UTFXml XmlTokenBuffer::Clear: frees chained buffer blocks via CoreAllocator vtable+0xc until one block remains and resets token start/end cursors (+0xc/+0x10).
+// RVAs: retail_167=0x000B89E0, steam_167=0x000B85D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlTokenBuffer_Clear = 6196u;
+
 // [function] UTFXML_XmlTokenBuffer_ExpandBuffer | void UTFXML_XmlTokenBuffer_ExpandBuffer(int param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Grows the linked UTFXML token buffer (doubling from 0x2000 bytes) using tag 'Services/UTFXML/XmlTokenBuffer' and copies existing token bytes.
 // RVAs: retail_167=0x000B8A30, steam_167=0x000B8620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlTokenBuffer_ExpandBuffer = 6197u;
 
+// [function] UTFXml_XmlWriter_Dtor | void UTFXml_XmlWriter_Dtor(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): XmlWriter destructor: sets vtable 0x00fb4464, releases IStream at +0x20 via vslot +0x08, and resets byte +0x08 to 1.
+// RVAs: retail_167=0x000B8E90, steam_167=0x000B8A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_Dtor = 6207u;
+
+// [function] UTFXml_XmlWriter_WriteNewline | uint32_t UTFXml_XmlWriter_WriteNewline(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): XmlWriter newline helper: writes 2-byte CRLF (0x00fb4468) when +0x1c is 1 or 1-byte LF (0x00f99a14) via s3al_fn_6154.
+// RVAs: retail_167=0x000B8EC0, steam_167=0x000B8AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_WriteNewline = 6208u;
+
+// [function] UTFXml_XmlWriter_WriteSpaces | uint32_t UTFXml_XmlWriter_WriteSpaces(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): XmlWriter indentation helper: copies a 32-space buffer onto the stack and writes chunks up to 0x20 bytes to stream +0x20.
+// RVAs: retail_167=0x000B8F10, steam_167=0x000B8B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_WriteSpaces = 6209u;
+
+// [function] UTFXml_XmlWriter_WriteIndent | uint32_t UTFXml_XmlWriter_WriteIndent(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): XmlWriter pretty-print indent: when +0x08 is set, calls WriteNewline if column +0x10 is nonzero then WriteSpaces(indentSpaces * indentLevel).
+// RVAs: retail_167=0x000B8FA0, steam_167=0x000B8B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_WriteIndent = 6210u;
+
 // [function] UTFXml_XmlWriter_WriteEscaped | uint32_t UTFXml_XmlWriter_WriteEscaped(char *param_1,uint32_t param_2)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Escapes XML special characters ('"', '&', '\'', '<', '>') into '&quot;', '&amp;', '&apos;', '&lt;', '&gt;' while flushing unescaped spans to the writer stream at this+0x20.
 // RVAs: retail_167=0x000B8FE0, steam_167=0x000B8BD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXml_XmlWriter_WriteEscaped = 6211u;
+
+// [function] UTFXml_XmlWriter_CloseCurrentNode | uint32_t UTFXml_XmlWriter_CloseCurrentNode(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Switches on XmlWriter state (1='>', 2='?>', 3=']]>') to close the currently open element tag, processing instruction, or CDATA section.
+// RVAs: retail_167=0x000B9210, steam_167=0x000B8E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_CloseCurrentNode = 6212u;
+
+// [function] UTFXml_XmlWriter_EndElement | uint32_t UTFXml_XmlWriter_EndElement(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Decrements XmlWriter indentation depth and closes the current element with '/>' (state 1) or closing '</' prefix (state 0/3).
+// RVAs: retail_167=0x000B9290, steam_167=0x000B8E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_EndElement = 6213u;
+
+// [function] UTFXml_XmlWriter_BeginProcessingInstruction | uint32_t UTFXml_XmlWriter_BeginProcessingInstruction(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by XmlWriter_WriteXmlHeader; closes any prior open node, emits optional newline/indentation, then writes '<?' followed by the target name.
+// RVAs: retail_167=0x000B9380, steam_167=0x000B8F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_BeginProcessingInstruction = 6214u;
+
+// [function] UTFXml_XmlWriter_EndProcessingInstruction | uint32_t UTFXml_XmlWriter_EndProcessingInstruction(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears XmlWriter state to 0 and writes '?>' when currently inside a processing instruction (state 2).
+// RVAs: retail_167=0x000B9440, steam_167=0x000B9030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_EndProcessingInstruction = 6215u;
+
+// [function] UTFXml_XmlWriter_DeletingDtor | void UTFXml_XmlWriter_DeletingDtor(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): XmlWriter scalar deleting destructor matching 0x000B8E90 and calling Memory_FreeIfNonNull when (param_1 & 1) is set.
+// RVAs: retail_167=0x000B94D0, steam_167=0x000B90C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_DeletingDtor = 6217u;
+
+// [function] UTFXml_XmlWriter_BeginElement | uint32_t UTFXml_XmlWriter_BeginElement(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): XmlWriter BeginElement: closes prior start tag, indents, writes '<' (0x00f99a38) and element name, increments indent level +0x14, and updates state flags.
+// RVAs: retail_167=0x000B9510, steam_167=0x000B9100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_BeginElement = 6218u;
+
+// [function] UTFXml_XmlWriter_WriteAttribute | uint32_t UTFXml_XmlWriter_WriteAttribute(char *param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by XmlWriter_WriteXmlHeader; checks tag/PI state (1 or 2) and writes leading space, attribute name string, and '="'.
+// RVAs: retail_167=0x000B95A0, steam_167=0x000B9190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_WriteAttribute = 6219u;
+
+// [function] UTFXml_XmlWriter_WriteAttributeFormatted | uint32_t UTFXml_XmlWriter_WriteAttributeFormatted(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): In UTFXml XmlWriter adjacent to XmlWriter_WriteXmlHeader; formats value via _vsnprintf into a 256-byte buffer and writes ' ', attribute name, and '="'.
+// RVAs: retail_167=0x000B9690, steam_167=0x000B9280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_WriteAttributeFormatted = 6220u;
 
 // [function] XmlWriter_WriteXmlHeader | uint8_t XmlWriter_WriteXmlHeader(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Writes XML declaration attributes ('version', 'encoding' with 'UTF-16', 'ISO-8859-1', 'US-ASCII', 'UTF-8') in EA UTFXml writer.
@@ -21163,15 +23678,75 @@ inline constexpr uint32_t XmlParser_SetDoctypeDeclHandler = 6228u;
 // RVAs: retail_167=0x000B98F0, steam_167=0x000B94E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlParser_SetNamespaceDeclHandler = 6229u;
 
+// [function] XmlParser_GetBuffer | uint32_t XmlParser_GetBuffer(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat XML_GetBuffer: returns 0 with error 0x24 (finished) or 0x21 (suspended) and grows or shifts the parse buffer via the allocator callback at +0xc.
+// RVAs: retail_167=0x000B9910, steam_167=0x000B9500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlParser_GetBuffer = 6230u;
+
 // [function] XmlParser_GetErrorCode | uint32_t XmlParser_GetErrorCode(int param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Upstream Expat XML_GetErrorCode returning parser->m_errorCode at offset +0x11c; called by XmlCursor_PumpParser.
 // RVAs: retail_167=0x000B9A60, steam_167=0x000B9650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlParser_GetErrorCode = 6231u;
 
+// [function] XmlParser_GetCurrentByteIndex | int XmlParser_GetCurrentByteIndex(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XML_GetCurrentByteIndex: returns -1 when eventPtr (+0x120) is NULL, otherwise (parseEndByteIndex - parseEndPtr) + eventPtr (+0x24, +0x28, +0x120).
+// RVAs: retail_167=0x000B9A70, steam_167=0x000B9660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlParser_GetCurrentByteIndex = 6232u;
+
+// [function] XmlParser_GetCurrentByteCount | int XmlParser_GetCurrentByteCount(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat XML_GetCurrentByteCount: returns eventEndPtr (+0x124) minus eventPtr (+0x120), or 0 if either pointer is null.
+// RVAs: retail_167=0x000B9A90, steam_167=0x000B9680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlParser_GetCurrentByteCount = 6233u;
+
+// [function] Expat_XML_GetCurrentLineNumber | int Expat_XML_GetCurrentLineNumber(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XML_GetCurrentLineNumber: updates position via encoding vslot +0x34 and returns m_position.lineNumber (+0x198) + 1.
+// RVAs: retail_167=0x000B9AB0, steam_167=0x000B96A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XML_GetCurrentLineNumber = 6234u;
+
+// [function] Expat_XML_GetCurrentColumnNumber | uint32_t Expat_XML_GetCurrentColumnNumber(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XML_GetCurrentColumnNumber: updates position via encoding vslot +0x34 and returns m_position.columnNumber (+0x19c).
+// RVAs: retail_167=0x000B9B00, steam_167=0x000B96F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XML_GetCurrentColumnNumber = 6235u;
+
+// [function] Expat_doIgnoreSection | uint8_t Expat_doIgnoreSection(int param_1,int *param_2,uint32_t param_3,int *param_4,char param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat doIgnoreSection in xmlparse.c: invokes encoding ignoreSectionTok (+0x0c) and handles XML_TOK_IGNORE_SECT (0x2a) and partial/invalid tokens.
+// RVAs: retail_167=0x000BADF0, steam_167=0x000BA9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_doIgnoreSection = 6255u;
+
+// [function] Expat_initializeEncoding | uint32_t Expat_initializeEncoding(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat initializeEncoding in xmlparse.c: converts UTF-16 encoding name (+0xe8) to ASCII, calls XmlInitEncoding/NS, or falls back to s3al_fn_6239.
+// RVAs: retail_167=0x000BAF50, steam_167=0x000BAB40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_initializeEncoding = 6256u;
+
 // [function] XmlParser_DtdCreate | uint32_t * XmlParser_DtdCreate(void)
 // Wave 91: parallel sandwiched (100% named callers & callees): Upstream Expat dtdCreate allocating 0xbc bytes and initializing DTD hash tables and string pools with the XML_Memory_Handling_Suite.
 // RVAs: retail_167=0x000BB3F0, steam_167=0x000BAFE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlParser_DtdCreate = 6259u;
+
+// [function] Expat_dtdDestroy | void Expat_dtdDestroy(char param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat dtdDestroy in xmlparse.c: walks DTD hash table freeing entries via ms->free_fcn (param_2+8) and frees both string pools.
+// RVAs: retail_167=0x000BB4E0, steam_167=0x000BB0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_dtdDestroy = 6260u;
+
+// [function] Expat_poolAppend | uint32_t Expat_poolAppend(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat poolAppend in xmlparse.c: grows pool via s3al_fn_6249 and loops calling encoding XmlConvert (+0x40) until ptr reaches end.
+// RVAs: retail_167=0x000BB6D0, steam_167=0x000BB2C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_poolAppend = 6261u;
+
+// [function] Expat_poolCopyString | uint32_t Expat_poolCopyString(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat poolCopyString in xmlparse.c: copies UTF-16 string including NUL terminator, advances pool start to ptr, and returns old start.
+// RVAs: retail_167=0x000BB730, steam_167=0x000BB320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_poolCopyString = 6262u;
+
+// [function] Expat_poolAppendString | uint32_t Expat_poolAppendString(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat poolAppendString in xmlparse.c: appends UTF-16 characters until NUL without advancing pool start and returns pool->start.
+// RVAs: retail_167=0x000BB770, steam_167=0x000BB360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_poolAppendString = 6263u;
+
+// [function] Expat_storeAttributeValue | int Expat_storeAttributeValue(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat storeAttributeValue in xmlparse.c: calls s3al_fn_6271, trims trailing space when non-CDATA, and appends NUL terminator.
+// RVAs: retail_167=0x000BCFD0, steam_167=0x000BCBC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_storeAttributeValue = 6278u;
 
 // [function] Expat_doProlog | int Expat_doProlog(int param_1,uint32_t *param_2,int param_3,int param_4,int param_5,int param_6,int *param_7,uint32_t param_8)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Upstream Expat xmlparse.c doProlog (8 parameters, token switch on XML_TOK_*, internal/external subset handling, and ATTLIST types 'CDATA', 'IDREF', 'IDREFS', 'ENTITY', 'ENTITIES', 'NMTOKEN').
@@ -21182,6 +23757,26 @@ inline constexpr uint32_t Expat_doProlog = 6282u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'NOTATION('
 // RVAs: retail_167=0x000BE6C0, steam_167=0x000BE2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXml_ParseNotation = 6283u;
+
+// [function] Expat_prologProcessor | void Expat_prologProcessor(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat prologProcessor: tokenizes via encoding vtable+0 (parser+0x90) and forwards all 8 arguments including !ps_finalBuffer (+0x1e4) to Expat_doProlog.
+// RVAs: retail_167=0x000BFDF0, steam_167=0x000BF9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_prologProcessor = 6285u;
+
+// [function] Expat_internalEntityProcessor | int Expat_internalEntityProcessor(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat internalEntityProcessor: returns 0x17 (XML_ERROR_UNEXPECTED_STATE) when openInternalEntities at +0x12c is null and dispatches to Expat_doProlog when entity->is_param (+0x21) is set.
+// RVAs: retail_167=0x000BFE50, steam_167=0x000BFA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_internalEntityProcessor = 6286u;
+
+// [function] Expat_prologInitProcessor | void Expat_prologInitProcessor(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat prologInitProcessor: calls encoding init helper s3al_fn_6256, transitions processor field +0x118 to s3al_fn_6285 (prologProcessor), and invokes it.
+// RVAs: retail_167=0x000BFFC0, steam_167=0x000BFBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_prologInitProcessor = 6287u;
+
+// [function] Expat_parserInit | void Expat_parserInit(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat parserInit: called by XmlParser_CreateWithOptionalNamespaceSeparator to install prologInitProcessor (0x000C0000 slot +0x46), init prolog state, reset buffer pointers, and zero handlers.
+// RVAs: retail_167=0x000C0000, steam_167=0x000BFBF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_parserInit = 6288u;
 
 // [function] XmlParser_CreateWithOptionalNamespaceSeparator | void * __cdecl XmlParser_CreateWithOptionalNamespaceSeparator(void * allocatorSuite, ushort * encoding, ushort * namespaceSeparator, void * sharedContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21198,6 +23793,11 @@ inline constexpr uint32_t XmlParser_CreateWithoutNamespace = 6290u;
 // RVAs: retail_167=0x000C03F0, steam_167=0x000BFFE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_Prolog2 = 6291u;
 
+// [function] Expat_XmlRole_Doctype5 | uint32_t Expat_XmlRole_Doctype5(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c doctype5 (called by InternalSubset/ExternalSubset1); transitions to Expat_XmlRole_Prolog2 on '>' (0x11) and returns 8.
+// RVAs: retail_167=0x000C0470, steam_167=0x000C0060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Doctype5 = 6292u;
+
 // [function] Expat_XmlRole_Attlist9 | uint32_t Expat_XmlRole_Attlist9(uint32_t *param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c attlist9 handler registered by Expat_XmlRole_AttlistDefault; handles PROLOG_S (0xf) and transitions to attlist8 on LITERAL (0x1b) returning XML_ROLE_DEFAULT_ATTRIBUTE_VALUE (0x26).
 // RVAs: retail_167=0x000C0520, steam_167=0x000C0110, ea_169=unmapped, origin_169=unmapped
@@ -21213,6 +23813,11 @@ inline constexpr uint32_t Expat_XmlRole_CondSect1 = 6295u;
 // RVAs: retail_167=0x000C05A0, steam_167=0x000C0190, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_CondSect2 = 6296u;
 
+// [function] Expat_XmlRole_DeclClose | uint32_t Expat_XmlRole_DeclClose(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c declClose: handles XML_TOK_PROLOG_S (0xf), XML_TOK_DECL_CLOSE (0x11) transitioning to Expat_XmlRole_InternalSubset/ExternalSubset1, and XML_TOK_PARAM_ENTITY_REF (0x1c).
+// RVAs: retail_167=0x000C05E0, steam_167=0x000C01D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_DeclClose = 6297u;
+
 // [function] Expat_XmlRole_Entity9 | uint32_t Expat_XmlRole_Entity9(uint32_t *param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c entity9 handler registered by expat_xmlrole_entity8; on NAME (0x12) sets role_none to 0xb, transitions to declClose, and returns XML_ROLE_ENTITY_NOTATION_NAME (0x10).
 // RVAs: retail_167=0x000C0640, steam_167=0x000C0230, ea_169=unmapped, origin_169=unmapped
@@ -21223,10 +23828,20 @@ inline constexpr uint32_t Expat_XmlRole_Entity9 = 6298u;
 // RVAs: retail_167=0x000C06D0, steam_167=0x000C02C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_Notation2 = 6300u;
 
+// [function] Expat_XmlRole_Notation4 | uint32_t Expat_XmlRole_Notation4(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c notation4: called by Expat_XmlRole_Notation3, handles XML_TOK_PROLOG_S (0xf -> 0x11), XML_TOK_DECL_CLOSE (0x11 -> 0x14, switching to InternalSubset/ExternalSubset1), and XML_TOK_LITERAL (0x1b -> 0x13).
+// RVAs: retail_167=0x000C0720, steam_167=0x000C0310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Notation4 = 6301u;
+
 // [function] Expat_XmlRole_AttlistDefault | uint32_t Expat_XmlRole_AttlistDefault(uint32_t *param_1,int param_2,int param_3,uint32_t param_4,int param_5)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Expat xmlrole.c attlist default-declaration handler matching 'IMPLIED', 'REQUIRED', and 'FIXED'.
 // RVAs: retail_167=0x000C0790, steam_167=0x000C0380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_AttlistDefault = 6302u;
+
+// [function] Expat_XmlRole_Element7 | uint32_t Expat_XmlRole_Element7(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c element7: handles group close tokens (0x18, 0x23, 0x24, 0x25) decrementing level toward declClose and sequence/choice tokens (0x15, 0x26).
+// RVAs: retail_167=0x000C08E0, steam_167=0x000C04D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Element7 = 6304u;
 
 // [function] expat_condSect0 | uint32_t expat_condSect0(uint32_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Expat xmlrole.c condSect0 prolog state handler matching 'INCLUDE'/'IGNORE' keywords on XML_TOK_NAME (0x12) and returning XML_ROLE_NONE (0), 0x3b, or -1.
@@ -21243,6 +23858,26 @@ inline constexpr uint32_t expat_xmlrole_entity8 = 6306u;
 // RVAs: retail_167=0x000C0B60, steam_167=0x000C0750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_Notation3 = 6308u;
 
+// [function] Expat_XmlRole_Attlist4 | uint32_t Expat_XmlRole_Attlist4(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c attlist4: returns XML_ROLE_ATTLIST_NONE (0x21) on XML_TOK_PROLOG_S, loops to Expat_XmlRole_Attlist3 on '|', and advances to Expat_XmlRole_AttlistDefault on ')'.
+// RVAs: retail_167=0x000C0BA0, steam_167=0x000C0790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Attlist4 = 6309u;
+
+// [function] Expat_XmlRole_Attlist7 | uint32_t Expat_XmlRole_Attlist7(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c attlist7: expects XML_TOK_OR (0x15) to loop back to s3al_fn_6317 or XML_TOK_CLOSE_PAREN (0x18) to enter Expat_XmlRole_AttlistDefault, returning XML_ROLE_ATTLIST_NONE (0x21).
+// RVAs: retail_167=0x000C0C00, steam_167=0x000C07F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Attlist7 = 6310u;
+
+// [function] Expat_XmlRole_Element5 | uint32_t Expat_XmlRole_Element5(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c element5: increments group nesting on '(' (0x17 -> XML_ROLE_GROUP_OPEN 0x2c) and transitions to element6 on NAME/PREFIXED_NAME/?/*/+ tokens.
+// RVAs: retail_167=0x000C0CB0, steam_167=0x000C08A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Element5 = 6312u;
+
+// [function] Expat_XmlRole_EntitySystemId | uint32_t Expat_XmlRole_EntitySystemId(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c general-entity SYSTEM literal state: on XML_TOK_LITERAL (0x1b) transitions to expat_xmlrole_entity8 and returns XML_ROLE_ENTITY_SYSTEM_ID (0x0d).
+// RVAs: retail_167=0x000C0D80, steam_167=0x000C0970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_EntitySystemId = 6313u;
+
 // [function] expat_notation1 | uint32_t expat_notation1(uint32_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Expat xmlrole.c notation1 prolog state handler matching 'SYSTEM'/'PUBLIC' keywords on XML_TOK_NAME (0x12) and returning XML_ROLE_NOTATION_NONE (0x11), 0x3b, or -1.
 // RVAs: retail_167=0x000C0E80, steam_167=0x000C0A70, ea_169=unmapped, origin_169=unmapped
@@ -21252,6 +23887,31 @@ inline constexpr uint32_t expat_notation1 = 6315u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c attlist3 handler registered by expat_xmlrole_attlist2; accepts NAME/NMTOKEN/PREFIXED_NAME (0x12/0x13/0x29) and returns XML_ROLE_ATTRIBUTE_ENUM_VALUE (0x1f).
 // RVAs: retail_167=0x000C0F20, steam_167=0x000C0B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_Attlist3 = 6316u;
+
+// [function] Expat_XmlRole_Attlist6 | uint32_t Expat_XmlRole_Attlist6(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c attlist6: called by Expat_XmlRole_Attlist5; on XML_TOK_NAME (0x12) transitions to s3al_fn_6310 (attlist7) and returns XML_ROLE_ATTRIBUTE_NOTATION_VALUE (0x20).
+// RVAs: retail_167=0x000C0FA0, steam_167=0x000C0B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Attlist6 = 6317u;
+
+// [function] Expat_XmlRole_Element3 | uint32_t Expat_XmlRole_Element3(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c element3: handles mixed-content '|' (0x15) and closes on ')' (0x2d) or ')*' (0x2e) with role_none = XML_ROLE_ELEMENT_NONE (0x27).
+// RVAs: retail_167=0x000C0FE0, steam_167=0x000C0BD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Element3 = 6318u;
+
+// [function] Expat_XmlRole_Entity1 | uint32_t Expat_XmlRole_Entity1(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c entity1: called by entity0 on '%', returns XML_ROLE_ENTITY_NONE (0xb) on XML_TOK_PROLOG_S and XML_ROLE_PARAM_ENTITY_NAME (10) on XML_TOK_NAME (0x12).
+// RVAs: retail_167=0x000C1090, steam_167=0x000C0C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Entity1 = 6319u;
+
+// [function] Expat_XmlRole_EntityPublicId | uint32_t Expat_XmlRole_EntityPublicId(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c general-entity PUBLIC literal state: on XML_TOK_LITERAL (0x1b) transitions to s3al_fn_6313 (entity system ID) and returns XML_ROLE_ENTITY_PUBLIC_ID (0x0e).
+// RVAs: retail_167=0x000C10D0, steam_167=0x000C0CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_EntityPublicId = 6320u;
+
+// [function] Expat_XmlRole_Notation0 | uint32_t Expat_XmlRole_Notation0(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c notation0: called by Expat_XmlRole_InternalSubset/ExternalSubset1; on XML_TOK_NAME (0x12) transitions to expat_notation1 and returns XML_ROLE_NOTATION_NAME (0x12).
+// RVAs: retail_167=0x000C1110, steam_167=0x000C0D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Notation0 = 6321u;
 
 // [function] Expat_XmlRole_Attlist5 | uint32_t Expat_XmlRole_Attlist5(uint32_t *param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c attlist5 handler registered by expat_xmlrole_attlist2; accepts PROLOG_S (0xf) and transitions to attlist6 on OPEN_PAREN (0x17).
@@ -21263,10 +23923,25 @@ inline constexpr uint32_t Expat_XmlRole_Attlist5 = 6322u;
 // RVAs: retail_167=0x000C1380, steam_167=0x000C0F70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t expat_xmlrole_attlist2 = 6325u;
 
+// [function] Expat_XmlRole_Entity0 | uint32_t Expat_XmlRole_Entity0(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c entity0: called by InternalSubset/ExternalSubset1, returns XML_ROLE_GENERAL_ENTITY_NAME (9) on XML_TOK_NAME (0x12) and transitions to entity1 (0x000C1090) on '%' (0x16).
+// RVAs: retail_167=0x000C1520, steam_167=0x000C1110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Entity0 = 6327u;
+
 // [function] Expat_XmlRole_Attlist8 | uint32_t Expat_XmlRole_Attlist8(uint32_t *param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c attlist8 handler registered by Expat_XmlRole_AttlistDefault; chooses internalSubset or externalSubset1 on DECL_CLOSE (0x11) and returns XML_ROLE_ATTRIBUTE_NAME (0x16) on NAME/PREFIXED_NAME.
 // RVAs: retail_167=0x000C1580, steam_167=0x000C1170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_Attlist8 = 6328u;
+
+// [function] Expat_XmlRole_Element0 | uint32_t Expat_XmlRole_Element0(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c element0: called by InternalSubset/ExternalSubset1, handles XML_TOK_PROLOG_S (0xf -> 0x27 XML_ROLE_ELEMENT_NONE) and NAME/PREFIXED_NAME (0x12/0x29 -> 0x28 XML_ROLE_ELEMENT_NAME).
+// RVAs: retail_167=0x000C1620, steam_167=0x000C1210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Element0 = 6329u;
+
+// [function] Expat_XmlRole_Attlist0 | uint32_t Expat_XmlRole_Attlist0(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c attlist0: called by InternalSubset/ExternalSubset1, handles XML_TOK_PROLOG_S (0xf -> 0x21 XML_ROLE_ATTLIST_NONE) and NAME/PREFIXED_NAME (0x12/0x29 -> 0x22 XML_ROLE_ATTLIST_ELEMENT_NAME), transitioning to folded Attlist8 hand
+// RVAs: retail_167=0x000C1670, steam_167=0x000C1260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Attlist0 = 6330u;
 
 // [function] Expat_XmlRole_InternalSubset | uint32_t Expat_XmlRole_InternalSubset(uint32_t *param_1,int param_2,int param_3,uint32_t param_4,int param_5)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c internalSubset handler matching ENTITY, ATTLIST, ELEMENT, and NOTATION on DECL_OPEN (0x10) without conditional-section tokens.
@@ -21277,6 +23952,11 @@ inline constexpr uint32_t Expat_XmlRole_InternalSubset = 6331u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c externalSubset1 handler matching ENTITY, ATTLIST, ELEMENT, and NOTATION plus COND_SECT_OPEN (0x21 -> expat_condSect0), COND_SECT_CLOSE (0x22), and XML_TOK_NONE (-4).
 // RVAs: retail_167=0x000C1850, steam_167=0x000C1440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlRole_ExternalSubset1 = 6332u;
+
+// [function] Expat_XmlRole_Doctype4 | uint32_t Expat_XmlRole_Doctype4(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmlrole.c doctype4 (called by Expat_XmlRole_Doctype3); transitions to InternalSubset on '[' (0x19) returning 7, or Prolog2 on '>' (0x11) returning 8.
+// RVAs: retail_167=0x000C1900, steam_167=0x000C14F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlRole_Doctype4 = 6333u;
 
 // [function] Expat_XmlRole_Doctype3 | uint32_t Expat_XmlRole_Doctype3(uint32_t *param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Expat xmlrole.c doctype3 handler registered by Expat_XmlRole_DoctypeExternalId; on LITERAL (0x1b) transitions to doctype4 returning XML_ROLE_DOCTYPE_SYSTEM_ID (5).
@@ -21308,25 +23988,185 @@ inline constexpr uint32_t Expat_Prolog1 = 6338u;
 // RVAs: retail_167=0x000C1C00, steam_167=0x000C17F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t expat_xmlrole_prolog0 = 6339u;
 
+// [function] Expat_XmlPrologStateInit | void Expat_XmlPrologStateInit(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat xmlrole.c XmlPrologStateInit: sets handler to expat_xmlrole_prolog0, documentEntity (+0x10) to 1, includeLevel (+0xc) to 0, and inEntityValue (+0x14) to 0.
+// RVAs: retail_167=0x000C1D00, steam_167=0x000C18F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlPrologStateInit = 6340u;
+
+// [function] Expat_normal_scanComment | uint32_t Expat_normal_scanComment(uint8_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanComment in xmltok_impl.c: checks leading '-' (0x2d) and scans comment bytes using BT_LEAD2/3/4 and encoding +0x164.
+// RVAs: retail_167=0x000C1F50, steam_167=0x000C1B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanComment = 6348u;
+
+// [function] Expat_normal_scanDecl | uint32_t Expat_normal_scanDecl(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanDecl in xmltok_impl.c: returns XML_TOK_COND_SECT_OPEN (0x21) on byte type 0x14 and dispatches 0x1b to normal_scanComment.
+// RVAs: retail_167=0x000C20A0, steam_167=0x000C1C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanDecl = 6349u;
+
+// [function] Expat_normal_checkPiTarget | uint32_t Expat_normal_checkPiTarget(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_checkPiTarget in xmltok_impl.c: matches 3-byte [Xx][Mm][Ll] and returns XML_TOK_PI (0xb) or XML_TOK_XML_DECL (0xc).
+// RVAs: retail_167=0x000C21C0, steam_167=0x000C1DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_checkPiTarget = 6350u;
+
+// [function] Expat_normal_scanPi | uint8_t * Expat_normal_scanPi(uint8_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanPi in xmltok_impl.c: handles BT_LEAD2/3/4 via encoding +0x158/0x15c/0x160 and calls normal_checkPiTarget twice.
+// RVAs: retail_167=0x000C2220, steam_167=0x000C1E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanPi = 6351u;
+
 // [function] Expat_normal_scanCdataSection | uint32_t Expat_normal_scanCdataSection(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Expat xmltok_impl.c normal (8-bit) scanCdataSection matching 6-byte 'CDATA[' prefix and returning XML_TOK_PARTIAL (-1), INVALID (0), or CDATA_SECT_OPEN (8).
 // RVAs: retail_167=0x000C2560, steam_167=0x000C2150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_normal_scanCdataSection = 6352u;
+
+// [function] Expat_normal_cdataSectionTok | uint32_t Expat_normal_cdataSectionTok(int param_1,uint8_t *param_2,uint8_t *param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_cdataSectionTok in xmltok_impl.c: follows normal_scanCdataSection, returns XML_TOK_NONE on empty, and returns 0x28 on ']]>'.
+// RVAs: retail_167=0x000C25A0, steam_167=0x000C2190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_cdataSectionTok = 6353u;
+
+// [function] Expat_normal_scanEndTag | uint32_t Expat_normal_scanEndTag(uint8_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanEndTag in xmltok_impl.c: sits between cdataSectionTok and scanHexCharRef, called only by contentTok 0x000C3230.
+// RVAs: retail_167=0x000C27D0, steam_167=0x000C23C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanEndTag = 6354u;
+
+// [function] Expat_normal_scanHexCharRef | uint32_t Expat_normal_scanHexCharRef(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanHexCharRef in xmltok_impl.c: loops over byte types 0x18..0x19 (BT_HEX/BT_DIGIT) until 0x12 (';') and returns XML_TOK_CHAR_REF (10).
+// RVAs: retail_167=0x000C2A40, steam_167=0x000C2630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanHexCharRef = 6355u;
+
+// [function] Expat_normal_scanCharRef | uint32_t Expat_normal_scanCharRef(uint8_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanCharRef in xmltok_impl.c: dispatches 'x' (0x78) to normal_scanHexCharRef, else scans decimal digits (0x19) until ';'.
+// RVAs: retail_167=0x000C2A90, steam_167=0x000C2680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanCharRef = 6356u;
+
+// [function] Expat_little2_scanComment | uint32_t Expat_little2_scanComment(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanComment in xmltok_impl.c: UTF-16LE comment scanner checking ptr[1]==0 && *ptr=='-' with non-ASCII helper s3al_fn_6382.
+// RVAs: retail_167=0x000C58B0, steam_167=0x000C54A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanComment = 6387u;
+
+// [function] Expat_little2_scanDecl | uint32_t Expat_little2_scanDecl(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanDecl in xmltok_impl.c: UTF-16LE decl scanner returning 0x21 on 0x14 and dispatching 0x1b to little2_scanComment.
+// RVAs: retail_167=0x000C59C0, steam_167=0x000C55B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanDecl = 6388u;
+
+// [function] Expat_little2_checkPiTarget | uint32_t Expat_little2_checkPiTarget(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_checkPiTarget in xmltok_impl.c: matches 6-byte UTF-16LE [Xx][Mm][Ll] and returns 0xb (PI) or 0xc (XML_DECL).
+// RVAs: retail_167=0x000C5B10, steam_167=0x000C5700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_checkPiTarget = 6389u;
+
+// [function] Expat_little2_scanPi | uint8_t * Expat_little2_scanPi(int param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanPi in xmltok_impl.c: UTF-16LE PI scanner calling little2_checkPiTarget twice.
+// RVAs: retail_167=0x000C5B90, steam_167=0x000C5780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanPi = 6390u;
 
 // [function] Expat_little2_scanCdataSection | uint32_t Expat_little2_scanCdataSection(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Expat xmltok_impl.c little2 (UTF-16LE) scanCdataSection matching 12-byte 'CDATA[' prefix with zero high bytes and returning -1, 0, or 8.
 // RVAs: retail_167=0x000C5EB0, steam_167=0x000C5AA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_little2_scanCdataSection = 6391u;
 
+// [function] Expat_little2_cdataSectionTok | uint32_t Expat_little2_cdataSectionTok(int param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_cdataSectionTok in xmltok_impl.c: UTF-16LE CDATA tokenizer aligning length to 2 bytes and matching UTF-16LE ']]>'.
+// RVAs: retail_167=0x000C5EF0, steam_167=0x000C5AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_cdataSectionTok = 6392u;
+
+// [function] Expat_little2_scanEndTag | uint32_t Expat_little2_scanEndTag(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanEndTag in xmltok_impl.c: UTF-16LE end-tag scanner between cdataSectionTok and scanHexCharRef, called by little2_contentTok.
+// RVAs: retail_167=0x000C60E0, steam_167=0x000C5CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanEndTag = 6393u;
+
+// [function] Expat_little2_scanHexCharRef | uint32_t Expat_little2_scanHexCharRef(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanHexCharRef in xmltok_impl.c: UTF-16LE hex char-ref scanner looping on byte types 0x18..0x19 until 0x12.
+// RVAs: retail_167=0x000C62F0, steam_167=0x000C5EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanHexCharRef = 6394u;
+
+// [function] Expat_little2_scanCharRef | uint32_t Expat_little2_scanCharRef(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanCharRef in xmltok_impl.c: UTF-16LE char-ref scanner dispatching 'x' to little2_scanHexCharRef, else scanning 0x19 digits.
+// RVAs: retail_167=0x000C6360, steam_167=0x000C5F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanCharRef = 6395u;
+
+// [function] Expat_big2_scanComment | uint32_t Expat_big2_scanComment(int param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanComment in xmltok_impl.c: UTF-16BE comment scanner checking *ptr==0 && ptr[1]=='-' with non-ASCII helper s3al_fn_6382.
+// RVAs: retail_167=0x000C8790, steam_167=0x000C8380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanComment = 6415u;
+
+// [function] Expat_big2_scanDecl | uint32_t Expat_big2_scanDecl(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanDecl in xmltok_impl.c: UTF-16BE decl scanner returning 0x21 on 0x14 and dispatching 0x1b to big2_scanComment.
+// RVAs: retail_167=0x000C88B0, steam_167=0x000C84A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanDecl = 6416u;
+
+// [function] Expat_big2_checkPiTarget | uint32_t Expat_big2_checkPiTarget(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_checkPiTarget in xmltok_impl.c: matches 6-byte UTF-16BE [Xx][Mm][Ll] and returns 0xb (PI) or 0xc (XML_DECL).
+// RVAs: retail_167=0x000C8A00, steam_167=0x000C85F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_checkPiTarget = 6417u;
+
+// [function] Expat_big2_scanPi | char * Expat_big2_scanPi(int param_1,char *param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanPi in xmltok_impl.c: UTF-16BE PI scanner calling big2_checkPiTarget twice.
+// RVAs: retail_167=0x000C8A80, steam_167=0x000C8670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanPi = 6418u;
+
 // [function] Expat_big2_scanCdataSection | uint32_t Expat_big2_scanCdataSection(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Expat xmltok_impl.c big2 (UTF-16BE) scanCdataSection matching 12-byte 'CDATA[' prefix with zero high bytes and returning -1, 0, or 8.
 // RVAs: retail_167=0x000C8D90, steam_167=0x000C8980, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_big2_scanCdataSection = 6419u;
 
+// [function] Expat_big2_cdataSectionTok | uint32_t Expat_big2_cdataSectionTok(int param_1,char *param_2,char *param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_cdataSectionTok in xmltok_impl.c: UTF-16BE CDATA tokenizer aligning length to 2 bytes and matching UTF-16BE ']]>'.
+// RVAs: retail_167=0x000C8DD0, steam_167=0x000C89C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_cdataSectionTok = 6420u;
+
+// [function] Expat_big2_scanEndTag | uint32_t Expat_big2_scanEndTag(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanEndTag in xmltok_impl.c: UTF-16BE end-tag scanner between cdataSectionTok and scanHexCharRef, called by big2_contentTok.
+// RVAs: retail_167=0x000C8FC0, steam_167=0x000C8BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanEndTag = 6421u;
+
+// [function] Expat_big2_scanHexCharRef | uint32_t Expat_big2_scanHexCharRef(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanHexCharRef in xmltok_impl.c: UTF-16BE hex char-ref scanner looping on byte types 0x18..0x19 until 0x12.
+// RVAs: retail_167=0x000C91D0, steam_167=0x000C8DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanHexCharRef = 6422u;
+
+// [function] Expat_big2_scanCharRef | uint32_t Expat_big2_scanCharRef(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanCharRef in xmltok_impl.c: UTF-16BE char-ref scanner dispatching 'x' to big2_scanHexCharRef, else scanning 0x19 digits.
+// RVAs: retail_167=0x000C9250, steam_167=0x000C8E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanCharRef = 6423u;
+
+// [function] Expat_utf8_updatePosition | void Expat_utf8_updatePosition(uint32_t param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmltok_impl.c utf8_updatePosition: switches on UTF-8 byte types (BT_LEAD2=5, BT_LEAD3=6, BT_LEAD4=7, BT_CR=9, BT_LF=10) to advance line/column counts.
+// RVAs: retail_167=0x000CB700, steam_167=0x000CB2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_utf8_updatePosition = 6444u;
+
+// [function] Expat_isSpace | uint32_t Expat_isSpace(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat isSpace in xmltok.c: returns 1 for ASCII whitespace (0x09, 0x0a, 0x0d, 0x20) and 0 otherwise.
+// RVAs: retail_167=0x000CB760, steam_167=0x000CB350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_isSpace = 6446u;
+
 // [function] Expat_doParseXmlDecl | uint32_t Expat_doParseXmlDecl(void *param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6,int *param_7,int *param_8,uint32_t *param_9,uint32_t *param_10)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Upstream Expat xmltok.c doParseXmlDecl (10 parameters, skips 5-char '<?xml' prefix and 2-char '?>' suffix, parses 'version', 'encoding', and 'standalone').
 // RVAs: retail_167=0x000CBAC0, steam_167=0x000CB6B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_doParseXmlDecl = 6450u;
+
+// [function] Expat_XmlUtf8Encode | uint32_t Expat_XmlUtf8Encode(int param_1,uint8_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XmlUtf8Encode in xmltok.c: encodes Unicode scalar value below 0x110000 into 1 to 4 UTF-8 bytes.
+// RVAs: retail_167=0x000CBD60, steam_167=0x000CB950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlUtf8Encode = 6451u;
+
+// [function] Expat_XmlUtf16Encode | uint32_t Expat_XmlUtf16Encode(int param_1,short *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XmlUtf16Encode in xmltok.c: encodes Unicode scalar value below 0x110000 into 1 UTF-16 unit or a surrogate pair (0xd800/0xdc00).
+// RVAs: retail_167=0x000CBE20, steam_167=0x000CBA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlUtf16Encode = 6452u;
+
+// [function] Expat_XmlCharRefNumber | uint32_t Expat_XmlCharRefNumber(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XmlCharRefNumber in xmltok.c: parses numeric hex ('&#x...') or decimal character reference capped at 0x10ffff.
+// RVAs: retail_167=0x000CC8C0, steam_167=0x000CC4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlCharRefNumber = 6475u;
+
+// [function] Expat_Little2_CharRefNumber | uint32_t Expat_Little2_CharRefNumber(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmltok_impl.c little2_charRefNumber: parses UTF-16LE hex character reference starting with 'x' at +4/+5 ('\0' high byte) up to ';'.
+// RVAs: retail_167=0x000CC9E0, steam_167=0x000CC5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_Little2_CharRefNumber = 6476u;
+
+// [function] Expat_Big2_CharRefNumber | uint32_t Expat_Big2_CharRefNumber(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmltok_impl.c big2_charRefNumber: parses UTF-16BE hex character reference starting with 'x' at +4/+5 ('\0' high byte at +4) up to ';'.
+// RVAs: retail_167=0x000CCB00, steam_167=0x000CC6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_Big2_CharRefNumber = 6477u;
 
 // [function] ICoreAllocator_GetDefaultAllocator | void ICoreAllocator_GetDefaultAllocator(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Lazy-initializes global _DAT_011c8920 via DefaultAllocator(); called by EACallstack_*_Construct and EASTL_FixedString_DefaultConstruct_Cap256.
@@ -21347,6 +24187,11 @@ inline constexpr uint32_t MemoryStream_Construct = 6503u;
 // Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot 0) for MemoryStream (vtable 0x00BB6C00) releasing its MemoryBacking reference and conditionally freeing.
 // RVAs: retail_167=0x000CE070, steam_167=0x000CDC40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MemoryStream_DeletingDtor = 6504u;
+
+// [function] eastl_FixedString_SetCapacity | void eastl_FixedString_SetCapacity(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reallocates a char buffer to param_1+1 via the ICoreAllocator at in_ECX[3], moves characters and null-terminates, and skips freeing when the old buffer matches the inline fixed buffer at in_ECX[6].
+// RVAs: retail_167=0x000DF900, steam_167=0x000CDEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_FixedString_SetCapacity = 6506u;
 
 // [function] EASTL_FixedString_DefaultConstruct_Cap256 | void EASTL_FixedString_DefaultConstruct_Cap256(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Default-constructs an 'EASTL fixed_string' of 256 char inline capacity (offsets +7..+0x47 dwords) using an EACallstack-area allocator.
@@ -21388,10 +24233,25 @@ inline constexpr uint32_t EACallstack_FindSymbolFile = 6532u;
 // RVAs: retail_167=0x000CF730, steam_167=0x000CF5A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_GetModuleBaseAddress = 6534u;
 
+// [function] EACallstack_AddressRepLookupSet_Shutdown | uint32_t EACallstack_AddressRepLookupSet_Shutdown(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EACallstack AddressRepLookupSet::Shutdown: iterates the list at +0x8, calls virtual Shutdown (+0x10) and dtor (+0) on each entry, frees entries and nodes via CoreAllocator, and resets count.
+// RVAs: retail_167=0x000CFB60, steam_167=0x000CFA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_AddressRepLookupSet_Shutdown = 6538u;
+
+// [function] eastl_CoreAllocatorString_CopyConstruct | void eastl_CoreAllocatorString_CopyConstruct(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Zeroes the string pointers, copies the 3-word core allocator fields from param_1[3..5], and delegates to eastl_CoreAllocatorString_RangeInitialize(*param_1, param_1[1]).
+// RVAs: retail_167=0x000CFC30, steam_167=0x000CFB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_CoreAllocatorString_CopyConstruct = 6540u;
+
 // [function] EACallstack_AddressRepEntry_Construct | int EACallstack_AddressRepEntry_Construct(int param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes the four eastl::string members tagged 'Services/EACallStack/EACallstack/AddressRepEntry' with allocator param_1 (or default) and clears +0x60..+0x63.
 // RVAs: retail_167=0x000CFCF0, steam_167=0x000CFC10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_AddressRepEntry_Construct = 6542u;
+
+// [function] EACallstack_AddressRepEntry_Dtor | void EACallstack_AddressRepEntry_Dtor(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Destroys the four eastl::string members (stride 0x18) inside EACallstack::AddressRepEntry via their allocators.
+// RVAs: retail_167=0x000CFD80, steam_167=0x000CFCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_AddressRepEntry_Dtor = 6543u;
 
 // [function] EACallstack_CreateSymbolDatabase | uint32_t EACallstack_CreateSymbolDatabase(int param_1,int param_2,uint32_t param_3,int param_4)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Calls EACallstack_FindSymbolFile and switches to allocate and construct MapFileMSVC, MapFileGCC3, PDBFileWin32, or DWARF2File using the EACallstack symbol database allocator tags; called by EACallstack_OpenSymbolDB.
@@ -21427,6 +24287,21 @@ inline constexpr uint32_t EACallstack_RepMap_Construct = 6564u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Lazily loads 'DbgHelp.dll' and resolves SymInitialize, SymCleanup, StackWalk, SymFunctionTableAccess, and SymGetModuleBase into member slots (near EACallstack_AddressRepLookup_Construct).
 // RVAs: retail_167=0x000D0E00, steam_167=0x000D0D20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_DbgHelp_Load = 6565u;
+
+// [function] EACallstack_GetCallstack | uint32_t EACallstack_GetCallstack(int param_1,int param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls EACallstack_DbgHelp_Load, initializes a 0x2cc-byte Win32 x86 CONTEXT (ContextFlags 0x10001), and walks stack frames via StackWalk64 callback pointer _DAT_011c8944 with machine 0x14c (IMAGE_FILE_MACHINE_I386).
+// RVAs: retail_167=0x000D0E80, steam_167=0x000D0DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_GetCallstack = 6566u;
+
+// [function] EACallstack_GetCallstackContext | void EACallstack_GetCallstackContext(uint32_t *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Copies x86 CONTEXT fields Eip (+0xb8), Esp (+0xc4), and Ebp (+0xb4) into a 3-word EACallstack CallstackContext struct.
+// RVAs: retail_167=0x000D1030, steam_167=0x000D0F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_GetCallstackContext = 6568u;
+
+// [function] EACallstack_GetModuleFromAddress | uint32_t EACallstack_GetModuleFromAddress(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EACallstack GetModuleFromAddress: queries VirtualQuery(param_1, &mbi, 0x1c) and resolves the owning module filename via GetModuleFileNameA, clearing the buffer on failure.
+// RVAs: retail_167=0x000D1060, steam_167=0x000D0F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_GetModuleFromAddress = 6569u;
 
 // [function] EACallstack_DisassemblerX86_Construct | void EACallstack_DisassemblerX86_Construct(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs DisassemblerX86, sets vtable, loads 'DasmX86Dll.dll', resolves DasmX86_init/cleanup/disasm/format_insn, and invokes DasmX86_init(0,0,0).
@@ -21492,6 +24367,11 @@ inline constexpr uint32_t EACallstack_MapFileGCC3_Construct = 6615u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor writing vt_EACallstack_MapFileGCC3
 // RVAs: retail_167=0x000D33F0, steam_167=0x000D3320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_MapFileGCC3_Destruct = 6616u;
+
+// [function] eastl_BasicString_AssignCStr | void eastl_BasicString_AssignCStr(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks mpBegin != param_1, clears an existing non-empty buffer, measures C-string length, and calls s3al_fn_6509; called by EACallstack_MapFileGCC3_GetAddressRep, MapFileMSVC_GetAddressRep, and PDBFileWin32_GetAddressRep.
+// RVAs: retail_167=0x000D35C0, steam_167=0x000D34F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_BasicString_AssignCStr = 6620u;
 
 // [function] EACallstack_MapFileGCC3_DeletingDtor | void EACallstack_MapFileGCC3_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_EACallstack_MapFileGCC3.
@@ -21573,6 +24453,11 @@ inline constexpr uint32_t EACallstack_PDBFileWin32_Init = 6649u;
 // RVAs: retail_167=0x000D4F90, steam_167=0x000D4EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_PDBFileWin32_GetAddressRep = 6650u;
 
+// [function] EASTL_VectorDword_Reserve | void EASTL_VectorDword_Reserve(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called from unrelated game systems; grows a 4-byte-element eastl::vector buffer via reallocation, frees old storage, and updates begin/end/capacity pointers.
+// RVAs: retail_167=0x000D5650, steam_167=0x000D4FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_VectorDword_Reserve = 6651u;
+
 // [function] EAProfiler_ProfileHelperTable_Release | int EAProfiler_ProfileHelperTable_Release(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Decrements intrusive refcount at in_ECX[1] and calls deleting destructor (slot 2) with 1 when count drops below 2.
 // RVAs: retail_167=0x000D51C0, steam_167=0x000D5030, ea_169=unmapped, origin_169=unmapped
@@ -21648,6 +24533,16 @@ inline constexpr uint32_t ExceptionHandler_WriteReportHeader = 6684u;
 // RVAs: retail_167=0x000D6E40, steam_167=0x000D6C10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExceptionHandler_WriteMiniDump = 6694u;
 
+// [function] ExceptionHandlerWin32_UnhandledExceptionFilter | uint32_t ExceptionHandlerWin32_UnhandledExceptionFilter(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Static Win32 LPTOP_LEVEL_EXCEPTION_FILTER registered by 0x000D7390 via SetUnhandledExceptionFilter(&s3al_fn_6710); reads global _DAT_011c8978 and runs the same capture/timestamp/filter-restore sequence as 0x000D7250.
+// RVAs: retail_167=0x000D7370, steam_167=0x000D7140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionHandlerWin32_UnhandledExceptionFilter = 6710u;
+
+// [function] ExceptionHandlerWin32_Construct | void ExceptionHandlerWin32_Construct(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes owner pointer, struct tm buffer (in_ECX[4..0xc]), atomic state, and saved filter, stores this in _DAT_011c8978, and installs SetUnhandledExceptionFilter(&s3al_fn_6710) beside ExceptionHandler_SetEnabled.
+// RVAs: retail_167=0x000D7390, steam_167=0x000D7160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionHandlerWin32_Construct = 6711u;
+
 // [function] ExceptionHandler_SetEnabled | uint32_t ExceptionHandler_SetEnabled(char param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and installs or tears down the exception handler tagged 'Debug/ExceptionHandler/ExceptionHandler' via SetUnhandledExceptionFilter.
 // RVAs: retail_167=0x000D7400, steam_167=0x000D71D0, ea_169=unmapped, origin_169=unmapped
@@ -21663,10 +24558,40 @@ inline constexpr uint32_t ExceptionHandler_BuildDescription = 6713u;
 // RVAs: retail_167=0x000D76A0, steam_167=0x000D7470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExceptionReportWriter_Open = 6717u;
 
+// [function] ExceptionReportWriter_Close | bool ExceptionReportWriter_Close(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls fclose on the FILE* member at in_ECX+0x104 when non-null, immediately adjacent to ExceptionReportWriter_Open and ExceptionReportWriter_BeginSection.
+// RVAs: retail_167=0x000D7700, steam_167=0x000D74D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionReportWriter_Close = 6718u;
+
 // [function] ExceptionReportWriter_BeginSection | uint32_t ExceptionReportWriter_BeginSection(void)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_ExceptionReportWriter[s6] increments section depth at +0x508 and on the 0-to-1 transition invokes vtbl+0x24 (anchored by '[%s]').
 // RVAs: retail_167=0x000D7730, steam_167=0x000D7500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExceptionReportWriter_BeginSection = 6719u;
+
+// [function] ExceptionReportWriter_WriteFormatted | uint32_t ExceptionReportWriter_WriteFormatted(int *param_1,uint32_t param_2,uint8_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): ExceptionReportWriter formatted output: calls _vsnprintf into 0x400-byte buffer at +0x108 and writes via vslot +0x34.
+// RVAs: retail_167=0x000D77C0, steam_167=0x000D7590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionReportWriter_WriteFormatted = 6722u;
+
+// [function] ExceptionReportWriter_WriteKeyValue | uint32_t ExceptionReportWriter_WriteKeyValue(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): ExceptionReportWriter key-value writer: writes key, 2-byte separator (0x00f9d830), value, and CRLF (0x00fb4468) via vslot +0x34.
+// RVAs: retail_167=0x000D7810, steam_167=0x000D75E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionReportWriter_WriteKeyValue = 6723u;
+
+// [function] ExceptionReportWriter_WriteNewline | void ExceptionReportWriter_WriteNewline(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): ExceptionReportWriter newline writer: writes 2-byte CRLF (0x00fb4468) via vslot +0x34.
+// RVAs: retail_167=0x000D78E0, steam_167=0x000D76B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionReportWriter_WriteNewline = 6725u;
+
+// [function] ExceptionReportWriter_Write | uint32_t ExceptionReportWriter_Write(char *param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks FILE* at in_ECX+0x104, computes strlen when param_2 > 1000000, calls fwrite and fflush, and returns whether all bytes were written; shares layout with ExceptionReportWriter_Open/Close.
+// RVAs: retail_167=0x000D78F0, steam_167=0x000D76C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionReportWriter_Write = 6726u;
+
+// [function] ExceptionReportWriter_GetPosition | uint32_t ExceptionReportWriter_GetPosition(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns ftell on the report FILE* at in_ECX+0x104 (or 0 if NULL), adjacent to ExceptionReportWriter_GetAddressLocation and FormatAddress.
+// RVAs: retail_167=0x000D7960, steam_167=0x000D7730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionReportWriter_GetPosition = 6727u;
 
 // [function] ExceptionReport_GetComputerName | int ExceptionReport_GetComputerName(char *param_1,int param_2)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Retrieves the local computer name via GetComputerNameA, falling back to '(unknown machine name)', and returns the resulting string length.
@@ -21768,6 +24693,11 @@ inline constexpr uint32_t FactoryIdMap_InsertAfterFirstEqual = 6759u;
 // RVAs: retail_167=0x000D91D0, steam_167=0x000D9010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FactoryNameMap_Rehash = 6760u;
 
+// [function] FactoryNameMap_FindNodeWithPrev | void FactoryNameMap_FindNodeWithPrev(int *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by QueryableFactories_UnregisterFactory; hashes C-string key with FNV-1a (0x811c9dc5/0x1000193) and returns matching node with previous bucket pointer.
+// RVAs: retail_167=0x000D92B0, steam_167=0x000D90F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FactoryNameMap_FindNodeWithPrev = 6761u;
+
 // [function] QueryableFactories_FindHighestPriorityFactory | uint __thiscall QueryableFactories_FindHighestPriorityFactory(void * this, uint typeId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000D9350, steam_167=0x000D9190, ea_169=unmapped, origin_169=unmapped
@@ -21823,6 +24753,21 @@ inline constexpr uint32_t QueryableFactories_ConstructTables = 6771u;
 // RVAs: retail_167=0x000D9C70, steam_167=0x000D9AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t QueryableFactoriesTable_DeletingDtor = 6772u;
 
+// [function] EAIO_EntryFindNext | int EAIO_EntryFindNext(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO EntryFindNext: calls FindNextFileW(*(HANDLE*)(param_1+0x61c)), copies cFileName (0x104 chars) with EAStdC_Strlcpy16, stores FILE_ATTRIBUTE_DIRECTORY at +0x208, and appends trailing separator.
+// RVAs: retail_167=0x000D9CB0, steam_167=0x000D9AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_EntryFindNext = 6774u;
+
+// [function] EAIO_EntryFindFinish | void EAIO_EntryFindFinish(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO EntryFindFinish: calls FindClose on search handle at +0x61c and frees EntryFindData when allocated flag at +0x209 is set.
+// RVAs: retail_167=0x000D9D60, steam_167=0x000D9BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_EntryFindFinish = 6776u;
+
+// [function] eastl_String16_AssignRange | void eastl_String16_AssignRange(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns UTF-16 range [param_1, param_2) (stride 2) with memmove, appends overflow via s3al_fn_5671 when growing or shifts the 2-byte null terminator when shrinking; adjacent to EAIO_PathString16_Construct.
+// RVAs: retail_167=0x000DA1E0, steam_167=0x000DA020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String16_AssignRange = 6781u;
+
 // [function] EAIO_PathString16_Construct | void EAIO_PathString16_Construct(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Default constructor for PathString16 tagged 'Services/EAIO/PathString', pointing inline UTF-16 begin/end/capacity pointers into the embedded buffer and initializing the EAIO allocator via s3al_fn_6773.
 // RVAs: retail_167=0x000DA320, steam_167=0x000DA160, ea_169=unmapped, origin_169=unmapped
@@ -21838,6 +24783,36 @@ inline constexpr uint32_t EAIO_EntryFindFirst = 6785u;
 // RVAs: retail_167=0x000DA580, steam_167=0x000DA3C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_DirectoryIterator_Read = 6786u;
 
+// [function] EAIO_FileNotification_SetWatchedDirectory | bool EAIO_FileNotification_SetWatchedDirectory(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO FileNotification::SetWatchedDirectory: when thread handle (+0x224) is NULL, copies the UTF-16 directory path into +0xc (capacity 0x100) via EAStdC_Strlcpy16.
+// RVAs: retail_167=0x000DABA0, steam_167=0x000DA9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_FileNotification_SetWatchedDirectory = 6790u;
+
+// [function] EAIO_DirectoryWatch_StopThread | bool EAIO_DirectoryWatch_StopThread(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears the active flag at +0x240, signals the stop event at +0x220 via SetEvent, and waits on and closes the directory watch thread handle at +0x224.
+// RVAs: retail_167=0x000DAC40, steam_167=0x000DAA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_DirectoryWatch_StopThread = 6794u;
+
+// [function] EAIO_DirectoryWatch_WatchLoop | void EAIO_DirectoryWatch_WatchLoop(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Registers FindFirstChangeNotificationW, loops on WaitForMultipleObjects invoking the callback at +0x214 and FindNextChangeNotification until stopped or one-shot, then calls FindCloseChangeNotification.
+// RVAs: retail_167=0x000DAC90, steam_167=0x000DAAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_DirectoryWatch_WatchLoop = 6795u;
+
+// [function] EAIO_DirectoryWatch_Shutdown | uint32_t EAIO_DirectoryWatch_Shutdown(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears initialized flag at +4, stops the watch thread via 0x000DAC40, and closes handles at +0x220 and +0x228.
+// RVAs: retail_167=0x000DAD40, steam_167=0x000DAB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_DirectoryWatch_Shutdown = 6796u;
+
+// [function] EASTL_BasicString16_Resize | void EASTL_BasicString16_Resize(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resizes a UTF-16 basic_string by moving the 2-byte null terminator down when shrinking or appending zero char16_t elements via s3al_fn_6800 when growing.
+// RVAs: retail_167=0x000DAFB0, steam_167=0x000DADE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_BasicString16_Resize = 6801u;
+
+// [function] EAIO_FileNotification_Start | uint32_t EAIO_FileNotification_Start(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO FileNotification::Start: opens watched directory (+0xc) via CreateFileW with flags 0x42000000, creates an event, and spawns the monitor thread via _beginthreadex.
+// RVAs: retail_167=0x000DB460, steam_167=0x000DB290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_FileNotification_Start = 6804u;
+
 // [function] FileReadStream_AddRef | uint32_t FileReadStream_AddRef(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Increments the FileReadStream reference count at +0x210 and returns it; adjacent to FileReadStream_Release and called by EAIO file stream consumers.
 // RVAs: retail_167=0x000DB550, steam_167=0x000DB380, ea_169=unmapped, origin_169=unmapped
@@ -21847,6 +24822,11 @@ inline constexpr uint32_t FileReadStream_AddRef = 6805u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_FileReadStream slot 2/20: decrements refcount at in_ECX[0x84] and invokes vtable slot 0 with arg 1 to self-delete when it drops below 2.
 // RVAs: retail_167=0x000DB560, steam_167=0x000DB390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FileReadStream_Release = 6806u;
+
+// [function] FileStream_SetPathUtf8 | void FileStream_SetPathUtf8(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO FileStream::SetPath(const char8_t*): checks handle at +0x4 is -1 and converts UTF-8 (0xfde9) path to UTF-16 buffer at +0x8 with MAX_PATH (0x104).
+// RVAs: retail_167=0x000DB580, steam_167=0x000DB3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FileStream_SetPathUtf8 = 6807u;
 
 // [function] FileStream_SetPath | void FileStream_SetPath(int param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Copies up to 0x104 wide chars into this+0x08 via wcsncpy when the file handle at +0x04 is closed (-1); adjacent to FileReadStream_Release.
@@ -21863,10 +24843,20 @@ inline constexpr uint32_t FileStream_Close = 6811u;
 // RVAs: retail_167=0x000DB840, steam_167=0x000DB670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FileReadStream_GetLength = 6814u;
 
+// [function] FileStream_SetSize | uint32_t FileStream_SetSize(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Saves position via vslot +0x24, seeks with SetFilePointerEx, calls SetEndOfFile, restores position via vslot +0x28, and records GetLastError() at +0x224.
+// RVAs: retail_167=0x000DB880, steam_167=0x000DB6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FileStream_SetSize = 6815u;
+
 // [function] FileReadStream_GetPosition | uint FileReadStream_GetPosition(void * this, uint origin)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000DB910, steam_167=0x000DB740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FileReadStream_GetPosition = 6816u;
+
+// [function] FileStream_SetPosition | uint32_t FileStream_SetPosition(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Maps seek origin 0/1/2 and calls SetFilePointerEx on handle at +4, recording GetLastError() at +0x224 on failure.
+// RVAs: retail_167=0x000DB9A0, steam_167=0x000DB7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FileStream_SetPosition = 6817u;
 
 // [function] FileReadStream_GetAvailable | uint FileReadStream_GetAvailable(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21877,6 +24867,11 @@ inline constexpr uint32_t FileReadStream_GetAvailable = 6818u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Calls Win32 WriteFile on the handle at +0x04 and stores GetLastError() into +0x224 on failure; adjacent to FileStream_Read.
 // RVAs: retail_167=0x000DBA70, steam_167=0x000DB8A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FileStream_Write = 6819u;
+
+// [function] FileStream_Flush | bool FileStream_Flush(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Between FileStream_Write and FileReadStream_Construct; calls Win32 FlushFileBuffers on handle at +4 and saves GetLastError() at +0x224 on failure.
+// RVAs: retail_167=0x000DBAB0, steam_167=0x000DB8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FileStream_Flush = 6820u;
 
 // [function] FileReadStream_Construct | void * FileReadStream_Construct(void * this, void * widePath)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21938,25 +24933,55 @@ inline constexpr uint32_t EAIO_File_GetAttributes = 6833u;
 // RVAs: retail_167=0x000DBEC0, steam_167=0x000DBCF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_File_GetTime = 6834u;
 
+// [function] EAIO_File_GetTimeA | uint64_t EAIO_File_GetTimeA(uint32_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls _stat64i32 on narrow path param_1 and returns creation, modification, or access time for param_2 values 1, 2, or 4.
+// RVAs: retail_167=0x000DBF20, steam_167=0x000DBD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_File_GetTimeA = 6835u;
+
+// [function] EAIO_File_SetTime | bool EAIO_File_SetTime(uint32_t param_1,uint8_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO File::SetTime: queries existing timestamps via _wstat64i32 for unmodified flags (bit 2 mtime, bit 4 atime) and updates via _wutime64; sits next to EAIO_File_GetTime.
+// RVAs: retail_167=0x000DBF80, steam_167=0x000DBDB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_File_SetTime = 6836u;
+
 // [function] FilePath_GetTempDirectoryW | int FilePath_GetTempDirectoryW(uint32_t param_1,uint32_t param_2)
 // Wave 69: Returns cached override temp path or GetTempPathW + GetLongPathNameW.
 // RVAs: retail_167=0x000DC030, steam_167=0x000DBE60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FilePath_GetTempDirectoryW = 6837u;
+
+// [function] EAIO_GetTempDirectoryW | uint32_t EAIO_GetTempDirectoryW(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Returns cached temp directory if set, else calls GetTempPathW and GetLongPathNameW; called by EAIO_MakeTempPathName.
+// RVAs: retail_167=0x000DC0A0, steam_167=0x000DBED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_GetTempDirectoryW = 6838u;
 
 // [function] FilePath_DirectoryExistsW | uint32_t FilePath_DirectoryExistsW(short *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Returns 1 if GetFileAttributesW(param_1) succeeds and has FILE_ATTRIBUTE_DIRECTORY (0x10) set, else 0 (neighbor FilePath_GetTempDirectoryW).
 // RVAs: retail_167=0x000DC130, steam_167=0x000DBF60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FilePath_DirectoryExistsW = 6839u;
 
+// [function] EAIO_Directory_GetCurrentWorkingDirectoryW | int EAIO_Directory_GetCurrentWorkingDirectoryW(short *param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls _wgetcwd into buffer, normalizes trailing separator via s3al_fn_6956, and returns the resulting UTF-16 string length.
+// RVAs: retail_167=0x000DC180, steam_167=0x000DBFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Directory_GetCurrentWorkingDirectoryW = 6841u;
+
 // [function] EAIO_File_IsWritable | uint32_t EAIO_File_IsWritable(uint32_t param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Calls GetFileAttributesW and returns 1 iff the file exists without FILE_ATTRIBUTE_READONLY (bit 0); called by LotLayer_BuildSaveFilename and Lot_Save_Slot.
 // RVAs: retail_167=0x000DC1D0, steam_167=0x000DC000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_File_IsWritable = 6842u;
 
+// [function] EAIO_GetDriveFreeSpaceW | uint64_t EAIO_GetDriveFreeSpaceW(short *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Extracts drive root prefix from UTF-16 path, appends backslash, and queries free space via GetDiskFreeSpaceExW.
+// RVAs: retail_167=0x000DC220, steam_167=0x000DC050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_GetDriveFreeSpaceW = 6843u;
+
 // [function] EAIO_GetSpecialFolderPathW | uint32_t EAIO_GetSpecialFolderPathW(int param_1,short *param_2,char param_3,uint32_t param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resolves Windows special folder via SHELL32!SHGetFolderPathW
 // RVAs: retail_167=0x000DC2D0, steam_167=0x000DC100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_GetSpecialFolderPathW = 6844u;
+
+// [function] EAIO_File_Exists | uint8_t EAIO_File_Exists(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Converts narrow path to PathString16, calls GetFileAttributesW, and returns 1 only when valid and FILE_ATTRIBUTE_DIRECTORY (0x10) is clear.
+// RVAs: retail_167=0x000DC5B0, steam_167=0x000DC2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_File_Exists = 6845u;
 
 // [function] EAIO_File_Remove | bool EAIO_File_Remove(uint32_t param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts param_1 to a wide 'Services/EAIO/PathString', calls DeleteFileW, frees any heap allocation, and returns true on success.
@@ -21977,6 +25002,21 @@ inline constexpr uint32_t EAIO_MakeTempPathName = 6849u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Normalizes a PathString to UTF-16 and checks GetFileAttributesW for FILE_ATTRIBUTE_DIRECTORY (0x10).
 // RVAs: retail_167=0x000DCCC0, steam_167=0x000DC9C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_DirectoryExists = 6850u;
+
+// [function] EAIO_Directory_Remove | uint32_t EAIO_Directory_Remove(int param_1,char param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO Directory::Remove: delegates to recursive helper when param_2 != 0, otherwise strips trailing '\\', '/', or ':' and calls RemoveDirectoryW.
+// RVAs: retail_167=0x000DCF00, steam_167=0x000DCC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Directory_Remove = 6852u;
+
+// [function] EAIO_Directory_EnsureExists | uint32_t EAIO_Directory_EnsureExists(short *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAIO Directory::EnsureExists: returns 1 if GetFileAttributesW reports FILE_ATTRIBUTE_DIRECTORY (0x10), otherwise delegates to the directory creation helper.
+// RVAs: retail_167=0x000DD2F0, steam_167=0x000DCFF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Directory_EnsureExists = 6856u;
+
+// [function] Stream_CopyStream | int Stream_CopyStream(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near Stream_ReadBoolean; queries source GetAvailable (vtable+0x1c) and copies up to param_3 bytes in 0x800-byte chunks via Read (+0x30) and Write (+0x38).
+// RVAs: retail_167=0x000DD7B0, steam_167=0x000DD410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_CopyStream = 6857u;
 
 // [function] Stream_ReadBoolean | bool Stream_ReadBoolean(void * stream, void * outBoolean)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22028,6 +25068,11 @@ inline constexpr uint32_t Stream_ReadUInt32 = 6868u;
 // RVAs: retail_167=0x000DDAF0, steam_167=0x000DD750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_ReadLengthPrefixedBytes = 6869u;
 
+// [function] Stream_ReadLengthPrefixedString16ByByteOrder | int Stream_ReadLengthPrefixedString16ByByteOrder(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by ShaderSet_ReadVariantParametersAndBytecode; reads 32-bit length with optional byte swap, then reads uint16 units with endian swapping (or seeks back if null buffer).
+// RVAs: retail_167=0x000DDBF0, steam_167=0x000DD850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_ReadLengthPrefixedString16ByByteOrder = 6870u;
+
 // [function] Stream_ReadByteLine | uint __cdecl Stream_ReadByteLine(void * stream, void * buffer, uint capacity)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000DDD10, steam_167=0x000DD970, ea_169=unmapped, origin_169=unmapped
@@ -22043,6 +25088,11 @@ inline constexpr uint32_t Stream_WriteBoolean = 6872u;
 // RVAs: retail_167=0x000DDE30, steam_167=0x000DDA90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_WriteByte = 6873u;
 
+// [function] Stream_WriteBytes | void Stream_WriteBytes(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Between Stream_WriteByte and Stream_WriteUInt16; forwards buffer and count directly to IStream::Write (vtable+0x38).
+// RVAs: retail_167=0x000DDE50, steam_167=0x000DDAB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteBytes = 6874u;
+
 // [function] Stream_WriteUInt16 | byte Stream_WriteUInt16(void * stream, ushort value, uint endianFlag)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000DDE70, steam_167=0x000DDAD0, ea_169=unmapped, origin_169=unmapped
@@ -22052,6 +25102,11 @@ inline constexpr uint32_t Stream_WriteUInt16 = 6875u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Writes param_3 uint16 values to stream vtable +0x38, bulk-writing when endian mode param_4 == 1 or byte-swapping each element otherwise; adjacent to Stream_WriteUInt16.
 // RVAs: retail_167=0x000DDEA0, steam_167=0x000DDB00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_WriteUInt16Array = 6876u;
+
+// [function] Stream_WriteUInt16ByByteOrder | void Stream_WriteUInt16ByByteOrder(int *param_1,uint16_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Between Stream_WriteUInt16Array and Stream_WriteUInt16ArrayByByteOrder; swaps 16-bit value when byte order != 1 and writes 2 bytes via vtable+0x38.
+// RVAs: retail_167=0x000DDF20, steam_167=0x000DDB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteUInt16ByByteOrder = 6877u;
 
 // [function] Stream_WriteUInt16ArrayByByteOrder | uint32_t Stream_WriteUInt16ArrayByByteOrder(int *param_1,uint16_t *param_2,int param_3,uint32_t param_4)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Writes param_3 16-bit integers via stream vtable +0x38, byte-swapping each element when param_4 != 1; adjacent to Stream_WriteUInt32 and called by TerrainMeshResource_Write.
@@ -22082,6 +25137,11 @@ inline constexpr uint32_t Stream_WriteUInt64ArrayByByteOrder = 6884u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Neighbor of Stream_WriteUInt64ArrayByByteOrder; computes strlen if param_3 is -1, byte-swaps the 4-byte length when param_4 != 1, and writes length plus bytes via stream vtable +0x38.
 // RVAs: retail_167=0x000DE1D0, steam_167=0x000DDE30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_WriteLengthPrefixedStringByByteOrder = 6886u;
+
+// [function] Stream_WriteLengthPrefixedString16ByByteOrder | void Stream_WriteLengthPrefixedString16ByByteOrder(int *param_1,short *param_2,uint32_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Writes byte-order-swapped 32-bit length via vslot +0x38 (computing length when param_3 == -1) followed by Stream_WriteUInt16Array.
+// RVAs: retail_167=0x000DE260, steam_167=0x000DDEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteLengthPrefixedString16ByByteOrder = 6887u;
 
 // [function] Stream_WriteLine | char Stream_WriteLine(int *param_1,char *param_2,int param_3,int param_4)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Writes a string via stream vtable +0x38 and appends CRLF (0x0a0d) or LF according to line-ending mode param_4; called by ArgScriptParser_ProcessFile and ArgScriptParser_ProcessStream.
@@ -22118,6 +25178,11 @@ inline constexpr uint32_t StreamBuffer_GetPosition = 6895u;
 // RVAs: retail_167=0x000DE4F0, steam_167=0x000DE150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamBuffer_GetAvailable = 6896u;
 
+// [function] StreamBuffer_SetBufferSizes | uint32_t StreamBuffer_SetBufferSizes(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by StreamBuffer_Construct; handles sentinel sizes -2/-1 (default 2000), clamps [4, 16000000], and calls EAIO_StreamBuffer_Realloc.
+// RVAs: retail_167=0x000DE560, steam_167=0x000DE1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamBuffer_SetBufferSizes = 6898u;
+
 // [function] StreamBuffer_SetSize | uint8_t StreamBuffer_SetSize(uint32_t param_1)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 8/31 of vt_StreamBuffer; clears read buffer fields (+0x20/+0x24), flushes via s3al_fn_6897(), calls inner vtable offset +0x20, and syncs position from inner offset +0x24(0).
 // RVAs: retail_167=0x000DE640, steam_167=0x000DE2A0, ea_169=unmapped, origin_169=unmapped
@@ -22137,6 +25202,16 @@ inline constexpr uint32_t StreamBuffer_Read = 6901u;
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_StreamBuffer slot 13: flushes pending write bytes (+0x34) from buffer (+0x28) to underlying stream (+4) via vtbl+0x38, updating stream positions at +0x10 and +0x30.
 // RVAs: retail_167=0x000DE8F0, steam_167=0x000DE550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamBuffer_Flush = 6902u;
+
+// [function] StreamBuffer_WriteBuffered | char StreamBuffer_WriteBuffered(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by StreamBuffer_Write; copies data into write buffer (offset 0x28/0x2c/0x34) and flushes via helper when capacity is exceeded.
+// RVAs: retail_167=0x000DE900, steam_167=0x000DE560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamBuffer_WriteBuffered = 6903u;
+
+// [function] StreamBuffer_SetStream | uint8_t StreamBuffer_SetStream(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by StreamBuffer_Construct and Services_CsvFile_Construct; flushes old stream, resets buffer offsets, AddRefs new stream, queries flags/pos, and Releases old stream.
+// RVAs: retail_167=0x000DE9B0, steam_167=0x000DE610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamBuffer_SetStream = 6904u;
 
 // [function] StreamBuffer_Close | uint32_t StreamBuffer_Close(void)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 6/31 of vt_StreamBuffer; flushes via s3al_fn_6897(), resets buffer/position fields at +0xc..+0x34, and delegates to inner vtable offset +0x18 (IStream::Close).
@@ -22188,10 +25263,20 @@ inline constexpr uint32_t MemoryStream_GetPosition = 6923u;
 // RVAs: retail_167=0x000DEF60, steam_167=0x000DEBE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MemoryStream_SharedPointer_Construct = 6925u;
 
+// [function] MemoryStream_CopyConstruct | void MemoryStream_CopyConstruct(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near MemoryStream_SharedPointer_Construct; initializes vtable 0x00fb6c00, copies MemoryStream fields, zeroes position, and increments shared backing refcount at +0xc.
+// RVAs: retail_167=0x000DEFB0, steam_167=0x000DEC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_CopyConstruct = 6926u;
+
 // [function] EAIO_MemoryStream_SetData | uint8_t EAIO_MemoryStream_SetData(int param_1,int param_2,char param_3,uint8_t param_4,int *param_5)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EA::IO::MemoryStream::SetData implementation allocating backing storage with tags 'Services/EAIO/EAStreamMemory/data' and 'Services/EAIO/EAStreamMemory/ptr'.
 // RVAs: retail_167=0x000DF010, steam_167=0x000DEC90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_MemoryStream_SetData = 6927u;
+
+// [function] MemoryStream_SetSharedPointerData | uint32_t MemoryStream_SetSharedPointerData(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by 0x000DF460; swaps shared backing pointer with refcount add/release via MemoryBacking_ReleaseReference, sets size/capacity, and resets position.
+// RVAs: retail_167=0x000DF160, steam_167=0x000DEDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_SetSharedPointerData = 6928u;
 
 // [function] MemoryStream_ReplaceBackingCapacity
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22213,6 +25298,11 @@ inline constexpr uint32_t MemoryStream_Read = 6931u;
 // RVAs: retail_167=0x000DF370, steam_167=0x000DEFF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_MemoryStream_Write = 6932u;
 
+// [function] MemoryStream_ConstructFromSharedPointer | void MemoryStream_ConstructFromSharedPointer(int param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near EAIO_MemoryStream_Construct; sets vtable 0x00fb6c00, 1.5f growth factor (0x3fc00000), and attaches SharedPointer backing via 0x000DF160.
+// RVAs: retail_167=0x000DF460, steam_167=0x000DF0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_ConstructFromSharedPointer = 6933u;
+
 // [function] EAIO_MemoryStream_Construct | void EAIO_MemoryStream_Construct(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Constructs an EAIO MemoryStream with vtable 0x00fb6c00, growth factor 1.5f (0x3fc00000), and calls EAIO_MemoryStream_SetData when a buffer or size is provided.
 // RVAs: retail_167=0x000DF4C0, steam_167=0x000DF120, ea_169=unmapped, origin_169=unmapped
@@ -22222,6 +25312,21 @@ inline constexpr uint32_t EAIO_MemoryStream_Construct = 6934u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: EA::IO::MemoryStream::SetSize at vt_MemoryStream[s8/24] (shared with vt_EACallStack_EntryCache[s8/15] and vt_IStream[s23/30]); updates logical size (+0x10), clamps position (+0x18), or calls MemoryStream_ReplaceBackingCapacity when resize f
 // RVAs: retail_167=0x000DF530, steam_167=0x000DF190, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_MemoryStream_SetSize = 6935u;
+
+// [function] EAIO_Utf16ToUtf8 | int EAIO_Utf16ToUtf8(uint8_t *param_1,uint32_t param_2,uint16_t *param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Encodes UTF-16 code units (param_3, length param_4) to UTF-8 bytes (param_1, capacity param_2) using 0xc0 lead-byte encoding for values below 0x800.
+// RVAs: retail_167=0x000DF580, steam_167=0x000DF1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Utf16ToUtf8 = 6936u;
+
+// [function] EAIO_ConvertUtf8ToUtf16 | int EAIO_ConvertUtf8ToUtf16(uint16_t *param_1,uint32_t param_2,uint8_t *param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Decodes UTF-8 byte span into UTF-16 buffer using the UTF-8 sequence length table at 0x114d7f0 and validating continuation bytes (0x80..0xbf).
+// RVAs: retail_167=0x000DF720, steam_167=0x000DF380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_ConvertUtf8ToUtf16 = 6937u;
+
+// [function] EAIO_WideStringsEqual | uint32_t EAIO_WideStringsEqual(uint16_t *param_1,uint16_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Compares two null-terminated UTF-16 strings for equality and returns 1/0 in AL; called by EAIO_DirectoryIterator_Read.
+// RVAs: retail_167=0x000DF840, steam_167=0x000DF4A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_WideStringsEqual = 6938u;
 
 // [function] EAIO_StrlenW | int EAIO_StrlenW(short *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Returns the length of a null-terminated UTF-16 string; called by FilePath_GetTempDirectoryW and EAIO_GetSpecialFolderPathW.
@@ -22233,15 +25338,80 @@ inline constexpr uint32_t EAIO_StrlenW = 6939u;
 // RVAs: retail_167=0x000DF890, steam_167=0x000DF4F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStdC_Strlcpy16 = 6940u;
 
+// [function] EAIO_FnMatch_RangeMatchW | uint32_t EAIO_FnMatch_RangeMatchW(uint16_t *param_1,uint16_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): UTF-16 bracket character-class matcher matching BSD/EAIO FnMatch rangematch with '!'/'^' negation, ']' terminator, '\\' escape (flag 0x02), tolower folding (flag 0x20), and '-' ranges.
+// RVAs: retail_167=0x000DFA20, steam_167=0x000DF5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_FnMatch_RangeMatchW = 6942u;
+
+// [function] EAIO_FnMatch16 | bool EAIO_FnMatch16(short *param_1,short *param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches a UTF-16 pattern against a path using '*', '.', '/', tolower_exref, and EAIO FnMatch flag bits (1, 4, 8).
+// RVAs: retail_167=0x000DFB40, steam_167=0x000DF6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_FnMatch16 = 6943u;
+
+// [function] EAIO_Path_FindComponentR | short * EAIO_Path_FindComponentR(short *param_1,short *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans a UTF-16 path range backward skipping trailing '/', '\', and ':' to the start of the previous component while preserving leading UNC '\\' or '//'.
+// RVAs: retail_167=0x000E0020, steam_167=0x000DFBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_FindComponentR = 6949u;
+
+// [function] EAIO_Path_GetPathComponentStart | short * EAIO_Path_GetPathComponentStart(short *param_1,short *param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Steps forward (index > 0) or backward via FindComponentR (index < 0) across UTF-16 path components to return the start pointer of the requested component.
+// RVAs: retail_167=0x000E00C0, steam_167=0x000DFC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_GetPathComponentStart = 6950u;
+
+// [function] EAIO_Path_GetPathComponentEnd | uint32_t EAIO_Path_GetPathComponentEnd(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Steps forward (index >= 0) or backward via FindComponentR (index < 0) across UTF-16 path components and strips any trailing '/' or '\' separator.
+// RVAs: retail_167=0x000E0140, steam_167=0x000DFCC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_GetPathComponentEnd = 6951u;
+
+// [function] EAIO_Path_FindFileName | short * EAIO_Path_FindFileName(short *param_1,short *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans a UTF-16 path backward from pEnd to the last '\', '/', or ':' separator (keeping pEnd when ending in a separator or equal to UNC '\\').
+// RVAs: retail_167=0x000E01E0, steam_167=0x000DFD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_FindFileName = 6952u;
+
 // [function] EAIO_Path_GetFileName | char * EAIO_Path_GetFileName(char *param_1,char *param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Matches EA::IO::Path::GetFileName logic (npos scan, separator backward scan for '/', '\', ':', and UNC '\\' prefix handling), called by EACallstack_GetModuleBaseAddress.
 // RVAs: retail_167=0x000E0270, steam_167=0x000DFDF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_Path_GetFileName = 6953u;
 
+// [function] EAIO_Path_GetFileExtensionW | short * EAIO_Path_GetFileExtensionW(short *param_1,short *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): UTF-16 EA::IO::Path::GetFileExtension handling sentinel _DAT_011c8e2c, trailing separators, UNC '\\\\' prefix, and backward scan for '.'; called by EAText_LoadFontFile, EACallstack_FindSymbolFile, and EACallstack_OpenSymbolDB.
+// RVAs: retail_167=0x000E02E0, steam_167=0x000DFE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_GetFileExtensionW = 6954u;
+
+// [function] EAIO_Path_GetFileExtension | char * EAIO_Path_GetFileExtension(char *param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): ASCII EA::IO::Path::GetFileExtension twin of 0x000E02E0 handling sentinel _DAT_011c8e30, trailing separators, UNC '\\\\' prefix, and backward scan for '.'; called by EACallstack_GetModuleBaseAddress.
+// RVAs: retail_167=0x000E0370, steam_167=0x000DFEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_GetFileExtension = 6955u;
+
 // [function] EAIO_NormalizePathSeparatorsW | void EAIO_NormalizePathSeparatorsW(uint32_t *param_1,short param_2)
 // Wave 91: parallel sandwiched (100% named callers & callees): Replaces all '/' (0x2f) and '\\' (0x5c) characters in a UTF-16 path string range with the specified separator; called with 0x5c.
 // RVAs: retail_167=0x000E0470, steam_167=0x000DFFF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_NormalizePathSeparatorsW = 6958u;
+
+// [function] EASTL_BasicString16_PushBack | void EASTL_BasicString16_PushBack(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Grows a UTF-16 basic_string buffer when mpEnd + 2 == mpCapacity, appends one char16_t element, and writes the trailing 2-byte null terminator.
+// RVAs: retail_167=0x000E0700, steam_167=0x000E0280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_BasicString16_PushBack = 6962u;
+
+// [function] EASTL_UpperBoundUInt32 | void EASTL_UpperBoundUInt32(int param_1,int param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Performs binary search over a sorted uint32_t range advancing past elements <= *param_3, matching eastl::upper_bound.
+// RVAs: retail_167=0x000E0D20, steam_167=0x000E0810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_UpperBoundUInt32 = 6973u;
+
+// [function] EASTL_PrimeRehashPolicy_GetPrevBucketCount | uint32_t EASTL_PrimeRehashPolicy_GetPrevBucketCount(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Searches the 256-entry uint32 prime table [0x00fb9580, 0x00fb9980) via s3al_fn_6973 and returns the previous prime element *(iVar1 - 4).
+// RVAs: retail_167=0x000E0D60, steam_167=0x000E0850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_PrimeRehashPolicy_GetPrevBucketCount = 6974u;
+
+// [function] EASTL_PrimeRehashPolicy_GetNextBucketCount | int EASTL_PrimeRehashPolicy_GetNextBucketCount(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls UInt32Range_LowerBound on prime table [0x00fb9580, 0x00fb9980), updates mnNextResize (in_ECX[2]) to ceil(prime * mfMaxLoadFactor), and returns the prime.
+// RVAs: retail_167=0x000E0D80, steam_167=0x000E0870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_PrimeRehashPolicy_GetNextBucketCount = 6975u;
+
+// [function] EASTL_PrimeRehashPolicy_GetBucketCount | int EASTL_PrimeRehashPolicy_GetBucketCount(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Divides param_1 by mfMaxLoadFactor, calls UInt32Range_LowerBound on prime table [0x00fb9580, 0x00fb9980), updates mnNextResize (in_ECX[2]) to ceil(prime * mfMaxLoadFactor), and returns the prime.
+// RVAs: retail_167=0x000E0E00, steam_167=0x000E08F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_PrimeRehashPolicy_GetBucketCount = 6976u;
 
 // [function] HashGrowth_SelectPrimeCapacity | void __thiscall HashGrowth_SelectPrimeCapacity(void * outputGrowth, uint bucketCount, uint currentCount, uint increment)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22253,6 +25423,31 @@ inline constexpr uint32_t HashGrowth_SelectPrimeCapacity = 6977u;
 // RVAs: retail_167=0x000E1030, steam_167=0x000E0B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_RBTreeIncrement = 6978u;
 
+// [function] EASTL_RBTreeDecrement | int * EASTL_RBTreeDecrement(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Textbook EASTL::RBTreeDecrement mirroring adjacent 0x000E1030:EASTL_RBTreeIncrement by returning rightmost on a red header node, descending left->right spine, or climbing while left child.
+// RVAs: retail_167=0x000E1070, steam_167=0x000E0B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTreeDecrement = 6979u;
+
+// [function] EASTL_RBTreeRotateLeft | int * EASTL_RBTreeRotateLeft(int *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Textbook EASTL::RBTreeRotateLeft(node, root) promoting node->right (*param_1) and updating child, parent, and root links.
+// RVAs: retail_167=0x000E10B0, steam_167=0x000E0BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTreeRotateLeft = 6980u;
+
+// [function] EASTL_RBTreeRotateRight | int * EASTL_RBTreeRotateRight(int *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Textbook EASTL::RBTreeRotateRight(node, root) promoting node->left (param_1[1]) and updating child, parent, and root links.
+// RVAs: retail_167=0x000E1100, steam_167=0x000E0BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTreeRotateRight = 6981u;
+
+// [function] EASTL_RBTreeInsert | void EASTL_RBTreeInsert(int *param_1,uint32_t *param_2,uint32_t *param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Links a new red-black tree node as red (color byte at +0xc), updates anchor min/max/root pointers, and runs RB-tree rebalance rotations matching eastl::RBTreeInsert.
+// RVAs: retail_167=0x000E1150, steam_167=0x000E0C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTreeInsert = 6982u;
+
+// [function] EASTL_RBTreeErase | void EASTL_RBTreeErase(int *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Finds the in-order successor when both children exist, splices out the target node, and rebalances the anchor tree matching eastl::RBTreeErase.
+// RVAs: retail_167=0x000E1330, steam_167=0x000E0E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTreeErase = 6983u;
+
 // [function] ThreadIdentity_GetCurrentCachedHandle | void * ThreadIdentity_GetCurrentCachedHandle(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000E1780, steam_167=0x000E1270, ea_169=unmapped, origin_169=unmapped
@@ -22263,10 +25458,40 @@ inline constexpr uint32_t ThreadIdentity_GetCurrentCachedHandle = 6987u;
 // RVAs: retail_167=0x000E1840, steam_167=0x000E1330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_GetTickCount = 6988u;
 
+// [function] EAThread_MutexParameters_Construct | void EAThread_MutexParameters_Construct(uint8_t param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread MutexParameters constructor: stores mbIntraProcess at +0 and copies up to 0xf chars of the optional mutex name into +1 via strncpy with null terminator at +0x10.
+// RVAs: retail_167=0x000E1B40, steam_167=0x000E1340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_MutexParameters_Construct = 6989u;
+
+// [function] EAThread_RWMutex_Init | uint32_t EAThread_RWMutex_Init(uint8_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread RWMutex::Init: builds MutexParameters (0x000E1B40), initializes two Semaphores (s3al_fn_7022), and initializes the Mutex (0x000E1BA0).
+// RVAs: retail_167=0x000E1850, steam_167=0x000E1380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_RWMutex_Init = 6990u;
+
+// [function] EAThread_RWMutex_Construct | void EAThread_RWMutex_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread RWMutex constructor: zeroes atomic counters (in_ECX[0..2]), constructs two Semaphores (s3al_fn_7024) and one Mutex (0x000E1CF0), and calls EAThread_RWMutex_Init.
+// RVAs: retail_167=0x000E18F0, steam_167=0x000E1420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_RWMutex_Construct = 6991u;
+
+// [function] EACondition_Wait | int EACondition_Wait(uint32_t param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Upstream EAThread Condition::Wait implementation using atomic waiter counter *in_ECX, signal count in_ECX[1], timeout count in_ECX[2] (0x3fffffff overflow guard), DualModeLock_Release, EASemaphore_Wait, internal lock &UNK_00fb9984, and s3al
+// RVAs: retail_167=0x000E1990, steam_167=0x000E14C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACondition_Wait = 6993u;
+
+// [function] EACondition_Signal | uint32_t EACondition_Signal(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Upstream EAThread Condition::Signal(bool bBroadcast) locking &UNK_00fb9984, waiting on semaphore when mnSignals == 0, subtracting mnTimedOut from mnWaiters, and waking one or all waiters.
+// RVAs: retail_167=0x000E1A60, steam_167=0x000E1590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACondition_Signal = 6994u;
+
 // [function] DualModeLock_Destruct | void DualModeLock_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Closes mutex handle or deletes CRITICAL_SECTION for DualModeLock
 // RVAs: retail_167=0x000E1B80, steam_167=0x000E1670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DualModeLock_Destruct = 6995u;
+
+// [function] EAThread_Mutex_Init | bool EAThread_Mutex_Init(char *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread Mutex::Init: creates a Win32 mutex via CreateMutexA when mbIntraProcess is 0, otherwise calls InitializeCriticalSection.
+// RVAs: retail_167=0x000E1BA0, steam_167=0x000E1690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_Mutex_Init = 6996u;
 
 // [function] DualModeLock_AcquireUntilTick
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22277,6 +25502,71 @@ inline constexpr uint32_t DualModeLock_AcquireUntilTick = 6997u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000E1CC0, steam_167=0x000E17B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DualModeLock_Release = 6998u;
+
+// [function] EAThread_Mutex_Construct | void EAThread_Mutex_Construct(int param_1,char param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread Mutex constructor: zeroes state (in_ECX[0..10]), sets mbIntraProcess=1, builds default MutexParameters if requested, and calls EAThread_Mutex_Init.
+// RVAs: retail_167=0x000E1CF0, steam_167=0x000E17E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_Mutex_Construct = 6999u;
+
+// [function] EAThreadPoolParameters_Construct | void EAThreadPoolParameters_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes default ThreadPoolParameters (min=0, max=4, initial=0, maxIdleTime=60000) and constructs embedded thread parameters via EAThread_Thread_Construct; called by SIGSThreadJobManager_ctor.
+// RVAs: retail_167=0x000E1D60, steam_167=0x000E1850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThreadPoolParameters_Construct = 7000u;
+
+// [function] EAThreadPool_Shutdown | uint64_t EAThreadPool_Shutdown(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Marks the EAThreadPool inactive, optionally clears queued jobs via 0x000E1DF0, sets worker exit flags, broadcasts condition variable, and waits until the worker list empties.
+// RVAs: retail_167=0x000E2110, steam_167=0x000E1C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThreadPool_Shutdown = 7007u;
+
+// [function] EAThreadPool_RemoveWorker | void EAThreadPool_RemoveWorker(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by EAThreadPool_WorkerProc to locate and destroy the worker's Thread object, unlink and free its list node, and atomically decrement the worker count at +0xc.
+// RVAs: retail_167=0x000E21F0, steam_167=0x000E1CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThreadPool_RemoveWorker = 7008u;
+
+// [function] EAThreadPool_Destruct | void EAThreadPool_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Shuts down the EAThreadPool with cancel mode 2, clears and frees job and worker lists, destroys both DualModeLocks, destructs the semaphore, and closes handle +0x44.
+// RVAs: retail_167=0x000E2290, steam_167=0x000E1D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThreadPool_Destruct = 7009u;
+
+// [function] EAThreadPool_Begin | int EAThreadPool_Begin(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread ThreadPool::Begin: atomically increments job id counter (+0x1c), packs the job descriptor, enqueues via 0x000E24A0, and returns the job id or -1 on failure.
+// RVAs: retail_167=0x000E2530, steam_167=0x000E2020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThreadPool_Begin = 7012u;
+
+// [function] EAThreadPool_Construct | void EAThreadPool_Construct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes atomic counters, condition, mutex, and job queue, constructs default parameters (min=0, max=4) when omitted, and calls EAThreadPool_Init; called by SIGSThreadJobManager_CreatePool.
+// RVAs: retail_167=0x000E2830, steam_167=0x000E2320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThreadPool_Construct = 7013u;
+
+// [function] EARWMutex_Lock | int EARWMutex_Lock(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Upstream EAThread RWMutex::Lock acquiring &UNK_00fb99dc, handling read (1) and write (2) modes, waiting via s3al_fn_6993 (EACondition_Wait), returning -2 on timeout, and recording writer thread via ThreadIdentity_GetCurrentCachedHandle.
+// RVAs: retail_167=0x000E2960, steam_167=0x000E2450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EARWMutex_Lock = 7015u;
+
+// [function] EARWMutex_Unlock | int EARWMutex_Unlock(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires the internal DualModeLock, releases exclusive or decrements shared lock count, and signals waiting writers or readers via s3al_fn_6994.
+// RVAs: retail_167=0x000E2A40, steam_167=0x000E2530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EARWMutex_Unlock = 7016u;
+
+// [function] EASemaphoreParameters_Construct | void EASemaphoreParameters_Construct(uint32_t param_1,uint8_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes SemaphoreParameters with initial count at +0, intra-process flag at +4, and null-terminated 16-byte name copied via strncpy at +5.
+// RVAs: retail_167=0x000E2BB0, steam_167=0x000E26A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASemaphoreParameters_Construct = 7020u;
+
+// [function] EASemaphore_Destruct | void EASemaphore_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Closes the Win32 semaphore handle stored at *this if non-null; called during EAThreadPool_Destruct.
+// RVAs: retail_167=0x000E2BF0, steam_167=0x000E26E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASemaphore_Destruct = 7021u;
+
+// [function] EASemaphore_Init | uint32_t EASemaphore_Init(int *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clamps initial count >= 0, copies the intra-process flag and optional name from SemaphoreParameters, and creates the semaphore with max count 0x3fffffff via CreateSemaphoreA.
+// RVAs: retail_167=0x000E2C00, steam_167=0x000E26F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASemaphore_Init = 7022u;
+
+// [function] EASemaphore_Post | uint32_t EASemaphore_Post(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Upstream EAThread Semaphore::Post updating atomic count in_ECX[1] and canceled count in_ECX[2] and calling Win32 ReleaseSemaphore; adjacent to EASemaphore_Wait.
+// RVAs: retail_167=0x000E2D20, steam_167=0x000E2810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASemaphore_Post = 7023u;
 
 // [function] EAThread_Thread_Construct | void EAThread_Thread_Construct(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Initializes an EA::Thread::Thread object (zeroing data pointers, setting thread id +0xc to -1, flag +0x10 to 0, and name +0x14 to empty string); called by NPMessageServerService_Init, ScriptService_Init, ResourceSystem_InitializeServices, a
@@ -22298,10 +25588,30 @@ inline constexpr uint32_t EAThread_GetStatus = 7030u;
 // RVAs: retail_167=0x000E3080, steam_167=0x000E2B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAThread_SetName = 7032u;
 
+// [function] EAThread_Wake | void EAThread_Wake(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread Thread::Wake: calls QueueUserAPC(PayloadCleanup_NoOperation, *mpThreadData, 0) when the thread handle is valid.
+// RVAs: retail_167=0x000E3220, steam_167=0x000E2D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_Wake = 7037u;
+
+// [function] EAThread_AllocThreadDynamicData | uint32_t * EAThread_AllocThreadDynamicData(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EAThread AllocateThreadDynamicData: claims a free 100-byte slot from the 128-entry pool at 0x11c9330 (flags at 0x11cc540) via atomic CAS, falling back to GeneralAllocator_MallocCallback(100).
+// RVAs: retail_167=0x000E3240, steam_167=0x000E2D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_AllocThreadDynamicData = 7038u;
+
 // [function] EAThread_FreeThreadDynamicData | void EAThread_FreeThreadDynamicData(int *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Precedes 0x000E3340 EAThread_Entry; closes thread HANDLE and clears the LOCKed slot flag at 0x11cc540 for static pool pointers (0x11c9330..0x11cc52f, stride 400) or frees heap data.
 // RVAs: retail_167=0x000E32B0, steam_167=0x000E2DA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAThread_FreeThreadDynamicData = 7039u;
+
+// [function] EAThread_Thread_Destruct | void EAThread_Thread_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Atomically decrements EAThreadDynamicData refcount at +0x20 and calls EAThread_FreeThreadDynamicData when it reaches zero; called from Service destructors.
+// RVAs: retail_167=0x000E3320, steam_167=0x000E2E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_Thread_Destruct = 7040u;
+
+// [function] EAThread_ThreadDynamicData_Release | void EAThread_ThreadDynamicData_Release(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Atomically decrements EAThreadDynamicData refcount (field +0x20) via pointer-to-pointer, returning pooled entries (0x11c9330..0x11cc52f) to slot array or freeing heap entries after CloseHandle.
+// RVAs: retail_167=0x000E3820, steam_167=0x000E3310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAThread_ThreadDynamicData_Release = 7045u;
 
 // [function] ElapsedClock_Restart | undefined __fastcall ElapsedClock_Restart(DWORD * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22318,6 +25628,11 @@ inline constexpr uint32_t Utf16_CompareLowByteCaseFoldedPrefix = 7049u;
 // RVAs: retail_167=0x000E3CA0, steam_167=0x000E3760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EATrace_TraceHelperTable_Create = 7068u;
 
+// [function] EATrace_TempTraceHelperMap_Clear | uint32_t EATrace_TempTraceHelperMap_Clear(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks &UNK_00fb9a4c, walks hash buckets at in_ECX[0xd]/in_ECX[0xe], destroys and frees each entry via DefaultAllocator(); called by EATrace_TempTraceHelperMap_StaticTerm and 0x000E4000.
+// RVAs: retail_167=0x000E3D50, steam_167=0x000E3810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATrace_TempTraceHelperMap_Clear = 7070u;
+
 // [function] Debug_GetLogTraceHelpers | void * Debug_GetLogTraceHelpers(void)
 // Wave 68: Returns lazy-initialized LogTraceHelpers singleton (tag 'Debug/LogTraceHelpers').
 // RVAs: retail_167=0x000E3E00, steam_167=0x000E38C0, ea_169=unmapped, origin_169=unmapped
@@ -22327,6 +25642,11 @@ inline constexpr uint32_t Debug_GetLogTraceHelpers = 7071u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Under DualModeLock, allocates a 0x28-byte object from DefaultAllocator tagged 'Debug/EATrace/TraceHelper' and initializes it via s3al_fn_7072.
 // RVAs: retail_167=0x000E3F90, steam_167=0x000E3A40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EATrace_TraceHelper_Create = 7075u;
+
+// [function] EATrace_TempTraceHelperMap_Destruct | void EATrace_TempTraceHelperMap_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls s3al_fn_7070 to clear entries, releases hash nodes and bucket array via Memory_FreeIfNonNull, and destroys the embedded mutex via CloseHandle or DeleteCriticalSection; paired with EATrace_TempTraceHelperMap_Construct.
+// RVAs: retail_167=0x000E4000, steam_167=0x000E3AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATrace_TempTraceHelperMap_Destruct = 7076u;
 
 // [function] EATrace_TempTraceHelperMap_Construct | void EATrace_TempTraceHelperMap_Construct(void)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EATrace_TempTraceHelperMap.
@@ -22358,6 +25678,16 @@ inline constexpr uint32_t EAAllocator_Memalign = 7092u;
 // RVAs: retail_167=0x000E4540, steam_167=0x000E3FD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocator_CreateShared = 7093u;
 
+// [function] GeneralAllocator_ReleaseShared | void GeneralAllocator_ReleaseShared(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by 0x000E45E0; releases shared GeneralAllocator global, calls GeneralAllocator_Shutdown_thunk and HeapFree on process heap, and clears global pointer.
+// RVAs: retail_167=0x000E4590, steam_167=0x000E4020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_ReleaseShared = 7094u;
+
+// [function] GeneralAllocator_InitShared | uint32_t GeneralAllocator_InitShared(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Registers/attaches shared GeneralAllocator OS global 0xee9b7413 via GeneralAllocator_CreateShared, verifies marker 0xbe at +0x10, and publishes global pointer.
+// RVAs: retail_167=0x000E45E0, steam_167=0x000E4070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_InitShared = 7095u;
+
 // [function] ZoneObject_Alloc | uint32_t * ZoneObject_Alloc(int param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a ZoneObject with a 0x10-byte allocator header from DefaultAllocator() using tag 'Services/MemoryMan/ZoneObject'.
 // RVAs: retail_167=0x000E46E0, steam_167=0x000E4170, ea_169=unmapped, origin_169=unmapped
@@ -22372,6 +25702,26 @@ inline constexpr uint32_t ZoneObject_AllocFromAllocator = 7098u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Frees an object allocated with a 16-byte header by invoking the allocator stored at ptr - 0x10 via vtable +0xc; paired with EA_AllocObject_A at 0x000E4300.
 // RVAs: retail_167=0x000E4340, steam_167=0x000E4230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EA_FreeObject = 7099u;
+
+// [function] PPMalloc_FixedAllocator_Shutdown | uint32_t PPMalloc_FixedAllocator_Shutdown(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): PPMalloc FixedAllocator::Shutdown: walks core block list (+0xc), invokes core free callback (+0x18, context +0x1c) on each block, and clears mpHead (+0x10).
+// RVAs: retail_167=0x000E47A0, steam_167=0x000E4250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PPMalloc_FixedAllocator_Shutdown = 7100u;
+
+// [function] PPMalloc_FixedAllocator_AddCore | uint32_t PPMalloc_FixedAllocator_AddCore(int *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): PPMalloc FixedAllocator::AddCore: allocates a core block via callback in_ECX[5] when param_1 is NULL, links it into mpCoreBlockList (+0xc), and chains free nodes via 0x000E47E0.
+// RVAs: retail_167=0x000E4840, steam_167=0x000E42F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PPMalloc_FixedAllocator_AddCore = 7103u;
+
+// [function] PPMalloc_FixedAllocator_Init | uint32_t PPMalloc_FixedAllocator_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): PPMalloc FixedAllocator::Init: configures object size, alignment, objects per block, and core alloc/free callbacks, then calls AddCore (0x000E4840) if no block is attached.
+// RVAs: retail_167=0x000E48A0, steam_167=0x000E4350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PPMalloc_FixedAllocator_Init = 7104u;
+
+// [function] PPMalloc_FixedAllocator_Construct | void PPMalloc_FixedAllocator_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): PPMalloc FixedAllocator constructor: sets defaults (alignment 8, 0x80 objects/block, GeneralAllocator_MallocCallback, s3al_fn_7161) and forwards all 8 arguments to Init (0x000E48A0).
+// RVAs: retail_167=0x000E4920, steam_167=0x000E43D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PPMalloc_FixedAllocator_Construct = 7105u;
 
 // [function] PPMalloc_Mutex_Lock | uint32_t PPMalloc_Mutex_Lock(int param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Calls EnterCriticalSection and increments the recursion count at +0x18; called by GeneralAllocator_ArenaCore_A and GeneralAllocator_Shutdown.
@@ -22397,6 +25747,11 @@ inline constexpr uint32_t GeneralAllocator_GetLargeBinIndex = 7111u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Formats narrow/wide hex memory dumps using "0123456789abcdef"; called only by GeneralAllocator_DescribeChunk.
 // RVAs: retail_167=0x000E4AD0, steam_167=0x000E4580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocator_FormatHexDump = 7112u;
+
+// [function] GeneralAllocator_DefaultTraceFunction | void GeneralAllocator_DefaultTraceFunction(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls OutputDebugStringA on non-null trace message; default trace callback inside GeneralAllocator (PPMalloc) band.
+// RVAs: retail_167=0x000E4CA0, steam_167=0x000E4750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_DefaultTraceFunction = 7113u;
 
 // [function] GeneralAllocator_PrevChunk | int GeneralAllocator_PrevChunk(int *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Returns the previous PPMalloc chunk pointer as param_1 - *param_1 using prev_size at offset 0; called by GeneralAllocator_Shutdown next to GeneralAllocator_request2size.
@@ -22428,6 +25783,11 @@ inline constexpr uint32_t GeneralAllocator_FreeCoreBlock = 7122u;
 // RVAs: retail_167=0x000E4E30, steam_167=0x000E48E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocator_DestroyLock = 7123u;
 
+// [function] GeneralAllocator_SetTopChunk | void GeneralAllocator_SetTopChunk(int param_1,char param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by 0x000E5870; updates top chunk pointer at +0x440, self-links it, and optionally inserts the old top chunk into the unsorted bin at +0x30.
+// RVAs: retail_167=0x000E50C0, steam_167=0x000E4B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_SetTopChunk = 7124u;
+
 // [function] GeneralAllocator_WriteFenceChunk | void GeneralAllocator_WriteFenceChunk(int param_1,uint32_t param_2)
 // Wave 91: parallel sandwiched (100% named callers & callees): PPMalloc GeneralAllocator helper writing the trailing fence chunk header and sentinels (8, 9) at the end of a core block; called by GeneralAllocator_Decommit.
 // RVAs: retail_167=0x000E5110, steam_167=0x000E4BC0, ea_169=unmapped, origin_169=unmapped
@@ -22437,6 +25797,46 @@ inline constexpr uint32_t GeneralAllocator_WriteFenceChunk = 7125u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Formats chunk debug info ('addr: 0x%08x%c', 'size: %10u (%8x)%c', 'data: %s%c', 'attr: %s %s%c', 'mapped', 'internal') into a buffer.
 // RVAs: retail_167=0x000E5170, steam_167=0x000E4C20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocator_DescribeChunk = 7126u;
+
+// [function] GeneralAllocator_GetUsableSize | int GeneralAllocator_GetUsableSize(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks mutex at +0x4e4, reads chunk header at param_1 - 0xc, validates next chunk prev-in-use bit if not mmapped (flag 2), and subtracts header overhead (0xc or 0x10).
+// RVAs: retail_167=0x000E52D0, steam_167=0x000E4D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_GetUsableSize = 7127u;
+
+// [function] GeneralAllocator_GetAllocationSize | uint32_t GeneralAllocator_GetAllocationSize(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks mutex at +0x4e4 and returns *(uint*)(param_1 - 0xc) & 0x7ffffff8; called by MemoryBudgetTracker_LogFree and MemoryBudgetTracker_LogAllocation.
+// RVAs: retail_167=0x000E5340, steam_167=0x000E4DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_GetAllocationSize = 7128u;
+
+// [function] GeneralAllocator_AllocCore | uint32_t * GeneralAllocator_AllocCore(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Aligns size to thresholds at +0x4d4/+0x4d8/+0x4dc and reserves/commits pages via VirtualAlloc (MEM_RESERVE 0x2000, MEM_COMMIT 0x1000, PAGE_READWRITE); counterpart to GeneralAllocator_FreeCore.
+// RVAs: retail_167=0x000E5380, steam_167=0x000E4E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_AllocCore = 7129u;
+
+// [function] GeneralAllocator_AddCore | uint32_t GeneralAllocator_AddCore(uint32_t *param_1,uint32_t param_2,uint8_t param_3,uint8_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by GeneralAllocator_InitBins and AudioAllocator_AllocPoolBlock; locks allocator critical section at +0x4e4 and adds/initializes a core block as top chunk.
+// RVAs: retail_167=0x000E5870, steam_167=0x000E5320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_AddCore = 7130u;
+
+// [function] GeneralAllocator_CommitCore | void GeneralAllocator_CommitCore(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by GeneralAllocator_MallocCore; walks core blocks (+0x460..+0x448), aligns commit to 64KB, and commits tail pages with VirtualAlloc(MEM_COMMIT, PAGE_READWRITE).
+// RVAs: retail_167=0x000E5A20, steam_167=0x000E54D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_CommitCore = 7131u;
+
+// [function] GeneralAllocator_Construct | void GeneralAllocator_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by GeneralAllocator_CreateShared and MemoryManHeap_Create; zeroes GeneralAllocator fields including the 0x400-byte bin table at offset 0x30.
+// RVAs: retail_167=0x000E5FF0, steam_167=0x000E5AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_Construct = 7132u;
+
+// [function] GeneralAllocatorDebug_GetDebugDataFromBlock | uint16_t * GeneralAllocatorDebug_GetDebugDataFromBlock(uint16_t *param_1,int param_2,uint16_t param_3,int param_4,uint32_t param_5,uint32_t *param_6)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Walks PPMalloc's backward TLV metadata footer (ushort total size at end followed by id/size records) from param_1+param_2-2, copying a matching param_3 entry with j_memcpy and returning its pointer.
+// RVAs: retail_167=0x000E7090, steam_167=0x000E6B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_GetDebugDataFromBlock = 7135u;
+
+// [function] GeneralAllocatorDebug_SetBlockData | short * GeneralAllocatorDebug_SetBlockData(uint32_t param_1,int param_2,short param_3,int param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Walks PPMalloc GeneralAllocatorDebug's reverse-linked trailing metadata entries (type/size uint16 header) to update or append a debug data entry.
+// RVAs: retail_167=0x000E7130, steam_167=0x000E6BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_SetBlockData = 7136u;
 
 // [function] GeneralAllocatorDebug_VerifyDelayedFreeFill | uint32_t GeneralAllocatorDebug_VerifyDelayedFreeFill(int param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Verifies the delayed-free chunk fill byte (this+0x509) across up to 0x100 bytes and reports 'GeneralAllocatorDebug::VerifyDelayedFreeFill failure.' on mismatch.
@@ -22448,15 +25848,50 @@ inline constexpr uint32_t GeneralAllocatorDebug_VerifyDelayedFreeFill = 7148u;
 // RVAs: retail_167=0x000E7E20, steam_167=0x000E78D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocatorDebug_Free = 7149u;
 
+// [function] GeneralAllocatorDebug_FreeDelayedFreeList | void GeneralAllocatorDebug_FreeDelayedFreeList(int param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires PPMalloc_Mutex_Lock(in_ECX+0x4e4) and drains the delayed-free list at in_ECX+0x550 by calling GeneralAllocatorDebug_Free while decrementing count (+0x560) and byte total (+0x564).
+// RVAs: retail_167=0x000E7EB0, steam_167=0x000E7960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_FreeDelayedFreeList = 7150u;
+
+// [function] GeneralAllocatorDebug_MallocAligned | int GeneralAllocatorDebug_MallocAligned(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks the PPMalloc mutex at +0x4e4, computes debug overhead via s3al_fn_7145, and calls GeneralAllocator_MemalignCore with delayed-free retry on OOM.
+// RVAs: retail_167=0x000E88C0, steam_167=0x000E8370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_MallocAligned = 7157u;
+
+// [function] GeneralAllocatorDebug_MallocAlignedTagged | uint32_t GeneralAllocatorDebug_MallocAlignedTagged(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Stores the 4 debug metadata arguments at +0x520..+0x52c under the mutex, delegates to 0x000E88C0, and clears the stored debug fields before unlocking.
+// RVAs: retail_167=0x000E89F0, steam_167=0x000E84A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_MallocAlignedTagged = 7158u;
+
+// [function] EAStackAllocator_DefaultCoreAlloc | void EAStackAllocator_DefaultCoreAlloc(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Default core allocation callback assigned by 0x000E8CB0, calling GeneralAllocator_Malloc(param_1, 0) and writing param_1 or 0 to the output size pointer.
+// RVAs: retail_167=0x000E8AB0, steam_167=0x000E8560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStackAllocator_DefaultCoreAlloc = 7160u;
+
 // [function] EAStackAllocator_Init | void EAStackAllocator_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Initializes an EA::Allocator::StackAllocator with optional preallocated buffer, block size, alloc/free callbacks (+0x14/+0x18), context (+0x1c), and 8-byte-aligned top pointer.
 // RVAs: retail_167=0x000E8AE0, steam_167=0x000E85B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStackAllocator_Init = 7162u;
 
+// [function] EAStackAllocator_AllocateNewBlock | uint32_t EAStackAllocator_AllocateNewBlock(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes grown block size (uVar3 + (uVar3 >> 2) + 0x1008 + param_1, min 0x2000), allocates via callback in_ECX+0x14, links block at in_ECX+4, 8-byte aligns start, and copies active object bytes via j_memcpy.
+// RVAs: retail_167=0x000E8B80, steam_167=0x000E8650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStackAllocator_AllocateNewBlock = 7163u;
+
 // [function] EAStackAllocator_Free | void EAStackAllocator_Free(int *param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Rolls back or frees all blocks (when param_1 is null) in an EA::Allocator::StackAllocator, walking block chains and checking block bounds [block+8, block->mpEnd].
 // RVAs: retail_167=0x000E8C20, steam_167=0x000E86F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStackAllocator_Free = 7164u;
+
+// [function] EAStackAllocator_Construct | void EAStackAllocator_Construct(uint32_t param_1,int param_2,void *param_3,void *param_4,uint32_t param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Sets default block size 0x2000, zeroes pointers, installs default callbacks s3al_fn_7160/s3al_fn_7161 when null, and invokes EAStackAllocator_Init when param_2 != -1.
+// RVAs: retail_167=0x000E8CB0, steam_167=0x000E8780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStackAllocator_Construct = 7165u;
+
+// [function] EAStackAllocator_MallocAligned | int EAStackAllocator_MallocAligned(uint32_t param_1,int param_2,int param_3,char param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes 8-byte-minimum aligned allocation with offset (param_2 - 1 | 7), calls s3al_fn_7163 (AllocateNewBlock) on overflow when param_4 != 0, and advances in_ECX[0xc]/in_ECX[0x10].
+// RVAs: retail_167=0x000E8D20, steam_167=0x000E8800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStackAllocator_MallocAligned = 7167u;
 
 // [function] FourWordRecords_Insert | void FourWordRecords_Insert(uint32_t *param_1,uint32_t *param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Inserts a 16-byte record into a vector handling self-aliasing and shifting via FourWordRecords_CopyBackward; called by ParameterBuilder_Append* helpers.
@@ -22473,6 +25908,11 @@ inline constexpr uint32_t EACallback_Processor_Construct = 7177u;
 // RVAs: retail_167=0x000E9580, steam_167=0x000E9000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallback_Init = 7179u;
 
+// [function] EACallback_Start | uint32_t EACallback_Start(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EACallback Start: if not yet started (+0x20), lazily calls EACallback_Init(0) when _DAT_011cc8a0 is NULL, registers via s3al_fn_7180, and records the started flag.
+// RVAs: retail_167=0x000E9850, steam_167=0x000E92D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallback_Start = 7181u;
+
 // [function] Clipboard_SetData | uint8_t Clipboard_SetData(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] OpenClipboard -> EmptyClipboard -> SetClipboardData -> CloseClipboard
 // RVAs: retail_167=0x000E9960, steam_167=0x000E93E0, ea_169=unmapped, origin_169=unmapped
@@ -22487,6 +25927,11 @@ inline constexpr uint32_t EAClipboard_Text16Data_Construct = 7186u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a UTF-16 clipboard data object of size count*2+0x1a tagged 'Services/UTFFoundation/EAClipboard/data', constructs it via s3al_fn_7186, and AddRefs via vslot +4; called by UiTextEdit_HandleKeyDown.
 // RVAs: retail_167=0x000E9AA0, steam_167=0x000E9500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAClipboard_CreateText16Data = 7187u;
+
+// [function] EAClipboard_GetData | uint32_t EAClipboard_GetData(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires clipboard lock UNK_00fb9ed4, searches (id, IData*) table starting at +0xc, AddRefs the matching object via vtable +0x4, and returns 1 if found; caller is UiTextEdit_HandleKeyDown.
+// RVAs: retail_167=0x000E9AF0, steam_167=0x000E9550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAClipboard_GetData = 7188u;
 
 // [function] EAClipboard_RemoveData | int EAClipboard_RemoveData(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Acquires DualModeLock_AcquireUntilTick and removes/releases either all clipboard entries (when id is -1) or the matching entry from the table at +0x0c; called by EAClipboard_SetData and Clipboard_UnregisterViewer.
@@ -22533,10 +25978,25 @@ inline constexpr uint32_t Clipboard_ViewerWndProc = 7201u;
 // RVAs: retail_167=0x000EA250, steam_167=0x000E9CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Clipboard_Construct = 7202u;
 
+// [function] UTFFoundation_CommandLine_FindSwitch | uint32_t UTFFoundation_CommandLine_FindSwitch(short *param_1,uint32_t param_2,uint32_t *param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Strips leading switch prefix chars from 0xfb9f8c, scans the CommandLine argv vector starting at param_4, and is called by App_StartupFlags.
+// RVAs: retail_167=0x000EA750, steam_167=0x000EA100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_CommandLine_FindSwitch = 7209u;
+
+// [function] UTFFoundation_CommandLine_Destruct | void UTFFoundation_CommandLine_Destruct(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Writes vtable 0x00fb9f98, frees two wide strings and the argv vector buffer via the allocator at +0x10; called by App_Run and 0x000EA9A0.
+// RVAs: retail_167=0x000EA920, steam_167=0x000EA380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_CommandLine_Destruct = 7213u;
+
 // [function] CommandLine_GetModuleFileNameW | int CommandLine_GetModuleFileNameW(int *param_1)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Dynamically resolves 'GetModuleFileNameW' from 'Kernel32.dll' and populates the output UTF-16 string buffer for CommandLine initialization.
 // RVAs: retail_167=0x000EA9C0, steam_167=0x000EA400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CommandLine_GetModuleFileNameW = 7214u;
+
+// [function] UTFFoundation_CommandLine_DeletingDtor | void UTFFoundation_CommandLine_DeletingDtor(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scalar deleting destructor calling UTFFoundation_CommandLine_Destruct (0x000EA920) and freeing this when bit 0 of param_1 is set.
+// RVAs: retail_167=0x000EA9A0, steam_167=0x000EA5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_CommandLine_DeletingDtor = 7216u;
 
 // [function] UTFFoundation_CommandLine_InsertArg | void UTFFoundation_CommandLine_InsertArg(uint32_t param_1,uint32_t param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Clamps index to the Services/UTFFoundation/CommandLine argument vector size, inserts the argument via s3al_fn_7221, and clears the cached command-line string.
@@ -22568,6 +26028,11 @@ inline constexpr uint32_t RefPack_CompressSmallHash = 7234u;
 // RVAs: retail_167=0x000EC0E0, steam_167=0x000EBB90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RefPack_CompressLargeHash = 7235u;
 
+// [function] RefPackCodec_DeletingDtor | void RefPackCodec_DeletingDtor(uint8_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Immediately follows RefPackCodec_ctor; sets vtable 0x00fba038 and frees memory when deleting flag bit 0 is set.
+// RVAs: retail_167=0x000EC540, steam_167=0x000EBFF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RefPackCodec_DeletingDtor = 7236u;
+
 // [function] RefPack_DecodeOrQuerySize | uint RefPack_DecodeOrQuerySize(ushort * param_1, uint param_2, byte * param_3, uint param_4, uint ignoredWord5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000EC560, steam_167=0x000EC010, ea_169=unmapped, origin_169=unmapped
@@ -22583,10 +26048,40 @@ inline constexpr uint32_t RefPack_HasPackedResourceHeader = 7238u;
 // RVAs: retail_167=0x000EC750, steam_167=0x000EC200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RefPackCodec_Compress = 7239u;
 
+// [function] Utf16_ToLowerChar | uint32_t Utf16_ToLowerChar(uint16_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Maps UTF-16 code units below 0x100 through the 256-byte lowercase lookup table at 0x114db30 (confirmed by 0x000FA830 mode 1 and neighbor Utf16String_MakeLower).
+// RVAs: retail_167=0x000EC940, steam_167=0x000EC3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf16_ToLowerChar = 7243u;
+
 // [function] GameUtils_HasValidFilenameChars | bool GameUtils_HasValidFilenameChars(short param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_HasValidFilenameChars (callers=2)
 // RVAs: retail_167=0x000EC960, steam_167=0x000EC410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GameUtils_HasValidFilenameChars = 7244u;
+
+// [function] Utf16_FindFirstOf | short * Utf16_FindFirstOf(short *param_1,short *param_2,short *param_3,short *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans UTF-16 range [param_1, param_2) and returns the first element matching any character in [param_3, param_4), or param_2 if none match; called by EAIO_NormalizeUNCPath.
+// RVAs: retail_167=0x000ECA20, steam_167=0x000EC490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf16_FindFirstOf = 7245u;
+
+// [function] Utf16_FindLastNotOf | int Utf16_FindLastNotOf(int param_1,int param_2,short *param_3,short *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans backward by 2-byte code units from param_1 down to param_2 returning the position just past the last UTF-16 char not present in [param_3, param_4).
+// RVAs: retail_167=0x000ECAB0, steam_167=0x000EC4D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf16_FindLastNotOf = 7246u;
+
+// [function] EAIO_Path_CompareWide | int EAIO_Path_CompareWide(uint16_t *param_1,int param_2,uint16_t *param_3,int param_4,int param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Compares two UTF-16 path ranges [begin, end) with separator equivalence ('\\' and '/') and filesystem-mode case flags, adjacent to Path_JoinWide.
+// RVAs: retail_167=0x000ECB40, steam_167=0x000EC520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_CompareWide = 7247u;
+
+// [function] EAIO_Path_EnsureTrailingSeparatorWide | uint32_t EAIO_Path_EnsureTrailingSeparatorWide(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Appends a trailing '\\' to a UTF-16 path if it is empty or does not already end with '\\', '/', or ':', adjacent to Path_JoinWide.
+// RVAs: retail_167=0x000ECC60, steam_167=0x000EC640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_EnsureTrailingSeparatorWide = 7248u;
+
+// [function] EAIO_Path_StripTrailingSeparatorWide | uint32_t EAIO_Path_StripTrailingSeparatorWide(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Adjacent to Path_JoinWide and Path_SplitWidePointers; checks trailing '\' (0x5c), '/' (0x2f), or ':' (0x3a) and null-terminates it.
+// RVAs: retail_167=0x000ECCB0, steam_167=0x000EC690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_StripTrailingSeparatorWide = 7249u;
 
 // [function] Path_JoinWide | int Path_JoinWide(short *param_1,short *param_2,short *param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Joins two wide path strings with a backslash separator when needed and returns the resulting length in UTF-16 code units; adjacent to Path_SplitWidePointers.
@@ -22598,10 +26093,45 @@ inline constexpr uint32_t Path_JoinWide = 7250u;
 // RVAs: retail_167=0x000ECEF0, steam_167=0x000EC8D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Path_SplitWidePointers = 7252u;
 
+// [function] EAIO_Path_SplitWide | void EAIO_Path_SplitWide(int param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls Path_SplitWidePointers and copies the drive, directory, filename, and extension slices (capped at 0xff chars) into optional null-terminated UTF-16 outputs.
+// RVAs: retail_167=0x000ED000, steam_167=0x000EC9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_SplitWide = 7253u;
+
+// [function] EAIO_GetFullPathW | uint32_t EAIO_GetFullPathW(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Checks whether param_2 is already an absolute path via s3al_fn_7257; otherwise resolves it with 0x000ED470, or copies it if length < 0x103.
+// RVAs: retail_167=0x000ED8C0, steam_167=0x000ED2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_GetFullPathW = 7259u;
+
+// [function] EAIO_ComparePathsW | void EAIO_ComparePathsW(int param_1,int param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expands both UTF-16 paths into 260-wchar stack buffers, lowercases for case-insensitive path systems (2, 3, 5, 6), and compares them with Utf16_CompareStrings.
+// RVAs: retail_167=0x000ED920, steam_167=0x000ED300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_ComparePathsW = 7260u;
+
+// [function] WideString_FindChar | int WideString_FindChar(short param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Searches an EASTL UTF-16 string ([in_ECX[0], in_ECX[1])) starting at index param_2 for character param_1, returning the index or -1; adjacent to WideString_Erase.
+// RVAs: retail_167=0x000EDC00, steam_167=0x000ED580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WideString_FindChar = 7263u;
+
+// [function] EASTL_FixedString16_CopyConstruct_Cap260 | void EASTL_FixedString16_CopyConstruct_Cap260(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Constructs an EASTL fixed_string<char16_t, 260> (inline buffer from +0x14 to +0x21c = 0x208 bytes) copying allocator and text from param_1; adjacent to EASTL_FixedString16_ConstructFromCStr_Cap260.
+// RVAs: retail_167=0x000EE460, steam_167=0x000EDDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString16_CopyConstruct_Cap260 = 7290u;
+
 // [function] EASTL_FixedString16_ConstructFromCStr_Cap260 | void EASTL_FixedString16_ConstructFromCStr_Cap260(short *param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs an 'EASTL fixed_string' of 260 char16_t inline capacity (offsets +5..+0x87 dwords) from a null-terminated UTF-16 string.
 // RVAs: retail_167=0x000EE4B0, steam_167=0x000EDE10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_FixedString16_ConstructFromCStr_Cap260 = 7291u;
+
+// [function] EASTL_FixedString16_ConstructSubstr_Cap260 | void EASTL_FixedString16_ConstructSubstr_Cap260(int *param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes an inline 260-char16 fixed_string buffer (in_ECX+5..in_ECX+0x87) and assigns a clamped substring [param_2, param_2+param_3) via s3al_fn_4636.
+// RVAs: retail_167=0x000EE510, steam_167=0x000EDE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString16_ConstructSubstr_Cap260 = 7292u;
+
+// [function] EAIO_Path_ReadNextSegment | uint32_t EAIO_Path_ReadNextSegment(uint32_t param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by EAIO_NormalizeUNCPath; reads a UTF-16 path segment starting at *param_2 up to backslash (0x5c), slash (0x2f), or colon (0x3a) and updates *param_2.
+// RVAs: retail_167=0x000EE580, steam_167=0x000EDF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_ReadNextSegment = 7294u;
 
 // [function] GameUtils_IsValidFilename | uint32_t GameUtils_IsValidFilename(uint16_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_IsValidFilename (callers=2)
@@ -22612,6 +26142,26 @@ inline constexpr uint32_t GameUtils_IsValidFilename = 7295u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '\\\\?\\UNC\\'
 // RVAs: retail_167=0x000EE940, steam_167=0x000EE330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_NormalizeUNCPath = 7296u;
+
+// [function] EAIO_Stream_ComputeCRC64 | uint64_t EAIO_Stream_ComputeCRC64(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads 0x100-byte chunks via IStream vtable+0x30 and updates a 64-bit CRC using the 8-byte-entry lookup table at 0x114eb30, returning the bitwise-inverted result.
+// RVAs: retail_167=0x000EF240, steam_167=0x000EEC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Stream_ComputeCRC64 = 7297u;
+
+// [function] EAIniFile_DetectEncoding | uint32_t EAIniFile_DetectEncoding(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads up to 0x80 bytes from the IStream at +0x434, restores stream position, and calls s3al_fn_7411 to detect text encoding (defaulting to 8).
+// RVAs: retail_167=0x000EF460, steam_167=0x000EEE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_DetectEncoding = 7304u;
+
+// [function] EAIniFile_SetBuffer | int EAIniFile_SetBuffer(int param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Replaces the EAIniFile buffer pointer (+0x100) and capacity (+0x108), freeing the prior buffer via Memory_FreeIfNonNull if it was heap-allocated; adjacent to EAIniFile_ReserveBuffer.
+// RVAs: retail_167=0x000EF4E0, steam_167=0x000EEED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_SetBuffer = 7305u;
+
+// [function] Utf16_FindFirstNotOf | short * Utf16_FindFirstNotOf(short *param_1,short *param_2,short *param_3,short *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans UTF-16 range [param_1, param_2) and returns the first element not present in [param_3, param_4), or param_2; called by GameUtils_IsValidFilename.
+// RVAs: retail_167=0x000ECA60, steam_167=0x000EEF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf16_FindFirstNotOf = 7306u;
 
 // [function] EAIniFile_ReserveBuffer | void EAIniFile_ReserveBuffer(uint32_t param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reserves a UTF-16 buffer (count * 2 bytes) with tag 'Services/UTFFoundation/EAIniFile', freeing the previous heap buffer if not using the inline buffer.
@@ -22637,6 +26187,11 @@ inline constexpr uint32_t Ini_ReadSectionFormattedValueOnNonzeroLookup = 7313u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_UTFFoundation_EAIniFile[s20] ensures the INI is loaded via vtbl+0x58(1), lowercases the section name with Utf16String_MakeLower, looks it up via s3al_fn_7328, optionally unloads via vtbl+0x24, and returns iter != end.
 // RVAs: retail_167=0x000F0830, steam_167=0x000F0310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFFoundation_EAIniFile_SectionExists = 7333u;
+
+// [function] EASTL_RBTree_FreeString16PairNodes | void EASTL_RBTree_FreeString16PairNodes(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Recursively destroys an RB-tree of 0x30-byte nodes each containing two UTF-16 basic_strings at +0x10 and +0x20, freeing via allocator vtable +0xc.
+// RVAs: retail_167=0x000F0950, steam_167=0x000F0500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTree_FreeString16PairNodes = 7335u;
 
 // [function] UTFFoundation_EAIniFile_Construct | void UTFFoundation_EAIniFile_Construct(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAIniFile ('Services/UTFFoundation/EAIniFile')
@@ -22667,6 +26222,16 @@ inline constexpr uint32_t UTFFoundation_EAIniFile_ConstructEx = 7348u;
 // Wave 73: Scalar deleting destructor for vt_UTFFoundation_EAIniFile.
 // RVAs: retail_167=0x000F1ED0, steam_167=0x000F1A80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFFoundation_EAIniFile_DeletingDtor = 7349u;
+
+// [function] EAIO_GetCurrentProcessPathW | uint32_t EAIO_GetCurrentProcessPathW(uint16_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls GetModuleFileNameW(0, param_1, 0x104) and clears the buffer returning 0 on failure or truncation.
+// RVAs: retail_167=0x000F22B0, steam_167=0x000F1E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_GetCurrentProcessPathW = 7352u;
+
+// [function] EAIO_SpawnProcessW | void EAIO_SpawnProcessW(uint32_t param_1,uint32_t param_2,char param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by ScriptEditor_OpenFileInSciTE; wraps CRT _wspawnv selecting mode from param_3.
+// RVAs: retail_167=0x000F2320, steam_167=0x000F1ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_SpawnProcessW = 7354u;
 
 // [function] EAIO_SearchEnvPathW | bool EAIO_SearchEnvPathW(uint32_t param_1,short *param_2,void *param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Calls _wsearchenv with default environment variable 'PATH' and returns whether the output path buffer is non-empty, immediately before EAIO_OpenUrlInShell.
@@ -22738,6 +26303,16 @@ inline constexpr uint32_t ServicesEASharedLibrary_Create = 7382u;
 // RVAs: retail_167=0x000F2E80, steam_167=0x000F2AA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASharedLibraryManager_FindOrCreate = 7383u;
 
+// [function] EAStdC_Snwprintf | void EAStdC_Snwprintf(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Varargs wrapper forwarding (param_1, param_2, param_3, &param_4) to EAStdC_Vsnwprintf (0x000FD540).
+// RVAs: retail_167=0x000F3120, steam_167=0x000F2D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Snwprintf = 7387u;
+
+// [function] EAStdC_Vsnprintf16 | void EAStdC_Vsnprintf16(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Invokes EAStdC_VwcprintfCore with callback s3al_fn_7515 into a bounded UTF-16 destination buffer and ensures null termination.
+// RVAs: retail_167=0x000F3150, steam_167=0x000F2D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Vsnprintf16 = 7389u;
+
 // [function] ElapsedClock_InitializeCalibrationScales | undefined __stdcall ElapsedClock_InitializeCalibrationScales(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F3160, steam_167=0x000F2D60, ea_169=unmapped, origin_169=unmapped
@@ -22783,15 +26358,30 @@ inline constexpr uint32_t Stopwatch_GetRemainingTime = 7399u;
 // RVAs: retail_167=0x000F39B0, steam_167=0x000F35B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ElapsedClock_ConstructAndOptionallyStart = 7400u;
 
+// [function] Stream_WriteEncodedText16 | uint32_t Stream_WriteEncodedText16(int *param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Converts UTF-16 input (encoding 0x10) into 256-byte chunks via Utf_ConvertEncodingUnits and writes each chunk through stream vslot +0x38.
+// RVAs: retail_167=0x000F3A30, steam_167=0x000F3630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_WriteEncodedText16 = 7401u;
+
 // [function] EASTL_FixedString_Construct | void EASTL_FixedString_Construct(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Default-constructs an EASTL fixed_string with a 256-byte inline buffer and allocator tag 'EASTL fixed_string'.
 // RVAs: retail_167=0x000F3AC0, steam_167=0x000F36C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_FixedString_Construct = 7402u;
 
+// [function] EASTL_String16_ConstructFromRange | void EASTL_String16_ConstructFromRange(int param_1,int param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by World_LoadWorldIni and EaString_FromUtf8Bytes; constructs eastl::string16 from UTF-16 [begin, end) range using allocator at *param_3 and null-terminates.
+// RVAs: retail_167=0x000F3AF0, steam_167=0x000F36F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String16_ConstructFromRange = 7403u;
+
 // [function] EaString_FromUtf8Bytes | void * EaString_FromUtf8Bytes(void * outWideString, byte * inputBytes, uint byteCount, byte * allocationTag)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F3B50, steam_167=0x000F3750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EaString_FromUtf8Bytes = 7404u;
+
+// [function] EaString_FromUtf8String | uint32_t EaString_FromUtf8String(uint32_t param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Thin wrapper calling EaString_FromUtf8Bytes on begin/end/allocator fields of an EASTL byte string.
+// RVAs: retail_167=0x000F3C90, steam_167=0x000F3890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EaString_FromUtf8String = 7405u;
 
 // [function] Utf_ConvertWideSpanToByteStorage | void * __cdecl Utf_ConvertWideSpanToByteStorage(void * param_1, LPCWSTR param_2, uint param_3, char * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22808,10 +26398,20 @@ inline constexpr uint32_t Utf_ConvertWideStringToByteStorage = 7407u;
 // RVAs: retail_167=0x000F3E90, steam_167=0x000F3A60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf_Strlen32 = 7410u;
 
+// [function] Utf_DetectEncoding | int Utf_DetectEncoding(char *param_1,uint32_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Detects text encoding by checking UTF-16BE (0xfe 0xff -> 0x4b1), UTF-16LE (0xff 0xfe -> 0x4b0), and UTF-8 (0xef 0xbb 0xbf -> 8) BOMs before scanning null byte parity.
+// RVAs: retail_167=0x000F3EB0, steam_167=0x000F3A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf_DetectEncoding = 7411u;
+
 // [function] Utf_ConvertEncodingUnitsViaUtf16 | int Utf_ConvertEncodingUnitsViaUtf16(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5,uint32_t param_6)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts text units via an intermediate UTF-16 stack buffer (heap-allocated with tag 'Services/UTFFoundation/EATextEncoding' if > 0x200 bytes) using Utf_ConvertEncodingUnits.
 // RVAs: retail_167=0x000F3FD0, steam_167=0x000F3BA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf_ConvertEncodingUnitsViaUtf16 = 7412u;
+
+// [function] Utf_GetCodePageCharSize | uint32_t Utf_GetCodePageCharSize(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near Utf_Strlen32 and Utf_ConvertEncodingUnits; returns byte width per code unit (4 for UTF-32/0x20, 2 for UTF-16/0x10 or codepages 1200/1201, else 1).
+// RVAs: retail_167=0x000F40A0, steam_167=0x000F3C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf_GetCodePageCharSize = 7413u;
 
 // [function] Utf_GetTrailingByteCount | int __cdecl Utf_GetTrailingByteCount(byte * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22843,6 +26443,16 @@ inline constexpr uint32_t EATextEncoding_DecodeToUtf16 = 7418u;
 // RVAs: retail_167=0x000F4830, steam_167=0x000F4400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EATextEncoding_ConvertEncoding = 7419u;
 
+// [function] WideString_SplitToken | uint32_t WideString_SplitToken(int *param_1,uint32_t param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Splits a UTF-16 string at delimiter param_2 into param_3 using WideString_Erase (or swaps when not found); called by BrowserWin_ParseToken.
+// RVAs: retail_167=0x000F4980, steam_167=0x000F4610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WideString_SplitToken = 7422u;
+
+// [function] UTFFoundation_SplitTokenDelimited | uint32_t UTFFoundation_SplitTokenDelimited(int *param_1,uint32_t param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Splits off the first delimiter-separated token from param_1 into param_3 (or swaps remaining string if delimiter absent); called by SIGS_Sims3WebKitCookie_SplitRecords.
+// RVAs: retail_167=0x000F4A30, steam_167=0x000F46C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_SplitTokenDelimited = 7423u;
+
 // [function] UTFFoundation_ParseDelimitedText | uint32_t UTFFoundation_ParseDelimitedText(short *param_1,int *param_2,short param_3,int *param_4,uint32_t param_5)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Splits a UTF-16 string by a delimiter character (defaulting length -1 to string length and skipping leading spaces/tabs), tagged 'Services/UTFFoundation/ParseDelimitedText'.
 // RVAs: retail_167=0x000F4AD0, steam_167=0x000F4930, ea_169=unmapped, origin_169=unmapped
@@ -22853,40 +26463,170 @@ inline constexpr uint32_t UTFFoundation_ParseDelimitedText = 7425u;
 // RVAs: retail_167=0x000F50E0, steam_167=0x000F4F40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFFoundation_ParseDelimitedText8 = 7427u;
 
+// [function] Variant_AssignInt16 | void Variant_AssignInt16(uint16_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns a 2-byte value with Variant type tag 7 at +0x0a, in the 0x80-byte-strided Variant_Assign* table preceding Variant_AssignUInt32 (0x000F5F20).
+// RVAs: retail_167=0x000F5E20, steam_167=0x000F5C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_AssignInt16 = 7445u;
+
+// [function] Variant_AssignInt32 | void Variant_AssignInt32(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns a 4-byte value with Variant type tag 9 at +0x0a, immediately preceding Variant_AssignUInt32 (tag 0x0a, 0x000F5F20).
+// RVAs: retail_167=0x000F5EA0, steam_167=0x000F5CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_AssignInt32 = 7446u;
+
 // [function] Variant_AssignUInt32 | void * Variant_AssignUInt32(void * this, uint * value32)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F5F20, steam_167=0x000F5D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Variant_AssignUInt32 = 7447u;
+
+// [function] Variant_AssignInt64 | void Variant_AssignInt64(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns an 8-byte value with Variant type tag 0x0b at +0x0a, between Variant_AssignUInt32 (0x000F5F20) and Variant_AssignUInt64 (0x000F6020).
+// RVAs: retail_167=0x000F5FA0, steam_167=0x000F5DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_AssignInt64 = 7448u;
 
 // [function] Variant_AssignUInt64 | void * Variant_AssignUInt64(void * this, ulonglong * value64)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F6020, steam_167=0x000F5E60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Variant_AssignUInt64 = 7449u;
 
+// [function] Variant_AssignFloat | void Variant_AssignFloat(uint32_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns a 4-byte value with Variant type tag 0x0d at +0x0a, immediately following Variant_AssignUInt64 (tag 0x0c, 0x000F6020).
+// RVAs: retail_167=0x000F60A0, steam_167=0x000F5EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_AssignFloat = 7450u;
+
+// [function] Variant_AssignDouble | void Variant_AssignDouble(uint64_t *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Assigns an 8-byte value with Variant type tag 0x0e at +0x0a, immediately following Variant_AssignFloat (tag 0x0d, 0x000F60A0).
+// RVAs: retail_167=0x000F6120, steam_167=0x000F5F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_AssignDouble = 7451u;
+
+// [function] Variant_ConstructInt16 | void Variant_ConstructInt16(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the Variant header (+0x08/+0x0a and vtable 0x00fba6f4) and calls Variant_AssignInt16 (0x000F5E20) in the 0x30-byte-strided Variant_Construct* table.
+// RVAs: retail_167=0x000F6310, steam_167=0x000F6120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_ConstructInt16 = 7458u;
+
+// [function] Variant_ConstructInt32 | void Variant_ConstructInt32(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the Variant header (+0x08/+0x0a and vtable 0x00fba6f4) and calls Variant_AssignInt32 (0x000F5EA0), immediately preceding Variant_ConstructUInt32 (0x000F6370).
+// RVAs: retail_167=0x000F6340, steam_167=0x000F6150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_ConstructInt32 = 7459u;
+
 // [function] Variant_ConstructUInt32 | void * Variant_ConstructUInt32(void * this, uint * value32)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F6370, steam_167=0x000F6180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Variant_ConstructUInt32 = 7460u;
+
+// [function] Variant_ConstructInt64 | void Variant_ConstructInt64(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the Variant header (+0x08/+0x0a and vtable 0x00fba6f4) and calls Variant_AssignInt64 (0x000F5FA0), between Variant_ConstructUInt32 and Variant_ConstructUInt64.
+// RVAs: retail_167=0x000F63A0, steam_167=0x000F61B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_ConstructInt64 = 7461u;
 
 // [function] Variant_ConstructUInt64 | void * Variant_ConstructUInt64(void * this, ulonglong * value64)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F63D0, steam_167=0x000F61E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Variant_ConstructUInt64 = 7462u;
 
+// [function] Variant_ConstructFloat | void Variant_ConstructFloat(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the Variant header (+0x08/+0x0a and vtable 0x00fba6f4) and calls Variant_AssignFloat (0x000F60A0), immediately following Variant_ConstructUInt64 (0x000F63D0).
+// RVAs: retail_167=0x000F6400, steam_167=0x000F6210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_ConstructFloat = 7463u;
+
+// [function] Variant_ConstructDouble | void Variant_ConstructDouble(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes the Variant header (+0x08/+0x0a and vtable 0x00fba6f4) and calls Variant_AssignDouble (0x000F6120), immediately following Variant_ConstructFloat (0x000F6400).
+// RVAs: retail_167=0x000F6430, steam_167=0x000F6240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_ConstructDouble = 7464u;
+
+// [function] Variant_Assign | void Variant_Assign(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Variant copy-assignment operator: cleans up existing allocated payload via _DAT_0114da0c if flag 4 is set, then copies inline 12-byte payload/type/flags when flag 8 is clear.
+// RVAs: retail_167=0x000F64B0, steam_167=0x000F62C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_Assign = 7466u;
+
+// [function] OperationDispatch_SetHandler | uint32_t OperationDispatch_SetHandler(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Stores a handler function pointer for (op, typeId) in the 32x32 table at 0x011cc928 or overflow hash map, returning the previous handler.
+// RVAs: retail_167=0x000F9A60, steam_167=0x000F9870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OperationDispatch_SetHandler = 7476u;
+
+// [function] OperationDispatch_InitTable | uint32_t OperationDispatch_InitTable(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Fills all 0x400 slots of the 32x32 dispatch table at 0x011cc928 with default handler s3al_fn_7472, resets the overflow hash map, and sets global dispatch function pointers.
+// RVAs: retail_167=0x000F9AD0, steam_167=0x000F98E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OperationDispatch_InitTable = 7477u;
+
+// [function] OperationDispatch_BootstrapAndGetHandler | void * OperationDispatch_BootstrapAndGetHandler(int param_1,uint16_t param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Lazily initializes the dispatch table via 0x000F9AD0 and looks up the handler for (op, typeId) in 0x011cc928 or the overflow hash map.
+// RVAs: retail_167=0x000F9B40, steam_167=0x000F9950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OperationDispatch_BootstrapAndGetHandler = 7478u;
+
+// [function] OperationDispatch_BootstrapAndSetHandler | uint32_t OperationDispatch_BootstrapAndSetHandler(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Lazily initializes the dispatch table via 0x000F9AD0 and installs a handler for (op, typeId) in 0x011cc928 or the overflow hash map.
+// RVAs: retail_167=0x000F9B60, steam_167=0x000F9970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OperationDispatch_BootstrapAndSetHandler = 7479u;
+
 // [function] OperationDispatch_BootstrapAndInvokeHandler
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F9B80, steam_167=0x000F9990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OperationDispatch_BootstrapAndInvokeHandler = 7480u;
+
+// [function] DateTime_Compare | uint32_t DateTime_Compare(int64_t *param_1,char param_2,char param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Compares two 64-bit second timestamps optionally restricting to date (divide by 0x15180) or time-of-day (modulo 0x15180), returning -1, 0, or 1.
+// RVAs: retail_167=0x000F9BD0, steam_167=0x000F99E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DateTime_Compare = 7481u;
+
+// [function] DateTime_IsLeapYear | uint32_t DateTime_IsLeapYear(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Implements the Gregorian leap-year test using divisibility by 4, 100, and 400.
+// RVAs: retail_167=0x000F9C70, steam_167=0x000F9A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DateTime_IsLeapYear = 7482u;
+
+// [function] DateTime_GetParameter | uint32_t DateTime_GetParameter(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Extracts calendar fields (year, month, etc.) from a 64-bit timestamp dividing by 0x15180 and 0x16d with Gregorian leap-year adjustments; called by SIGS_UserLog_Write.
+// RVAs: retail_167=0x000F9CE0, steam_167=0x000F9AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DateTime_GetParameter = 7484u;
+
+// [function] EAStdC_GetOSGlobal | int * EAStdC_GetOSGlobal(void *param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks critical section at _DAT_011cd92c+4, searches doubly-linked OSGlobalNode list (+8 id, +12 refcount), invokes factory callback on miss, and increments node and iRam011cd930 refcounts; called by StaticInit_EAStdC_OSGlobal.
+// RVAs: retail_167=0x000FA590, steam_167=0x000FA3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_GetOSGlobal = 7494u;
+
+// [function] Hash_CRC16 | uint32_t Hash_CRC16(uint8_t *param_1,int param_2,uint16_t param_3,char param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes CRC-16 over byte range using 256-entry ushort lookup table at 0x114dd30 with initial seed param_3 and optional bitwise complement when param_4!=0, next to Hash_CRC64.
+// RVAs: retail_167=0x000FA630, steam_167=0x000FA440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Hash_CRC16 = 7495u;
+
+// [function] Hash_CRC24 | uint32_t Hash_CRC24(uint8_t *param_1,int param_2,uint32_t param_3,char param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes a 24-bit reflected CRC using lookup table 0x114df30 and masks/inverts with ~(crc & 0xffffff) when param_4 is nonzero; adjacent to Hash_CRC64.
+// RVAs: retail_167=0x000FA670, steam_167=0x000FA480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Hash_CRC24 = 7496u;
+
+// [function] Hash_CRC32 | uint32_t Hash_CRC32(uint8_t *param_1,int param_2,uint32_t param_3,char param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes a 32-bit MSB-first CRC using lookup table 0x114e330 and bitwise-inverts when param_4 is nonzero; adjacent to Hash_CRC64.
+// RVAs: retail_167=0x000FA6B0, steam_167=0x000FA4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Hash_CRC32 = 7497u;
 
 // [function] Hash_CRC64 | uint64_t Hash_CRC64(uint8_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,char param_5)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Computes a table-driven big-endian 64-bit CRC using lookup table 0x114eb30 with optional bitwise complement finalization (param_5 != 0).
 // RVAs: retail_167=0x000FA6F0, steam_167=0x000FA500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Hash_CRC64 = 7498u;
 
+// [function] Hash_FNV1_32 | uint32_t Hash_FNV1_32(uint8_t *param_1,int param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes a 32-bit FNV-1 hash over (param_1, param_2) with initial seed param_3 using prime 0x1000193; adjacent to Hash_FNV1_32String.
+// RVAs: retail_167=0x000FA750, steam_167=0x000FA560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Hash_FNV1_32 = 7499u;
+
 // [function] Hash_FNV1_32String | uint32_t Hash_FNV1_32String(uint8_t *param_1,uint32_t param_2,int param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Computes a 32-bit FNV-1 hash (prime 0x1000193, multiply before XOR; callers pass basis 0x811c9dc5) with optional tolower (0x114db30) or toupper (0x114dc30) mode.
 // RVAs: retail_167=0x000FA780, steam_167=0x000FA590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Hash_FNV1_32String = 7500u;
+
+// [function] Hash_FNV1_32String16 | uint32_t Hash_FNV1_32String16(uint16_t *param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes 32-bit FNV-1 hash (prime 0x1000193) over a NUL-terminated UTF-16 string with case-fold modes 0/1/2 using tables 0x114db30 and 0x114dc30.
+// RVAs: retail_167=0x000FA830, steam_167=0x000FA640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Hash_FNV1_32String16 = 7501u;
+
+// [function] EAStdC_Memset16 | uint32_t * EAStdC_Memset16(uint32_t *param_1,uint16_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Fills param_3 uint16_t elements with param_2 using paired 32-bit stores and alignment handling (EAStdC Memset16).
+// RVAs: retail_167=0x000FA900, steam_167=0x000FA710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Memset16 = 7502u;
+
+// [function] EAStdC_Memset32 | uint32_t * EAStdC_Memset32(uint32_t *param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Fills param_3 uint32_t elements with param_2 and returns param_1 (EAStdC Memset32).
+// RVAs: retail_167=0x000FA980, steam_167=0x000FA790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Memset32 = 7503u;
 
 // [function] RandomLCG_NextUInt16 | uint64_t RandomLCG_NextUInt16(void)
 // Wave 69: Advances 32-bit LCG (x = x * 0x41c64e6d + 0x3039) and returns high 16 bits.
@@ -22903,25 +26643,105 @@ inline constexpr uint32_t RandomLCG_NextRange = 7506u;
 // RVAs: retail_167=0x000FAA60, steam_167=0x000FA870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeVariation_DrawUniform = 7507u;
 
+// [function] RandomMT19937_Twist | void RandomMT19937_Twist(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Mersenne Twister MT19937 state twist using exact constants N-M=0xe3 (227), M=0x18d (397), M-1=0x18c (396), and MATRIX_A=0x9908b0df.
+// RVAs: retail_167=0x000FAAA0, steam_167=0x000FA8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RandomMT19937_Twist = 7508u;
+
+// [function] EAStdC_RandomMersenneTwister_SetSeed | void EAStdC_RandomMersenneTwister_SetSeed(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Seeds a 624-word (0x270) MT19937 state array using rdtsc() when param_1 is 0xffffffff and LCG multipliers 0x10dcd/0x1c587629 before calling twist s3al_fn_7508.
+// RVAs: retail_167=0x000FAB80, steam_167=0x000FA990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_RandomMersenneTwister_SetSeed = 7509u;
+
+// [function] RandomMersenneTwister_NextUInt32 | uint32_t RandomMersenneTwister_NextUInt32(void)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Generates the next 32-bit MT19937 output from a 624-word state buffer (remaining index at +0x9c4, ptr at +0x9c0) using tempering constants 0xff3a58ad and 0xffffdf8c.
+// RVAs: retail_167=0x000FABE0, steam_167=0x000FA9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RandomMersenneTwister_NextUInt32 = 7510u;
+
+// [function] EAStdC_SprintfWriteInt64 | char * EAStdC_SprintfWriteInt64(int *param_1,int param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Formats 64-bit integer backwards from param_4-1 switching on FormatData conversion char param_1[6] ('X'/'x') with 64-bit signed negation, adjacent to EAStdC_VcprintfCore.
+// RVAs: retail_167=0x000FB3E0, steam_167=0x000FB1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_SprintfWriteInt64 = 7519u;
+
+// [function] EAStdC_SprintfWriteDouble | char * EAStdC_SprintfWriteDouble(int *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Formats double backwards into param_4-1 checking _isnan to emit 'NAN'/'nan' (param_1[6]<'a') with optional sign bit 0x80000000 and _finite, adjacent to EAStdC_VcprintfCore.
+// RVAs: retail_167=0x000FB650, steam_167=0x000FB460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_SprintfWriteDouble = 7520u;
+
 // [function] EAStdC_VcprintfCore | int EAStdC_VcprintfCore(void *param_1,uint32_t param_2,uint32_t *param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Narrow-character printf formatting core taking output callback, context, va_list, and formatting null strings as '(null)'.
 // RVAs: retail_167=0x000FBAC0, steam_167=0x000FB8D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStdC_VcprintfCore = 7521u;
+
+// [function] EAStdC_Sprintf | void EAStdC_Sprintf(int param_1,uint32_t param_2,uint8_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Wraps EAStdC_VcprintfCore with writer s3al_fn_7514, variadic &param_3, and max length 0x7fffffff, then null-terminates destination buffer.
+// RVAs: retail_167=0x000FC0E0, steam_167=0x000FBEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Sprintf = 7523u;
+
+// [function] EAStdC_ReadFormat16 | uint16_t * EAStdC_ReadFormat16(int *param_1,int *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Parses a UTF-16 '%' printf format specifier (flags, width, precision) using jump table 0x004fc50c; sole caller is EAStdC_VwcprintfCore.
+// RVAs: retail_167=0x000FC150, steam_167=0x000FBF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_ReadFormat16 = 7525u;
+
+// [function] EAStdC_FormatInt32Wide | short * EAStdC_FormatInt32Wide(int param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Formats a 32-bit integer backwards into a UTF-16 buffer for 'X'/'x' (hex), 'b' (binary), 'o' (octal), or signed decimal, between EAStdC_VcprintfCore and EAStdC_VwcprintfCore.
+// RVAs: retail_167=0x000FC5D0, steam_167=0x000FC400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_FormatInt32Wide = 7526u;
+
+// [function] EAStdC_SwprintfWriteInt64 | short * EAStdC_SwprintfWriteInt64(int *param_1,int param_2,int param_3,int param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Wide char16_t counterpart of EAStdC_SprintfWriteInt64 formatting 64-bit integers backwards from param_4-2 for 'X'/'x' or decimal, adjacent to EAStdC_VwcprintfCore.
+// RVAs: retail_167=0x000FC800, steam_167=0x000FC630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_SwprintfWriteInt64 = 7527u;
+
+// [function] EAStdC_FormatDoubleWide | short * EAStdC_FormatDoubleWide(int *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Helper near EAStdC_VwcprintfCore; tests _isnan/_finite and writes case-sensitive "NAN"/"nan" with optional '-' into the wide-character buffer.
+// RVAs: retail_167=0x000FCAA0, steam_167=0x000FC8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_FormatDoubleWide = 7528u;
 
 // [function] EAStdC_VwcprintfCore | int EAStdC_VwcprintfCore(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Wide-character printf formatting core taking output callback, context, UTF-16 format string, and va_list, paired with EAStdC_VcprintfCore.
 // RVAs: retail_167=0x000FCF50, steam_167=0x000FCD80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStdC_VwcprintfCore = 7529u;
 
+// [function] EAStdC_Vsnwprintf | void EAStdC_Vsnwprintf(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Formats into a bounded UTF-16 buffer via EAStdC_VwcprintfCore with null-termination at index min(result, param_2 - 1); called by EAStdC_Snwprintf (0x000F3120).
+// RVAs: retail_167=0x000FD540, steam_167=0x000FD370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Vsnwprintf = 7530u;
+
+// [function] EAStdC_Swprintf | void EAStdC_Swprintf(int param_1,uint32_t param_2,uint8_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls EAStdC_VwcprintfCore with max size 0x7fffffff and varargs &param_3, then NUL-terminates the UTF-16 output buffer.
+// RVAs: retail_167=0x000FD5B0, steam_167=0x000FD3E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Swprintf = 7531u;
+
+// [function] EAStdC_Sscanf | int EAStdC_Sscanf(char *param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans param_1 against format string param_2 using whitespace table 0x114da30 & 6 and varargs starting at &param_2.
+// RVAs: retail_167=0x000FD620, steam_167=0x000FD450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Sscanf = 7532u;
+
 // [function] Utf16Scan_ConvertFormattedFields | int __cdecl Utf16Scan_ConvertFormattedFields(ushort * inputUtf16, ushort * formatUtf16, ...)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000FD860, steam_167=0x000FD690, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf16Scan_ConvertFormattedFields = 7533u;
 
+// [function] EAStdC_Strchr16 | short * EAStdC_Strchr16(short *param_1,short param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans a NUL-terminated UTF-16 short* string for param_2 and returns the matching pointer or null.
+// RVAs: retail_167=0x000FDAF0, steam_167=0x000FD920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Strchr16 = 7534u;
+
 // [function] Utf16Scan_DispatchArgumentList | int __cdecl Utf16Scan_DispatchArgumentList(ushort * inputUtf16, ushort * formatUtf16, pointer argumentPointers)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000FDB00, steam_167=0x000FD930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf16Scan_DispatchArgumentList = 7535u;
+
+// [function] EAStdC_Vsprintf | void EAStdC_Vsprintf(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Invokes EAStdC_VcprintfCore with unbounded capacity (-(param_1 != 0)) and null-terminates param_1 at the returned character index.
+// RVAs: retail_167=0x000FDDE0, steam_167=0x000FDC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Vsprintf = 7536u;
+
+// [function] EAStdC_Vswprintf | void EAStdC_Vswprintf(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near Utf16Scan_DispatchArgumentList; invokes EAStdC_VwcprintfCore with unbounded output context and writes wide NUL terminator on success.
+// RVAs: retail_167=0x000FDE40, steam_167=0x000FDC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Vswprintf = 7537u;
 
 // [function] Utf16Scan_ForwardArgumentList | int __cdecl Utf16Scan_ForwardArgumentList(ushort * inputUtf16, ushort * formatUtf16, pointer argumentPointers)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22973,6 +26793,16 @@ inline constexpr uint32_t crt_wcslen = 7547u;
 // RVAs: retail_167=0x000FE2E0, steam_167=0x000FE110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf16Z_Duplicate = 7548u;
 
+// [function] crt_strchr | char * crt_strchr(char *param_1,int param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Between crt_wcslen and crt_strrchr; scans null-terminated byte string returning pointer to first matching character or NULL.
+// RVAs: retail_167=0x000FE350, steam_167=0x000FE180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t crt_strchr = 7549u;
+
+// [function] crt_wcschr | short * crt_wcschr(short *param_1,short param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans null-terminated 16-bit string param_1 for the first occurrence of param_2 and returns the matching pointer or NULL; neighbors are crt_strlen/crt_wcslen/crt_strrchr/crt_strstr.
+// RVAs: retail_167=0x000FE380, steam_167=0x000FE1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t crt_wcschr = 7550u;
+
 // [function] crt_strrchr | char * crt_strrchr(char *param_1,int param_2)
 // Wave 91: parallel sandwiched (100% named callers & callees): Exact strrchr implementation scanning param_1 for the last occurrence of param_2 (handling '\0'), called by ImageDecoder_GetExtensionFromStream with 0x2e ('.').
 // RVAs: retail_167=0x000FE400, steam_167=0x000FE230, ea_169=unmapped, origin_169=unmapped
@@ -22982,6 +26812,21 @@ inline constexpr uint32_t crt_strrchr = 7552u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Standard null-terminated C substring search (strstr) implementation, adjacent to crt_strrchr (0x000FE400).
 // RVAs: retail_167=0x000FE440, steam_167=0x000FE270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t crt_strstr = 7553u;
+
+// [function] crt_wcsstr | short * crt_wcsstr(short *param_1,short *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Standard wide-string substring search (wcsstr) on 16-bit chars, adjacent to crt_strstr and crt_strrchr.
+// RVAs: retail_167=0x000FE4B0, steam_167=0x000FE2E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t crt_wcsstr = 7554u;
+
+// [function] EAStdC_Strrstr | char * EAStdC_Strrstr(char *param_1,char *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans backward from the end of param_1 to locate the last occurrence of substring param_2, matching EA::StdC::Strrstr.
+// RVAs: retail_167=0x000FE520, steam_167=0x000FE350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Strrstr = 7555u;
+
+// [function] EAStdC_StrrstrW | short * EAStdC_StrrstrW(short *param_1,short *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Between crt_strstr and String_Strtok; scans wide string backwards from end to find and return the last occurrence of wide substring param_2.
+// RVAs: retail_167=0x000FE580, steam_167=0x000FE3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_StrrstrW = 7556u;
 
 // [function] String_Strtok | uint8_t * String_Strtok(uint8_t *param_1,uint8_t *param_2,uint32_t *param_3)
 // Wave 91: parallel sandwiched (100% named callers & callees): Implements reentrant strtok_r/strtok_s (str, delims, &ctx) using a 32-bit delimiter bitmask (0x80000000U >> (b & 0x1f)) and NUL-terminating each token in place.
@@ -23003,6 +26848,26 @@ inline constexpr uint32_t Utf16_CompareStrings = 7559u;
 // RVAs: retail_167=0x000FE760, steam_167=0x000FE590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BytePrefix_CompareCaseSensitive = 7560u;
 
+// [function] crt_wcsncmp | int crt_wcsncmp(uint16_t *param_1,uint16_t *param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Standard bounded wide-string comparison (wcsncmp) returning unsigned code-unit difference; called by EALocale_StringToLCID.
+// RVAs: retail_167=0x000FE7A0, steam_167=0x000FE5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t crt_wcsncmp = 7561u;
+
+// [function] EAStdC_Ecvt | char * EAStdC_Ecvt(uint64_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,char *param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls CRT _ecvt and copies the resulting NUL-terminated ASCII string into caller-provided buffer param_5.
+// RVAs: retail_167=0x000FE7E0, steam_167=0x000FE610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Ecvt = 7562u;
+
+// [function] EAStdC_Fcvt | char * EAStdC_Fcvt(uint64_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,char *param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Calls CRT _fcvt(param_1, param_2, param_3, param_4) and copies the NUL-terminated digit string into caller buffer param_5, returning param_5.
+// RVAs: retail_167=0x000FE830, steam_167=0x000FE660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Fcvt = 7563u;
+
+// [function] EAStdC_I32toa | void EAStdC_I32toa(int param_1,uint32_t param_2,int param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Converts signed 32-bit int to string by negating when param_1<0 && param_3==10 and forwarding zero-extended magnitude and negative flag to s3al_fn_7571, adjacent to NumericText_ParseSignedOrUnsigned64.
+// RVAs: retail_167=0x000FEB60, steam_167=0x000FE990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_I32toa = 7572u;
+
 // [function] NumericText_ParseSignedOrUnsigned64 | longlong __cdecl NumericText_ParseSignedOrUnsigned64(ushort * text, ushort * * outEnd, uint radix, undefined1 unsignedMode)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000FEC40, steam_167=0x000FEA70, ea_169=unmapped, origin_169=unmapped
@@ -23018,6 +26883,16 @@ inline constexpr uint32_t NumericText_ParseInt64 = 7577u;
 // RVAs: retail_167=0x000FEF40, steam_167=0x000FED70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NumericText_ParseUnsigned64 = 7578u;
 
+// [function] EAStdC_Ftoa | char * EAStdC_Ftoa(double param_1,char *param_2,int param_3,int param_4,char param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Formats double param_1 into param_2 (capacity param_3, precision param_4, exponent flag param_5) using log2 * 0.3010299956639812 and j__CIpow.
+// RVAs: retail_167=0x000FEF60, steam_167=0x000FED90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_Ftoa = 7579u;
+
+// [function] EAStdC_FtoaW | uint16_t * EAStdC_FtoaW(double param_1,uint16_t *param_2,int param_3,int param_4,char param_5)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Near NumericText_ParseUnsigned64 and EAStdC_StrlcpyW; computes log10(|x|) via log2*0.30103 to format doubles with scientific notation fallback into a UTF-16 buffer.
+// RVAs: retail_167=0x000FF210, steam_167=0x000FF040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_FtoaW = 7580u;
+
 // [function] crt_strlcpy | uint32_t crt_strlcpy(int param_1,char *param_2,uint32_t param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Exact strlcpy implementation returning full strlen of param_2 while copying at most param_3 - 1 bytes via j_memcpy and NUL-terminating when param_3 != 0.
 // RVAs: retail_167=0x000FF4F0, steam_167=0x000FF320, ea_169=unmapped, origin_169=unmapped
@@ -23027,6 +26902,11 @@ inline constexpr uint32_t crt_strlcpy = 7581u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Implements strlcpy semantics for UTF-16 strings: copies up to param_3-1 code units with NUL termination when truncated and returns source length.
 // RVAs: retail_167=0x000FF550, steam_167=0x000FF380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStdC_StrlcpyW = 7582u;
+
+// [function] crt_strlcat | uint32_t crt_strlcat(char *param_1,char *param_2,uint32_t param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Standard BSD strlcat implementation appending param_2 into param_1 within size param_3 and returning combined length; sits between EAStdC_StrlcpyW and crt_wcslcat.
+// RVAs: retail_167=0x000FF5C0, steam_167=0x000FF3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t crt_strlcat = 7583u;
 
 // [function] crt_wcslcat | uint32_t crt_wcslcat(short *param_1,short *param_2,uint32_t param_3)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Size-bounded wide string concatenation (strlcat semantics) appending param_2 to param_1 within capacity param_3 and returning the combined length.
@@ -24212,6 +28092,11 @@ inline constexpr uint32_t ConsoleWindow_HandleMessage = 8342u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ConsoleWindow slot 18/38 scaling wheel delta by modifier bits (param_3 & 1/2/4), clamping scroll offset +0x28c to [0, +0x290], updating via s3al_fn_8340, and invalidating.
 // RVAs: retail_167=0x0011E520, steam_167=0x0011E010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConsoleWindow_OnMouseWheel = 8343u;
+
+// [function] EASTL_StringHashTable_Find | void EASTL_StringHashTable_Find(uint32_t param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Computes 32-bit FNV-1a hash (offset 0x811c9dc5, prime 0x1000193) of C-string *param_2 and looks it up in the bucket array at in_ECX + 4 (count in_ECX + 8) via s3al_fn_6181.
+// RVAs: retail_167=0x000B7060, steam_167=0x0011E770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_StringHashTable_Find = 8347u;
 
 // [function] ConsoleWindow_Destruct | void ConsoleWindow_Destruct(void)
 // Wave 73: Destructor tearing down vt_ConsoleWindow.
@@ -35532,6 +39417,11 @@ inline constexpr uint32_t MLOD_WriteChunk = 16141u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs ModelBuilder initializing its vertex, index, mesh, position, normal, and tangent vectors with 'Renderer/ModelBuilder/*' tags.
 // RVAs: retail_167=0x002D3B70, steam_167=0x002D3E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelBuilder_Construct = 16160u;
+
+// [function] EASTL_Vector_Elem4_Resize | void EASTL_Vector_Elem4_Resize(uint32_t param_1)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL vector resize for 4-byte elements zero-filling on growth via s3al_fn_16159 and shrinking via memmove; called by EAText_BmpFont_SetBmpTextureInfo and EAText_Typesetter_Construct.
+// RVAs: retail_167=0x0004FD10, steam_167=0x002D48D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem4_Resize = 16168u;
 
 // [function] ModelBuilder_BuildModel | uint32_t ModelBuilder_BuildModel(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Builds a Model with ModelLOD, VertexBuffer, IndexBuffer, and vfElements (tags 'Renderer/ModelBuilder/*'); called by ThicknessSceneModel_Alloc and CeilingRenderer_EmitRoomModel.
@@ -48118,6 +52008,11 @@ inline constexpr uint32_t AudioBinarySampleDataFactory_VSlot11 = 23854u;
 // RVAs: retail_167=0x004B36E0, steam_167=0x004B44A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioBinarySampleDataFactory_VSlot9 = 23855u;
 
+// [function] UInt32PairMap_Erase | int * UInt32PairMap_Erase(int *param_1,uint32_t *param_2,int *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Erases a 12-byte node (next at +8) from an EASTL fixed_hashtable matching UInt32PairMap_Find, returning it to the fixed_node_pool (+0x1c/+0x24/+0x28).
+// RVAs: retail_167=0x0005F360, steam_167=0x004B4C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UInt32PairMap_Erase = 23866u;
+
 // [function] AudioVoiceTemplateResource_Construct | void AudioVoiceTemplateResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for AudioVoiceTemplateResource (primary vtable vt_AudioVoiceTemplateResource at 0x00C3BCAC)
 // RVAs: retail_167=0x004B4EF0, steam_167=0x004B5D40, ea_169=unmapped, origin_169=unmapped
@@ -48182,6 +52077,11 @@ inline constexpr uint32_t AudioSubmix_Adj8_DeletingDtor = 23997u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: Shared non-atomic Release across vt_AudioOutside, vt_Audio_PrimitiveWater, and vt_AudioSubmix that decrements +0xc and, on zero, resets it to 1 and invokes the scalar deleting destructor via *(this + 8).
 // RVAs: retail_167=0x004A5C60, steam_167=0x004BC100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_Release = 23999u;
+
+// [function] UInt32PairMap_Insert | void UInt32PairMap_Insert(uint32_t *param_1,uint32_t *param_2)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Inserts a uint32-keyed 12-byte node into the UInt32PairMap hashtable, growing capacity via HashGrowth_SelectPrimeCapacity and returning (node, inserted).
+// RVAs: retail_167=0x0005F3F0, steam_167=0x004BC3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UInt32PairMap_Insert = 24002u;
 
 // [function] AudioSubmix_Alloc | uint32_t AudioSubmix_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/Submix'
@@ -71372,6 +75272,16 @@ inline constexpr uint32_t ThumbnailManager_ReleaseDatabase = 40050u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00861BD0, steam_167=0x0094BE90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FireplaceGroups_Rehash = 40060u;
+
+// [function] EASTL_Fill_Size32 | void EASTL_Fill_Size32(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL fill specialization copying an 8-dword (32-byte) value across [param_1, param_2).
+// RVAs: retail_167=0x00063230, steam_167=0x0094C180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Fill_Size32 = 40063u;
+
+// [function] EASTL_UninitializedCopy_Size32 | void EASTL_UninitializedCopy_Size32(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL uninitialized_copy specialization copying 32-byte (8-dword) elements until end pointer and writing destination end to *param_1.
+// RVAs: retail_167=0x00063190, steam_167=0x0094C1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_UninitializedCopy_Size32 = 40064u;
 
 // [function] UIThumbnail_PublishObjectRequestKeys | bool UIThumbnail_PublishObjectRequestKeys(uint objectIdLow, uint objectIdHigh, void * descriptor)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
