@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 61,
+  "db_revision": 62,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -280018,6 +280018,20 @@
       }
     },
     {
+      "id": 50102,
+      "name": "StaticInit_SimComponent",
+      "cpp_identifier": "StaticInit_SimComponent",
+      "kind": "function",
+      "signature": "void StaticInit_SimComponent(void)",
+      "comment": "Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Static initializer stub that registers StaticTerm_SimComponent via crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B8A790",
+        "steam_167": "0x00B89DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50119,
       "name": "TransformBounds_InitializeMinimum",
       "cpp_identifier": "TransformBounds_InitializeMinimum",
@@ -280144,6 +280158,20 @@
       }
     },
     {
+      "id": 50167,
+      "name": "StaticInit_ContentManager",
+      "cpp_identifier": "StaticInit_ContentManager",
+      "kind": "function",
+      "signature": "void StaticInit_ContentManager(void)",
+      "comment": "Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Static initializer stub that registers StaticTerm_ContentManager via crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B8B3B0",
+        "steam_167": "0x00B8A9D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50208,
       "name": "ComplateRemapper_StaticInit",
       "cpp_identifier": "ComplateRemapper_StaticInit",
@@ -280167,6 +280195,20 @@
       "rvas": {
         "retail_167": "0x00B8BAD0",
         "steam_167": "0x00B8B0F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50253,
+      "name": "StaticInit_BrowserWin",
+      "cpp_identifier": "StaticInit_BrowserWin",
+      "kind": "function",
+      "signature": "void StaticInit_BrowserWin(void)",
+      "comment": "Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Registers StaticTerm_BrowserWin with crt_atexit during static initialization.",
+      "rvas": {
+        "retail_167": "0x00B8C180",
+        "steam_167": "0x00B8B7A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -280802,6 +280844,20 @@
       }
     },
     {
+      "id": 50338,
+      "name": "StaticInit_JobRng",
+      "cpp_identifier": "StaticInit_JobRng",
+      "kind": "function",
+      "signature": "void StaticInit_JobRng(void)",
+      "comment": "Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Calls JobRng_Seed(0xffffffff) during static initialization.",
+      "rvas": {
+        "retail_167": "0x00B8CC40",
+        "steam_167": "0x00B8C260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50349,
       "name": "StaticInit_FogOfExplorationFadeMilliseconds",
       "cpp_identifier": "StaticInit_FogOfExplorationFadeMilliseconds",
@@ -280923,6 +280979,20 @@
       "rvas": {
         "retail_167": "0x00B8D900",
         "steam_167": "0x00B8CF20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50477,
+      "name": "StaticInit_GluTess",
+      "cpp_identifier": "StaticInit_GluTess",
+      "kind": "function",
+      "signature": "void StaticInit_GluTess(void)",
+      "comment": "Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Calls GluTess_LoadLibrary and registers its cleanup handler with crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B8E730",
+        "steam_167": "0x00B8DD50",
         "ea_169": null,
         "origin_169": null
       }
@@ -281791,6 +281861,20 @@
       "rvas": {
         "retail_167": "0x00B90890",
         "steam_167": "0x00B8FEB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50658,
+      "name": "N2MCallList_StaticInit",
+      "cpp_identifier": "N2MCallList_StaticInit",
+      "kind": "function",
+      "signature": "void N2MCallList_StaticInit(void)",
+      "comment": "Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Static initializer whose sole action is registering N2MCallList_AtExitCleanup via crt_atexit.",
+      "rvas": {
+        "retail_167": "0x00B90960",
+        "steam_167": "0x00B8FF80",
         "ea_169": null,
         "origin_169": null
       }

@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 61u;
+inline constexpr uint32_t kDatabaseRevision = 62u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -100013,6 +100013,11 @@ inline constexpr uint32_t ElapsedClock_DynamicInitializer = 49649u;
 // RVAs: retail_167=0x00B88630, steam_167=0x00B87C50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StaticInit_Swarm_RibbonEffect_IdentityMatrix = 49937u;
 
+// [function] StaticInit_SimComponent | void StaticInit_SimComponent(void)
+// Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Static initializer stub that registers StaticTerm_SimComponent via crt_atexit.
+// RVAs: retail_167=0x00B8A790, steam_167=0x00B89DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_SimComponent = 50102u;
+
 // [function] TransformBounds_InitializeMinimum | void TransformBounds_InitializeMinimum(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B8AB00, steam_167=0x00B8A120, ea_169=unmapped, origin_169=unmapped
@@ -100058,6 +100063,11 @@ inline constexpr uint32_t UISound_Init_ui_photo_zoom_in_exp = 50144u;
 // RVAs: retail_167=0x00B8AFB0, steam_167=0x00B8A5D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UISound_Init_ui_photo_zoom_out_exp = 50145u;
 
+// [function] StaticInit_ContentManager | void StaticInit_ContentManager(void)
+// Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Static initializer stub that registers StaticTerm_ContentManager via crt_atexit.
+// RVAs: retail_167=0x00B8B3B0, steam_167=0x00B8A9D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_ContentManager = 50167u;
+
 // [function] ComplateRemapper_StaticInit | void ComplateRemapper_StaticInit(void)
 // Wave 96: parallel expanded subobject & inline-allocated vtables: CRT static initializer for the ComplateRemapper singleton at _DAT_01182038; writes vtables 0x01050398/84/74, calls XMLWriter_Construct, and registers crt_atexit.
 // RVAs: retail_167=0x00B8BA70, steam_167=0x00B8B090, ea_169=unmapped, origin_169=unmapped
@@ -100067,6 +100077,11 @@ inline constexpr uint32_t ComplateRemapper_StaticInit = 50208u;
 // Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing SimExportCallbackHandler and registering atexit teardown.
 // RVAs: retail_167=0x00B8BAD0, steam_167=0x00B8B0F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StaticInit_SimExportCallbackHandler = 50210u;
+
+// [function] StaticInit_BrowserWin | void StaticInit_BrowserWin(void)
+// Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Registers StaticTerm_BrowserWin with crt_atexit during static initialization.
+// RVAs: retail_167=0x00B8C180, steam_167=0x00B8B7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_BrowserWin = 50253u;
 
 // [function] UISound_Init_ui_build_cancel | void UISound_Init_ui_build_cancel(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Static initializer hashing UI sound event name 'ui_build_cancel' into a global 64-bit ID.
@@ -100293,6 +100308,11 @@ inline constexpr uint32_t UISound_Init_ui_build_water_lp = 50330u;
 // RVAs: retail_167=0x00B8CB50, steam_167=0x00B8C170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UISound_Init_ui_basement_build = 50333u;
 
+// [function] StaticInit_JobRng | void StaticInit_JobRng(void)
+// Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Calls JobRng_Seed(0xffffffff) during static initialization.
+// RVAs: retail_167=0x00B8CC40, steam_167=0x00B8C260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_JobRng = 50338u;
+
 // [function] StaticInit_FogOfExplorationFadeMilliseconds | uint32_t StaticInit_FogOfExplorationFadeMilliseconds(void)
 // Wave 101: parallel .CRT static initializers & shared global singleton peers: CRT static initializer atomically setting FogOfExploration fade duration global DAT_011EC628 (shared with FogOfExploration_ExchangeFadeMilliseconds) to 500 ms.
 // RVAs: retail_167=0x00B8CDA0, steam_167=0x00B8C3C0, ea_169=unmapped, origin_169=unmapped
@@ -100337,6 +100357,11 @@ inline constexpr uint32_t RoofRenderManager_InitGableMixedRoofKey = 50413u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Initializes ResourceKey at 0x011ed510 with FNV64 hash of 'Gable' and roof type 0x91edbd3e in the RoofRenderManager static key table.
 // RVAs: retail_167=0x00B8D900, steam_167=0x00B8CF20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderManager_InitGableRoofKey = 50414u;
+
+// [function] StaticInit_GluTess | void StaticInit_GluTess(void)
+// Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Calls GluTess_LoadLibrary and registers its cleanup handler with crt_atexit.
+// RVAs: retail_167=0x00B8E730, steam_167=0x00B8DD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_GluTess = 50477u;
 
 // [function] BasementProducts_InitializeGrassTerrainFloorKey | void BasementProducts_InitializeGrassTerrainFloorKey(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Initializes ResourceKey at 0x011ee050 with FNV64 hash of 'GrassTerrain' and floor type 0x515ca4cd, adjacent to BasementProducts_InitializeFloorKey.
@@ -100647,6 +100672,11 @@ inline constexpr uint32_t SplashManager_InitRainDropsGroundString = 50636u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'TreeLeafFallManager/CreateEffect'
 // RVAs: retail_167=0x00B90890, steam_167=0x00B8FEB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeLeafFallManager_CreateEffect = 50652u;
+
+// [function] N2MCallList_StaticInit | void N2MCallList_StaticInit(void)
+// Wave 105: parallel Audio DSP/SND/EALayer3 & On2 VP6/gSOAP/CRT exhaustive pass 2: Static initializer whose sole action is registering N2MCallList_AtExitCleanup via crt_atexit.
+// RVAs: retail_167=0x00B90960, steam_167=0x00B8FF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t N2MCallList_StaticInit = 50658u;
 
 // [function] StaticInit_EAText_FontStyle | uint32_t StaticInit_EAText_FontStyle(void)
 // Wave 101: parallel .CRT static initializers & shared global singleton peers: Static initializer calling EAText_FontStyle_Construct() and initializing trailing style fields (0x01200754..0x012007a4) on the global object at 0x01200530.
