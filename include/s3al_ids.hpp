@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 13u;
+inline constexpr uint32_t kDatabaseRevision = 14u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -37943,6 +37943,11 @@ inline constexpr uint32_t g_array_append_vals = 44063u;
 // RVAs: retail_167=0x00A45620, steam_167=0x00A45330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_error_free = 44066u;
 
+// [function] mono_g_file_get_contents_impl | uint32_t mono_g_file_get_contents_impl(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gfile.c: reads file contents asserting filename != NULL
+// RVAs: retail_167=0x00A457A0, steam_167=0x00A454B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_file_get_contents_impl = 44069u;
+
 // [function] g_file_get_contents | int __cdecl g_file_get_contents(const char *filename, char **contents, uint32_t *length, void **err)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A457C0, steam_167=0x00A454D0, ea_169=unmapped, origin_169=unmapped
@@ -37988,6 +37993,21 @@ inline constexpr uint32_t g_str_hash = 44086u;
 // RVAs: retail_167=0x00A461C0, steam_167=0x00A45ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_hash_table_new_full = 44088u;
 
+// [function] mono_g_markup_parse_context_free | void mono_g_markup_parse_context_free(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: frees GMarkupParseContext
+// RVAs: retail_167=0x00A463F0, steam_167=0x00A46100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_markup_parse_context_free = 44098u;
+
+// [function] mono_g_markup_parse_context_parse | uint32_t mono_g_markup_parse_context_parse(int *param_1,uint8_t *param_2,int param_3,int *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: parses XML chunk into GMarkupParseContext
+// RVAs: retail_167=0x00A46780, steam_167=0x00A46490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_markup_parse_context_parse = 44102u;
+
+// [function] mono_g_markup_parse_context_end_parse | uint32_t mono_g_markup_parse_context_end_parse(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: finalizes GMarkupParseContext
+// RVAs: retail_167=0x00A46CE0, steam_167=0x00A469F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_markup_parse_context_end_parse = 44103u;
+
 // [function] j_getenv
 // [verified: disassembly] Direct IAT import thunk to msvcr80.dll!getenv
 // RVAs: retail_167=0x00A46D50, steam_167=0x00A46A60, ea_169=unmapped, origin_169=unmapped
@@ -38008,6 +38028,26 @@ inline constexpr uint32_t Diagnostic_FormatPrintWithAbortMask = 44109u;
 // RVAs: retail_167=0x00A46E50, steam_167=0x00A46B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_warning = 44110u;
 
+// [function] mono_g_build_path | uint32_t mono_g_build_path(char *param_1,char *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts separator != NULL && first_element != NULL
+// RVAs: retail_167=0x00A46EF0, steam_167=0x00A46C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_build_path = 44112u;
+
+// [function] mono_g_build_pathv | uint32_t mono_g_build_pathv(int param_1,int param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: builds path with separator and element list
+// RVAs: retail_167=0x00A47070, steam_167=0x00A46D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_build_pathv = 44113u;
+
+// [function] mono_g_path_get_dirname | int mono_g_path_get_dirname(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts filename != NULL, extracts directory component
+// RVAs: retail_167=0x00A470E0, steam_167=0x00A46DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_path_get_dirname = 44115u;
+
+// [function] mono_g_path_get_basename | uint32_t mono_g_path_get_basename(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts filename != NULL, extracts basename component
+// RVAs: retail_167=0x00A47160, steam_167=0x00A46E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_path_get_basename = 44116u;
+
 // [function] g_path_is_absolute | bool __cdecl g_path_is_absolute(const char *filename)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A47230, steam_167=0x00A46F40, ea_169=unmapped, origin_169=unmapped
@@ -38022,6 +38062,21 @@ inline constexpr uint32_t g_get_home_dir = 44119u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A472D0, steam_167=0x00A46FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_get_user_name = 44120u;
+
+// [function] mono_g_pattern_spec_new | uint32_t * mono_g_pattern_spec_new(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: asserts pattern != NULL, compiles GPatternSpec
+// RVAs: retail_167=0x00A474A0, steam_167=0x00A471B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_pattern_spec_new = 44124u;
+
+// [function] mono_g_pattern_match_impl | uint32_t mono_g_pattern_match_impl(int *param_1,int param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: recursive wildcard pattern matcher
+// RVAs: retail_167=0x00A47550, steam_167=0x00A47260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_pattern_match_impl = 44127u;
+
+// [function] mono_g_pattern_match_string | uint32_t mono_g_pattern_match_string(int *param_1,char *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: asserts pspec != NULL && string != NULL
+// RVAs: retail_167=0x00A47640, steam_167=0x00A47350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_pattern_match_string = 44128u;
 
 // [function] g_ptr_array_free | void ** __cdecl g_ptr_array_free(void *array, int free_seg)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -38087,6 +38142,21 @@ inline constexpr uint32_t g_string_append = 44171u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A487F0, steam_167=0x00A48500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_string_append_c = 44172u;
+
+// [function] mono_g_string_append_vprintf | void mono_g_string_append_vprintf(int param_1,int param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gstring.c: asserts string != NULL && format != NULL
+// RVAs: retail_167=0x00A48860, steam_167=0x00A48570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_string_append_vprintf = 44173u;
+
+// [function] mono_g_string_printf | void mono_g_string_printf(uint32_t *param_1,int param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gstring.c: asserts string != NULL && format != NULL
+// RVAs: retail_167=0x00A488C0, steam_167=0x00A485D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_string_printf = 44174u;
+
+// [function] mono_g_utf16_to_utf8 | int mono_g_utf16_to_utf8(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gunicode.c: converts UTF-16 checking surrogate pairs
+// RVAs: retail_167=0x00A48C50, steam_167=0x00A48960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_utf16_to_utf8 = 44179u;
 
 // [function] Pool_AllocateSecondaryHeadTable
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -38278,6 +38348,11 @@ inline constexpr uint32_t mono_assembly_getrootdir = 44481u;
 // RVAs: retail_167=0x00ABA490, steam_167=0x00A66E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Increment_intRef = 44488u;
 
+// [function] mono_assembly_load_with_partial_name_internal | int mono_assembly_load_with_partial_name_internal(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/assembly.c: called by Assembly.load_with_partial_name
+// RVAs: retail_167=0x00A68D00, steam_167=0x00A68A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_with_partial_name_internal = 44524u;
+
 // [function] ves_icall_System_GC_CollectionCount | uint32_t ves_icall_System_GC_CollectionCount(void)
 // [verified: script binding table] Mono corlib internal call: System.GC::CollectionCount
 // RVAs: retail_167=0x00A69940, steam_167=0x00A69660, ea_169=unmapped, origin_169=unmapped
@@ -38287,6 +38362,16 @@ inline constexpr uint32_t ves_icall_System_GC_CollectionCount = 44537u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A69AF0, steam_167=0x00A69810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_gc_pending_finalizers = 44548u;
+
+// [function] mono_ptr_class_get | int * mono_ptr_class_get(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: creates pointer type ('%s*'), called by Type.MakePointerType
+// RVAs: retail_167=0x00A6B070, steam_167=0x00A6AD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_ptr_class_get = 44578u;
+
+// [function] mono_class_is_subclass_of | bool mono_class_is_subclass_of(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: checks idepth/supertypes, called by Type.type_is_subtype_of
+// RVAs: retail_167=0x00A6B850, steam_167=0x00A6B570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_is_subclass_of = 44587u;
 
 // [function] mono_array_element_size | int __cdecl mono_array_element_size(void *ac)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -38308,20 +38393,55 @@ inline constexpr uint32_t mono_class_is_assignable_from = 44627u;
 // RVAs: retail_167=0x00A70190, steam_167=0x00A6FEA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_array_element_size = 44629u;
 
+// [function] mono_array_class_get | void mono_array_class_get(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: forwards to mono_bounded_array_class_get(eclass, rank, 0)
+// RVAs: retail_167=0x00A70E40, steam_167=0x00A70B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_class_get = 44636u;
+
 // [function] RuntimeTypeDescriptor_ResolveClass
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A71040, steam_167=0x00A70D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RuntimeTypeDescriptor_ResolveClass = 44641u;
+
+// [function] mono_type_full_name | void mono_type_full_name(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: formats full type name, called by MonoType.getFullName
+// RVAs: retail_167=0x00A716A0, steam_167=0x00A713B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_full_name = 44643u;
 
 // [function] ves_icall_System_ConsoleDriver_Isatty | bool ves_icall_System_ConsoleDriver_Isatty(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.ConsoleDriver::Isatty
 // RVAs: retail_167=0x00A71870, steam_167=0x00A71580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_ConsoleDriver_Isatty = 44646u;
 
+// [function] mono_decimal_incr | void mono_decimal_incr(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,int param_8,int *param_9,int *param_10)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalIncr
+// RVAs: retail_167=0x00A72790, steam_167=0x00A724A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_incr = 44665u;
+
+// [function] mono_decimal_floor_and_trunc | uint32_t mono_decimal_floor_and_trunc(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalFloorAndTrunc
+// RVAs: retail_167=0x00A72C40, steam_167=0x00A72950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_floor_and_trunc = 44671u;
+
+// [function] mono_decimal_set_exponent | void mono_decimal_set_exponent(int *param_1,uint32_t param_2,int param_3,int param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalSetExponent
+// RVAs: retail_167=0x00A73530, steam_167=0x00A73240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_set_exponent = 44682u;
+
 // [function] ves_icall_System_Decimal_decimalIncr | int ves_icall_System_Decimal_decimalIncr(uint32_t *param_1,int *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Decimal::decimalIncr
 // RVAs: retail_167=0x00A73740, steam_167=0x00A73450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Decimal_decimalIncr = 44683u;
+
+// [function] mono_decimal_from_string | uint32_t mono_decimal_from_string(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.string2decimal
+// RVAs: retail_167=0x00A73AA0, steam_167=0x00A737B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_from_string = 44684u;
+
+// [function] mono_decimal_to_string | int mono_decimal_to_string(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimal2string
+// RVAs: retail_167=0x00A73BC0, steam_167=0x00A738D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_to_string = 44686u;
 
 // [function] ves_icall_System_Decimal_double2decimal | int ves_icall_System_Decimal_double2decimal(uint32_t *param_1,int param_2,uint32_t param_3,int param_4)
 // [verified: script binding table] Mono corlib internal call: System.Decimal::double2decimal
@@ -38367,6 +38487,11 @@ inline constexpr uint32_t ves_icall_System_Decimal_decimalDiv = 44695u;
 // [verified: script binding table] Mono corlib internal call: System.Decimal::decimalIntDiv
 // RVAs: retail_167=0x00A747A0, steam_167=0x00A744B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Decimal_decimalIntDiv = 44696u;
+
+// [function] mono_decimal_compare | int mono_decimal_compare(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalCompare
+// RVAs: retail_167=0x00A74840, steam_167=0x00A74550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_compare = 44697u;
 
 // [function] ves_icall_System_Decimal_decimalCompare | int ves_icall_System_Decimal_decimalCompare(uint32_t *param_1,uint32_t *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Decimal::decimalCompare
@@ -38578,6 +38703,11 @@ inline constexpr uint32_t mono_get_exception_bad_image_format = 44781u;
 // RVAs: retail_167=0x00A77AC0, steam_167=0x00A777E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_get_exception_stack_overflow = 44782u;
 
+// [function] mono_io_get_file_stat | void mono_io_get_file_stat(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/file-io.c: called by MonoIO.GetFileStat
+// RVAs: retail_167=0x00A77B80, steam_167=0x00A778A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_io_get_file_stat = 44784u;
+
 // [function] ves_icall_System_IO_MonoIO_CreateDirectory | uint32_t ves_icall_System_IO_MonoIO_CreateDirectory(int param_1,uint32_t *param_2)
 // [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::CreateDirectory(string,System.IO.MonoIOError&)
 // RVAs: retail_167=0x00A77C20, steam_167=0x00A77940, ea_169=unmapped, origin_169=unmapped
@@ -38762,6 +38892,11 @@ inline constexpr uint32_t ves_icall_System_GC_GetTotalMemory = 44823u;
 // [verified: script binding table] Mono corlib internal call: System.GC::SuppressFinalize
 // RVAs: retail_167=0x00A789E0, steam_167=0x00A786F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_GC_SuppressFinalize = 44824u;
+
+// [function] mono_gchandle_get_target_internal | uint32_t mono_gchandle_get_target_internal(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/gc.c: unwraps pinned GCHandle slot
+// RVAs: retail_167=0x00A78D60, steam_167=0x00A78A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gchandle_get_target_internal = 44826u;
 
 // [function] mono_gchandle_is_in_domain | bool __cdecl mono_gchandle_is_in_domain(uint32_t gchandle, void *domain)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -39803,10 +39938,20 @@ inline constexpr uint32_t mono_find_jit_icall_by_name = 45059u;
 // RVAs: retail_167=0x00A84270, steam_167=0x00A83F80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_image_get_filename = 45076u;
 
+// [function] mono_stack_walk_get_caller | uint32_t mono_stack_walk_get_caller(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/icall.c: called by MethodBase.GetCurrentMethod / GetExecutingAssembly
+// RVAs: retail_167=0x00A852E0, steam_167=0x00A84FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_stack_walk_get_caller = 45107u;
+
 // [function] GetOrCreateMethodBodyHeader
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A85670, steam_167=0x00A85390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetOrCreateMethodBodyHeader = 45110u;
+
+// [function] mono_culture_construct_datetime_format | int mono_culture_construct_datetime_format(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CultureInfo.construct_datetime_format
+// RVAs: retail_167=0x00A87020, steam_167=0x00A86D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_culture_construct_datetime_format = 45132u;
 
 // [function] ves_icall_System_Globalization_CultureInfo_construct_datetime_format | void ves_icall_System_Globalization_CultureInfo_construct_datetime_format(int param_1)
 // [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_datetime_format
@@ -39817,6 +39962,16 @@ inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_d
 // [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_number_format
 // RVAs: retail_167=0x00A87290, steam_167=0x00A86FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_number_format = 45134u;
+
+// [function] mono_culture_construct_internal_locale | uint32_t mono_culture_construct_internal_locale(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CultureInfo.construct_internal_locale_from_*
+// RVAs: retail_167=0x00A87530, steam_167=0x00A87250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_culture_construct_internal_locale = 45135u;
+
+// [function] mono_region_construct_internal_region | uint32_t mono_region_construct_internal_region(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by RegionInfo.construct_internal_region_from_*
+// RVAs: retail_167=0x00A87610, steam_167=0x00A87330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_region_construct_internal_region = 45136u;
 
 // [function] ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_lcid | uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_lcid(uint32_t param_1,uint16_t param_2)
 // [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_internal_locale_from_lcid
@@ -39857,6 +40012,21 @@ inline constexpr uint32_t ves_icall_System_Globalization_CompareInfo_assign_sort
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::current_lcid()
 // RVAs: retail_167=0x00A87B70, steam_167=0x00A87890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_current_lcid = 45145u;
+
+// [function] mono_string_compare_info | int mono_string_compare_info(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CompareInfo.internal_compare
+// RVAs: retail_167=0x00A87C00, steam_167=0x00A87920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_compare_info = 45147u;
+
+// [function] mono_string_replace_compare_info | int mono_string_replace_compare_info(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by String.InternalReplace
+// RVAs: retail_167=0x00A87CF0, steam_167=0x00A87A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_replace_compare_info = 45148u;
+
+// [function] mono_string_index_compare_info | int mono_string_index_compare_info(int param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CompareInfo.internal_index
+// RVAs: retail_167=0x00A87F90, steam_167=0x00A87CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_index_compare_info = 45149u;
 
 // [function] ves_icall_Mono_Globalization_Unicode_Normalization_load_normalization_resource | void ves_icall_Mono_Globalization_Unicode_Normalization_load_normalization_resource(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5,uint32_t *param_6)
 // [verified: script binding table] Mono corlib internal call: Mono.Globalization.Unicode.Normalization::load_normalization_resource
@@ -39902,6 +40072,11 @@ inline constexpr uint32_t cominterop_get_function_pointer = 45162u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("cominterop_object_is_rcw")
 // RVAs: retail_167=0x00A884C0, steam_167=0x00A881E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t cominterop_object_is_rcw = 45163u;
+
+// [function] mono_marshal_get_com_slot_for_method | int mono_marshal_get_com_slot_for_method(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/marshal.c: asserts MONO_CLASS_IS_INTERFACE(ic)
+// RVAs: retail_167=0x00A88500, steam_167=0x00A88220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_com_slot_for_method = 45164u;
 
 // [function] cominterop_get_method_interface | void cominterop_get_method_interface(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("cominterop_get_method_interface")
@@ -40343,6 +40518,11 @@ inline constexpr uint32_t mono_object_new_ptrfree = 45501u;
 // RVAs: retail_167=0x00AA17F0, steam_167=0x00AA1510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_object_new_ptrfree_box = 45502u;
 
+// [function] mono_array_fast_copy | void mono_array_fast_copy(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: called by Array.FastCopy
+// RVAs: retail_167=0x00AA1890, steam_167=0x00AA15B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_fast_copy = 45504u;
+
 // [function] mono_string_is_interned | void * __cdecl mono_string_is_interned(void *str)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA19A0, steam_167=0x00AA16B0, ea_169=unmapped, origin_169=unmapped
@@ -40357,6 +40537,11 @@ inline constexpr uint32_t mono_string_to_utf16 = 45513u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_utf8")
 // RVAs: retail_167=0x00AA2BB0, steam_167=0x00AA28B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_string_to_utf8 = 45528u;
+
+// [function] mono_array_get_value_impl | int mono_array_get_value_impl(uint32_t param_1,int param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: asserts class->valuetype, called by Array.GetValueImpl
+// RVAs: retail_167=0x00AA3440, steam_167=0x00AA3140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_get_value_impl = 45536u;
 
 // [function] mono_array_clone | void * __cdecl mono_array_clone(void *array)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40483,6 +40668,11 @@ inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_ge
 // RVAs: retail_167=0x00AAC090, steam_167=0x00AABD90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_internal_class = 45675u;
 
+// [function] mono_reflection_make_generic_type | uint32_t mono_reflection_make_generic_type(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: asserts TypeBuilder, called by Type.MakeGenericType
+// RVAs: retail_167=0x00AAD060, steam_167=0x00AACD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_make_generic_type = 45681u;
+
 // [function] ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod | uint32_t ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod(int *param_1,int param_2)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.MethodBuilder::MakeGenericMethod, System.Reflection.MonoMethod::MakeGenericMethod_impl
 // RVAs: retail_167=0x00AAD210, steam_167=0x00AACF10, ea_169=unmapped, origin_169=unmapped
@@ -40518,6 +40708,11 @@ inline constexpr uint32_t ves_icall_System_Reflection_Emit_AssemblyBuilder_Inter
 // RVAs: retail_167=0x00AB19D0, steam_167=0x00AB16D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_param_get_objects = 45736u;
 
+// [function] mono_generic_class_initialize | void mono_generic_class_initialize(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: called by MonoGenericClass.initialize
+// RVAs: retail_167=0x00AB2220, steam_167=0x00AB1F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_class_initialize = 45740u;
+
 // [function] ves_icall_System_Reflection_MonoGenericClass_initialize | void ves_icall_System_Reflection_MonoGenericClass_initialize(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::initialize
 // RVAs: retail_167=0x00AB2310, steam_167=0x00AB2010, ea_169=unmapped, origin_169=unmapped
@@ -40548,6 +40743,11 @@ inline constexpr uint32_t ves_icall_System_Reflection_Emit_DynamicMethod_create_
 // RVAs: retail_167=0x00AB5ED0, steam_167=0x00AB5BD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesDataInternal = 45767u;
 
+// [function] mono_reflection_get_unmanaged_marshal | int mono_reflection_get_unmanaged_marshal(uint32_t param_1,uint32_t *param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: builds System.Reflection.Emit.UnmanagedMarshal
+// RVAs: retail_167=0x00AB5F30, steam_167=0x00AB5C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_unmanaged_marshal = 45768u;
+
 // [function] ves_icall_System_Security_SecurityManager_get_SecurityEnabled | uint32_t ves_icall_System_Security_SecurityManager_get_SecurityEnabled(void)
 // [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::get_SecurityEnabled
 // RVAs: retail_167=0x00AB64F0, steam_167=0x00AB61F0, ea_169=unmapped, origin_169=unmapped
@@ -40572,6 +40772,11 @@ inline constexpr uint32_t ves_icall_System_Security_SecurityManager_set_CheckExe
 // [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::GetLinkDemandSecurity
 // RVAs: retail_167=0x00AB6550, steam_167=0x00AB6250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Security_SecurityManager_GetLinkDemandSecurity = 45780u;
+
+// [function] mono_security_get_windows_token_name | int mono_security_get_windows_token_name(uint32_t param_1,uint32_t param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/security.c: called by WindowsIdentity.GetTokenName
+// RVAs: retail_167=0x00AB65F0, steam_167=0x00AB62F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_get_windows_token_name = 45781u;
 
 // [function] ves_icall_System_Environment_get_UserName | void ves_icall_System_Environment_get_UserName(void)
 // [verified: script binding table] Mono corlib internal call: System.Environment::get_UserName
@@ -40658,6 +40863,11 @@ inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistenc
 // RVAs: retail_167=0x00AB6F30, steam_167=0x00AB6C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Security_Policy_Evidence_IsAuthenticodePresent = 45805u;
 
+// [function] mono_socket_get_option_arr | uint32_t mono_socket_get_option_arr(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: SocketOptionLevel / SocketOptionName query
+// RVAs: retail_167=0x00AB7240, steam_167=0x00AB6F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_get_option_arr = 45811u;
+
 // [function] ves_icall_System_Net_Sockets_Socket_Socket_internal | int ves_icall_System_Net_Sockets_Socket_Socket_internal(void)
 // [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Socket_internal(System.Net.Sockets.AddressFamily,System.Net.Sockets.SocketType,System.Net.Sockets.ProtocolType,int&)
 // RVAs: retail_167=0x00AB7580, steam_167=0x00AB7280, ea_169=unmapped, origin_169=unmapped
@@ -40693,6 +40903,11 @@ inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Accept_internal = 
 // RVAs: retail_167=0x00AB7760, steam_167=0x00AB7460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Listen_internal = 45819u;
 
+// [function] mono_socket_create_sockaddr_object | uint32_t mono_socket_create_sockaddr_object(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: constructs System.Net.SocketAddress
+// RVAs: retail_167=0x00AB7790, steam_167=0x00AB7490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_create_sockaddr_object = 45820u;
+
 // [function] ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal | uint32_t ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal(uint32_t param_1,uint32_t *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::LocalEndPoint_internal(intptr,int&)
 // RVAs: retail_167=0x00AB78B0, steam_167=0x00AB75B0, ea_169=unmapped, origin_169=unmapped
@@ -40702,6 +40917,11 @@ inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_LocalEndPoint_inte
 // [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::RemoteEndPoint_internal(intptr,int&)
 // RVAs: retail_167=0x00AB7910, steam_167=0x00AB7610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_RemoteEndPoint_internal = 45822u;
+
+// [function] mono_socket_parse_sockaddr | uint16_t * mono_socket_parse_sockaddr(uint32_t *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: converts SocketAddress to native sockaddr
+// RVAs: retail_167=0x00AB7970, steam_167=0x00AB7670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_parse_sockaddr = 45823u;
 
 // [function] ves_icall_System_Net_Sockets_Socket_Bind_internal | void ves_icall_System_Net_Sockets_Socket_Bind_internal(uint32_t param_1,uint32_t param_2,int *param_3)
 // [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Bind_internal(intptr,System.Net.SocketAddress,int&)
@@ -40772,6 +40992,11 @@ inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Shutdown_internal 
 // [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::WSAIoctl(intptr,int,byte[],byte[],int&)
 // RVAs: retail_167=0x00AB8880, steam_167=0x00AB8580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_WSAIoctl = 45839u;
+
+// [function] mono_dns_get_host_by_name | uint32_t mono_dns_get_host_by_name(uint32_t *param_1,int *param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: called by Dns.GetHostByName_internal
+// RVAs: retail_167=0x00AB8900, steam_167=0x00AB8600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_dns_get_host_by_name = 45840u;
 
 // [function] ves_icall_System_Net_Dns_GetHostByName_internal | uint32_t ves_icall_System_Net_Dns_GetHostByName_internal(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // [verified: script binding table] Mono corlib internal call: System.Net.Dns::GetHostByName_internal(string,string&,string[]&,string[]&)
@@ -41048,6 +41273,11 @@ inline constexpr uint32_t ves_icall_System_Threading_Thread_GetName_internal = 4
 // RVAs: retail_167=0x00AB9EA0, steam_167=0x00AB9BA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_SetName_internal = 45899u;
 
+// [function] mono_thread_get_cached_culture | int * mono_thread_get_cached_culture(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.GetCachedCurrent[UI]Culture
+// RVAs: retail_167=0x00AB9F30, steam_167=0x00AB9C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_get_cached_culture = 45900u;
+
 // [function] ves_icall_System_Threading_Thread_GetCachedCurrentCulture | void ves_icall_System_Threading_Thread_GetCachedCurrentCulture(void)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetCachedCurrentCulture
 // RVAs: retail_167=0x00AB9F70, steam_167=0x00AB9C70, ea_169=unmapped, origin_169=unmapped
@@ -41057,6 +41287,11 @@ inline constexpr uint32_t ves_icall_System_Threading_Thread_GetCachedCurrentCult
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetSerializedCurrentCulture
 // RVAs: retail_167=0x00AB9F90, steam_167=0x00AB9C90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_GetSerializedCurrentCulture = 45902u;
+
+// [function] mono_thread_set_cached_culture | void mono_thread_set_cached_culture(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.SetCachedCurrent[UI]Culture
+// RVAs: retail_167=0x00ABA000, steam_167=0x00AB9D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_set_cached_culture = 45903u;
 
 // [function] ves_icall_System_Threading_Thread_SetCachedCurrentCulture | void ves_icall_System_Threading_Thread_SetCachedCurrentCulture(uint32_t param_1,uint32_t param_2)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetCachedCurrentCulture
@@ -41228,10 +41463,20 @@ inline constexpr uint32_t ves_icall_System_Threading_Thread_SetState = 45936u;
 // RVAs: retail_167=0x00ABA7C0, steam_167=0x00ABA4B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_GetState = 45937u;
 
+// [function] mono_thread_interruption_wait | void mono_thread_interruption_wait(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.Sleep / WaitHandle.WaitOne
+// RVAs: retail_167=0x00ABA7F0, steam_167=0x00ABA4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_interruption_wait = 45938u;
+
 // [function] ves_icall_System_Threading_Thread_ResetAbort_internal | void ves_icall_System_Threading_Thread_ResetAbort_internal(void)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::ResetAbort_internal()
 // RVAs: retail_167=0x00ABA850, steam_167=0x00ABA540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_ResetAbort_internal = 45939u;
+
+// [function] mono_thread_resume_internal | uint32_t mono_thread_resume_internal(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.Resume_internal
+// RVAs: retail_167=0x00ABA8C0, steam_167=0x00ABA5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_resume_internal = 45940u;
 
 // [function] ves_icall_System_Threading_Thread_Resume_internal | void ves_icall_System_Threading_Thread_Resume_internal(void)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Resume_internal()
@@ -41313,6 +41558,11 @@ inline constexpr uint32_t mono_thread_interruption_checkpoint = 45976u;
 // RVAs: retail_167=0x00ABB880, steam_167=0x00ABB560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_Abort_internal = 45980u;
 
+// [function] mono_thread_suspend_internal | uint32_t mono_thread_suspend_internal(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.Suspend_internal
+// RVAs: retail_167=0x00ABB8E0, steam_167=0x00ABB5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_suspend_internal = 45981u;
+
 // [function] ves_icall_System_Threading_Thread_Suspend_internal | void ves_icall_System_Threading_Thread_Suspend_internal(void)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Suspend_internal
 // RVAs: retail_167=0x00ABB950, steam_167=0x00ABB630, ea_169=unmapped, origin_169=unmapped
@@ -41327,6 +41577,46 @@ inline constexpr uint32_t ves_icall_System_Threading_Thread_Interrupt_internal =
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00ABBDB0, steam_167=0x00ABBA90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Vsnprintf_FormatWithGrowingBuffer = 45990u;
+
+// [function] mono_g_hash_table_foreach_eh | void mono_g_hash_table_foreach_eh(int param_1,void *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-ehash.c: asserts hash != NULL && func != NULL
+// RVAs: retail_167=0x00ABC190, steam_167=0x00ABBE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_foreach_eh = 45999u;
+
+// [function] mono_trace_set_mask_string | void mono_trace_set_mask_string(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-logger.c: parses 'asm'/'type'/'dll' trace flags
+// RVAs: retail_167=0x00ABC6C0, steam_167=0x00ABC3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_trace_set_mask_string = 46007u;
+
+// [function] mono_socket_poll_internal | int mono_socket_poll_internal(int param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: called by Socket.Poll_internal
+// RVAs: retail_167=0x00ABC9D0, steam_167=0x00ABC6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_poll_internal = 46010u;
+
+// [function] mono_sha1_get_digest_from_buffer | void mono_sha1_get_digest_from_buffer(uint8_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-sha1.c: asserts token != NULL
+// RVAs: retail_167=0x00ABE810, steam_167=0x00ABE4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_sha1_get_digest_from_buffer = 46016u;
+
+// [function] mono_bitset_set | void mono_bitset_set(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: asserts pos < set->size
+// RVAs: retail_167=0x00ABEA60, steam_167=0x00ABE740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_set = 46021u;
+
+// [function] mono_bitset_test | bool mono_bitset_test(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: tests bit (1 << (pos&31)) & data[pos>>5]
+// RVAs: retail_167=0x00ABEAB0, steam_167=0x00ABE790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_test = 46022u;
+
+// [function] mono_bitset_find_first | int mono_bitset_find_first(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: searches set bits from pos
+// RVAs: retail_167=0x00ABEB00, steam_167=0x00ABE7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_find_first = 46023u;
+
+// [function] mono_bitset_copyto | void mono_bitset_copyto(uint32_t *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: asserts src->size <= dest->size
+// RVAs: retail_167=0x00ABEC30, steam_167=0x00ABE910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_copyto = 46025u;
 
 // [function] GetNativeDescriptorTypeName_GameUtils | char * __stdcall GetNativeDescriptorTypeName_GameUtils(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]

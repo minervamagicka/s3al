@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 13,
+  "db_revision": 14,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -106222,6 +106222,20 @@
       }
     },
     {
+      "id": 44069,
+      "name": "mono_g_file_get_contents_impl",
+      "cpp_identifier": "mono_g_file_get_contents_impl",
+      "kind": "function",
+      "signature": "uint32_t mono_g_file_get_contents_impl(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gfile.c: reads file contents asserting filename != NULL",
+      "rvas": {
+        "retail_167": "0x00A457A0",
+        "steam_167": "0x00A454B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44070,
       "name": "g_file_get_contents",
       "cpp_identifier": "g_file_get_contents",
@@ -106348,6 +106362,48 @@
       }
     },
     {
+      "id": 44098,
+      "name": "mono_g_markup_parse_context_free",
+      "cpp_identifier": "mono_g_markup_parse_context_free",
+      "kind": "function",
+      "signature": "void mono_g_markup_parse_context_free(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: frees GMarkupParseContext",
+      "rvas": {
+        "retail_167": "0x00A463F0",
+        "steam_167": "0x00A46100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44102,
+      "name": "mono_g_markup_parse_context_parse",
+      "cpp_identifier": "mono_g_markup_parse_context_parse",
+      "kind": "function",
+      "signature": "uint32_t mono_g_markup_parse_context_parse(int *param_1,uint8_t *param_2,int param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: parses XML chunk into GMarkupParseContext",
+      "rvas": {
+        "retail_167": "0x00A46780",
+        "steam_167": "0x00A46490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44103,
+      "name": "mono_g_markup_parse_context_end_parse",
+      "cpp_identifier": "mono_g_markup_parse_context_end_parse",
+      "kind": "function",
+      "signature": "uint32_t mono_g_markup_parse_context_end_parse(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: finalizes GMarkupParseContext",
+      "rvas": {
+        "retail_167": "0x00A46CE0",
+        "steam_167": "0x00A469F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44105,
       "name": "j_getenv",
       "cpp_identifier": "j_getenv",
@@ -106404,6 +106460,62 @@
       }
     },
     {
+      "id": 44112,
+      "name": "mono_g_build_path",
+      "cpp_identifier": "mono_g_build_path",
+      "kind": "function",
+      "signature": "uint32_t mono_g_build_path(char *param_1,char *param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts separator != NULL && first_element != NULL",
+      "rvas": {
+        "retail_167": "0x00A46EF0",
+        "steam_167": "0x00A46C00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44113,
+      "name": "mono_g_build_pathv",
+      "cpp_identifier": "mono_g_build_pathv",
+      "kind": "function",
+      "signature": "uint32_t mono_g_build_pathv(int param_1,int param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: builds path with separator and element list",
+      "rvas": {
+        "retail_167": "0x00A47070",
+        "steam_167": "0x00A46D80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44115,
+      "name": "mono_g_path_get_dirname",
+      "cpp_identifier": "mono_g_path_get_dirname",
+      "kind": "function",
+      "signature": "int mono_g_path_get_dirname(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts filename != NULL, extracts directory component",
+      "rvas": {
+        "retail_167": "0x00A470E0",
+        "steam_167": "0x00A46DF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44116,
+      "name": "mono_g_path_get_basename",
+      "cpp_identifier": "mono_g_path_get_basename",
+      "kind": "function",
+      "signature": "uint32_t mono_g_path_get_basename(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts filename != NULL, extracts basename component",
+      "rvas": {
+        "retail_167": "0x00A47160",
+        "steam_167": "0x00A46E70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44117,
       "name": "g_path_is_absolute",
       "cpp_identifier": "g_path_is_absolute",
@@ -106441,6 +106553,48 @@
       "rvas": {
         "retail_167": "0x00A472D0",
         "steam_167": "0x00A46FE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44124,
+      "name": "mono_g_pattern_spec_new",
+      "cpp_identifier": "mono_g_pattern_spec_new",
+      "kind": "function",
+      "signature": "uint32_t * mono_g_pattern_spec_new(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: asserts pattern != NULL, compiles GPatternSpec",
+      "rvas": {
+        "retail_167": "0x00A474A0",
+        "steam_167": "0x00A471B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44127,
+      "name": "mono_g_pattern_match_impl",
+      "cpp_identifier": "mono_g_pattern_match_impl",
+      "kind": "function",
+      "signature": "uint32_t mono_g_pattern_match_impl(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: recursive wildcard pattern matcher",
+      "rvas": {
+        "retail_167": "0x00A47550",
+        "steam_167": "0x00A47260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44128,
+      "name": "mono_g_pattern_match_string",
+      "cpp_identifier": "mono_g_pattern_match_string",
+      "kind": "function",
+      "signature": "uint32_t mono_g_pattern_match_string(int *param_1,char *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: asserts pspec != NULL && string != NULL",
+      "rvas": {
+        "retail_167": "0x00A47640",
+        "steam_167": "0x00A47350",
         "ea_169": null,
         "origin_169": null
       }
@@ -106623,6 +106777,48 @@
       "rvas": {
         "retail_167": "0x00A487F0",
         "steam_167": "0x00A48500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44173,
+      "name": "mono_g_string_append_vprintf",
+      "cpp_identifier": "mono_g_string_append_vprintf",
+      "kind": "function",
+      "signature": "void mono_g_string_append_vprintf(int param_1,int param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gstring.c: asserts string != NULL && format != NULL",
+      "rvas": {
+        "retail_167": "0x00A48860",
+        "steam_167": "0x00A48570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44174,
+      "name": "mono_g_string_printf",
+      "cpp_identifier": "mono_g_string_printf",
+      "kind": "function",
+      "signature": "void mono_g_string_printf(uint32_t *param_1,int param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gstring.c: asserts string != NULL && format != NULL",
+      "rvas": {
+        "retail_167": "0x00A488C0",
+        "steam_167": "0x00A485D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44179,
+      "name": "mono_g_utf16_to_utf8",
+      "cpp_identifier": "mono_g_utf16_to_utf8",
+      "kind": "function",
+      "signature": "int mono_g_utf16_to_utf8(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gunicode.c: converts UTF-16 checking surrogate pairs",
+      "rvas": {
+        "retail_167": "0x00A48C50",
+        "steam_167": "0x00A48960",
         "ea_169": null,
         "origin_169": null
       }
@@ -107160,6 +107356,20 @@
       }
     },
     {
+      "id": 44524,
+      "name": "mono_assembly_load_with_partial_name_internal",
+      "cpp_identifier": "mono_assembly_load_with_partial_name_internal",
+      "kind": "function",
+      "signature": "int mono_assembly_load_with_partial_name_internal(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/assembly.c: called by Assembly.load_with_partial_name",
+      "rvas": {
+        "retail_167": "0x00A68D00",
+        "steam_167": "0x00A68A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44537,
       "name": "ves_icall_System_GC_CollectionCount",
       "cpp_identifier": "ves_icall_System_GC_CollectionCount",
@@ -107183,6 +107393,34 @@
       "rvas": {
         "retail_167": "0x00A69AF0",
         "steam_167": "0x00A69810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44578,
+      "name": "mono_ptr_class_get",
+      "cpp_identifier": "mono_ptr_class_get",
+      "kind": "function",
+      "signature": "int * mono_ptr_class_get(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: creates pointer type ('%s*'), called by Type.MakePointerType",
+      "rvas": {
+        "retail_167": "0x00A6B070",
+        "steam_167": "0x00A6AD90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44587,
+      "name": "mono_class_is_subclass_of",
+      "cpp_identifier": "mono_class_is_subclass_of",
+      "kind": "function",
+      "signature": "bool mono_class_is_subclass_of(int param_1,int param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: checks idepth/supertypes, called by Type.type_is_subtype_of",
+      "rvas": {
+        "retail_167": "0x00A6B850",
+        "steam_167": "0x00A6B570",
         "ea_169": null,
         "origin_169": null
       }
@@ -107244,6 +107482,20 @@
       }
     },
     {
+      "id": 44636,
+      "name": "mono_array_class_get",
+      "cpp_identifier": "mono_array_class_get",
+      "kind": "function",
+      "signature": "void mono_array_class_get(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: forwards to mono_bounded_array_class_get(eclass, rank, 0)",
+      "rvas": {
+        "retail_167": "0x00A70E40",
+        "steam_167": "0x00A70B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44641,
       "name": "RuntimeTypeDescriptor_ResolveClass",
       "cpp_identifier": "RuntimeTypeDescriptor_ResolveClass",
@@ -107253,6 +107505,20 @@
       "rvas": {
         "retail_167": "0x00A71040",
         "steam_167": "0x00A70D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44643,
+      "name": "mono_type_full_name",
+      "cpp_identifier": "mono_type_full_name",
+      "kind": "function",
+      "signature": "void mono_type_full_name(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: formats full type name, called by MonoType.getFullName",
+      "rvas": {
+        "retail_167": "0x00A716A0",
+        "steam_167": "0x00A713B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -107272,6 +107538,48 @@
       }
     },
     {
+      "id": 44665,
+      "name": "mono_decimal_incr",
+      "cpp_identifier": "mono_decimal_incr",
+      "kind": "function",
+      "signature": "void mono_decimal_incr(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,int param_8,int *param_9,int *param_10)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalIncr",
+      "rvas": {
+        "retail_167": "0x00A72790",
+        "steam_167": "0x00A724A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44671,
+      "name": "mono_decimal_floor_and_trunc",
+      "cpp_identifier": "mono_decimal_floor_and_trunc",
+      "kind": "function",
+      "signature": "uint32_t mono_decimal_floor_and_trunc(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalFloorAndTrunc",
+      "rvas": {
+        "retail_167": "0x00A72C40",
+        "steam_167": "0x00A72950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44682,
+      "name": "mono_decimal_set_exponent",
+      "cpp_identifier": "mono_decimal_set_exponent",
+      "kind": "function",
+      "signature": "void mono_decimal_set_exponent(int *param_1,uint32_t param_2,int param_3,int param_4,int param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalSetExponent",
+      "rvas": {
+        "retail_167": "0x00A73530",
+        "steam_167": "0x00A73240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44683,
       "name": "ves_icall_System_Decimal_decimalIncr",
       "cpp_identifier": "ves_icall_System_Decimal_decimalIncr",
@@ -107281,6 +107589,34 @@
       "rvas": {
         "retail_167": "0x00A73740",
         "steam_167": "0x00A73450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44684,
+      "name": "mono_decimal_from_string",
+      "cpp_identifier": "mono_decimal_from_string",
+      "kind": "function",
+      "signature": "uint32_t mono_decimal_from_string(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.string2decimal",
+      "rvas": {
+        "retail_167": "0x00A73AA0",
+        "steam_167": "0x00A737B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44686,
+      "name": "mono_decimal_to_string",
+      "cpp_identifier": "mono_decimal_to_string",
+      "kind": "function",
+      "signature": "int mono_decimal_to_string(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimal2string",
+      "rvas": {
+        "retail_167": "0x00A73BC0",
+        "steam_167": "0x00A738D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -107407,6 +107743,20 @@
       "rvas": {
         "retail_167": "0x00A747A0",
         "steam_167": "0x00A744B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44697,
+      "name": "mono_decimal_compare",
+      "cpp_identifier": "mono_decimal_compare",
+      "kind": "function",
+      "signature": "int mono_decimal_compare(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalCompare",
+      "rvas": {
+        "retail_167": "0x00A74840",
+        "steam_167": "0x00A74550",
         "ea_169": null,
         "origin_169": null
       }
@@ -108000,6 +108350,20 @@
       }
     },
     {
+      "id": 44784,
+      "name": "mono_io_get_file_stat",
+      "cpp_identifier": "mono_io_get_file_stat",
+      "kind": "function",
+      "signature": "void mono_io_get_file_stat(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/file-io.c: called by MonoIO.GetFileStat",
+      "rvas": {
+        "retail_167": "0x00A77B80",
+        "steam_167": "0x00A778A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44785,
       "name": "ves_icall_System_IO_MonoIO_CreateDirectory",
       "cpp_identifier": "ves_icall_System_IO_MonoIO_CreateDirectory",
@@ -108513,6 +108877,20 @@
       "rvas": {
         "retail_167": "0x00A789E0",
         "steam_167": "0x00A786F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44826,
+      "name": "mono_gchandle_get_target_internal",
+      "cpp_identifier": "mono_gchandle_get_target_internal",
+      "kind": "function",
+      "signature": "uint32_t mono_gchandle_get_target_internal(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/gc.c: unwraps pinned GCHandle slot",
+      "rvas": {
+        "retail_167": "0x00A78D60",
+        "steam_167": "0x00A78A70",
         "ea_169": null,
         "origin_169": null
       }
@@ -111430,6 +111808,20 @@
       }
     },
     {
+      "id": 45107,
+      "name": "mono_stack_walk_get_caller",
+      "cpp_identifier": "mono_stack_walk_get_caller",
+      "kind": "function",
+      "signature": "uint32_t mono_stack_walk_get_caller(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/icall.c: called by MethodBase.GetCurrentMethod / GetExecutingAssembly",
+      "rvas": {
+        "retail_167": "0x00A852E0",
+        "steam_167": "0x00A84FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45110,
       "name": "GetOrCreateMethodBodyHeader",
       "cpp_identifier": "GetOrCreateMethodBodyHeader",
@@ -111439,6 +111831,20 @@
       "rvas": {
         "retail_167": "0x00A85670",
         "steam_167": "0x00A85390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45132,
+      "name": "mono_culture_construct_datetime_format",
+      "cpp_identifier": "mono_culture_construct_datetime_format",
+      "kind": "function",
+      "signature": "int mono_culture_construct_datetime_format(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CultureInfo.construct_datetime_format",
+      "rvas": {
+        "retail_167": "0x00A87020",
+        "steam_167": "0x00A86D40",
         "ea_169": null,
         "origin_169": null
       }
@@ -111467,6 +111873,34 @@
       "rvas": {
         "retail_167": "0x00A87290",
         "steam_167": "0x00A86FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45135,
+      "name": "mono_culture_construct_internal_locale",
+      "cpp_identifier": "mono_culture_construct_internal_locale",
+      "kind": "function",
+      "signature": "uint32_t mono_culture_construct_internal_locale(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CultureInfo.construct_internal_locale_from_*",
+      "rvas": {
+        "retail_167": "0x00A87530",
+        "steam_167": "0x00A87250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45136,
+      "name": "mono_region_construct_internal_region",
+      "cpp_identifier": "mono_region_construct_internal_region",
+      "kind": "function",
+      "signature": "uint32_t mono_region_construct_internal_region(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by RegionInfo.construct_internal_region_from_*",
+      "rvas": {
+        "retail_167": "0x00A87610",
+        "steam_167": "0x00A87330",
         "ea_169": null,
         "origin_169": null
       }
@@ -111579,6 +112013,48 @@
       "rvas": {
         "retail_167": "0x00A87B70",
         "steam_167": "0x00A87890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45147,
+      "name": "mono_string_compare_info",
+      "cpp_identifier": "mono_string_compare_info",
+      "kind": "function",
+      "signature": "int mono_string_compare_info(int param_1,uint32_t param_2,uint32_t param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CompareInfo.internal_compare",
+      "rvas": {
+        "retail_167": "0x00A87C00",
+        "steam_167": "0x00A87920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45148,
+      "name": "mono_string_replace_compare_info",
+      "cpp_identifier": "mono_string_replace_compare_info",
+      "kind": "function",
+      "signature": "int mono_string_replace_compare_info(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by String.InternalReplace",
+      "rvas": {
+        "retail_167": "0x00A87CF0",
+        "steam_167": "0x00A87A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45149,
+      "name": "mono_string_index_compare_info",
+      "cpp_identifier": "mono_string_index_compare_info",
+      "kind": "function",
+      "signature": "int mono_string_index_compare_info(int param_1,char param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CompareInfo.internal_index",
+      "rvas": {
+        "retail_167": "0x00A87F90",
+        "steam_167": "0x00A87CB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -111705,6 +112181,20 @@
       "rvas": {
         "retail_167": "0x00A884C0",
         "steam_167": "0x00A881E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45164,
+      "name": "mono_marshal_get_com_slot_for_method",
+      "cpp_identifier": "mono_marshal_get_com_slot_for_method",
+      "kind": "function",
+      "signature": "int mono_marshal_get_com_slot_for_method(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/marshal.c: asserts MONO_CLASS_IS_INTERFACE(ic)",
+      "rvas": {
+        "retail_167": "0x00A88500",
+        "steam_167": "0x00A88220",
         "ea_169": null,
         "origin_169": null
       }
@@ -112942,6 +113432,20 @@
       }
     },
     {
+      "id": 45504,
+      "name": "mono_array_fast_copy",
+      "cpp_identifier": "mono_array_fast_copy",
+      "kind": "function",
+      "signature": "void mono_array_fast_copy(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: called by Array.FastCopy",
+      "rvas": {
+        "retail_167": "0x00AA1890",
+        "steam_167": "0x00AA15B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45509,
       "name": "mono_string_is_interned",
       "cpp_identifier": "mono_string_is_interned",
@@ -112979,6 +113483,20 @@
       "rvas": {
         "retail_167": "0x00AA2BB0",
         "steam_167": "0x00AA28B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45536,
+      "name": "mono_array_get_value_impl",
+      "cpp_identifier": "mono_array_get_value_impl",
+      "kind": "function",
+      "signature": "int mono_array_get_value_impl(uint32_t param_1,int param_2,uint32_t *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: asserts class->valuetype, called by Array.GetValueImpl",
+      "rvas": {
+        "retail_167": "0x00AA3440",
+        "steam_167": "0x00AA3140",
         "ea_169": null,
         "origin_169": null
       }
@@ -113334,6 +113852,20 @@
       }
     },
     {
+      "id": 45681,
+      "name": "mono_reflection_make_generic_type",
+      "cpp_identifier": "mono_reflection_make_generic_type",
+      "kind": "function",
+      "signature": "uint32_t mono_reflection_make_generic_type(uint32_t *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: asserts TypeBuilder, called by Type.MakeGenericType",
+      "rvas": {
+        "retail_167": "0x00AAD060",
+        "steam_167": "0x00AACD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45684,
       "name": "ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod",
       "cpp_identifier": "ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod",
@@ -113432,6 +113964,20 @@
       }
     },
     {
+      "id": 45740,
+      "name": "mono_generic_class_initialize",
+      "cpp_identifier": "mono_generic_class_initialize",
+      "kind": "function",
+      "signature": "void mono_generic_class_initialize(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: called by MonoGenericClass.initialize",
+      "rvas": {
+        "retail_167": "0x00AB2220",
+        "steam_167": "0x00AB1F20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45741,
       "name": "ves_icall_System_Reflection_MonoGenericClass_initialize",
       "cpp_identifier": "ves_icall_System_Reflection_MonoGenericClass_initialize",
@@ -113516,6 +114062,20 @@
       }
     },
     {
+      "id": 45768,
+      "name": "mono_reflection_get_unmanaged_marshal",
+      "cpp_identifier": "mono_reflection_get_unmanaged_marshal",
+      "kind": "function",
+      "signature": "int mono_reflection_get_unmanaged_marshal(uint32_t param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: builds System.Reflection.Emit.UnmanagedMarshal",
+      "rvas": {
+        "retail_167": "0x00AB5F30",
+        "steam_167": "0x00AB5C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45776,
       "name": "ves_icall_System_Security_SecurityManager_get_SecurityEnabled",
       "cpp_identifier": "ves_icall_System_Security_SecurityManager_get_SecurityEnabled",
@@ -113581,6 +114141,20 @@
       "rvas": {
         "retail_167": "0x00AB6550",
         "steam_167": "0x00AB6250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45781,
+      "name": "mono_security_get_windows_token_name",
+      "cpp_identifier": "mono_security_get_windows_token_name",
+      "kind": "function",
+      "signature": "int mono_security_get_windows_token_name(uint32_t param_1,uint32_t param_2,int *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/security.c: called by WindowsIdentity.GetTokenName",
+      "rvas": {
+        "retail_167": "0x00AB65F0",
+        "steam_167": "0x00AB62F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -113824,6 +114398,20 @@
       }
     },
     {
+      "id": 45811,
+      "name": "mono_socket_get_option_arr",
+      "cpp_identifier": "mono_socket_get_option_arr",
+      "kind": "function",
+      "signature": "uint32_t mono_socket_get_option_arr(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: SocketOptionLevel / SocketOptionName query",
+      "rvas": {
+        "retail_167": "0x00AB7240",
+        "steam_167": "0x00AB6F40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45813,
       "name": "ves_icall_System_Net_Sockets_Socket_Socket_internal",
       "cpp_identifier": "ves_icall_System_Net_Sockets_Socket_Socket_internal",
@@ -113922,6 +114510,20 @@
       }
     },
     {
+      "id": 45820,
+      "name": "mono_socket_create_sockaddr_object",
+      "cpp_identifier": "mono_socket_create_sockaddr_object",
+      "kind": "function",
+      "signature": "uint32_t mono_socket_create_sockaddr_object(int param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: constructs System.Net.SocketAddress",
+      "rvas": {
+        "retail_167": "0x00AB7790",
+        "steam_167": "0x00AB7490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45821,
       "name": "ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal",
       "cpp_identifier": "ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal",
@@ -113945,6 +114547,20 @@
       "rvas": {
         "retail_167": "0x00AB7910",
         "steam_167": "0x00AB7610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45823,
+      "name": "mono_socket_parse_sockaddr",
+      "cpp_identifier": "mono_socket_parse_sockaddr",
+      "kind": "function",
+      "signature": "uint16_t * mono_socket_parse_sockaddr(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: converts SocketAddress to native sockaddr",
+      "rvas": {
+        "retail_167": "0x00AB7970",
+        "steam_167": "0x00AB7670",
         "ea_169": null,
         "origin_169": null
       }
@@ -114141,6 +114757,20 @@
       "rvas": {
         "retail_167": "0x00AB8880",
         "steam_167": "0x00AB8580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45840,
+      "name": "mono_dns_get_host_by_name",
+      "cpp_identifier": "mono_dns_get_host_by_name",
+      "kind": "function",
+      "signature": "uint32_t mono_dns_get_host_by_name(uint32_t *param_1,int *param_2,int *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: called by Dns.GetHostByName_internal",
+      "rvas": {
+        "retail_167": "0x00AB8900",
+        "steam_167": "0x00AB8600",
         "ea_169": null,
         "origin_169": null
       }
@@ -114916,6 +115546,20 @@
       }
     },
     {
+      "id": 45900,
+      "name": "mono_thread_get_cached_culture",
+      "cpp_identifier": "mono_thread_get_cached_culture",
+      "kind": "function",
+      "signature": "int * mono_thread_get_cached_culture(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.GetCachedCurrent[UI]Culture",
+      "rvas": {
+        "retail_167": "0x00AB9F30",
+        "steam_167": "0x00AB9C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45901,
       "name": "ves_icall_System_Threading_Thread_GetCachedCurrentCulture",
       "cpp_identifier": "ves_icall_System_Threading_Thread_GetCachedCurrentCulture",
@@ -114939,6 +115583,20 @@
       "rvas": {
         "retail_167": "0x00AB9F90",
         "steam_167": "0x00AB9C90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45903,
+      "name": "mono_thread_set_cached_culture",
+      "cpp_identifier": "mono_thread_set_cached_culture",
+      "kind": "function",
+      "signature": "void mono_thread_set_cached_culture(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.SetCachedCurrent[UI]Culture",
+      "rvas": {
+        "retail_167": "0x00ABA000",
+        "steam_167": "0x00AB9D00",
         "ea_169": null,
         "origin_169": null
       }
@@ -115420,6 +116078,20 @@
       }
     },
     {
+      "id": 45938,
+      "name": "mono_thread_interruption_wait",
+      "cpp_identifier": "mono_thread_interruption_wait",
+      "kind": "function",
+      "signature": "void mono_thread_interruption_wait(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.Sleep / WaitHandle.WaitOne",
+      "rvas": {
+        "retail_167": "0x00ABA7F0",
+        "steam_167": "0x00ABA4E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45939,
       "name": "ves_icall_System_Threading_Thread_ResetAbort_internal",
       "cpp_identifier": "ves_icall_System_Threading_Thread_ResetAbort_internal",
@@ -115429,6 +116101,20 @@
       "rvas": {
         "retail_167": "0x00ABA850",
         "steam_167": "0x00ABA540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45940,
+      "name": "mono_thread_resume_internal",
+      "cpp_identifier": "mono_thread_resume_internal",
+      "kind": "function",
+      "signature": "uint32_t mono_thread_resume_internal(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.Resume_internal",
+      "rvas": {
+        "retail_167": "0x00ABA8C0",
+        "steam_167": "0x00ABA5B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -115658,6 +116344,20 @@
       }
     },
     {
+      "id": 45981,
+      "name": "mono_thread_suspend_internal",
+      "cpp_identifier": "mono_thread_suspend_internal",
+      "kind": "function",
+      "signature": "uint32_t mono_thread_suspend_internal(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/threads.c: called by Thread.Suspend_internal",
+      "rvas": {
+        "retail_167": "0x00ABB8E0",
+        "steam_167": "0x00ABB5C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45982,
       "name": "ves_icall_System_Threading_Thread_Suspend_internal",
       "cpp_identifier": "ves_icall_System_Threading_Thread_Suspend_internal",
@@ -115695,6 +116395,118 @@
       "rvas": {
         "retail_167": "0x00ABBDB0",
         "steam_167": "0x00ABBA90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45999,
+      "name": "mono_g_hash_table_foreach_eh",
+      "cpp_identifier": "mono_g_hash_table_foreach_eh",
+      "kind": "function",
+      "signature": "void mono_g_hash_table_foreach_eh(int param_1,void *param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-ehash.c: asserts hash != NULL && func != NULL",
+      "rvas": {
+        "retail_167": "0x00ABC190",
+        "steam_167": "0x00ABBE70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46007,
+      "name": "mono_trace_set_mask_string",
+      "cpp_identifier": "mono_trace_set_mask_string",
+      "kind": "function",
+      "signature": "void mono_trace_set_mask_string(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-logger.c: parses 'asm'/'type'/'dll' trace flags",
+      "rvas": {
+        "retail_167": "0x00ABC6C0",
+        "steam_167": "0x00ABC3A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46010,
+      "name": "mono_socket_poll_internal",
+      "cpp_identifier": "mono_socket_poll_internal",
+      "kind": "function",
+      "signature": "int mono_socket_poll_internal(int param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: called by Socket.Poll_internal",
+      "rvas": {
+        "retail_167": "0x00ABC9D0",
+        "steam_167": "0x00ABC6B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46016,
+      "name": "mono_sha1_get_digest_from_buffer",
+      "cpp_identifier": "mono_sha1_get_digest_from_buffer",
+      "kind": "function",
+      "signature": "void mono_sha1_get_digest_from_buffer(uint8_t *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-sha1.c: asserts token != NULL",
+      "rvas": {
+        "retail_167": "0x00ABE810",
+        "steam_167": "0x00ABE4F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46021,
+      "name": "mono_bitset_set",
+      "cpp_identifier": "mono_bitset_set",
+      "kind": "function",
+      "signature": "void mono_bitset_set(uint32_t *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: asserts pos < set->size",
+      "rvas": {
+        "retail_167": "0x00ABEA60",
+        "steam_167": "0x00ABE740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46022,
+      "name": "mono_bitset_test",
+      "cpp_identifier": "mono_bitset_test",
+      "kind": "function",
+      "signature": "bool mono_bitset_test(uint32_t *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: tests bit (1 << (pos&31)) & data[pos>>5]",
+      "rvas": {
+        "retail_167": "0x00ABEAB0",
+        "steam_167": "0x00ABE790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46023,
+      "name": "mono_bitset_find_first",
+      "cpp_identifier": "mono_bitset_find_first",
+      "kind": "function",
+      "signature": "int mono_bitset_find_first(uint32_t *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: searches set bits from pos",
+      "rvas": {
+        "retail_167": "0x00ABEB00",
+        "steam_167": "0x00ABE7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46025,
+      "name": "mono_bitset_copyto",
+      "cpp_identifier": "mono_bitset_copyto",
+      "kind": "function",
+      "signature": "void mono_bitset_copyto(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: asserts src->size <= dest->size",
+      "rvas": {
+        "retail_167": "0x00ABEC30",
+        "steam_167": "0x00ABE910",
         "ea_169": null,
         "origin_169": null
       }
