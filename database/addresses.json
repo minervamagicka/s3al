@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 49,
+  "db_revision": 50,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -54464,6 +54464,20 @@
       }
     },
     {
+      "id": 4545,
+      "name": "UIEAWebkitGlyphCache_DestroyTexture",
+      "cpp_identifier": "UIEAWebkitGlyphCache_DestroyTexture",
+      "kind": "function",
+      "signature": "uint32_t UIEAWebkitGlyphCache_DestroyTexture(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Frees texture memory *(param_1+0x38) through allocator this+8 vtable+0xc with size mnSize*mnSize*(4 for format 0x20/0x21 else 1), matching EAText GlyphCache DestroyTexture (vt_UIEAWebkitGlyphCache slot 10/25).",
+      "rvas": {
+        "retail_167": "0x000518B0",
+        "steam_167": "0x000517D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4564,
       "name": "EATextGlyphCache_Dtor",
       "cpp_identifier": "EATextGlyphCache_Dtor",
@@ -55710,6 +55724,20 @@
       }
     },
     {
+      "id": 5717,
+      "name": "ResourceMan_DDF_CountByKey",
+      "cpp_identifier": "ResourceMan_DDF_CountByKey",
+      "kind": "function",
+      "signature": "int ResourceMan_DDF_CountByKey(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ResourceMan_DDF slot 14 matches sibling CountByKey, looking up param_1 in map at this+0x54 and counting entries in the linked list at node+0x38.",
+      "rvas": {
+        "retail_167": "0x000A46E0",
+        "steam_167": "0x000A4540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5721,
       "name": "ResourceMan_DDF_DDFS_Construct",
       "cpp_identifier": "ResourceMan_DDF_DDFS_Construct",
@@ -55803,6 +55831,20 @@
       "rvas": {
         "retail_167": "0x000A5A70",
         "steam_167": "0x000A56B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5746,
+      "name": "ResourceMan_DDF_ScalarDeletingDtor",
+      "cpp_identifier": "ResourceMan_DDF_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void ResourceMan_DDF_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ResourceMan_DDF slot 0 matches sibling ScalarDeletingDtor, calling destructor s3al_fn_5744 and freeing with s3al_fn_7099 when (param_1 & 1).",
+      "rvas": {
+        "retail_167": "0x000A63F0",
+        "steam_167": "0x000A6030",
         "ea_169": null,
         "origin_169": null
       }
@@ -55985,6 +56027,20 @@
       "rvas": {
         "retail_167": "0x000A88C0",
         "steam_167": "0x000A85A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5818,
+      "name": "PackedFileProvider_ScalarDeletingDtor",
+      "cpp_identifier": "PackedFileProvider_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void PackedFileProvider_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PackedFileProvider slot 0 matches sibling ScalarDeletingDtor, calling PackedFileProvider_Destruct and freeing if (param_1 & 1).",
+      "rvas": {
+        "retail_167": "0x000A9020",
+        "steam_167": "0x000A8D00",
         "ea_169": null,
         "origin_169": null
       }
@@ -56592,6 +56648,20 @@
       }
     },
     {
+      "id": 6000,
+      "name": "ResourceMan_Init",
+      "cpp_identifier": "ResourceMan_Init",
+      "kind": "function",
+      "signature": "void ResourceMan_Init(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ResourceMan slot 1/40 sets the initialized flag at this+4 to 1 and is called by ResourceSystem_InitializeServices and SIGS_FolderManager_Init.",
+      "rvas": {
+        "retail_167": "0x000DAB90",
+        "steam_167": "0x000AFD80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6002,
       "name": "ResourceManager_FindProviderForExactKey",
       "cpp_identifier": "ResourceManager_FindProviderForExactKey",
@@ -56769,6 +56839,48 @@
       "rvas": {
         "retail_167": "0x000B3770",
         "steam_167": "0x000B35A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6100,
+      "name": "UTFXML_DomPrologue_Iterate",
+      "cpp_identifier": "UTFXML_DomPrologue_Iterate",
+      "kind": "function",
+      "signature": "void UTFXML_DomPrologue_Iterate(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFXML_DomPrologue slot 6/8; tail-calls handler vtable+0x24, matching EA UTFXml DomPrologue::Iterate.",
+      "rvas": {
+        "retail_167": "0x000B4260",
+        "steam_167": "0x000B40B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6106,
+      "name": "UTFXML_DomDocument_Iterate",
+      "cpp_identifier": "UTFXML_DomDocument_Iterate",
+      "kind": "function",
+      "signature": "void UTFXML_DomDocument_Iterate(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFXML_DomDocument slot 6/35; calls handler vtable+0x04 (StartDocument), walks child list at in_ECX+0x24 invoking vtable+0x18 (Iterate), and calls handler vtable+0x08 (EndDocument), matching EA UTFXml DomDocument::Iterate.",
+      "rvas": {
+        "retail_167": "0x000B4320",
+        "steam_167": "0x000B4190",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6107,
+      "name": "UTFXML_DomNode_Iterate",
+      "cpp_identifier": "UTFXML_DomNode_Iterate",
+      "kind": "function",
+      "signature": "void UTFXML_DomNode_Iterate(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFXML_DomNode slot 6/7; calls handler vtable+0x0c (StartElement), walks child list at in_ECX+0x24 invoking vtable+0x18 (Iterate), and calls handler vtable+0x10 (EndElement), matching EA UTFXml DomNode/DomElement::Iterate.",
+      "rvas": {
+        "retail_167": "0x000B4370",
+        "steam_167": "0x000B41E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -58860,6 +58972,160 @@
       }
     },
     {
+      "id": 6891,
+      "name": "StreamBuffer_GetType",
+      "cpp_identifier": "StreamBuffer_GetType",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_GetType(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 3/31 of vt_StreamBuffer; returns the constant StreamBuffer type ID 0x12ea45bc per the EAIO IStream::GetType contract.",
+      "rvas": {
+        "retail_167": "0x000DE430",
+        "steam_167": "0x000DE090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6893,
+      "name": "StreamBuffer_GetAccessFlags",
+      "cpp_identifier": "StreamBuffer_GetAccessFlags",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_GetAccessFlags(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 5/31 of vt_StreamBuffer; returns 0 if inner stream *(this + 0x4) is null, otherwise delegates to inner vtable offset +0x14 (IStream::GetAccessFlags).",
+      "rvas": {
+        "retail_167": "0x000DE460",
+        "steam_167": "0x000DE0C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6894,
+      "name": "StreamBuffer_GetSize",
+      "cpp_identifier": "StreamBuffer_GetSize",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_GetSize(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 7/31 of vt_StreamBuffer; returns 0xffffffff if inner stream is null, else calls inner vtable offset +0x1c and clamps up to *(this + 0xc) when dirty flag *(this + 0x34) is set.",
+      "rvas": {
+        "retail_167": "0x000DE480",
+        "steam_167": "0x000DE0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6895,
+      "name": "StreamBuffer_GetPosition",
+      "cpp_identifier": "StreamBuffer_GetPosition",
+      "kind": "function",
+      "signature": "int StreamBuffer_GetPosition(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 9/31 of vt_StreamBuffer; returns -1 if inner stream is null, this[3] for begin (0), this[3] - GetSize() (offset +0x1c) for end (2), and 0 otherwise.",
+      "rvas": {
+        "retail_167": "0x000DE4B0",
+        "steam_167": "0x000DE110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6896,
+      "name": "StreamBuffer_GetAvailable",
+      "cpp_identifier": "StreamBuffer_GetAvailable",
+      "kind": "function",
+      "signature": "int StreamBuffer_GetAvailable(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 11/31 of vt_StreamBuffer; calls GetSize() via vtable offset +0x1c and returns size - this[3].",
+      "rvas": {
+        "retail_167": "0x000DE4F0",
+        "steam_167": "0x000DE150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6899,
+      "name": "StreamBuffer_SetSize",
+      "cpp_identifier": "StreamBuffer_SetSize",
+      "kind": "function",
+      "signature": "uint8_t StreamBuffer_SetSize(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 8/31 of vt_StreamBuffer; clears read buffer fields (+0x20/+0x24), flushes via s3al_fn_6897(), calls inner vtable offset +0x20, and syncs position from inner offset +0x24(0).",
+      "rvas": {
+        "retail_167": "0x000DE640",
+        "steam_167": "0x000DE2A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6900,
+      "name": "StreamBuffer_SetPosition",
+      "cpp_identifier": "StreamBuffer_SetPosition",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_SetPosition(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 10/31 of vt_StreamBuffer; resolves relative (1) and end (2 via offset +0x1c) offsets, flushes via s3al_fn_6897(), and seeks inner stream via offset +0x28(pos, 0).",
+      "rvas": {
+        "retail_167": "0x000DE690",
+        "steam_167": "0x000DE2F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6901,
+      "name": "StreamBuffer_Read",
+      "cpp_identifier": "StreamBuffer_Read",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_Read(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 12/31 of vt_StreamBuffer; returns 0xffffffff if inner stream is null, 0 if size is zero, flushes when +0x34 is set, and reads via inner vtable offset +0x30 or buffer.",
+      "rvas": {
+        "retail_167": "0x000DE730",
+        "steam_167": "0x000DE390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6902,
+      "name": "StreamBuffer_Flush",
+      "cpp_identifier": "StreamBuffer_Flush",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_Flush(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_StreamBuffer slot 13: flushes pending write bytes (+0x34) from buffer (+0x28) to underlying stream (+4) via vtbl+0x38, updating stream positions at +0x10 and +0x30.",
+      "rvas": {
+        "retail_167": "0x000DE8F0",
+        "steam_167": "0x000DE550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6905,
+      "name": "StreamBuffer_Close",
+      "cpp_identifier": "StreamBuffer_Close",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_Close(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 6/31 of vt_StreamBuffer; flushes via s3al_fn_6897(), resets buffer/position fields at +0xc..+0x34, and delegates to inner vtable offset +0x18 (IStream::Close).",
+      "rvas": {
+        "retail_167": "0x000DEA40",
+        "steam_167": "0x000DE6A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6906,
+      "name": "StreamBuffer_Write",
+      "cpp_identifier": "StreamBuffer_Write",
+      "kind": "function",
+      "signature": "uint32_t StreamBuffer_Write(uint32_t param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 14/31 of vt_StreamBuffer; clears read buffer (+0x20/+0x24), repositions inner stream if needed, and writes via s3al_fn_6903 or inner vtable offset +0x38.",
+      "rvas": {
+        "retail_167": "0x000DEA80",
+        "steam_167": "0x000DE6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6907,
       "name": "StreamBuffer_Construct",
       "cpp_identifier": "StreamBuffer_Construct",
@@ -59532,6 +59798,20 @@
       }
     },
     {
+      "id": 7239,
+      "name": "RefPackCodec_Compress",
+      "cpp_identifier": "RefPackCodec_Compress",
+      "kind": "function",
+      "signature": "int RefPackCodec_Compress(uint32_t param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RefPackCodec slot 1/6 maps compression flags from param_5 and calls RefPack_Compress, returning worst-case bound ((param_2*20)>>4)+32 when output buffer param_3 is null and flag 1 is set.",
+      "rvas": {
+        "retail_167": "0x000EC750",
+        "steam_167": "0x000EC200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7244,
       "name": "GameUtils_HasValidFilenameChars",
       "cpp_identifier": "GameUtils_HasValidFilenameChars",
@@ -59667,6 +59947,20 @@
       "rvas": {
         "retail_167": "0x000F0D20",
         "steam_167": "0x000F08D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7343,
+      "name": "UTFFoundation_EAIniFile_Close",
+      "cpp_identifier": "UTFFoundation_EAIniFile_Close",
+      "kind": "function",
+      "signature": "uint32_t UTFFoundation_EAIniFile_Close(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Closes embedded stream this+0x20c via vtable+0x10/+0x18 if open, clears the section container at this+0x448..0x458 via s3al_fn_5728, and resets flag this+0x43e; called by ConfigRegistry_LoadIniFile (vt_UTFFoundation_EAIniFile slot 9/27).",
+      "rvas": {
+        "retail_167": "0x000F0D60",
+        "steam_167": "0x000F0910",
         "ea_169": null,
         "origin_169": null
       }
@@ -60731,6 +61025,20 @@
       "rvas": {
         "retail_167": "0x00105DA0",
         "steam_167": "0x00105B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7818,
+      "name": "UTFWinRC_ScalarDeletingDtor",
+      "cpp_identifier": "UTFWinRC_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void UTFWinRC_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWinRC slot 0/28; resets vtable pointer to &UNK_00fbb2a0 and calls Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00105FD0",
+        "steam_167": "0x00105D80",
         "ea_169": null,
         "origin_169": null
       }
@@ -61996,6 +62304,20 @@
       }
     },
     {
+      "id": 8244,
+      "name": "WinComboBox_UpdateLayout",
+      "cpp_identifier": "WinComboBox_UpdateLayout",
+      "kind": "function",
+      "signature": "void WinComboBox_UpdateLayout(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_WinComboBox slot 39 (UpdateLayout sibling): calls vtbl+0xa0, copies 17-dword rect block from +0xb0..+0xf0 to +0x100..+0x140, calls s3al_fn_7987, and updates child widget at +0x204.",
+      "rvas": {
+        "retail_167": "0x0011B680",
+        "steam_167": "0x0011B200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8245,
       "name": "WinComboBox_QueryInterface",
       "cpp_identifier": "WinComboBox_QueryInterface",
@@ -62164,6 +62486,20 @@
       }
     },
     {
+      "id": 8290,
+      "name": "WinComboBox_HitTest",
+      "cpp_identifier": "WinComboBox_HitTest",
+      "kind": "function",
+      "signature": "uint32_t WinComboBox_HitTest(uint32_t param_1,uint32_t param_2,uint8_t *param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WinComboBox slot 29 checks alpha hit-test flag (+0x1f9 & 2) and drawable (+0x204), calls virtual slot 44 (+0xb0) for the part index, and dispatches drawable vtable+0x14 against the part rect at this + (part*4 + 0xab)*4.",
+      "rvas": {
+        "retail_167": "0x0011C0F0",
+        "steam_167": "0x0011BC70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8291,
       "name": "WinComboBox_DrawSelf",
       "cpp_identifier": "WinComboBox_DrawSelf",
@@ -62187,6 +62523,20 @@
       "rvas": {
         "retail_167": "0x0011C410",
         "steam_167": "0x0011BF90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8293,
+      "name": "WinComboBox_HitTestPart",
+      "cpp_identifier": "WinComboBox_HitTestPart",
+      "kind": "function",
+      "signature": "uint32_t WinComboBox_HitTestPart(float param_1,float param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WinComboBox slot 44 (called from slot 29 via vtable+0xb0) hit-tests (param_1, param_2) against the three component rects at +0x2ac (part 0), +0x2bc (part 1), and +0x2cc (part 2, gated by +0x288 & 2 == 0).",
+      "rvas": {
+        "retail_167": "0x0011C530",
+        "steam_167": "0x0011C0B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -62523,6 +62873,62 @@
       "rvas": {
         "retail_167": "0x0011F9D0",
         "steam_167": "0x0011F540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8383,
+      "name": "DialogDrawable_GetTypeID",
+      "cpp_identifier": "DialogDrawable_GetTypeID",
+      "kind": "function",
+      "signature": "uint32_t DialogDrawable_GetTypeID(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinDialog slot 70 returns concrete UTFWin TypeID constant 0x6f0c7aea.",
+      "rvas": {
+        "retail_167": "0x0011FD00",
+        "steam_167": "0x0011F870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8384,
+      "name": "DialogDrawable_Cast",
+      "cpp_identifier": "DialogDrawable_Cast",
+      "kind": "function",
+      "signature": "int DialogDrawable_Cast(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinDialog slot 74 casts this against interface IDs 0x6f0c6ff6, 0x6ec581fd (this+0), 0xeec58382, and 0xee3f516e (this+4).",
+      "rvas": {
+        "retail_167": "0x0011FD10",
+        "steam_167": "0x0011F880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8385,
+      "name": "DialogDrawable_GetDimensions",
+      "cpp_identifier": "DialogDrawable_GetDimensions",
+      "kind": "function",
+      "signature": "uint32_t DialogDrawable_GetDimensions(float *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinDialog slot 77 returns dimensions for 9-slice+titlebar parts 0..9 using image width/height at +0x1c/+0x20 (default titlebar height 20.0, border/corner size 3.0).",
+      "rvas": {
+        "retail_167": "0x0011FD40",
+        "steam_167": "0x0011F8B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8386,
+      "name": "DialogDrawable_SetImage",
+      "cpp_identifier": "DialogDrawable_SetImage",
+      "kind": "function",
+      "signature": "void DialogDrawable_SetImage(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinDialog slot 60 (+0xc subobject) assigns and refcounts (AddRef/Release) up to 10 image pointers at +0x0c + param_1*4 (+0x18 from primary this).",
+      "rvas": {
+        "retail_167": "0x0011FE20",
+        "steam_167": "0x0011F990",
         "ea_169": null,
         "origin_169": null
       }
@@ -62929,6 +63335,20 @@
       "rvas": {
         "retail_167": "0x00123D30",
         "steam_167": "0x001237F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8488,
+      "name": "UiGrid_OnMouseWheel",
+      "cpp_identifier": "UiGrid_OnMouseWheel",
+      "kind": "function",
+      "signature": "void UiGrid_OnMouseWheel(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_UiGrid slot 18 (OnMouseWheel sibling): scales signed wheel delta arg via magic constant -0x51eb851f (division by -100) and forwards to scrollbar (+0x250) vtbl+0xac.",
+      "rvas": {
+        "retail_167": "0x00123D40",
+        "steam_167": "0x00123800",
         "ea_169": null,
         "origin_169": null
       }
@@ -63872,6 +64292,20 @@
       }
     },
     {
+      "id": 8898,
+      "name": "ModulateEffect_Adj16_QueryInterface",
+      "cpp_identifier": "ModulateEffect_Adj16_QueryInterface",
+      "kind": "function",
+      "signature": "int ModulateEffect_Adj16_QueryInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ModulateEffect_Adj16 slot 23 matches sibling QueryInterface and switches on 5 interface IDs returning adjusted subobject pointers.",
+      "rvas": {
+        "retail_167": "0x00134BE0",
+        "steam_167": "0x001347B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8899,
       "name": "ModulateEffect_DeletingDtor_Adj4",
       "cpp_identifier": "ModulateEffect_DeletingDtor_Adj4",
@@ -64362,6 +64796,34 @@
       }
     },
     {
+      "id": 9005,
+      "name": "WinScrollbar_UpdateLayout",
+      "cpp_identifier": "WinScrollbar_UpdateLayout",
+      "kind": "function",
+      "signature": "void WinScrollbar_UpdateLayout(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_WinScrollbar slot 39 (UpdateLayout sibling; also invoked via vtbl+0x9c from vt_WinScrollbar_Adj592): sets pending byte +0x28c and calls subobject (+4) vtbl+0x74(8, 1).",
+      "rvas": {
+        "retail_167": "0x00136760",
+        "steam_167": "0x00136470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9008,
+      "name": "ScrollbarDrawable_GetDimensions",
+      "cpp_identifier": "ScrollbarDrawable_GetDimensions",
+      "kind": "function",
+      "signature": "uint32_t ScrollbarDrawable_GetDimensions(float *param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinScrollbar slot 55 returns image width/height at +0x1c/+0x20 from +0x10 + param_3*4, scaling width by 0.25 for 4-state parts 1, 3, and 6.",
+      "rvas": {
+        "retail_167": "0x001367E0",
+        "steam_167": "0x001364E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9015,
       "name": "WinScrollbar_Adj592_AsType",
       "cpp_identifier": "WinScrollbar_Adj592_AsType",
@@ -64455,6 +64917,20 @@
       "rvas": {
         "retail_167": "0x00136BC0",
         "steam_167": "0x001368D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9023,
+      "name": "WinScrollbar_HitTest",
+      "cpp_identifier": "WinScrollbar_HitTest",
+      "kind": "function",
+      "signature": "uint32_t WinScrollbar_HitTest(uint32_t param_1,uint32_t param_2,uint8_t *param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WinScrollbar slot 29 checks alpha hit-test flag (+0x1f9 & 2) and drawable (+0x204), calls virtual +0xa8 for the part index, and dispatches drawable vtable+0x14 against the part rect at this + (part+0x2b)*4.",
+      "rvas": {
+        "retail_167": "0x00136DC0",
+        "steam_167": "0x00136AD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -64698,6 +65174,62 @@
       }
     },
     {
+      "id": 9049,
+      "name": "WinSlider_UpdateLayout",
+      "cpp_identifier": "WinSlider_UpdateLayout",
+      "kind": "function",
+      "signature": "void WinSlider_UpdateLayout(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_WinSlider slot 39 (UpdateLayout sibling, mirroring WinScrollbar slot 39): sets pending byte +0x266 and calls subobject (+4) vtbl+0x74(8, 1).",
+      "rvas": {
+        "retail_167": "0x00139530",
+        "steam_167": "0x00139250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9050,
+      "name": "SliderDrawable_GetTypeID",
+      "cpp_identifier": "SliderDrawable_GetTypeID",
+      "kind": "function",
+      "signature": "uint32_t SliderDrawable_GetTypeID(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinSlider slot 70 returns concrete UTFWin TypeID constant 0xef034604.",
+      "rvas": {
+        "retail_167": "0x00139550",
+        "steam_167": "0x00139270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9051,
+      "name": "SliderDrawable_Cast",
+      "cpp_identifier": "SliderDrawable_Cast",
+      "kind": "function",
+      "signature": "int SliderDrawable_Cast(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinSlider slot 74 casts this against interface IDs 0x4f00a9eb (this+0xc), 0x6ec581fd (this+0), 0xeec58382, and 0xee3f516e (this+4).",
+      "rvas": {
+        "retail_167": "0x00139570",
+        "steam_167": "0x00139280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9052,
+      "name": "SliderDrawable_GetDimensions",
+      "cpp_identifier": "SliderDrawable_GetDimensions",
+      "kind": "function",
+      "signature": "uint32_t SliderDrawable_GetDimensions(float *param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinSlider slot 77 returns image width/height at +0x1c/+0x20 from +0x10 + param_3*4, scaling width by 0.25 for 4-state thumb part 1.",
+      "rvas": {
+        "retail_167": "0x001395B0",
+        "steam_167": "0x001392C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9059,
       "name": "WinSlider_WritePropertyContext",
       "cpp_identifier": "WinSlider_WritePropertyContext",
@@ -64777,6 +65309,20 @@
       "rvas": {
         "retail_167": "0x00139850",
         "steam_167": "0x001395A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9067,
+      "name": "WinSlider_HitTest",
+      "cpp_identifier": "WinSlider_HitTest",
+      "kind": "function",
+      "signature": "uint32_t WinSlider_HitTest(uint32_t param_1,uint32_t param_2,uint8_t *param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WinSlider slot 29 checks alpha hit-test flag (+0x1f9 & 2) and drawable (+0x204), calls virtual +0xa8 for the part index, and dispatches drawable vtable+0x14 against the part rect at this + part*4 + 0x9a.",
+      "rvas": {
+        "retail_167": "0x001398F0",
+        "steam_167": "0x00139640",
         "ea_169": null,
         "origin_169": null
       }
@@ -64908,6 +65454,20 @@
       }
     },
     {
+      "id": 9085,
+      "name": "SliderDrawable_ScalarDeletingDtor",
+      "cpp_identifier": "SliderDrawable_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SliderDrawable_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing primary drawable sub-vtable merged under vt_WinSlider slot 73 invokes destructor s3al_fn_9078 and frees this via FreeWithAllocatorHeader when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0013B540",
+        "steam_167": "0x0013B2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9086,
       "name": "WinSlider_Create",
       "cpp_identifier": "WinSlider_Create",
@@ -64992,6 +65552,20 @@
       }
     },
     {
+      "id": 9096,
+      "name": "WinSpinner_SetMaxValue",
+      "cpp_identifier": "WinSpinner_SetMaxValue",
+      "kind": "function",
+      "signature": "void WinSpinner_SetMaxValue(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Updates upper bound this+0xc (clamped in vt_WinSpinner_Adj592 slot 5), re-clamps current value this+0x4 via vtable+0x14, and marks dirty at this+0x20.",
+      "rvas": {
+        "retail_167": "0x0013B700",
+        "steam_167": "0x0013B470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9098,
       "name": "WinSpinner_OnMouseDown",
       "cpp_identifier": "WinSpinner_OnMouseDown",
@@ -65062,6 +65636,48 @@
       }
     },
     {
+      "id": 9104,
+      "name": "SpinnerDrawable_GetTypeID",
+      "cpp_identifier": "SpinnerDrawable_GetTypeID",
+      "kind": "function",
+      "signature": "uint32_t SpinnerDrawable_GetTypeID(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinSpinner slot 74 returns concrete UTFWin TypeID constant 0xef063c4a.",
+      "rvas": {
+        "retail_167": "0x0013B9F0",
+        "steam_167": "0x0013B760",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9105,
+      "name": "SpinnerDrawable_Cast",
+      "cpp_identifier": "SpinnerDrawable_Cast",
+      "kind": "function",
+      "signature": "int SpinnerDrawable_Cast(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinSpinner slot 78 casts this against interface IDs 0x6f0631df (this+0xc), 0x6ec581fd (this+0), 0xeec58382, and 0xee3f516e (this+4).",
+      "rvas": {
+        "retail_167": "0x0013BA00",
+        "steam_167": "0x0013B770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9106,
+      "name": "SpinnerDrawable_GetDimensions",
+      "cpp_identifier": "SpinnerDrawable_GetDimensions",
+      "kind": "function",
+      "signature": "uint32_t SpinnerDrawable_GetDimensions(float *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing drawable sub-vtable merged under vt_WinSpinner slot 81 returns image width/height at +0x1c/+0x20 from +0x10 + param_3*4 for parts 1 and 2, scaling width by 0.25 for 4-state button strips.",
+      "rvas": {
+        "retail_167": "0x0013BA40",
+        "steam_167": "0x0013B7B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9113,
       "name": "WinSpinner_WritePropertyContext",
       "cpp_identifier": "WinSpinner_WritePropertyContext",
@@ -65127,6 +65743,20 @@
       "rvas": {
         "retail_167": "0x0013BCD0",
         "steam_167": "0x0013BA20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9120,
+      "name": "WinSpinner_SetValue",
+      "cpp_identifier": "WinSpinner_SetValue",
+      "kind": "function",
+      "signature": "void WinSpinner_SetValue(int param_1,char param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Clamps param_1 to [this+0x8, this+0xc], stores it at this+0x4, optionally fires event 0xaf0b6441 via vtable+0x118 on this-0x24c, and marks dirty at this+0x20.",
+      "rvas": {
+        "retail_167": "0x0013BCE0",
+        "steam_167": "0x0013BA40",
         "ea_169": null,
         "origin_169": null
       }
@@ -65211,6 +65841,20 @@
       "rvas": {
         "retail_167": "0x0013CE70",
         "steam_167": "0x0013CBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9137,
+      "name": "SpinnerDrawable_ScalarDeletingDtor",
+      "cpp_identifier": "SpinnerDrawable_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SpinnerDrawable_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Trailing primary drawable sub-vtable merged under vt_WinSpinner slot 77 invokes destructor s3al_fn_9130 and frees this via FreeWithAllocatorHeader when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0013CF40",
+        "steam_167": "0x0013CCB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66420,6 +67064,20 @@
       }
     },
     {
+      "id": 9481,
+      "name": "UTFWin_HitMaskBinder_ReleaseAll",
+      "cpp_identifier": "UTFWin_HitMaskBinder_ReleaseAll",
+      "kind": "function",
+      "signature": "void UTFWin_HitMaskBinder_ReleaseAll(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_HitMaskBinder slot 5/7; calls Release (vtable+4) on each non-null pointer in [in_ECX+0xc, in_ECX+0x10) and resets the end pointer to begin.",
+      "rvas": {
+        "retail_167": "0x00148DB0",
+        "steam_167": "0x00148AA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9482,
       "name": "UTFWin_HitMaskBinder_Construct",
       "cpp_identifier": "UTFWin_HitMaskBinder_Construct",
@@ -66457,6 +67115,20 @@
       "rvas": {
         "retail_167": "0x00148E80",
         "steam_167": "0x00148B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9486,
+      "name": "UTFWin_HitMaskBinder_Bind",
+      "cpp_identifier": "UTFWin_HitMaskBinder_Bind",
+      "kind": "function",
+      "signature": "uint32_t UTFWin_HitMaskBinder_Bind(uint32_t *param_1,int param_2,uint32_t *param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_HitMaskBinder slot 4/7; matches property tag 0x3ff with type 0x13 and ID -0xf8b1e38, resolves via ResourceMan_GetManager (0x19aef76), stores into param_1[1], and records the handle via Int32Vector_AppendValue.",
+      "rvas": {
+        "retail_167": "0x00148EA0",
+        "steam_167": "0x00148B90",
         "ea_169": null,
         "origin_169": null
       }
@@ -66644,6 +67316,34 @@
       }
     },
     {
+      "id": 9510,
+      "name": "UTFWin_SerAutoUpdate_Unregister",
+      "cpp_identifier": "UTFWin_SerAutoUpdate_Unregister",
+      "kind": "function",
+      "signature": "void UTFWin_SerAutoUpdate_Unregister(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_SerAutoUpdate slot 5/11; acquires DualModeLock &UNK_00fc1cf8, looks up the entry via s3al_fn_20844, matches node+0x10 against iStack_4, and removes it via s3al_fn_33778.",
+      "rvas": {
+        "retail_167": "0x00149780",
+        "steam_167": "0x001494E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9511,
+      "name": "UTFWin_SerAutoUpdate_Register",
+      "cpp_identifier": "UTFWin_SerAutoUpdate_Register",
+      "kind": "function",
+      "signature": "void UTFWin_SerAutoUpdate_Register(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_SerAutoUpdate slot 4/11; acquires DualModeLock &UNK_00fc1cf8, packs a 16-byte key with param_1 into a 20-byte entry, and inserts it via s3al_fn_9508.",
+      "rvas": {
+        "retail_167": "0x001498A0",
+        "steam_167": "0x001495B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9515,
       "name": "UTFWin_SerAutoUpdate_Construct",
       "cpp_identifier": "UTFWin_SerAutoUpdate_Construct",
@@ -66756,6 +67456,34 @@
       }
     },
     {
+      "id": 9540,
+      "name": "UTFWin_SerializationService_Remove",
+      "cpp_identifier": "UTFWin_SerializationService_Remove",
+      "kind": "function",
+      "signature": "void UTFWin_SerializationService_Remove(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_SerializationService slot 2/7; linearly finds param_1 in [in_ECX+4, in_ECX+8) and erases it via s3al_fn_9538.",
+      "rvas": {
+        "retail_167": "0x0014A380",
+        "steam_167": "0x0014A090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9541,
+      "name": "UTFWin_SerializationService_Clear",
+      "cpp_identifier": "UTFWin_SerializationService_Clear",
+      "kind": "function",
+      "signature": "void UTFWin_SerializationService_Clear(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_SerializationService slot 3/7; calls Release (vtable+4) on every non-null element in [in_ECX+4, in_ECX+8) and resets the end pointer to begin.",
+      "rvas": {
+        "retail_167": "0x0014A3C0",
+        "steam_167": "0x0014A0D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9542,
       "name": "UTFWin_SerializationService_DeletingDtor",
       "cpp_identifier": "UTFWin_SerializationService_DeletingDtor",
@@ -66765,6 +67493,34 @@
       "rvas": {
         "retail_167": "0x0014A3D0",
         "steam_167": "0x0014A0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9543,
+      "name": "UTFWin_SerializationService_Add",
+      "cpp_identifier": "UTFWin_SerializationService_Add",
+      "kind": "function",
+      "signature": "void UTFWin_SerializationService_Add(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_SerializationService slot 1/7; AddRefs param_1 (vtable+0), appends it to the intrusive-pointer vector at [in_ECX+4, +8, +0xc] (growing via s3al_fn_23928), and Releases the local ref (vtable+4).",
+      "rvas": {
+        "retail_167": "0x0014A410",
+        "steam_167": "0x0014A120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9546,
+      "name": "UTFWin_TextureBinder_ReleaseAll",
+      "cpp_identifier": "UTFWin_TextureBinder_ReleaseAll",
+      "kind": "function",
+      "signature": "void UTFWin_TextureBinder_ReleaseAll(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_TextureBinder slot 5/7; calls Release (vtable+4) on each pointer in [in_ECX+0xc, in_ECX+0x10) and resets the end pointer to begin.",
+      "rvas": {
+        "retail_167": "0x0014A610",
+        "steam_167": "0x0014A2F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66807,6 +67563,20 @@
       "rvas": {
         "retail_167": "0x0014A6E0",
         "steam_167": "0x0014A3C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9551,
+      "name": "UTFWin_TextureBinder_Bind",
+      "cpp_identifier": "UTFWin_TextureBinder_Bind",
+      "kind": "function",
+      "signature": "uint32_t UTFWin_TextureBinder_Bind(uint32_t *param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UTFWin_TextureBinder slot 4/7; matches property tag 0x3fe with type 0x13, loads via ResourceMan_GetManager, queries 0xef7d16e1, tracks it via Int32Vector_AppendValue, and writes it to param_1[1].",
+      "rvas": {
+        "retail_167": "0x0014A700",
+        "steam_167": "0x0014A3E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -67064,6 +67834,34 @@
       }
     },
     {
+      "id": 9744,
+      "name": "TransEvalNode_Evaluate",
+      "cpp_identifier": "TransEvalNode_Evaluate",
+      "kind": "function",
+      "signature": "void TransEvalNode_Evaluate(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Evaluates child node vtable+8 via s3al_fn_6789 and iterates 0x30-byte entries at this+0x24..0x28 bounded by *(ushort*)(param_2+0x52) (vt_TransEvalNode slot 2/22).",
+      "rvas": {
+        "retail_167": "0x0015D4B0",
+        "steam_167": "0x0015D150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9745,
+      "name": "TransEvalNode_Write",
+      "cpp_identifier": "TransEvalNode_Write",
+      "kind": "function",
+      "signature": "void TransEvalNode_Write(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Writes entry count (end-start)/0x30 and 16-byte payloads from this+0x24..0x28 to output stream buffer param_1[4] via s3al_fn_11021 (vt_TransEvalNode slot 7/22).",
+      "rvas": {
+        "retail_167": "0x0015D580",
+        "steam_167": "0x0015D220",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9748,
       "name": "TransEvalNode_Construct",
       "cpp_identifier": "TransEvalNode_Construct",
@@ -67078,6 +67876,20 @@
       }
     },
     {
+      "id": 9749,
+      "name": "TransEvalNode_GetTypeId",
+      "cpp_identifier": "TransEvalNode_GetTypeId",
+      "kind": "function",
+      "signature": "uint32_t TransEvalNode_GetTypeId(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Returns constant EvalNode type ID 0x06662b00 (vt_TransEvalNode slot 0/22).",
+      "rvas": {
+        "retail_167": "0x0015D740",
+        "steam_167": "0x0015D3E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9751,
       "name": "TransEvalNode_DeletingDtor",
       "cpp_identifier": "TransEvalNode_DeletingDtor",
@@ -67087,6 +67899,20 @@
       "rvas": {
         "retail_167": "0x0015D780",
         "steam_167": "0x0015D420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9754,
+      "name": "TransEvalNode_Read",
+      "cpp_identifier": "TransEvalNode_Read",
+      "kind": "function",
+      "signature": "void TransEvalNode_Read(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Resets vector this+0x28 to this+0x24 and reads entry count and 16-byte entries from input stream buffer param_1[3] via s3al_fn_11013 (vt_TransEvalNode slot 8/22).",
+      "rvas": {
+        "retail_167": "0x0015D970",
+        "steam_167": "0x0015D610",
         "ea_169": null,
         "origin_169": null
       }
@@ -67974,6 +68800,20 @@
       }
     },
     {
+      "id": 9950,
+      "name": "PhaseMatchedBlendController_Save",
+      "cpp_identifier": "PhaseMatchedBlendController_Save",
+      "kind": "function",
+      "signature": "uint8_t PhaseMatchedBlendController_Save(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PhaseMatchedBlendController slot 13 matches sibling Save, writing version 1 via Stream_WriteUInt32 and serializing member fields at 0x2c-0x38.",
+      "rvas": {
+        "retail_167": "0x0016A670",
+        "steam_167": "0x0016A230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9954,
       "name": "PhaseMatchedBlendController_DeletingDtor",
       "cpp_identifier": "PhaseMatchedBlendController_DeletingDtor",
@@ -68030,6 +68870,20 @@
       }
     },
     {
+      "id": 9958,
+      "name": "PhaseMatchedBlendController_Load",
+      "cpp_identifier": "PhaseMatchedBlendController_Load",
+      "kind": "function",
+      "signature": "uint8_t PhaseMatchedBlendController_Load(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PhaseMatchedBlendController slot 14 matches sibling Load, reading version via Stream_ReadUInt32 and deserializing member fields at 0x2c-0x38.",
+      "rvas": {
+        "retail_167": "0x0016A960",
+        "steam_167": "0x0016A520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9959,
       "name": "PhaseMatchedBlendController_Destruct",
       "cpp_identifier": "PhaseMatchedBlendController_Destruct",
@@ -68044,6 +68898,34 @@
       }
     },
     {
+      "id": 9961,
+      "name": "OrientEvalNode_Rotor_Save",
+      "cpp_identifier": "OrientEvalNode_Rotor_Save",
+      "kind": "function",
+      "signature": "uint8_t OrientEvalNode_Rotor_Save(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_OrientEvalNode_Rotor slot 13 matches sibling Save, writing version 1 via Stream_WriteUInt32 and updating status with StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0016AB10",
+        "steam_167": "0x0016A780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9962,
+      "name": "OrientEvalNode_Rotor_Load",
+      "cpp_identifier": "OrientEvalNode_Rotor_Load",
+      "kind": "function",
+      "signature": "uint32_t OrientEvalNode_Rotor_Load(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_OrientEvalNode_Rotor slot 14 matches sibling Load, reading version via Stream_ReadUInt32 and validating status via StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0016AB60",
+        "steam_167": "0x0016A7D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9975,
       "name": "PhaseMatchedBlendController_GetTypeId",
       "cpp_identifier": "PhaseMatchedBlendController_GetTypeId",
@@ -68053,6 +68935,20 @@
       "rvas": {
         "retail_167": "0x0016AE50",
         "steam_167": "0x0016AAC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9976,
+      "name": "PhaseMatchedBlendController_AsInterface",
+      "cpp_identifier": "PhaseMatchedBlendController_AsInterface",
+      "kind": "function",
+      "signature": "int PhaseMatchedBlendController_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PhaseMatchedBlendController slot 19 matches sibling AsInterface, checking interface IDs 0x60d99b1 and 0x7489d72b and returning this-8.",
+      "rvas": {
+        "retail_167": "0x0016AE60",
+        "steam_167": "0x0016AAD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -68156,6 +69052,20 @@
       }
     },
     {
+      "id": 10000,
+      "name": "TransformController_Save",
+      "cpp_identifier": "TransformController_Save",
+      "kind": "function",
+      "signature": "uint8_t TransformController_Save(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_TransformController slot 13 (Save sibling): writes version 2 and container count (+0x34) via Stream_WriteUInt32 before serializing elements.",
+      "rvas": {
+        "retail_167": "0x0016BA50",
+        "steam_167": "0x0016B6C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10001,
       "name": "TransformController_Adj12_GetType",
       "cpp_identifier": "TransformController_Adj12_GetType",
@@ -68226,6 +69136,20 @@
       }
     },
     {
+      "id": 10009,
+      "name": "TransformController_Load",
+      "cpp_identifier": "TransformController_Load",
+      "kind": "function",
+      "signature": "uint8_t TransformController_Load(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_TransformController slot 14 (Load sibling): reads version (< 3) and element count via Stream_ReadUInt32 and populates container at +0x28.",
+      "rvas": {
+        "retail_167": "0x0016BE70",
+        "steam_167": "0x0016BAF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10012,
       "name": "TransitionController_GetTotalDuration",
       "cpp_identifier": "TransitionController_GetTotalDuration",
@@ -68249,6 +69173,20 @@
       "rvas": {
         "retail_167": "0x0016C080",
         "steam_167": "0x0016BCE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10014,
+      "name": "TransitionController_Save",
+      "cpp_identifier": "TransitionController_Save",
+      "kind": "function",
+      "signature": "uint8_t TransitionController_Save(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_TransitionController slot 13 (Save sibling): writes version 1 via Stream_WriteUInt32 and serializes fields +0x28, +0x2c, +0x30, and +0x34.",
+      "rvas": {
+        "retail_167": "0x0016C0B0",
+        "steam_167": "0x0016BD10",
         "ea_169": null,
         "origin_169": null
       }
@@ -68305,6 +69243,20 @@
       "rvas": {
         "retail_167": "0x0016C540",
         "steam_167": "0x0016C1A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10025,
+      "name": "TransitionController_Load",
+      "cpp_identifier": "TransitionController_Load",
+      "kind": "function",
+      "signature": "uint8_t TransitionController_Load(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_TransitionController slot 14 (Load sibling): reads version (< 2) via Stream_ReadUInt32 and deserializes fields +0x28, +0x2c, +0x30, and +0x34.",
+      "rvas": {
+        "retail_167": "0x0016C5C0",
+        "steam_167": "0x0016C220",
         "ea_169": null,
         "origin_169": null
       }
@@ -68436,6 +69388,20 @@
       }
     },
     {
+      "id": 10066,
+      "name": "Sequence_Save",
+      "cpp_identifier": "Sequence_Save",
+      "kind": "function",
+      "signature": "uint8_t Sequence_Save(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sequence slot 13 matches sibling Save, writing version 1, boolean at this+0x84, and uint16 element count via Stream_Write* helpers.",
+      "rvas": {
+        "retail_167": "0x0016D240",
+        "steam_167": "0x0016CE20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10077,
       "name": "Sequence_Create",
       "cpp_identifier": "Sequence_Create",
@@ -68501,6 +69467,20 @@
       "rvas": {
         "retail_167": "0x0016DDD0",
         "steam_167": "0x0016DBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10090,
+      "name": "Sequence_Load",
+      "cpp_identifier": "Sequence_Load",
+      "kind": "function",
+      "signature": "uint8_t Sequence_Load(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sequence slot 14 matches sibling Load, clearing vectors at this+0x48..0x6c and reading version via Stream_ReadUInt32.",
+      "rvas": {
+        "retail_167": "0x0016DEB0",
+        "steam_167": "0x0016DD70",
         "ea_169": null,
         "origin_169": null
       }
@@ -69215,6 +70195,20 @@
       "rvas": {
         "retail_167": "0x001717C0",
         "steam_167": "0x001716C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10257,
+      "name": "NullController_ScalarDeletingDtor",
+      "cpp_identifier": "NullController_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void NullController_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_NullController scalar deleting destructor pattern: sets vptr, calls base teardown with hash 0x60caeef, and calls Memory_FreeIfNonNull when (param_1 & 1).",
+      "rvas": {
+        "retail_167": "0x00171850",
+        "steam_167": "0x00171750",
         "ea_169": null,
         "origin_169": null
       }
@@ -73625,6 +74619,20 @@
       "rvas": {
         "retail_167": "0x001A0D50",
         "steam_167": "0x001A0430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11261,
+      "name": "VarMan_SetValue",
+      "cpp_identifier": "VarMan_SetValue",
+      "kind": "function",
+      "signature": "uint32_t VarMan_SetValue(int param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_VarMan slot 2 (SetValue sibling): validates type ID against +4 and switches on type enum to copy payload from param_2 into **(in_ECX + 8).",
+      "rvas": {
+        "retail_167": "0x001A0E20",
+        "steam_167": "0x001A0500",
         "ea_169": null,
         "origin_169": null
       }
@@ -80210,6 +81218,20 @@
       }
     },
     {
+      "id": 13046,
+      "name": "TextureCompositorResourceFactory_GetResourceTypeId",
+      "cpp_identifier": "TextureCompositorResourceFactory_GetResourceTypeId",
+      "kind": "function",
+      "signature": "uint32_t TextureCompositorResourceFactory_GetResourceTypeId(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_TextureCompositorResourceFactory slot 6 (GetResourceTypeId sibling): returns constant resource type ID 0x3420d75.",
+      "rvas": {
+        "retail_167": "0x00200990",
+        "steam_167": "0x00200420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13047,
       "name": "TextureCompositorResourceFactory_Construct",
       "cpp_identifier": "TextureCompositorResourceFactory_Construct",
@@ -82072,6 +83094,20 @@
       }
     },
     {
+      "id": 13544,
+      "name": "Texture_ScalarDeletingDestructor",
+      "cpp_identifier": "Texture_ScalarDeletingDestructor",
+      "kind": "function",
+      "signature": "int Texture_ScalarDeletingDestructor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Scalar deleting destructor thunk (this-8) calling Texture_Destruct and conditionally freeing in_ECX-8 via Memory_FreeIfNonNull when (param_1 & 1) != 0 (vt_Texture slot 4/10).",
+      "rvas": {
+        "retail_167": "0x0021A2E0",
+        "steam_167": "0x00219C00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13545,
       "name": "Texture_Destruct",
       "cpp_identifier": "Texture_Destruct",
@@ -82459,6 +83495,20 @@
       "rvas": {
         "retail_167": "0x00224E40",
         "steam_167": "0x00224640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13738,
+      "name": "PathPlanner_Release",
+      "cpp_identifier": "PathPlanner_Release",
+      "kind": "function",
+      "signature": "int PathPlanner_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PathPlanner slot 1/4 decrements the refcount at in_ECX[0x31] (offset 0xC4) and invokes the virtual deleting destructor at slot 2 (*in_ECX + 8) with 1 when it drops below 2.",
+      "rvas": {
+        "retail_167": "0x00224E50",
+        "steam_167": "0x00224650",
         "ea_169": null,
         "origin_169": null
       }
@@ -83318,6 +84368,20 @@
       }
     },
     {
+      "id": 14034,
+      "name": "PathPlanner_ScalarDeletingDtor",
+      "cpp_identifier": "PathPlanner_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void PathPlanner_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PathPlanner slot 2/4 calls PathPlanner_dtor() and conditionally frees the object via Memory_FreeIfNonNull() when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0023B360",
+        "steam_167": "0x0023AB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14038,
       "name": "LotRouting_SelectMainEntranceIdentifier",
       "cpp_identifier": "LotRouting_SelectMainEntranceIdentifier",
@@ -83453,6 +84517,20 @@
       "rvas": {
         "retail_167": "0x002418D0",
         "steam_167": "0x002410B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14063,
+      "name": "RoutingPathImp_GetNumSegments",
+      "cpp_identifier": "RoutingPathImp_GetNumSegments",
+      "kind": "function",
+      "signature": "int RoutingPathImp_GetNumSegments(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 18/92 returns the element count (end - begin) / 0x30 of the 0x30-byte segment vector at this+0x98..+0x9c.",
+      "rvas": {
+        "retail_167": "0x00242080",
+        "steam_167": "0x00241870",
         "ea_169": null,
         "origin_169": null
       }
@@ -83696,6 +84774,34 @@
       }
     },
     {
+      "id": 14137,
+      "name": "Portal_AddRef",
+      "cpp_identifier": "Portal_AddRef",
+      "kind": "function",
+      "signature": "uint32_t Portal_AddRef(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Portal slot 0/4 increments and returns the refcount at offset 0x70, matching in_ECX[0x1c] used by Portal_Release in slot 1.",
+      "rvas": {
+        "retail_167": "0x0024F140",
+        "steam_167": "0x0024E8E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14138,
+      "name": "Portal_Release",
+      "cpp_identifier": "Portal_Release",
+      "kind": "function",
+      "signature": "int Portal_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Portal slot 1/4 decrements the refcount at in_ECX[0x1c] (offset 0x70) and calls the virtual deleting destructor at slot 2 (*in_ECX + 8) with 1 when it drops below 2.",
+      "rvas": {
+        "retail_167": "0x0024F150",
+        "steam_167": "0x0024E8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14140,
       "name": "PortalLockCache_AllocNode",
       "cpp_identifier": "PortalLockCache_AllocNode",
@@ -83775,6 +84881,20 @@
       "rvas": {
         "retail_167": "0x0024FA00",
         "steam_167": "0x0024F1A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14151,
+      "name": "PathPlannerWorld_Release",
+      "cpp_identifier": "PathPlannerWorld_Release",
+      "kind": "function",
+      "signature": "int PathPlannerWorld_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PathPlannerWorld slot 1 matches sibling Release, decrementing refcount at this+4 and invoking deleting dtor at vtable+8 when dropping below 2.",
+      "rvas": {
+        "retail_167": "0x002509C0",
+        "steam_167": "0x00250160",
         "ea_169": null,
         "origin_169": null
       }
@@ -84256,6 +85376,20 @@
       }
     },
     {
+      "id": 14381,
+      "name": "WaterPathGoal_IsNearGoal",
+      "cpp_identifier": "WaterPathGoal_IsNearGoal",
+      "kind": "function",
+      "signature": "uint32_t WaterPathGoal_IsNearGoal(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WaterPathGoal slot 1 checks if tile (param_1[0], param_1[1]) is within Chebyshev distance < 4 of either goal tile pair at +0x10/+0x14 or +0x18/+0x1c (confirmed as goal tiles by slot 2 at 0x0026F760).",
+      "rvas": {
+        "retail_167": "0x0026E050",
+        "steam_167": "0x0026DC50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14386,
       "name": "WaterGrid_FootprintRecordLowerBound",
       "cpp_identifier": "WaterGrid_FootprintRecordLowerBound",
@@ -84629,6 +85763,20 @@
       "rvas": {
         "retail_167": "0x00286EF0",
         "steam_167": "0x00286B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14570,
+      "name": "PhysicsSimMsg_HandleMessage",
+      "cpp_identifier": "PhysicsSimMsg_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t PhysicsSimMsg_HandleMessage(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PhysicsSimMsg slot 4/7 dispatches message IDs 0x5b575ef (LooseQuadTree_ReinsertFromWrapper), 0x5b57e39 (Realm_AddShape), and 0x5b57e61 (Realm_RemoveShape), returning 1 if handled or 0 otherwise.",
+      "rvas": {
+        "retail_167": "0x00286F70",
+        "steam_167": "0x00286BB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -91396,6 +92544,20 @@
       }
     },
     {
+      "id": 17154,
+      "name": "SpeedTreeClusterModel_MarkDirty",
+      "cpp_identifier": "SpeedTreeClusterModel_MarkDirty",
+      "kind": "function",
+      "signature": "void SpeedTreeClusterModel_MarkDirty(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SpeedTreeClusterModel slot 18 (MarkDirty sibling): resets flags at +0x40, sets dirty state 2, and calls SceneObject_QueueDirtyOnce.",
+      "rvas": {
+        "retail_167": "0x0030D7D0",
+        "steam_167": "0x0030D7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17158,
       "name": "Flora_GenerateBillboardLodAndLightingConstants",
       "cpp_identifier": "Flora_GenerateBillboardLodAndLightingConstants",
@@ -91774,6 +92936,20 @@
       }
     },
     {
+      "id": 17233,
+      "name": "SimExportCallbackHandler_AsInterface",
+      "cpp_identifier": "SimExportCallbackHandler_AsInterface",
+      "kind": "function",
+      "signature": "uint32_t SimExportCallbackHandler_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimExportCallbackHandler slot 13 queries interface IDs 0x1a59301 (returning in_ECX+0x28), 0xb552f0, 0x2269ed1, -0x14ab47fe, and -0x11c0ae92.",
+      "rvas": {
+        "retail_167": "0x00314A10",
+        "steam_167": "0x00314A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17235,
       "name": "SpeedTreeFactory_CreateClusterModel",
       "cpp_identifier": "SpeedTreeFactory_CreateClusterModel",
@@ -91811,6 +92987,48 @@
       "rvas": {
         "retail_167": "0x00314C20",
         "steam_167": "0x00314C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17240,
+      "name": "SimExportCallbackHandler_AsInterface_Adj40",
+      "cpp_identifier": "SimExportCallbackHandler_AsInterface_Adj40",
+      "kind": "function",
+      "signature": "uint32_t SimExportCallbackHandler_AsInterface_Adj40(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimExportCallbackHandler slot 8 is the -0x28 adjuster thunk querying interface IDs 0x1a59301, 0xb552f0, 0x2269ed1, -0x14ab47fe, and -0x11c0ae92.",
+      "rvas": {
+        "retail_167": "0x00314FD0",
+        "steam_167": "0x00314FC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17241,
+      "name": "SimExportCallbackHandler_ScalarDeletingDtor_Adj40",
+      "cpp_identifier": "SimExportCallbackHandler_ScalarDeletingDtor_Adj40",
+      "kind": "function",
+      "signature": "int SimExportCallbackHandler_ScalarDeletingDtor_Adj40(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimExportCallbackHandler slot 7 is the -0x28 adjuster thunk calling s3al_fn_17239 and freeing in_ECX-0x28 when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00314FE0",
+        "steam_167": "0x00314FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17243,
+      "name": "SimExportCallbackHandler_ScalarDeletingDtor",
+      "cpp_identifier": "SimExportCallbackHandler_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SimExportCallbackHandler_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimExportCallbackHandler slot 12 invokes destructor s3al_fn_17239 and frees this when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00315130",
+        "steam_167": "0x00315120",
         "ea_169": null,
         "origin_169": null
       }
@@ -92264,6 +93482,34 @@
       }
     },
     {
+      "id": 17391,
+      "name": "Renderer_cResourceManager_AcquireMaterial",
+      "cpp_identifier": "Renderer_cResourceManager_AcquireMaterial",
+      "kind": "function",
+      "signature": "uint32_t Renderer_cResourceManager_AcquireMaterial(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_cResourceManager slot 3/7 looks up an entry via DwordPairMapNext24_Find, lazily creates it with Material_Create, increments the count at entry+0x10, calls vtable slot 0 (AddRef), and outputs the pointer.",
+      "rvas": {
+        "retail_167": "0x0031E930",
+        "steam_167": "0x0031E930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17392,
+      "name": "Renderer_cResourceManager_ReleaseMaterial",
+      "cpp_identifier": "Renderer_cResourceManager_ReleaseMaterial",
+      "kind": "function",
+      "signature": "void Renderer_cResourceManager_ReleaseMaterial(uint8_t param_1,uint32_t param_2,uint32_t param_3,int *param_4,int param_5)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_cResourceManager slot 4/7 pairs with AcquireMaterial by looking up the entry via DwordPairMapNext24_Find, decrementing its count, and calling vtable slot 1 (Release) when it reaches zero.",
+      "rvas": {
+        "retail_167": "0x0031E9C0",
+        "steam_167": "0x0031E9C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17403,
       "name": "SwarmMaterialDef_Alloc",
       "cpp_identifier": "SwarmMaterialDef_Alloc",
@@ -92301,6 +93547,20 @@
       "rvas": {
         "retail_167": "0x003204D0",
         "steam_167": "0x00320530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17424,
+      "name": "Swarm_ResourcesBase_ScalarDeletingDtor",
+      "cpp_identifier": "Swarm_ResourcesBase_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Swarm_ResourcesBase_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_ResourcesBase slot 21; invokes Swarm_ResourcesBase_Destruct() and frees this via Memory_FreeIfNonNull() when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x003205A0",
+        "steam_167": "0x00320600",
         "ea_169": null,
         "origin_169": null
       }
@@ -92357,6 +93617,34 @@
       "rvas": {
         "retail_167": "0x00320A00",
         "steam_167": "0x00320A60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17439,
+      "name": "Renderer_cResourceManager_AddRef",
+      "cpp_identifier": "Renderer_cResourceManager_AddRef",
+      "kind": "function",
+      "signature": "void Renderer_cResourceManager_AddRef(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_cResourceManager slot 5/7 increments the reference count at this+0x9c.",
+      "rvas": {
+        "retail_167": "0x00320AF0",
+        "steam_167": "0x00320B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17440,
+      "name": "Renderer_cResourceManager_Release",
+      "cpp_identifier": "Renderer_cResourceManager_Release",
+      "kind": "function",
+      "signature": "int Renderer_cResourceManager_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_cResourceManager slot 6/7 decrements the reference count at this+0x9c, pinning it to 1 and invoking the deleting callback at this+0x98 with argument 1 when it reaches zero.",
+      "rvas": {
+        "retail_167": "0x00320B00",
+        "steam_167": "0x00320B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -92623,6 +93911,20 @@
       "rvas": {
         "retail_167": "0x00323170",
         "steam_167": "0x003231E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17484,
+      "name": "RendererTexCompositor_ReleaseTexture",
+      "cpp_identifier": "RendererTexCompositor_ReleaseTexture",
+      "kind": "function",
+      "signature": "uint32_t RendererTexCompositor_ReleaseTexture(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RendererTexCompositor slot 5/6 checks GetCurrentThreadId against GetMainThreadId (deferring s3al_fn_17480 if off-thread), otherwise releases via Texture_ReleaseD3DMember and calls Resource_SetCacheSize(4).",
+      "rvas": {
+        "retail_167": "0x003231B0",
+        "steam_167": "0x00323220",
         "ea_169": null,
         "origin_169": null
       }
@@ -93547,6 +94849,20 @@
       "rvas": {
         "retail_167": "0x0032CC50",
         "steam_167": "0x0032CC60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17706,
+      "name": "PackedStream_ScalarDeletingDtor",
+      "cpp_identifier": "PackedStream_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void PackedStream_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PackedStream slot 0 matches sibling ScalarDeletingDtor, calling PackedStream_Destruct and freeing if (param_1 & 1).",
+      "rvas": {
+        "retail_167": "0x0032CD20",
+        "steam_167": "0x0032CD30",
         "ea_169": null,
         "origin_169": null
       }
@@ -96324,6 +97640,20 @@
       }
     },
     {
+      "id": 18285,
+      "name": "RouteDestination_AsInterface",
+      "cpp_identifier": "RouteDestination_AsInterface",
+      "kind": "function",
+      "signature": "uint32_t RouteDestination_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RouteDestination slot 1/10 returns this if param_1 equals interface/type ID 0x7216a38 and 0 otherwise using branchless bitmasking.",
+      "rvas": {
+        "retail_167": "0x0034AA00",
+        "steam_167": "0x0034A810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18286,
       "name": "RadialRangeDestination_DeletingDtor",
       "cpp_identifier": "RadialRangeDestination_DeletingDtor",
@@ -96366,6 +97696,20 @@
       }
     },
     {
+      "id": 18292,
+      "name": "RadialRangeDestination_GetTypeID",
+      "cpp_identifier": "RadialRangeDestination_GetTypeID",
+      "kind": "function",
+      "signature": "uint32_t RadialRangeDestination_GetTypeID(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RadialRangeDestination slot 28/32 returns constant class type ID 0x5359779 at the same relative slot offset as vt_RouteGoal slot 4/8 (0x53596fb).",
+      "rvas": {
+        "retail_167": "0x0034AB60",
+        "steam_167": "0x0034A970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18293,
       "name": "RadialRangeDestination_Read",
       "cpp_identifier": "RadialRangeDestination_Read",
@@ -96394,6 +97738,20 @@
       }
     },
     {
+      "id": 18298,
+      "name": "RouteGoal_GetTypeID",
+      "cpp_identifier": "RouteGoal_GetTypeID",
+      "kind": "function",
+      "signature": "uint32_t RouteGoal_GetTypeID(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RouteGoal slot 4/8 returns constant class type ID 0x53596fb at the same relative slot offset as vt_RadialRangeDestination slot 28/32 (0x5359779).",
+      "rvas": {
+        "retail_167": "0x0034AE10",
+        "steam_167": "0x0034AC20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18304,
       "name": "Routing_ReadRouteAnimationArrays",
       "cpp_identifier": "Routing_ReadRouteAnimationArrays",
@@ -96417,6 +97775,20 @@
       "rvas": {
         "retail_167": "0x0034B3A0",
         "steam_167": "0x0034B1B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18310,
+      "name": "Route_OnObstacleEvent",
+      "cpp_identifier": "Route_OnObstacleEvent",
+      "kind": "function",
+      "signature": "void Route_OnObstacleEvent(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Route slot 0/6 forwards all 5 parameters directly to Route_FireObstacleEvent.",
+      "rvas": {
+        "retail_167": "0x0034B470",
+        "steam_167": "0x0034B280",
         "ea_169": null,
         "origin_169": null
       }
@@ -96716,6 +98088,34 @@
       }
     },
     {
+      "id": 18364,
+      "name": "PointDestination_Read",
+      "cpp_identifier": "PointDestination_Read",
+      "kind": "function",
+      "signature": "void PointDestination_Read(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PointDestination slot 6/8 deserializes the fields at offsets 0x30 and 0x40 using s3al_fn_20021, matching the Read contract of vt_RadialRangeDestination slot 6.",
+      "rvas": {
+        "retail_167": "0x0034F1E0",
+        "steam_167": "0x0034F020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18365,
+      "name": "PointDestination_Write",
+      "cpp_identifier": "PointDestination_Write",
+      "kind": "function",
+      "signature": "void PointDestination_Write(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PointDestination slot 7/8 serializes the fields at offsets 0x30 and 0x40 using s3al_fn_20022, matching the Write contract of vt_RadialRangeDestination slot 7.",
+      "rvas": {
+        "retail_167": "0x0034F210",
+        "steam_167": "0x0034F050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18366,
       "name": "SlotArrayDestination_Initialize",
       "cpp_identifier": "SlotArrayDestination_Initialize",
@@ -96739,6 +98139,20 @@
       "rvas": {
         "retail_167": "0x0034F2A0",
         "steam_167": "0x0034F0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18369,
+      "name": "SlotArrayDestination_Write",
+      "cpp_identifier": "SlotArrayDestination_Write",
+      "kind": "function",
+      "signature": "void SlotArrayDestination_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SlotArrayDestination slot 7 writes fields +0x40..+0x54 using s3al_fn_6883, Stream_WriteUInt32, Stream_WriteBoolean, and StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0034F2E0",
+        "steam_167": "0x0034F120",
         "ea_169": null,
         "origin_169": null
       }
@@ -96879,6 +98293,20 @@
       "rvas": {
         "retail_167": "0x0034FF70",
         "steam_167": "0x0034FDB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18391,
+      "name": "RouteGoal_Write",
+      "cpp_identifier": "RouteGoal_Write",
+      "kind": "function",
+      "signature": "void RouteGoal_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RouteGoal slot 6/8 writes header values and linked-list node count (this+0x18) via Stream_WriteUInt16/Stream_WriteUInt32 and accumulates status with StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0034FFB0",
+        "steam_167": "0x0034FDF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -97514,6 +98942,20 @@
       }
     },
     {
+      "id": 18490,
+      "name": "SlotArrayDestination_Read",
+      "cpp_identifier": "SlotArrayDestination_Read",
+      "kind": "function",
+      "signature": "void SlotArrayDestination_Read(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SlotArrayDestination slot 6 reads fields +0x40..+0x54 using Stream_ReadUInt64, Stream_ReadUInt32, Stream_ReadBoolean, and StreamReader_AccumulateStatus with version checks.",
+      "rvas": {
+        "retail_167": "0x0035FF20",
+        "steam_167": "0x0035FE90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18492,
       "name": "RouteGoal_Construct",
       "cpp_identifier": "RouteGoal_Construct",
@@ -97831,6 +99273,20 @@
       "rvas": {
         "retail_167": "0x00369730",
         "steam_167": "0x003695E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18571,
+      "name": "ScriptHostBase_GetObjectResourceKey",
+      "cpp_identifier": "ScriptHostBase_GetObjectResourceKey",
+      "kind": "function",
+      "signature": "uint32_t * ScriptHostBase_GetObjectResourceKey(uint32_t *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Looks up param_2 via ObjectService_Get/ObjectService_FindById and copies the ResourceKey at +0x18 via ResourceKey_CopyNativeToManaged into param_1.",
+      "rvas": {
+        "retail_167": "0x003698F0",
+        "steam_167": "0x003697A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -98844,6 +100300,20 @@
       }
     },
     {
+      "id": 18722,
+      "name": "SwarmScriptHost_MessageListener_ScalarDeletingDtor",
+      "cpp_identifier": "SwarmScriptHost_MessageListener_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SwarmScriptHost_MessageListener_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 4/9 of vt_SwarmScriptHost_MessageListener; restores vtable pointers, clears _DAT_011d7840, and frees memory via Memory_FreeIfNonNull() when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00376B40",
+        "steam_167": "0x00376870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18723,
       "name": "Swarm_SetEffectHeadlineTextureOverride",
       "cpp_identifier": "Swarm_SetEffectHeadlineTextureOverride",
@@ -98867,6 +100337,20 @@
       "rvas": {
         "retail_167": "0x00376DA0",
         "steam_167": "0x00376AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18726,
+      "name": "SwarmScriptHost_MessageListener_HandleMessage",
+      "cpp_identifier": "SwarmScriptHost_MessageListener_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t SwarmScriptHost_MessageListener_HandleMessage(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 1/9 of vt_SwarmScriptHost_MessageListener; filters message ID 0x65e411b, assigns uint64 payload via Variant_AssignUInt64, invokes s3al_fn_18725, cleans up variants, and returns handled status.",
+      "rvas": {
+        "retail_167": "0x00376ED0",
+        "steam_167": "0x00376C00",
         "ea_169": null,
         "origin_169": null
       }
@@ -98965,6 +100449,34 @@
       "rvas": {
         "retail_167": "0x00377D10",
         "steam_167": "0x00377A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18738,
+      "name": "ScriptThumbnailNotifier_Adj36_AddRef",
+      "cpp_identifier": "ScriptThumbnailNotifier_Adj36_AddRef",
+      "kind": "function",
+      "signature": "int ScriptThumbnailNotifier_Adj36_AddRef(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Atomically increments the reference count at in_ECX-0x20 on vt_ScriptThumbnailNotifier_Adj36 slot 1 and returns the new count.",
+      "rvas": {
+        "retail_167": "0x00378E00",
+        "steam_167": "0x00378B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18740,
+      "name": "ScriptThumbnailNotifier_Adj36_Release",
+      "cpp_identifier": "ScriptThumbnailNotifier_Adj36_Release",
+      "kind": "function",
+      "signature": "int ScriptThumbnailNotifier_Adj36_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Atomically decrements the reference count at in_ECX-0x20 on vt_ScriptThumbnailNotifier_Adj36 slot 2 and invokes the deleting destructor at in_ECX-0x24 vtable slot 0 with flag 1 at zero.",
+      "rvas": {
+        "retail_167": "0x00378E10",
+        "steam_167": "0x00378B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -99250,6 +100762,34 @@
       }
     },
     {
+      "id": 18781,
+      "name": "Sims3CustomButton_Adj592_AsInterface",
+      "cpp_identifier": "Sims3CustomButton_Adj592_AsInterface",
+      "kind": "function",
+      "signature": "int Sims3CustomButton_Adj592_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sims3CustomButton_Adj736 slot 10 queries interface IDs 0x3f29fc8, -0x712d8186, -0x11c0ae92, -0x113a7c7e, and -0x11117de8 relative to base in_ECX-0x250.",
+      "rvas": {
+        "retail_167": "0x0037EEC0",
+        "steam_167": "0x0037EC20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18782,
+      "name": "Sims3CustomButton_Adj4_AsInterface",
+      "cpp_identifier": "Sims3CustomButton_Adj4_AsInterface",
+      "kind": "function",
+      "signature": "int Sims3CustomButton_Adj4_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sims3CustomButton_Adj736 slot 40 queries interface IDs 0x3f29fc8, -0x712d8186, -0x11c0ae92, -0x113a7c7e, and -0x11117de8 relative to base in_ECX-4.",
+      "rvas": {
+        "retail_167": "0x0037EED0",
+        "steam_167": "0x0037EC30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18783,
       "name": "Sims3CustomButton_DeletingDtor",
       "cpp_identifier": "Sims3CustomButton_DeletingDtor",
@@ -99278,6 +100818,20 @@
       }
     },
     {
+      "id": 18786,
+      "name": "Sims3CustomButton_Adj736_AsInterface",
+      "cpp_identifier": "Sims3CustomButton_Adj736_AsInterface",
+      "kind": "function",
+      "signature": "int Sims3CustomButton_Adj736_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sims3CustomButton_Adj736 slot 3 queries interface IDs 0x3f29fc8, -0x712d8186, -0x11c0ae92, -0x113a7c7e, and -0x11117de8 relative to base in_ECX-0x2e0.",
+      "rvas": {
+        "retail_167": "0x0037EF20",
+        "steam_167": "0x0037EC70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18788,
       "name": "Sims3CustomButton_DeletingDtor_Adj736",
       "cpp_identifier": "Sims3CustomButton_DeletingDtor_Adj736",
@@ -99292,6 +100846,20 @@
       }
     },
     {
+      "id": 18789,
+      "name": "Sims3CustomButton_Adj736_Release",
+      "cpp_identifier": "Sims3CustomButton_Adj736_Release",
+      "kind": "function",
+      "signature": "int Sims3CustomButton_Adj736_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sims3CustomButton_Adj736 slot 1 atomically decrements the refcount at in_ECX-0x2b8, invokes base vtable +0x1c at in_ECX-0x2e0 when zero, and deletes via +0x08 if still zero.",
+      "rvas": {
+        "retail_167": "0x0037EF50",
+        "steam_167": "0x0037ECA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18790,
       "name": "Sims3CustomButton_GetPropertyContext",
       "cpp_identifier": "Sims3CustomButton_GetPropertyContext",
@@ -99301,6 +100869,20 @@
       "rvas": {
         "retail_167": "0x0037EF60",
         "steam_167": "0x0037ECB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18791,
+      "name": "Sims3CustomButton_ScalarDeletingDestruct",
+      "cpp_identifier": "Sims3CustomButton_ScalarDeletingDestruct",
+      "kind": "function",
+      "signature": "void Sims3CustomButton_ScalarDeletingDestruct(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_Sims3CustomButton slot 2 (ScalarDeletingDestruct sibling): restores vtables, calls WinButton_Destruct, and calls FreeWithAllocatorHeader when param_1 & 1 is set.",
+      "rvas": {
+        "retail_167": "0x0037EF80",
+        "steam_167": "0x0037ECD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -99903,6 +101485,20 @@
       "rvas": {
         "retail_167": "0x00389770",
         "steam_167": "0x003893D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18870,
+      "name": "SimMsgCASFreeBuilder_ScalarDeletingDtor",
+      "cpp_identifier": "SimMsgCASFreeBuilder_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SimMsgCASFreeBuilder_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimMsgCASFreeBuilder slot 3 clears global _DAT_011d7a40, restores vtable UNK_00fdf6c0, and frees this when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00389AC0",
+        "steam_167": "0x00389720",
         "ea_169": null,
         "origin_169": null
       }
@@ -100841,6 +102437,20 @@
       "rvas": {
         "retail_167": "0x003A0220",
         "steam_167": "0x0039FCE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19110,
+      "name": "ShaderSet_AsInterface",
+      "cpp_identifier": "ShaderSet_AsInterface",
+      "kind": "function",
+      "signature": "uint32_t ShaderSet_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ShaderSet slot 9 queries interface IDs 0x3212e84 and -0x11c0ae92 and returns this or null.",
+      "rvas": {
+        "retail_167": "0x003A0260",
+        "steam_167": "0x0039FD20",
         "ea_169": null,
         "origin_169": null
       }
@@ -102330,6 +103940,34 @@
       }
     },
     {
+      "id": 19627,
+      "name": "Sims3WebKitCookie_GetSigsCookiePath",
+      "cpp_identifier": "Sims3WebKitCookie_GetSigsCookiePath",
+      "kind": "function",
+      "signature": "uint32_t Sims3WebKitCookie_GetSigsCookiePath(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sims3WebKitCookie slot 5 forwards param_1 directly to OnlineInformationManager_GetSigsCookiePath and returns it.",
+      "rvas": {
+        "retail_167": "0x003C4A30",
+        "steam_167": "0x003C48D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19628,
+      "name": "Sims3WebKitCookie_GetPlatformCookiePath",
+      "cpp_identifier": "Sims3WebKitCookie_GetPlatformCookiePath",
+      "kind": "function",
+      "signature": "uint32_t Sims3WebKitCookie_GetPlatformCookiePath(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sims3WebKitCookie slot 1 forwards param_1 directly to OnlineInformationManager_GetPlatformCookiePath and returns it.",
+      "rvas": {
+        "retail_167": "0x003C4A50",
+        "steam_167": "0x003C48F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19637,
       "name": "SIGS_RefCountedString8_ConstructFromString",
       "cpp_identifier": "SIGS_RefCountedString8_ConstructFromString",
@@ -102512,6 +104150,20 @@
       }
     },
     {
+      "id": 19688,
+      "name": "Services_CsvFile_AsInterface",
+      "cpp_identifier": "Services_CsvFile_AsInterface",
+      "kind": "function",
+      "signature": "uint32_t Services_CsvFile_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Services_CsvFile slot 4 queries interface IDs -0x11c0ae92 and 0x8f6ae22, returning in_ECX or in_ECX-8 respectively.",
+      "rvas": {
+        "retail_167": "0x003C9030",
+        "steam_167": "0x003C8EC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19689,
       "name": "Services_CsvFile_DeletingDtor",
       "cpp_identifier": "Services_CsvFile_DeletingDtor",
@@ -102577,6 +104229,20 @@
       "rvas": {
         "retail_167": "0x003C9280",
         "steam_167": "0x003C9100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19699,
+      "name": "Services_CsvFile_ScalarDeletingDtor",
+      "cpp_identifier": "Services_CsvFile_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Services_CsvFile_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Services_CsvFile slot 0 frees the wide and narrow buffers at offsets +0x18 and +0x08, resets the vtable to UNK_0102bba4, and frees this when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x003C92F0",
+        "steam_167": "0x003C9170",
         "ea_169": null,
         "origin_169": null
       }
@@ -105088,6 +106754,20 @@
       }
     },
     {
+      "id": 20180,
+      "name": "UICameraFlashRenderable_GetTypeId",
+      "cpp_identifier": "UICameraFlashRenderable_GetTypeId",
+      "kind": "function",
+      "signature": "uint32_t UICameraFlashRenderable_GetTypeId(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Returns constant type ID 0x074cffb8 corresponding to UICameraFlashRenderable interface ID 0x074cffb0 in AsInterface (vt_UICameraFlashRenderable slot 10/11).",
+      "rvas": {
+        "retail_167": "0x003DD4C0",
+        "steam_167": "0x003DD200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20183,
       "name": "UIManager_AttachCameraFlashWinProc",
       "cpp_identifier": "UIManager_AttachCameraFlashWinProc",
@@ -105097,6 +106777,20 @@
       "rvas": {
         "retail_167": "0x003DD520",
         "steam_167": "0x003DD260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20184,
+      "name": "UICameraFlashRenderable_AsInterface",
+      "cpp_identifier": "UICameraFlashRenderable_AsInterface",
+      "kind": "function",
+      "signature": "int UICameraFlashRenderable_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Adjustor-thunk interface cast (this-4) returning base for 0x074cffb0/0x2f009dd0 and secondary interface for -0x11c0ae92/-0x113a7c7e (vt_UICameraFlashRenderable slot 8/11).",
+      "rvas": {
+        "retail_167": "0x003DD540",
+        "steam_167": "0x003DD280",
         "ea_169": null,
         "origin_169": null
       }
@@ -106474,6 +108168,20 @@
       }
     },
     {
+      "id": 20434,
+      "name": "UITextureResource_ClearTexture",
+      "cpp_identifier": "UITextureResource_ClearTexture",
+      "kind": "function",
+      "signature": "void UITextureResource_ClearTexture(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Synchronously releases *(this+4) via vtable+8 if non-null and zeroes the pointer (primary this+4 layout matching base+4 in vt_UITextureResource_Adj8 slot 5).",
+      "rvas": {
+        "retail_167": "0x003E7770",
+        "steam_167": "0x003E7350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20438,
       "name": "UITextureResource_VSlot3",
       "cpp_identifier": "UITextureResource_VSlot3",
@@ -106525,6 +108233,20 @@
       "rvas": {
         "retail_167": "0x003E79F0",
         "steam_167": "0x003E7600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20449,
+      "name": "UITextureResource_ReleaseTexture",
+      "cpp_identifier": "UITextureResource_ReleaseTexture",
+      "kind": "function",
+      "signature": "uint32_t UITextureResource_ReleaseTexture(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Releases texture pointer *(base+4) via vtable+8 on Device_IsOwnerThread or queues UTFWin_QueuePendingTexture(base, 0) otherwise (vt_UITextureResource_Adj8 slot 5/12).",
+      "rvas": {
+        "retail_167": "0x003E7A00",
+        "steam_167": "0x003E7610",
         "ea_169": null,
         "origin_169": null
       }
@@ -107202,6 +108924,20 @@
       }
     },
     {
+      "id": 20627,
+      "name": "TriggerMapFactory_CanCreate",
+      "cpp_identifier": "TriggerMapFactory_CanCreate",
+      "kind": "function",
+      "signature": "uint32_t TriggerMapFactory_CanCreate(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Returns 1 when param_2 is -0x6d08802e and param_1 matches registered type ID 0xf0ff5598 (-0xf00aa68) or 0x11c258c0 (vt_TriggerMapFactory slot 12/13).",
+      "rvas": {
+        "retail_167": "0x003EFA60",
+        "steam_167": "0x003EF720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20628,
       "name": "TriggerMapFactory_WriteIfType",
       "cpp_identifier": "TriggerMapFactory_WriteIfType",
@@ -107211,6 +108947,20 @@
       "rvas": {
         "retail_167": "0x003EFA90",
         "steam_167": "0x003EF750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20630,
+      "name": "TriggerMapFactory_RegisterTypes",
+      "cpp_identifier": "TriggerMapFactory_RegisterTypes",
+      "kind": "function",
+      "signature": "uint8_t TriggerMapFactory_RegisterTypes(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Registers resource type IDs 0xf0ff5598 and 0x11c258c0 with creator s3al_fn_20629 via s3al_fn_17866 (vt_TriggerMapFactory slot 4/13).",
+      "rvas": {
+        "retail_167": "0x003EFBC0",
+        "steam_167": "0x003EF880",
         "ea_169": null,
         "origin_169": null
       }
@@ -108247,6 +109997,20 @@
       "rvas": {
         "retail_167": "0x003F5E00",
         "steam_167": "0x003F66B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20814,
+      "name": "SacsCreatePropNode_ReleaseOwnedProp",
+      "cpp_identifier": "SacsCreatePropNode_ReleaseOwnedProp",
+      "kind": "function",
+      "signature": "void SacsCreatePropNode_ReleaseOwnedProp(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SacsCreatePropNode slot 11/17; checks the owned prop handle pointer, calls SceneEntity_ReleaseOwnedProp, and clears the handle to 0.",
+      "rvas": {
+        "retail_167": "0x003F5E80",
+        "steam_167": "0x003F6730",
         "ea_169": null,
         "origin_169": null
       }
@@ -111038,6 +112802,20 @@
       }
     },
     {
+      "id": 21159,
+      "name": "Sacs_WalkerClipMonitor_ScalarDeletingDestructor",
+      "cpp_identifier": "Sacs_WalkerClipMonitor_ScalarDeletingDestructor",
+      "kind": "function",
+      "signature": "void Sacs_WalkerClipMonitor_ScalarDeletingDestructor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Sacs_WalkerClipMonitor slot 5/6; calls SacsListener_DestroyRegistrations and frees this when (param_1 & 1) is nonzero.",
+      "rvas": {
+        "retail_167": "0x004058B0",
+        "steam_167": "0x00405D60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21161,
       "name": "SacsListener_RemoveControllerRegistration",
       "cpp_identifier": "SacsListener_RemoveControllerRegistration",
@@ -111598,6 +113376,34 @@
       }
     },
     {
+      "id": 21388,
+      "name": "RoutingJob_IsFinished",
+      "cpp_identifier": "RoutingJob_IsFinished",
+      "kind": "function",
+      "signature": "uint32_t RoutingJob_IsFinished(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingJob slot 3/4 returns 1 when this+0x10 is null or Job_GetState returns terminal state 6 or 7, and 0 otherwise.",
+      "rvas": {
+        "retail_167": "0x00419270",
+        "steam_167": "0x00419610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21391,
+      "name": "RoutingJob_Cancel",
+      "cpp_identifier": "RoutingJob_Cancel",
+      "kind": "function",
+      "signature": "uint8_t RoutingJob_Cancel(char param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingJob slot 2/4 cancels the active job at this+0x10 via JobManager_CancelJobLocked and releases it with Job_Release when cancellation succeeds or is forced.",
+      "rvas": {
+        "retail_167": "0x00419620",
+        "steam_167": "0x004199C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21398,
       "name": "RoutingJob_ExecuteAndAssembleSubpaths",
       "cpp_identifier": "RoutingJob_ExecuteAndAssembleSubpaths",
@@ -111682,6 +113488,20 @@
       }
     },
     {
+      "id": 21424,
+      "name": "RoutingPathImp_HasSegments",
+      "cpp_identifier": "RoutingPathImp_HasSegments",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_HasSegments(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 74: returns true if the 0x30-byte segment vector at +0x98..+0x9c is non-empty.",
+      "rvas": {
+        "retail_167": "0x0041D440",
+        "steam_167": "0x0041D7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21429,
       "name": "RoutingPath_GetFinalNodeEndpoint",
       "cpp_identifier": "RoutingPath_GetFinalNodeEndpoint",
@@ -111691,6 +113511,174 @@
       "rvas": {
         "retail_167": "0x0041D910",
         "steam_167": "0x0041DCB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21432,
+      "name": "RoutingPathImp_GetStartPoint",
+      "cpp_identifier": "RoutingPathImp_GetStartPoint",
+      "kind": "function",
+      "signature": "void RoutingPathImp_GetStartPoint(uint32_t *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 78: copies the float[4] position at +0x00 of the first entry in the +0x98 vector into param_1, or zeroes param_1 if empty.",
+      "rvas": {
+        "retail_167": "0x0041DB50",
+        "steam_167": "0x0041DEF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21434,
+      "name": "RoutingPathImp_GetSubSegmentCount",
+      "cpp_identifier": "RoutingPathImp_GetSubSegmentCount",
+      "kind": "function",
+      "signature": "int RoutingPathImp_GetSubSegmentCount(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 20: calls slot 21 (+0x54) and slot 18 (+0x48), counting contiguous 0x30-byte entries in the +0x98 vector whose +0x28 segment ID equals param_1.",
+      "rvas": {
+        "retail_167": "0x0041DBE0",
+        "steam_167": "0x0041DF80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21435,
+      "name": "RoutingPathImp_FindSegmentStartIndex",
+      "cpp_identifier": "RoutingPathImp_FindSegmentStartIndex",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_FindSegmentStartIndex(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 21: linearly scans the 0x30-byte vector at +0x98..+0x9c for the first entry whose +0x28 segment ID equals param_1, returning its index or 0.",
+      "rvas": {
+        "retail_167": "0x0041DC30",
+        "steam_167": "0x0041DFD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21438,
+      "name": "RoutingPathImp_GetSegmentStartPoint",
+      "cpp_identifier": "RoutingPathImp_GetSegmentStartPoint",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_GetSegmentStartPoint(uint32_t param_1,float *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 23: copies the float[4] position at +0x00 of the entry at slot 21(param_1), or extrapolates from the last entry's pos (+0x00), dir (+0x10), and length (+0x20) when past end.",
+      "rvas": {
+        "retail_167": "0x0041DCD0",
+        "steam_167": "0x0041E070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21439,
+      "name": "RoutingPathImp_GetSegmentEndPoint",
+      "cpp_identifier": "RoutingPathImp_GetSegmentEndPoint",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_GetSegmentEndPoint(uint32_t param_1,float *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 24: copies the float[4] position at +0x00 of the entry at slot 21(param_1) + slot 20(param_1), or extrapolates from the last entry when past end.",
+      "rvas": {
+        "retail_167": "0x0041DD80",
+        "steam_167": "0x0041E120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21440,
+      "name": "RoutingPathImp_GetSegmentStartDirection",
+      "cpp_identifier": "RoutingPathImp_GetSegmentStartDirection",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_GetSegmentStartDirection(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 25: copies the float[4] direction at +0x10 of the entry at slot 21(param_1) (or last entry's +0x10 when past end) and returns a boolean in the low byte.",
+      "rvas": {
+        "retail_167": "0x0041DE40",
+        "steam_167": "0x0041E1E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21441,
+      "name": "RoutingPathImp_GetSegmentEndDirection",
+      "cpp_identifier": "RoutingPathImp_GetSegmentEndDirection",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_GetSegmentEndDirection(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 26: copies the float[4] direction at +0x10 of the entry at slot 21(param_1) + slot 20(param_1) (or last entry's +0x10 when past end) and returns a boolean in the low byte.",
+      "rvas": {
+        "retail_167": "0x0041DED0",
+        "steam_167": "0x0041E270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21443,
+      "name": "RoutingPathImp_SetSegmentFlags",
+      "cpp_identifier": "RoutingPathImp_SetSegmentFlags",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_SetSegmentFlags(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 49: ORs a bitmask into the +0x2c flags field of every 0x30-byte entry in the range [slot 21(param_1), slot 21(param_1) + slot 20(param_1)).",
+      "rvas": {
+        "retail_167": "0x0041E070",
+        "steam_167": "0x0041E410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21444,
+      "name": "RoutingPathImp_ClearSegmentFlags",
+      "cpp_identifier": "RoutingPathImp_ClearSegmentFlags",
+      "kind": "function",
+      "signature": "uint32_t RoutingPathImp_ClearSegmentFlags(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 50: clears bitmask bits (&= ~) in the +0x2c flags field of every 0x30-byte entry in the range [slot 21(param_1), slot 21(param_1) + slot 20(param_1)).",
+      "rvas": {
+        "retail_167": "0x0041E0C0",
+        "steam_167": "0x0041E460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21445,
+      "name": "RoutingPathImp_AssignSegmentFlags",
+      "cpp_identifier": "RoutingPathImp_AssignSegmentFlags",
+      "kind": "function",
+      "signature": "void RoutingPathImp_AssignSegmentFlags(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 51: overwrites the +0x2c flags field of every 0x30-byte entry in the range [slot 21(param_1), slot 21(param_1) + slot 20(param_1)) with a new value.",
+      "rvas": {
+        "retail_167": "0x0041E120",
+        "steam_167": "0x0041E4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21446,
+      "name": "RoutingPathImp_GetSubSegment",
+      "cpp_identifier": "RoutingPathImp_GetSubSegment",
+      "kind": "function",
+      "signature": "void RoutingPathImp_GetSubSegment(int param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 54: copies all 12 dwords (0x30 bytes) of entry param_1 from the vector at +0x98 into param_2.",
+      "rvas": {
+        "retail_167": "0x0041E170",
+        "steam_167": "0x0041E510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21447,
+      "name": "RoutingPathImp_FindSubSegmentBackByDistance",
+      "cpp_identifier": "RoutingPathImp_FindSubSegmentBackByDistance",
+      "kind": "function",
+      "signature": "int RoutingPathImp_FindSubSegmentBackByDistance(int param_1,float param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 57: walks backward from index param_1 - 1 summing the float length at +0x20 of each 0x30-byte entry until reaching param_2, returning that index or 0.",
+      "rvas": {
+        "retail_167": "0x0041E1C0",
+        "steam_167": "0x0041E560",
         "ea_169": null,
         "origin_169": null
       }
@@ -111775,6 +113763,34 @@
       "rvas": {
         "retail_167": "0x004214B0",
         "steam_167": "0x00421940",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21516,
+      "name": "RoutingPathImp_AddToIgnoreList",
+      "cpp_identifier": "RoutingPathImp_AddToIgnoreList",
+      "kind": "function",
+      "signature": "void RoutingPathImp_AddToIgnoreList(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 6/92 appends the 8-byte (param_1, param_2) pair to the vector returned by RoutingOptions_IgnoreList.",
+      "rvas": {
+        "retail_167": "0x00422470",
+        "steam_167": "0x00422900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21517,
+      "name": "RoutingPathImp_AddToEndTurnList",
+      "cpp_identifier": "RoutingPathImp_AddToEndTurnList",
+      "kind": "function",
+      "signature": "void RoutingPathImp_AddToEndTurnList(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 7/92 appends the 8-byte (param_1, param_2) pair to the vector returned by RoutingOptions_EndTurnList.",
+      "rvas": {
+        "retail_167": "0x004224B0",
+        "steam_167": "0x00422940",
         "ea_169": null,
         "origin_169": null
       }
@@ -112993,6 +115009,34 @@
       "rvas": {
         "retail_167": "0x00454B90",
         "steam_167": "0x004555E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22065,
+      "name": "VehicleBody_QueryInterface",
+      "cpp_identifier": "VehicleBody_QueryInterface",
+      "kind": "function",
+      "signature": "uint32_t VehicleBody_QueryInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_VehicleBody slot 1/4 returns this when param_1 equals 0xf4da7c8d (-0xb258373) and null otherwise, matching slot 0 GetType.",
+      "rvas": {
+        "retail_167": "0x00454DD0",
+        "steam_167": "0x004557E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22119,
+      "name": "VehicleBody_GetType",
+      "cpp_identifier": "VehicleBody_GetType",
+      "kind": "function",
+      "signature": "uint32_t VehicleBody_GetType(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_VehicleBody slot 0/4 returns constant type ID 0xf4da7c8d, matching the negated check in slot 1 (0x00454DD0).",
+      "rvas": {
+        "retail_167": "0x00458860",
+        "steam_167": "0x00459190",
         "ea_169": null,
         "origin_169": null
       }
@@ -114505,6 +116549,34 @@
       "rvas": {
         "retail_167": "0x0047DE30",
         "steam_167": "0x0047E930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22777,
+      "name": "SIGS_InstallWaitJob_ScalarDeletingDestructorThunk",
+      "cpp_identifier": "SIGS_InstallWaitJob_ScalarDeletingDestructorThunk",
+      "kind": "function",
+      "signature": "int SIGS_InstallWaitJob_ScalarDeletingDestructorThunk(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_InstallWaitJob slot 3/7; adjustor(-8) scalar deleting destructor calling s3al_fn_22778 and conditionally freeing in_ECX - 8 (paired with 0x0047DF90 and 0x0047E3D0).",
+      "rvas": {
+        "retail_167": "0x0047DEC0",
+        "steam_167": "0x0047E9C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22780,
+      "name": "SIGS_InstallWaitJob_ScalarDeletingDestructor",
+      "cpp_identifier": "SIGS_InstallWaitJob_ScalarDeletingDestructor",
+      "kind": "function",
+      "signature": "void SIGS_InstallWaitJob_ScalarDeletingDestructor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_InstallWaitJob slot 4/7; scalar deleting destructor calling s3al_fn_22778 and conditionally freeing this when (param_1 & 1) is nonzero.",
+      "rvas": {
+        "retail_167": "0x0047DF90",
+        "steam_167": "0x0047EA90",
         "ea_169": null,
         "origin_169": null
       }
@@ -116372,6 +118444,34 @@
       }
     },
     {
+      "id": 23303,
+      "name": "VideoFrameResamplerARGB32_Resample",
+      "cpp_identifier": "VideoFrameResamplerARGB32_Resample",
+      "kind": "function",
+      "signature": "uint32_t VideoFrameResamplerARGB32_Resample(int *param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_VideoFrameResamplerARGB32 slot 3/5 verifies initialized flag +0x44 and source/destination dimensions (+0x18..+0x24) before resampling frames via s3al_fn_23302.",
+      "rvas": {
+        "retail_167": "0x0049BBD0",
+        "steam_167": "0x0049C6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23304,
+      "name": "SIGS_VideoFrameResamplerYV12_Resample",
+      "cpp_identifier": "SIGS_VideoFrameResamplerYV12_Resample",
+      "kind": "function",
+      "signature": "bool SIGS_VideoFrameResamplerYV12_Resample(int *param_1,int *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_VideoFrameResamplerYV12 slot 3/5; checks initialized flag +0x44, validates src/dst dimensions against +0x18..+0x24, and invokes plane resampling helper s3al_fn_23301.",
+      "rvas": {
+        "retail_167": "0x0049BC40",
+        "steam_167": "0x0049C750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23308,
       "name": "SIGS_VideoConverter_ConvertFrame",
       "cpp_identifier": "SIGS_VideoConverter_ConvertFrame",
@@ -116395,6 +118495,20 @@
       "rvas": {
         "retail_167": "0x0049C180",
         "steam_167": "0x0049CC90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23311,
+      "name": "SIGS_VideoFrameResampler_Shutdown",
+      "cpp_identifier": "SIGS_VideoFrameResampler_Shutdown",
+      "kind": "function",
+      "signature": "void SIGS_VideoFrameResampler_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_VideoFrameResampler slot 2/5; frees buffer at +0x4, resets +0xc to +0x8, and clears the initialized flag at +0x44.",
+      "rvas": {
+        "retail_167": "0x0049C1B0",
+        "steam_167": "0x0049CCC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -116428,6 +118542,20 @@
       }
     },
     {
+      "id": 23322,
+      "name": "VideoFrameResamplerARGB32_Shutdown",
+      "cpp_identifier": "VideoFrameResamplerARGB32_Shutdown",
+      "kind": "function",
+      "signature": "void VideoFrameResamplerARGB32_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_VideoFrameResamplerARGB32 slot 2/5 releases internal filter tables, frees buffer +0x4 via Memory_FreeIfNonNull, resets vector end +0xc to begin +0x8, and clears initialized flag +0x44.",
+      "rvas": {
+        "retail_167": "0x0049CB00",
+        "steam_167": "0x0049D710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23323,
       "name": "SIGS_VideoFrameResamplerYV12_Construct",
       "cpp_identifier": "SIGS_VideoFrameResamplerYV12_Construct",
@@ -116437,6 +118565,20 @@
       "rvas": {
         "retail_167": "0x0049CB40",
         "steam_167": "0x0049D750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23324,
+      "name": "SIGS_VideoFrameResamplerYV12_Shutdown",
+      "cpp_identifier": "SIGS_VideoFrameResamplerYV12_Shutdown",
+      "kind": "function",
+      "signature": "void SIGS_VideoFrameResamplerYV12_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_VideoFrameResamplerYV12 slot 2/5; tears down four filter vectors via s3al_fn_13637, frees buffer at +0x4, resets +0xc to +0x8, and clears initialized flag +0x44.",
+      "rvas": {
+        "retail_167": "0x0049CBD0",
+        "steam_167": "0x0049D7E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -116507,6 +118649,48 @@
       "rvas": {
         "retail_167": "0x0049D540",
         "steam_167": "0x0049E200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23338,
+      "name": "VideoFrameResamplerARGB32_Init",
+      "cpp_identifier": "VideoFrameResamplerARGB32_Init",
+      "kind": "function",
+      "signature": "uint8_t VideoFrameResamplerARGB32_Init(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_VideoFrameResamplerARGB32 slot 1/5 calls SIGS_VideoFrameResampler_Init and allocates the output ARGB32 byte buffer at width*height*4 via ByteVector_ResizeZeroed.",
+      "rvas": {
+        "retail_167": "0x0049D5D0",
+        "steam_167": "0x0049E290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23339,
+      "name": "SIGS_VideoFrameResamplerYV12_Init",
+      "cpp_identifier": "SIGS_VideoFrameResamplerYV12_Init",
+      "kind": "function",
+      "signature": "uint8_t SIGS_VideoFrameResamplerYV12_Init(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_VideoFrameResamplerYV12 slot 1/5; calls base SIGS_VideoFrameResampler_Init and allocates the YV12 buffer via ByteVector_ResizeZeroed(+0x34 * +0x24).",
+      "rvas": {
+        "retail_167": "0x0049D600",
+        "steam_167": "0x0049E2C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23344,
+      "name": "SIGS_VideoFrameResamplerYV12_BuildFilterTables",
+      "cpp_identifier": "SIGS_VideoFrameResamplerYV12_BuildFilterTables",
+      "kind": "function",
+      "signature": "void SIGS_VideoFrameResamplerYV12_BuildFilterTables(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SIGS_VideoFrameResamplerYV12 slot 4/5; builds full-res luma (+0x48/+0x58) and half-res chroma (>> 1, -0.5f offset 0xbf000000, +0x68) resampling tables via s3al_fn_23342.",
+      "rvas": {
+        "retail_167": "0x0049E6D0",
+        "steam_167": "0x0049F390",
         "ea_169": null,
         "origin_169": null
       }
@@ -122056,6 +124240,34 @@
       }
     },
     {
+      "id": 24851,
+      "name": "ScreenEffect_Shutdown",
+      "cpp_identifier": "ScreenEffect_Shutdown",
+      "kind": "function",
+      "signature": "void ScreenEffect_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 1 matches sibling Shutdown, removing active effect handle via manager vfunc+0x78 and clearing manager and handle fields.",
+      "rvas": {
+        "retail_167": "0x0050D570",
+        "steam_167": "0x0050EB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24852,
+      "name": "ScreenEffect_Stop",
+      "cpp_identifier": "ScreenEffect_Stop",
+      "kind": "function",
+      "signature": "void ScreenEffect_Stop(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 3 matches sibling Stop, clearing running flag at this+0x1c and removing effect handle via manager vfunc+0x78.",
+      "rvas": {
+        "retail_167": "0x0050D5A0",
+        "steam_167": "0x0050EBA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24853,
       "name": "ScreenEffect_Construct",
       "cpp_identifier": "ScreenEffect_Construct",
@@ -122070,6 +124282,48 @@
       }
     },
     {
+      "id": 24854,
+      "name": "ScreenEffect_Start",
+      "cpp_identifier": "ScreenEffect_Start",
+      "kind": "function",
+      "signature": "void ScreenEffect_Start(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 2 matches sibling Start, registering the effect with the manager via vfunc+0x6c/+0x70 when visible and computing inverse duration.",
+      "rvas": {
+        "retail_167": "0x0050D680",
+        "steam_167": "0x0050EC80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24855,
+      "name": "ScreenEffect_SetFloatParams",
+      "cpp_identifier": "ScreenEffect_SetFloatParams",
+      "kind": "function",
+      "signature": "uint32_t ScreenEffect_SetFloatParams(int param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 8 matches sibling SetFloatParams, handling parameter IDs 5, 6, and 0x101 to store float values at this+0x2c..0x40.",
+      "rvas": {
+        "retail_167": "0x0050D720",
+        "steam_167": "0x0050ED20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24856,
+      "name": "ScreenEffect_SetVisible",
+      "cpp_identifier": "ScreenEffect_SetVisible",
+      "kind": "function",
+      "signature": "void ScreenEffect_SetVisible(char param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 11 matches sibling SetVisible, storing visibility flag at this+0x1d and adding or removing the active effect handle accordingly.",
+      "rvas": {
+        "retail_167": "0x0050D790",
+        "steam_167": "0x0050ED90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24857,
       "name": "ScreenEffect_Create",
       "cpp_identifier": "ScreenEffect_Create",
@@ -122079,6 +124333,34 @@
       "rvas": {
         "retail_167": "0x0050D800",
         "steam_167": "0x0050EE00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24858,
+      "name": "ScreenEffect_Update",
+      "cpp_identifier": "ScreenEffect_Update",
+      "kind": "function",
+      "signature": "void ScreenEffect_Update(float param_1,float param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 5 matches sibling Update, advancing normalized phase by rate*dt, handling loop/clamp/stop flags, and evaluating curve.",
+      "rvas": {
+        "retail_167": "0x0050D830",
+        "steam_167": "0x0050EE30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24859,
+      "name": "ScreenEffect_SetTransform",
+      "cpp_identifier": "ScreenEffect_SetTransform",
+      "kind": "function",
+      "signature": "void ScreenEffect_SetTransform(int param_1,uint8_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ScreenEffect slot 6 matches sibling SetTransform, copying position to this+0x44..0x4c and applying 3x3 rotation matrix when flag bit 2 is set.",
+      "rvas": {
+        "retail_167": "0x0050DAA0",
+        "steam_167": "0x0050F0A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -122252,6 +124534,62 @@
       }
     },
     {
+      "id": 24888,
+      "name": "SequenceEffect_Shutdown",
+      "cpp_identifier": "SequenceEffect_Shutdown",
+      "kind": "function",
+      "signature": "void SequenceEffect_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SequenceEffect slot 1 matches sibling Shutdown, forwarding to Stop(1) via vtable+0xc.",
+      "rvas": {
+        "retail_167": "0x0050EE20",
+        "steam_167": "0x00510390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24889,
+      "name": "SequenceEffect_Start",
+      "cpp_identifier": "SequenceEffect_Start",
+      "kind": "function",
+      "signature": "void SequenceEffect_Start(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SequenceEffect slot 2 matches sibling Start, setting running flag when sequence list is non-empty and resetting playback state when requested.",
+      "rvas": {
+        "retail_167": "0x0050EE30",
+        "steam_167": "0x005103A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24890,
+      "name": "SequenceEffect_IsRunning",
+      "cpp_identifier": "SequenceEffect_IsRunning",
+      "kind": "function",
+      "signature": "uint32_t SequenceEffect_IsRunning(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SequenceEffect slot 4 matches sibling IsRunning, returning 1 when active flag at this+0x1c is set or child vector at this+0xac..0xb0 is non-empty.",
+      "rvas": {
+        "retail_167": "0x0050EE70",
+        "steam_167": "0x005103E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24891,
+      "name": "SequenceEffect_SetVisible",
+      "cpp_identifier": "SequenceEffect_SetVisible",
+      "kind": "function",
+      "signature": "void SequenceEffect_SetVisible(char param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SequenceEffect slot 11 (SetVisible sibling): sets visibility byte at +0x2d and propagates hidden state (param_1 == 0) via vtbl+0x40 to active child +0xa8 and child vector +0xac..+0xb0.",
+      "rvas": {
+        "retail_167": "0x0050EE90",
+        "steam_167": "0x00510400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24892,
       "name": "SequenceEffect_DeletingDtor",
       "cpp_identifier": "SequenceEffect_DeletingDtor",
@@ -122261,6 +124599,20 @@
       "rvas": {
         "retail_167": "0x0050EF00",
         "steam_167": "0x00510470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24893,
+      "name": "SequenceEffect_SetTransform",
+      "cpp_identifier": "SequenceEffect_SetTransform",
+      "kind": "function",
+      "signature": "void SequenceEffect_SetTransform(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SequenceEffect slot 6 (SetTransform sibling): calls s3al_fn_24125 twice and forwards transforms at +0x30 and +0x68 to child at +0xa8 via vtbl+0x18 and vtbl+0x14.",
+      "rvas": {
+        "retail_167": "0x0050EF40",
+        "steam_167": "0x005104B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -122303,6 +124655,34 @@
       "rvas": {
         "retail_167": "0x0050F180",
         "steam_167": "0x005106F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24899,
+      "name": "SequenceEffect_Stop",
+      "cpp_identifier": "SequenceEffect_Stop",
+      "kind": "function",
+      "signature": "void SequenceEffect_Stop(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SequenceEffect slot 3 matches sibling Stop, stopping and releasing the active child effect at this+0xa8 and processing remaining children at this+0xac..0xb0.",
+      "rvas": {
+        "retail_167": "0x0050F2D0",
+        "steam_167": "0x00510840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24900,
+      "name": "SequenceEffect_Update",
+      "cpp_identifier": "SequenceEffect_Update",
+      "kind": "function",
+      "signature": "int SequenceEffect_Update(float param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SequenceEffect slot 5 (Update sibling): advances elapsed time at +0x20 by param_1 and checks duration at +0x28 or child completion via +0xa8 vtbl+0x10.",
+      "rvas": {
+        "retail_167": "0x0050F390",
+        "steam_167": "0x00510900",
         "ea_169": null,
         "origin_169": null
       }
@@ -122504,6 +124884,34 @@
       }
     },
     {
+      "id": 24920,
+      "name": "SwarmShakeEffect_Start",
+      "cpp_identifier": "SwarmShakeEffect_Start",
+      "kind": "function",
+      "signature": "void SwarmShakeEffect_Start(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SwarmShakeEffect slot 2 (Start sibling): computes inverse duration into +0x2c from *(+0x10)+0xc, zeroes progress fields +0x30/+0x34, and sets active byte +0x1c to 1.",
+      "rvas": {
+        "retail_167": "0x0050FFE0",
+        "steam_167": "0x005114E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24921,
+      "name": "SwarmShakeEffect_Stop",
+      "cpp_identifier": "SwarmShakeEffect_Stop",
+      "kind": "function",
+      "signature": "void SwarmShakeEffect_Stop(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SwarmShakeEffect slot 3 (Stop sibling): clears active byte at +0x1c to 0.",
+      "rvas": {
+        "retail_167": "0x00510020",
+        "steam_167": "0x00511520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24923,
       "name": "SwarmShakeEffect_Create",
       "cpp_identifier": "SwarmShakeEffect_Create",
@@ -122513,6 +124921,34 @@
       "rvas": {
         "retail_167": "0x005100F0",
         "steam_167": "0x005115E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24925,
+      "name": "SwarmShakeEffect_SetTransform",
+      "cpp_identifier": "SwarmShakeEffect_SetTransform",
+      "kind": "function",
+      "signature": "void SwarmShakeEffect_SetTransform(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SwarmShakeEffect slot 6 (SetTransform sibling): transforms input via s3al_fn_17326 and s3al_fn_24171 and stores 3-component vector at +0x20..+0x28.",
+      "rvas": {
+        "retail_167": "0x00510220",
+        "steam_167": "0x00511710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24927,
+      "name": "SwarmShakeEffect_Update",
+      "cpp_identifier": "SwarmShakeEffect_Update",
+      "kind": "function",
+      "signature": "void SwarmShakeEffect_Update(float param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SwarmShakeEffect slot 5 (Update sibling): advances normalized progress +0x30 clamped to 1.0f, calls s3al_fn_24926, and invokes Stop (vtbl+0xc) upon reaching 1.0f.",
+      "rvas": {
+        "retail_167": "0x005104A0",
+        "steam_167": "0x00511990",
         "ea_169": null,
         "origin_169": null
       }
@@ -122588,6 +125024,20 @@
       }
     },
     {
+      "id": 24935,
+      "name": "SwarmSoundEffect_SetFloatParams",
+      "cpp_identifier": "SwarmSoundEffect_SetFloatParams",
+      "kind": "function",
+      "signature": "uint32_t SwarmSoundEffect_SetFloatParams(int param_1,uint32_t *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SwarmSoundEffect slot 8 (SetFloatParams sibling): stores float *param_2 at +0x48 when parameter ID param_1 == 0x10 and returns 1.",
+      "rvas": {
+        "retail_167": "0x005109E0",
+        "steam_167": "0x00511EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24936,
       "name": "SwarmSoundEffect_Create",
       "cpp_identifier": "SwarmSoundEffect_Create",
@@ -122611,6 +125061,20 @@
       "rvas": {
         "retail_167": "0x00510A70",
         "steam_167": "0x00511F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24938,
+      "name": "SwarmSoundEffect_SetTransform",
+      "cpp_identifier": "SwarmSoundEffect_SetTransform",
+      "kind": "function",
+      "signature": "void SwarmSoundEffect_SetTransform(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SwarmSoundEffect slot 6 (SetTransform sibling): transforms input via s3al_fn_17326 and s3al_fn_24171 and stores 3-component vector at +0x14..+0x1c.",
+      "rvas": {
+        "retail_167": "0x00510B20",
+        "steam_167": "0x00512020",
         "ea_169": null,
         "origin_169": null
       }
@@ -122737,6 +125201,62 @@
       "rvas": {
         "retail_167": "0x005138E0",
         "steam_167": "0x00514CC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25012,
+      "name": "Swarm_EffectsManager_UpdateMs",
+      "cpp_identifier": "Swarm_EffectsManager_UpdateMs",
+      "kind": "function",
+      "signature": "void Swarm_EffectsManager_UpdateMs(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_EffectsManager slot 19; converts two unsigned int millisecond deltas (+4.2949673e+09 when negative) to seconds via * 0.001 and dispatches to slot 18 (+0x48).",
+      "rvas": {
+        "retail_167": "0x00514370",
+        "steam_167": "0x00515750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25017,
+      "name": "Swarm_EffectsManager_GetStats",
+      "cpp_identifier": "Swarm_EffectsManager_GetStats",
+      "kind": "function",
+      "signature": "int Swarm_EffectsManager_GetStats(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_EffectsManager slot 44; returns pointer to +0x1e4, the 0x4c-byte stats struct zeroed via j_memset at the start of slot 18 (Update) alongside the perf counter.",
+      "rvas": {
+        "retail_167": "0x00514480",
+        "steam_167": "0x00515860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25050,
+      "name": "Swarm_EffectsManager_Update",
+      "cpp_identifier": "Swarm_EffectsManager_Update",
+      "kind": "function",
+      "signature": "void Swarm_EffectsManager_Update(float param_1,float param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_EffectsManager slot 18; zeroes +0x18..0x24, captures rdtsc/QueryPerformanceCounter timestamp, clears 0x4c-byte stats block at +0x1e4, and is called by slot 19 after scaling ms by 0.001.",
+      "rvas": {
+        "retail_167": "0x00514C90",
+        "steam_167": "0x005160B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25056,
+      "name": "Swarm_EffectsManager_Shutdown",
+      "cpp_identifier": "Swarm_EffectsManager_Shutdown",
+      "kind": "function",
+      "signature": "uint32_t Swarm_EffectsManager_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 1/50 of vt_Swarm_EffectsManager; clears initialized flag *(this + 0x10), unregisters message 0xfc6aa1fe via MessageDispatch_GetCurrent(), runs teardown callback arrays at 0x11dc098..0x11dcb98, and releases *(this + 0x384).",
+      "rvas": {
+        "retail_167": "0x00515350",
+        "steam_167": "0x005166F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -123428,6 +125948,62 @@
       }
     },
     {
+      "id": 25397,
+      "name": "Swarm_cVisualEffect_AddRef",
+      "cpp_identifier": "Swarm_cVisualEffect_AddRef",
+      "kind": "function",
+      "signature": "uint32_t Swarm_cVisualEffect_AddRef(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_cVisualEffect slot 0; increments the reference count at +0x14 and returns the updated value.",
+      "rvas": {
+        "retail_167": "0x0052AF80",
+        "steam_167": "0x0052C5E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25398,
+      "name": "Swarm_cVisualEffect_Release",
+      "cpp_identifier": "Swarm_cVisualEffect_Release",
+      "kind": "function",
+      "signature": "int Swarm_cVisualEffect_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_cVisualEffect slot 1; decrements the reference count at +0x14 and calls the deleting destructor through *(this + 0x8) with 1 when it drops below 1.",
+      "rvas": {
+        "retail_167": "0x0052AF90",
+        "steam_167": "0x0052C5F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25411,
+      "name": "Swarm_cVisualEffect_Stop",
+      "cpp_identifier": "Swarm_cVisualEffect_Stop",
+      "kind": "function",
+      "signature": "void Swarm_cVisualEffect_Stop(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_cVisualEffect slot 3; notifies child entries at +0x220..0x224 (stride 0x58) via vt[+0xc](param_1) and clears bits 9/10 (0xfffff9ff) on hard stop or sets bit 10 (0x400) on soft stop.",
+      "rvas": {
+        "retail_167": "0x0052B870",
+        "steam_167": "0x0052CED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25424,
+      "name": "Swarm_cVisualEffect_Start",
+      "cpp_identifier": "Swarm_cVisualEffect_Start",
+      "kind": "function",
+      "signature": "void Swarm_cVisualEffect_Start(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_cVisualEffect slot 2; checks def (+0x40) and running/stopping flags (+0x44 bits 4/9/10), seeds RNG via JobRng_Seed(def + 0x34), and iterates child entries at +0x220..0x224 (stride 0x58).",
+      "rvas": {
+        "retail_167": "0x0052C350",
+        "steam_167": "0x0052D9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25438,
       "name": "Swarm_cVisualEffect_Construct",
       "cpp_identifier": "Swarm_cVisualEffect_Construct",
@@ -123437,6 +126013,20 @@
       "rvas": {
         "retail_167": "0x0052E3A0",
         "steam_167": "0x0052FA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25443,
+      "name": "Swarm_cVisualEffect_IsRunning",
+      "cpp_identifier": "Swarm_cVisualEffect_IsRunning",
+      "kind": "function",
+      "signature": "uint32_t Swarm_cVisualEffect_IsRunning(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Swarm_cVisualEffect slot 4; returns 1 when state flag bit 9 at +0x44 (cleared by Stop(1), checked by Start) is set or *(float *)(def + 0x14) > 0.0, else 0.",
+      "rvas": {
+        "retail_167": "0x0052EC10",
+        "steam_167": "0x00530270",
         "ea_169": null,
         "origin_169": null
       }
@@ -126242,6 +128832,20 @@
       }
     },
     {
+      "id": 25917,
+      "name": "Objects_FootprintComponent_WriteProperties",
+      "cpp_identifier": "Objects_FootprintComponent_WriteProperties",
+      "kind": "function",
+      "signature": "uint32_t Objects_FootprintComponent_WriteProperties(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Objects_FootprintComponent slot 5 matches sibling WriteProperties, serializing byte property 0x68cdf632 and vector properties 0xc6a62be3 and 0xfd36b161.",
+      "rvas": {
+        "retail_167": "0x00544B10",
+        "steam_167": "0x00546050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25918,
       "name": "FootprintComponent_LoadConfiguredResources",
       "cpp_identifier": "FootprintComponent_LoadConfiguredResources",
@@ -127684,6 +130288,48 @@
       }
     },
     {
+      "id": 26126,
+      "name": "SimComponent_WriteProperties",
+      "cpp_identifier": "SimComponent_WriteProperties",
+      "kind": "function",
+      "signature": "uint32_t SimComponent_WriteProperties(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SimComponent slot 5 (WriteProperties sibling): serializes field at +0x10 under property hash 0xb6396505 via s3al_fn_19952 and returns 1.",
+      "rvas": {
+        "retail_167": "0x0054F0E0",
+        "steam_167": "0x005506D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26127,
+      "name": "SimComponent_Read",
+      "cpp_identifier": "SimComponent_Read",
+      "kind": "function",
+      "signature": "uint8_t SimComponent_Read(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimComponent slot 7 deserializes a ResourceKey TGI via Stream_ReadResourceKeyTGI and accumulates status with StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0054F110",
+        "steam_167": "0x00550700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26128,
+      "name": "SimComponent_Write",
+      "cpp_identifier": "SimComponent_Write",
+      "kind": "function",
+      "signature": "uint8_t SimComponent_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_SimComponent slot 8 serializes the ResourceKey TGI at +0x10 via Stream_WriteResourceKeyTGI and accumulates status with StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0054F1D0",
+        "steam_167": "0x005507C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26129,
       "name": "Sim_ForwardOpacityTransition",
       "cpp_identifier": "Sim_ForwardOpacityTransition",
@@ -128818,6 +131464,20 @@
       }
     },
     {
+      "id": 26333,
+      "name": "TransformComponent_WriteProperties",
+      "cpp_identifier": "TransformComponent_WriteProperties",
+      "kind": "function",
+      "signature": "uint8_t TransformComponent_WriteProperties(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_TransformComponent slot 5 (WriteProperties sibling): writes transform vector/quaternion/parent hashes 0x5e19d274, 0xf24b36f0, and 0x5f6317d5 via s3al_fn_19960 and s3al_fn_19955.",
+      "rvas": {
+        "retail_167": "0x005566E0",
+        "steam_167": "0x00557CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26336,
       "name": "TransformComponent_GetParentSlotQuaternionTranslation",
       "cpp_identifier": "TransformComponent_GetParentSlotQuaternionTranslation",
@@ -129350,6 +132010,20 @@
       }
     },
     {
+      "id": 26396,
+      "name": "SpeedTreeTreeData_WriteProperties",
+      "cpp_identifier": "SpeedTreeTreeData_WriteProperties",
+      "kind": "function",
+      "signature": "uint32_t SpeedTreeTreeData_WriteProperties(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_SpeedTreeTreeData slot 5 (WriteProperties sibling): writes property hashes 0xaf289042, 0x54cb7ebb, and 0x70e47545 using PropertyStreamWriter_Alloc and TreePrimitive_WriteYawMatrix.",
+      "rvas": {
+        "retail_167": "0x0055A790",
+        "steam_167": "0x0055BD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26397,
       "name": "TreeComponent_HasLeafDropPoints",
       "cpp_identifier": "TreeComponent_HasLeafDropPoints",
@@ -129667,6 +132341,20 @@
       "rvas": {
         "retail_167": "0x0055DC50",
         "steam_167": "0x0055F290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26454,
+      "name": "VisualStateComponent_WriteProperties",
+      "cpp_identifier": "VisualStateComponent_WriteProperties",
+      "kind": "function",
+      "signature": "uint8_t VisualStateComponent_WriteProperties(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_VisualStateComponent slot 5 (WriteProperties sibling): writes hashes 0xb9fb7d07, 0x5fcf5a07, 0xe270c485, 0x1f219124, and 0x23e7f979 via s3al_fn_19955 and s3al_fn_19960.",
+      "rvas": {
+        "retail_167": "0x0055DD90",
+        "steam_167": "0x0055F3D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -136947,6 +139635,20 @@
       "rvas": {
         "retail_167": "0x005EFFC0",
         "steam_167": "0x005F1710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28762,
+      "name": "TextWrapperGlyphProxy_GetTextureInfo",
+      "cpp_identifier": "TextWrapperGlyphProxy_GetTextureInfo",
+      "kind": "function",
+      "signature": "uint32_t TextWrapperGlyphProxy_GetTextureInfo(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Forwards vtable+0x2c on the wrapped GlyphCache at this+4 and wraps any non-null TextureInfo via TextWrapper_TextureInfoProxy_Create (vt_TextWrapperGlyphProxy slot 1/6).",
+      "rvas": {
+        "retail_167": "0x005F0190",
+        "steam_167": "0x005F18E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -154410,6 +157112,20 @@
       }
     },
     {
+      "id": 33763,
+      "name": "WorldGetCompositorPreviewImage_Release",
+      "cpp_identifier": "WorldGetCompositorPreviewImage_Release",
+      "kind": "function",
+      "signature": "int WorldGetCompositorPreviewImage_Release(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Decrements refcount at this+0x4, invokes *(this+0x8)->vftable+0x14 under a temporary refcount guard when reaching zero, and calls scalar deleting destructor vftable[0](1) on final release (vt_WorldGetCompositorPreviewImage slot 2/4).",
+      "rvas": {
+        "retail_167": "0x007316E0",
+        "steam_167": "0x00732DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33767,
       "name": "WorldGetCompositorPreviewImage_DeletingDtor",
       "cpp_identifier": "WorldGetCompositorPreviewImage_DeletingDtor",
@@ -156230,6 +158946,20 @@
       }
     },
     {
+      "id": 34204,
+      "name": "Renderer_Pond_AsInterface",
+      "cpp_identifier": "Renderer_Pond_AsInterface",
+      "kind": "function",
+      "signature": "void Renderer_Pond_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_Pond slot 3/32 matches sibling AsInterface(3), testing interface ID -0x4f83cb59.",
+      "rvas": {
+        "retail_167": "0x0075BB30",
+        "steam_167": "0x0075D490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34219,
       "name": "WaterGeometry_SelectQueryRoot",
       "cpp_identifier": "WaterGeometry_SelectQueryRoot",
@@ -156631,6 +159361,20 @@
       "rvas": {
         "retail_167": "0x00765EC0",
         "steam_167": "0x007675B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34333,
+      "name": "PoolGeometry_AsInterface",
+      "cpp_identifier": "PoolGeometry_AsInterface",
+      "kind": "function",
+      "signature": "void PoolGeometry_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PoolGeometry slot 3/32 matches sibling AsInterface(3), testing interface ID 0x44d91c4.",
+      "rvas": {
+        "retail_167": "0x00765F30",
+        "steam_167": "0x00767620",
         "ea_169": null,
         "origin_169": null
       }
@@ -157042,6 +159786,20 @@
       }
     },
     {
+      "id": 34412,
+      "name": "PuddleGeometry_ReleaseResources",
+      "cpp_identifier": "PuddleGeometry_ReleaseResources",
+      "kind": "function",
+      "signature": "void PuddleGeometry_ReleaseResources(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_PuddleGeometry slot 33 matches sibling ReleaseResources, calling FloorFeatureGeometry_ReleaseResources and releasing resource handle at this+0x2b8.",
+      "rvas": {
+        "retail_167": "0x0076DE90",
+        "steam_167": "0x0076F2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34413,
       "name": "PuddleGeometry_Construct",
       "cpp_identifier": "PuddleGeometry_Construct",
@@ -157378,6 +160136,20 @@
       }
     },
     {
+      "id": 34479,
+      "name": "WorldLoadRoadSpline_Write",
+      "cpp_identifier": "WorldLoadRoadSpline_Write",
+      "kind": "function",
+      "signature": "void WorldLoadRoadSpline_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Serializes WorldLoadRoadSpline fields using Stream_WriteUInt16 and Stream_WriteBoolean and accumulates stream status via StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x007712A0",
+        "steam_167": "0x007726D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34480,
       "name": "WorldLoadRoadSpline_ResolveConnectionIndices",
       "cpp_identifier": "WorldLoadRoadSpline_ResolveConnectionIndices",
@@ -157387,6 +160159,20 @@
       "rvas": {
         "retail_167": "0x00771360",
         "steam_167": "0x00772790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34485,
+      "name": "WorldRoadIntersection_Write",
+      "cpp_identifier": "WorldRoadIntersection_Write",
+      "kind": "function",
+      "signature": "void WorldRoadIntersection_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Serializes WorldRoadIntersection fields using Stream_WriteUInt16 and Stream_WriteBoolean and accumulates stream status via StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x00771560",
+        "steam_167": "0x00772990",
         "ea_169": null,
         "origin_169": null
       }
@@ -157429,6 +160215,20 @@
       "rvas": {
         "retail_167": "0x00771810",
         "steam_167": "0x00772C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34491,
+      "name": "WorldSticker_Write",
+      "cpp_identifier": "WorldSticker_Write",
+      "kind": "function",
+      "signature": "void WorldSticker_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Serializes WorldSticker fields using Stream_WriteUInt16 and Stream_WriteBoolean and accumulates stream status via StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x007718E0",
+        "steam_167": "0x00772D10",
         "ea_169": null,
         "origin_169": null
       }
@@ -157555,6 +160355,20 @@
       "rvas": {
         "retail_167": "0x00771A90",
         "steam_167": "0x00772EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34503,
+      "name": "WorldRoadBridge_Write",
+      "cpp_identifier": "WorldRoadBridge_Write",
+      "kind": "function",
+      "signature": "void WorldRoadBridge_Write(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Serializes WorldRoadBridge fields using Stream_WriteUInt32 and Stream_WriteBoolean and accumulates stream status via StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x00771AC0",
+        "steam_167": "0x00772ED0",
         "ea_169": null,
         "origin_169": null
       }
@@ -159548,6 +162362,20 @@
       }
     },
     {
+      "id": 35583,
+      "name": "Renderer_Sea_AsInterface",
+      "cpp_identifier": "Renderer_Sea_AsInterface",
+      "kind": "function",
+      "signature": "void Renderer_Sea_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_Sea slot 3/32 matches sibling AsInterface(3), testing interface ID 0xf486bef.",
+      "rvas": {
+        "retail_167": "0x0080CCA0",
+        "steam_167": "0x0080E280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35592,
       "name": "Renderer_Sea_Draw",
       "cpp_identifier": "Renderer_Sea_Draw",
@@ -161158,6 +163986,20 @@
       }
     },
     {
+      "id": 36216,
+      "name": "WallGeometry_MarkDirty",
+      "cpp_identifier": "WallGeometry_MarkDirty",
+      "kind": "function",
+      "signature": "void WallGeometry_MarkDirty(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_WallGeometry slot 18 (MarkDirty sibling): clears flags at +0x40, sets dirty bit 2, initializes intrusive list node at +0x18, and calls Scene_AppendDirtyObject.",
+      "rvas": {
+        "retail_167": "0x008361D0",
+        "steam_167": "0x008376E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36221,
       "name": "WallSide_PrepareVerticalProfiles",
       "cpp_identifier": "WallSide_PrepareVerticalProfiles",
@@ -161629,6 +164471,34 @@
       "rvas": {
         "retail_167": "0x00845FB0",
         "steam_167": "0x008473A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36456,
+      "name": "WallSimplifiedData_Shutdown",
+      "cpp_identifier": "WallSimplifiedData_Shutdown",
+      "kind": "function",
+      "signature": "void WallSimplifiedData_Shutdown(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WallSimplifiedData slot 2/7 clears all six fields initialized by WallSimplifiedData_Init (+0x4, +0x8, +0x10, +0x14, +0x18, +0x1c) when +0x4 is non-null.",
+      "rvas": {
+        "retail_167": "0x00846600",
+        "steam_167": "0x008479F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36461,
+      "name": "WallSimplifiedData_Init",
+      "cpp_identifier": "WallSimplifiedData_Init",
+      "kind": "function",
+      "signature": "uint32_t WallSimplifiedData_Init(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WallSimplifiedData slot 1/7 initializes owner/lot pointers, caches ResourceMan_GetManager() at +0x1c and sub-objects from param_1+0x298/+0x364, and returns true.",
+      "rvas": {
+        "retail_167": "0x008467E0",
+        "steam_167": "0x00847BD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -166212,6 +169082,20 @@
       }
     },
     {
+      "id": 37832,
+      "name": "TerrainPaintProduct_Read",
+      "cpp_identifier": "TerrainPaintProduct_Read",
+      "kind": "function",
+      "signature": "uint8_t TerrainPaintProduct_Read(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Reads a TerrainPaintProduct from a stream using StreamReader_Construct, Stream_ReadUInt32, StreamReader_AccumulateStatus, TerrainBrushProduct_ReadFields, and StreamReader_ReleaseAuxiliary (vt_TerrainPaintProduct slot 43/46).",
+      "rvas": {
+        "retail_167": "0x0089B3C0",
+        "steam_167": "0x0089B530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37864,
       "name": "CTStoreFeaturedItem_Construct",
       "cpp_identifier": "CTStoreFeaturedItem_Construct",
@@ -167262,6 +170146,20 @@
       }
     },
     {
+      "id": 38333,
+      "name": "UserToolBasement_SetLevel",
+      "cpp_identifier": "UserToolBasement_SetLevel",
+      "kind": "function",
+      "signature": "void UserToolBasement_SetLevel(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolBasement slot 16/30; clamps param_1 to <= 0 via (-1 < (int)param_1) - 1 & param_1 and updates the grid level at *(in_ECX+0x90)+0x10 bracketed by s3al_fn_38360 and s3al_fn_38370.",
+      "rvas": {
+        "retail_167": "0x008D0580",
+        "steam_167": "0x008D05D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38334,
       "name": "UserToolBasement_SetMode",
       "cpp_identifier": "UserToolBasement_SetMode",
@@ -167383,6 +170281,20 @@
       "rvas": {
         "retail_167": "0x008D0DF0",
         "steam_167": "0x008D0E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38347,
+      "name": "UserToolBasement_OnTrigger",
+      "cpp_identifier": "UserToolBasement_OnTrigger",
+      "kind": "function",
+      "signature": "uint32_t UserToolBasement_OnTrigger(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolBasement slot 7/30; handles trigger group 0x5ece0000 code 0x2551003 via BuildBuy_PlayKeyedSound and BasementTool_CommitAndResetUndoable, else delegates to base s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x008D0E30",
+        "steam_167": "0x008D0E80",
         "ea_169": null,
         "origin_169": null
       }
@@ -167584,6 +170496,20 @@
       }
     },
     {
+      "id": 38429,
+      "name": "UserToolCurvedPool_OnTrigger",
+      "cpp_identifier": "UserToolCurvedPool_OnTrigger",
+      "kind": "function",
+      "signature": "uint32_t UserToolCurvedPool_OnTrigger(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolCurvedPool slot 7/29; handles trigger group 0x5ece0000 codes 0x2552003 (rotate mod 8 with sound) and 0x2551003..0x2551004 (cancel/reset with sound).",
+      "rvas": {
+        "retail_167": "0x008D5DC0",
+        "steam_167": "0x008D5E20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38430,
       "name": "UserToolCurvedPool_UpdatePointerPlacement",
       "cpp_identifier": "UserToolCurvedPool_UpdatePointerPlacement",
@@ -167724,6 +170650,20 @@
       }
     },
     {
+      "id": 38447,
+      "name": "UserToolDebug_OnTrigger",
+      "cpp_identifier": "UserToolDebug_OnTrigger",
+      "kind": "function",
+      "signature": "uint32_t UserToolDebug_OnTrigger(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolDebug slot 7/24; handles trigger group 0x5ece0000 code 0x2551003 by calling BuildBuy_PlayKeyedSound, setting in_ECX+0x34 = 1, and invoking s3al_fn_38300, else delegates to s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x008D7460",
+        "steam_167": "0x008D74C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38448,
       "name": "UserToolDebug_Construct",
       "cpp_identifier": "UserToolDebug_Construct",
@@ -167850,6 +170790,20 @@
       }
     },
     {
+      "id": 38464,
+      "name": "UserToolDeckFoundation_SetLevel",
+      "cpp_identifier": "UserToolDeckFoundation_SetLevel",
+      "kind": "function",
+      "signature": "void UserToolDeckFoundation_SetLevel(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolDeckFoundation slot 16/30; returns early if grid (*(in_ECX+0x260)) is null or param_1 < 0, clamps positive values to 0, and updates grid+0x10 bracketed by s3al_fn_38360 and s3al_fn_38370.",
+      "rvas": {
+        "retail_167": "0x008D85F0",
+        "steam_167": "0x008D8690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38466,
       "name": "LotConstructionCursor_UpdateHeightAndLevelBounds",
       "cpp_identifier": "LotConstructionCursor_UpdateHeightAndLevelBounds",
@@ -167948,6 +170902,20 @@
       }
     },
     {
+      "id": 38483,
+      "name": "UserToolDeckFoundation_OnTrigger",
+      "cpp_identifier": "UserToolDeckFoundation_OnTrigger",
+      "kind": "function",
+      "signature": "uint32_t UserToolDeckFoundation_OnTrigger(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolDeckFoundation slot 7/30; handles trigger group 0x5ece0000 code 0x2551003 by calling BuildBuy_PlayKeyedSound and s3al_fn_38478, else delegates to base s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x008D9ED0",
+        "steam_167": "0x008D9FE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38486,
       "name": "UserToolDeckFoundation_Destruct",
       "cpp_identifier": "UserToolDeckFoundation_Destruct",
@@ -167999,6 +170967,20 @@
       "rvas": {
         "retail_167": "0x008DA770",
         "steam_167": "0x008DA880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38494,
+      "name": "UserToolDeckFoundation_Update",
+      "cpp_identifier": "UserToolDeckFoundation_Update",
+      "kind": "function",
+      "signature": "void UserToolDeckFoundation_Update(float param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolDeckFoundation slot 10/30; accumulates frame float delta time at in_ECX+0x120 and calls s3al_fn_38493 every 0.15s while active flags permit.",
+      "rvas": {
+        "retail_167": "0x008DB690",
+        "steam_167": "0x008DB7A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -168195,6 +171177,20 @@
       "rvas": {
         "retail_167": "0x008DD240",
         "steam_167": "0x008DD350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38538,
+      "name": "UserToolEyeDropper_OnTrigger",
+      "cpp_identifier": "UserToolEyeDropper_OnTrigger",
+      "kind": "function",
+      "signature": "void UserToolEyeDropper_OnTrigger(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolEyeDropper slot 7/22; handles trigger group 0x5ece0000 code 0x2551003 by calling BuildBuy_PlayKeyedSound and s3al_fn_38536(0) and setting in_ECX+0x34 = 1, else delegates to s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x008DD2D0",
+        "steam_167": "0x008DD3E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -168606,6 +171602,20 @@
       }
     },
     {
+      "id": 38612,
+      "name": "UserToolWallpaper_HandleCommand",
+      "cpp_identifier": "UserToolWallpaper_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolWallpaper_HandleCommand(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWallpaper slot 7/29 handles command group 0x5ece0000 subcommands (including 0x2552003/0x2552004 cycling orientation mod 4 in +0xa0) and notifies +0x58 vslot +0x20.",
+      "rvas": {
+        "retail_167": "0x008E4330",
+        "steam_167": "0x008E4440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38613,
       "name": "UserToolWallpaper_CompletePlacement",
       "cpp_identifier": "UserToolWallpaper_CompletePlacement",
@@ -168858,6 +171868,20 @@
       }
     },
     {
+      "id": 38649,
+      "name": "UserToolMessageHandler_HandleMessage",
+      "cpp_identifier": "UserToolMessageHandler_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t UserToolMessageHandler_HandleMessage(uint32_t param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolMessageHandler slot 1/7 dispatches six message IDs (0x39a445e, 0x4891b02, 0x5936008, 0xda4ce7d, 0x1140e90a, 0x1140e90b) to s3al_fn_38641 and returns 1 if handled.",
+      "rvas": {
+        "retail_167": "0x008E8110",
+        "steam_167": "0x008E8260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38650,
       "name": "UserToolMessageHandler_DeletingDtor",
       "cpp_identifier": "UserToolMessageHandler_DeletingDtor",
@@ -169035,6 +172059,20 @@
       "rvas": {
         "retail_167": "0x008ECA40",
         "steam_167": "0x008ECB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38682,
+      "name": "UserToolLevelFloorRect_HandleCommand",
+      "cpp_identifier": "UserToolLevelFloorRect_HandleCommand",
+      "kind": "function",
+      "signature": "void UserToolLevelFloorRect_HandleCommand(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolLevelFloorRect slot 7/30 handles command group 0x5ece0000 subcommand 0x2551003 with BuildBuy_PlayKeyedSound, sets +0x5d, and delegates others to base s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x008ECAC0",
+        "steam_167": "0x008ECC00",
         "ea_169": null,
         "origin_169": null
       }
@@ -170216,6 +173254,20 @@
       }
     },
     {
+      "id": 39027,
+      "name": "UserToolRoof_HandleCommand",
+      "cpp_identifier": "UserToolRoof_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolRoof_HandleCommand(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolRoof slot 7/30 handles command group 0x5ece0000 subcommand 0x2551003 with BuildBuy_PlayKeyedSound and delegates other commands to base s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x0090AA10",
+        "steam_167": "0x0090AB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39029,
       "name": "UserToolRoof_CreateRoof",
       "cpp_identifier": "UserToolRoof_CreateRoof",
@@ -170393,6 +173445,20 @@
       "rvas": {
         "retail_167": "0x0090E710",
         "steam_167": "0x0090E850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39056,
+      "name": "UserToolRoofPattern_HandleCommand",
+      "cpp_identifier": "UserToolRoofPattern_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolRoofPattern_HandleCommand(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolRoofPattern slot 7/22 handles command group 0x5ece0000 subcommand 0x2551003 with BuildBuy_PlayKeyedSound, sets +0x38, notifies +0x34 vslot +0x20, and delegates others to s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x0090E760",
+        "steam_167": "0x0090E8A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -170972,6 +174038,20 @@
       }
     },
     {
+      "id": 39150,
+      "name": "UserToolSledgeHammer_HandleCommand",
+      "cpp_identifier": "UserToolSledgeHammer_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolSledgeHammer_HandleCommand(uint32_t param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolSledgeHammer slot 7/22 handles command group 0x5ece0000 subcommand 0x2551003 with BuildBuy_PlayKeyedSound, updates tool state flags +0x34/+0x35/+0x37, and delegates others to s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x00917600",
+        "steam_167": "0x00917710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39155,
       "name": "UserToolSledgeHammer_OnMove",
       "cpp_identifier": "UserToolSledgeHammer_OnMove",
@@ -171527,6 +174607,20 @@
       "rvas": {
         "retail_167": "0x0091F830",
         "steam_167": "0x0091F970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39322,
+      "name": "UndoableFireplace_AsInterface",
+      "cpp_identifier": "UndoableFireplace_AsInterface",
+      "kind": "function",
+      "signature": "uint32_t UndoableFireplace_AsInterface(int param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UndoableFireplace slot 3/20; returns this (in_ECX) for interface IDs 0x715b0be and 0x715afe4, otherwise returns 0.",
+      "rvas": {
+        "retail_167": "0x0091FEC0",
+        "steam_167": "0x00920000",
         "ea_169": null,
         "origin_169": null
       }
@@ -173394,6 +176488,20 @@
       }
     },
     {
+      "id": 39765,
+      "name": "UserTool_Wall_HandleCommand",
+      "cpp_identifier": "UserTool_Wall_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserTool_Wall_HandleCommand(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserTool_Wall slot 7/30 handles command group 0x5ece0000 subcommand 0x2551003 with BuildBuy_PlayKeyedSound and delegates other commands to base s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x0093A660",
+        "steam_167": "0x0093A400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39767,
       "name": "UserTool_Wall_Destruct",
       "cpp_identifier": "UserTool_Wall_Destruct",
@@ -173632,6 +176740,34 @@
       }
     },
     {
+      "id": 39812,
+      "name": "UserToolWallDrag_HandleCommand",
+      "cpp_identifier": "UserToolWallDrag_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolWallDrag_HandleCommand(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWallDrag slot 7/30 handles command group 0x5ece0000 subcommand 0x2551003 with BuildBuy_PlayKeyedSound and delegates other commands to base s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x0093E700",
+        "steam_167": "0x0093E4B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39813,
+      "name": "UserToolWallDrag_Update",
+      "cpp_identifier": "UserToolWallDrag_Update",
+      "kind": "function",
+      "signature": "void UserToolWallDrag_Update(float param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWallDrag slot 10/30 accumulates float delta time in +0x220 and triggers s3al_fn_39806 when exceeding 0.1 while active state flags permit.",
+      "rvas": {
+        "retail_167": "0x0093E750",
+        "steam_167": "0x0093E500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39815,
       "name": "UserToolWallDrag_UpdatePointerPlacement",
       "cpp_identifier": "UserToolWallDrag_UpdatePointerPlacement",
@@ -173814,6 +176950,20 @@
       }
     },
     {
+      "id": 39874,
+      "name": "UserToolWorldLotOperations_LotInfo_HandleMessage",
+      "cpp_identifier": "UserToolWorldLotOperations_LotInfo_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t UserToolWorldLotOperations_LotInfo_HandleMessage(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWorldLotOperations_LotInfo slot 9/33 intercepts message 0x6e2526f, clears flags +0x140/+0x141/+0x92, posts 0x5a89a05 via MessageDispatch_GetCurrent, and delegates others to s3al_fn_7761.",
+      "rvas": {
+        "retail_167": "0x00940D40",
+        "steam_167": "0x00940B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39881,
       "name": "UserToolWorldLotOperations_QueryObjectsInRange",
       "cpp_identifier": "UserToolWorldLotOperations_QueryObjectsInRange",
@@ -173926,6 +177076,20 @@
       }
     },
     {
+      "id": 39898,
+      "name": "UserToolWorldLotOperations_LotInfo_HandleCommand",
+      "cpp_identifier": "UserToolWorldLotOperations_LotInfo_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolWorldLotOperations_LotInfo_HandleCommand(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWorldLotOperations_LotInfo slot 7/33 handles command group 0x5ece0000 subcommands 0x2551003, 0x2551004, and 0x2552003 with BuildBuy_PlayKeyedSound and delegates others to s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x009431A0",
+        "steam_167": "0x00942F80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39901,
       "name": "UserToolWorldLotOperations_LotInfo_ProcessPointerEvent",
       "cpp_identifier": "UserToolWorldLotOperations_LotInfo_ProcessPointerEvent",
@@ -173963,6 +177127,20 @@
       "rvas": {
         "retail_167": "0x00943DF0",
         "steam_167": "0x00943BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39940,
+      "name": "UserToolWorldTreeClusterHelper_HandleCommand",
+      "cpp_identifier": "UserToolWorldTreeClusterHelper_HandleCommand",
+      "kind": "function",
+      "signature": "uint32_t UserToolWorldTreeClusterHelper_HandleCommand(int param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWorldTreeClusterHelper slot 7/26 handles command group 0x5ece0000 subcommands 0x2551003, 0x2551004, and 0x2552003 with BuildBuy_PlayKeyedSound and delegates others to s3al_fn_38295.",
+      "rvas": {
+        "retail_167": "0x00943FF0",
+        "steam_167": "0x00943DB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -175298,6 +178476,20 @@
       }
     },
     {
+      "id": 40273,
+      "name": "ThumbnailResourceFactory_GetResourceTypeId",
+      "cpp_identifier": "ThumbnailResourceFactory_GetResourceTypeId",
+      "kind": "function",
+      "signature": "uint32_t ThumbnailResourceFactory_GetResourceTypeId(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Matches vt_ThumbnailResourceFactory slot 6 (GetResourceTypeId sibling): returns constant resource type ID 0x57fa73c.",
+      "rvas": {
+        "retail_167": "0x00963B40",
+        "steam_167": "0x00963A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40285,
       "name": "ThumbnailResourceFactory_Read",
       "cpp_identifier": "ThumbnailResourceFactory_Read",
@@ -175984,6 +179176,146 @@
       }
     },
     {
+      "id": 40462,
+      "name": "MonoScriptHost_GetGcUsedBytes",
+      "cpp_identifier": "MonoScriptHost_GetGcUsedBytes",
+      "kind": "function",
+      "signature": "int MonoScriptHost_GetGcUsedBytes(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Returns used Boehm GC heap bytes as GC_get_heap_size() - GC_get_free_bytes().",
+      "rvas": {
+        "retail_167": "0x00970D40",
+        "steam_167": "0x00970B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40463,
+      "name": "MonoScriptHost_DestroyObjectById",
+      "cpp_identifier": "MonoScriptHost_DestroyObjectById",
+      "kind": "function",
+      "signature": "void MonoScriptHost_DestroyObjectById(int param_1,int param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Destroys an object by 64-bit ID via ObjectService_Get and ObjectService_DestroyById after checking this+8 vtable +0x114, then calls this+8 vtable +0x10c if the ID is non-zero.",
+      "rvas": {
+        "retail_167": "0x00970D50",
+        "steam_167": "0x00970B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40472,
+      "name": "Scripting_XmlStringCache_Free",
+      "cpp_identifier": "Scripting_XmlStringCache_Free",
+      "kind": "function",
+      "signature": "void Scripting_XmlStringCache_Free(uint32_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Scripting_XmlStringCache slot 3 delegates directly to GC_free(param_1).",
+      "rvas": {
+        "retail_167": "0x00970F90",
+        "steam_167": "0x00970DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40474,
+      "name": "MonoScriptHost_CreateStringFromStream",
+      "cpp_identifier": "MonoScriptHost_CreateStringFromStream",
+      "kind": "function",
+      "signature": "uint32_t MonoScriptHost_CreateStringFromStream(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Reads up to 0x1f4000 bytes from stream param_1, strips an optional UTF-8 BOM (0xEF 0xBB 0xBF), and allocates a managed string via mono_string_new.",
+      "rvas": {
+        "retail_167": "0x00970FA0",
+        "steam_167": "0x00970DF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40477,
+      "name": "MonoScriptHost_ObjectExists",
+      "cpp_identifier": "MonoScriptHost_ObjectExists",
+      "kind": "function",
+      "signature": "bool MonoScriptHost_ObjectExists(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Checks ObjectService_Get and returns whether ObjectService_FindById(param_1, param_2) returns non-null.",
+      "rvas": {
+        "retail_167": "0x00971060",
+        "steam_167": "0x00970EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40478,
+      "name": "MonoScriptHost_NextRandomDouble",
+      "cpp_identifier": "MonoScriptHost_NextRandomDouble",
+      "kind": "function",
+      "signature": "double MonoScriptHost_NextRandomDouble(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Generates a uniform [0, 1) floating-point random value by scaling s3al_fn_7510(this+0xc30) by 2^-32 (2.3283064365386963e-10) + 0.5, clamping >= 1 to 0, or returning 0.5 when s3al_fn_10759() is true.",
+      "rvas": {
+        "retail_167": "0x00971090",
+        "steam_167": "0x00970EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40482,
+      "name": "MonoScriptHost_SetYieldReturn",
+      "cpp_identifier": "MonoScriptHost_SetYieldReturn",
+      "kind": "function",
+      "signature": "void MonoScriptHost_SetYieldReturn(void)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Sets the interpreter yield-return flag via interp_set_yieldReturn when the active context (this+0xbc0) and 64-bit task/object ID (this+0xbc8) are non-zero.",
+      "rvas": {
+        "retail_167": "0x00971110",
+        "steam_167": "0x00970F60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40487,
+      "name": "MonoScriptHost_CreateStringUtf16",
+      "cpp_identifier": "MonoScriptHost_CreateStringUtf16",
+      "kind": "function",
+      "signature": "void MonoScriptHost_CreateStringUtf16(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Allocates a managed UTF-16 string via mono_domain_get and mono_string_new_utf16.",
+      "rvas": {
+        "retail_167": "0x009711D0",
+        "steam_167": "0x00971020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40488,
+      "name": "MonoScriptHost_CreateByteArray",
+      "cpp_identifier": "MonoScriptHost_CreateByteArray",
+      "kind": "function",
+      "signature": "void MonoScriptHost_CreateByteArray(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Allocates a Mono byte array in domain this+0xac4 using mono_get_byte_class and mono_array_new.",
+      "rvas": {
+        "retail_167": "0x009711F0",
+        "steam_167": "0x00971040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40489,
+      "name": "MonoScriptHost_CreateUInt32Array",
+      "cpp_identifier": "MonoScriptHost_CreateUInt32Array",
+      "kind": "function",
+      "signature": "void MonoScriptHost_CreateUInt32Array(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Allocates a Mono UInt32 array in domain this+0xac4 using mono_get_uint32_class and mono_array_new.",
+      "rvas": {
+        "retail_167": "0x00971220",
+        "steam_167": "0x00971070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40490,
       "name": "StoreUInt64ArrayResultIfClassPresent",
       "cpp_identifier": "StoreUInt64ArrayResultIfClassPresent",
@@ -175993,6 +179325,48 @@
       "rvas": {
         "retail_167": "0x00971250",
         "steam_167": "0x009710A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40491,
+      "name": "MonoScriptHost_CreateInt32Array",
+      "cpp_identifier": "MonoScriptHost_CreateInt32Array",
+      "kind": "function",
+      "signature": "void MonoScriptHost_CreateInt32Array(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Allocates a Mono Int32 array in domain this+0xac4 using mono_get_int32_class and mono_array_new.",
+      "rvas": {
+        "retail_167": "0x00971280",
+        "steam_167": "0x009710D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40492,
+      "name": "MonoScriptHost_CreateSingleArray",
+      "cpp_identifier": "MonoScriptHost_CreateSingleArray",
+      "kind": "function",
+      "signature": "void MonoScriptHost_CreateSingleArray(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Allocates a Mono Single (float) array in domain this+0xac4 using mono_get_single_class and mono_array_new.",
+      "rvas": {
+        "retail_167": "0x009712B0",
+        "steam_167": "0x00971100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40493,
+      "name": "MonoScriptHost_CopyToByteArray",
+      "cpp_identifier": "MonoScriptHost_CopyToByteArray",
+      "kind": "function",
+      "signature": "void MonoScriptHost_CopyToByteArray(int *param_1,int param_2,int param_3,uint32_t param_4)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Copies param_4 raw bytes from param_2 into a MonoArray payload starting at *param_1 + 0x10 + param_3.",
+      "rvas": {
+        "retail_167": "0x009712E0",
+        "steam_167": "0x00971130",
         "ea_169": null,
         "origin_169": null
       }
@@ -176040,6 +179414,20 @@
       }
     },
     {
+      "id": 40515,
+      "name": "MonoScriptHost_GetMethodFullName",
+      "cpp_identifier": "MonoScriptHost_GetMethodFullName",
+      "kind": "function",
+      "signature": "uint32_t MonoScriptHost_GetMethodFullName(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Resolves a method handle via s3al_fn_44388, retrieves its signature string with mono_method_full_name(method, 1), copies it out via s3al_fn_7581, and frees the buffer with GeneralAllocator_Free.",
+      "rvas": {
+        "retail_167": "0x00971E80",
+        "steam_167": "0x00971CC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40585,
       "name": "Scripting_String_ConstructFromCStr",
       "cpp_identifier": "Scripting_String_ConstructFromCStr",
@@ -176063,6 +179451,34 @@
       "rvas": {
         "retail_167": "0x009744E0",
         "steam_167": "0x00974200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40593,
+      "name": "MonoScriptHost_SaveObject",
+      "cpp_identifier": "MonoScriptHost_SaveObject",
+      "kind": "function",
+      "signature": "uint32_t MonoScriptHost_SaveObject(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_MonoScriptHost slot 64 matches sibling SaveObject, invoking managed method at this+0x1630 via mono_runtime_invoke with a byte arg and unboxing the result.",
+      "rvas": {
+        "retail_167": "0x009747C0",
+        "steam_167": "0x009744E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40594,
+      "name": "MonoScriptHost_SaveObjectStack",
+      "cpp_identifier": "MonoScriptHost_SaveObjectStack",
+      "kind": "function",
+      "signature": "uint32_t MonoScriptHost_SaveObjectStack(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_MonoScriptHost slot 65 matches sibling SaveObjectStack, invoking managed method at this+0x1634 via mono_runtime_invoke with a byte arg and unboxing the result.",
+      "rvas": {
+        "retail_167": "0x00974820",
+        "steam_167": "0x00974540",
         "ea_169": null,
         "origin_169": null
       }
@@ -176306,6 +179722,20 @@
       }
     },
     {
+      "id": 40692,
+      "name": "MonoScriptHost_SetStaticField",
+      "cpp_identifier": "MonoScriptHost_SetStaticField",
+      "kind": "function",
+      "signature": "void MonoScriptHost_SetStaticField(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Finds a Mono class via ScriptHost_FindClass, retrieves its vtable and field via mono_class_vtable and mono_class_get_field_from_name, and writes a 32-bit value to the static field offset.",
+      "rvas": {
+        "retail_167": "0x0097C190",
+        "steam_167": "0x0097BD00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40694,
       "name": "MonoScriptHost_VariantToMonoObject",
       "cpp_identifier": "MonoScriptHost_VariantToMonoObject",
@@ -176390,6 +179820,20 @@
       }
     },
     {
+      "id": 40708,
+      "name": "MonoScriptHost_ScalarDeletingDtor_Adj4",
+      "cpp_identifier": "MonoScriptHost_ScalarDeletingDtor_Adj4",
+      "kind": "function",
+      "signature": "int MonoScriptHost_ScalarDeletingDtor_Adj4(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Secondary-vtable (+4) scalar deleting destructor thunk that calls MonoScriptHost_Destruct and frees this-4 via Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0097D470",
+        "steam_167": "0x0097CFE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40709,
       "name": "MonoScriptHost_DeletingDtor",
       "cpp_identifier": "MonoScriptHost_DeletingDtor",
@@ -176418,6 +179862,20 @@
       }
     },
     {
+      "id": 40713,
+      "name": "MonoScriptHost_ScalarDeletingDtor",
+      "cpp_identifier": "MonoScriptHost_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void MonoScriptHost_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Primary scalar deleting destructor for MonoScriptHost that calls MonoScriptHost_Destruct and frees the instance via Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0097E9D0",
+        "steam_167": "0x0097E540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40714,
       "name": "RegisterAllNativeMethodTables",
       "cpp_identifier": "RegisterAllNativeMethodTables",
@@ -176427,6 +179885,20 @@
       "rvas": {
         "retail_167": "0x0097E9F0",
         "steam_167": "0x0097E560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40715,
+      "name": "MonoScriptHost_HandleMessage",
+      "cpp_identifier": "MonoScriptHost_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t MonoScriptHost_HandleMessage(uint32_t param_1,int *param_2)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Dispatches 32-bit message IDs (such as 0x39e4b20 invoking MonoScriptHost_LoadScriptImages and 0x30290f0 invoking param_2 vtable +0x10) following the IHandler::HandleMessage contract.",
+      "rvas": {
+        "retail_167": "0x0097EEA0",
+        "steam_167": "0x0097EA10",
         "ea_169": null,
         "origin_169": null
       }
@@ -202346,6 +205818,20 @@
       }
     },
     {
+      "id": 47534,
+      "name": "Snd_CEALayer3DecF_ScalarDeletingDtor",
+      "cpp_identifier": "Snd_CEALayer3DecF_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Snd_CEALayer3DecF_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 10/23 of vt_Snd_CEALayer3DecF; calls destructor s3al_fn_47527() and frees memory via Memory_FreeIfNonNull() when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00B2B250",
+        "steam_167": "0x00B2A900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47540,
       "name": "Snd_CEALayer3DecF_Init",
       "cpp_identifier": "Snd_CEALayer3DecF_Init",
@@ -202355,6 +205841,20 @@
       "rvas": {
         "retail_167": "0x00B2BAA0",
         "steam_167": "0x00B2B150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47541,
+      "name": "Snd_CEALayer3DecF_Decode",
+      "cpp_identifier": "Snd_CEALayer3DecF_Decode",
+      "kind": "function",
+      "signature": "void Snd_CEALayer3DecF_Decode(int *param_1)",
+      "comment": "Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Snd_CEALayer3DecF slot 4 decodes audio samples using 32767.0 float-to-PCM16 scaling and updates the output sample count at *param_1+0xc and total at +0x90.",
+      "rvas": {
+        "retail_167": "0x00B2BBF0",
+        "steam_167": "0x00B2B2A0",
         "ea_169": null,
         "origin_169": null
       }
