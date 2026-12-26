@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 5u;
+inline constexpr uint32_t kDatabaseRevision = 6u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -15953,6 +15953,21 @@ inline constexpr uint32_t MessageDispatch_GetCurrent = 4446u;
 // RVAs: retail_167=0x0004CC20, steam_167=0x0004CBD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InsertQueuedMessageByPriority = 4456u;
 
+// [function] EAMessageServer_Dtor | void __thiscall EAMessageServer_Dtor(void *this)
+// [verified: disassembly] Destructor for EAMessageServer_vtable
+// RVAs: retail_167=0x0004D550, steam_167=0x0004D500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAMessageServer_Dtor = 4459u;
+
+// [function] EAMessageServer_DeletingDtor | void * __thiscall EAMessageServer_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in EAMessageServer_vtable
+// RVAs: retail_167=0x0004D5D0, steam_167=0x0004D580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAMessageServer_DeletingDtor = 4460u;
+
+// [function] EATextGlyphCache_Dtor | void __thiscall EATextGlyphCache_Dtor(void *this)
+// [verified: disassembly] Destructor for EATextGlyphCache_vtable
+// RVAs: retail_167=0x000527D0, steam_167=0x00052740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextGlyphCache_Dtor = 4564u;
+
 // [function] TextStyle_Initialize | undefined2 * __fastcall TextStyle_Initialize(undefined2 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0005EFE0, steam_167=0x0005EE80, ea_169=unmapped, origin_169=unmapped
@@ -16163,6 +16178,16 @@ inline constexpr uint32_t ResourceManager_FindFactoryForType = 6045u;
 // RVAs: retail_167=0x000B2BA0, steam_167=0x000B29D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceManager_RegisterOrRemoveFactory = 6075u;
 
+// [function] ResourceMan_Dtor | void __thiscall ResourceMan_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_ResourceMan
+// RVAs: retail_167=0x000B3280, steam_167=0x000B30B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_Dtor = 6079u;
+
+// [function] ResourceMan_DeletingDtor | void * __thiscall ResourceMan_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_ResourceMan
+// RVAs: retail_167=0x000B3770, steam_167=0x000B35A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_DeletingDtor = 6082u;
+
 // [function] XmlParser_SetUserData | void __cdecl XmlParser_SetUserData(void * parser, void * userData)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000B9860, steam_167=0x000B9450, ea_169=unmapped, origin_169=unmapped
@@ -16367,6 +16392,11 @@ inline constexpr uint32_t HashGrowth_SelectPrimeCapacity = 6977u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000E1780, steam_167=0x000E1270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThreadIdentity_GetCurrentCachedHandle = 6987u;
+
+// [function] j_GetTickCount | void j_GetTickCount(void)
+// [verified: disassembly] Direct IAT import thunk to kernel32.dll!GetTickCount
+// RVAs: retail_167=0x000E1840, steam_167=0x000E1330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetTickCount = 6988u;
 
 // [function] DualModeLock_AcquireUntilTick
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16588,6 +16618,26 @@ inline constexpr uint32_t FreeWithAllocatorHeader = 7766u;
 // RVAs: retail_167=0x001050B0, steam_167=0x00104E70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AllocateWithAllocatorHeader = 7767u;
 
+// [function] AnimationCurve_DeletingDtor | void * __thiscall AnimationCurve_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in AnimationCurve vtable (0x00BBB19C slot 2)
+// RVAs: retail_167=0x001054E0, steam_167=0x001052B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationCurve_DeletingDtor = 7789u;
+
+// [function] AnimationPath2D_DeletingDtor | void * __thiscall AnimationPath2D_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in AnimationPath2D vtable (0x00BBB1CC slot 2)
+// RVAs: retail_167=0x00105520, steam_167=0x001052F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationPath2D_DeletingDtor = 7790u;
+
+// [function] AnimationCurve_Create | uint32_t * AnimationCurve_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWin::AnimationCurve'
+// RVAs: retail_167=0x001055B0, steam_167=0x00105380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationCurve_Create = 7792u;
+
+// [function] AnimationPath2D_Create | uint32_t * AnimationPath2D_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWin::AnimationPath2D'
+// RVAs: retail_167=0x00105600, steam_167=0x001053D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationPath2D_Create = 7793u;
+
 // [function] UiRect_ContainsPointHalfOpen | undefined4 __thiscall UiRect_ContainsPointHalfOpen(void * this, float param_1, float param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00105DA0, steam_167=0x00105B90, ea_169=unmapped, origin_169=unmapped
@@ -16597,6 +16647,26 @@ inline constexpr uint32_t UiRect_ContainsPointHalfOpen = 7812u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00106F40, steam_167=0x00106C90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiTextService_DrawStyledString = 7835u;
+
+// [function] Renderable2D_Dtor | void __thiscall Renderable2D_Dtor(void *this)
+// [verified: disassembly] Destructor for Renderable2D_vtable
+// RVAs: retail_167=0x00109C70, steam_167=0x00109890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderable2D_Dtor = 7857u;
+
+// [function] UTFWinRC_Dtor | void __thiscall UTFWinRC_Dtor(void *this)
+// [verified: disassembly] Destructor for UTFWinRC_vtable
+// RVAs: retail_167=0x00109DA0, steam_167=0x001099C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFWinRC_Dtor = 7858u;
+
+// [function] Renderable2D_DeletingDtor | void * __thiscall Renderable2D_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in Renderable2D_vtable
+// RVAs: retail_167=0x0010A020, steam_167=0x00109C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderable2D_DeletingDtor = 7861u;
+
+// [function] UTFWinRC_DeletingDtor | void * __thiscall UTFWinRC_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in UTFWinRC_vtable
+// RVAs: retail_167=0x0010A080, steam_167=0x00109CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFWinRC_DeletingDtor = 7863u;
 
 // [function] UiFocusService_GetWindow | void * __thiscall UiFocusService_GetWindow(void * this, uint inputContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16753,6 +16823,11 @@ inline constexpr uint32_t UiWindow_RemoveProcedure = 8070u;
 // RVAs: retail_167=0x00115B60, steam_167=0x00115750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiWindow_Shutdown = 8074u;
 
+// [function] Window_Dtor | void __thiscall Window_Dtor(void *this)
+// [verified: disassembly] Destructor for Window_vtable
+// RVAs: retail_167=0x00115F40, steam_167=0x00115B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Window_Dtor = 8080u;
+
 // [function] UiEffectKind6_QueryInterface | void * UiEffectKind6_QueryInterface(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001162D0, steam_167=0x00115EC0, ea_169=unmapped, origin_169=unmapped
@@ -16767,6 +16842,11 @@ inline constexpr uint32_t UiEffectKind6_InitializeInterfaces = 8100u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001164D0, steam_167=0x001160B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiEffectKind6_ResetVtablesAndConditionallyDestroy = 8103u;
+
+// [function] BiStateControllerEffect_Create | uint32_t * BiStateControllerEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::BiStateControllerEffect'
+// RVAs: retail_167=0x00116510, steam_167=0x001160F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BiStateControllerEffect_Create = 8104u;
 
 // [function] ModelComponent_GetMaterialHash | uint __thiscall ModelComponent_GetMaterialHash(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16838,10 +16918,40 @@ inline constexpr uint32_t UiButton_ActivateAndDispatchClick = 8192u;
 // RVAs: retail_167=0x0011A5D0, steam_167=0x0011A180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiImagePointerArray_WriteProperty = 8201u;
 
+// [function] WinButton_Construct | void * __thiscall WinButton_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinButton_Create ('UI/UTFWin/EA::UTFWinControls::WinButton')
+// RVAs: retail_167=0x0011A780, steam_167=0x0011A310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinButton_Construct = 8209u;
+
 // [function] UiButton_UpdateContentBoundsAndRadioGroup | undefined __fastcall UiButton_UpdateContentBoundsAndRadioGroup(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0011A8C0, steam_167=0x0011A450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiButton_UpdateContentBoundsAndRadioGroup = 8210u;
+
+// [function] WinButton_Create | int WinButton_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinButton'
+// RVAs: retail_167=0x0011AC00, steam_167=0x0011A7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinButton_Create = 8212u;
+
+// [function] ButtonDrawableStandard_Create | uint32_t * ButtonDrawableStandard_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ButtonDrawableStandard'
+// RVAs: retail_167=0x0011ADA0, steam_167=0x0011A920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ButtonDrawableStandard_Create = 8214u;
+
+// [function] ButtonDrawableRadio_Create | uint32_t * ButtonDrawableRadio_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ButtonDrawableRadio'
+// RVAs: retail_167=0x0011ADF0, steam_167=0x0011A970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ButtonDrawableRadio_Create = 8215u;
+
+// [function] CascadeEffect_Construct | void * __thiscall CascadeEffect_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by CascadeEffect_Create ('UI/UTFWin/EA::UTFWinControls::CascadeEffect')
+// RVAs: retail_167=0x0011B140, steam_167=0x0011ACC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CascadeEffect_Construct = 8227u;
+
+// [function] CascadeEffect_Create | uint32_t CascadeEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::CascadeEffect'
+// RVAs: retail_167=0x0011B210, steam_167=0x0011AD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CascadeEffect_Create = 8231u;
 
 // [function] WinComboBox_HandleMouseDown | bool __thiscall WinComboBox_HandleMouseDown(void * this, float localX, float localY, uint opaqueUnused3, uint opaqueUnused4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16868,6 +16978,11 @@ inline constexpr uint32_t WinComboBox_EndModalList = 8296u;
 // RVAs: retail_167=0x0011CEB0, steam_167=0x0011CA30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinComboBox_FindValueIndex = 8307u;
 
+// [function] ComboBoxDrawable_Create | uint32_t * ComboBoxDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ComboBoxDrawable'
+// RVAs: retail_167=0x0011D020, steam_167=0x0011CBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ComboBoxDrawable_Create = 8312u;
+
 // [function] WinComboBox_InitializeControl | undefined4 * __fastcall WinComboBox_InitializeControl(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0011D080, steam_167=0x0011CC00, ea_169=unmapped, origin_169=unmapped
@@ -16878,10 +16993,25 @@ inline constexpr uint32_t WinComboBox_InitializeControl = 8313u;
 // RVAs: retail_167=0x0011D300, steam_167=0x0011CE80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinComboBox_CreateModalList = 8320u;
 
+// [function] WinComboBox_Create | int WinComboBox_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinComboBox'
+// RVAs: retail_167=0x0011DB20, steam_167=0x0011D6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinComboBox_Create = 8323u;
+
 // [function] WinComboBox_AppendValue | undefined WinComboBox_AppendValue(void * this, short * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0011DDC0, steam_167=0x0011D8F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinComboBox_AppendValue = 8329u;
+
+// [function] ConsoleWindow_Construct | void * __thiscall ConsoleWindow_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by ConsoleWindow_Create ('UI/UTFWin/EA::UTFWinControls::ConsoleWindow')
+// RVAs: retail_167=0x0011F2B0, steam_167=0x0011EE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConsoleWindow_Construct = 8352u;
+
+// [function] ConsoleWindow_Create | int ConsoleWindow_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ConsoleWindow'
+// RVAs: retail_167=0x0011F570, steam_167=0x0011F0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConsoleWindow_Create = 8355u;
 
 // [function] WinDialog_QueryInterface | void * __thiscall WinDialog_QueryInterface(void * this, uint interfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16908,10 +17038,40 @@ inline constexpr uint32_t WinDialog_OnMouseMove = 8400u;
 // RVAs: retail_167=0x001207D0, steam_167=0x00120320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinDialog_PickComponent = 8402u;
 
+// [function] WinDialog_Construct | void * __thiscall WinDialog_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinDialog_Create ('UI/UTFWin/EA::UTFWinControls::WinDialog')
+// RVAs: retail_167=0x00122100, steam_167=0x00121C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinDialog_Construct = 8425u;
+
+// [function] DialogDrawable_Construct | void * __thiscall DialogDrawable_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by DialogDrawable_Create ('UI/UTFWin/EA::UTFWinControls::DialogDrawable')
+// RVAs: retail_167=0x001225D0, steam_167=0x00122130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DialogDrawable_Construct = 8428u;
+
+// [function] WinDialog_Create | int WinDialog_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinDialog'
+// RVAs: retail_167=0x00122650, steam_167=0x001221B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinDialog_Create = 8430u;
+
+// [function] DialogDrawable_Create | uint32_t DialogDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::DialogDrawable'
+// RVAs: retail_167=0x00122690, steam_167=0x001221F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DialogDrawable_Create = 8431u;
+
+// [function] ExplicitNavigator_Create | uint32_t * ExplicitNavigator_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ExplicitNavigator'
+// RVAs: retail_167=0x00122980, steam_167=0x00122450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExplicitNavigator_Create = 8440u;
+
 // [function] UiFade_ApplyShadeAlpha | undefined UiFade_ApplyShadeAlpha(void * this, int * param_1, float param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00122A40, steam_167=0x00122510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiFade_ApplyShadeAlpha = 8443u;
+
+// [function] FadeEffect_Create | uint32_t * FadeEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::FadeEffect'
+// RVAs: retail_167=0x00122B20, steam_167=0x001225F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FadeEffect_Create = 8449u;
 
 // [function] FrameDrawable_SelectStateRow
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16932,6 +17092,16 @@ inline constexpr uint32_t FrameDrawable_Draw = 8461u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00123830, steam_167=0x00123340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InitializeFrameDrawable = 8463u;
+
+// [function] FrameDrawable_Create | uint32_t FrameDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::FrameDrawable'
+// RVAs: retail_167=0x00123900, steam_167=0x00123410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FrameDrawable_Create = 8467u;
+
+// [function] GlideEffect_Create | uint32_t * GlideEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::GlideEffect'
+// RVAs: retail_167=0x00123B90, steam_167=0x00123650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GlideEffect_Create = 8481u;
 
 // [function] FlagWord_TestAnyMask | bool __thiscall FlagWord_TestAnyMask(void * this, uint param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16988,6 +17158,11 @@ inline constexpr uint32_t UiGrid_ClearCell = 8692u;
 // RVAs: retail_167=0x0012B6D0, steam_167=0x0012B2D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiGrid_InitializeFields = 8702u;
 
+// [function] WinGrid_Create | int WinGrid_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinGrid'
+// RVAs: retail_167=0x0012E750, steam_167=0x0012E350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinGrid_Create = 8728u;
+
 // [function] UiGrid_SetCellWindow | bool __thiscall UiGrid_SetCellWindow(void * this, int column, int row, void * windowInterface, uint opaqueOptionA, uint opaqueOptionB, uint opaqueDefaultWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00131790, steam_167=0x00131390, ea_169=unmapped, origin_169=unmapped
@@ -16997,6 +17172,26 @@ inline constexpr uint32_t UiGrid_SetCellWindow = 8749u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00132060, steam_167=0x00131C50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiImageDrawable_Draw = 8767u;
+
+// [function] ImageDrawable_Create | uint32_t * ImageDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ImageDrawable'
+// RVAs: retail_167=0x00132330, steam_167=0x00131F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDrawable_Create = 8769u;
+
+// [function] ImageCursorProvider_Construct | void * __thiscall ImageCursorProvider_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by ImageCursorProvider_Create ('UI/UTFWin/EA::UTFWinControls::ImageCursorProvider')
+// RVAs: retail_167=0x00132C40, steam_167=0x00132800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageCursorProvider_Construct = 8792u;
+
+// [function] ImageCursorProvider_Create | uint32_t ImageCursorProvider_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ImageCursorProvider'
+// RVAs: retail_167=0x00132D00, steam_167=0x001328C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageCursorProvider_Create = 8794u;
+
+// [function] InflateEffect_Create | uint32_t * InflateEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::InflateEffect'
+// RVAs: retail_167=0x00132F80, steam_167=0x00132B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InflateEffect_Create = 8813u;
 
 // [function] SimpleLayout_ApplyAnchoredEdges | void __thiscall SimpleLayout_ApplyAnchoredEdges(void * this, float * parentRect, float * ioEdges)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17017,6 +17212,41 @@ inline constexpr uint32_t ProportionalLayout_AddParentFractions = 8830u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001333D0, steam_167=0x00132FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProportionalLayout_RemoveParentFractions = 8831u;
+
+// [function] ProportionalLayout_Create | uint32_t * ProportionalLayout_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ProportionalLayout'
+// RVAs: retail_167=0x001334A0, steam_167=0x001330C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ProportionalLayout_Create = 8837u;
+
+// [function] SimpleLayout_Create | uint32_t * SimpleLayout_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::SimpleLayout'
+// RVAs: retail_167=0x00133560, steam_167=0x00133170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimpleLayout_Create = 8839u;
+
+// [function] ModulateEffect_Create | uint32_t * ModulateEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ModulateEffect'
+// RVAs: retail_167=0x00134D10, steam_167=0x001348C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModulateEffect_Create = 8907u;
+
+// [function] MultiDrawable_Construct | void * __thiscall MultiDrawable_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by MultiDrawable_Create ('UI/UTFWin/EA::UTFWinControls::MultiDrawable')
+// RVAs: retail_167=0x00135100, steam_167=0x00134CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MultiDrawable_Construct = 8924u;
+
+// [function] MultiDrawable_Create | uint32_t MultiDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::MultiDrawable'
+// RVAs: retail_167=0x001351B0, steam_167=0x00134D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MultiDrawable_Create = 8926u;
+
+// [function] PerspectiveEffect_Create | uint32_t * PerspectiveEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::PerspectiveEffect'
+// RVAs: retail_167=0x00135570, steam_167=0x00135140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PerspectiveEffect_Create = 8953u;
+
+// [function] RelativeNavigator_Create | uint32_t * RelativeNavigator_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::RelativeNavigator'
+// RVAs: retail_167=0x00135A00, steam_167=0x00135660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RelativeNavigator_Create = 8959u;
 
 // [function] WinScrollbar_SetTargetValue | undefined WinScrollbar_SetTargetValue(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17078,6 +17308,16 @@ inline constexpr uint32_t UiScrollbarDrawable_DrawComponent = 9029u;
 // RVAs: retail_167=0x00138EA0, steam_167=0x00138BD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinScrollbar_Construct = 9031u;
 
+// [function] WinScrollbar_Create | int WinScrollbar_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinScrollbar'
+// RVAs: retail_167=0x00138FE0, steam_167=0x00138D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinScrollbar_Create = 9033u;
+
+// [function] ScrollbarDrawable_Create | uint32_t * ScrollbarDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ScrollbarDrawable'
+// RVAs: retail_167=0x00139020, steam_167=0x00138D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScrollbarDrawable_Create = 9034u;
+
 // [function] WinSlider_OnMouseDown | undefined WinSlider_OnMouseDown(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001392F0, steam_167=0x00139000, ea_169=unmapped, origin_169=unmapped
@@ -17123,10 +17363,40 @@ inline constexpr uint32_t WinSlider_UpdateComponentGeometry = 9071u;
 // RVAs: retail_167=0x00139EF0, steam_167=0x00139C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinSlider_ValueAtPointer = 9072u;
 
+// [function] UIRenderer_DeletingDtor | void * __thiscall UIRenderer_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in UIRenderer_vtable
+// RVAs: retail_167=0x0011A720, steam_167=0x0013B170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIRenderer_DeletingDtor = 9076u;
+
 // [function] WinSlider_Construct | undefined4 * __fastcall WinSlider_Construct(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0013B4D0, steam_167=0x0013B240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinSlider_Construct = 9084u;
+
+// [function] WinSlider_Create | int WinSlider_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinSlider'
+// RVAs: retail_167=0x0013B560, steam_167=0x0013B2D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSlider_Create = 9086u;
+
+// [function] SliderDrawable_Create | uint32_t * SliderDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::SliderDrawable'
+// RVAs: retail_167=0x0013B5A0, steam_167=0x0013B310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SliderDrawable_Create = 9087u;
+
+// [function] WinSpinner_Construct | void * __thiscall WinSpinner_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinSpinner_Create ('UI/UTFWin/EA::UTFWinControls::WinSpinner')
+// RVAs: retail_167=0x0013CE70, steam_167=0x0013CBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_Construct = 9136u;
+
+// [function] WinSpinner_Create | int WinSpinner_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinSpinner'
+// RVAs: retail_167=0x0013CF60, steam_167=0x0013CCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_Create = 9138u;
+
+// [function] SpinnerDrawable_Create | uint32_t * SpinnerDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::SpinnerDrawable'
+// RVAs: retail_167=0x0013CFA0, steam_167=0x0013CD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpinnerDrawable_Create = 9139u;
 
 // [function] StaticRotate_QueryInterface | undefined StaticRotate_QueryInterface(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17233,6 +17503,16 @@ inline constexpr uint32_t UiStdDrawable_DeleteByFlags = 9199u;
 // RVAs: retail_167=0x0013E720, steam_167=0x0013E480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiStdDrawable_CreateFromDescriptor = 9200u;
 
+// [function] WinText_Construct | void * __thiscall WinText_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinText_Create ('UI/UTFWin/EA::UTFWinControls::WinText')
+// RVAs: retail_167=0x0013EE20, steam_167=0x0013EB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinText_Construct = 9225u;
+
+// [function] WinText_Create | int WinText_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinText'
+// RVAs: retail_167=0x0013EF60, steam_167=0x0013ECD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinText_Create = 9228u;
+
 // [function] UiTextEdit_GetClassId | uint __thiscall UiTextEdit_GetClassId(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0013F310, steam_167=0x0013F080, ea_169=unmapped, origin_169=unmapped
@@ -17287,6 +17567,36 @@ inline constexpr uint32_t UiTextEdit_ReplaceRange = 9339u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00897780, steam_167=0x001451F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectProduct_GetSlotPlacementFlags = 9379u;
+
+// [function] TreeNode_Create | uint32_t * TreeNode_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::TreeNode'
+// RVAs: retail_167=0x001478F0, steam_167=0x001475C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TreeNode_Create = 9441u;
+
+// [function] TreeExpanderDrawable_Create | uint32_t * TreeExpanderDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::TreeExpanderDrawable'
+// RVAs: retail_167=0x00147970, steam_167=0x00147640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TreeExpanderDrawable_Create = 9442u;
+
+// [function] WinTreeView_Construct | void * __thiscall WinTreeView_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinTreeView_Create ('UI/UTFWin/EA::UTFWinControls::WinTreeView')
+// RVAs: retail_167=0x00147A50, steam_167=0x00147720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_Construct = 9444u;
+
+// [function] WinTreeView_Create | int WinTreeView_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinTreeView'
+// RVAs: retail_167=0x00147F50, steam_167=0x00147C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_Create = 9452u;
+
+// [function] WatchWindow_Construct | void * __thiscall WatchWindow_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WatchWindow_Create ('UI/UTFWin/EA::UTFWinControls::WatchWindow')
+// RVAs: retail_167=0x00148660, steam_167=0x00148350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WatchWindow_Construct = 9472u;
+
+// [function] WatchWindow_Create | int WatchWindow_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WatchWindow'
+// RVAs: retail_167=0x00148D50, steam_167=0x00148A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WatchWindow_Create = 9479u;
 
 // [function] ReturnFalse_Pop36 | bool ReturnFalse_Pop36(undefined4 unusedWord0, undefined4 unusedWord1, undefined4 unusedWord2, undefined4 unusedWord3, undefined4 unusedWord4, undefined4 unusedWord5, undefined4 unusedWord6, undefined4 unusedWord7, undefined4 unusedWord8)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17858,6 +18168,11 @@ inline constexpr uint32_t DirectTargetOf_AutomationUtils_Automation_SetFailureEx
 // RVAs: retail_167=0x001892B0, steam_167=0x00188E50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_GameUtils_GameUtils_IsValidInstallation = 10779u;
 
+// [function] ServicesCanvas_DeletingDtor | void * __thiscall ServicesCanvas_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_ServicesCanvas
+// RVAs: retail_167=0x001894C0, steam_167=0x00189040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ServicesCanvas_DeletingDtor = 10783u;
+
 // [function] ConsoleCommandManager_DispatchResolved | undefined4 __thiscall ConsoleCommandManager_DispatchResolved(uint param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0018A2A0, steam_167=0x00189DE0, ea_169=unmapped, origin_169=unmapped
@@ -17978,6 +18293,11 @@ inline constexpr uint32_t Job_AddReference = 11101u;
 // RVAs: retail_167=0x00199EB0, steam_167=0x001994F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t JobManager_ConstructInterface = 11104u;
 
+// [function] JobManager_DeletingDtor | void * __thiscall JobManager_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_JobManager
+// RVAs: retail_167=0x00199F60, steam_167=0x001995A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t JobManager_DeletingDtor = 11105u;
+
 // [function] JobManager_AcquireJob | bool JobManager_AcquireJob(void * this, void * * outJob)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00199FE0, steam_167=0x00199620, ea_169=unmapped, origin_169=unmapped
@@ -17992,6 +18312,11 @@ inline constexpr uint32_t JobManager_RetireDependentJobs = 11108u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0019A330, steam_167=0x00199970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t JobService_ConstructWithEmbeddedManager = 11109u;
+
+// [function] JobManagerService_DeletingDtor | void * __thiscall JobManagerService_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_JobManagerService
+// RVAs: retail_167=0x0019A380, steam_167=0x001999C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t JobManagerService_DeletingDtor = 11110u;
 
 // [function] Job_WaitUntilTerminal | void Job_WaitUntilTerminal(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18358,10 +18683,20 @@ inline constexpr uint32_t SimService_ReadOutfitCaches = 12670u;
 // RVAs: retail_167=0x001EFF00, steam_167=0x001EFB50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_WriteOutfitCacheChunks = 12674u;
 
+// [function] SimService_Dtor | void __thiscall SimService_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_SimService
+// RVAs: retail_167=0x001F0F50, steam_167=0x001F0BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimService_Dtor = 12685u;
+
 // [function] SimService_Update
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001F1220, steam_167=0x001F0E50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_Update = 12692u;
+
+// [function] SimService_DeletingDtor | void * __thiscall SimService_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_SimService
+// RVAs: retail_167=0x001F19F0, steam_167=0x001F1620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimService_DeletingDtor = 12694u;
 
 // [function] FourWordRecords_CopyBackward | undefined __cdecl FourWordRecords_CopyBackward(int sourceBeginAddress, int sourceEndAddress, undefined4 * destinationEnd)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18518,6 +18853,11 @@ inline constexpr uint32_t SavedModelSharedSteps_Read = 13143u;
 // RVAs: retail_167=0x00207E10, steam_167=0x00207870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureCompositor_CreateFromResourceStream = 13148u;
 
+// [function] TextureCompositorQueue_DeletingDtor | void * __thiscall TextureCompositorQueue_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_TextureCompositorQueue
+// RVAs: retail_167=0x002081D0, steam_167=0x00207C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextureCompositorQueue_DeletingDtor = 13158u;
+
 // [function] TextureCompositorQueue_Remove
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00209EA0, steam_167=0x00209850, ea_169=unmapped, origin_169=unmapped
@@ -18653,6 +18993,11 @@ inline constexpr uint32_t Graphics_RegisterResetOwner = 13346u;
 // RVAs: retail_167=0x00216D70, steam_167=0x002165A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DdsTexture_WriteLegacyMipChain = 13459u;
 
+// [function] ServicesCanvas_Dtor | void __thiscall ServicesCanvas_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_ServicesCanvas
+// RVAs: retail_167=0x002178D0, steam_167=0x002170C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ServicesCanvas_Dtor = 13477u;
+
 // [function] SurfaceTagMap_FindIterator | void * SurfaceTagMap_FindIterator(void * this, void * outputIterator, uint * tagPointer)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00217A10, steam_167=0x00217200, ea_169=unmapped, origin_169=unmapped
@@ -18737,6 +19082,21 @@ inline constexpr uint32_t PortalLocalPosition_Distance = 13741u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00225050, steam_167=0x00224850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Portal_BypassesEndPositionCheck = 13742u;
+
+// [function] ves_icall_System_Diagnostics_Process_ExitTime_internal | uint64_t ves_icall_System_Diagnostics_Process_ExitTime_internal(void)
+// [verified: script binding table] Mono corlib internal call: System.Diagnostics.Process::ExitTime_internal(intptr), System.Diagnostics.Process::StartTime_internal(intptr)
+// RVAs: retail_167=0x002257B0, steam_167=0x00224F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Diagnostics_Process_ExitTime_internal = 13773u;
+
+// [function] AStarHeuristicZero_DeletingDtor | void * __thiscall AStarHeuristicZero_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_AStarHeuristicZero
+// RVAs: retail_167=0x00808950, steam_167=0x00224F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AStarHeuristicZero_DeletingDtor = 13774u;
+
+// [function] RoutingSearchPath_DeletingDtor | void * __thiscall RoutingSearchPath_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_RoutingSearchPath
+// RVAs: retail_167=0x00226B70, steam_167=0x002263B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingSearchPath_DeletingDtor = 13833u;
 
 // [function] LotRouteGraph_IsNodeExcluded | bool LotRouteGraph_IsNodeExcluded(void * this, uint * nodeKey)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18923,6 +19283,11 @@ inline constexpr uint32_t Portal_Initialize = 14142u;
 // RVAs: retail_167=0x0024F9B0, steam_167=0x0024F150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PortalPermissionCache_FindObjectRoomKey = 14144u;
 
+// [function] Portal_DeletingDtor | void * __thiscall Portal_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_Portal
+// RVAs: retail_167=0x0024FA00, steam_167=0x0024F1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Portal_DeletingDtor = 14145u;
+
 // [function] LotRouteGoals_AppendWeightedLotEdgeDestinations | uint __thiscall LotRouteGoals_AppendWeightedLotEdgeDestinations(int param_1, void * param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00256510, steam_167=0x00255EE0, ea_169=unmapped, origin_169=unmapped
@@ -19082,6 +19447,11 @@ inline constexpr uint32_t Drawable_RebindEffectiveMaterial = 14794u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00291510, steam_167=0x00291030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Drawable_SelectMaterialSetByHash = 14795u;
+
+// [function] EATextGlyphCache_DeletingDtor | void * __thiscall EATextGlyphCache_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in EATextGlyphCache_vtable
+// RVAs: retail_167=0x00291BA0, steam_167=0x002916C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextGlyphCache_DeletingDtor = 14807u;
 
 // [function] GhostFixup_InitializeStyleAndFlags | void __thiscall GhostFixup_InitializeStyleAndFlags(uint ghostType, uint ageGenderSpeciesFlags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19923,6 +20293,16 @@ inline constexpr uint32_t Renderer_RequestObjectOpacityTransition = 17026u;
 // RVAs: retail_167=0x00302A80, steam_167=0x00302A90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Renderer_DecodeOpacityTransition = 17032u;
 
+// [function] SceneObjMgrListener_Dtor | void __thiscall SceneObjMgrListener_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_SceneObjMgrListener
+// RVAs: retail_167=0x00302B30, steam_167=0x00302B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObjMgrListener_Dtor = 17033u;
+
+// [function] SceneObjMgrListener_DeletingDtor | void * __thiscall SceneObjMgrListener_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_SceneObjMgrListener
+// RVAs: retail_167=0x00303C80, steam_167=0x00303C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObjMgrListener_DeletingDtor = 17037u;
+
 // [function] RenderObject_HandleNotification | undefined4 __thiscall RenderObject_HandleNotification(void * this, uint param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00303CA0, steam_167=0x00303CB0, ea_169=unmapped, origin_169=unmapped
@@ -20178,10 +20558,20 @@ inline constexpr uint32_t ResourceRequests_ExchangeGlobal = 17574u;
 // RVAs: retail_167=0x00327D00, steam_167=0x00327D20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceRequests_PumpIOPendingQueue = 17593u;
 
+// [function] AsyncLoader_Dtor | void __thiscall AsyncLoader_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_AsyncLoader
+// RVAs: retail_167=0x003281F0, steam_167=0x00328280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AsyncLoader_Dtor = 17604u;
+
 // [function] ResourceRequests_Construct | void * ResourceRequests_Construct(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00328600, steam_167=0x00328690, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceRequests_Construct = 17613u;
+
+// [function] AsyncLoader_DeletingDtor | void * __thiscall AsyncLoader_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_AsyncLoader
+// RVAs: retail_167=0x003286B0, steam_167=0x00328740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AsyncLoader_DeletingDtor = 17614u;
 
 // [function] ResourceRequests_ClearSlot | void ResourceRequests_ClearSlot(void * this, uint * slot, void * releaseCallback)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20628,6 +21018,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_Random = 18281u;
 // RVAs: retail_167=0x0034A9A0, steam_167=0x0034A7B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Random = 18282u;
 
+// [function] RadialRangeDestination_DeletingDtor | void * __thiscall RadialRangeDestination_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_RadialRangeDestination
+// RVAs: retail_167=0x0034AA20, steam_167=0x0034A830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RadialRangeDestination_DeletingDtor = 18286u;
+
 // [function] Lot_ContainsLocalPoint | bool __thiscall Lot_ContainsLocalPoint(LotPaintPoint * point)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0034AA80, steam_167=0x0034A890, ea_169=unmapped, origin_169=unmapped
@@ -20672,6 +21067,11 @@ inline constexpr uint32_t RouteScore_NormalizedNearDistance = 18336u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0034CA10, steam_167=0x0034C800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteScore_NormalizedFarDistance = 18337u;
+
+// [function] IC_Route_GetOption | bool __cdecl IC_Route_GetOption(uint32_t routeHandle, uint32_t optionType, bool is3D)
+// [verified: script binding table] ScriptCore.Route::Route_GetOption
+// RVAs: retail_167=0x0034D250, steam_167=0x0034D040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_GetOption = 18343u;
 
 // [function] SacsDriverType_QueryInterface | undefined1 * __thiscall SacsDriverType_QueryInterface(void * this, int requestedInterfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20758,6 +21158,16 @@ inline constexpr uint32_t RouteGoal_RefreshStartContainmentFlags = 18389u;
 // RVAs: retail_167=0x0034FF70, steam_167=0x0034FDB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteGoal_GetFirstTargetObjectId = 18390u;
 
+// [function] IC_Route_FindObstaclesForSimAlongRoute | uint32_t __cdecl IC_Route_FindObstaclesForSimAlongRoute(uint32_t routeHandle, uint64_t simObjId, void *outList)
+// [verified: script binding table] ScriptCore.Route::Route_FindObstaclesForSimAlongRoute
+// RVAs: retail_167=0x00350620, steam_167=0x00350430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_FindObstaclesForSimAlongRoute = 18396u;
+
+// [function] IC_Route_IsPointObstructedBySim | uint64_t __cdecl IC_Route_IsPointObstructedBySim(uint32_t routeHandle, float x, float y, float z)
+// [verified: script binding table] ScriptCore.Route::Route_IsPointObstructedBySim
+// RVAs: retail_167=0x00351650, steam_167=0x00351480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_IsPointObstructedBySim = 18407u;
+
 // [function] RouteGoal_Initialize | void * RouteGoal_Initialize(void * goal)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00352140, steam_167=0x00351F70, ea_169=unmapped, origin_169=unmapped
@@ -20777,6 +21187,16 @@ inline constexpr uint32_t RouteHost_ReadFollowerStartPose = 18413u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003534A0, steam_167=0x003532D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Route_TryCopyDestinationPoint = 18417u;
+
+// [function] IC_Route_SetAGS | void __cdecl IC_Route_SetAGS(uint32_t routeHandle, uint32_t agsFlags)
+// [verified: script binding table] ScriptCore.Route::Route_SetAGS
+// RVAs: retail_167=0x00355790, steam_167=0x00355600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_SetAGS = 18427u;
+
+// [function] IC_Route_ClearDestinationList | void __cdecl IC_Route_ClearDestinationList(uint32_t routeHandle)
+// [verified: script binding table] ScriptCore.Route::Route_ClearDestinationList
+// RVAs: retail_167=0x00356FA0, steam_167=0x00356E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_ClearDestinationList = 18444u;
 
 // [function] RouteGoal_Delete | void * RouteGoal_Delete(void * this, byte param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20812,6 +21232,26 @@ inline constexpr uint32_t SlotGoals_ResizeWithUnitWeight = 18489u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00364350, steam_167=0x003642C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteHost_PlanFromExplicitStart = 18502u;
+
+// [function] IC_Route_Plan | void * __cdecl IC_Route_Plan(void *outPlanResult, uint32_t routeHandle)
+// [verified: script binding table] ScriptCore.Route::Route_Plan
+// RVAs: retail_167=0x003651F0, steam_167=0x00365160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_Plan = 18507u;
+
+// [function] IC_Route_PlanFromPoint | void * __cdecl IC_Route_PlanFromPoint(void *outPlanResult, uint32_t routeHandle, float x, float y, float z)
+// [verified: script binding table] ScriptCore.Route::Route_PlanFromPoint
+// RVAs: retail_167=0x003652D0, steam_167=0x00365240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_PlanFromPoint = 18508u;
+
+// [function] IC_Route_Replan | void * __cdecl IC_Route_Replan(void *outPlanResult, uint32_t routeHandle)
+// [verified: script binding table] ScriptCore.Route::Route_Replan
+// RVAs: retail_167=0x00365520, steam_167=0x00365490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_Replan = 18509u;
+
+// [function] IC_Route_ReplanFromPosition | void * __cdecl IC_Route_ReplanFromPosition(void *outPlanResult, uint32_t routeHandle, float x, float y, float z)
+// [verified: script binding table] ScriptCore.Route::Route_ReplanFromPosition
+// RVAs: retail_167=0x003655E0, steam_167=0x00365550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Route_ReplanFromPosition = 18510u;
 
 // [function] GetNativeRegistrationTable_Route | undefined __stdcall GetNativeRegistrationTable_Route(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20892,6 +21332,16 @@ inline constexpr uint32_t ScriptHandle_ReleaseRegistration = 18602u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0036A950, steam_167=0x0036A8E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptHandleTypeMap_InsertUniqueBucket = 18604u;
+
+// [function] ScriptHostBase_Dtor | void __thiscall ScriptHostBase_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_ScriptHostBase
+// RVAs: retail_167=0x0036AC40, steam_167=0x0036ABD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptHostBase_Dtor = 18606u;
+
+// [function] ScriptHostBase_DeletingDtor | void * __thiscall ScriptHostBase_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_ScriptHostBase
+// RVAs: retail_167=0x0036AE00, steam_167=0x0036AD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptHostBase_DeletingDtor = 18607u;
 
 // [function] GetNativeRegistrationTable_ScriptProxy | undefined __stdcall GetNativeRegistrationTable_ScriptProxy(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21163,6 +21613,11 @@ inline constexpr uint32_t ResourceKeyQuad_Equals = 18852u;
 // RVAs: retail_167=0x00389710, steam_167=0x00389370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DetailedLotMonitor_HasPendingLot = 18867u;
 
+// [function] IC_World_ObjectSetHiddenFlags | void __cdecl IC_World_ObjectSetHiddenFlags(uint64_t objectId, uint32_t hiddenFlags)
+// [verified: script binding table] ScriptCore.World::World_ObjectSetHiddenFlags
+// RVAs: retail_167=0x0038D700, steam_167=0x0038D360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_World_ObjectSetHiddenFlags = 18873u;
+
 // [function] ObjectVideo_QueuePlayWithPairedSound | undefined4 __cdecl ObjectVideo_QueuePlayWithPairedSound(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined1 param_7, undefined2 param_8, undefined2 param_9)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0038ED20, steam_167=0x0038E960, ea_169=unmapped, origin_169=unmapped
@@ -21237,6 +21692,16 @@ inline constexpr uint32_t ShaderBytecode_HasGpuObject = 18994u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00399BE0, steam_167=0x00399810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderBytecode_CreatePixelObject = 18995u;
+
+// [function] VertexShader_DeletingDtor | void * __thiscall VertexShader_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in VertexShader_vtable
+// RVAs: retail_167=0x00399DE0, steam_167=0x00399A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VertexShader_DeletingDtor = 18998u;
+
+// [function] PixelShader_DeletingDtor | void * __thiscall PixelShader_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in PixelShader_vtable
+// RVAs: retail_167=0x00399EA0, steam_167=0x00399AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PixelShader_DeletingDtor = 19000u;
 
 // [function] ShaderParameterRegistry_SetTexturePayload | undefined __thiscall ShaderParameterRegistry_SetTexturePayload(void * this, uint param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21343,10 +21808,20 @@ inline constexpr uint32_t ShaderSet_ReadVariantParametersAndBytecode = 19127u;
 // RVAs: retail_167=0x003A0D50, steam_167=0x003A0810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderSystem_InitializePrecompiledLibrary = 19130u;
 
+// [function] ShaderSystem_DeletingDtor | void * __thiscall ShaderSystem_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in ShaderSystem_vtable
+// RVAs: retail_167=0x003A0E80, steam_167=0x003A0940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderSystem_DeletingDtor = 19133u;
+
 // [function] ShaderTechnique_ResizePasses | undefined4 ShaderTechnique_ResizePasses(void * this, undefined4 param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003A1050, steam_167=0x003A0B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderTechnique_ResizePasses = 19138u;
+
+// [function] ShaderSystem_Dtor | void __thiscall ShaderSystem_Dtor(void *this)
+// [verified: disassembly] Destructor for ShaderSystem_vtable
+// RVAs: retail_167=0x003A13A0, steam_167=0x003A0E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderSystem_Dtor = 19142u;
 
 // [function] ShaderWatcher_TrackFile | undefined ShaderWatcher_TrackFile(void * this, short * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22103,6 +22578,16 @@ inline constexpr uint32_t XmlStreamAdapter_AdvanceElement = 20129u;
 // RVAs: retail_167=0x003DBBD0, steam_167=0x003DB8F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlStreamAdapter_FindExactElement = 20133u;
 
+// [function] BillboardEffect_Construct | void * __thiscall BillboardEffect_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by BillboardEffect_Create ('UI/UTFWin/Sims3::UI::BillboardEffect')
+// RVAs: retail_167=0x003DC820, steam_167=0x003DC540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BillboardEffect_Construct = 20162u;
+
+// [function] BillboardEffect_Create | uint32_t BillboardEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::BillboardEffect'
+// RVAs: retail_167=0x003DC8E0, steam_167=0x003DC600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BillboardEffect_Create = 20164u;
+
 // [function] ColorPickerSwatches_ReadResource | undefined4 ColorPickerSwatches_ReadResource(int * param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003E28E0, steam_167=0x003E24C0, ea_169=unmapped, origin_169=unmapped
@@ -22153,6 +22638,76 @@ inline constexpr uint32_t Sims3CustomProxyControl_Construct = 20295u;
 // RVAs: retail_167=0x003E4010, steam_167=0x003E3BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3CustomProxyControl_Create = 20299u;
 
+// [function] ves_icall_System_IO_InotifyWatcher_AddWatch | uint32_t ves_icall_System_IO_InotifyWatcher_AddWatch(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.InotifyWatcher::AddWatch, System.IO.InotifyWatcher::GetInotifyInstance, System.IO.InotifyWatcher::RemoveWatch
+// RVAs: retail_167=0x00A788F0, steam_167=0x003E3EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_InotifyWatcher_AddWatch = 20305u;
+
+// [function] GlowModulateEffect_Create | uint32_t * GlowModulateEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::GlowModulateEffect'
+// RVAs: retail_167=0x003E4470, steam_167=0x003E4030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GlowModulateEffect_Create = 20315u;
+
+// [function] GrowEffect_Create | uint32_t * GrowEffect_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::GrowEffect'
+// RVAs: retail_167=0x003E47E0, steam_167=0x003E43D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GrowEffect_Create = 20335u;
+
+// [function] IconButton_Create | uint32_t * IconButton_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::IconButton'
+// RVAs: retail_167=0x003E50E0, steam_167=0x003E4CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IconButton_Create = 20353u;
+
+// [function] IconDrawable_Create | uint32_t * IconDrawable_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::IconDrawable'
+// RVAs: retail_167=0x003E5470, steam_167=0x003E5050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IconDrawable_Create = 20372u;
+
+// [function] FloatingLayout_Create | uint32_t * FloatingLayout_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::FloatingLayout'
+// RVAs: retail_167=0x003E9C00, steam_167=0x003E9970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloatingLayout_Create = 20518u;
+
+// [function] CenterInParentLayout_Create | uint32_t * CenterInParentLayout_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::CenterInParentLayout'
+// RVAs: retail_167=0x003E9C70, steam_167=0x003E99E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CenterInParentLayout_Create = 20519u;
+
+// [function] HudLayout_Create | uint32_t * HudLayout_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::HudLayout'
+// RVAs: retail_167=0x003E9D20, steam_167=0x003E9A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HudLayout_Create = 20520u;
+
+// [function] Stub_ReturnTrueAl | bool __cdecl Stub_ReturnTrueAl(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared no-op stub returning true (al = 1)
+// RVAs: retail_167=0x00113D50, steam_167=0x003EAEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stub_ReturnTrueAl = 20545u;
+
+// [function] SceneWindowRenderable_DeletingDtor | void * __thiscall SceneWindowRenderable_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in SceneWindowRenderable_vtable
+// RVAs: retail_167=0x003EB970, steam_167=0x003EB690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneWindowRenderable_DeletingDtor = 20569u;
+
+// [function] SceneMgrWindow_Construct | void * __thiscall SceneMgrWindow_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by SceneMgrWindow_Create ('UI/UTFWin/Sims3::UI::SceneMgrWindow')
+// RVAs: retail_167=0x003EC2A0, steam_167=0x003EBFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneMgrWindow_Construct = 20574u;
+
+// [function] SceneMgrWindow_Create | int SceneMgrWindow_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::SceneMgrWindow'
+// RVAs: retail_167=0x003EC3A0, steam_167=0x003EC0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneMgrWindow_Create = 20576u;
+
+// [function] SceneWindow_Create | uint32_t * SceneWindow_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::SceneWindow'
+// RVAs: retail_167=0x003EC3E0, steam_167=0x003EC0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneWindow_Create = 20577u;
+
+// [function] ScrollAreaWinProc_Create | uint32_t * ScrollAreaWinProc_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::ScrollAreaWinProc'
+// RVAs: retail_167=0x003ECD00, steam_167=0x003ECA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScrollAreaWinProc_Create = 20586u;
+
 // [function] UiTriggerHooks_BuildAndDispatchWindowRecord | undefined UiTriggerHooks_BuildAndDispatchWindowRecord(int param_1, int param_2, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F0150, steam_167=0x003EFE10, ea_169=unmapped, origin_169=unmapped
@@ -22192,6 +22747,26 @@ inline constexpr uint32_t DirectTargetOf_GameUtils_GameUtils_SwapLoadScreen = 20
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F1F60, steam_167=0x003F1B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiPresentation_HandleDisplayModeMessages = 20710u;
+
+// [function] Window_DeletingDtor | void * __thiscall Window_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in Window_vtable
+// RVAs: retail_167=0x001324E0, steam_167=0x003F23F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Window_DeletingDtor = 20723u;
+
+// [function] WindowCursorProvider_Construct | void * __thiscall WindowCursorProvider_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WindowCursorProvider_Create ('UI/UTFWin/Sims3::UI::WindowCursorProvider')
+// RVAs: retail_167=0x003F2DB0, steam_167=0x003F29C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WindowCursorProvider_Construct = 20734u;
+
+// [function] WindowCursorProvider_DeletingDtor | void * __thiscall WindowCursorProvider_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in WindowCursorProvider vtable (0x00C1FAF8 slot 2)
+// RVAs: retail_167=0x003F2E40, steam_167=0x003F2A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WindowCursorProvider_DeletingDtor = 20735u;
+
+// [function] WindowCursorProvider_Create | uint32_t WindowCursorProvider_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::WindowCursorProvider'
+// RVAs: retail_167=0x003F2E60, steam_167=0x003F2A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WindowCursorProvider_Create = 20736u;
 
 // [function] SacsContext_ReadParameterText | undefined __thiscall SacsContext_ReadParameterText(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22357,6 +22932,11 @@ inline constexpr uint32_t SacsClipNode_ResolveAgeVariantKey = 20873u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F88C0, steam_167=0x003F8FC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsNamespaces_AppendParameterAliases = 20874u;
+
+// [function] SacsCreatePropNode_ExecutePreload
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SACS/CreatePropNode::ExecutePreload'
+// RVAs: retail_167=0x003F8A40, steam_167=0x003F9140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsCreatePropNode_ExecutePreload = 20875u;
 
 // [function] SacsPlayAnimationNode_SubmitResolvedClip | undefined __thiscall SacsPlayAnimationNode_SubmitResolvedClip(void * this, void * param_1, int * param_2, undefined4 param_3, int * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -23058,6 +23638,11 @@ inline constexpr uint32_t PathLink_CanContinueToSuccessor = 21464u;
 // RVAs: retail_167=0x0041F7A0, steam_167=0x0041FC30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectField_AddressB0 = 21473u;
 
+// [function] RoutingSystem_Get | void * __cdecl RoutingSystem_Get(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns active RoutingSystem singleton pointer for RoutingSystem_QueryHeightForLevel
+// RVAs: retail_167=0x00428CF0, steam_167=0x004292D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingSystem_Get = 21579u;
+
 // [function] RoutingSystem_QueryHeightForLevel | float10 RoutingSystem_QueryHeightForLevel(void * param_1, float param_2, float param_3, int param_4, char param_5, char param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00428E90, steam_167=0x00429470, ea_169=unmapped, origin_169=unmapped
@@ -23348,6 +23933,11 @@ inline constexpr uint32_t SwarmRefVector_Resize = 25290u;
 // RVAs: retail_167=0x00522FD0, steam_167=0x00524800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SwarmCollection_Read = 25291u;
 
+// [function] ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_GetOffsetToStringData | uint32_t ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_GetOffsetToStringData(void)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.CompilerServices.RuntimeHelpers::GetOffsetToStringData, System.Runtime.CompilerServices.RuntimeHelpers::get_OffsetToStringData
+// RVAs: retail_167=0x00A7A650, steam_167=0x00527420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_GetOffsetToStringData = 25350u;
+
 // [function] TS3W_SwarmSurfaceStepToGame | void __fastcall TS3W_SwarmSurfaceStepToGame (undefined4 param_1,undefined4 param_2,byte *surfaceState,float *stepStartSimulation, float *stepEndSimulation,float particleRadius,float *stepStartGame,float *inflatedEndGame)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00525FA0, steam_167=0x00527610, ea_169=unmapped, origin_169=unmapped
@@ -23367,6 +23957,11 @@ inline constexpr uint32_t SwarmDescription_Read = 25465u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00532A30, steam_167=0x00533FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectRegistry_RegisterDefaultComponents = 25528u;
+
+// [function] ComponentsService_DeletingDtor | void * __thiscall ComponentsService_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_ComponentsService
+// RVAs: retail_167=0x00532CB0, steam_167=0x00534230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ComponentsService_DeletingDtor = 25530u;
 
 // [function] FootprintResource_GetPrimaryPolygonVector | int FootprintResource_GetPrimaryPolygonVector(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -23427,6 +24022,11 @@ inline constexpr uint32_t Object_ClearUpdateFlags = 25564u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005342D0, steam_167=0x005357E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Object_MarkUpdateFlags = 25565u;
+
+// [function] Object_Dtor | void __thiscall Object_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_Object (called by Object_DeletingDtor)
+// RVAs: retail_167=0x00534350, steam_167=0x00535860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_Dtor = 25569u;
 
 // [function] ObjectComponents_WriteSelectedState | byte __thiscall ObjectComponents_WriteSelectedState(void * this, void * writer, void * groupContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -23522,6 +24122,11 @@ inline constexpr uint32_t ObjectRegistry_AllocateUpdateFlag = 25626u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00537A20, steam_167=0x00539000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectResource_ReadPrototypeSignature = 25627u;
+
+// [function] ObjectService_DeletingDtor | void * __thiscall ObjectService_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_ObjectService
+// RVAs: retail_167=0x00537C00, steam_167=0x005391E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectService_DeletingDtor = 25628u;
 
 // [function] ObjectRegistry_WriteSavedObjectRecord | byte __thiscall ObjectRegistry_WriteSavedObjectRecord(void * this, void * object, void * writer, void * groupContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24798,6 +25403,16 @@ inline constexpr uint32_t GameplayCamera_QueryGroundHeight = 26845u;
 // RVAs: retail_167=0x00572450, steam_167=0x00573B40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MainCamera_Construct = 26852u;
 
+// [function] CameraControllerMain_Dtor | void __thiscall CameraControllerMain_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_CameraControllerMain
+// RVAs: retail_167=0x00572BF0, steam_167=0x005742E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraControllerMain_Dtor = 26858u;
+
+// [function] CameraControllerMain_DeletingDtor | void * __thiscall CameraControllerMain_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_CameraControllerMain
+// RVAs: retail_167=0x00574090, steam_167=0x00575780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraControllerMain_DeletingDtor = 26873u;
+
 // [function] MainCamera_HandleInputTrigger | void __thiscall MainCamera_HandleInputTrigger(void *this,int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005747F0, steam_167=0x00575EE0, ea_169=unmapped, origin_169=unmapped
@@ -25153,6 +25768,16 @@ inline constexpr uint32_t RecordField14_StoreDword = 28307u;
 // RVAs: retail_167=0x0033E750, steam_167=0x005E6220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Vector16_EraseRange = 28485u;
 
+// [function] BrowserWin_Construct | void * __thiscall BrowserWin_Construct(void *this)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by BrowserWin_Create ('UI/UTFWin/Sims3::Browser::BrowserWin')
+// RVAs: retail_167=0x005E9110, steam_167=0x005EA8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BrowserWin_Construct = 28563u;
+
+// [function] BrowserWin_Create | int BrowserWin_Create(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::Browser::BrowserWin'
+// RVAs: retail_167=0x005E9AB0, steam_167=0x005EB260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BrowserWin_Create = 28570u;
+
 // [function] GetNativeDescriptorTypeName_Field4 | undefined4 __fastcall GetNativeDescriptorTypeName_Field4(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001360C0, steam_167=0x005F0DE0, ea_169=unmapped, origin_169=unmapped
@@ -25162,6 +25787,11 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_Field4 = 28736u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000EDC40, steam_167=0x005F21D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WideString_EqualsLiteral = 28776u;
+
+// [function] CrossroadsCallbackManager_AddCallbackRequest
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/CallbackManager::AddCallbackRequest'
+// RVAs: retail_167=0x00622240, steam_167=0x00623900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsCallbackManager_AddCallbackRequest = 29735u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_Login | undefined __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_Login(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -25182,6 +25812,11 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_IsLog
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00622560, steam_167=0x00623C20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_IsLoggedInFromLauncherOrWeb = 29744u;
+
+// [function] ves_icall_System_AppDomain_InternalGetContext | uint32_t ves_icall_System_AppDomain_InternalGetContext(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalGetContext
+// RVAs: retail_167=0x00622580, steam_167=0x00623C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalGetContext = 29745u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_SetDevGiftToAccepted | undefined __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_SetDevGiftToAccepted(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -25517,6 +26152,11 @@ inline constexpr uint32_t CeilingRenderManager_OnMessage = 30634u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00654D20, steam_167=0x00656420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLayerCollection_TestPackedCell = 30704u;
+
+// [function] CurvedWallGeometry_UpdateLightingTexCoords
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/CurvedWallGeometry::UpdateLightingTexCoords/Segs'
+// RVAs: retail_167=0x0065C980, steam_167=0x0065E0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CurvedWallGeometry_UpdateLightingTexCoords = 30800u;
 
 // [function] DesignModeSwap_UpdateRetainedObjectCommand | undefined __fastcall DesignModeSwap_UpdateRetainedObjectCommand(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -26152,6 +26792,16 @@ inline constexpr uint32_t FloorRenderEvents_HandleOrQueue = 31836u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006A4780, steam_167=0x006A6160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompleteLotSnowSubsetRefreshJob = 31838u;
+
+// [function] FloorRenderManager_UpdateSnowTilePartsCoveredByFootprints
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/FloorRenderManager::UpdateFloorQuadrantSubsetsForSnow/TilePartsCoveredByObjectFootprints'
+// RVAs: retail_167=0x006A4BD0, steam_167=0x006A65B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorRenderManager_UpdateSnowTilePartsCoveredByFootprints = 31840u;
+
+// [function] FloorRenderManager_UpdateSnowTilePartsOccludedFromAbove
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/FloorRenderManager::UpdateFloorQuadrantSubsetsForSnow/TilePartsOccludedFromAbove'
+// RVAs: retail_167=0x006A4C70, steam_167=0x006A6650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorRenderManager_UpdateSnowTilePartsOccludedFromAbove = 31841u;
 
 // [function] FloorPatternMap_WriteResource | undefined1 __thiscall FloorPatternMap_WriteResource(void * this, void * param_1, void * param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27558,6 +28208,16 @@ inline constexpr uint32_t UInt32PairMap_InsertUnique = 33793u;
 // RVAs: retail_167=0x00733C30, steam_167=0x00735400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompositorKeys_ChooseUnusedRandomInstance = 33801u;
 
+// [function] ObjectDesignerService_Dtor | void __thiscall ObjectDesignerService_Dtor(void *this)
+// [verified: disassembly] Destructor for vt_ObjectDesignerService
+// RVAs: retail_167=0x00736B10, steam_167=0x00738370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectDesignerService_Dtor = 33829u;
+
+// [function] ObjectDesignerService_DeletingDtor | void * __thiscall ObjectDesignerService_DeletingDtor(void *this, uint32_t flags)
+// [verified: disassembly] Scalar deleting destructor in vt_ObjectDesignerService
+// RVAs: retail_167=0x00737760, steam_167=0x00738FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectDesignerService_DeletingDtor = 33839u;
+
 // [function] MaterialSource_BindComponentAndResourceKey | undefined4 __thiscall MaterialSource_BindComponentAndResourceKey(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00737B60, steam_167=0x007393E0, ea_169=unmapped, origin_169=unmapped
@@ -27997,6 +28657,11 @@ inline constexpr uint32_t WallPatternMap_WriteResource = 34445u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007701E0, steam_167=0x00771600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallPatternMap_ReadResource = 34449u;
+
+// [function] ves_icall_System_Environment_get_Platform | uint32_t ves_icall_System_Environment_get_Platform(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_Platform
+// RVAs: retail_167=0x00376990, steam_167=0x007742C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_Platform = 34533u;
 
 // [function] WordSet_InsertUnique
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30773,6 +31438,11 @@ inline constexpr uint32_t Seasons_QuerySnowPresenceAndDepth = 40416u;
 // RVAs: retail_167=0x0096E450, steam_167=0x0096E350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WeatherManager_Update = 40417u;
 
+// [function] g_free
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("g_free")
+// RVAs: retail_167=0x00970C30, steam_167=0x00970A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_free = 40456u;
+
 // [function] StoreUInt64ArrayResultIfClassPresent
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00971250, steam_167=0x009710A0, ea_169=unmapped, origin_169=unmapped
@@ -30893,6 +31563,36 @@ inline constexpr uint32_t GetNativeRegistrationTable_Reflection = 40741u;
 // RVAs: retail_167=0x00982F60, steam_167=0x00982B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Reflection = 40742u;
 
+// [function] IC_Serializer_LookupFieldOffsets | int IC_Serializer_LookupFieldOffsets(int param_1)
+// [verified: script binding table] ScriptCore.PersistImports::Serializer_LookupFieldOffsets
+// RVAs: retail_167=0x00982F80, steam_167=0x00982B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Serializer_LookupFieldOffsets = 40744u;
+
+// [function] IC_Serializer_ReadFastFields | uint8_t IC_Serializer_ReadFastFields(void)
+// [verified: script binding table] ScriptCore.PersistImports::Serializer_ReadFastFields
+// RVAs: retail_167=0x00983020, steam_167=0x00982C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Serializer_ReadFastFields = 40745u;
+
+// [function] IC_Serializer_WriteFastFields | uint8_t IC_Serializer_WriteFastFields(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] ScriptCore.PersistImports::Serializer_WriteFastFields
+// RVAs: retail_167=0x00983240, steam_167=0x00982E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Serializer_WriteFastFields = 40746u;
+
+// [function] IC_Serializer_ReadPrimitiveArray | uint8_t IC_Serializer_ReadPrimitiveArray(uint8_t param_1,uint32_t param_2)
+// [verified: script binding table] ScriptCore.PersistImports::Serializer_ReadPrimitiveArray
+// RVAs: retail_167=0x00983360, steam_167=0x00982F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Serializer_ReadPrimitiveArray = 40747u;
+
+// [function] IC_Serializer_WritePrimitiveArray | uint8_t IC_Serializer_WritePrimitiveArray(uint8_t param_1,uint32_t param_2)
+// [verified: script binding table] ScriptCore.PersistImports::Serializer_WritePrimitiveArray
+// RVAs: retail_167=0x00983470, steam_167=0x00983070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Serializer_WritePrimitiveArray = 40748u;
+
+// [function] IC_Serializer_GetAssemblyHashCode | uint32_t IC_Serializer_GetAssemblyHashCode(int param_1)
+// [verified: script binding table] ScriptCore.PersistImports::Serializer_GetAssemblyHashCode
+// RVAs: retail_167=0x00983540, steam_167=0x00983140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_Serializer_GetAssemblyHashCode = 40749u;
+
 // [function] GetNativeRegistrationTable_PersistImports | undefined __stdcall GetNativeRegistrationTable_PersistImports(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009835A0, steam_167=0x009831A0, ea_169=unmapped, origin_169=unmapped
@@ -30903,25 +31603,140 @@ inline constexpr uint32_t GetNativeRegistrationTable_PersistImports = 40750u;
 // RVAs: retail_167=0x009835B0, steam_167=0x009831B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_PersistImports = 40751u;
 
+// [function] IC_TaskControl_ResolveFieldReference | uint32_t IC_TaskControl_ResolveFieldReference(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_ResolveFieldReference
+// RVAs: retail_167=0x009835D0, steam_167=0x009831D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_ResolveFieldReference = 40753u;
+
 // [function] LocateTaskFieldSlotAndType
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009837B0, steam_167=0x009833B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LocateTaskFieldSlotAndType = 40754u;
+
+// [function] IC_TaskControl_GetFieldValue | uint32_t IC_TaskControl_GetFieldValue(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_GetFieldValue
+// RVAs: retail_167=0x00983870, steam_167=0x00983470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_GetFieldValue = 40755u;
+
+// [function] IC_TaskControl_SetFieldValue | void IC_TaskControl_SetFieldValue(int *param_1,uint32_t param_2,uint32_t *param_3,int param_4)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_SetFieldValue
+// RVAs: retail_167=0x00983900, steam_167=0x00983500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_SetFieldValue = 40756u;
+
+// [function] IC_TaskControl_SetFieldReference | void IC_TaskControl_SetFieldReference(uint32_t *param_1,uint32_t param_2,int *param_3,int *param_4)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_SetFieldReference
+// RVAs: retail_167=0x009839D0, steam_167=0x009835D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_SetFieldReference = 40757u;
+
+// [function] IC_TaskControl_GetMethodChecksum | uint32_t IC_TaskControl_GetMethodChecksum(int param_1,uint32_t *param_2)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_GetMethodChecksum
+// RVAs: retail_167=0x00983A80, steam_167=0x00983680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_GetMethodChecksum = 40758u;
+
+// [function] IC_TaskControl_ReleaseYieldingCall | void IC_TaskControl_ReleaseYieldingCall(uint32_t param_1)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_ReleaseYieldingCall
+// RVAs: retail_167=0x00983BD0, steam_167=0x009837D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_ReleaseYieldingCall = 40759u;
+
+// [function] IC_TaskControl_CanSaveYieldingCall | uint32_t IC_TaskControl_CanSaveYieldingCall(uint32_t param_1)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_CanSaveYieldingCall
+// RVAs: retail_167=0x00983C20, steam_167=0x00983820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_CanSaveYieldingCall = 40760u;
 
 // [function] GetNativeDescriptorTypeName_TaskControl | char * __stdcall GetNativeDescriptorTypeName_TaskControl(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00983C90, steam_167=0x00983890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_TaskControl = 40762u;
 
+// [function] IC_TaskControl_LoadNativeYieldObject | uint32_t IC_TaskControl_LoadNativeYieldObject(uint32_t param_1)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_LoadNativeYieldObject
+// RVAs: retail_167=0x00983CC0, steam_167=0x009838C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_LoadNativeYieldObject = 40764u;
+
+// [function] IC_TaskControl_SaveNativeYieldObject | uint32_t IC_TaskControl_SaveNativeYieldObject(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_SaveNativeYieldObject
+// RVAs: retail_167=0x00983D50, steam_167=0x00983950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_SaveNativeYieldObject = 40765u;
+
+// [function] IC_TaskControl_GetTaskContext | uint32_t IC_TaskControl_GetTaskContext(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_GetTaskContext
+// RVAs: retail_167=0x00984200, steam_167=0x00983DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_GetTaskContext = 40773u;
+
+// [function] IC_TaskControl_SetTaskContext | uint32_t IC_TaskControl_SetTaskContext(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: script binding table] ScriptCore.TaskControl::TaskControl_SetTaskContext
+// RVAs: retail_167=0x00984790, steam_167=0x00984360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IC_TaskControl_SetTaskContext = 40774u;
+
 // [function] GetNativeRegistrationTable_TaskControl | undefined __stdcall GetNativeRegistrationTable_TaskControl(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00984E80, steam_167=0x00984A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_TaskControl = 40775u;
 
+// [function] g_array_free | char * __cdecl g_array_free(void *array, int free_segment)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A45450, steam_167=0x00A45160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_array_free = 44062u;
+
+// [function] g_array_append_vals | void * __cdecl g_array_append_vals(void *array, const void *data, uint32_t len)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A454B0, steam_167=0x00A451C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_array_append_vals = 44063u;
+
+// [function] g_error_free | void __cdecl g_error_free(void *error)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A45620, steam_167=0x00A45330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_error_free = 44066u;
+
+// [function] g_file_get_contents | int __cdecl g_file_get_contents(const char *filename, char **contents, uint32_t *length, void **err)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A457C0, steam_167=0x00A454D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_file_get_contents = 44070u;
+
 // [function] InsertOrUpdateHashTableEntry | undefined __fastcall InsertNativeRegistrationBinding(undefined4 param_1, int param_2, undefined4 * param_3, undefined4 param_4, undefined4 param_5, int param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A45BD0, steam_167=0x00A458E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InsertOrUpdateHashTableEntry = 44077u;
+
+// [function] g_hash_table_size | uint32_t __cdecl g_hash_table_size(void *hash)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A45CB0, steam_167=0x00A459C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_size = 44078u;
+
+// [function] g_hash_table_lookup_extended | int __cdecl g_hash_table_lookup_extended(void *hash, const void *lookup_key, void **orig_key, void **value)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A45CE0, steam_167=0x00A459F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_lookup_extended = 44079u;
+
+// [function] g_hash_table_foreach | void __cdecl g_hash_table_foreach(void *hash, void *func, void *user_data)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A45D70, steam_167=0x00A45A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_foreach = 44080u;
+
+// [function] g_hash_table_foreach_remove | uint32_t __cdecl g_hash_table_foreach_remove(void *hash, void *func, void *user_data)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A45ED0, steam_167=0x00A45BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_foreach_remove = 44082u;
+
+// [function] g_str_equal | int __cdecl g_str_equal(const void *v1, const void *v2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A460D0, steam_167=0x00A45DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_str_equal = 44085u;
+
+// [function] g_str_hash | uint32_t __cdecl g_str_hash(const void *v1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A46110, steam_167=0x00A45E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_str_hash = 44086u;
+
+// [function] g_hash_table_new_full | void * __cdecl g_hash_table_new_full(void *hash_func, void *key_equal_func, void *key_destroy_func, void *value_destroy_func)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A461C0, steam_167=0x00A45ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_new_full = 44088u;
+
+// [function] j_getenv
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!getenv
+// RVAs: retail_167=0x00A46D50, steam_167=0x00A46A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_getenv = 44105u;
 
 // [function] Diagnostic_OrMaskAndReturnPrevious
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30932,6 +31747,56 @@ inline constexpr uint32_t Diagnostic_OrMaskAndReturnPrevious = 44107u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A46E00, steam_167=0x00A46B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Diagnostic_FormatPrintWithAbortMask = 44109u;
+
+// [function] g_path_is_absolute | bool __cdecl g_path_is_absolute(const char *filename)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A47230, steam_167=0x00A46F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_path_is_absolute = 44117u;
+
+// [function] g_ptr_array_free | void ** __cdecl g_ptr_array_free(void *array, int free_seg)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A47710, steam_167=0x00A47420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_free = 44130u;
+
+// [function] g_ptr_array_set_size | void __cdecl g_ptr_array_set_size(void *array, uint32_t length)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A47770, steam_167=0x00A47480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_set_size = 44131u;
+
+// [function] g_ptr_array_add | void __cdecl g_ptr_array_add(void *array, void *data)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A477D0, steam_167=0x00A474E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_add = 44132u;
+
+// [function] g_ptr_array_sort | void __cdecl g_ptr_array_sort(void *array, void *compare_func)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A47850, steam_167=0x00A47560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_sort = 44134u;
+
+// [function] j_strerror
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!strerror
+// RVAs: retail_167=0x00A47BC0, steam_167=0x00A478D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_strerror = 44151u;
+
+// [function] g_string_free | char * __cdecl g_string_free(void *string, int free_segment)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A48680, steam_167=0x00A48390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_string_free = 44169u;
+
+// [function] g_string_append_len | void * __cdecl g_string_append_len(void *string, const char *val, int len)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A486D0, steam_167=0x00A483E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_string_append_len = 44170u;
+
+// [function] g_string_append | void * __cdecl g_string_append(void *string, const char *val)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A48790, steam_167=0x00A484A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_string_append = 44171u;
+
+// [function] g_string_append_c | void * __cdecl g_string_append_c(void *string, char c)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A487F0, steam_167=0x00A48500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_string_append_c = 44172u;
 
 // [function] Pool_AllocateSecondaryHeadTable
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30948,15 +31813,1930 @@ inline constexpr uint32_t Pool_BuildAndPublishClassHead = 44295u;
 // RVAs: retail_167=0x00A50600, steam_167=0x00A50310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Pool_RefillClassFromSecondaryList = 44336u;
 
+// [function] ves_icall_get_frame_info
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A534C0, steam_167=0x00A531D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_get_frame_info = 44382u;
+
+// [function] ves_icall_get_trace
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A53580, steam_167=0x00A53290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_get_trace = 44383u;
+
+// [function] ves_icall_System_Delegate_CreateDelegate_internal | int ves_icall_System_Delegate_CreateDelegate_internal(int *param_1,uint32_t *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A53660, steam_167=0x00A53370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Delegate_CreateDelegate_internal = 44384u;
+
+// [function] mono_runtime_install_handlers | void __cdecl mono_runtime_install_handlers(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A53730, steam_167=0x00A53440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_install_handlers = 44385u;
+
+// [function] ves_icall_System_AppDomain_GetData | uint32_t ves_icall_System_AppDomain_GetData(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::GetData
+// RVAs: retail_167=0x00A65030, steam_167=0x00A64D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_GetData = 44436u;
+
+// [function] ves_icall_System_AppDomain_SetData | void ves_icall_System_AppDomain_SetData(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::SetData
+// RVAs: retail_167=0x00A651D0, steam_167=0x00A64EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_SetData = 44437u;
+
+// [function] ves_icall_System_AppDomain_getSetup | uint32_t ves_icall_System_AppDomain_getSetup(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::getSetup
+// RVAs: retail_167=0x00A65260, steam_167=0x00A64F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_getSetup = 44438u;
+
+// [function] ves_icall_System_AppDomain_getFriendlyName | void ves_icall_System_AppDomain_getFriendlyName(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::getFriendlyName
+// RVAs: retail_167=0x00A652C0, steam_167=0x00A64FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_getFriendlyName = 44439u;
+
+// [function] ves_icall_System_AppDomain_getCurDomain | uint32_t ves_icall_System_AppDomain_getCurDomain(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::getCurDomain
+// RVAs: retail_167=0x00A65320, steam_167=0x00A65030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_getCurDomain = 44440u;
+
+// [function] ves_icall_System_AppDomain_getRootDomain | uint32_t ves_icall_System_AppDomain_getRootDomain(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::getRootDomain
+// RVAs: retail_167=0x00A65330, steam_167=0x00A65040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_getRootDomain = 44441u;
+
+// [function] ves_icall_System_AppDomain_GetAssemblies | int ves_icall_System_AppDomain_GetAssemblies(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::GetAssemblies
+// RVAs: retail_167=0x00A65340, steam_167=0x00A65050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_GetAssemblies = 44442u;
+
+// [function] ves_icall_System_Reflection_Assembly_LoadFrom | void ves_icall_System_Reflection_Assembly_LoadFrom(int param_1,uint8_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::LoadFrom
+// RVAs: retail_167=0x00A65E40, steam_167=0x00A65B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_LoadFrom = 44453u;
+
+// [function] ves_icall_System_AppDomain_LoadAssemblyRaw | int ves_icall_System_AppDomain_LoadAssemblyRaw(int param_1,int param_2,int param_3,uint32_t param_4,uint8_t param_5)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::LoadAssemblyRaw
+// RVAs: retail_167=0x00A65ED0, steam_167=0x00A65BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_LoadAssemblyRaw = 44454u;
+
+// [function] ves_icall_System_AppDomain_LoadAssembly | void ves_icall_System_AppDomain_LoadAssembly(int param_1,int param_2,uint32_t param_3,uint8_t param_4)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::LoadAssembly
+// RVAs: retail_167=0x00A65F80, steam_167=0x00A65C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_LoadAssembly = 44455u;
+
+// [function] ves_icall_System_AppDomain_ExecuteAssembly | void ves_icall_System_AppDomain_ExecuteAssembly(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::ExecuteAssembly
+// RVAs: retail_167=0x00A66060, steam_167=0x00A65D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_ExecuteAssembly = 44456u;
+
+// [function] ves_icall_System_AppDomain_InternalSetDomain | uint32_t ves_icall_System_AppDomain_InternalSetDomain(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalSetDomain
+// RVAs: retail_167=0x00A66110, steam_167=0x00A65E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalSetDomain = 44457u;
+
+// [function] ves_icall_System_AppDomain_InternalSetDomainByID | uint32_t ves_icall_System_AppDomain_InternalSetDomainByID(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalSetDomainByID
+// RVAs: retail_167=0x00A66150, steam_167=0x00A65E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalSetDomainByID = 44458u;
+
+// [function] ves_icall_System_AppDomain_InternalPushDomainRef | void ves_icall_System_AppDomain_InternalPushDomainRef(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalPushDomainRef
+// RVAs: retail_167=0x00A66190, steam_167=0x00A65EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalPushDomainRef = 44459u;
+
+// [function] ves_icall_System_AppDomain_InternalPushDomainRefByID | void ves_icall_System_AppDomain_InternalPushDomainRefByID(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalPushDomainRefByID
+// RVAs: retail_167=0x00A661A0, steam_167=0x00A65EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalPushDomainRefByID = 44460u;
+
+// [function] ves_icall_System_AppDomain_InternalPopDomainRef | void ves_icall_System_AppDomain_InternalPopDomainRef(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalPopDomainRef
+// RVAs: retail_167=0x00A661D0, steam_167=0x00A65EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalPopDomainRef = 44461u;
+
+// [function] ves_icall_System_AppDomain_InternalGetDefaultContext | uint32_t ves_icall_System_AppDomain_InternalGetDefaultContext(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalGetDefaultContext
+// RVAs: retail_167=0x00A661E0, steam_167=0x00A65EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalGetDefaultContext = 44462u;
+
+// [function] ves_icall_System_AppDomain_InternalSetContext | uint32_t ves_icall_System_AppDomain_InternalSetContext(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalSetContext
+// RVAs: retail_167=0x00A661F0, steam_167=0x00A65F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalSetContext = 44463u;
+
+// [function] ves_icall_System_AppDomain_InternalGetProcessGuid | int ves_icall_System_AppDomain_InternalGetProcessGuid(void)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalGetProcessGuid
+// RVAs: retail_167=0x00A66210, steam_167=0x00A65F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalGetProcessGuid = 44464u;
+
+// [function] ves_icall_System_AppDomain_createDomain | int ves_icall_System_AppDomain_createDomain(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::createDomain
+// RVAs: retail_167=0x00A666C0, steam_167=0x00A663D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_createDomain = 44470u;
+
+// [function] ves_icall_System_AppDomain_InternalUnload | void ves_icall_System_AppDomain_InternalUnload(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalUnload
+// RVAs: retail_167=0x00A667A0, steam_167=0x00A664B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalUnload = 44471u;
+
+// [function] ves_icall_System_AppDomain_InternalIsFinalizingForUnload | uint32_t ves_icall_System_AppDomain_InternalIsFinalizingForUnload(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.AppDomain::InternalIsFinalizingForUnload
+// RVAs: retail_167=0x00A66810, steam_167=0x00A66520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_AppDomain_InternalIsFinalizingForUnload = 44472u;
+
+// [function] ves_icall_System_Threading_Interlocked_Increment_intRef | void ves_icall_System_Threading_Interlocked_Increment_intRef(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Increment(int&)
+// RVAs: retail_167=0x00ABA490, steam_167=0x00A66E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Increment_intRef = 44488u;
+
+// [function] ves_icall_System_GC_CollectionCount | uint32_t ves_icall_System_GC_CollectionCount(void)
+// [verified: script binding table] Mono corlib internal call: System.GC::CollectionCount
+// RVAs: retail_167=0x00A69940, steam_167=0x00A69660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_GC_CollectionCount = 44537u;
+
 // [function] RuntimeTypeDescriptor_ResolveClass
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A71040, steam_167=0x00A70D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RuntimeTypeDescriptor_ResolveClass = 44641u;
 
+// [function] ves_icall_System_ConsoleDriver_Isatty | bool ves_icall_System_ConsoleDriver_Isatty(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.ConsoleDriver::Isatty
+// RVAs: retail_167=0x00A71870, steam_167=0x00A71580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ConsoleDriver_Isatty = 44646u;
+
+// [function] ves_icall_System_Decimal_decimalIncr | int ves_icall_System_Decimal_decimalIncr(uint32_t *param_1,int *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalIncr
+// RVAs: retail_167=0x00A73740, steam_167=0x00A73450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalIncr = 44683u;
+
+// [function] ves_icall_System_Decimal_double2decimal | int ves_icall_System_Decimal_double2decimal(uint32_t *param_1,int param_2,uint32_t param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::double2decimal
+// RVAs: retail_167=0x00A73C60, steam_167=0x00A73970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_double2decimal = 44687u;
+
+// [function] ves_icall_System_Decimal_string2decimal | int ves_icall_System_Decimal_string2decimal(uint32_t *param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::string2decimal
+// RVAs: retail_167=0x00A73E40, steam_167=0x00A73B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_string2decimal = 44688u;
+
+// [function] ves_icall_System_Decimal_decimal2UInt64 | uint32_t ves_icall_System_Decimal_decimal2UInt64(uint32_t *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimal2UInt64
+// RVAs: retail_167=0x00A74040, steam_167=0x00A73D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimal2UInt64 = 44689u;
+
+// [function] ves_icall_System_Decimal_decimal2Int64 | uint32_t ves_icall_System_Decimal_decimal2Int64(uint32_t *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimal2Int64
+// RVAs: retail_167=0x00A740D0, steam_167=0x00A73DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimal2Int64 = 44690u;
+
+// [function] ves_icall_System_Decimal_decimalFloorAndTrunc | void ves_icall_System_Decimal_decimalFloorAndTrunc(uint32_t *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalFloorAndTrunc
+// RVAs: retail_167=0x00A74190, steam_167=0x00A73EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalFloorAndTrunc = 44691u;
+
+// [function] ves_icall_System_Decimal_decimalRound | void ves_icall_System_Decimal_decimalRound(uint32_t *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalRound
+// RVAs: retail_167=0x00A74290, steam_167=0x00A73FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalRound = 44692u;
+
+// [function] ves_icall_System_Decimal_decimalMult | int ves_icall_System_Decimal_decimalMult(uint32_t *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalMult
+// RVAs: retail_167=0x00A74320, steam_167=0x00A74030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalMult = 44693u;
+
+// [function] ves_icall_System_Decimal_decimalDiv | int ves_icall_System_Decimal_decimalDiv(uint32_t param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalDiv
+// RVAs: retail_167=0x00A74700, steam_167=0x00A74410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalDiv = 44695u;
+
+// [function] ves_icall_System_Decimal_decimalIntDiv | int ves_icall_System_Decimal_decimalIntDiv(uint32_t param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalIntDiv
+// RVAs: retail_167=0x00A747A0, steam_167=0x00A744B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalIntDiv = 44696u;
+
+// [function] ves_icall_System_Decimal_decimalCompare | int ves_icall_System_Decimal_decimalCompare(uint32_t *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalCompare
+// RVAs: retail_167=0x00A748A0, steam_167=0x00A745B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalCompare = 44698u;
+
+// [function] ves_icall_System_Decimal_decimal2double | double ves_icall_System_Decimal_decimal2double(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimal2double
+// RVAs: retail_167=0x00A749B0, steam_167=0x00A746C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimal2double = 44699u;
+
+// [function] ves_icall_System_Decimal_decimalSetExponent | int ves_icall_System_Decimal_decimalSetExponent(uint32_t *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimalSetExponent
+// RVAs: retail_167=0x00A74C00, steam_167=0x00A74910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimalSetExponent = 44700u;
+
+// [function] ves_icall_System_Decimal_decimal2string | uint32_t ves_icall_System_Decimal_decimal2string(uint32_t *param_1,int param_2,int param_3,int param_4,int param_5,int *param_6,uint32_t *param_7)
+// [verified: script binding table] Mono corlib internal call: System.Decimal::decimal2string
+// RVAs: retail_167=0x00A74CB0, steam_167=0x00A749C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Decimal_decimal2string = 44701u;
+
+// [function] ves_icall_System_Environment_get_ExitCode | uint32_t ves_icall_System_Environment_get_ExitCode(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_ExitCode
+// RVAs: retail_167=0x00A76C10, steam_167=0x00A76930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_ExitCode = 44746u;
+
+// [function] ves_icall_System_Environment_set_ExitCode | void ves_icall_System_Environment_set_ExitCode(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Environment::set_ExitCode
+// RVAs: retail_167=0x00A76C20, steam_167=0x00A76940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_set_ExitCode = 44747u;
+
+// [function] ves_icall_System_Environment_GetOSVersionString | void ves_icall_System_Environment_GetOSVersionString(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::GetOSVersionString
+// RVAs: retail_167=0x00A76C30, steam_167=0x00A76950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_GetOSVersionString = 44748u;
+
+// [function] ves_icall_System_Environment_get_ProcessorCount | uint32_t ves_icall_System_Environment_get_ProcessorCount(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_ProcessorCount
+// RVAs: retail_167=0x00A76C90, steam_167=0x00A769B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_ProcessorCount = 44749u;
+
+// [function] ves_icall_System_IO_MonoIO_CreateDirectory | uint32_t ves_icall_System_IO_MonoIO_CreateDirectory(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::CreateDirectory(string,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A77C20, steam_167=0x00A77940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_CreateDirectory = 44785u;
+
+// [function] ves_icall_System_IO_MonoIO_RemoveDirectory | uint32_t ves_icall_System_IO_MonoIO_RemoveDirectory(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::RemoveDirectory(string,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A77C50, steam_167=0x00A77970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_RemoveDirectory = 44786u;
+
+// [function] ves_icall_System_IO_MonoIO_GetFileSystemEntries | int ves_icall_System_IO_MonoIO_GetFileSystemEntries(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetFileSystemEntries
+// RVAs: retail_167=0x00A77F20, steam_167=0x00A77C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetFileSystemEntries = 44790u;
+
+// [function] ves_icall_System_IO_MonoIO_GetCurrentDirectory | uint32_t ves_icall_System_IO_MonoIO_GetCurrentDirectory(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetCurrentDirectory(System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78020, steam_167=0x00A77D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetCurrentDirectory = 44791u;
+
+// [function] ves_icall_System_IO_MonoIO_SetCurrentDirectory | uint32_t ves_icall_System_IO_MonoIO_SetCurrentDirectory(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::SetCurrentDirectory(string,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A780A0, steam_167=0x00A77DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_SetCurrentDirectory = 44792u;
+
+// [function] ves_icall_System_IO_MonoIO_MoveFile | uint32_t ves_icall_System_IO_MonoIO_MoveFile(int param_1,int param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::MoveFile(string,string,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A780D0, steam_167=0x00A77DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_MoveFile = 44793u;
+
+// [function] ves_icall_System_IO_MonoIO_CopyFile | uint32_t ves_icall_System_IO_MonoIO_CopyFile(int param_1,int param_2,char param_3,uint32_t *param_4)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::CopyFile(string,string,bool,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78110, steam_167=0x00A77E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_CopyFile = 44794u;
+
+// [function] ves_icall_System_IO_MonoIO_DeleteFile | uint32_t ves_icall_System_IO_MonoIO_DeleteFile(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::DeleteFile(string,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78150, steam_167=0x00A77E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_DeleteFile = 44795u;
+
+// [function] ves_icall_System_IO_MonoIO_GetFileAttributes | uint32_t ves_icall_System_IO_MonoIO_GetFileAttributes(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetFileAttributes(string,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78180, steam_167=0x00A77EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetFileAttributes = 44796u;
+
+// [function] ves_icall_System_IO_MonoIO_SetFileAttributes | uint32_t ves_icall_System_IO_MonoIO_SetFileAttributes(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::SetFileAttributes(string,System.IO.FileAttributes,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A781C0, steam_167=0x00A77EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_SetFileAttributes = 44797u;
+
+// [function] ves_icall_System_IO_MonoIO_GetFileType | int ves_icall_System_IO_MonoIO_GetFileType(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetFileType(intptr,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78200, steam_167=0x00A77F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetFileType = 44798u;
+
+// [function] ves_icall_System_IO_MonoIO_GetFileStat | uint32_t ves_icall_System_IO_MonoIO_GetFileStat(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetFileStat(string,System.IO.MonoIOStat&,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78230, steam_167=0x00A77F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetFileStat = 44799u;
+
+// [function] ves_icall_System_IO_MonoIO_Open | int ves_icall_System_IO_MonoIO_Open(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,uint32_t *param_6)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Open(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,System.IO.FileOptions,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78290, steam_167=0x00A77FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Open = 44800u;
+
+// [function] ves_icall_System_IO_MonoIO_Close | uint32_t ves_icall_System_IO_MonoIO_Close(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Close(intptr,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A783C0, steam_167=0x00A780E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Close = 44801u;
+
+// [function] ves_icall_System_IO_MonoIO_Read | uint32_t ves_icall_System_IO_MonoIO_Read(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Read(intptr,byte[],int,int,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A783F0, steam_167=0x00A78110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Read = 44802u;
+
+// [function] ves_icall_System_IO_MonoIO_Write | uint32_t ves_icall_System_IO_MonoIO_Write(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Write(intptr,byte[],int,int,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78450, steam_167=0x00A78170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Write = 44803u;
+
+// [function] ves_icall_System_IO_MonoIO_Seek | uint64_t ves_icall_System_IO_MonoIO_Seek(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Seek(intptr,long,System.IO.SeekOrigin,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A784B0, steam_167=0x00A781D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Seek = 44804u;
+
+// [function] ves_icall_System_IO_MonoIO_Flush | uint32_t ves_icall_System_IO_MonoIO_Flush(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Flush(intptr,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78540, steam_167=0x00A78260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Flush = 44805u;
+
+// [function] ves_icall_System_IO_MonoIO_GetLength | uint64_t ves_icall_System_IO_MonoIO_GetLength(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetLength(intptr,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78570, steam_167=0x00A78290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetLength = 44806u;
+
+// [function] ves_icall_System_IO_MonoIO_SetLength | uint32_t ves_icall_System_IO_MonoIO_SetLength(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::SetLength(intptr,long,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A785B0, steam_167=0x00A782D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_SetLength = 44807u;
+
+// [function] ves_icall_System_IO_MonoIO_SetFileTime | uint32_t ves_icall_System_IO_MonoIO_SetFileTime(uint32_t param_1,uint8_t param_2,int param_3,uint8_t param_4,int param_5,uint8_t param_6,int param_7,uint32_t *param_8)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::SetFileTime(intptr,long,long,long,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78660, steam_167=0x00A78380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_SetFileTime = 44808u;
+
+// [function] ves_icall_System_IO_MonoIO_get_ConsoleOutput | void ves_icall_System_IO_MonoIO_get_ConsoleOutput(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_ConsoleOutput
+// RVAs: retail_167=0x00A786E0, steam_167=0x00A78400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_ConsoleOutput = 44809u;
+
+// [function] ves_icall_System_IO_MonoIO_get_ConsoleInput | void ves_icall_System_IO_MonoIO_get_ConsoleInput(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_ConsoleInput
+// RVAs: retail_167=0x00A786F0, steam_167=0x00A78410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_ConsoleInput = 44810u;
+
+// [function] ves_icall_System_IO_MonoIO_get_ConsoleError | void ves_icall_System_IO_MonoIO_get_ConsoleError(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_ConsoleError
+// RVAs: retail_167=0x00A78700, steam_167=0x00A78420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_ConsoleError = 44811u;
+
+// [function] ves_icall_System_IO_MonoIO_CreatePipe | bool ves_icall_System_IO_MonoIO_CreatePipe(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::CreatePipe(intptr&,intptr&)
+// RVAs: retail_167=0x00A78710, steam_167=0x00A78430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_CreatePipe = 44812u;
+
+// [function] ves_icall_System_IO_MonoIO_get_VolumeSeparatorChar | uint16_t ves_icall_System_IO_MonoIO_get_VolumeSeparatorChar(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_VolumeSeparatorChar
+// RVAs: retail_167=0x00A78750, steam_167=0x00A78470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_VolumeSeparatorChar = 44813u;
+
+// [function] ves_icall_System_IO_MonoIO_get_DirectorySeparatorChar | uint16_t ves_icall_System_IO_MonoIO_get_DirectorySeparatorChar(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_DirectorySeparatorChar
+// RVAs: retail_167=0x00A78760, steam_167=0x00A78480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_DirectorySeparatorChar = 44814u;
+
+// [function] ves_icall_System_IO_MonoIO_get_AltDirectorySeparatorChar | uint16_t ves_icall_System_IO_MonoIO_get_AltDirectorySeparatorChar(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_AltDirectorySeparatorChar
+// RVAs: retail_167=0x00A78770, steam_167=0x00A78490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_AltDirectorySeparatorChar = 44815u;
+
+// [function] ves_icall_System_IO_MonoIO_get_PathSeparator | uint16_t ves_icall_System_IO_MonoIO_get_PathSeparator(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_PathSeparator
+// RVAs: retail_167=0x00A78780, steam_167=0x00A784A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_PathSeparator = 44816u;
+
+// [function] ves_icall_System_IO_MonoIO_get_InvalidPathChars | void ves_icall_System_IO_MonoIO_get_InvalidPathChars(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::get_InvalidPathChars
+// RVAs: retail_167=0x00A78790, steam_167=0x00A784B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_get_InvalidPathChars = 44817u;
+
+// [function] ves_icall_System_IO_MonoIO_GetTempPath | int ves_icall_System_IO_MonoIO_GetTempPath(void)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetTempPath(string&)
+// RVAs: retail_167=0x00A787D0, steam_167=0x00A784F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_GetTempPath = 44818u;
+
+// [function] ves_icall_System_IO_MonoIO_Lock | void ves_icall_System_IO_MonoIO_Lock(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t *param_6)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Lock(intptr,long,long,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A78850, steam_167=0x00A78570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Lock = 44819u;
+
+// [function] ves_icall_System_IO_MonoIO_Unlock | void ves_icall_System_IO_MonoIO_Unlock(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t *param_6)
+// [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::Unlock(intptr,long,long,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00A788A0, steam_167=0x00A785C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_IO_MonoIO_Unlock = 44820u;
+
+// [function] ves_icall_System_GC_InternalCollect | void ves_icall_System_GC_InternalCollect(void)
+// [verified: script binding table] Mono corlib internal call: System.GC::InternalCollect
+// RVAs: retail_167=0x00A789B0, steam_167=0x00A786C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_GC_InternalCollect = 44822u;
+
+// [function] ves_icall_System_GC_GetTotalMemory | int ves_icall_System_GC_GetTotalMemory(char param_1)
+// [verified: script binding table] Mono corlib internal call: System.GC::GetTotalMemory
+// RVAs: retail_167=0x00A789C0, steam_167=0x00A786D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_GC_GetTotalMemory = 44823u;
+
+// [function] ves_icall_System_GC_SuppressFinalize | void ves_icall_System_GC_SuppressFinalize(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.GC::SuppressFinalize
+// RVAs: retail_167=0x00A789E0, steam_167=0x00A786F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_GC_SuppressFinalize = 44824u;
+
+// [function] ves_icall_System_GC_ReRegisterForFinalize | void ves_icall_System_GC_ReRegisterForFinalize(void)
+// [verified: script binding table] Mono corlib internal call: System.GC::ReRegisterForFinalize
+// RVAs: retail_167=0x00A79250, steam_167=0x00A78F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_GC_ReRegisterForFinalize = 44837u;
+
+// [function] ves_icall_System_GC_WaitForPendingFinalizers | void ves_icall_System_GC_WaitForPendingFinalizers(void)
+// [verified: script binding table] Mono corlib internal call: System.GC::WaitForPendingFinalizers
+// RVAs: retail_167=0x00A79270, steam_167=0x00A78F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_GC_WaitForPendingFinalizers = 44838u;
+
+// [function] ves_icall_System_Runtime_InteropServices_GCHandle_GetTarget | uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_GetTarget(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.GCHandle::GetTarget
+// RVAs: retail_167=0x00A792C0, steam_167=0x00A78FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_GetTarget = 44839u;
+
+// [function] ves_icall_System_Runtime_InteropServices_GCHandle_GetTargetHandle | uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_GetTargetHandle(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.GCHandle::GetTargetHandle
+// RVAs: retail_167=0x00A792D0, steam_167=0x00A78FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_GetTargetHandle = 44840u;
+
+// [function] ves_icall_System_Runtime_InteropServices_GCHandle_FreeHandle | void ves_icall_System_Runtime_InteropServices_GCHandle_FreeHandle(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.GCHandle::FreeHandle
+// RVAs: retail_167=0x00A79380, steam_167=0x00A79090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_FreeHandle = 44841u;
+
+// [function] ves_icall_System_Runtime_InteropServices_GCHandle_GetAddrOfPinnedObject | uint32_t * ves_icall_System_Runtime_InteropServices_GCHandle_GetAddrOfPinnedObject(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.GCHandle::GetAddrOfPinnedObject
+// RVAs: retail_167=0x00A79390, steam_167=0x00A790A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_GetAddrOfPinnedObject = 44842u;
+
+// [function] ves_icall_System_Double_ParseImpl | uint32_t ves_icall_System_Double_ParseImpl(char *param_1,double *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Double::ParseImpl
+// RVAs: retail_167=0x00A794B0, steam_167=0x00A791C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Double_ParseImpl = 44845u;
+
+// [function] ves_icall_System_Array_GetValueImpl | uint32_t ves_icall_System_Array_GetValueImpl(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Array::GetValueImpl
+// RVAs: retail_167=0x00A79500, steam_167=0x00A79210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_GetValueImpl = 44846u;
+
+// [function] ves_icall_System_Array_GetValue | uint32_t ves_icall_System_Array_GetValue(int *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Array::GetValue
+// RVAs: retail_167=0x00A79540, steam_167=0x00A79250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_GetValue = 44847u;
+
+// [function] ves_icall_System_Array_SetValueImpl | void ves_icall_System_Array_SetValueImpl(uint32_t *param_1,uint32_t *param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Array::SetValueImpl
+// RVAs: retail_167=0x00A796C0, steam_167=0x00A793D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_SetValueImpl = 44848u;
+
+// [function] ves_icall_System_Array_SetValue | void ves_icall_System_Array_SetValue(uint32_t *param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Array::SetValue
+// RVAs: retail_167=0x00A79FD0, steam_167=0x00A79CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_SetValue = 44849u;
+
+// [function] ves_icall_System_Array_CreateInstanceImpl | void ves_icall_System_Array_CreateInstanceImpl(int *param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Array::CreateInstanceImpl
+// RVAs: retail_167=0x00A7A110, steam_167=0x00A79E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_CreateInstanceImpl = 44850u;
+
+// [function] ves_icall_System_Array_GetRank | uint8_t ves_icall_System_Array_GetRank(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Array::GetRank
+// RVAs: retail_167=0x00A7A2A0, steam_167=0x00A79FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_GetRank = 44851u;
+
+// [function] ves_icall_System_Array_GetLength | uint32_t ves_icall_System_Array_GetLength(uint32_t *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Array::GetLength
+// RVAs: retail_167=0x00A7A2B0, steam_167=0x00A79FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_GetLength = 44852u;
+
+// [function] ves_icall_System_Array_GetLowerBound | uint32_t ves_icall_System_Array_GetLowerBound(uint32_t *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Array::GetLowerBound
+// RVAs: retail_167=0x00A7A2F0, steam_167=0x00A7A000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_GetLowerBound = 44853u;
+
+// [function] ves_icall_System_Array_ClearInternal | void ves_icall_System_Array_ClearInternal(uint32_t *param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Array::ClearInternal
+// RVAs: retail_167=0x00A7A330, steam_167=0x00A7A040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_ClearInternal = 44854u;
+
+// [function] ves_icall_System_Array_FastCopy | uint32_t ves_icall_System_Array_FastCopy(uint32_t *param_1,int param_2,uint32_t *param_3,int param_4,int param_5)
+// [verified: script binding table] Mono corlib internal call: System.Array::FastCopy
+// RVAs: retail_167=0x00A7A360, steam_167=0x00A7A070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_FastCopy = 44855u;
+
+// [function] ves_icall_System_Array_GetGenericValueImpl | void ves_icall_System_Array_GetGenericValueImpl(uint32_t *param_1,int param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Array::GetGenericValueImpl
+// RVAs: retail_167=0x00A7A5F0, steam_167=0x00A7A300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_GetGenericValueImpl = 44856u;
+
+// [function] ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_InitializeArray | void ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_InitializeArray(uint32_t *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+// RVAs: retail_167=0x00A7A620, steam_167=0x00A7A330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_InitializeArray = 44857u;
+
+// [function] ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_GetObjectValue | uint32_t * ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_GetObjectValue(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.CompilerServices.RuntimeHelpers::GetObjectValue
+// RVAs: retail_167=0x00A7A660, steam_167=0x00A7A360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_GetObjectValue = 44858u;
+
+// [function] ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor | void ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.CompilerServices.RuntimeHelpers::RunClassConstructor
+// RVAs: retail_167=0x00A7A680, steam_167=0x00A7A380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor = 44859u;
+
+// [function] ves_icall_System_Object_MemberwiseClone | int ves_icall_System_Object_MemberwiseClone(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Object::MemberwiseClone
+// RVAs: retail_167=0x00A7A700, steam_167=0x00A7A400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Object_MemberwiseClone = 44860u;
+
+// [function] ves_icall_System_ValueType_InternalGetHashCode | uint32_t ves_icall_System_ValueType_InternalGetHashCode(int *param_1,int *param_2)
+// [verified: script binding table] Mono corlib internal call: System.ValueType::InternalGetHashCode
+// RVAs: retail_167=0x00A7A710, steam_167=0x00A7A410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ValueType_InternalGetHashCode = 44861u;
+
+// [function] ves_icall_System_ValueType_InternalEquals | uint32_t ves_icall_System_ValueType_InternalEquals(int *param_1,int *param_2,int *param_3)
+// [verified: script binding table] Mono corlib internal call: System.ValueType::InternalEquals
+// RVAs: retail_167=0x00A7A890, steam_167=0x00A7A590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ValueType_InternalEquals = 44862u;
+
+// [function] ves_icall_System_Object_GetType | void ves_icall_System_Object_GetType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Object::GetType
+// RVAs: retail_167=0x00A7AB70, steam_167=0x00A7A870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Object_GetType = 44863u;
+
+// [function] ves_icall_System_MonoType_type_from_obj | void ves_icall_System_MonoType_type_from_obj(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::type_from_obj
+// RVAs: retail_167=0x00A7ABB0, steam_167=0x00A7A8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_type_from_obj = 44864u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_getToken | void ves_icall_System_Reflection_Emit_ModuleBuilder_getToken(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::getToken
+// RVAs: retail_167=0x00A7ABF0, steam_167=0x00A7A8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_getToken = 44865u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_getMethodToken | void ves_icall_System_Reflection_Emit_ModuleBuilder_getMethodToken(int param_1,int param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::getMethodToken
+// RVAs: retail_167=0x00A7AC30, steam_167=0x00A7A930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_getMethodToken = 44866u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_WriteToFile | void ves_icall_System_Reflection_Emit_ModuleBuilder_WriteToFile(uint32_t *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::WriteToFile
+// RVAs: retail_167=0x00A7AC70, steam_167=0x00A7A970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_WriteToFile = 44867u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_build_metadata | void ves_icall_System_Reflection_Emit_ModuleBuilder_build_metadata(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::build_metadata
+// RVAs: retail_167=0x00A7AC80, steam_167=0x00A7A980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_build_metadata = 44868u;
+
+// [function] ves_icall_System_Type_internal_from_name | int ves_icall_System_Type_internal_from_name(uint32_t param_1,char param_2)
+// [verified: script binding table] Mono corlib internal call: System.Type::internal_from_name
+// RVAs: retail_167=0x00A7AE00, steam_167=0x00A7AB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_internal_from_name = 44871u;
+
+// [function] type_from_handle | void type_from_handle(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("type_from_handle")
+// RVAs: retail_167=0x00A8D530, steam_167=0x00A7AB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t type_from_handle = 44872u;
+
+// [function] ves_icall_System_Type_Equals | uint32_t ves_icall_System_Type_Equals(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Type::Equals
+// RVAs: retail_167=0x00A7AE60, steam_167=0x00A7AB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_Equals = 44873u;
+
+// [function] ves_icall_System_Type_GetTypeCode | uint32_t ves_icall_System_Type_GetTypeCode(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetTypeCode, System.Type::GetTypeCodeInternal
+// RVAs: retail_167=0x00A7AE90, steam_167=0x00A7ABC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetTypeCode = 44874u;
+
+// [function] ves_icall_System_Type_type_is_subtype_of | uint32_t ves_icall_System_Type_type_is_subtype_of(int param_1,int param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Type::type_is_subtype_of
+// RVAs: retail_167=0x00A7B050, steam_167=0x00A7AD80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_type_is_subtype_of = 44875u;
+
+// [function] ves_icall_System_Type_type_is_assignable_from | uint32_t ves_icall_System_Type_type_is_assignable_from(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Type::type_is_assignable_from
+// RVAs: retail_167=0x00A7B0D0, steam_167=0x00A7AE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_type_is_assignable_from = 44876u;
+
+// [function] ves_icall_System_Type_IsInstanceOfType | bool ves_icall_System_Type_IsInstanceOfType(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Type::IsInstanceOfType
+// RVAs: retail_167=0x00A7B140, steam_167=0x00A7AE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_IsInstanceOfType = 44877u;
+
+// [function] ves_icall_System_MonoType_get_attributes | uint32_t ves_icall_System_MonoType_get_attributes(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_attributes
+// RVAs: retail_167=0x00A7B170, steam_167=0x00A7AEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_attributes = 44878u;
+
+// [function] ves_icall_System_Reflection_FieldInfo_GetUnmanagedMarshal | uint32_t ves_icall_System_Reflection_FieldInfo_GetUnmanagedMarshal(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.FieldInfo::GetUnmanagedMarshal
+// RVAs: retail_167=0x00A7B190, steam_167=0x00A7AEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_FieldInfo_GetUnmanagedMarshal = 44879u;
+
+// [function] ves_icall_System_Reflection_FieldInfo_internal_from_handle | void ves_icall_System_Reflection_FieldInfo_internal_from_handle(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.FieldInfo::internal_from_handle
+// RVAs: retail_167=0x00A7B210, steam_167=0x00A7AF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_FieldInfo_internal_from_handle = 44880u;
+
+// [function] ves_icall_System_Reflection_MonoMethodInfo_get_method_info | void ves_icall_System_Reflection_MonoMethodInfo_get_method_info(uint16_t *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethodInfo::get_method_info
+// RVAs: retail_167=0x00A7B250, steam_167=0x00A7AF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethodInfo_get_method_info = 44881u;
+
+// [function] ves_icall_System_Reflection_MonoMethodInfo_get_parameter_info | void ves_icall_System_Reflection_MonoMethodInfo_get_parameter_info(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethodInfo::get_parameter_info
+// RVAs: retail_167=0x00A7B310, steam_167=0x00A7B040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethodInfo_get_parameter_info = 44882u;
+
+// [function] ves_icall_System_Reflection_MonoMethodInfo_get_retval_marshal | uint32_t ves_icall_System_Reflection_MonoMethodInfo_get_retval_marshal(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethodInfo::get_retval_marshal
+// RVAs: retail_167=0x00A7B340, steam_167=0x00A7B070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethodInfo_get_retval_marshal = 44883u;
+
+// [function] ves_icall_System_Reflection_MonoField_GetFieldOffset | int ves_icall_System_Reflection_MonoField_GetFieldOffset(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoField::GetFieldOffset
+// RVAs: retail_167=0x00A7B3E0, steam_167=0x00A7B110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoField_GetFieldOffset = 44884u;
+
+// [function] ves_icall_System_Reflection_MonoField_GetParentType | int ves_icall_System_Reflection_MonoField_GetParentType(int *param_1,char param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoField::GetParentType
+// RVAs: retail_167=0x00A7B3F0, steam_167=0x00A7B120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoField_GetParentType = 44885u;
+
+// [function] ves_icall_System_Reflection_MonoField_GetValueInternal | int * ves_icall_System_Reflection_MonoField_GetValueInternal(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoField::GetValueInternal
+// RVAs: retail_167=0x00A7B420, steam_167=0x00A7B150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoField_GetValueInternal = 44886u;
+
+// [function] ves_icall_System_Reflection_MonoField_SetValueInternal | void ves_icall_System_Reflection_MonoField_SetValueInternal(int *param_1,uint32_t param_2,uint8_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoField::SetValueInternal
+// RVAs: retail_167=0x00A7B5F0, steam_167=0x00A7B320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoField_SetValueInternal = 44888u;
+
+// [function] ves_icall_System_Reflection_MonoGenericCMethod_get_ReflectedType | void ves_icall_System_Reflection_MonoGenericCMethod_get_ReflectedType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericCMethod::get_ReflectedType, System.Reflection.MonoGenericMethod::get_ReflectedType
+// RVAs: retail_167=0x00A7B770, steam_167=0x00A7B4A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericCMethod_get_ReflectedType = 44889u;
+
+// [function] ves_icall_System_Reflection_MonoPropertyInfo_get_property_info | void ves_icall_System_Reflection_MonoPropertyInfo_get_property_info(int *param_1,uint32_t *param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoPropertyInfo::get_property_info
+// RVAs: retail_167=0x00A7B7A0, steam_167=0x00A7B4D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoPropertyInfo_get_property_info = 44890u;
+
+// [function] ves_icall_System_Reflection_MonoEventInfo_get_event_info | void ves_icall_System_Reflection_MonoEventInfo_get_event_info(int *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoEventInfo::get_event_info
+// RVAs: retail_167=0x00A7B860, steam_167=0x00A7B590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoEventInfo_get_event_info = 44891u;
+
+// [function] ves_icall_System_MonoType_GetInterfaces | int ves_icall_System_MonoType_GetInterfaces(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetInterfaces
+// RVAs: retail_167=0x00A7B990, steam_167=0x00A7B6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetInterfaces = 44892u;
+
+// [function] ves_icall_System_Type_GetInterfaceMapData | void ves_icall_System_Type_GetInterfaceMapData(int *param_1,int param_2,int *param_3,int *param_4)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetInterfaceMapData
+// RVAs: retail_167=0x00A7BB40, steam_167=0x00A7B870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetInterfaceMapData = 44893u;
+
+// [function] ves_icall_System_Type_GetPacking | void ves_icall_System_Type_GetPacking(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetPacking
+// RVAs: retail_167=0x00A7BC60, steam_167=0x00A7B990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetPacking = 44894u;
+
+// [function] ves_icall_System_MonoType_GetElementType | uint32_t ves_icall_System_MonoType_GetElementType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetElementType
+// RVAs: retail_167=0x00A7BCC0, steam_167=0x00A7B9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetElementType = 44895u;
+
+// [function] ves_icall_System_MonoType_get_BaseType | uint32_t ves_icall_System_MonoType_get_BaseType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_BaseType
+// RVAs: retail_167=0x00A7BD60, steam_167=0x00A7BA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_BaseType = 44896u;
+
+// [function] ves_icall_System_MonoType_IsPointerImpl | bool ves_icall_System_MonoType_IsPointerImpl(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::IsPointerImpl
+// RVAs: retail_167=0x00A7BDA0, steam_167=0x00A7BAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_IsPointerImpl = 44897u;
+
+// [function] ves_icall_System_MonoType_IsPrimitiveImpl | uint32_t ves_icall_System_MonoType_IsPrimitiveImpl(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::IsPrimitiveImpl
+// RVAs: retail_167=0x00A7BDC0, steam_167=0x00A7BAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_IsPrimitiveImpl = 44898u;
+
+// [function] ves_icall_System_MonoType_IsByRefImpl | uint32_t ves_icall_System_MonoType_IsByRefImpl(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::IsByRefImpl
+// RVAs: retail_167=0x00A7BDF0, steam_167=0x00A7BB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_IsByRefImpl = 44899u;
+
+// [function] ves_icall_System_MonoType_IsCOMObjectImpl | uint32_t ves_icall_System_MonoType_IsCOMObjectImpl(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::IsCOMObjectImpl
+// RVAs: retail_167=0x00A7BE10, steam_167=0x00A7BB40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_IsCOMObjectImpl = 44900u;
+
+// [function] ves_icall_System_MonoType_get_Module | void ves_icall_System_MonoType_get_Module(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_Module
+// RVAs: retail_167=0x00A7BE40, steam_167=0x00A7BB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_Module = 44901u;
+
+// [function] ves_icall_System_MonoType_get_Assembly | void ves_icall_System_MonoType_get_Assembly(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_Assembly
+// RVAs: retail_167=0x00A7BE70, steam_167=0x00A7BBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_Assembly = 44902u;
+
+// [function] ves_icall_System_MonoType_get_DeclaringType | uint32_t ves_icall_System_MonoType_get_DeclaringType(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_DeclaringType
+// RVAs: retail_167=0x00A7BEA0, steam_167=0x00A7BBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_DeclaringType = 44903u;
+
+// [function] ves_icall_System_MonoType_get_UnderlyingSystemType | uint32_t ves_icall_System_MonoType_get_UnderlyingSystemType(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_UnderlyingSystemType
+// RVAs: retail_167=0x00A7BF00, steam_167=0x00A7BC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_UnderlyingSystemType = 44904u;
+
+// [function] ves_icall_System_MonoType_get_Name | uint32_t ves_icall_System_MonoType_get_Name(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_Name
+// RVAs: retail_167=0x00A7BF50, steam_167=0x00A7BC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_Name = 44905u;
+
+// [function] ves_icall_System_MonoType_get_Namespace | uint32_t ves_icall_System_MonoType_get_Namespace(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_Namespace
+// RVAs: retail_167=0x00A7BFB0, steam_167=0x00A7BCE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_Namespace = 44906u;
+
+// [function] ves_icall_System_MonoType_GetArrayRank | uint8_t ves_icall_System_MonoType_GetArrayRank(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetArrayRank
+// RVAs: retail_167=0x00A7C000, steam_167=0x00A7BD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetArrayRank = 44907u;
+
+// [function] ves_icall_System_MonoType_GetGenericArguments | int ves_icall_System_MonoType_GetGenericArguments(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetGenericArguments
+// RVAs: retail_167=0x00A7C020, steam_167=0x00A7BD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetGenericArguments = 44908u;
+
+// [function] ves_icall_System_Type_get_IsGenericTypeDefinition | bool ves_icall_System_Type_get_IsGenericTypeDefinition(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::get_IsGenericTypeDefinition
+// RVAs: retail_167=0x00A7C180, steam_167=0x00A7BEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_get_IsGenericTypeDefinition = 44909u;
+
+// [function] ves_icall_System_Type_GetGenericTypeDefinition_impl | int * ves_icall_System_Type_GetGenericTypeDefinition_impl(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetGenericTypeDefinition_impl
+// RVAs: retail_167=0x00A7C1B0, steam_167=0x00A7BEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetGenericTypeDefinition_impl = 44910u;
+
+// [function] ves_icall_System_Type_MakeGenericType | uint32_t ves_icall_System_Type_MakeGenericType(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Type::MakeGenericType
+// RVAs: retail_167=0x00A7C210, steam_167=0x00A7BF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_MakeGenericType = 44911u;
+
+// [function] ves_icall_System_Type_get_IsGenericInstance | bool ves_icall_System_Type_get_IsGenericInstance(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::get_IsGenericInstance
+// RVAs: retail_167=0x00A7C280, steam_167=0x00A7BFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_get_IsGenericInstance = 44912u;
+
+// [function] ves_icall_System_Type_get_IsGenericType | uint32_t ves_icall_System_Type_get_IsGenericType(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::get_IsGenericType
+// RVAs: retail_167=0x00A7C2B0, steam_167=0x00A7BFE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_get_IsGenericType = 44913u;
+
+// [function] ves_icall_System_Type_GetGenericParameterPosition | uint32_t ves_icall_System_Type_GetGenericParameterPosition(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetGenericParameterPosition
+// RVAs: retail_167=0x00A7C2F0, steam_167=0x00A7C020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetGenericParameterPosition = 44914u;
+
+// [function] ves_icall_System_Type_GetGenericParameterAttributes | uint16_t ves_icall_System_Type_GetGenericParameterAttributes(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetGenericParameterAttributes
+// RVAs: retail_167=0x00A7C320, steam_167=0x00A7C050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetGenericParameterAttributes = 44915u;
+
+// [function] ves_icall_System_Type_GetGenericParameterConstraints_impl | int ves_icall_System_Type_GetGenericParameterConstraints_impl(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::GetGenericParameterConstraints_impl
+// RVAs: retail_167=0x00A7C370, steam_167=0x00A7C0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_GetGenericParameterConstraints_impl = 44916u;
+
+// [function] ves_icall_System_MonoType_get_IsGenericParameter | uint32_t ves_icall_System_MonoType_get_IsGenericParameter(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_IsGenericParameter, System.Reflection.Emit.TypeBuilder::get_IsGenericParameter
+// RVAs: retail_167=0x00A7C400, steam_167=0x00A7C130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_IsGenericParameter = 44917u;
+
+// [function] ves_icall_System_Reflection_Emit_EnumBuilder_setup_enum_type | void ves_icall_System_Reflection_Emit_EnumBuilder_setup_enum_type(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.EnumBuilder::setup_enum_type
+// RVAs: retail_167=0x00A7C430, steam_167=0x00A7C160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_EnumBuilder_setup_enum_type = 44918u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetParentType | uint32_t ves_icall_System_Reflection_MonoGenericClass_GetParentType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetParentType
+// RVAs: retail_167=0x00A7C440, steam_167=0x00A7C170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetParentType = 44919u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetInterfaces_internal | int ves_icall_System_Reflection_MonoGenericClass_GetInterfaces_internal(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetInterfaces_internal
+// RVAs: retail_167=0x00A7C520, steam_167=0x00A7C250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetInterfaces_internal = 44920u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedMethod | uint32_t ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedMethod(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetCorrespondingInflatedMethod
+// RVAs: retail_167=0x00A7C680, steam_167=0x00A7C3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedMethod = 44921u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedConstructor | uint32_t ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedConstructor(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetCorrespondingInflatedConstructor
+// RVAs: retail_167=0x00A7C700, steam_167=0x00A7C430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedConstructor = 44922u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedField | uint32_t ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedField(int *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetCorrespondingInflatedField
+// RVAs: retail_167=0x00A7C780, steam_167=0x00A7C4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetCorrespondingInflatedField = 44923u;
+
+// [function] ves_icall_System_MonoType_GetCorrespondingInflatedConstructor | uint32_t ves_icall_System_MonoType_GetCorrespondingInflatedConstructor(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetCorrespondingInflatedConstructor, System.MonoType::GetCorrespondingInflatedMethod
+// RVAs: retail_167=0x00A7C880, steam_167=0x00A7C5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetCorrespondingInflatedConstructor = 44924u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetMethods_internal | int ves_icall_System_Reflection_MonoGenericClass_GetMethods_internal(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetMethods_internal
+// RVAs: retail_167=0x00A7C8F0, steam_167=0x00A7C620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetMethods_internal = 44925u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetConstructors_internal | int ves_icall_System_Reflection_MonoGenericClass_GetConstructors_internal(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetConstructors_internal
+// RVAs: retail_167=0x00A7C9A0, steam_167=0x00A7C6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetConstructors_internal = 44926u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetFields_internal | int ves_icall_System_Reflection_MonoGenericClass_GetFields_internal(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetFields_internal
+// RVAs: retail_167=0x00A7CA70, steam_167=0x00A7C7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetFields_internal = 44927u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetProperties_internal | int ves_icall_System_Reflection_MonoGenericClass_GetProperties_internal(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetProperties_internal
+// RVAs: retail_167=0x00A7CB20, steam_167=0x00A7C850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetProperties_internal = 44928u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_GetEvents_internal | int ves_icall_System_Reflection_MonoGenericClass_GetEvents_internal(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::GetEvents_internal
+// RVAs: retail_167=0x00A7CBF0, steam_167=0x00A7C920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_GetEvents_internal = 44929u;
+
+// [function] ves_icall_System_MonoType_get_DeclaringMethod | uint32_t ves_icall_System_MonoType_get_DeclaringMethod(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::get_DeclaringMethod
+// RVAs: retail_167=0x00A7CCC0, steam_167=0x00A7C9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_get_DeclaringMethod = 44930u;
+
+// [function] ves_icall_System_Reflection_MonoMethod_GetDllImportAttribute | int ves_icall_System_Reflection_MonoMethod_GetDllImportAttribute(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethod::GetDllImportAttribute
+// RVAs: retail_167=0x00A7CD20, steam_167=0x00A7CA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethod_GetDllImportAttribute = 44931u;
+
+// [function] ves_icall_System_Reflection_MonoCMethod_GetGenericMethodDefinition_impl | uint32_t ves_icall_System_Reflection_MonoCMethod_GetGenericMethodDefinition_impl(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoCMethod::GetGenericMethodDefinition_impl, System.Reflection.MonoMethod::GetGenericMethodDefinition_impl
+// RVAs: retail_167=0x00A7CEC0, steam_167=0x00A7CBF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoCMethod_GetGenericMethodDefinition_impl = 44932u;
+
+// [function] ves_icall_System_Reflection_MonoMethod_get_IsGenericMethod | bool ves_icall_System_Reflection_MonoMethod_get_IsGenericMethod(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethod::get_IsGenericMethod
+// RVAs: retail_167=0x00A7CF20, steam_167=0x00A7CC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethod_get_IsGenericMethod = 44933u;
+
+// [function] ves_icall_System_Reflection_MonoMethod_get_IsGenericMethodDefinition | uint32_t ves_icall_System_Reflection_MonoMethod_get_IsGenericMethodDefinition(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethod::get_IsGenericMethodDefinition
+// RVAs: retail_167=0x00A7CF40, steam_167=0x00A7CC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethod_get_IsGenericMethodDefinition = 44934u;
+
+// [function] ves_icall_System_Reflection_MonoMethod_GetGenericArguments | int ves_icall_System_Reflection_MonoMethod_GetGenericArguments(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethod::GetGenericArguments
+// RVAs: retail_167=0x00A7CF70, steam_167=0x00A7CCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethod_GetGenericArguments = 44935u;
+
+// [function] ves_icall_System_Reflection_MonoCMethod_InternalInvoke | void ves_icall_System_Reflection_MonoCMethod_InternalInvoke(int param_1,int param_2,int *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoCMethod::InternalInvoke, System.Reflection.MonoMethod::InternalInvoke
+// RVAs: retail_167=0x00A7D090, steam_167=0x00A7CDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoCMethod_InternalInvoke = 44936u;
+
+// [function] ves_icall_System_Runtime_Remoting_RemotingServices_InternalExecute | uint32_t ves_icall_System_Runtime_Remoting_RemotingServices_InternalExecute(int *param_1,uint32_t *param_2,int param_3,int *param_4)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.RemotingServices::InternalExecute
+// RVAs: retail_167=0x00A7D2B0, steam_167=0x00A7CFE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_RemotingServices_InternalExecute = 44937u;
+
+// [function] ves_icall_System_Enum_ToObject | uint32_t ves_icall_System_Enum_ToObject(int *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Enum::ToObject
+// RVAs: retail_167=0x00A7D710, steam_167=0x00A7D440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Enum_ToObject = 44940u;
+
+// [function] ves_icall_System_Enum_get_value | int ves_icall_System_Enum_get_value(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Enum::get_value
+// RVAs: retail_167=0x00A7D7F0, steam_167=0x00A7D520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Enum_get_value = 44941u;
+
+// [function] ves_icall_System_MonoEnumInfo_get_enum_info | void ves_icall_System_MonoEnumInfo_get_enum_info(int *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoEnumInfo::get_enum_info
+// RVAs: retail_167=0x00A7D870, steam_167=0x00A7D5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoEnumInfo_get_enum_info = 44942u;
+
+// [function] ves_icall_System_MonoType_GetField | uint32_t ves_icall_System_MonoType_GetField(int *param_1,int param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetField
+// RVAs: retail_167=0x00A7DAC0, steam_167=0x00A7D7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetField = 44943u;
+
+// [function] ves_icall_System_MonoType_GetFields_internal | int ves_icall_System_MonoType_GetFields_internal(int *param_1,uint32_t param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetFields_internal
+// RVAs: retail_167=0x00A7DC30, steam_167=0x00A7D960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetFields_internal = 44944u;
+
+// [function] ves_icall_System_MonoType_GetMethodsByName | int ves_icall_System_MonoType_GetMethodsByName(int *param_1,int param_2,uint32_t param_3,char param_4,int param_5)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetMethodsByName
+// RVAs: retail_167=0x00A7DE70, steam_167=0x00A7DBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetMethodsByName = 44945u;
+
+// [function] ves_icall_System_MonoType_GetConstructors | int ves_icall_System_MonoType_GetConstructors(int *param_1,uint8_t param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetConstructors, System.MonoType::GetConstructors_internal
+// RVAs: retail_167=0x00A7E250, steam_167=0x00A7DF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetConstructors = 44946u;
+
+// [function] ves_icall_System_MonoType_GetPropertiesByName | int ves_icall_System_MonoType_GetPropertiesByName(int *param_1,int param_2,uint32_t param_3,char param_4)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetPropertiesByName
+// RVAs: retail_167=0x00A7E470, steam_167=0x00A7E1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetPropertiesByName = 44947u;
+
+// [function] ves_icall_System_MonoType_InternalGetEvent | uint32_t ves_icall_System_MonoType_InternalGetEvent(int *param_1,uint32_t param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::InternalGetEvent
+// RVAs: retail_167=0x00A7E870, steam_167=0x00A7E5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_InternalGetEvent = 44948u;
+
+// [function] ves_icall_System_MonoType_GetEvents_internal | int ves_icall_System_MonoType_GetEvents_internal(int *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetEvents_internal
+// RVAs: retail_167=0x00A7E990, steam_167=0x00A7E6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetEvents_internal = 44949u;
+
+// [function] ves_icall_System_MonoType_GetNestedType | uint32_t ves_icall_System_MonoType_GetNestedType(int *param_1,uint32_t param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetNestedType
+// RVAs: retail_167=0x00A7EBD0, steam_167=0x00A7E900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetNestedType = 44950u;
+
+// [function] ves_icall_System_MonoType_GetNestedTypes | int ves_icall_System_MonoType_GetNestedTypes(int *param_1,uint8_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::GetNestedTypes
+// RVAs: retail_167=0x00A7ECB0, steam_167=0x00A7E9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_GetNestedTypes = 44951u;
+
+// [function] ves_icall_System_Reflection_Assembly_InternalGetType | uint32_t ves_icall_System_Reflection_Assembly_InternalGetType(int *param_1,int param_2,uint32_t param_3,char param_4,uint8_t param_5)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::InternalGetType
+// RVAs: retail_167=0x00A7EE40, steam_167=0x00A7EB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_InternalGetType = 44952u;
+
+// [function] ves_icall_System_Reflection_Assembly_get_code_base | uint32_t ves_icall_System_Reflection_Assembly_get_code_base(int *param_1,char param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::get_code_base
+// RVAs: retail_167=0x00A7F060, steam_167=0x00A7ED90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_code_base = 44953u;
+
+// [function] ves_icall_System_Reflection_Assembly_get_global_assembly_cache | uint8_t ves_icall_System_Reflection_Assembly_get_global_assembly_cache(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::get_global_assembly_cache
+// RVAs: retail_167=0x00A7F120, steam_167=0x00A7EE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_global_assembly_cache = 44954u;
+
+// [function] ves_icall_System_Reflection_Assembly_load_with_partial_name | uint32_t ves_icall_System_Reflection_Assembly_load_with_partial_name(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::load_with_partial_name
+// RVAs: retail_167=0x00A7F130, steam_167=0x00A7EE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_load_with_partial_name = 44955u;
+
+// [function] ves_icall_System_Reflection_Assembly_get_location | void ves_icall_System_Reflection_Assembly_get_location(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::get_location
+// RVAs: retail_167=0x00A7F180, steam_167=0x00A7EEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_location = 44956u;
+
+// [function] ves_icall_System_Reflection_Assembly_get_ReflectionOnly | uint8_t ves_icall_System_Reflection_Assembly_get_ReflectionOnly(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::get_ReflectionOnly
+// RVAs: retail_167=0x00A7F1B0, steam_167=0x00A7EEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_ReflectionOnly = 44957u;
+
+// [function] ves_icall_System_Reflection_Assembly_InternalImageRuntimeVersion | void ves_icall_System_Reflection_Assembly_InternalImageRuntimeVersion(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::InternalImageRuntimeVersion
+// RVAs: retail_167=0x00A7F1C0, steam_167=0x00A7EEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_InternalImageRuntimeVersion = 44958u;
+
+// [function] ves_icall_System_Reflection_Assembly_get_EntryPoint | void ves_icall_System_Reflection_Assembly_get_EntryPoint(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::get_EntryPoint
+// RVAs: retail_167=0x00A7F1E0, steam_167=0x00A7EF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_EntryPoint = 44959u;
+
+// [function] ves_icall_System_Reflection_Assembly_get_ManifestModule | void ves_icall_System_Reflection_Assembly_get_ManifestModule(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::get_ManifestModule
+// RVAs: retail_167=0x00A7F220, steam_167=0x00A7EF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_ManifestModule = 44960u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetManifestResourceNames | int ves_icall_System_Reflection_Assembly_GetManifestResourceNames(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetManifestResourceNames
+// RVAs: retail_167=0x00A7F240, steam_167=0x00A7EF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceNames = 44961u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetReferencedAssemblies | int ves_icall_System_Reflection_Assembly_GetReferencedAssemblies(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetReferencedAssemblies
+// RVAs: retail_167=0x00A7F3D0, steam_167=0x00A7F100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetReferencedAssemblies = 44963u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetNamespaces | uint32_t ves_icall_System_Reflection_Assembly_GetNamespaces(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetNamespaces
+// RVAs: retail_167=0x00A7F640, steam_167=0x00A7F370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetNamespaces = 44965u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetManifestResourceInternal | uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceInternal(int param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetManifestResourceInternal
+// RVAs: retail_167=0x00A7F720, steam_167=0x00A7F450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceInternal = 44967u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetManifestResourceInfoInternal | uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceInfoInternal(int *param_1,uint32_t param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetManifestResourceInfoInternal
+// RVAs: retail_167=0x00A7F850, steam_167=0x00A7F580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceInfoInternal = 44968u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetFilesInternal | int ves_icall_System_Reflection_Assembly_GetFilesInternal(int *param_1,int param_2,char param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetFilesInternal
+// RVAs: retail_167=0x00A7FA60, steam_167=0x00A7F790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetFilesInternal = 44969u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetModulesInternal | int ves_icall_System_Reflection_Assembly_GetModulesInternal(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetModulesInternal
+// RVAs: retail_167=0x00A7FC30, steam_167=0x00A7F960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetModulesInternal = 44970u;
+
+// [function] ves_icall_System_Reflection_MethodBase_GetCurrentMethod | void ves_icall_System_Reflection_MethodBase_GetCurrentMethod(void)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MethodBase::GetCurrentMethod
+// RVAs: retail_167=0x00A7FE00, steam_167=0x00A7FB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MethodBase_GetCurrentMethod = 44971u;
+
+// [function] ves_icall_System_Reflection_MethodBase_GetMethodFromHandleInternal | void ves_icall_System_Reflection_MethodBase_GetMethodFromHandleInternal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MethodBase::GetMethodFromHandleInternal
+// RVAs: retail_167=0x00A7FE20, steam_167=0x00A7FB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MethodBase_GetMethodFromHandleInternal = 44972u;
+
+// [function] ves_icall_System_Reflection_MethodBase_GetMethodBodyInternal | void ves_icall_System_Reflection_MethodBase_GetMethodBodyInternal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MethodBase::GetMethodBodyInternal
+// RVAs: retail_167=0x00A7FE40, steam_167=0x00A7FB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MethodBase_GetMethodBodyInternal = 44973u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetExecutingAssembly | void ves_icall_System_Reflection_Assembly_GetExecutingAssembly(void)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetExecutingAssembly
+// RVAs: retail_167=0x00A7FE60, steam_167=0x00A7FB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetExecutingAssembly = 44974u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetEntryAssembly | uint32_t ves_icall_System_Reflection_Assembly_GetEntryAssembly(void)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetEntryAssembly
+// RVAs: retail_167=0x00A7FE80, steam_167=0x00A7FBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetEntryAssembly = 44975u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetCallingAssembly | void ves_icall_System_Reflection_Assembly_GetCallingAssembly(void)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetCallingAssembly
+// RVAs: retail_167=0x00A7FEA0, steam_167=0x00A7FBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetCallingAssembly = 44976u;
+
+// [function] ves_icall_System_MonoType_getFullName | uint32_t ves_icall_System_MonoType_getFullName(int *param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.MonoType::getFullName
+// RVAs: retail_167=0x00A7FEF0, steam_167=0x00A7FC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoType_getFullName = 44977u;
+
+// [function] ves_icall_System_Reflection_Assembly_FillName | void ves_icall_System_Reflection_Assembly_FillName(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::FillName
+// RVAs: retail_167=0x00A80110, steam_167=0x00A7FE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_FillName = 44979u;
+
+// [function] ves_icall_System_Reflection_Assembly_InternalGetAssemblyName | void ves_icall_System_Reflection_Assembly_InternalGetAssemblyName(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::InternalGetAssemblyName
+// RVAs: retail_167=0x00A80190, steam_167=0x00A7FEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_InternalGetAssemblyName = 44980u;
+
+// [function] ves_icall_System_Reflection_Assembly_LoadPermissions | bool ves_icall_System_Reflection_Assembly_LoadPermissions(int param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5,uint32_t *param_6,uint32_t *param_7)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::LoadPermissions
+// RVAs: retail_167=0x00A80250, steam_167=0x00A7FF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_LoadPermissions = 44981u;
+
+// [function] ves_icall_System_Reflection_Assembly_GetTypes | int ves_icall_System_Reflection_Assembly_GetTypes(int *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetTypes
+// RVAs: retail_167=0x00A80450, steam_167=0x00A80180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetTypes = 44983u;
+
+// [function] ves_icall_System_Reflection_AssemblyName_ParseName | uint32_t ves_icall_System_Reflection_AssemblyName_ParseName(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.AssemblyName::ParseName
+// RVAs: retail_167=0x00A80890, steam_167=0x00A805C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_AssemblyName_ParseName = 44984u;
+
+// [function] ves_icall_System_Reflection_Module_GetGlobalType | uint32_t ves_icall_System_Reflection_Module_GetGlobalType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::GetGlobalType
+// RVAs: retail_167=0x00A80910, steam_167=0x00A80640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_GetGlobalType = 44985u;
+
+// [function] ves_icall_System_Reflection_Module_GetGuidInternal | void ves_icall_System_Reflection_Module_GetGuidInternal(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::GetGuidInternal
+// RVAs: retail_167=0x00A80980, steam_167=0x00A806B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_GetGuidInternal = 44986u;
+
+// [function] ves_icall_System_Reflection_Module_GetPEKind | void ves_icall_System_Reflection_Module_GetPEKind(int param_1,uint32_t *param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::GetPEKind
+// RVAs: retail_167=0x00A809C0, steam_167=0x00A806F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_GetPEKind = 44987u;
+
+// [function] ves_icall_System_Reflection_Module_get_MDStreamVersion | uint32_t ves_icall_System_Reflection_Module_get_MDStreamVersion(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::get_MDStreamVersion
+// RVAs: retail_167=0x00A80A10, steam_167=0x00A80740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_get_MDStreamVersion = 44988u;
+
+// [function] ves_icall_System_Reflection_Module_InternalGetTypes | void ves_icall_System_Reflection_Module_InternalGetTypes(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::InternalGetTypes
+// RVAs: retail_167=0x00A80A40, steam_167=0x00A80770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_InternalGetTypes = 44989u;
+
+// [function] ves_icall_System_Reflection_Module_ResolveTypeToken | int ves_icall_System_Reflection_Module_ResolveTypeToken(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::ResolveTypeToken
+// RVAs: retail_167=0x00A80AD0, steam_167=0x00A80800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_ResolveTypeToken = 44991u;
+
+// [function] ves_icall_System_Reflection_Module_ResolveMethodToken | uint32_t ves_icall_System_Reflection_Module_ResolveMethodToken(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::ResolveMethodToken
+// RVAs: retail_167=0x00A80B60, steam_167=0x00A80890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_ResolveMethodToken = 44992u;
+
+// [function] ves_icall_System_Reflection_Module_ResolveStringToken | uint32_t ves_icall_System_Reflection_Module_ResolveStringToken(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::ResolveStringToken
+// RVAs: retail_167=0x00A80C00, steam_167=0x00A80930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_ResolveStringToken = 44993u;
+
+// [function] ves_icall_System_Reflection_Module_ResolveFieldToken | uint32_t ves_icall_System_Reflection_Module_ResolveFieldToken(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::ResolveFieldToken
+// RVAs: retail_167=0x00A80C70, steam_167=0x00A809A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_ResolveFieldToken = 44994u;
+
+// [function] ves_icall_System_Reflection_Module_ResolveMemberToken | uint32_t ves_icall_System_Reflection_Module_ResolveMemberToken(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Module::ResolveMemberToken
+// RVAs: retail_167=0x00A80D10, steam_167=0x00A80A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Module_ResolveMemberToken = 44995u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_create_modified_type | uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_create_modified_type(int *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::create_modified_type
+// RVAs: retail_167=0x00A80E70, steam_167=0x00A80BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_create_modified_type = 44996u;
+
+// [function] ves_icall_System_Type_IsArrayImpl | uint32_t ves_icall_System_Type_IsArrayImpl(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::IsArrayImpl
+// RVAs: retail_167=0x00A80F70, steam_167=0x00A80CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_IsArrayImpl = 44997u;
+
+// [function] ves_icall_System_Type_make_array_type | void ves_icall_System_Type_make_array_type(int *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Type::make_array_type
+// RVAs: retail_167=0x00A80FA0, steam_167=0x00A80CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_make_array_type = 44998u;
+
+// [function] ves_icall_System_Type_make_byref_type | void ves_icall_System_Type_make_byref_type(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::make_byref_type
+// RVAs: retail_167=0x00A80FD0, steam_167=0x00A80D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_make_byref_type = 44999u;
+
+// [function] ves_icall_System_Type_MakePointerType | void ves_icall_System_Type_MakePointerType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Type::MakePointerType
+// RVAs: retail_167=0x00A81000, steam_167=0x00A80D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Type_MakePointerType = 45000u;
+
+// [function] ves_icall_System_Delegate_CreateDelegate_internal_2 | uint32_t ves_icall_System_Delegate_CreateDelegate_internal_2(int *param_1,uint32_t param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Delegate::CreateDelegate_internal
+// RVAs: retail_167=0x00A81030, steam_167=0x00A80D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Delegate_CreateDelegate_internal_2 = 45001u;
+
+// [function] ves_icall_System_DateTime_GetNow | uint64_t ves_icall_System_DateTime_GetNow(void)
+// [verified: script binding table] Mono corlib internal call: System.DateTime::GetNow
+// RVAs: retail_167=0x00A810C0, steam_167=0x00A80DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_DateTime_GetNow = 45002u;
+
+// [function] ves_icall_System_CurrentSystemTimeZone_GetTimeZoneData | uint32_t ves_icall_System_CurrentSystemTimeZone_GetTimeZoneData(int *param_1,int *param_2)
+// [verified: script binding table] Mono corlib internal call: System.CurrentSystemTimeZone::GetTimeZoneData
+// RVAs: retail_167=0x00A81200, steam_167=0x00A80F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_CurrentSystemTimeZone_GetTimeZoneData = 45004u;
+
+// [function] ves_icall_System_Buffer_ByteLengthInternal | int ves_icall_System_Buffer_ByteLengthInternal(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Buffer::ByteLengthInternal
+// RVAs: retail_167=0x00A81510, steam_167=0x00A81240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Buffer_ByteLengthInternal = 45006u;
+
+// [function] ves_icall_System_Buffer_GetByteInternal | uint8_t ves_icall_System_Buffer_GetByteInternal(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Buffer::GetByteInternal
+// RVAs: retail_167=0x00A81520, steam_167=0x00A81250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Buffer_GetByteInternal = 45007u;
+
+// [function] ves_icall_System_Buffer_SetByteInternal | void ves_icall_System_Buffer_SetByteInternal(int param_1,int param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Buffer::SetByteInternal
+// RVAs: retail_167=0x00A81530, steam_167=0x00A81260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Buffer_SetByteInternal = 45008u;
+
+// [function] ves_icall_System_Buffer_BlockCopyInternal | uint32_t ves_icall_System_Buffer_BlockCopyInternal(int param_1,int param_2,int param_3,int param_4,int param_5)
+// [verified: script binding table] Mono corlib internal call: System.Buffer::BlockCopyInternal
+// RVAs: retail_167=0x00A81550, steam_167=0x00A81280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Buffer_BlockCopyInternal = 45009u;
+
+// [function] ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetTransparentProxy | uint32_t * ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetTransparentProxy(int *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.Proxies.RealProxy::InternalGetTransparentProxy
+// RVAs: retail_167=0x00A815C0, steam_167=0x00A812F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetTransparentProxy = 45010u;
+
+// [function] ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetProxyType | void ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetProxyType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.Proxies.RealProxy::InternalGetProxyType
+// RVAs: retail_167=0x00A81630, steam_167=0x00A81360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetProxyType = 45011u;
+
+// [function] ves_icall_System_Environment_get_MachineName | uint32_t ves_icall_System_Environment_get_MachineName(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_MachineName
+// RVAs: retail_167=0x00A81650, steam_167=0x00A81380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_MachineName = 45012u;
+
+// [function] ves_icall_System_Environment_get_NewLineInternal | void ves_icall_System_Environment_get_NewLineInternal(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_NewLineInternal
+// RVAs: retail_167=0x00A816A0, steam_167=0x00A813D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_NewLineInternal = 45013u;
+
+// [function] ves_icall_System_Environment_internalGetEnvironmentVariable | uint32_t ves_icall_System_Environment_internalGetEnvironmentVariable(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Environment::internalGetEnvironmentVariable
+// RVAs: retail_167=0x00A816C0, steam_167=0x00A813F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_internalGetEnvironmentVariable = 45014u;
+
+// [function] ves_icall_System_Environment_GetEnvironmentVariableNames | int ves_icall_System_Environment_GetEnvironmentVariableNames(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::GetEnvironmentVariableNames
+// RVAs: retail_167=0x00A81700, steam_167=0x00A81430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_GetEnvironmentVariableNames = 45015u;
+
+// [function] ves_icall_System_Environment_InternalSetEnvironmentVariable | void ves_icall_System_Environment_InternalSetEnvironmentVariable(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Environment::InternalSetEnvironmentVariable
+// RVAs: retail_167=0x00A817B0, steam_167=0x00A814E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_InternalSetEnvironmentVariable = 45016u;
+
+// [function] ves_icall_System_Environment_internalGetGacPath | void ves_icall_System_Environment_internalGetGacPath(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::internalGetGacPath
+// RVAs: retail_167=0x00A81830, steam_167=0x00A81560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_internalGetGacPath = 45017u;
+
+// [function] ves_icall_System_Environment_GetWindowsFolderPath | void ves_icall_System_Environment_GetWindowsFolderPath(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Environment::GetWindowsFolderPath
+// RVAs: retail_167=0x00A81850, steam_167=0x00A81580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_GetWindowsFolderPath = 45018u;
+
+// [function] ves_icall_System_Environment_GetLogicalDrivesInternal | int ves_icall_System_Environment_GetLogicalDrivesInternal(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::GetLogicalDrivesInternal
+// RVAs: retail_167=0x00A818C0, steam_167=0x00A815F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_GetLogicalDrivesInternal = 45019u;
+
+// [function] ves_icall_System_Text_Encoding_InternalCodePage | uint32_t ves_icall_System_Text_Encoding_InternalCodePage(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Text.Encoding::InternalCodePage
+// RVAs: retail_167=0x00A819F0, steam_167=0x00A81700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Text_Encoding_InternalCodePage = 45020u;
+
+// [function] ves_icall_System_Environment_get_HasShutdownStarted | bool ves_icall_System_Environment_get_HasShutdownStarted(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_HasShutdownStarted
+// RVAs: retail_167=0x00A81B10, steam_167=0x00A81820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_HasShutdownStarted = 45021u;
+
+// [function] ves_icall_System_Runtime_Remoting_Messaging_MonoMethodMessage_InitMessage | void ves_icall_System_Runtime_Remoting_Messaging_MonoMethodMessage_InitMessage(int *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.Messaging.MonoMethodMessage::InitMessage
+// RVAs: retail_167=0x00A81B30, steam_167=0x00A81840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_Messaging_MonoMethodMessage_InitMessage = 45022u;
+
+// [function] ves_icall_System_Runtime_Remoting_RemotingServices_IsTransparentProxy | uint32_t ves_icall_System_Runtime_Remoting_RemotingServices_IsTransparentProxy(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.RemotingServices::IsTransparentProxy
+// RVAs: retail_167=0x00A81B50, steam_167=0x00A81860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_RemotingServices_IsTransparentProxy = 45023u;
+
+// [function] ves_icall_System_Runtime_Remoting_Activation_ActivationServices_EnableProxyActivation | void ves_icall_System_Runtime_Remoting_Activation_ActivationServices_EnableProxyActivation(int param_1,char param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.Activation.ActivationServices::EnableProxyActivation
+// RVAs: retail_167=0x00A81B70, steam_167=0x00A81880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_Activation_ActivationServices_EnableProxyActivation = 45024u;
+
+// [function] ves_icall_System_Runtime_Remoting_Activation_ActivationServices_AllocateUninitializedClassInstance | uint32_t * ves_icall_System_Runtime_Remoting_Activation_ActivationServices_AllocateUninitializedClassInstance(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.Remoting.Activation.ActivationServices::AllocateUninitializedClassInstance
+// RVAs: retail_167=0x00A81BA0, steam_167=0x00A818B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_Remoting_Activation_ActivationServices_AllocateUninitializedClassInstance = 45025u;
+
+// [function] ves_icall_System_Environment_internalGetHome | void ves_icall_System_Environment_internalGetHome(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::internalGetHome, System.IO.Path::get_temp_path
+// RVAs: retail_167=0x00A819D0, steam_167=0x00A81920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_internalGetHome = 45026u;
+
+// [function] ves_icall_System_RuntimeMethodHandle_GetFunctionPointer | uint32_t ves_icall_System_RuntimeMethodHandle_GetFunctionPointer(void)
+// [verified: script binding table] Mono corlib internal call: System.RuntimeMethodHandle::GetFunctionPointer
+// RVAs: retail_167=0x00A81C10, steam_167=0x00A81940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_RuntimeMethodHandle_GetFunctionPointer = 45027u;
+
+// [function] ves_icall_System_Configuration_DefaultConfig_get_machine_config_path | uint32_t ves_icall_System_Configuration_DefaultConfig_get_machine_config_path(void)
+// [verified: script binding table] Mono corlib internal call: System.Configuration.DefaultConfig::get_machine_config_path, System.Environment::GetMachineConfigPath, System.Web.Util.ICalls::GetMachineConfigPath
+// RVAs: retail_167=0x00A81C20, steam_167=0x00A81950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Configuration_DefaultConfig_get_machine_config_path = 45028u;
+
+// [function] ves_icall_System_Configuration_DefaultConfig_get_bundled_machine_config | void ves_icall_System_Configuration_DefaultConfig_get_bundled_machine_config(void)
+// [verified: script binding table] Mono corlib internal call: System.Configuration.DefaultConfig::get_bundled_machine_config
+// RVAs: retail_167=0x00A81C90, steam_167=0x00A819C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Configuration_DefaultConfig_get_bundled_machine_config = 45029u;
+
+// [function] ves_icall_System_Web_Util_ICalls_GetMachineInstallDirectory | uint32_t ves_icall_System_Web_Util_ICalls_GetMachineInstallDirectory(void)
+// [verified: script binding table] Mono corlib internal call: System.Web.Util.ICalls::GetMachineInstallDirectory
+// RVAs: retail_167=0x00A81CB0, steam_167=0x00A819E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Web_Util_ICalls_GetMachineInstallDirectory = 45030u;
+
+// [function] ves_icall_System_Diagnostics_DefaultTraceListener_WriteWindowsDebugString | void ves_icall_System_Diagnostics_DefaultTraceListener_WriteWindowsDebugString(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Diagnostics.DefaultTraceListener::WriteWindowsDebugString
+// RVAs: retail_167=0x00A81D00, steam_167=0x00A81A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Diagnostics_DefaultTraceListener_WriteWindowsDebugString = 45031u;
+
+// [function] ves_icall_System_Activator_CreateInstanceInternal | uint32_t ves_icall_System_Activator_CreateInstanceInternal(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Activator::CreateInstanceInternal
+// RVAs: retail_167=0x00A81D10, steam_167=0x00A81A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Activator_CreateInstanceInternal = 45032u;
+
+// [function] ves_icall_System_Reflection_MonoMethod_get_base_definition | int ves_icall_System_Reflection_MonoMethod_get_base_definition(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoMethod::get_base_definition
+// RVAs: retail_167=0x00A81D50, steam_167=0x00A81A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoMethod_get_base_definition = 45033u;
+
+// [function] ves_icall_System_ArgIterator_Setup | void ves_icall_System_ArgIterator_Setup(int *param_1,int *param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.ArgIterator::Setup
+// RVAs: retail_167=0x00A81E40, steam_167=0x00A81B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ArgIterator_Setup = 45034u;
+
+// [function] ves_icall_System_ArgIterator_IntGetNextArg | uint32_t * ves_icall_System_ArgIterator_IntGetNextArg(uint32_t *param_1,int *param_2)
+// [verified: script binding table] Mono corlib internal call: System.ArgIterator::IntGetNextArg()
+// RVAs: retail_167=0x00A81F20, steam_167=0x00A81C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ArgIterator_IntGetNextArg = 45035u;
+
+// [function] ves_icall_System_ArgIterator_IntGetNextArg_intptr | uint32_t * ves_icall_System_ArgIterator_IntGetNextArg_intptr(uint32_t *param_1,int *param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.ArgIterator::IntGetNextArg(intptr)
+// RVAs: retail_167=0x00A81F90, steam_167=0x00A81CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ArgIterator_IntGetNextArg_intptr = 45036u;
+
+// [function] ves_icall_System_ArgIterator_IntGetNextArgType | uint32_t ves_icall_System_ArgIterator_IntGetNextArgType(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.ArgIterator::IntGetNextArgType
+// RVAs: retail_167=0x00A82030, steam_167=0x00A81D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ArgIterator_IntGetNextArgType = 45037u;
+
+// [function] ves_icall_System_TypedReference_ToObject | uint32_t ves_icall_System_TypedReference_ToObject(uint32_t *param_1,uint32_t *param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.TypedReference::ToObject, System.TypedReference::ToObjectInternal
+// RVAs: retail_167=0x00A82080, steam_167=0x00A81DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_TypedReference_ToObject = 45038u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_Prelink | void ves_icall_System_Runtime_InteropServices_Marshal_Prelink(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::Prelink
+// RVAs: retail_167=0x00A820E0, steam_167=0x00A81E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_Prelink = 45039u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_PrelinkAll | void ves_icall_System_Runtime_InteropServices_Marshal_PrelinkAll(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PrelinkAll
+// RVAs: retail_167=0x00A82130, steam_167=0x00A81E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PrelinkAll = 45040u;
+
+// [function] ves_icall_System_Char_GetDataTablePointers | void ves_icall_System_Char_GetDataTablePointers(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5,uint32_t *param_6,uint32_t *param_7)
+// [verified: script binding table] Mono corlib internal call: System.Char::GetDataTablePointers
+// RVAs: retail_167=0x00A821C0, steam_167=0x00A81EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Char_GetDataTablePointers = 45041u;
+
+// [function] ves_icall_System_Reflection_Assembly_MonoDebugger_GetMethodToken | uint32_t ves_icall_System_Reflection_Assembly_MonoDebugger_GetMethodToken(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::MonoDebugger_GetMethodToken
+// RVAs: retail_167=0x00A82210, steam_167=0x00A81F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Assembly_MonoDebugger_GetMethodToken = 45042u;
+
+// [function] ves_icall_System_Reflection_ParameterInfo_GetTypeModifiers | void ves_icall_System_Reflection_ParameterInfo_GetTypeModifiers(int param_1,uint8_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.ParameterInfo::GetTypeModifiers
+// RVAs: retail_167=0x00A822E0, steam_167=0x00A82010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_ParameterInfo_GetTypeModifiers = 45044u;
+
+// [function] ves_icall_System_Reflection_MonoPropertyInfo_GetTypeModifiers | void ves_icall_System_Reflection_MonoPropertyInfo_GetTypeModifiers(int param_1,uint8_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoPropertyInfo::GetTypeModifiers
+// RVAs: retail_167=0x00A82330, steam_167=0x00A82060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoPropertyInfo_GetTypeModifiers = 45045u;
+
+// [function] ves_icall_System_MonoCustomAttrs_IsDefinedInternal | uint8_t ves_icall_System_MonoCustomAttrs_IsDefinedInternal(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoCustomAttrs::IsDefinedInternal
+// RVAs: retail_167=0x00A82390, steam_167=0x00A820C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoCustomAttrs_IsDefinedInternal = 45046u;
+
+// [function] ves_icall_System_MonoCustomAttrs_GetCustomAttributesInternal | uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesInternal(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.MonoCustomAttrs::GetCustomAttributesInternal
+// RVAs: retail_167=0x00A823E0, steam_167=0x00A82110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesInternal = 45047u;
+
+// [function] ves_icall_System_Runtime_InteropServices_GCHandle_CheckCurrentDomain | void ves_icall_System_Runtime_InteropServices_GCHandle_CheckCurrentDomain(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.GCHandle::CheckCurrentDomain
+// RVAs: retail_167=0x00A82410, steam_167=0x00A82140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_CheckCurrentDomain = 45048u;
+
+// [function] ves_icall_Mono_Runtime_GetDisplayName | void ves_icall_Mono_Runtime_GetDisplayName(void)
+// [verified: script binding table] Mono corlib internal call: Mono.Runtime::GetDisplayName
+// RVAs: retail_167=0x00A82430, steam_167=0x00A82160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Runtime_GetDisplayName = 45049u;
+
+// [function] ves_icall_System_Convert_InternalFromBase64String | void ves_icall_System_Convert_InternalFromBase64String(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Convert::InternalFromBase64String
+// RVAs: retail_167=0x00A82680, steam_167=0x00A823B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Convert_InternalFromBase64String = 45051u;
+
+// [function] ves_icall_System_Convert_InternalFromBase64CharArray | void ves_icall_System_Convert_InternalFromBase64CharArray(int param_1,int param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Convert::InternalFromBase64CharArray
+// RVAs: retail_167=0x00A826A0, steam_167=0x00A823D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Convert_InternalFromBase64CharArray = 45052u;
+
+// [function] find_method_icall | void * __thiscall find_method_icall(const uint16_t *imap, const char *name)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A82850, steam_167=0x00A82580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t find_method_icall = 45054u;
+
+// [function] icall_desc_compare | int __cdecl icall_desc_compare(const void *key, const void *elem)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A82890, steam_167=0x00A825C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t icall_desc_compare = 45055u;
+
+// [function] mono_icall_sig_type_to_mono_type | int mono_icall_sig_type_to_mono_type(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A82BF0, steam_167=0x00A82920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_sig_type_to_mono_type = 45057u;
+
+// [function] mono_create_icall_signature | void * __cdecl mono_create_icall_signature(const char *sigstr)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A82E00, steam_167=0x00A82B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_create_icall_signature = 45058u;
+
+// [function] mono_find_jit_icall_by_name | void * __cdecl mono_find_jit_icall_by_name(const char *name)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A82EF0, steam_167=0x00A82C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_find_jit_icall_by_name = 45059u;
+
 // [function] GetOrCreateMethodBodyHeader
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A85670, steam_167=0x00A85390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetOrCreateMethodBodyHeader = 45110u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_construct_datetime_format | void ves_icall_System_Globalization_CultureInfo_construct_datetime_format(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_datetime_format
+// RVAs: retail_167=0x00A870C0, steam_167=0x00A86DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_datetime_format = 45133u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_construct_number_format | void ves_icall_System_Globalization_CultureInfo_construct_number_format(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_number_format
+// RVAs: retail_167=0x00A87290, steam_167=0x00A86FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_number_format = 45134u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_lcid | uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_lcid(uint32_t param_1,uint16_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_internal_locale_from_lcid
+// RVAs: retail_167=0x00A87790, steam_167=0x00A874B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_lcid = 45138u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_name | uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_name(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_internal_locale_from_name
+// RVAs: retail_167=0x00A877E0, steam_167=0x00A87500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_name = 45139u;
+
+// [function] ves_icall_System_Globalization_RegionInfo_construct_internal_region_from_lcid | uint32_t ves_icall_System_Globalization_RegionInfo_construct_internal_region_from_lcid(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.RegionInfo::construct_internal_region_from_lcid
+// RVAs: retail_167=0x00A87840, steam_167=0x00A87560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_RegionInfo_construct_internal_region_from_lcid = 45140u;
+
+// [function] ves_icall_System_Globalization_RegionInfo_construct_internal_region_from_name | uint32_t ves_icall_System_Globalization_RegionInfo_construct_internal_region_from_name(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.RegionInfo::construct_internal_region_from_name
+// RVAs: retail_167=0x00A87890, steam_167=0x00A875B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_RegionInfo_construct_internal_region_from_name = 45141u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_internal_get_cultures | int ves_icall_System_Globalization_CultureInfo_internal_get_cultures(char param_1,char param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::internal_get_cultures
+// RVAs: retail_167=0x00A878F0, steam_167=0x00A87610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_internal_get_cultures = 45142u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_internal_is_lcid_neutral | uint32_t ves_icall_System_Globalization_CultureInfo_internal_is_lcid_neutral(uint16_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::internal_is_lcid_neutral
+// RVAs: retail_167=0x00A87AC0, steam_167=0x00A877E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_internal_is_lcid_neutral = 45143u;
+
+// [function] ves_icall_System_Globalization_CompareInfo_assign_sortkey | void ves_icall_System_Globalization_CompareInfo_assign_sortkey(uint32_t param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CompareInfo::assign_sortkey(object,string,System.Globalization.CompareOptions)
+// RVAs: retail_167=0x00A87B10, steam_167=0x00A87830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CompareInfo_assign_sortkey = 45144u;
+
+// [function] ves_icall_System_Threading_Thread_current_lcid | uint32_t ves_icall_System_Threading_Thread_current_lcid(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::current_lcid()
+// RVAs: retail_167=0x00A87B70, steam_167=0x00A87890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_current_lcid = 45145u;
+
+// [function] ves_icall_Mono_Globalization_Unicode_Normalization_load_normalization_resource | void ves_icall_Mono_Globalization_Unicode_Normalization_load_normalization_resource(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5,uint32_t *param_6)
+// [verified: script binding table] Mono corlib internal call: Mono.Globalization.Unicode.Normalization::load_normalization_resource
+// RVAs: retail_167=0x00A880F0, steam_167=0x00A87E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Globalization_Unicode_Normalization_load_normalization_resource = 45150u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_current_locale | uint8_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_current_locale(void)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_internal_locale_from_current_locale
+// RVAs: retail_167=0x00A881B0, steam_167=0x00A87ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_current_locale = 45152u;
+
+// [function] ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_specific_name | uint8_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_specific_name(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CultureInfo::construct_internal_locale_from_specific_name
+// RVAs: retail_167=0x00A881E0, steam_167=0x00A87F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CultureInfo_construct_internal_locale_from_specific_name = 45153u;
+
+// [function] ves_icall_System_Globalization_CompareInfo_internal_compare | void ves_icall_System_Globalization_CompareInfo_internal_compare(void)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CompareInfo::internal_compare(string,int,int,string,int,int,System.Globalization.CompareOptions)
+// RVAs: retail_167=0x00A88210, steam_167=0x00A87F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CompareInfo_internal_compare = 45154u;
+
+// [function] ves_icall_System_Globalization_CompareInfo_internal_index_string_int_int_string | void ves_icall_System_Globalization_CompareInfo_internal_index_string_int_int_string(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CompareInfo::internal_index(string,int,int,string,System.Globalization.CompareOptions,bool)
+// RVAs: retail_167=0x00A88240, steam_167=0x00A87F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CompareInfo_internal_index_string_int_int_string = 45155u;
+
+// [function] ves_icall_System_Globalization_CompareInfo_internal_index_string_int_int_char | int ves_icall_System_Globalization_CompareInfo_internal_index_string_int_int_char(uint32_t param_1,int param_2,int param_3,int param_4,short param_5,uint32_t param_6,char param_7)
+// [verified: script binding table] Mono corlib internal call: System.Globalization.CompareInfo::internal_index(string,int,int,char,System.Globalization.CompareOptions,bool)
+// RVAs: retail_167=0x00A88260, steam_167=0x00A87F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Globalization_CompareInfo_internal_index_string_int_int_char = 45156u;
+
+// [function] ves_icall_System_String_InternalReplace_string_string_CompareInfo | void ves_icall_System_String_InternalReplace_string_string_CompareInfo(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalReplace(string,string,System.Globalization.CompareInfo)
+// RVAs: retail_167=0x00A882C0, steam_167=0x00A87FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalReplace_string_string_CompareInfo = 45157u;
+
+// [function] cominterop_get_function_pointer
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("cominterop_get_function_pointer")
+// RVAs: retail_167=0x00A884B0, steam_167=0x00A881D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cominterop_get_function_pointer = 45162u;
+
+// [function] cominterop_object_is_rcw
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("cominterop_object_is_rcw")
+// RVAs: retail_167=0x00A884C0, steam_167=0x00A881E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cominterop_object_is_rcw = 45163u;
+
+// [function] cominterop_get_method_interface | void cominterop_get_method_interface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("cominterop_get_method_interface")
+// RVAs: retail_167=0x00A88640, steam_167=0x00A88360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cominterop_get_method_interface = 45165u;
+
+// [function] mono_array_to_savearray | uint32_t mono_array_to_savearray(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_array_to_savearray")
+// RVAs: retail_167=0x00A88980, steam_167=0x00A886A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_to_savearray = 45170u;
+
+// [function] mono_array_to_lparray
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_array_to_lparray")
+// RVAs: retail_167=0x00A889B0, steam_167=0x00A886D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_to_lparray = 45171u;
+
+// [function] mono_byvalarray_to_array | void mono_byvalarray_to_array(uint32_t *param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_byvalarray_to_array")
+// RVAs: retail_167=0x00A889C0, steam_167=0x00A886E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_byvalarray_to_array = 45172u;
+
+// [function] mono_array_to_byvalarray | void mono_array_to_byvalarray(uint32_t param_1,uint32_t *param_2,int param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_array_to_byvalarray")
+// RVAs: retail_167=0x00A88A70, steam_167=0x00A88790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_to_byvalarray = 45173u;
+
+// [function] mono_string_utf8_to_builder
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_utf8_to_builder")
+// RVAs: retail_167=0x00A88B60, steam_167=0x00A88880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_utf8_to_builder = 45174u;
+
+// [function] mono_string_utf16_to_builder | void mono_string_utf16_to_builder(int param_1,short *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_utf16_to_builder")
+// RVAs: retail_167=0x00A88C50, steam_167=0x00A88970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_utf16_to_builder = 45175u;
+
+// [function] mono_string_builder_to_utf16 | int mono_string_builder_to_utf16(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_builder_to_utf16")
+// RVAs: retail_167=0x00A88CA0, steam_167=0x00A889C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_builder_to_utf16 = 45176u;
+
+// [function] mono_string_to_lpstr
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_lpstr")
+// RVAs: retail_167=0x00A88D30, steam_167=0x00A88A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_lpstr = 45177u;
+
+// [function] mono_string_to_ansibstr
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_ansibstr")
+// RVAs: retail_167=0x00A88DE0, steam_167=0x00A88B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_ansibstr = 45178u;
+
+// [function] mono_string_to_bstr | void mono_string_to_bstr(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_bstr")
+// RVAs: retail_167=0x00A88DF0, steam_167=0x00A88B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_bstr = 45179u;
+
+// [function] mono_free_bstr | void mono_free_bstr(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_free_bstr")
+// RVAs: retail_167=0x00A8E0F0, steam_167=0x00A88B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_free_bstr = 45180u;
+
+// [function] mono_string_to_byvalstr | void mono_string_to_byvalstr(int param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_byvalstr")
+// RVAs: retail_167=0x00A88E10, steam_167=0x00A88B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_byvalstr = 45181u;
+
+// [function] mono_string_to_byvalwstr | void mono_string_to_byvalwstr(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_byvalwstr")
+// RVAs: retail_167=0x00A88EC0, steam_167=0x00A88BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_byvalwstr = 45182u;
+
+// [function] mono_delegate_end_invoke | uint32_t mono_delegate_end_invoke(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_delegate_end_invoke")
+// RVAs: retail_167=0x00A8A910, steam_167=0x00A8A640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_delegate_end_invoke = 45223u;
+
+// [function] mono_remoting_wrapper | uint32_t mono_remoting_wrapper(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_remoting_wrapper")
+// RVAs: retail_167=0x00A8AE80, steam_167=0x00A8ABB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_remoting_wrapper = 45226u;
+
+// [function] mono_marshal_xdomain_copy_value | int mono_marshal_xdomain_copy_value(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_xdomain_copy_value")
+// RVAs: retail_167=0x00A8B0C0, steam_167=0x00A8ADF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_xdomain_copy_value = 45228u;
+
+// [function] mono_marshal_xdomain_copy_out_value | void mono_marshal_xdomain_copy_out_value(uint32_t *param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_xdomain_copy_out_value")
+// RVAs: retail_167=0x00A8B210, steam_167=0x00A8AF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_xdomain_copy_out_value = 45229u;
+
+// [function] mono_marshal_set_domain_by_id
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_set_domain_by_id")
+// RVAs: retail_167=0x00A8B390, steam_167=0x00A8B0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_set_domain_by_id = 45232u;
+
+// [function] mono_marshal_check_domain_image
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_check_domain_image")
+// RVAs: retail_167=0x00A8B480, steam_167=0x00A8B1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_check_domain_image = 45234u;
+
+// [function] mono_upgrade_remote_class_wrapper
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_upgrade_remote_class_wrapper")
+// RVAs: retail_167=0x00A8D560, steam_167=0x00A8D260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_upgrade_remote_class_wrapper = 45240u;
+
+// [function] mono_marshal_free | void mono_marshal_free(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_free")
+// RVAs: retail_167=0x00A8E200, steam_167=0x00A8D9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_free = 45243u;
+
+// [function] mono_marshal_free_array
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_free_array")
+// RVAs: retail_167=0x00A8DCB0, steam_167=0x00A8D9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_free_array = 45244u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_ReAllocHGlobal | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReAllocHGlobal(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::ReAllocHGlobal
+// RVAs: retail_167=0x00A8DCE0, steam_167=0x00A8D9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReAllocHGlobal = 45245u;
+
+// [function] mono_marshal_string_to_utf16
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_string_to_utf16")
+// RVAs: retail_167=0x00A8DCF0, steam_167=0x00A8DA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_string_to_utf16 = 45246u;
+
+// [function] mono_marshal_set_last_error
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_set_last_error")
+// RVAs: retail_167=0x00A8DD00, steam_167=0x00A8DA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_set_last_error = 45247u;
+
+// [function] mono_marshal_set_last_error_windows
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_set_last_error_windows")
+// RVAs: retail_167=0x00A8DD20, steam_167=0x00A8DA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_set_last_error_windows = 45248u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_copy_to_unmanaged | void ves_icall_System_Runtime_InteropServices_Marshal_copy_to_unmanaged(uint32_t *param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::copy_to_unmanaged
+// RVAs: retail_167=0x00A8DD40, steam_167=0x00A8DA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_copy_to_unmanaged = 45249u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_copy_from_unmanaged | void ves_icall_System_Runtime_InteropServices_Marshal_copy_from_unmanaged(int param_1,int param_2,uint32_t *param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::copy_from_unmanaged
+// RVAs: retail_167=0x00A8DE30, steam_167=0x00A8DB40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_copy_from_unmanaged = 45250u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_ReadByte | uint8_t ves_icall_System_Runtime_InteropServices_Marshal_ReadByte(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::ReadByte
+// RVAs: retail_167=0x00A8DF30, steam_167=0x00A8DC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReadByte = 45251u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_ReadInt16 | uint16_t ves_icall_System_Runtime_InteropServices_Marshal_ReadInt16(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::ReadInt16
+// RVAs: retail_167=0x00A8DF40, steam_167=0x00A8DC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReadInt16 = 45252u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_ReadInt32 | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReadInt32(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::ReadInt32, System.Runtime.InteropServices.Marshal::ReadIntPtr
+// RVAs: retail_167=0x00A8DF20, steam_167=0x00A8DC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReadInt32 = 45253u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_ReadInt64 | uint64_t ves_icall_System_Runtime_InteropServices_Marshal_ReadInt64(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::ReadInt64
+// RVAs: retail_167=0x00A8DF50, steam_167=0x00A8DC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReadInt64 = 45254u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_WriteByte | void ves_icall_System_Runtime_InteropServices_Marshal_WriteByte(int param_1,int param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::WriteByte
+// RVAs: retail_167=0x00A8DF60, steam_167=0x00A8DC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_WriteByte = 45255u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_WriteInt32 | void ves_icall_System_Runtime_InteropServices_Marshal_WriteInt32(int param_1,int param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::WriteInt32, System.Runtime.InteropServices.Marshal::WriteIntPtr
+// RVAs: retail_167=0x00A8DF70, steam_167=0x00A8DC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_WriteInt32 = 45256u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_WriteInt16 | void ves_icall_System_Runtime_InteropServices_Marshal_WriteInt16(int param_1,int param_2,uint16_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::WriteInt16
+// RVAs: retail_167=0x00A8DF80, steam_167=0x00A8DC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_WriteInt16 = 45257u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_WriteInt64 | void ves_icall_System_Runtime_InteropServices_Marshal_WriteInt64(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::WriteInt64
+// RVAs: retail_167=0x00A8DFA0, steam_167=0x00A8DCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_WriteInt64 = 45258u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringAnsi_intptr | void ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringAnsi_intptr(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStringAnsi(intptr)
+// RVAs: retail_167=0x00A8DFC0, steam_167=0x00A8DCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringAnsi_intptr = 45259u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringAnsi_intptr_int | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringAnsi_intptr_int(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStringAnsi(intptr,int)
+// RVAs: retail_167=0x00A8DFE0, steam_167=0x00A8DCF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringAnsi_intptr_int = 45260u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringUni_intptr | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringUni_intptr(short *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStringUni(intptr)
+// RVAs: retail_167=0x00A8E030, steam_167=0x00A8DD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringUni_intptr = 45261u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringUni_intptr_int | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringUni_intptr_int(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStringUni(intptr,int)
+// RVAs: retail_167=0x00A8E070, steam_167=0x00A8DD80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStringUni_intptr_int = 45262u;
+
+// [function] mono_string_from_bstr | uint32_t mono_string_from_bstr(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_from_bstr")
+// RVAs: retail_167=0x00A8E0C0, steam_167=0x00A8DDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_from_bstr = 45263u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_AddRef | void ves_icall_System_Runtime_InteropServices_Marshal_AddRef(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::AddRef
+// RVAs: retail_167=0x00A8E100, steam_167=0x00A8DE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_AddRef = 45264u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_QueryInterface | void ves_icall_System_Runtime_InteropServices_Marshal_QueryInterface(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::QueryInterface
+// RVAs: retail_167=0x00A8E110, steam_167=0x00A8DE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_QueryInterface = 45265u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_Release | void ves_icall_System_Runtime_InteropServices_Marshal_Release(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::Release
+// RVAs: retail_167=0x00A8E130, steam_167=0x00A8DE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_Release = 45266u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_GetComSlotForMethodInfoInternal | void ves_icall_System_Runtime_InteropServices_Marshal_GetComSlotForMethodInfoInternal(void)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::GetComSlotForMethodInfoInternal
+// RVAs: retail_167=0x00A8E140, steam_167=0x00A8DE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_GetComSlotForMethodInfoInternal = 45267u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_GetLastWin32Error | void ves_icall_System_Runtime_InteropServices_Marshal_GetLastWin32Error(void)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::GetLastWin32Error
+// RVAs: retail_167=0x00A8E150, steam_167=0x00A8DE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_GetLastWin32Error = 45268u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_StringToHGlobalAnsi | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_StringToHGlobalAnsi(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::StringToHGlobalAnsi
+// RVAs: retail_167=0x00A8E160, steam_167=0x00A8DE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_StringToHGlobalAnsi = 45269u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_StringToHGlobalUni | int ves_icall_System_Runtime_InteropServices_Marshal_StringToHGlobalUni(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::StringToHGlobalUni
+// RVAs: retail_167=0x00A8E170, steam_167=0x00A8DE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_StringToHGlobalUni = 45270u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_AllocHGlobal | int ves_icall_System_Runtime_InteropServices_Marshal_AllocHGlobal(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::AllocHGlobal
+// RVAs: retail_167=0x00A8E1B0, steam_167=0x00A8DEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_AllocHGlobal = 45271u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_FreeHGlobal | void ves_icall_System_Runtime_InteropServices_Marshal_FreeHGlobal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::FreeHGlobal
+// RVAs: retail_167=0x00A8E1E0, steam_167=0x00A8DEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_FreeHGlobal = 45272u;
+
+// [function] mono_marshal_alloc | void mono_marshal_alloc(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_alloc")
+// RVAs: retail_167=0x00A8E1F0, steam_167=0x00A8DEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_alloc = 45273u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_ReAllocCoTaskMem | void ves_icall_System_Runtime_InteropServices_Marshal_ReAllocCoTaskMem(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::ReAllocCoTaskMem
+// RVAs: retail_167=0x00A8E210, steam_167=0x00A8DF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_ReAllocCoTaskMem = 45274u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_UnsafeAddrOfPinnedArrayElement | int ves_icall_System_Runtime_InteropServices_Marshal_UnsafeAddrOfPinnedArrayElement(uint32_t *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::UnsafeAddrOfPinnedArrayElement
+// RVAs: retail_167=0x00A8E230, steam_167=0x00A8DF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_UnsafeAddrOfPinnedArrayElement = 45275u;
+
+// [function] ves_icall_System_ComObject_CreateRCW | uint32_t * ves_icall_System_ComObject_CreateRCW(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.__ComObject::CreateRCW
+// RVAs: retail_167=0x00A8E250, steam_167=0x00A8DF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ComObject_CreateRCW = 45276u;
+
+// [function] ves_icall_System_ComObject_Finalizer | void ves_icall_System_ComObject_Finalizer(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.__ComObject::Finalizer
+// RVAs: retail_167=0x00A8E2A0, steam_167=0x00A8DF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ComObject_Finalizer = 45278u;
+
+// [function] ves_icall_System_ComObject_FindInterface | void ves_icall_System_ComObject_FindInterface(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.__ComObject::FindInterface
+// RVAs: retail_167=0x00A8E2F0, steam_167=0x00A8DFE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ComObject_FindInterface = 45279u;
+
+// [function] ves_icall_System_ComObject_CacheInterface | void ves_icall_System_ComObject_CacheInterface(int param_1,int param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.__ComObject::CacheInterface
+// RVAs: retail_167=0x00A8E360, steam_167=0x00A8E050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ComObject_CacheInterface = 45280u;
+
+// [function] ves_icall_System_ComObject_GetIUnknown | void ves_icall_System_ComObject_GetIUnknown(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.__ComObject::GetIUnknown
+// RVAs: retail_167=0x00A8E3D0, steam_167=0x00A8E0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ComObject_GetIUnknown = 45281u;
+
+// [function] ves_icall_System_ComObject_SetIUnknown | void ves_icall_System_ComObject_SetIUnknown(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.__ComObject::SetIUnknown
+// RVAs: retail_167=0x00A8E410, steam_167=0x00A8E100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_ComObject_SetIUnknown = 45282u;
+
+// [function] mono_delegate_to_ftnptr | int mono_delegate_to_ftnptr(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_delegate_to_ftnptr")
+// RVAs: retail_167=0x00A8E9F0, steam_167=0x00A8E6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_delegate_to_ftnptr = 45288u;
+
+// [function] mono_string_builder_to_utf8
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_builder_to_utf8")
+// RVAs: retail_167=0x00A8EA60, steam_167=0x00A8E750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_builder_to_utf8 = 45289u;
+
+// [function] mono_delegate_begin_invoke | int mono_delegate_begin_invoke(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_delegate_begin_invoke")
+// RVAs: retail_167=0x00A8F690, steam_167=0x00A8F380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_delegate_begin_invoke = 45294u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_SizeOf | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_SizeOf(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::SizeOf
+// RVAs: retail_167=0x00A923C0, steam_167=0x00A920B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_SizeOf = 45303u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_StructureToPtr | void ves_icall_System_Runtime_InteropServices_Marshal_StructureToPtr(uint32_t *param_1,int param_2,uint8_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::StructureToPtr
+// RVAs: retail_167=0x00A92C00, steam_167=0x00A928F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_StructureToPtr = 45305u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_OffsetOf | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_OffsetOf(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::OffsetOf
+// RVAs: retail_167=0x00A92C70, steam_167=0x00A92960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_OffsetOf = 45306u;
+
+// [function] mono_struct_delete_old
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_struct_delete_old")
+// RVAs: retail_167=0x00A92DC0, steam_167=0x00A92AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_struct_delete_old = 45307u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_DestroyStructure | void ves_icall_System_Runtime_InteropServices_Marshal_DestroyStructure(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::DestroyStructure
+// RVAs: retail_167=0x00A92ED0, steam_167=0x00A92BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_DestroyStructure = 45308u;
+
+// [function] mono_marshal_asany | uint32_t mono_marshal_asany(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_asany")
+// RVAs: retail_167=0x00A92F20, steam_167=0x00A92C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_asany = 45309u;
+
+// [function] mono_ftnptr_to_delegate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_ftnptr_to_delegate")
+// RVAs: retail_167=0x00A95D90, steam_167=0x00A95A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_ftnptr_to_delegate = 45319u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure | void ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure(int param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStructure(intptr,object)
+// RVAs: retail_167=0x00A99D60, steam_167=0x00A99A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure = 45331u;
+
+// [function] ves_icall_System_Runtime_InteropServices_Marshal_GetDelegateForFunctionPointerInternal | void ves_icall_System_Runtime_InteropServices_Marshal_GetDelegateForFunctionPointerInternal(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointerInternal
+// RVAs: retail_167=0x00A99EB0, steam_167=0x00A99BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_GetDelegateForFunctionPointerInternal = 45332u;
+
+// [function] mono_marshal_free_asany | void mono_marshal_free_asany(uint32_t *param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_free_asany")
+// RVAs: retail_167=0x00A99ED0, steam_167=0x00A99BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_free_asany = 45333u;
+
+// [function] mono_marshal_init | void __cdecl mono_marshal_init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00A99FC0, steam_167=0x00A99CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_init = 45334u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileRead_intRef | uint32_t ves_icall_System_Threading_Thread_VolatileRead_intRef(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileRead(int&), System.Threading.Thread::VolatileRead(intptr&), System.Threading.Thread::VolatileRead(object&) (+2 more)
+// RVAs: retail_167=0x00ABAA00, steam_167=0x00A9DD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileRead_intRef = 45417u;
+
+// [function] ves_icall_System_Object_InternalGetHashCode | int ves_icall_System_Object_InternalGetHashCode(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Object::InternalGetHashCode
+// RVAs: retail_167=0x00A9FB40, steam_167=0x00A9F850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Object_InternalGetHashCode = 45454u;
+
+// [function] ves_icall_System_Object_obj_address | uint32_t ves_icall_System_Object_obj_address(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Object::obj_address
+// RVAs: retail_167=0x00AA1F20, steam_167=0x00AA0970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Object_obj_address = 45483u;
 
 // [function] RuntimeCompileMethod_SetDispatchCallback
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30972,6 +33752,936 @@ inline constexpr uint32_t RuntimeCompileMethod_DispatchThroughSlot = 45489u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA1360, steam_167=0x00AA1080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RuntimeInvoke_ReportUninitialized = 45495u;
+
+// [function] mono_object_new_fast
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_object_new_fast")
+// RVAs: retail_167=0x00AA1770, steam_167=0x00AA1490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_new_fast = 45500u;
+
+// [function] mono_object_new_ptrfree
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_object_new_ptrfree")
+// RVAs: retail_167=0x00AA1790, steam_167=0x00AA14B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_new_ptrfree = 45501u;
+
+// [function] mono_object_new_ptrfree_box
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_object_new_ptrfree_box")
+// RVAs: retail_167=0x00AA17F0, steam_167=0x00AA1510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_new_ptrfree_box = 45502u;
+
+// [function] mono_string_to_utf16
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_utf16")
+// RVAs: retail_167=0x00AA1B40, steam_167=0x00AA1850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_utf16 = 45513u;
+
+// [function] mono_string_to_utf8
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_utf8")
+// RVAs: retail_167=0x00AA2BB0, steam_167=0x00AA28B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_utf8 = 45528u;
+
+// [function] ves_icall_System_Array_Clone | void ves_icall_System_Array_Clone(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Array::Clone
+// RVAs: retail_167=0x00AA3B00, steam_167=0x00AA3800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Array_Clone = 45539u;
+
+// [function] mono_string_new_wrapper
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_new_wrapper")
+// RVAs: retail_167=0x00AA4440, steam_167=0x00AA4140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_new_wrapper = 45549u;
+
+// [function] mono_string_from_utf16
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_from_utf16")
+// RVAs: retail_167=0x00AA4460, steam_167=0x00AA4160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_from_utf16 = 45550u;
+
+// [function] ves_icall_System_Environment_GetCommandLineArgs | int ves_icall_System_Environment_GetCommandLineArgs(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::GetCommandLineArgs
+// RVAs: retail_167=0x00AA4CC0, steam_167=0x00AA49C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_GetCommandLineArgs = 45555u;
+
+// [function] ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngInitialize | int ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngInitialize(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.Cryptography.RNGCryptoServiceProvider::RngInitialize
+// RVAs: retail_167=0x00AA4FB0, steam_167=0x00AA4CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngInitialize = 45565u;
+
+// [function] ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngGetBytes | uint32_t ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngGetBytes(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Security.Cryptography.RNGCryptoServiceProvider::RngGetBytes
+// RVAs: retail_167=0x00AA5050, steam_167=0x00AA4D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngGetBytes = 45566u;
+
+// [function] ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngClose | void ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngClose(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Cryptography.RNGCryptoServiceProvider::RngClose
+// RVAs: retail_167=0x00AA50E0, steam_167=0x00AA4DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngClose = 45567u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_basic_init | void ves_icall_System_Reflection_Emit_ModuleBuilder_basic_init(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::basic_init
+// RVAs: retail_167=0x00AA8520, steam_167=0x00AA8220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_basic_init = 45631u;
+
+// [function] ves_icall_System_Reflection_MemberInfo_get_MetadataToken | uint32_t ves_icall_System_Reflection_MemberInfo_get_MetadataToken(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MemberInfo::get_MetadataToken, System.Reflection.Module::get_MetadataToken, System.Reflection.ParameterInfo::get_MetadataToken
+// RVAs: retail_167=0x00AAA260, steam_167=0x00AA9F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MemberInfo_get_MetadataToken = 45650u;
+
+// [function] ves_icall_System_Reflection_Emit_CustomAttributeBuilder_GetBlob | int ves_icall_System_Reflection_Emit_CustomAttributeBuilder_GetBlob(int param_1,uint32_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,int param_7)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.CustomAttributeBuilder::GetBlob
+// RVAs: retail_167=0x00AAB9C0, steam_167=0x00AAB6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_CustomAttributeBuilder_GetBlob = 45671u;
+
+// [function] ves_icall_System_Reflection_Emit_TypeBuilder_setup_internal_class | void ves_icall_System_Reflection_Emit_TypeBuilder_setup_internal_class(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::setup_internal_class
+// RVAs: retail_167=0x00AABD00, steam_167=0x00AABA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_setup_internal_class = 45672u;
+
+// [function] ves_icall_System_Reflection_Emit_TypeBuilder_setup_generic_class | void ves_icall_System_Reflection_Emit_TypeBuilder_setup_generic_class(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::setup_generic_class
+// RVAs: retail_167=0x00AABF40, steam_167=0x00AABC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_setup_generic_class = 45673u;
+
+// [function] ves_icall_System_Reflection_Emit_TypeBuilder_create_generic_class | void ves_icall_System_Reflection_Emit_TypeBuilder_create_generic_class(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::create_generic_class
+// RVAs: retail_167=0x00AABF70, steam_167=0x00AABC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_generic_class = 45674u;
+
+// [function] ves_icall_System_Reflection_Emit_TypeBuilder_create_internal_class | void ves_icall_System_Reflection_Emit_TypeBuilder_create_internal_class(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::create_internal_class
+// RVAs: retail_167=0x00AAC090, steam_167=0x00AABD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_internal_class = 45675u;
+
+// [function] ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod | uint32_t ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.MethodBuilder::MakeGenericMethod, System.Reflection.MonoMethod::MakeGenericMethod_impl
+// RVAs: retail_167=0x00AAD210, steam_167=0x00AACF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod = 45684u;
+
+// [function] ves_icall_System_Reflection_Emit_TypeBuilder_get_event_info | void ves_icall_System_Reflection_Emit_TypeBuilder_get_event_info(int *param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::get_event_info
+// RVAs: retail_167=0x00AAD9D0, steam_167=0x00AAD6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_get_event_info = 45689u;
+
+// [function] ves_icall_System_Reflection_Emit_GenericTypeParameterBuilder_initialize | void ves_icall_System_Reflection_Emit_GenericTypeParameterBuilder_initialize(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.GenericTypeParameterBuilder::initialize
+// RVAs: retail_167=0x00AADBD0, steam_167=0x00AAD8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_GenericTypeParameterBuilder_initialize = 45691u;
+
+// [function] ves_icall_System_Reflection_Emit_ModuleBuilder_getUSIndex | uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_getUSIndex(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::getUSIndex
+// RVAs: retail_167=0x00AB1320, steam_167=0x00AB1020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_getUSIndex = 45732u;
+
+// [function] ves_icall_System_Reflection_Emit_AssemblyBuilder_basic_init | void ves_icall_System_Reflection_Emit_AssemblyBuilder_basic_init(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.AssemblyBuilder::basic_init
+// RVAs: retail_167=0x00AB1710, steam_167=0x00AB1410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_AssemblyBuilder_basic_init = 45734u;
+
+// [function] ves_icall_System_Reflection_Emit_AssemblyBuilder_InternalAddModule | void ves_icall_System_Reflection_Emit_AssemblyBuilder_InternalAddModule(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.AssemblyBuilder::InternalAddModule
+// RVAs: retail_167=0x00AB18B0, steam_167=0x00AB15B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_AssemblyBuilder_InternalAddModule = 45735u;
+
+// [function] ves_icall_System_Reflection_MonoGenericClass_initialize | void ves_icall_System_Reflection_MonoGenericClass_initialize(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.MonoGenericClass::initialize
+// RVAs: retail_167=0x00AB2310, steam_167=0x00AB2010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_MonoGenericClass_initialize = 45741u;
+
+// [function] ves_icall_System_Reflection_Emit_TypeBuilder_create_runtime_class | int * ves_icall_System_Reflection_Emit_TypeBuilder_create_runtime_class(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::create_runtime_class
+// RVAs: retail_167=0x00AB2980, steam_167=0x00AB2680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_runtime_class = 45743u;
+
+// [function] ves_icall_System_Reflection_Emit_SignatureHelper_get_signature_local | int ves_icall_System_Reflection_Emit_SignatureHelper_get_signature_local(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.SignatureHelper::get_signature_local
+// RVAs: retail_167=0x00AB2B50, steam_167=0x00AB2850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_SignatureHelper_get_signature_local = 45744u;
+
+// [function] ves_icall_System_Reflection_Emit_SignatureHelper_get_signature_field | int ves_icall_System_Reflection_Emit_SignatureHelper_get_signature_field(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.SignatureHelper::get_signature_field
+// RVAs: retail_167=0x00AB2C50, steam_167=0x00AB2950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_SignatureHelper_get_signature_field = 45745u;
+
+// [function] ves_icall_System_Reflection_Emit_DynamicMethod_create_dynamic_method | void ves_icall_System_Reflection_Emit_DynamicMethod_create_dynamic_method(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.DynamicMethod::create_dynamic_method
+// RVAs: retail_167=0x00AB2D40, steam_167=0x00AB2A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Reflection_Emit_DynamicMethod_create_dynamic_method = 45746u;
+
+// [function] ves_icall_System_MonoCustomAttrs_GetCustomAttributesDataInternal | uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesDataInternal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.MonoCustomAttrs::GetCustomAttributesDataInternal
+// RVAs: retail_167=0x00AB5ED0, steam_167=0x00AB5BD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesDataInternal = 45767u;
+
+// [function] ves_icall_System_Security_SecurityManager_get_SecurityEnabled | uint32_t ves_icall_System_Security_SecurityManager_get_SecurityEnabled(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::get_SecurityEnabled
+// RVAs: retail_167=0x00AB64F0, steam_167=0x00AB61F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_SecurityManager_get_SecurityEnabled = 45776u;
+
+// [function] ves_icall_System_Security_SecurityManager_set_SecurityEnabled | void ves_icall_System_Security_SecurityManager_set_SecurityEnabled(uint8_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::set_SecurityEnabled
+// RVAs: retail_167=0x00AB6500, steam_167=0x00AB6200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_SecurityManager_set_SecurityEnabled = 45777u;
+
+// [function] ves_icall_System_Security_SecurityManager_get_CheckExecutionRights | uint8_t ves_icall_System_Security_SecurityManager_get_CheckExecutionRights(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::get_CheckExecutionRights
+// RVAs: retail_167=0x00AB6520, steam_167=0x00AB6220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_SecurityManager_get_CheckExecutionRights = 45778u;
+
+// [function] ves_icall_System_Security_SecurityManager_set_CheckExecutionRights | void ves_icall_System_Security_SecurityManager_set_CheckExecutionRights(uint8_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::set_CheckExecutionRights
+// RVAs: retail_167=0x00AB6530, steam_167=0x00AB6230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_SecurityManager_set_CheckExecutionRights = 45779u;
+
+// [function] ves_icall_System_Security_SecurityManager_GetLinkDemandSecurity | uint32_t ves_icall_System_Security_SecurityManager_GetLinkDemandSecurity(int param_1,uint32_t *param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::GetLinkDemandSecurity
+// RVAs: retail_167=0x00AB6550, steam_167=0x00AB6250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_SecurityManager_GetLinkDemandSecurity = 45780u;
+
+// [function] ves_icall_System_Environment_get_UserName | void ves_icall_System_Environment_get_UserName(void)
+// [verified: script binding table] Mono corlib internal call: System.Environment::get_UserName
+// RVAs: retail_167=0x00AB6730, steam_167=0x00AB6430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Environment_get_UserName = 45782u;
+
+// [function] ves_icall_System_Security_Principal_WindowsIdentity_GetCurrentToken | uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetCurrentToken(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsIdentity::GetCurrentToken
+// RVAs: retail_167=0x00AB6750, steam_167=0x00AB6450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetCurrentToken = 45783u;
+
+// [function] ves_icall_System_Security_Principal_WindowsIdentity_GetTokenName | uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetTokenName(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsIdentity::GetTokenName
+// RVAs: retail_167=0x00AB6790, steam_167=0x00AB6490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetTokenName = 45784u;
+
+// [function] ves_icall_System_Security_Principal_WindowsIdentity_GetUserToken | uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetUserToken(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsIdentity::GetUserToken
+// RVAs: retail_167=0x00AB6840, steam_167=0x00AB6540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetUserToken = 45785u;
+
+// [function] ves_icall_System_Security_Principal_WindowsIdentity_GetRoles | int ves_icall_System_Security_Principal_WindowsIdentity_GetRoles(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsIdentity::_GetRoles
+// RVAs: retail_167=0x00AB6850, steam_167=0x00AB6550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsIdentity_GetRoles = 45786u;
+
+// [function] ves_icall_System_Security_Principal_WindowsImpersonationContext_CloseToken | bool ves_icall_System_Security_Principal_WindowsImpersonationContext_CloseToken(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsImpersonationContext::CloseToken
+// RVAs: retail_167=0x00AB6960, steam_167=0x00AB6660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsImpersonationContext_CloseToken = 45787u;
+
+// [function] ves_icall_System_Security_Principal_WindowsImpersonationContext_DuplicateToken | uint32_t ves_icall_System_Security_Principal_WindowsImpersonationContext_DuplicateToken(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsImpersonationContext::DuplicateToken
+// RVAs: retail_167=0x00AB6980, steam_167=0x00AB6680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsImpersonationContext_DuplicateToken = 45788u;
+
+// [function] ves_icall_System_Security_Principal_WindowsImpersonationContext_SetCurrentToken | bool ves_icall_System_Security_Principal_WindowsImpersonationContext_SetCurrentToken(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsImpersonationContext::SetCurrentToken
+// RVAs: retail_167=0x00AB69B0, steam_167=0x00AB66B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsImpersonationContext_SetCurrentToken = 45789u;
+
+// [function] ves_icall_System_Security_Principal_WindowsImpersonationContext_RevertToSelf | bool ves_icall_System_Security_Principal_WindowsImpersonationContext_RevertToSelf(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsImpersonationContext::RevertToSelf
+// RVAs: retail_167=0x00AB69D0, steam_167=0x00AB66D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsImpersonationContext_RevertToSelf = 45790u;
+
+// [function] ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupId | uint32_t ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupId(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsPrincipal::IsMemberOfGroupId
+// RVAs: retail_167=0x00AB69E0, steam_167=0x00AB66E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupId = 45791u;
+
+// [function] ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupName | uint32_t ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupName(void)
+// [verified: script binding table] Mono corlib internal call: System.Security.Principal.WindowsPrincipal::IsMemberOfGroupName
+// RVAs: retail_167=0x00AB69F0, steam_167=0x00AB66F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupName = 45792u;
+
+// [function] ves_icall_Mono_Security_Cryptography_KeyPairPersistence_CanSecure | bool ves_icall_Mono_Security_Cryptography_KeyPairPersistence_CanSecure(int param_1)
+// [verified: script binding table] Mono corlib internal call: Mono.Security.Cryptography.KeyPairPersistence::_CanSecure
+// RVAs: retail_167=0x00AB6EB0, steam_167=0x00AB6BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistence_CanSecure = 45800u;
+
+// [function] ves_icall_Mono_Security_Cryptography_KeyPairPersistence_IsMachineProtected | bool ves_icall_Mono_Security_Cryptography_KeyPairPersistence_IsMachineProtected(int param_1)
+// [verified: script binding table] Mono corlib internal call: Mono.Security.Cryptography.KeyPairPersistence::_IsMachineProtected
+// RVAs: retail_167=0x00AB6EF0, steam_167=0x00AB6BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistence_IsMachineProtected = 45801u;
+
+// [function] ves_icall_Mono_Security_Cryptography_KeyPairPersistence_IsUserProtected | bool ves_icall_Mono_Security_Cryptography_KeyPairPersistence_IsUserProtected(int param_1)
+// [verified: script binding table] Mono corlib internal call: Mono.Security.Cryptography.KeyPairPersistence::_IsUserProtected
+// RVAs: retail_167=0x00AB6F00, steam_167=0x00AB6C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistence_IsUserProtected = 45802u;
+
+// [function] ves_icall_Mono_Security_Cryptography_KeyPairPersistence_ProtectMachine | bool ves_icall_Mono_Security_Cryptography_KeyPairPersistence_ProtectMachine(void)
+// [verified: script binding table] Mono corlib internal call: Mono.Security.Cryptography.KeyPairPersistence::_ProtectMachine
+// RVAs: retail_167=0x00AB6F10, steam_167=0x00AB6C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistence_ProtectMachine = 45803u;
+
+// [function] ves_icall_Mono_Security_Cryptography_KeyPairPersistence_ProtectUser | bool ves_icall_Mono_Security_Cryptography_KeyPairPersistence_ProtectUser(void)
+// [verified: script binding table] Mono corlib internal call: Mono.Security.Cryptography.KeyPairPersistence::_ProtectUser
+// RVAs: retail_167=0x00AB6F20, steam_167=0x00AB6C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistence_ProtectUser = 45804u;
+
+// [function] ves_icall_System_Security_Policy_Evidence_IsAuthenticodePresent | uint32_t ves_icall_System_Security_Policy_Evidence_IsAuthenticodePresent(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Security.Policy.Evidence::IsAuthenticodePresent
+// RVAs: retail_167=0x00AB6F30, steam_167=0x00AB6C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Security_Policy_Evidence_IsAuthenticodePresent = 45805u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Socket_internal | int ves_icall_System_Net_Sockets_Socket_Socket_internal(void)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Socket_internal(System.Net.Sockets.AddressFamily,System.Net.Sockets.SocketType,System.Net.Sockets.ProtocolType,int&)
+// RVAs: retail_167=0x00AB7580, steam_167=0x00AB7280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Socket_internal = 45813u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Close_internal | void ves_icall_System_Net_Sockets_Socket_Close_internal(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Close_internal(intptr,int&)
+// RVAs: retail_167=0x00AB7670, steam_167=0x00AB7370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Close_internal = 45814u;
+
+// [function] j_WSAGetLastError | void j_WSAGetLastError(void)
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAGetLastError
+// RVAs: retail_167=0x00AB76A0, steam_167=0x00AB73A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAGetLastError = 45815u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Available_internal | uint32_t * ves_icall_System_Net_Sockets_Socket_Available_internal(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Available_internal(intptr,int&)
+// RVAs: retail_167=0x00AB76B0, steam_167=0x00AB73B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Available_internal = 45816u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Blocking_internal | void ves_icall_System_Net_Sockets_Socket_Blocking_internal(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Blocking_internal(intptr,bool,int&)
+// RVAs: retail_167=0x00AB76F0, steam_167=0x00AB73F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Blocking_internal = 45817u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Accept_internal | int ves_icall_System_Net_Sockets_Socket_Accept_internal(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Accept_internal(intptr,int&)
+// RVAs: retail_167=0x00AB7730, steam_167=0x00AB7430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Accept_internal = 45818u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Listen_internal | void ves_icall_System_Net_Sockets_Socket_Listen_internal(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Listen_internal(intptr,int,int&)
+// RVAs: retail_167=0x00AB7760, steam_167=0x00AB7460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Listen_internal = 45819u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal | uint32_t ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::LocalEndPoint_internal(intptr,int&)
+// RVAs: retail_167=0x00AB78B0, steam_167=0x00AB75B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_LocalEndPoint_internal = 45821u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_RemoteEndPoint_internal | uint32_t ves_icall_System_Net_Sockets_Socket_RemoteEndPoint_internal(uint32_t param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::RemoteEndPoint_internal(intptr,int&)
+// RVAs: retail_167=0x00AB7910, steam_167=0x00AB7610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_RemoteEndPoint_internal = 45822u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Bind_internal | void ves_icall_System_Net_Sockets_Socket_Bind_internal(uint32_t param_1,uint32_t param_2,int *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Bind_internal(intptr,System.Net.SocketAddress,int&)
+// RVAs: retail_167=0x00AB7A70, steam_167=0x00AB7770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Bind_internal = 45824u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Poll_internal | bool ves_icall_System_Net_Sockets_Socket_Poll_internal(uint32_t param_1,int param_2,int param_3,uint32_t *param_4)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Poll_internal
+// RVAs: retail_167=0x00AB7AC0, steam_167=0x00AB77C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Poll_internal = 45825u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Connect_internal | void ves_icall_System_Net_Sockets_Socket_Connect_internal(uint32_t param_1,uint32_t param_2,int *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Connect_internal(intptr,System.Net.SocketAddress,int&)
+// RVAs: retail_167=0x00AB7C50, steam_167=0x00AB7950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Connect_internal = 45826u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Disconnect_internal | void ves_icall_System_Net_Sockets_Socket_Disconnect_internal(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Disconnect_internal(intptr,bool,int&)
+// RVAs: retail_167=0x00AB7CA0, steam_167=0x00AB79A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Disconnect_internal = 45827u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Receive_internal | int ves_icall_System_Net_Sockets_Socket_Receive_internal(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t param_5,uint32_t *param_6)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Receive_internal(intptr,byte[],int,int,System.Net.Sockets.SocketFlags,int&)
+// RVAs: retail_167=0x00AB7DE0, steam_167=0x00AB7AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Receive_internal = 45828u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_RecvFrom_internal | int ves_icall_System_Net_Sockets_Socket_RecvFrom_internal(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t param_5,uint32_t *param_6,int *param_7)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::RecvFrom_internal(intptr,byte[],int,int,System.Net.Sockets.SocketFlags,System.Net.SocketAddress&,int&)
+// RVAs: retail_167=0x00AB7E80, steam_167=0x00AB7B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_RecvFrom_internal = 45829u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Send_internal | int ves_icall_System_Net_Sockets_Socket_Send_internal(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t param_5,uint32_t *param_6)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Send_internal(intptr,byte[],int,int,System.Net.Sockets.SocketFlags,int&)
+// RVAs: retail_167=0x00AB7F60, steam_167=0x00AB7C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Send_internal = 45830u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_SendTo_internal | int ves_icall_System_Net_Sockets_Socket_SendTo_internal(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6,int *param_7)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::SendTo_internal(intptr,byte[],int,int,System.Net.Sockets.SocketFlags,System.Net.SocketAddress,int&)
+// RVAs: retail_167=0x00AB8000, steam_167=0x00AB7D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_SendTo_internal = 45831u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Select_internal | void ves_icall_System_Net_Sockets_Socket_Select_internal(int *param_1,int param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Select_internal(System.Net.Sockets.Socket[]&,int,int&)
+// RVAs: retail_167=0x00AB80A0, steam_167=0x00AB7DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Select_internal = 45832u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_GetSocketOption_obj_internal | void ves_icall_System_Net_Sockets_Socket_GetSocketOption_obj_internal(uint32_t param_1,uint32_t param_2,int param_3,int *param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::GetSocketOption_obj_internal(intptr,System.Net.Sockets.SocketOptionLevel,System.Net.Sockets.SocketOptionName,object&,int&)
+// RVAs: retail_167=0x00AB83D0, steam_167=0x00AB80D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_GetSocketOption_obj_internal = 45834u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_GetSocketOption_arr_internal | void ves_icall_System_Net_Sockets_Socket_GetSocketOption_arr_internal(uint32_t param_1,uint32_t param_2,uint32_t param_3,int *param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::GetSocketOption_arr_internal(intptr,System.Net.Sockets.SocketOptionLevel,System.Net.Sockets.SocketOptionName,byte[]&,int&)
+// RVAs: retail_167=0x00AB85F0, steam_167=0x00AB82F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_GetSocketOption_arr_internal = 45835u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_SetSocketOption_internal | void ves_icall_System_Net_Sockets_Socket_SetSocketOption_internal(uint32_t param_1,uint32_t param_2,int param_3,uint32_t *param_4,int param_5,uint16_t param_6,uint32_t *param_7)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::SetSocketOption_internal(intptr,System.Net.Sockets.SocketOptionLevel,System.Net.Sockets.SocketOptionName,object,byte[],int,int&)
+// RVAs: retail_167=0x00AB86A0, steam_167=0x00AB83A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_SetSocketOption_internal = 45837u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_Shutdown_internal | void ves_icall_System_Net_Sockets_Socket_Shutdown_internal(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::Shutdown_internal(intptr,System.Net.Sockets.SocketShutdown,int&)
+// RVAs: retail_167=0x00AB8850, steam_167=0x00AB8550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_Shutdown_internal = 45838u;
+
+// [function] ves_icall_System_Net_Sockets_Socket_WSAIoctl | uint32_t ves_icall_System_Net_Sockets_Socket_WSAIoctl(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::WSAIoctl(intptr,int,byte[],byte[],int&)
+// RVAs: retail_167=0x00AB8880, steam_167=0x00AB8580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_WSAIoctl = 45839u;
+
+// [function] ves_icall_System_Net_Dns_GetHostByName_internal | uint32_t ves_icall_System_Net_Dns_GetHostByName_internal(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: script binding table] Mono corlib internal call: System.Net.Dns::GetHostByName_internal(string,string&,string[]&,string[]&)
+// RVAs: retail_167=0x00AB8AC0, steam_167=0x00AB87C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Dns_GetHostByName_internal = 45842u;
+
+// [function] ves_icall_System_Net_Dns_GetHostByAddr_internal | uint8_t ves_icall_System_Net_Dns_GetHostByAddr_internal(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: script binding table] Mono corlib internal call: System.Net.Dns::GetHostByAddr_internal(string,string&,string[]&,string[]&)
+// RVAs: retail_167=0x00AB8B10, steam_167=0x00AB8810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Dns_GetHostByAddr_internal = 45843u;
+
+// [function] ves_icall_System_Net_Dns_GetHostName_internal | uint32_t ves_icall_System_Net_Dns_GetHostName_internal(uint32_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Net.Dns::GetHostName_internal(string&)
+// RVAs: retail_167=0x00AB8BE0, steam_167=0x00AB88E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Net_Dns_GetHostName_internal = 45844u;
+
+// [function] j_WSACleanup
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSACleanup
+// RVAs: retail_167=0x00AB8C70, steam_167=0x00AB8970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSACleanup = 45846u;
+
+// [function] ves_icall_System_String_ctor_charRef | int ves_icall_System_String_ctor_charRef(uint32_t param_1,short *param_2)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(char*)
+// RVAs: retail_167=0x00AB8D50, steam_167=0x00AB8A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_charRef = 45848u;
+
+// [function] ves_icall_System_String_ctor_char_int | int ves_icall_System_String_ctor_char_int(uint32_t param_1,uint16_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(char,int)
+// RVAs: retail_167=0x00AB8D90, steam_167=0x00AB8A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_char_int = 45849u;
+
+// [function] ves_icall_System_String_ctor_charRef_int_int | int ves_icall_System_String_ctor_charRef_int_int(uint32_t param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(char*,int,int)
+// RVAs: retail_167=0x00AB8DF0, steam_167=0x00AB8AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_charRef_int_int = 45850u;
+
+// [function] ves_icall_System_String_ctor_sbyteRef | int ves_icall_System_String_ctor_sbyteRef(uint32_t param_1,char *param_2)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(sbyte*)
+// RVAs: retail_167=0x00AB8E60, steam_167=0x00AB8B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_sbyteRef = 45851u;
+
+// [function] ves_icall_System_String_ctor_sbyteRef_int_int | void ves_icall_System_String_ctor_sbyteRef_int_int(uint32_t param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(sbyte*,int,int)
+// RVAs: retail_167=0x00AB8E90, steam_167=0x00AB8B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_sbyteRef_int_int = 45852u;
+
+// [function] ves_icall_System_String_ctor_charArr | void ves_icall_System_String_ctor_charArr(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(char[])
+// RVAs: retail_167=0x00AB8F10, steam_167=0x00AB8C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_charArr = 45853u;
+
+// [function] ves_icall_System_String_ctor_charArr_int_int | void ves_icall_System_String_ctor_charArr_int_int(uint32_t param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(char[],int,int)
+// RVAs: retail_167=0x00AB8F40, steam_167=0x00AB8C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_charArr_int_int = 45854u;
+
+// [function] ves_icall_System_String_ctor_sbyteRef_int_int_Encoding | int ves_icall_System_String_ctor_sbyteRef_int_int_Encoding(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t *param_5)
+// [verified: script binding table] Mono corlib internal call: System.String::.ctor(sbyte*,int,int,System.Text.Encoding)
+// RVAs: retail_167=0x00AB8FD0, steam_167=0x00AB8CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_ctor_sbyteRef_int_int_Encoding = 45855u;
+
+// [function] ves_icall_System_String_InternalJoin | int ves_icall_System_String_InternalJoin(int param_1,int param_2,int *param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalJoin
+// RVAs: retail_167=0x00AB9110, steam_167=0x00AB8E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalJoin = 45857u;
+
+// [function] ves_icall_System_String_InternalInsert | int ves_icall_System_String_InternalInsert(int param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalInsert
+// RVAs: retail_167=0x00AB9200, steam_167=0x00AB8F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalInsert = 45858u;
+
+// [function] ves_icall_System_String_InternalReplace_char_char | void ves_icall_System_String_InternalReplace_char_char(int param_1,short param_2,short param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalReplace(char,char)
+// RVAs: retail_167=0x00AB9280, steam_167=0x00AB8F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalReplace_char_char = 45859u;
+
+// [function] ves_icall_System_String_InternalRemove | int ves_icall_System_String_InternalRemove(int param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalRemove
+// RVAs: retail_167=0x00AB92D0, steam_167=0x00AB8FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalRemove = 45860u;
+
+// [function] ves_icall_System_String_InternalCopyTo | void ves_icall_System_String_InternalCopyTo(int param_1,int param_2,int param_3,int param_4,int param_5)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalCopyTo
+// RVAs: retail_167=0x00AB9340, steam_167=0x00AB9040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalCopyTo = 45861u;
+
+// [function] ves_icall_System_String_InternalTrim | int ves_icall_System_String_InternalTrim(int param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalTrim
+// RVAs: retail_167=0x00AB9370, steam_167=0x00AB9070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalTrim = 45862u;
+
+// [function] ves_icall_System_String_InternalIndexOfAny | int ves_icall_System_String_InternalIndexOfAny(int param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalIndexOfAny
+// RVAs: retail_167=0x00AB9470, steam_167=0x00AB9170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalIndexOfAny = 45863u;
+
+// [function] ves_icall_System_String_InternalLastIndexOfAny | int ves_icall_System_String_InternalLastIndexOfAny(int param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalLastIndexOfAny
+// RVAs: retail_167=0x00AB94C0, steam_167=0x00AB91C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalLastIndexOfAny = 45864u;
+
+// [function] ves_icall_System_String_InternalPad | int ves_icall_System_String_InternalPad(int param_1,int param_2,uint16_t param_3,char param_4)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalPad
+// RVAs: retail_167=0x00AB9510, steam_167=0x00AB9210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalPad = 45865u;
+
+// [function] ves_icall_System_String_InternalAllocateStr | void ves_icall_System_String_InternalAllocateStr(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalAllocateStr
+// RVAs: retail_167=0x00AB95D0, steam_167=0x00AB92D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalAllocateStr = 45866u;
+
+// [function] ves_icall_System_String_InternalStrcpy_string_int_string | void ves_icall_System_String_InternalStrcpy_string_int_string(int param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalStrcpy(string,int,string)
+// RVAs: retail_167=0x00AB95F0, steam_167=0x00AB92F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalStrcpy_string_int_string = 45867u;
+
+// [function] ves_icall_System_String_InternalStrcpy_string_int_string_int | void ves_icall_System_String_InternalStrcpy_string_int_string_int(int param_1,int param_2,int param_3,int param_4,int param_5)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalStrcpy(string,int,string,int,int)
+// RVAs: retail_167=0x00AB9620, steam_167=0x00AB9320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalStrcpy_string_int_string_int = 45868u;
+
+// [function] ves_icall_System_String_InternalStrcpy_string_int_charArr | void ves_icall_System_String_InternalStrcpy_string_int_charArr(int param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalStrcpy(string,int,char[])
+// RVAs: retail_167=0x00AB9650, steam_167=0x00AB9350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalStrcpy_string_int_charArr = 45869u;
+
+// [function] ves_icall_System_String_InternalStrcpy_string_int_charArr_int | void ves_icall_System_String_InternalStrcpy_string_int_charArr_int(int param_1,int param_2,int param_3,int param_4,int param_5)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalStrcpy(string,int,char[],int,int)
+// RVAs: retail_167=0x00AB9680, steam_167=0x00AB9380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalStrcpy_string_int_charArr_int = 45870u;
+
+// [function] ves_icall_System_String_InternalIntern | int * ves_icall_System_String_InternalIntern(int *param_1)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalIntern
+// RVAs: retail_167=0x00AB96B0, steam_167=0x00AB93B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalIntern = 45871u;
+
+// [function] ves_icall_System_String_InternalIsInterned | void ves_icall_System_String_InternalIsInterned(void)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalIsInterned
+// RVAs: retail_167=0x00AB96C0, steam_167=0x00AB93C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalIsInterned = 45872u;
+
+// [function] ves_icall_System_String_get_Chars | uint32_t ves_icall_System_String_get_Chars(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.String::get_Chars
+// RVAs: retail_167=0x00AB96D0, steam_167=0x00AB93D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_get_Chars = 45873u;
+
+// [function] ves_icall_System_String_InternalCharCopy | void ves_icall_System_String_InternalCharCopy(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalCharCopy
+// RVAs: retail_167=0x00AB9700, steam_167=0x00AB9400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalCharCopy = 45874u;
+
+// [function] ves_icall_System_String_InternalSplit | int ves_icall_System_String_InternalSplit(int param_1,int param_2,int param_3)
+// [verified: script binding table] Mono corlib internal call: System.String::InternalSplit
+// RVAs: retail_167=0x00AB9720, steam_167=0x00AB9420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_String_InternalSplit = 45875u;
+
+// [function] ves_icall_System_Math_Floor | void ves_icall_System_Math_Floor(uint64_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Floor
+// RVAs: retail_167=0x00AB9920, steam_167=0x00AB9620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Floor = 45876u;
+
+// [function] ves_icall_System_Math_Round | double ves_icall_System_Math_Round(double param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Round
+// RVAs: retail_167=0x00AB9940, steam_167=0x00AB9640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Round = 45877u;
+
+// [function] ves_icall_System_Math_Round2 | double ves_icall_System_Math_Round2(double param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Math::Round2
+// RVAs: retail_167=0x00AB99C0, steam_167=0x00AB96C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Round2 = 45878u;
+
+// [function] ves_icall_System_Math_Sin | void ves_icall_System_Math_Sin(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Sin
+// RVAs: retail_167=0x00AB9A80, steam_167=0x00AB9780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Sin = 45879u;
+
+// [function] ves_icall_System_Math_Cos | void ves_icall_System_Math_Cos(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Cos
+// RVAs: retail_167=0x00AB9A90, steam_167=0x00AB9790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Cos = 45880u;
+
+// [function] ves_icall_System_Math_Tan | void ves_icall_System_Math_Tan(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Tan
+// RVAs: retail_167=0x00AB9AA0, steam_167=0x00AB97A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Tan = 45881u;
+
+// [function] ves_icall_System_Math_Sinh | void ves_icall_System_Math_Sinh(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Sinh
+// RVAs: retail_167=0x00AB9AB0, steam_167=0x00AB97B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Sinh = 45882u;
+
+// [function] ves_icall_System_Math_Cosh | void ves_icall_System_Math_Cosh(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Cosh
+// RVAs: retail_167=0x00AB9AC0, steam_167=0x00AB97C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Cosh = 45883u;
+
+// [function] ves_icall_System_Math_Tanh | void ves_icall_System_Math_Tanh(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Tanh
+// RVAs: retail_167=0x00AB9AD0, steam_167=0x00AB97D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Tanh = 45884u;
+
+// [function] ves_icall_System_Math_Acos | double ves_icall_System_Math_Acos(double param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Acos
+// RVAs: retail_167=0x00AB9AE0, steam_167=0x00AB97E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Acos = 45885u;
+
+// [function] ves_icall_System_Math_Asin | double ves_icall_System_Math_Asin(double param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Asin
+// RVAs: retail_167=0x00AB9B10, steam_167=0x00AB9810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Asin = 45886u;
+
+// [function] ves_icall_System_Math_Atan | void ves_icall_System_Math_Atan(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Atan
+// RVAs: retail_167=0x00AB9B40, steam_167=0x00AB9840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Atan = 45887u;
+
+// [function] ves_icall_System_Math_Atan2 | double ves_icall_System_Math_Atan2(double param_1,double param_2)
+// [verified: script binding table] Mono corlib internal call: System.Math::Atan2
+// RVAs: retail_167=0x00AB9B50, steam_167=0x00AB9850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Atan2 = 45888u;
+
+// [function] ves_icall_System_Math_Exp | void ves_icall_System_Math_Exp(void)
+// [verified: script binding table] Mono corlib internal call: System.Math::Exp
+// RVAs: retail_167=0x00AB9BF0, steam_167=0x00AB98F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Exp = 45889u;
+
+// [function] ves_icall_System_Math_Log | double ves_icall_System_Math_Log(double param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Log
+// RVAs: retail_167=0x00AB9C00, steam_167=0x00AB9900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Log = 45890u;
+
+// [function] ves_icall_System_Math_Log10 | double ves_icall_System_Math_Log10(double param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Log10
+// RVAs: retail_167=0x00AB9C40, steam_167=0x00AB9940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Log10 = 45891u;
+
+// [function] ves_icall_System_Math_Pow | double ves_icall_System_Math_Pow(double param_1,double param_2)
+// [verified: script binding table] Mono corlib internal call: System.Math::Pow
+// RVAs: retail_167=0x00AB9C80, steam_167=0x00AB9980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Pow = 45892u;
+
+// [function] ves_icall_System_Math_Sqrt | double ves_icall_System_Math_Sqrt(double param_1)
+// [verified: script binding table] Mono corlib internal call: System.Math::Sqrt
+// RVAs: retail_167=0x00AB9DC0, steam_167=0x00AB9AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Math_Sqrt = 45893u;
+
+// [function] ves_icall_System_Threading_ThreadPool_GetAvailableThreads | void ves_icall_System_Threading_ThreadPool_GetAvailableThreads(uint32_t *param_1,uint32_t *param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.ThreadPool::GetAvailableThreads, System.Threading.ThreadPool::GetMaxThreads, System.Threading.ThreadPool::GetMinThreads
+// RVAs: retail_167=0x00AB9DE0, steam_167=0x00AB9AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_ThreadPool_GetAvailableThreads = 45894u;
+
+// [function] ves_icall_System_Threading_Thread_Thread_free_internal | void ves_icall_System_Threading_Thread_Thread_free_internal(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Thread_free_internal
+// RVAs: retail_167=0x00AB9E00, steam_167=0x00AB9B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Thread_free_internal = 45895u;
+
+// [function] ves_icall_System_Threading_Thread_SpinWait_internal | void ves_icall_System_Threading_Thread_SpinWait_internal(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SpinWait_internal
+// RVAs: retail_167=0x00AB9E10, steam_167=0x00AB9B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SpinWait_internal = 45896u;
+
+// [function] ves_icall_System_Threading_Thread_GetDomainID | uint32_t ves_icall_System_Threading_Thread_GetDomainID(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetDomainID
+// RVAs: retail_167=0x00AB9E30, steam_167=0x00AB9B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetDomainID = 45897u;
+
+// [function] ves_icall_System_Threading_Thread_GetName_internal | uint32_t ves_icall_System_Threading_Thread_GetName_internal(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetName_internal
+// RVAs: retail_167=0x00AB9E40, steam_167=0x00AB9B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetName_internal = 45898u;
+
+// [function] ves_icall_System_Threading_Thread_SetName_internal | void ves_icall_System_Threading_Thread_SetName_internal(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetName_internal
+// RVAs: retail_167=0x00AB9EA0, steam_167=0x00AB9BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SetName_internal = 45899u;
+
+// [function] ves_icall_System_Threading_Thread_GetCachedCurrentCulture | void ves_icall_System_Threading_Thread_GetCachedCurrentCulture(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetCachedCurrentCulture
+// RVAs: retail_167=0x00AB9F70, steam_167=0x00AB9C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetCachedCurrentCulture = 45901u;
+
+// [function] ves_icall_System_Threading_Thread_GetSerializedCurrentCulture | int ves_icall_System_Threading_Thread_GetSerializedCurrentCulture(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetSerializedCurrentCulture
+// RVAs: retail_167=0x00AB9F90, steam_167=0x00AB9C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetSerializedCurrentCulture = 45902u;
+
+// [function] ves_icall_System_Threading_Thread_SetCachedCurrentCulture | void ves_icall_System_Threading_Thread_SetCachedCurrentCulture(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetCachedCurrentCulture
+// RVAs: retail_167=0x00ABA0B0, steam_167=0x00AB9DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SetCachedCurrentCulture = 45904u;
+
+// [function] ves_icall_System_Threading_Thread_SetSerializedCurrentCulture | void ves_icall_System_Threading_Thread_SetSerializedCurrentCulture(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetSerializedCurrentCulture
+// RVAs: retail_167=0x00ABA0D0, steam_167=0x00AB9DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SetSerializedCurrentCulture = 45905u;
+
+// [function] ves_icall_System_Threading_Thread_GetCachedCurrentUICulture | void ves_icall_System_Threading_Thread_GetCachedCurrentUICulture(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetCachedCurrentUICulture
+// RVAs: retail_167=0x00ABA130, steam_167=0x00AB9E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetCachedCurrentUICulture = 45906u;
+
+// [function] ves_icall_System_Threading_Thread_GetSerializedCurrentUICulture | int ves_icall_System_Threading_Thread_GetSerializedCurrentUICulture(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetSerializedCurrentUICulture
+// RVAs: retail_167=0x00ABA150, steam_167=0x00AB9E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetSerializedCurrentUICulture = 45907u;
+
+// [function] ves_icall_System_Threading_Thread_SetCachedCurrentUICulture | void ves_icall_System_Threading_Thread_SetCachedCurrentUICulture(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetCachedCurrentUICulture
+// RVAs: retail_167=0x00ABA1C0, steam_167=0x00AB9EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SetCachedCurrentUICulture = 45908u;
+
+// [function] ves_icall_System_Threading_Thread_SetSerializedCurrentUICulture | void ves_icall_System_Threading_Thread_SetSerializedCurrentUICulture(int param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetSerializedCurrentUICulture
+// RVAs: retail_167=0x00ABA1E0, steam_167=0x00AB9EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SetSerializedCurrentUICulture = 45909u;
+
+// [function] ves_icall_System_Threading_Thread_CurrentThread_internal | void ves_icall_System_Threading_Thread_CurrentThread_internal(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::CurrentThread_internal
+// RVAs: retail_167=0x00ABA240, steam_167=0x00AB9F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_CurrentThread_internal = 45910u;
+
+// [function] ves_icall_System_Threading_Mutex_CreateMutex_internal | uint32_t ves_icall_System_Threading_Mutex_CreateMutex_internal(uint8_t param_1,int param_2,uint8_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Mutex::CreateMutex_internal(bool,string,bool&)
+// RVAs: retail_167=0x00ABA250, steam_167=0x00AB9F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Mutex_CreateMutex_internal = 45911u;
+
+// [function] ves_icall_System_Threading_Mutex_ReleaseMutex_internal | void ves_icall_System_Threading_Mutex_ReleaseMutex_internal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Mutex::ReleaseMutex_internal(intptr)
+// RVAs: retail_167=0x00ABA2A0, steam_167=0x00AB9FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Mutex_ReleaseMutex_internal = 45912u;
+
+// [function] ves_icall_System_Threading_Mutex_OpenMutex_internal | int ves_icall_System_Threading_Mutex_OpenMutex_internal(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Mutex::OpenMutex_internal(string,System.Security.AccessControl.MutexRights,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00ABA2B0, steam_167=0x00AB9FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Mutex_OpenMutex_internal = 45913u;
+
+// [function] ves_icall_System_Threading_Semaphore_CreateSemaphore_internal | uint32_t ves_icall_System_Threading_Semaphore_CreateSemaphore_internal(uint32_t param_1,uint32_t param_2,int param_3,uint8_t *param_4)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Semaphore::CreateSemaphore_internal(int,int,string,bool&)
+// RVAs: retail_167=0x00ABA2F0, steam_167=0x00AB9FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Semaphore_CreateSemaphore_internal = 45914u;
+
+// [function] ves_icall_System_Threading_Semaphore_ReleaseSemaphore_internal | uint32_t ves_icall_System_Threading_Semaphore_ReleaseSemaphore_internal(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Semaphore::ReleaseSemaphore_internal(intptr,int,bool&)
+// RVAs: retail_167=0x00ABA350, steam_167=0x00ABA050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Semaphore_ReleaseSemaphore_internal = 45915u;
+
+// [function] ves_icall_System_Threading_Semaphore_OpenSemaphore_internal | int ves_icall_System_Threading_Semaphore_OpenSemaphore_internal(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Semaphore::OpenSemaphore_internal(string,System.Security.AccessControl.SemaphoreRights,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00ABA380, steam_167=0x00ABA080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Semaphore_OpenSemaphore_internal = 45916u;
+
+// [function] ves_icall_System_Threading_NativeEventCalls_CreateEvent_internal | uint32_t ves_icall_System_Threading_NativeEventCalls_CreateEvent_internal(uint8_t param_1,uint8_t param_2,int param_3,uint8_t *param_4)
+// [verified: script binding table] Mono corlib internal call: System.Threading.NativeEventCalls::CreateEvent_internal(bool,bool,string,bool&)
+// RVAs: retail_167=0x00ABA3C0, steam_167=0x00ABA0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_NativeEventCalls_CreateEvent_internal = 45917u;
+
+// [function] ves_icall_System_Threading_NativeEventCalls_SetEvent_internal | void ves_icall_System_Threading_NativeEventCalls_SetEvent_internal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.NativeEventCalls::SetEvent_internal
+// RVAs: retail_167=0x00ABA420, steam_167=0x00ABA120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_NativeEventCalls_SetEvent_internal = 45918u;
+
+// [function] ves_icall_System_Threading_NativeEventCalls_ResetEvent_internal | void ves_icall_System_Threading_NativeEventCalls_ResetEvent_internal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.NativeEventCalls::ResetEvent_internal
+// RVAs: retail_167=0x00ABA430, steam_167=0x00ABA130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_NativeEventCalls_ResetEvent_internal = 45919u;
+
+// [function] ves_icall_System_Threading_NativeEventCalls_CloseEvent_internal | void ves_icall_System_Threading_NativeEventCalls_CloseEvent_internal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.NativeEventCalls::CloseEvent_internal
+// RVAs: retail_167=0x00ABA440, steam_167=0x00ABA140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_NativeEventCalls_CloseEvent_internal = 45920u;
+
+// [function] ves_icall_System_Threading_NativeEventCalls_OpenEvent_internal | int ves_icall_System_Threading_NativeEventCalls_OpenEvent_internal(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.NativeEventCalls::OpenEvent_internal(string,System.Security.AccessControl.EventWaitHandleRights,System.IO.MonoIOError&)
+// RVAs: retail_167=0x00ABA450, steam_167=0x00ABA150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_NativeEventCalls_OpenEvent_internal = 45921u;
+
+// [function] ves_icall_System_Threading_Interlocked_Increment_longRef | uint64_t ves_icall_System_Threading_Interlocked_Increment_longRef(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Increment(long&)
+// RVAs: retail_167=0x00ABA4A0, steam_167=0x00ABA190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Increment_longRef = 45922u;
+
+// [function] ves_icall_System_Threading_Interlocked_Decrement_longRef | uint64_t ves_icall_System_Threading_Interlocked_Decrement_longRef(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Decrement(long&)
+// RVAs: retail_167=0x00ABA4D0, steam_167=0x00ABA1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Decrement_longRef = 45923u;
+
+// [function] ves_icall_System_Threading_Interlocked_Exchange_TRef_T | void ves_icall_System_Threading_Interlocked_Exchange_TRef_T(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Exchange(T&,T), System.Threading.Interlocked::Exchange(int&,int), System.Threading.Interlocked::Exchange(intptr&,intptr) (+1 more)
+// RVAs: retail_167=0x00ABA680, steam_167=0x00ABA1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Exchange_TRef_T = 45924u;
+
+// [function] ves_icall_System_Threading_Interlocked_Exchange_singleRef_single | double ves_icall_System_Threading_Interlocked_Exchange_singleRef_single(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Exchange(single&,single)
+// RVAs: retail_167=0x00ABA500, steam_167=0x00ABA210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Exchange_singleRef_single = 45925u;
+
+// [function] ves_icall_System_Threading_Interlocked_Exchange_longRef_long | uint64_t ves_icall_System_Threading_Interlocked_Exchange_longRef_long(uint32_t param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Exchange(long&,long)
+// RVAs: retail_167=0x00ABA530, steam_167=0x00ABA240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Exchange_longRef_long = 45926u;
+
+// [function] ves_icall_System_Threading_Interlocked_Exchange_doubleRef_double | double ves_icall_System_Threading_Interlocked_Exchange_doubleRef_double(uint64_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Exchange(double&,double)
+// RVAs: retail_167=0x00ABA570, steam_167=0x00ABA280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Exchange_doubleRef_double = 45927u;
+
+// [function] ves_icall_System_Threading_Interlocked_CompareExchange_TRef_T_T | void ves_icall_System_Threading_Interlocked_CompareExchange_TRef_T_T(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::CompareExchange(T&,T,T), System.Threading.Interlocked::CompareExchange(int&,int,int), System.Threading.Interlocked::CompareExchange(intptr&,intptr,intptr) (+1 more)
+// RVAs: retail_167=0x00ABA5A0, steam_167=0x00ABA2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_CompareExchange_TRef_T_T = 45928u;
+
+// [function] ves_icall_System_Threading_Interlocked_CompareExchange_singleRef_single_single | double ves_icall_System_Threading_Interlocked_CompareExchange_singleRef_single_single(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::CompareExchange(single&,single,single)
+// RVAs: retail_167=0x00ABA5C0, steam_167=0x00ABA2D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_CompareExchange_singleRef_single_single = 45929u;
+
+// [function] ves_icall_System_Threading_Interlocked_CompareExchange_doubleRef_double_double | double ves_icall_System_Threading_Interlocked_CompareExchange_doubleRef_double_double(double param_1,double param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::CompareExchange(double&,double,double)
+// RVAs: retail_167=0x00ABA5F0, steam_167=0x00ABA300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_CompareExchange_doubleRef_double_double = 45930u;
+
+// [function] ves_icall_System_Threading_Interlocked_CompareExchange_longRef_long_long | uint64_t ves_icall_System_Threading_Interlocked_CompareExchange_longRef_long_long(int param_1,int param_2,int param_3,int param_4)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::CompareExchange(long&,long,long)
+// RVAs: retail_167=0x00ABA630, steam_167=0x00ABA340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_CompareExchange_longRef_long_long = 45931u;
+
+// [function] ves_icall_System_Threading_Interlocked_Add_intRef_int | int ves_icall_System_Threading_Interlocked_Add_intRef_int(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Add(int&,int)
+// RVAs: retail_167=0x00ABA6A0, steam_167=0x00ABA390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Add_intRef_int = 45932u;
+
+// [function] ves_icall_System_Threading_Interlocked_Add_longRef_long | uint64_t ves_icall_System_Threading_Interlocked_Add_longRef_long(uint32_t param_1,int param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Add(long&,long)
+// RVAs: retail_167=0x00ABA6D0, steam_167=0x00ABA3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Add_longRef_long = 45933u;
+
+// [function] ves_icall_System_Threading_Interlocked_Read | uint64_t ves_icall_System_Threading_Interlocked_Read(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Read(long&)
+// RVAs: retail_167=0x00ABA710, steam_167=0x00ABA400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Read = 45934u;
+
+// [function] ves_icall_System_Threading_Thread_ClrState | void ves_icall_System_Threading_Thread_ClrState(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::ClrState
+// RVAs: retail_167=0x00ABA740, steam_167=0x00ABA430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_ClrState = 45935u;
+
+// [function] ves_icall_System_Threading_Thread_SetState | void ves_icall_System_Threading_Thread_SetState(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::SetState
+// RVAs: retail_167=0x00ABA780, steam_167=0x00ABA470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_SetState = 45936u;
+
+// [function] ves_icall_System_Threading_Thread_GetState | uint32_t ves_icall_System_Threading_Thread_GetState(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::GetState
+// RVAs: retail_167=0x00ABA7C0, steam_167=0x00ABA4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_GetState = 45937u;
+
+// [function] ves_icall_System_Threading_Thread_ResetAbort_internal | void ves_icall_System_Threading_Thread_ResetAbort_internal(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::ResetAbort_internal()
+// RVAs: retail_167=0x00ABA850, steam_167=0x00ABA540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_ResetAbort_internal = 45939u;
+
+// [function] ves_icall_System_Threading_Thread_Resume_internal | void ves_icall_System_Threading_Thread_Resume_internal(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Resume_internal()
+// RVAs: retail_167=0x00ABA970, steam_167=0x00ABA660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Resume_internal = 45941u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileRead_byteRef | uint8_t ves_icall_System_Threading_Thread_VolatileRead_byteRef(uint8_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileRead(byte&), System.Threading.Thread::VolatileRead(sbyte&)
+// RVAs: retail_167=0x00ABA9E0, steam_167=0x00ABA6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileRead_byteRef = 45943u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileRead_int16Ref | uint16_t ves_icall_System_Threading_Thread_VolatileRead_int16Ref(uint16_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileRead(int16&), System.Threading.Thread::VolatileRead(uint&), System.Threading.Thread::VolatileRead(uint16&)
+// RVAs: retail_167=0x00ABA9F0, steam_167=0x00ABA6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileRead_int16Ref = 45944u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileRead_doubleRef | uint64_t ves_icall_System_Threading_Thread_VolatileRead_doubleRef(uint64_t *param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileRead(double&), System.Threading.Thread::VolatileRead(long&), System.Threading.Thread::VolatileRead(ulong&)
+// RVAs: retail_167=0x00ABAA10, steam_167=0x00ABA6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileRead_doubleRef = 45945u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileWrite_byteRef_byte | void ves_icall_System_Threading_Thread_VolatileWrite_byteRef_byte(uint8_t *param_1,uint8_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileWrite(byte&,byte), System.Threading.Thread::VolatileWrite(sbyte&,sbyte)
+// RVAs: retail_167=0x00ABAA20, steam_167=0x00ABA700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileWrite_byteRef_byte = 45946u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileWrite_int16Ref_int16 | void ves_icall_System_Threading_Thread_VolatileWrite_int16Ref_int16(uint16_t *param_1,uint16_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileWrite(int16&,int16), System.Threading.Thread::VolatileWrite(uint&,uint), System.Threading.Thread::VolatileWrite(uint16&,uint16)
+// RVAs: retail_167=0x00ABAA30, steam_167=0x00ABA710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileWrite_int16Ref_int16 = 45947u;
+
+// [function] wb_generic | void wb_generic(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("wb_generic")
+// RVAs: retail_167=0x00ABAA60, steam_167=0x00ABA720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t wb_generic = 45948u;
+
+// [function] ves_icall_System_Threading_Thread_VolatileWrite_doubleRef_double | void ves_icall_System_Threading_Thread_VolatileWrite_doubleRef_double(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileWrite(double&,double), System.Threading.Thread::VolatileWrite(long&,long), System.Threading.Thread::VolatileWrite(ulong&,ulong)
+// RVAs: retail_167=0x00ABAA40, steam_167=0x00ABA730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileWrite_doubleRef_double = 45949u;
+
+// [function] ves_icall_System_Threading_Thread_FreeLocalSlotValues | void ves_icall_System_Threading_Thread_FreeLocalSlotValues(uint32_t param_1,char param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::FreeLocalSlotValues
+// RVAs: retail_167=0x00ABAF10, steam_167=0x00ABABF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_FreeLocalSlotValues = 45963u;
+
+// [function] ves_icall_System_Threading_Thread_Sleep_internal | void ves_icall_System_Threading_Thread_Sleep_internal(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Sleep_internal
+// RVAs: retail_167=0x00ABB160, steam_167=0x00ABAE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Sleep_internal = 45967u;
+
+// [function] ves_icall_System_Threading_Thread_Join_internal | bool ves_icall_System_Threading_Thread_Join_internal(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Join_internal
+// RVAs: retail_167=0x00ABB1C0, steam_167=0x00ABAEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Join_internal = 45968u;
+
+// [function] ves_icall_System_Threading_WaitHandle_WaitAll_internal | uint32_t ves_icall_System_Threading_WaitHandle_WaitAll_internal(uint32_t *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.WaitHandle::WaitAll_internal
+// RVAs: retail_167=0x00ABB250, steam_167=0x00ABAF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_WaitHandle_WaitAll_internal = 45969u;
+
+// [function] ves_icall_System_Threading_WaitHandle_WaitAny_internal | uint32_t ves_icall_System_Threading_WaitHandle_WaitAny_internal(uint32_t *param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.WaitHandle::WaitAny_internal
+// RVAs: retail_167=0x00ABB330, steam_167=0x00ABB010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_WaitHandle_WaitAny_internal = 45970u;
+
+// [function] ves_icall_System_Threading_WaitHandle_WaitOne_internal | uint32_t ves_icall_System_Threading_WaitHandle_WaitOne_internal(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: script binding table] Mono corlib internal call: System.Threading.WaitHandle::WaitOne_internal
+// RVAs: retail_167=0x00ABB410, steam_167=0x00ABB0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_WaitHandle_WaitOne_internal = 45971u;
+
+// [function] mono_thread_interruption_checkpoint
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_thread_interruption_checkpoint")
+// RVAs: retail_167=0x00ABB7A0, steam_167=0x00ABB480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_interruption_checkpoint = 45976u;
+
+// [function] ves_icall_System_Threading_Thread_Abort_internal | void ves_icall_System_Threading_Thread_Abort_internal(int param_1,uint32_t param_2)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Abort_internal(object)
+// RVAs: retail_167=0x00ABB880, steam_167=0x00ABB560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Abort_internal = 45980u;
+
+// [function] ves_icall_System_Threading_Thread_Suspend_internal | void ves_icall_System_Threading_Thread_Suspend_internal(void)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Suspend_internal
+// RVAs: retail_167=0x00ABB950, steam_167=0x00ABB630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Suspend_internal = 45982u;
+
+// [function] ves_icall_System_Threading_Thread_Interrupt_internal | void ves_icall_System_Threading_Thread_Interrupt_internal(int param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Interrupt_internal
+// RVAs: retail_167=0x00ABBCA0, steam_167=0x00ABB980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Thread_Interrupt_internal = 45986u;
 
 // [function] Vsnprintf_FormatWithGrowingBuffer
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31173,10 +34883,1540 @@ inline constexpr uint32_t RegisterNativeScriptClasses = 46236u;
 // RVAs: retail_167=0x00AC9870, steam_167=0x00AC9710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScheduleNativeClassRegistrars = 46238u;
 
+// [function] j_Direct3DCreate9
+// [verified: disassembly] Direct IAT import thunk to d3d9.dll!Direct3DCreate9
+// RVAs: retail_167=0x00ACCBD0, steam_167=0x00ACC1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_Direct3DCreate9 = 46267u;
+
+// [function] j_D3DXFillVolumeTexture
+// [verified: disassembly] Direct IAT import thunk to d3dx9_31.dll!D3DXFillVolumeTexture
+// RVAs: retail_167=0x00ACCBD6, steam_167=0x00ACC1E6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_D3DXFillVolumeTexture = 46268u;
+
+// [function] j_D3DXGetShaderSize
+// [verified: disassembly] Direct IAT import thunk to d3dx9_31.dll!D3DXGetShaderSize
+// RVAs: retail_167=0x00ACCBDC, steam_167=0x00ACC1EC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_D3DXGetShaderSize = 46269u;
+
+// [function] j_DirectDrawCreateEx
+// [verified: disassembly] Direct IAT import thunk to ddraw.dll!DirectDrawCreateEx
+// RVAs: retail_167=0x00ACCBE2, steam_167=0x00ACC1F2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_DirectDrawCreateEx = 46270u;
+
 // [function] HeightMap_GetSamplePayload | void * HeightMap_GetSamplePayload(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001422A0, steam_167=0x00B1D820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HeightMap_GetSamplePayload = 47336u;
+
+// [function] rad_start_session
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B48EB0, steam_167=0x00B48560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rad_start_session = 47851u;
+
+// [function] rad_send_impressions | uint32_t rad_send_impressions(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B49DC0, steam_167=0x00B49470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rad_send_impressions = 47857u;
+
+// [function] rad_stop_session | uint32_t rad_stop_session(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B49E90, steam_167=0x00B49540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rad_stop_session = 47858u;
+
+// [function] rad_abort | uint32_t rad_abort(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B49F40, steam_167=0x00B495F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t rad_abort = 47859u;
+
+// [function] iga_lua_threadfunc | int __cdecl iga_lua_threadfunc(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B4A080, steam_167=0x00B49730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t iga_lua_threadfunc = 47861u;
+
+// [function] LuaRADThread_create_thread | int __cdecl LuaRADThread_create_thread(void *L)
+// [verified: script binding table] Lua registration 'create_thread' in LuaRADThread table (0x00D3D0B0)
+// RVAs: retail_167=0x00B4A0E0, steam_167=0x00B49790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADThread_create_thread = 47862u;
+
+// [function] LuaRADThread_create_event | int __cdecl LuaRADThread_create_event(void *L)
+// [verified: script binding table] Lua registration 'create_event' in LuaRADThread table (0x00D3D0B0)
+// RVAs: retail_167=0x00B4A190, steam_167=0x00B49840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADThread_create_event = 47863u;
+
+// [function] LuaRADThread_create_critical_section | int __cdecl LuaRADThread_create_critical_section(void *L)
+// [verified: script binding table] Lua registration 'create_critical_section' in LuaRADThread table (0x00D3D0B0)
+// RVAs: retail_167=0x00B4A2C0, steam_167=0x00B49970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADThread_create_critical_section = 47867u;
+
+// [function] LuaRADEvent_wait | int __cdecl LuaRADEvent_wait(void *L)
+// [verified: script binding table] Lua registration 'wait' in LuaRADEvent table (0x00D3D0E0)
+// RVAs: retail_167=0x00B4A3B0, steam_167=0x00B49A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADEvent_wait = 47869u;
+
+// [function] LuaRADEvent_delete | int __cdecl LuaRADEvent_delete(void *L)
+// [verified: script binding table] Lua registration 'delete' in LuaRADEvent table (0x00D3D0E0)
+// RVAs: retail_167=0x00B4A410, steam_167=0x00B49AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADEvent_delete = 47870u;
+
+// [function] LuaRADCritSec_enter | int __cdecl LuaRADCritSec_enter(void *L)
+// [verified: script binding table] Lua registration 'enter' in LuaRADCritSec table (0x00D3D0F8)
+// RVAs: retail_167=0x00B4A430, steam_167=0x00B49AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCritSec_enter = 47871u;
+
+// [function] LuaRADCritSec_leave | int __cdecl LuaRADCritSec_leave(void *L)
+// [verified: script binding table] Lua registration 'leave' in LuaRADCritSec table (0x00D3D0F8)
+// RVAs: retail_167=0x00B4A470, steam_167=0x00B49B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCritSec_leave = 47872u;
+
+// [function] LuaRADCritSec_delete | int __cdecl LuaRADCritSec_delete(void *L)
+// [verified: script binding table] Lua registration 'delete' in LuaRADCritSec table (0x00D3D0F8)
+// RVAs: retail_167=0x00B4A4B0, steam_167=0x00B49B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCritSec_delete = 47873u;
+
+// [function] luaopen_radthread | int __cdecl luaopen_radthread(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B4A500, steam_167=0x00B49BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radthread = 47874u;
+
+// [function] lua_gettop | int __cdecl lua_gettop(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A750, steam_167=0x00B49E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_gettop = 47880u;
+
+// [function] lua_settop | void __cdecl lua_settop(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A760, steam_167=0x00B49E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_settop = 47881u;
+
+// [function] lua_insert | void __cdecl lua_insert(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A800, steam_167=0x00B49EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_insert = 47883u;
+
+// [function] lua_replace | void __cdecl lua_replace(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A850, steam_167=0x00B49F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_replace = 47884u;
+
+// [function] lua_pushvalue | void __cdecl lua_pushvalue(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A910, steam_167=0x00B49FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushvalue = 47885u;
+
+// [function] lua_type | int __cdecl lua_type(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A940, steam_167=0x00B49FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_type = 47886u;
+
+// [function] lua_typename | const char * __cdecl lua_typename(void *L, int tp)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A960, steam_167=0x00B4A010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_typename = 47887u;
+
+// [function] lua_iscfunction | int __cdecl lua_iscfunction(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A980, steam_167=0x00B4A030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_iscfunction = 47888u;
+
+// [function] lua_isnumber | int __cdecl lua_isnumber(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A9B0, steam_167=0x00B4A060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_isnumber = 47889u;
+
+// [function] lua_isstring | int __cdecl lua_isstring(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4A9F0, steam_167=0x00B4A0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_isstring = 47890u;
+
+// [function] lua_rawequal | int __cdecl lua_rawequal(void *L, int idx1, int idx2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AA20, steam_167=0x00B4A0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_rawequal = 47891u;
+
+// [function] lua_tonumber | double __cdecl lua_tonumber(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AAA0, steam_167=0x00B4A150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_tonumber = 47893u;
+
+// [function] lua_toboolean | int __cdecl lua_toboolean(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AB20, steam_167=0x00B4A1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_toboolean = 47895u;
+
+// [function] lua_tolstring | const char * __cdecl lua_tolstring(void *L, int idx, uint32_t *len)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AB50, steam_167=0x00B4A200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_tolstring = 47896u;
+
+// [function] lua_objlen | uint32_t __cdecl lua_objlen(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4ABC0, steam_167=0x00B4A270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_objlen = 47897u;
+
+// [function] lua_touserdata | void * __cdecl lua_touserdata(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AC60, steam_167=0x00B4A310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_touserdata = 47899u;
+
+// [function] lua_topointer | const void * __cdecl lua_topointer(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4ACB0, steam_167=0x00B4A360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_topointer = 47901u;
+
+// [function] lua_pushnil | void __cdecl lua_pushnil(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AD20, steam_167=0x00B4A3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushnil = 47902u;
+
+// [function] lua_pushnumber | void __cdecl lua_pushnumber(void *L, double n)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AD40, steam_167=0x00B4A3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushnumber = 47903u;
+
+// [function] lua_pushinteger | void __cdecl lua_pushinteger(void *L, int n)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AD60, steam_167=0x00B4A410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushinteger = 47904u;
+
+// [function] lua_pushstring | void __cdecl lua_pushstring(void *L, const char *s)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4ADC0, steam_167=0x00B4A470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushstring = 47906u;
+
+// [function] lua_pushfstring | const char * __cdecl lua_pushfstring(void *L, const char *fmt, ...)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AE60, steam_167=0x00B4A510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushfstring = 47908u;
+
+// [function] lua_pushboolean | void __cdecl lua_pushboolean(void *L, int b)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AF30, steam_167=0x00B4A5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pushboolean = 47910u;
+
+// [function] lua_gettable | void __cdecl lua_gettable(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AFA0, steam_167=0x00B4A650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_gettable = 47913u;
+
+// [function] lua_getfield | void __cdecl lua_getfield(void *L, int idx, const char *k)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4AFD0, steam_167=0x00B4A680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_getfield = 47914u;
+
+// [function] lua_rawgeti | void __cdecl lua_rawgeti(void *L, int idx, int n)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B070, steam_167=0x00B4A720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_rawgeti = 47916u;
+
+// [function] lua_getmetatable | int __cdecl lua_getmetatable(void *L, int objindex)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B0F0, steam_167=0x00B4A7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_getmetatable = 47918u;
+
+// [function] lua_getfenv | void __cdecl lua_getfenv(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B150, steam_167=0x00B4A800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_getfenv = 47919u;
+
+// [function] lua_rawset | void __cdecl lua_rawset(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B250, steam_167=0x00B4A900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_rawset = 47922u;
+
+// [function] lua_setmetatable | int __cdecl lua_setmetatable(void *L, int objindex)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B330, steam_167=0x00B4A9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_setmetatable = 47924u;
+
+// [function] lua_call | void __cdecl lua_call(void *L, int nargs, int nresults)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B460, steam_167=0x00B4AB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_call = 47926u;
+
+// [function] lua_pcall | int __cdecl lua_pcall(void *L, int nargs, int nresults, int errfunc)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B4C0, steam_167=0x00B4AB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_pcall = 47928u;
+
+// [function] lua_load | int __cdecl lua_load(void *L, void *reader, void *dt, const char *chunkname)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B530, steam_167=0x00B4ABE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_load = 47929u;
+
+// [function] lua_gc | int __cdecl lua_gc(void *L, int what, int data)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B5C0, steam_167=0x00B4AC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_gc = 47932u;
+
+// [function] lua_error | int __cdecl lua_error(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B6B0, steam_167=0x00B4AD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_error = 47933u;
+
+// [function] lua_next | int __cdecl lua_next(void *L, int idx)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B6C0, steam_167=0x00B4AD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_next = 47934u;
+
+// [function] lua_concat | void __cdecl lua_concat(void *L, int n)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4B700, steam_167=0x00B4ADB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_concat = 47935u;
+
+// [function] script_download | int script_download(int param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B4B870, steam_167=0x00B4AF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t script_download = 47939u;
+
+// [function] luaL_where | void __cdecl luaL_where(void *L, int lvl)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4C350, steam_167=0x00B4BA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_where = 47948u;
+
+// [function] luaL_checkstack | void __cdecl luaL_checkstack(void *L, int space, const char *mes)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4C450, steam_167=0x00B4BB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_checkstack = 47951u;
+
+// [function] luaL_getmetafield | int __cdecl luaL_getmetafield(void *L, int obj, const char *event)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4C480, steam_167=0x00B4BB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_getmetafield = 47952u;
+
+// [function] luaL_callmeta | int __cdecl luaL_callmeta(void *L, int obj, const char *event)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4C4E0, steam_167=0x00B4BB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_callmeta = 47953u;
+
+// [function] luaL_loadfile | int __cdecl luaL_loadfile(void *L, const char *filename)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4C9A0, steam_167=0x00B4C050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_loadfile = 47964u;
+
+// [function] luaL_loadbuffer | int __cdecl luaL_loadbuffer(void *L, const char *buff, uint32_t size, const char *name)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CBD0, steam_167=0x00B4C280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_loadbuffer = 47966u;
+
+// [function] luaL_argerror | int __cdecl luaL_argerror(void *L, int numarg, const char *extramsg)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CCA0, steam_167=0x00B4C350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_argerror = 47970u;
+
+// [function] luaL_typerror | int __cdecl luaL_typerror(void *L, int narg, const char *tname)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CD60, steam_167=0x00B4C410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_typerror = 47971u;
+
+// [function] luaL_checktype | void __cdecl luaL_checktype(void *L, int narg, int t)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CE30, steam_167=0x00B4C4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_checktype = 47973u;
+
+// [function] luaL_checkany | void __cdecl luaL_checkany(void *L, int narg)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CE80, steam_167=0x00B4C530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_checkany = 47974u;
+
+// [function] luaL_checklstring | const char * __cdecl luaL_checklstring(void *L, int narg, uint32_t *len)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CEB0, steam_167=0x00B4C560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_checklstring = 47975u;
+
+// [function] luaL_optlstring | const char * __cdecl luaL_optlstring(void *L, int narg, const char *def, uint32_t *len)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4CF10, steam_167=0x00B4C5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_optlstring = 47976u;
+
+// [function] luaL_checkinteger | int __cdecl luaL_checkinteger(void *L, int narg)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4D020, steam_167=0x00B4C6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_checkinteger = 47979u;
+
+// [function] luaL_optinteger | int __cdecl luaL_optinteger(void *L, int narg, int def)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
+// RVAs: retail_167=0x00B4D090, steam_167=0x00B4C740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_optinteger = 47980u;
+
+// [function] read_debug_error | void read_debug_error(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B4D3B0, steam_167=0x00B4CA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t read_debug_error = 47986u;
+
+// [function] LuaIO_read | int __cdecl LuaIO_read(void *L)
+// [verified: script binding table] Lua registration 'read' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B4F4F0, steam_167=0x00B4EB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_read = 48015u;
+
+// [function] ves_icall_System_Threading_Interlocked_Decrement_intRef | void ves_icall_System_Threading_Interlocked_Decrement_intRef(uint32_t param_1)
+// [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Decrement(int&)
+// RVAs: retail_167=0x00B4FED0, steam_167=0x00B4F560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Decrement_intRef = 48053u;
+
+// [function] LuaMath_abs | int __cdecl LuaMath_abs(void *L)
+// [verified: script binding table] Lua registration 'abs' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B56F00, steam_167=0x00B56590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_abs = 48206u;
+
+// [function] LuaMath_sin | int __cdecl LuaMath_sin(void *L)
+// [verified: script binding table] Lua registration 'sin' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B56F30, steam_167=0x00B565C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_sin = 48207u;
+
+// [function] LuaMath_sinh | int __cdecl LuaMath_sinh(void *L)
+// [verified: script binding table] Lua registration 'sinh' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B56F60, steam_167=0x00B565F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_sinh = 48208u;
+
+// [function] LuaMath_cos | int __cdecl LuaMath_cos(void *L)
+// [verified: script binding table] Lua registration 'cos' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B56F90, steam_167=0x00B56620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_cos = 48209u;
+
+// [function] LuaMath_cosh | int __cdecl LuaMath_cosh(void *L)
+// [verified: script binding table] Lua registration 'cosh' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B56FC0, steam_167=0x00B56650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_cosh = 48210u;
+
+// [function] LuaMath_tan | int __cdecl LuaMath_tan(void *L)
+// [verified: script binding table] Lua registration 'tan' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B56FF0, steam_167=0x00B56680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_tan = 48211u;
+
+// [function] LuaMath_tanh | int __cdecl LuaMath_tanh(void *L)
+// [verified: script binding table] Lua registration 'tanh' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57020, steam_167=0x00B566B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_tanh = 48212u;
+
+// [function] LuaMath_asin | int __cdecl LuaMath_asin(void *L)
+// [verified: script binding table] Lua registration 'asin' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57050, steam_167=0x00B566E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_asin = 48213u;
+
+// [function] LuaMath_acos | int __cdecl LuaMath_acos(void *L)
+// [verified: script binding table] Lua registration 'acos' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57080, steam_167=0x00B56710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_acos = 48214u;
+
+// [function] LuaMath_atan | int __cdecl LuaMath_atan(void *L)
+// [verified: script binding table] Lua registration 'atan' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B570B0, steam_167=0x00B56740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_atan = 48215u;
+
+// [function] LuaMath_atan2 | int __cdecl LuaMath_atan2(void *L)
+// [verified: script binding table] Lua registration 'atan2' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B570E0, steam_167=0x00B56770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_atan2 = 48216u;
+
+// [function] LuaMath_ceil | int __cdecl LuaMath_ceil(void *L)
+// [verified: script binding table] Lua registration 'ceil' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57130, steam_167=0x00B567C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_ceil = 48217u;
+
+// [function] LuaMath_floor | int __cdecl LuaMath_floor(void *L)
+// [verified: script binding table] Lua registration 'floor' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57160, steam_167=0x00B567F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_floor = 48218u;
+
+// [function] LuaMath_fmod | int __cdecl LuaMath_fmod(void *L)
+// [verified: script binding table] Lua registration 'fmod' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57190, steam_167=0x00B56820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_fmod = 48219u;
+
+// [function] LuaMath_modf | int __cdecl LuaMath_modf(void *L)
+// [verified: script binding table] Lua registration 'modf' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B571E0, steam_167=0x00B56870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_modf = 48220u;
+
+// [function] LuaMath_sqrt | int __cdecl LuaMath_sqrt(void *L)
+// [verified: script binding table] Lua registration 'sqrt' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57230, steam_167=0x00B568C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_sqrt = 48221u;
+
+// [function] LuaMath_pow | int __cdecl LuaMath_pow(void *L)
+// [verified: script binding table] Lua registration 'pow' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57260, steam_167=0x00B568F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_pow = 48222u;
+
+// [function] LuaMath_log | int __cdecl LuaMath_log(void *L)
+// [verified: script binding table] Lua registration 'log' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B572B0, steam_167=0x00B56940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_log = 48223u;
+
+// [function] LuaMath_log10 | int __cdecl LuaMath_log10(void *L)
+// [verified: script binding table] Lua registration 'log10' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B572E0, steam_167=0x00B56970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_log10 = 48224u;
+
+// [function] LuaMath_exp | int __cdecl LuaMath_exp(void *L)
+// [verified: script binding table] Lua registration 'exp' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57310, steam_167=0x00B569A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_exp = 48225u;
+
+// [function] LuaMath_deg | int __cdecl LuaMath_deg(void *L)
+// [verified: script binding table] Lua registration 'deg' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57340, steam_167=0x00B569D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_deg = 48226u;
+
+// [function] LuaMath_rad | int __cdecl LuaMath_rad(void *L)
+// [verified: script binding table] Lua registration 'rad' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57370, steam_167=0x00B56A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_rad = 48227u;
+
+// [function] LuaMath_frexp | int __cdecl LuaMath_frexp(void *L)
+// [verified: script binding table] Lua registration 'frexp' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B573A0, steam_167=0x00B56A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_frexp = 48228u;
+
+// [function] LuaMath_ldexp | int __cdecl LuaMath_ldexp(void *L)
+// [verified: script binding table] Lua registration 'ldexp' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B573E0, steam_167=0x00B56A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_ldexp = 48229u;
+
+// [function] LuaMath_min | int __cdecl LuaMath_min(void *L)
+// [verified: script binding table] Lua registration 'min' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57420, steam_167=0x00B56AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_min = 48230u;
+
+// [function] LuaMath_max | int __cdecl LuaMath_max(void *L)
+// [verified: script binding table] Lua registration 'max' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B574A0, steam_167=0x00B56B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_max = 48231u;
+
+// [function] LuaMath_random | int __cdecl LuaMath_random(void *L)
+// [verified: script binding table] Lua registration 'random' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57520, steam_167=0x00B56BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_random = 48232u;
+
+// [function] LuaMath_randomseed | int __cdecl LuaMath_randomseed(void *L)
+// [verified: script binding table] Lua registration 'randomseed' in LuaMath table (0x00D3DF70)
+// RVAs: retail_167=0x00B57630, steam_167=0x00B56CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaMath_randomseed = 48233u;
+
+// [function] luaopen_math | int __cdecl luaopen_math(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B57650, steam_167=0x00B56CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_math = 48234u;
+
+// [function] LuaString_len | int __cdecl LuaString_len(void *L)
+// [verified: script binding table] Lua registration 'len' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B576D0, steam_167=0x00B56D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_len = 48235u;
+
+// [function] LuaString_sub | int __cdecl LuaString_sub(void *L)
+// [verified: script binding table] Lua registration 'sub' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B57700, steam_167=0x00B56D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_sub = 48236u;
+
+// [function] LuaString_reverse | int __cdecl LuaString_reverse(void *L)
+// [verified: script binding table] Lua registration 'reverse' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B577A0, steam_167=0x00B56E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_reverse = 48237u;
+
+// [function] LuaString_lower | int __cdecl LuaString_lower(void *L)
+// [verified: script binding table] Lua registration 'lower' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B57840, steam_167=0x00B56ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_lower = 48238u;
+
+// [function] LuaString_upper | int __cdecl LuaString_upper(void *L)
+// [verified: script binding table] Lua registration 'upper' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B578E0, steam_167=0x00B56F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_upper = 48239u;
+
+// [function] LuaString_rep | int __cdecl LuaString_rep(void *L)
+// [verified: script binding table] Lua registration 'rep' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B57980, steam_167=0x00B57010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_rep = 48240u;
+
+// [function] LuaString_byte | int __cdecl LuaString_byte(void *L)
+// [verified: script binding table] Lua registration 'byte' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B57A00, steam_167=0x00B57090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_byte = 48241u;
+
+// [function] LuaString_char | int __cdecl LuaString_char(void *L)
+// [verified: script binding table] Lua registration 'char' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B57AD0, steam_167=0x00B57160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_char = 48242u;
+
+// [function] LuaString_dump | int __cdecl LuaString_dump(void *L)
+// [verified: script binding table] Lua registration 'dump' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B57B90, steam_167=0x00B57220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_dump = 48244u;
+
+// [function] LuaString_find | int __cdecl LuaString_find(void *L)
+// [verified: script binding table] Lua registration 'find' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B587A0, steam_167=0x00B57E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_find = 48259u;
+
+// [function] LuaString_match | int __cdecl LuaString_match(void *L)
+// [verified: script binding table] Lua registration 'match' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B587C0, steam_167=0x00B57E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_match = 48260u;
+
+// [function] LuaString_gmatch | int __cdecl LuaString_gmatch(void *L)
+// [verified: script binding table] Lua registration 'gmatch' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B58900, steam_167=0x00B57F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_gmatch = 48262u;
+
+// [function] LuaString_gsub | int __cdecl LuaString_gsub(void *L)
+// [verified: script binding table] Lua registration 'gsub' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B58B60, steam_167=0x00B581F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_gsub = 48265u;
+
+// [function] LuaString_format | int __cdecl LuaString_format(void *L)
+// [verified: script binding table] Lua registration 'format' in LuaString table (0x00D3E0E8)
+// RVAs: retail_167=0x00B58F10, steam_167=0x00B585A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaString_format = 48269u;
+
+// [function] luaopen_string | int __cdecl luaopen_string(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B59270, steam_167=0x00B58900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_string = 48271u;
+
+// [function] LuaOS_remove | int __cdecl LuaOS_remove(void *L)
+// [verified: script binding table] Lua registration 'remove' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B59310, steam_167=0x00B589A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_remove = 48273u;
+
+// [function] LuaOS_tmpname | int __cdecl LuaOS_tmpname(void *L)
+// [verified: script binding table] Lua registration 'tmpname' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B59440, steam_167=0x00B58AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_tmpname = 48274u;
+
+// [function] LuaOS_getenv | int __cdecl LuaOS_getenv(void *L)
+// [verified: script binding table] Lua registration 'getenv' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B59490, steam_167=0x00B58B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_getenv = 48275u;
+
+// [function] LuaOS_clock | int __cdecl LuaOS_clock(void *L)
+// [verified: script binding table] Lua registration 'clock' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B594C0, steam_167=0x00B58B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_clock = 48276u;
+
+// [function] LuaOS_system_time | int __cdecl LuaOS_system_time(void *L)
+// [verified: script binding table] Lua registration 'system_time' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B594F0, steam_167=0x00B58B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_system_time = 48277u;
+
+// [function] LuaOS_time | int __cdecl LuaOS_time(void *L)
+// [verified: script binding table] Lua registration 'time' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B59740, steam_167=0x00B58DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_time = 48278u;
+
+// [function] LuaOS_difftime | int __cdecl LuaOS_difftime(void *L)
+// [verified: script binding table] Lua registration 'difftime' in LuaOS table (0x00D3E3D8)
+// RVAs: retail_167=0x00B599A0, steam_167=0x00B59030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaOS_difftime = 48279u;
+
+// [function] luaopen_os | int __cdecl luaopen_os(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B59A40, steam_167=0x00B590D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_os = 48280u;
+
+// [function] LuaIO_type | int __cdecl LuaIO_type(void *L)
+// [verified: script binding table] Lua registration 'type' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B59AA0, steam_167=0x00B59130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_type = 48282u;
+
+// [function] LuaIO_close | int __cdecl LuaIO_close(void *L)
+// [verified: script binding table] Lua registration 'close' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B59C30, steam_167=0x00B592C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_close = 48286u;
+
+// [function] LuaIOFile_gc | int __cdecl LuaIOFile_gc(void *L)
+// [verified: script binding table] Lua registration '__gc' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B59CB0, steam_167=0x00B59340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_gc = 48287u;
+
+// [function] LuaIOFile_tostring | int __cdecl LuaIOFile_tostring(void *L)
+// [verified: script binding table] Lua registration '__tostring' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B59D00, steam_167=0x00B59390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_tostring = 48288u;
+
+// [function] LuaIO_open | int __cdecl LuaIO_open(void *L)
+// [verified: script binding table] Lua registration 'open' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B59D60, steam_167=0x00B593F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_open = 48289u;
+
+// [function] LuaIO_popen | int __cdecl LuaIO_popen(void *L)
+// [verified: script binding table] Lua registration 'popen' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B59E80, steam_167=0x00B59510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_popen = 48290u;
+
+// [function] LuaIO_input | int __cdecl LuaIO_input(void *L)
+// [verified: script binding table] Lua registration 'input' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B5A0F0, steam_167=0x00B59780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_input = 48292u;
+
+// [function] LuaIO_output | int __cdecl LuaIO_output(void *L)
+// [verified: script binding table] Lua registration 'output' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B5A110, steam_167=0x00B597A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_output = 48293u;
+
+// [function] LuaIOFile_read | int __cdecl LuaIOFile_read(void *L)
+// [verified: script binding table] Lua registration 'read' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B5A460, steam_167=0x00B59AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_read = 48298u;
+
+// [function] LuaIOFile_write | int __cdecl LuaIOFile_write(void *L)
+// [verified: script binding table] Lua registration 'write' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B5A640, steam_167=0x00B59CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_write = 48301u;
+
+// [function] LuaIOFile_seek | int __cdecl LuaIOFile_seek(void *L)
+// [verified: script binding table] Lua registration 'seek' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B5A690, steam_167=0x00B59D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_seek = 48302u;
+
+// [function] LuaIOFile_setvbuf | int __cdecl LuaIOFile_setvbuf(void *L)
+// [verified: script binding table] Lua registration 'setvbuf' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B5A750, steam_167=0x00B59DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_setvbuf = 48303u;
+
+// [function] LuaIO_flush | int __cdecl LuaIO_flush(void *L)
+// [verified: script binding table] Lua registration 'flush' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B5A810, steam_167=0x00B59EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_flush = 48304u;
+
+// [function] LuaIOFile_flush | int __cdecl LuaIOFile_flush(void *L)
+// [verified: script binding table] Lua registration 'flush' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B5A8B0, steam_167=0x00B59F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_flush = 48305u;
+
+// [function] luaopen_io | int __cdecl luaopen_io(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5A940, steam_167=0x00B59FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_io = 48306u;
+
+// [function] LuaIOFile_lines | int __cdecl LuaIOFile_lines(void *L)
+// [verified: script binding table] Lua registration 'lines' in LuaIOFile table (0x00D3E5E0)
+// RVAs: retail_167=0x00B5AB00, steam_167=0x00B5A190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIOFile_lines = 48307u;
+
+// [function] LuaIO_lines | int __cdecl LuaIO_lines(void *L)
+// [verified: script binding table] Lua registration 'lines' in LuaIO table (0x00D3E580)
+// RVAs: retail_167=0x00B5AB60, steam_167=0x00B5A1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaIO_lines = 48308u;
+
+// [function] LuaTable_foreachi | int __cdecl LuaTable_foreachi(void *L)
+// [verified: script binding table] Lua registration 'foreachi' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AC90, steam_167=0x00B5A320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_foreachi = 48309u;
+
+// [function] LuaTable_foreach | int __cdecl LuaTable_foreach(void *L)
+// [verified: script binding table] Lua registration 'foreach' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AD20, steam_167=0x00B5A3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_foreach = 48310u;
+
+// [function] LuaTable_maxn | int __cdecl LuaTable_maxn(void *L)
+// [verified: script binding table] Lua registration 'maxn' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5ADB0, steam_167=0x00B5A440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_maxn = 48311u;
+
+// [function] LuaTable_getn | int __cdecl LuaTable_getn(void *L)
+// [verified: script binding table] Lua registration 'getn' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AE50, steam_167=0x00B5A4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_getn = 48312u;
+
+// [function] LuaTable_setn | int __cdecl LuaTable_setn(void *L)
+// [verified: script binding table] Lua registration 'setn' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AE80, steam_167=0x00B5A510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_setn = 48313u;
+
+// [function] LuaTable_insert | int __cdecl LuaTable_insert(void *L)
+// [verified: script binding table] Lua registration 'insert' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AEB0, steam_167=0x00B5A540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_insert = 48314u;
+
+// [function] LuaTable_remove | int __cdecl LuaTable_remove(void *L)
+// [verified: script binding table] Lua registration 'remove' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AF60, steam_167=0x00B5A5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_remove = 48315u;
+
+// [function] LuaTable_concat | int __cdecl LuaTable_concat(void *L)
+// [verified: script binding table] Lua registration 'concat' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5AFE0, steam_167=0x00B5A670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_concat = 48316u;
+
+// [function] LuaTable_sort | int __cdecl LuaTable_sort(void *L)
+// [verified: script binding table] Lua registration 'sort' in LuaTable table (0x00D3E798)
+// RVAs: retail_167=0x00B5B4D0, steam_167=0x00B5AB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaTable_sort = 48318u;
+
+// [function] luaopen_table | int __cdecl luaopen_table(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5B530, steam_167=0x00B5ABC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_table = 48319u;
+
+// [function] LuaBase_print | int __cdecl LuaBase_print(void *L)
+// [verified: script binding table] Lua registration 'print' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B550, steam_167=0x00B5ABE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_print = 48320u;
+
+// [function] LuaBase_tonumber | int __cdecl LuaBase_tonumber(void *L)
+// [verified: script binding table] Lua registration 'tonumber' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B620, steam_167=0x00B5ACB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_tonumber = 48321u;
+
+// [function] LuaBase_error | int __cdecl LuaBase_error(void *L)
+// [verified: script binding table] Lua registration 'error' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B740, steam_167=0x00B5ADD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_error = 48322u;
+
+// [function] LuaBase_getmetatable | int __cdecl LuaBase_getmetatable(void *L)
+// [verified: script binding table] Lua registration 'getmetatable' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B7A0, steam_167=0x00B5AE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_getmetatable = 48323u;
+
+// [function] LuaBase_setmetatable | int __cdecl LuaBase_setmetatable(void *L)
+// [verified: script binding table] Lua registration 'setmetatable' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B7F0, steam_167=0x00B5AE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_setmetatable = 48324u;
+
+// [function] LuaBase_getfenv | int __cdecl LuaBase_getfenv(void *L)
+// [verified: script binding table] Lua registration 'getfenv' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B910, steam_167=0x00B5AFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_getfenv = 48326u;
+
+// [function] LuaBase_rawequal | int __cdecl LuaBase_rawequal(void *L)
+// [verified: script binding table] Lua registration 'rawequal' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5B9F0, steam_167=0x00B5B080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_rawequal = 48327u;
+
+// [function] LuaBase_rawset | int __cdecl LuaBase_rawset(void *L)
+// [verified: script binding table] Lua registration 'rawset' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BA60, steam_167=0x00B5B0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_rawset = 48328u;
+
+// [function] LuaBase_gcinfo | int __cdecl LuaBase_gcinfo(void *L)
+// [verified: script binding table] Lua registration 'gcinfo' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BAA0, steam_167=0x00B5B130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_gcinfo = 48329u;
+
+// [function] LuaBase_type | int __cdecl LuaBase_type(void *L)
+// [verified: script binding table] Lua registration 'type' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BB70, steam_167=0x00B5B200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_type = 48330u;
+
+// [function] LuaBase_next | int __cdecl LuaBase_next(void *L)
+// [verified: script binding table] Lua registration 'next' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BBA0, steam_167=0x00B5B230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_next = 48331u;
+
+// [function] LuaBase_loadstring | int __cdecl LuaBase_loadstring(void *L)
+// [verified: script binding table] Lua registration 'loadstring' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BCB0, steam_167=0x00B5B340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_loadstring = 48335u;
+
+// [function] LuaBase_loadfile | int __cdecl LuaBase_loadfile(void *L)
+// [verified: script binding table] Lua registration 'loadfile' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BD10, steam_167=0x00B5B3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_loadfile = 48336u;
+
+// [function] LuaBase_load | int __cdecl LuaBase_load(void *L)
+// [verified: script binding table] Lua registration 'load' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BDD0, steam_167=0x00B5B460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_load = 48338u;
+
+// [function] LuaBase_dofile | int __cdecl LuaBase_dofile(void *L)
+// [verified: script binding table] Lua registration 'dofile' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BE30, steam_167=0x00B5B4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_dofile = 48339u;
+
+// [function] LuaBase_assert | int __cdecl LuaBase_assert(void *L)
+// [verified: script binding table] Lua registration 'assert' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BE80, steam_167=0x00B5B510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_assert = 48340u;
+
+// [function] LuaBase_unpack | int __cdecl LuaBase_unpack(void *L)
+// [verified: script binding table] Lua registration 'unpack' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BED0, steam_167=0x00B5B560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_unpack = 48341u;
+
+// [function] LuaBase_select | int __cdecl LuaBase_select(void *L)
+// [verified: script binding table] Lua registration 'select' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BF60, steam_167=0x00B5B5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_select = 48342u;
+
+// [function] LuaBase_pcall | int __cdecl LuaBase_pcall(void *L)
+// [verified: script binding table] Lua registration 'pcall' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5BFE0, steam_167=0x00B5B670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_pcall = 48343u;
+
+// [function] LuaBase_xpcall | int __cdecl LuaBase_xpcall(void *L)
+// [verified: script binding table] Lua registration 'xpcall' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5C030, steam_167=0x00B5B6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_xpcall = 48344u;
+
+// [function] LuaBase_tostring | int __cdecl LuaBase_tostring(void *L)
+// [verified: script binding table] Lua registration 'tostring' in LuaBase table (0x00D3E958)
+// RVAs: retail_167=0x00B5C080, steam_167=0x00B5B710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_tostring = 48345u;
+
+// [function] LuaCoroutine_resume | int __cdecl LuaCoroutine_resume(void *L)
+// [verified: script binding table] Lua registration 'resume' in LuaCoroutine table (0x00D3EA20)
+// RVAs: retail_167=0x00B5C310, steam_167=0x00B5B9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_resume = 48348u;
+
+// [function] LuaCoroutine_create | int __cdecl LuaCoroutine_create(void *L)
+// [verified: script binding table] Lua registration 'create' in LuaCoroutine table (0x00D3EA20)
+// RVAs: retail_167=0x00B5C3F0, steam_167=0x00B5BA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_create = 48350u;
+
+// [function] LuaCoroutine_wrap | int __cdecl LuaCoroutine_wrap(void *L)
+// [verified: script binding table] Lua registration 'wrap' in LuaCoroutine table (0x00D3EA20)
+// RVAs: retail_167=0x00B5C450, steam_167=0x00B5BAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_wrap = 48351u;
+
+// [function] LuaCoroutine_yield | int __cdecl LuaCoroutine_yield(void *L)
+// [verified: script binding table] Lua registration 'yield' in LuaCoroutine table (0x00D3EA20)
+// RVAs: retail_167=0x00B5C480, steam_167=0x00B5BB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_yield = 48352u;
+
+// [function] LuaCoroutine_status | int __cdecl LuaCoroutine_status(void *L)
+// [verified: script binding table] Lua registration 'status' in LuaCoroutine table (0x00D3EA20)
+// RVAs: retail_167=0x00B5C4A0, steam_167=0x00B5BB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_status = 48353u;
+
+// [function] LuaCoroutine_running | int __cdecl LuaCoroutine_running(void *L)
+// [verified: script binding table] Lua registration 'running' in LuaCoroutine table (0x00D3EA20)
+// RVAs: retail_167=0x00B5C570, steam_167=0x00B5BC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_running = 48354u;
+
+// [function] luaB_base_open | void __cdecl luaB_base_open(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5C590, steam_167=0x00B5BC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaB_base_open = 48355u;
+
+// [function] luaopen_base | int __cdecl luaopen_base(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5C690, steam_167=0x00B5BD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_base = 48356u;
+
+// [function] LuaRADReg_get_int | int __cdecl LuaRADReg_get_int(void *L)
+// [verified: script binding table] Lua registration 'get_int' in LuaRADReg table (0x00D3EDE8)
+// RVAs: retail_167=0x00B5D510, steam_167=0x00B5CBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADReg_get_int = 48367u;
+
+// [function] LuaRADReg_get_int64 | int __cdecl LuaRADReg_get_int64(void *L)
+// [verified: script binding table] Lua registration 'get_int64' in LuaRADReg table (0x00D3EDE8)
+// RVAs: retail_167=0x00B5D5B0, steam_167=0x00B5CC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADReg_get_int64 = 48368u;
+
+// [function] LuaRADReg_get_string | int __cdecl LuaRADReg_get_string(void *L)
+// [verified: script binding table] Lua registration 'get_string' in LuaRADReg table (0x00D3EDE8)
+// RVAs: retail_167=0x00B5D680, steam_167=0x00B5CD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADReg_get_string = 48369u;
+
+// [function] LuaRADReg_set_int | int __cdecl LuaRADReg_set_int(void *L)
+// [verified: script binding table] Lua registration 'set_int' in LuaRADReg table (0x00D3EDE8)
+// RVAs: retail_167=0x00B5D730, steam_167=0x00B5CDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADReg_set_int = 48370u;
+
+// [function] LuaRADReg_set_int64 | int __cdecl LuaRADReg_set_int64(void *L)
+// [verified: script binding table] Lua registration 'set_int64' in LuaRADReg table (0x00D3EDE8)
+// RVAs: retail_167=0x00B5D7A0, steam_167=0x00B5CE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADReg_set_int64 = 48371u;
+
+// [function] luaopen_radreg | int __cdecl luaopen_radreg(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5D880, steam_167=0x00B5CF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radreg = 48372u;
+
+// [function] LuaRADDebug_print | int __cdecl LuaRADDebug_print(void *L)
+// [verified: script binding table] Lua registration 'print' in LuaRADDebug table (0x00D3EF48)
+// RVAs: retail_167=0x00B5D8B0, steam_167=0x00B5CF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADDebug_print = 48373u;
+
+// [function] LuaRADDebug_run_bytes | int __cdecl LuaRADDebug_run_bytes(void *L)
+// [verified: script binding table] Lua registration 'run_bytes' in LuaRADDebug table (0x00D3EF48)
+// RVAs: retail_167=0x00B5D910, steam_167=0x00B5CFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADDebug_run_bytes = 48374u;
+
+// [function] luaopen_raddebug | int __cdecl luaopen_raddebug(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5DA00, steam_167=0x00B5D090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_raddebug = 48375u;
+
+// [function] LuaRADSessionMeta_index | int __cdecl LuaRADSessionMeta_index(void *L)
+// [verified: script binding table] Lua registration '__index' in LuaRADSessionMeta table (0x00D3EF94)
+// RVAs: retail_167=0x00B5DA30, steam_167=0x00B5D0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADSessionMeta_index = 48376u;
+
+// [function] LuaRADSessionMeta_newindex | int __cdecl LuaRADSessionMeta_newindex(void *L)
+// [verified: script binding table] Lua registration '__newindex' in LuaRADSessionMeta table (0x00D3EF94)
+// RVAs: retail_167=0x00B5DF50, steam_167=0x00B5D5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADSessionMeta_newindex = 48377u;
+
+// [function] luaopen_radsession | int __cdecl luaopen_radsession(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5E5E0, steam_167=0x00B5DC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radsession = 48380u;
+
+// [function] LuaRADBeacon_convert | int __cdecl LuaRADBeacon_convert(void *L)
+// [verified: script binding table] Lua registration 'convert' in LuaRADBeacon table (0x00D3F160)
+// RVAs: retail_167=0x00B5E680, steam_167=0x00B5DD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADBeacon_convert = 48381u;
+
+// [function] LuaRADBeaconMeta_index | int __cdecl LuaRADBeaconMeta_index(void *L)
+// [verified: script binding table] Lua registration '__index' in LuaRADBeaconMeta table (0x00D3F148)
+// RVAs: retail_167=0x00B5E6C0, steam_167=0x00B5DD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADBeaconMeta_index = 48382u;
+
+// [function] LuaRADBeaconMeta_newindex | int __cdecl LuaRADBeaconMeta_newindex(void *L)
+// [verified: script binding table] Lua registration '__newindex' in LuaRADBeaconMeta table (0x00D3F148)
+// RVAs: retail_167=0x00B5E7D0, steam_167=0x00B5DE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADBeaconMeta_newindex = 48383u;
+
+// [function] luaopen_radbeacon | int __cdecl luaopen_radbeacon(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5E8A0, steam_167=0x00B5DF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radbeacon = 48384u;
+
+// [function] LuaRADCell_convert | int __cdecl LuaRADCell_convert(void *L)
+// [verified: script binding table] Lua registration 'convert' in LuaRADCell table (0x00D3F210)
+// RVAs: retail_167=0x00B5E900, steam_167=0x00B5DF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCell_convert = 48385u;
+
+// [function] LuaRADCellMeta_index | int __cdecl LuaRADCellMeta_index(void *L)
+// [verified: script binding table] Lua registration '__index' in LuaRADCellMeta table (0x00D3F1F8)
+// RVAs: retail_167=0x00B5E940, steam_167=0x00B5DFD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCellMeta_index = 48386u;
+
+// [function] LuaRADCell_alloc_buffer | int __cdecl LuaRADCell_alloc_buffer(void *L)
+// [verified: script binding table] Lua registration 'alloc_buffer' in LuaRADCell table (0x00D3F210)
+// RVAs: retail_167=0x00B5ECB0, steam_167=0x00B5E340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCell_alloc_buffer = 48387u;
+
+// [function] LuaRADCell_copy_buffer | int __cdecl LuaRADCell_copy_buffer(void *L)
+// [verified: script binding table] Lua registration 'copy_buffer' in LuaRADCell table (0x00D3F210)
+// RVAs: retail_167=0x00B5ED20, steam_167=0x00B5E3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCell_copy_buffer = 48388u;
+
+// [function] LuaRADCell_share_buffer | int __cdecl LuaRADCell_share_buffer(void *L)
+// [verified: script binding table] Lua registration 'share_buffer' in LuaRADCell table (0x00D3F210)
+// RVAs: retail_167=0x00B5ED60, steam_167=0x00B5E3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCell_share_buffer = 48389u;
+
+// [function] LuaRADCell_free_buffer | int __cdecl LuaRADCell_free_buffer(void *L)
+// [verified: script binding table] Lua registration 'free_buffer' in LuaRADCell table (0x00D3F210)
+// RVAs: retail_167=0x00B5ED90, steam_167=0x00B5E420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCell_free_buffer = 48390u;
+
+// [function] LuaRADCellMeta_newindex | int __cdecl LuaRADCellMeta_newindex(void *L)
+// [verified: script binding table] Lua registration '__newindex' in LuaRADCellMeta table (0x00D3F1F8)
+// RVAs: retail_167=0x00B5EDF0, steam_167=0x00B5E480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCellMeta_newindex = 48391u;
+
+// [function] luaopen_radcell | int __cdecl luaopen_radcell(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5F150, steam_167=0x00B5E7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radcell = 48392u;
+
+// [function] LuaRADFS_mkdir | int __cdecl LuaRADFS_mkdir(void *L)
+// [verified: script binding table] Lua registration 'mkdir' in LuaRADFS table (0x00D3F324)
+// RVAs: retail_167=0x00B5F1B0, steam_167=0x00B5E840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADFS_mkdir = 48393u;
+
+// [function] LuaRADFS_file_stat | int __cdecl LuaRADFS_file_stat(void *L)
+// [verified: script binding table] Lua registration 'file_stat' in LuaRADFS table (0x00D3F324)
+// RVAs: retail_167=0x00B5F1F0, steam_167=0x00B5E880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADFS_file_stat = 48394u;
+
+// [function] LuaRADFS_dir_open | int __cdecl LuaRADFS_dir_open(void *L)
+// [verified: script binding table] Lua registration 'dir_open' in LuaRADFS table (0x00D3F324)
+// RVAs: retail_167=0x00B5F360, steam_167=0x00B5E9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADFS_dir_open = 48395u;
+
+// [function] LuaRADDir_next_entry | int __cdecl LuaRADDir_next_entry(void *L)
+// [verified: script binding table] Lua registration 'next_entry' in LuaRADDir table (0x00D3F34C)
+// RVAs: retail_167=0x00B5F410, steam_167=0x00B5EAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADDir_next_entry = 48396u;
+
+// [function] LuaRADDir_close | int __cdecl LuaRADDir_close(void *L)
+// [verified: script binding table] Lua registration 'close' in LuaRADDir table (0x00D3F34C)
+// RVAs: retail_167=0x00B5F4E0, steam_167=0x00B5EB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADDir_close = 48397u;
+
+// [function] LuaRADFS_set_file_attributes | int __cdecl LuaRADFS_set_file_attributes(void *L)
+// [verified: script binding table] Lua registration 'set_file_attributes' in LuaRADFS table (0x00D3F324)
+// RVAs: retail_167=0x00B5F520, steam_167=0x00B5EBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADFS_set_file_attributes = 48398u;
+
+// [function] luaopen_radfs | int __cdecl luaopen_radfs(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5F5B0, steam_167=0x00B5EC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radfs = 48399u;
+
+// [function] LuaRADCrypt_md5_start | int __cdecl LuaRADCrypt_md5_start(void *L)
+// [verified: script binding table] Lua registration 'md5_start' in LuaRADCrypt table (0x00D3F4D0)
+// RVAs: retail_167=0x00B5F850, steam_167=0x00B5EEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_md5_start = 48404u;
+
+// [function] LuaRADMD5_update | int __cdecl LuaRADMD5_update(void *L)
+// [verified: script binding table] Lua registration 'update' in LuaRADMD5 table (0x00D3F4A0)
+// RVAs: retail_167=0x00B5F8A0, steam_167=0x00B5EF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADMD5_update = 48405u;
+
+// [function] LuaRADMD5_finish | int __cdecl LuaRADMD5_finish(void *L)
+// [verified: script binding table] Lua registration 'finish' in LuaRADMD5 table (0x00D3F4A0)
+// RVAs: retail_167=0x00B5F8F0, steam_167=0x00B5EF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADMD5_finish = 48406u;
+
+// [function] LuaRADCrypt_rsa_decrypt | int __cdecl LuaRADCrypt_rsa_decrypt(void *L)
+// [verified: script binding table] Lua registration 'rsa_decrypt' in LuaRADCrypt table (0x00D3F4D0)
+// RVAs: retail_167=0x00B5F970, steam_167=0x00B5F000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_rsa_decrypt = 48407u;
+
+// [function] LuaRADCrypt_adler_crc | int __cdecl LuaRADCrypt_adler_crc(void *L)
+// [verified: script binding table] Lua registration 'adler_crc' in LuaRADCrypt table (0x00D3F4D0)
+// RVAs: retail_167=0x00B5F9B0, steam_167=0x00B5F040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_adler_crc = 48408u;
+
+// [function] LuaRADCrypt_rc4_start | int __cdecl LuaRADCrypt_rc4_start(void *L)
+// [verified: script binding table] Lua registration 'rc4_start' in LuaRADCrypt table (0x00D3F4D0)
+// RVAs: retail_167=0x00B5FA00, steam_167=0x00B5F090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_rc4_start = 48409u;
+
+// [function] LuaRADRC4_next_byte | int __cdecl LuaRADRC4_next_byte(void *L)
+// [verified: script binding table] Lua registration 'next_byte' in LuaRADRC4 table (0x00D3F4B8)
+// RVAs: retail_167=0x00B5FB00, steam_167=0x00B5F190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADRC4_next_byte = 48410u;
+
+// [function] LuaRADRC4_update | int __cdecl LuaRADRC4_update(void *L)
+// [verified: script binding table] Lua registration 'update' in LuaRADRC4 table (0x00D3F4B8)
+// RVAs: retail_167=0x00B5FB40, steam_167=0x00B5F1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADRC4_update = 48411u;
+
+// [function] LuaRADCrypt_b64_encode | int __cdecl LuaRADCrypt_b64_encode(void *L)
+// [verified: script binding table] Lua registration 'b64_encode' in LuaRADCrypt table (0x00D3F4D0)
+// RVAs: retail_167=0x00B5FB90, steam_167=0x00B5F220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_b64_encode = 48412u;
+
+// [function] LuaRADCrypt_b64_decode | int __cdecl LuaRADCrypt_b64_decode(void *L)
+// [verified: script binding table] Lua registration 'b64_decode' in LuaRADCrypt table (0x00D3F4D0)
+// RVAs: retail_167=0x00B5FBD0, steam_167=0x00B5F260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_b64_decode = 48413u;
+
+// [function] luaopen_radcrypt | int __cdecl luaopen_radcrypt(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B5FC10, steam_167=0x00B5F2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radcrypt = 48414u;
+
+// [function] LuaRADHTTP_get_buffer | int __cdecl LuaRADHTTP_get_buffer(void *L)
+// [verified: script binding table] Lua registration 'get_buffer' in LuaRADHTTP table (0x00D3F570)
+// RVAs: retail_167=0x00B5FF20, steam_167=0x00B5F5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADHTTP_get_buffer = 48416u;
+
+// [function] LuaRADHTTP_send_chunked_file | int __cdecl LuaRADHTTP_send_chunked_file(void *L)
+// [verified: script binding table] Lua registration 'send_chunked_file' in LuaRADHTTP table (0x00D3F570)
+// RVAs: retail_167=0x00B60010, steam_167=0x00B5F6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADHTTP_send_chunked_file = 48417u;
+
+// [function] LuaRADHTTP_abort | int __cdecl LuaRADHTTP_abort(void *L)
+// [verified: script binding table] Lua registration 'abort' in LuaRADHTTP table (0x00D3F570)
+// RVAs: retail_167=0x00B60130, steam_167=0x00B5F7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADHTTP_abort = 48418u;
+
+// [function] luaopen_radhttp | int __cdecl luaopen_radhttp(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B60160, steam_167=0x00B5F7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_radhttp = 48419u;
+
+// [function] LuaSocket_skip | int __cdecl LuaSocket_skip(void *L)
+// [verified: script binding table] Lua registration 'skip' in LuaSocket table (0x00DAE930)
+// RVAs: retail_167=0x00B60190, steam_167=0x00B5F820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_skip = 48420u;
+
+// [function] LuaSocket_unload | int __cdecl LuaSocket_unload(void *L)
+// [verified: script binding table] Lua registration '__unload' in LuaSocket table (0x00DAE930)
+// RVAs: retail_167=0x00B601C0, steam_167=0x00B5F850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_unload = 48421u;
+
+// [function] LuaSocket_base_open | int __cdecl LuaSocket_base_open(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B601D0, steam_167=0x00B5F860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_base_open = 48422u;
+
+// [function] luaopen_socket_core | int __cdecl luaopen_socket_core(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B60230, steam_167=0x00B5F8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_socket_core = 48423u;
+
+// [function] LuaBitOp_cast | int __cdecl LuaBitOp_cast(void *L)
+// [verified: script binding table] Lua registration 'cast' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60270, steam_167=0x00B5F900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_cast = 48424u;
+
+// [function] LuaBitOp_band | int __cdecl LuaBitOp_band(void *L)
+// [verified: script binding table] Lua registration 'band' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60320, steam_167=0x00B5F9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_band = 48425u;
+
+// [function] LuaBitOp_bor | int __cdecl LuaBitOp_bor(void *L)
+// [verified: script binding table] Lua registration 'bor' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B603D0, steam_167=0x00B5FA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_bor = 48426u;
+
+// [function] LuaBitOp_bxor | int __cdecl LuaBitOp_bxor(void *L)
+// [verified: script binding table] Lua registration 'bxor' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60480, steam_167=0x00B5FB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_bxor = 48427u;
+
+// [function] LuaBitOp_lshift | int __cdecl LuaBitOp_lshift(void *L)
+// [verified: script binding table] Lua registration 'lshift' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60530, steam_167=0x00B5FBC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_lshift = 48428u;
+
+// [function] LuaBitOp_rshift | int __cdecl LuaBitOp_rshift(void *L)
+// [verified: script binding table] Lua registration 'rshift' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B605C0, steam_167=0x00B5FC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_rshift = 48429u;
+
+// [function] LuaBitOp_arshift | int __cdecl LuaBitOp_arshift(void *L)
+// [verified: script binding table] Lua registration 'arshift' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60650, steam_167=0x00B5FCE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_arshift = 48430u;
+
+// [function] LuaBitOp_irshift | int __cdecl LuaBitOp_irshift(void *L)
+// [verified: script binding table] Lua registration 'irshift' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B606E0, steam_167=0x00B5FD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_irshift = 48431u;
+
+// [function] LuaBitOp_ilshift | int __cdecl LuaBitOp_ilshift(void *L)
+// [verified: script binding table] Lua registration 'ilshift' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60750, steam_167=0x00B5FDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_ilshift = 48432u;
+
+// [function] LuaBitOp_iband | int __cdecl LuaBitOp_iband(void *L)
+// [verified: script binding table] Lua registration 'iband' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B607C0, steam_167=0x00B5FE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_iband = 48433u;
+
+// [function] LuaBitOp_ibor | int __cdecl LuaBitOp_ibor(void *L)
+// [verified: script binding table] Lua registration 'ibor' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B60830, steam_167=0x00B5FEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_ibor = 48434u;
+
+// [function] LuaBitOp_ibxor | int __cdecl LuaBitOp_ibxor(void *L)
+// [verified: script binding table] Lua registration 'ibxor' in LuaBitOp table (0x00D3F6D0)
+// RVAs: retail_167=0x00B608A0, steam_167=0x00B5FF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBitOp_ibxor = 48435u;
+
+// [function] luaopen_bit | int __cdecl luaopen_bit(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B60910, steam_167=0x00B5FFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaopen_bit = 48436u;
+
+// [function] LuaSocket_open_select | int __cdecl LuaSocket_open_select(void *L)
+// [verified: script binding table] Lua registration 'select' in LuaSocket_open table (0x00D3F5F0)
+// RVAs: retail_167=0x00B65350, steam_167=0x00B649B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_open_select = 48545u;
+
+// [function] LuaSocket_open_udp | int __cdecl LuaSocket_open_udp(void *L)
+// [verified: script binding table] Lua registration 'udp' in LuaSocket_open table (0x00D3F5F0)
+// RVAs: retail_167=0x00B65980, steam_167=0x00B64FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_open_udp = 48553u;
+
+// [function] LuaSocket_udp_send | int __cdecl LuaSocket_udp_send(void *L)
+// [verified: script binding table] Lua registration 'send' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65A00, steam_167=0x00B65060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_send = 48554u;
+
+// [function] LuaSocket_udp_sendto | int __cdecl LuaSocket_udp_sendto(void *L)
+// [verified: script binding table] Lua registration 'sendto' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65AD0, steam_167=0x00B65130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_sendto = 48555u;
+
+// [function] LuaSocket_udp_receive | int __cdecl LuaSocket_udp_receive(void *L)
+// [verified: script binding table] Lua registration 'receive' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65C30, steam_167=0x00B65290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_receive = 48556u;
+
+// [function] LuaSocket_udp_receivefrom | int __cdecl LuaSocket_udp_receivefrom(void *L)
+// [verified: script binding table] Lua registration 'receivefrom' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65D30, steam_167=0x00B65390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_receivefrom = 48557u;
+
+// [function] LuaSocket_udp_getfd | int __cdecl LuaSocket_udp_getfd(void *L)
+// [verified: script binding table] Lua registration 'getfd' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65E70, steam_167=0x00B654D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_getfd = 48558u;
+
+// [function] LuaSocket_udp_setfd | int __cdecl LuaSocket_udp_setfd(void *L)
+// [verified: script binding table] Lua registration 'setfd' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65EA0, steam_167=0x00B65500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_setfd = 48559u;
+
+// [function] LuaSocket_udp_dirty | int __cdecl LuaSocket_udp_dirty(void *L)
+// [verified: script binding table] Lua registration 'dirty' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65EF0, steam_167=0x00B65550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_dirty = 48560u;
+
+// [function] LuaSocket_udp_getpeername | int __cdecl LuaSocket_udp_getpeername(void *L)
+// [verified: script binding table] Lua registration 'getpeername' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65F20, steam_167=0x00B65580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_getpeername = 48561u;
+
+// [function] LuaSocket_udp_getsockname | int __cdecl LuaSocket_udp_getsockname(void *L)
+// [verified: script binding table] Lua registration 'getsockname' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65F40, steam_167=0x00B655A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_getsockname = 48562u;
+
+// [function] LuaSocket_udp_setoption | int __cdecl LuaSocket_udp_setoption(void *L)
+// [verified: script binding table] Lua registration 'setoption' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65F60, steam_167=0x00B655C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_setoption = 48563u;
+
+// [function] LuaSocket_udp_settimeout | int __cdecl LuaSocket_udp_settimeout(void *L)
+// [verified: script binding table] Lua registration 'settimeout' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65F90, steam_167=0x00B655F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_settimeout = 48564u;
+
+// [function] LuaSocket_udp_setpeername | int __cdecl LuaSocket_udp_setpeername(void *L)
+// [verified: script binding table] Lua registration 'setpeername' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B65FC0, steam_167=0x00B65620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_setpeername = 48565u;
+
+// [function] LuaSocket_udp_gc | int __cdecl LuaSocket_udp_gc(void *L)
+// [verified: script binding table] Lua registration '__gc' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B660F0, steam_167=0x00B65750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_gc = 48566u;
+
+// [function] LuaSocket_udp_setsockname | int __cdecl LuaSocket_udp_setsockname(void *L)
+// [verified: script binding table] Lua registration 'setsockname' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B66120, steam_167=0x00B65780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_setsockname = 48567u;
+
+// [function] LuaSocket_open_tcp | int __cdecl LuaSocket_open_tcp(void *L)
+// [verified: script binding table] Lua registration 'tcp' in LuaSocket_open table (0x00D3F5F0)
+// RVAs: retail_167=0x00B66250, steam_167=0x00B658B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_open_tcp = 48569u;
+
+// [function] LuaSocket_tcp_send | int __cdecl LuaSocket_tcp_send(void *L)
+// [verified: script binding table] Lua registration 'send' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B662D0, steam_167=0x00B65930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_send = 48570u;
+
+// [function] LuaSocket_tcp_receive | int __cdecl LuaSocket_tcp_receive(void *L)
+// [verified: script binding table] Lua registration 'receive' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66300, steam_167=0x00B65960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_receive = 48571u;
+
+// [function] LuaSocket_tcp_getstats | int __cdecl LuaSocket_tcp_getstats(void *L)
+// [verified: script binding table] Lua registration 'getstats' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66330, steam_167=0x00B65990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_getstats = 48572u;
+
+// [function] LuaSocket_tcp_setstats | int __cdecl LuaSocket_tcp_setstats(void *L)
+// [verified: script binding table] Lua registration 'setstats' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66360, steam_167=0x00B659C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_setstats = 48573u;
+
+// [function] LuaSocket_tcp_setoption | int __cdecl LuaSocket_tcp_setoption(void *L)
+// [verified: script binding table] Lua registration 'setoption' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66390, steam_167=0x00B659F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_setoption = 48574u;
+
+// [function] LuaSocket_tcp_getfd | int __cdecl LuaSocket_tcp_getfd(void *L)
+// [verified: script binding table] Lua registration 'getfd' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B663C0, steam_167=0x00B65A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_getfd = 48575u;
+
+// [function] LuaSocket_tcp_setfd | int __cdecl LuaSocket_tcp_setfd(void *L)
+// [verified: script binding table] Lua registration 'setfd' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B663F0, steam_167=0x00B65A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_setfd = 48576u;
+
+// [function] LuaSocket_tcp_dirty | int __cdecl LuaSocket_tcp_dirty(void *L)
+// [verified: script binding table] Lua registration 'dirty' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66440, steam_167=0x00B65AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_dirty = 48577u;
+
+// [function] LuaSocket_tcp_accept | int __cdecl LuaSocket_tcp_accept(void *L)
+// [verified: script binding table] Lua registration 'accept' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66480, steam_167=0x00B65AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_accept = 48578u;
+
+// [function] LuaSocket_tcp_bind | int __cdecl LuaSocket_tcp_bind(void *L)
+// [verified: script binding table] Lua registration 'bind' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66560, steam_167=0x00B65BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_bind = 48579u;
+
+// [function] LuaSocket_tcp_connect | int __cdecl LuaSocket_tcp_connect(void *L)
+// [verified: script binding table] Lua registration 'connect' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66600, steam_167=0x00B65C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_connect = 48580u;
+
+// [function] LuaSocket_tcp_gc | int __cdecl LuaSocket_tcp_gc(void *L)
+// [verified: script binding table] Lua registration '__gc' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B666C0, steam_167=0x00B65D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_gc = 48581u;
+
+// [function] LuaSocket_tcp_listen | int __cdecl LuaSocket_tcp_listen(void *L)
+// [verified: script binding table] Lua registration 'listen' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B666F0, steam_167=0x00B65D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_listen = 48582u;
+
+// [function] LuaSocket_tcp_shutdown | int __cdecl LuaSocket_tcp_shutdown(void *L)
+// [verified: script binding table] Lua registration 'shutdown' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66780, steam_167=0x00B65DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_shutdown = 48583u;
+
+// [function] LuaSocket_tcp_getpeername | int __cdecl LuaSocket_tcp_getpeername(void *L)
+// [verified: script binding table] Lua registration 'getpeername' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66840, steam_167=0x00B65EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_getpeername = 48584u;
+
+// [function] LuaSocket_tcp_getsockname | int __cdecl LuaSocket_tcp_getsockname(void *L)
+// [verified: script binding table] Lua registration 'getsockname' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66860, steam_167=0x00B65EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_getsockname = 48585u;
+
+// [function] LuaSocket_tcp_settimeout | int __cdecl LuaSocket_tcp_settimeout(void *L)
+// [verified: script binding table] Lua registration 'settimeout' in LuaSocket_tcp table (0x00DAEC38)
+// RVAs: retail_167=0x00B66880, steam_167=0x00B65EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_tcp_settimeout = 48586u;
+
+// [function] LuaSocket_inet_gethostname | int __cdecl LuaSocket_inet_gethostname(void *L)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B668B0, steam_167=0x00B65F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_inet_gethostname = 48587u;
+
+// [function] LuaSocket_open_inet | int __cdecl LuaSocket_open_inet(void *L)
+// [verified: script binding table] Lua registration 'inet' in LuaSocket_open table (0x00D3F5F0)
+// RVAs: retail_167=0x00B66960, steam_167=0x00B65FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_open_inet = 48588u;
+
+// [function] LuaSocket_open_timeout | int __cdecl LuaSocket_open_timeout(void *L)
+// [verified: script binding table] Lua registration 'timeout' in LuaSocket_open table (0x00D3F5F0)
+// RVAs: retail_167=0x00B674D0, steam_167=0x00B66B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_open_timeout = 48608u;
+
+// [function] LuaSocket_timeout_gettime | int __cdecl LuaSocket_timeout_gettime(void *L)
+// [verified: script binding table] Lua registration 'gettime' in LuaSocket_timeout table (0x00DAED30)
+// RVAs: retail_167=0x00B67580, steam_167=0x00B66BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_timeout_gettime = 48610u;
+
+// [function] LuaSocket_timeout_sleep | int __cdecl LuaSocket_timeout_sleep(void *L)
+// [verified: script binding table] Lua registration 'sleep' in LuaSocket_timeout table (0x00DAED30)
+// RVAs: retail_167=0x00B675E0, steam_167=0x00B66C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_timeout_sleep = 48611u;
+
+// [function] LuaSocket_except_newtry | int __cdecl LuaSocket_except_newtry(void *L)
+// [verified: script binding table] Lua registration 'newtry' in LuaSocket_except table (0x00DAED48)
+// RVAs: retail_167=0x00B677B0, steam_167=0x00B66E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_except_newtry = 48615u;
+
+// [function] LuaSocket_except_protect | int __cdecl LuaSocket_except_protect(void *L)
+// [verified: script binding table] Lua registration 'protect' in LuaSocket_except table (0x00DAED48)
+// RVAs: retail_167=0x00B67890, steam_167=0x00B66EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_except_protect = 48617u;
+
+// [function] LuaSocket_open_except | int __cdecl LuaSocket_open_except(void *L)
+// [verified: script binding table] Lua registration 'except' in LuaSocket_open table (0x00D3F5F0)
+// RVAs: retail_167=0x00B678B0, steam_167=0x00B66F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_open_except = 48618u;
+
+// [function] LuaSocket_udp_tostring | int __cdecl LuaSocket_udp_tostring(void *L)
+// [verified: script binding table] Lua registration '__tostring' in LuaSocket_udp table (0x00DAEB60)
+// RVAs: retail_167=0x00B67970, steam_167=0x00B66FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_tostring = 48620u;
+
+// [function] LuaSocket_opt_reuseaddr | int __cdecl LuaSocket_opt_reuseaddr(void *L, void *ps)
+// [verified: script binding table] Lua registration 'reuseaddr' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B698E0, steam_167=0x00B68F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_reuseaddr = 48665u;
+
+// [function] LuaSocket_opt_tcp_nodelay | int __cdecl LuaSocket_opt_tcp_nodelay(void *L, void *ps)
+// [verified: script binding table] Lua registration 'tcp-nodelay' in LuaSocket_opt table (0x00DAECE8)
+// RVAs: retail_167=0x00B69900, steam_167=0x00B68F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_tcp_nodelay = 48666u;
+
+// [function] LuaSocket_opt_keepalive | int __cdecl LuaSocket_opt_keepalive(void *L, void *ps)
+// [verified: script binding table] Lua registration 'keepalive' in LuaSocket_opt table (0x00DAECE8)
+// RVAs: retail_167=0x00B69920, steam_167=0x00B68F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_keepalive = 48667u;
+
+// [function] LuaSocket_opt_dontroute | int __cdecl LuaSocket_opt_dontroute(void *L, void *ps)
+// [verified: script binding table] Lua registration 'dontroute' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B69940, steam_167=0x00B68FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_dontroute = 48668u;
+
+// [function] LuaSocket_opt_broadcast | int __cdecl LuaSocket_opt_broadcast(void *L, void *ps)
+// [verified: script binding table] Lua registration 'broadcast' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B69960, steam_167=0x00B68FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_broadcast = 48669u;
+
+// [function] LuaSocket_opt_ip_multicast_loop | int __cdecl LuaSocket_opt_ip_multicast_loop(void *L, void *ps)
+// [verified: script binding table] Lua registration 'ip-multicast-loop' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B69980, steam_167=0x00B68FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_ip_multicast_loop = 48670u;
+
+// [function] LuaSocket_opt_linger | int __cdecl LuaSocket_opt_linger(void *L, void *ps)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
+// RVAs: retail_167=0x00B699A0, steam_167=0x00B69000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_linger = 48671u;
+
+// [function] LuaSocket_opt_ip_multicast_ttl | int __cdecl LuaSocket_opt_ip_multicast_ttl(void *L, void *ps)
+// [verified: script binding table] Lua registration 'ip-multicast-ttl' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B69AD0, steam_167=0x00B69130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_ip_multicast_ttl = 48672u;
+
+// [function] LuaSocket_opt_ip_add_membership | int __cdecl LuaSocket_opt_ip_add_membership(void *L, void *ps)
+// [verified: script binding table] Lua registration 'ip-add-membership' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B69CB0, steam_167=0x00B69310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_ip_add_membership = 48674u;
+
+// [function] LuaSocket_opt_ip_drop_membership | int __cdecl LuaSocket_opt_ip_drop_membership(void *L, void *ps)
+// [verified: script binding table] Lua registration 'ip-drop-membership' in LuaSocket_opt table (0x00DAEBE8)
+// RVAs: retail_167=0x00B69CD0, steam_167=0x00B69330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_ip_drop_membership = 48675u;
+
+// [function] j_GetAdaptersInfo
+// [verified: disassembly] Direct IAT import thunk to iphlpapi.dll!GetAdaptersInfo
+// RVAs: retail_167=0x00B7D67C, steam_167=0x00B7CCDC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetAdaptersInfo = 48977u;
+
+// [function] j_GetAdaptersAddresses
+// [verified: disassembly] Direct IAT import thunk to iphlpapi.dll!GetAdaptersAddresses
+// RVAs: retail_167=0x00B7D682, steam_167=0x00B7CCE2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetAdaptersAddresses = 48978u;
+
+// [function] j_GetDoubleClickTime
+// [verified: disassembly] Direct IAT import thunk to user32.dll!GetDoubleClickTime
+// RVAs: retail_167=0x00B7D688, steam_167=0x00B7CCE8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetDoubleClickTime = 48979u;
+
+// [function] j_memcpy
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!memcpy
+// RVAs: retail_167=0x00B7F286, steam_167=0x00B7E8A6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_memcpy = 49007u;
+
+// [function] j__purecall
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_purecall
+// RVAs: retail_167=0x00B7F28C, steam_167=0x00B7E8AC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_purecall = 49008u;
+
+// [function] j_strchr
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!strchr
+// RVAs: retail_167=0x00B7F292, steam_167=0x00B7E8B2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_strchr = 49009u;
+
+// [function] j_memset
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!memset
+// RVAs: retail_167=0x00B7F298, steam_167=0x00B7E8B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_memset = 49010u;
+
+// [function] j_strncpy
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!strncpy
+// RVAs: retail_167=0x00B7F29E, steam_167=0x00B7E8BE, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_strncpy = 49011u;
+
+// [function] j_strstr
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!strstr
+// RVAs: retail_167=0x00B7F2A4, steam_167=0x00B7E8C4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_strstr = 49012u;
 
 // [function] Compiler_TruncateX87ToLowInt32 | int Compiler_TruncateX87ToLowInt32(float10 value)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31187,6 +36427,521 @@ inline constexpr uint32_t Compiler_TruncateX87ToLowInt32 = 49022u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B7F656, steam_167=0x00B7EC76, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Compiler_TruncateX87ToInt64Fallback = 49023u;
+
+// [function] j_memmove
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!memmove
+// RVAs: retail_167=0x00B7F7B8, steam_167=0x00B7EDD8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_memmove = 49026u;
+
+// [function] j__CIacos
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIacos
+// RVAs: retail_167=0x00B7F7BE, steam_167=0x00B7EDDE, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIacos = 49027u;
+
+// [function] j__CIasin
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIasin
+// RVAs: retail_167=0x00B7F7C4, steam_167=0x00B7EDE4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIasin = 49028u;
+
+// [function] j_ceil
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!ceil
+// RVAs: retail_167=0x00B7F7CA, steam_167=0x00B7EDEA, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ceil = 49029u;
+
+// [function] j_floor
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!floor
+// RVAs: retail_167=0x00B7F7D0, steam_167=0x00B7EDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_floor = 49030u;
+
+// [function] j__CIpow
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIpow
+// RVAs: retail_167=0x00B7F7D6, steam_167=0x00B7EDF6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIpow = 49031u;
+
+// [function] j_tolower
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!tolower
+// RVAs: retail_167=0x00B7F82C, steam_167=0x00B7EE4C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_tolower = 49032u;
+
+// [function] j_strncmp
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!strncmp
+// RVAs: retail_167=0x00B7F86C, steam_167=0x00B7EE8C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_strncmp = 49034u;
+
+// [function] j__setjmp3
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_setjmp3
+// RVAs: retail_167=0x00B7F872, steam_167=0x00B7EE92, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_setjmp3 = 49035u;
+
+// [function] j_fseek
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fseek
+// RVAs: retail_167=0x00B7F884, steam_167=0x00B7EEA4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fseek = 49036u;
+
+// [function] j_fwrite
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fwrite
+// RVAs: retail_167=0x00B7F88A, steam_167=0x00B7EEAA, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fwrite = 49037u;
+
+// [function] j_fclose
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fclose
+// RVAs: retail_167=0x00B7F890, steam_167=0x00B7EEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fclose = 49038u;
+
+// [function] j_sscanf
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!sscanf
+// RVAs: retail_167=0x00B7F896, steam_167=0x00B7EEB6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_sscanf = 49039u;
+
+// [function] j_fprintf
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fprintf
+// RVAs: retail_167=0x00B7F89C, steam_167=0x00B7EEBC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fprintf = 49040u;
+
+// [function] j_fopen
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fopen
+// RVAs: retail_167=0x00B7F8A2, steam_167=0x00B7EEC2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fopen = 49041u;
+
+// [function] j_strtol
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!strtol
+// RVAs: retail_167=0x00B7F8A8, steam_167=0x00B7EEC8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_strtol = 49042u;
+
+// [function] j_atoi
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!atoi
+// RVAs: retail_167=0x00B7F8AE, steam_167=0x00B7EECE, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_atoi = 49043u;
+
+// [function] j_isprint
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!isprint
+// RVAs: retail_167=0x00B7F8B4, steam_167=0x00B7EED4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_isprint = 49044u;
+
+// [function] j__CIfmod
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIfmod
+// RVAs: retail_167=0x00B7F990, steam_167=0x00B7EFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIfmod = 49047u;
+
+// [function] j__control87
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_control87
+// RVAs: retail_167=0x00B7F9C0, steam_167=0x00B7EFE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_control87 = 49049u;
+
+// [function] j__controlfp_s
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_controlfp_s
+// RVAs: retail_167=0x00B7F9C6, steam_167=0x00B7EFE6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_controlfp_s = 49050u;
+
+// [function] j__CIsqrt
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIsqrt
+// RVAs: retail_167=0x00B7F9F2, steam_167=0x00B7F012, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIsqrt = 49052u;
+
+// [function] j__CIsin
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIsin
+// RVAs: retail_167=0x00B7F9FE, steam_167=0x00B7F01E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIsin = 49053u;
+
+// [function] j__CIcos
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIcos
+// RVAs: retail_167=0x00B7FA04, steam_167=0x00B7F024, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIcos = 49054u;
+
+// [function] j__CItan
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CItan
+// RVAs: retail_167=0x00B7FA0A, steam_167=0x00B7F02A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CItan = 49055u;
+
+// [function] j__CIsinh
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIsinh
+// RVAs: retail_167=0x00B7FA10, steam_167=0x00B7F030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIsinh = 49056u;
+
+// [function] j__CIcosh
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIcosh
+// RVAs: retail_167=0x00B7FA16, steam_167=0x00B7F036, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIcosh = 49057u;
+
+// [function] j__CItanh
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CItanh
+// RVAs: retail_167=0x00B7FA1C, steam_167=0x00B7F03C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CItanh = 49058u;
+
+// [function] j__CIatan
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIatan
+// RVAs: retail_167=0x00B7FA22, steam_167=0x00B7F042, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIatan = 49059u;
+
+// [function] j__CIatan2
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIatan2
+// RVAs: retail_167=0x00B7FA28, steam_167=0x00B7F048, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIatan2 = 49060u;
+
+// [function] j__CIexp
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIexp
+// RVAs: retail_167=0x00B7FA2E, steam_167=0x00B7F04E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIexp = 49061u;
+
+// [function] j__CIlog
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIlog
+// RVAs: retail_167=0x00B7FA34, steam_167=0x00B7F054, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIlog = 49062u;
+
+// [function] j__CIlog10
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_CIlog10
+// RVAs: retail_167=0x00B7FA3A, steam_167=0x00B7F05A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CIlog10 = 49063u;
+
+// [function] j_fgets
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fgets
+// RVAs: retail_167=0x00B7FA40, steam_167=0x00B7F060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fgets = 49064u;
+
+// [function] j_ldexp
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!ldexp
+// RVAs: retail_167=0x00B7FD5C, steam_167=0x00B7F37C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ldexp = 49071u;
+
+// [function] j__wassert
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_wassert
+// RVAs: retail_167=0x00B7FD62, steam_167=0x00B7F382, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_wassert = 49072u;
+
+// [function] j_fscanf
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!fscanf
+// RVAs: retail_167=0x00B7FD68, steam_167=0x00B7F388, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_fscanf = 49073u;
+
+// [function] j__unlock
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_unlock
+// RVAs: retail_167=0x00B7FD7E, steam_167=0x00B7F39E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_unlock = 49075u;
+
+// [function] j___dllonexit
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!__dllonexit
+// RVAs: retail_167=0x00B7FD84, steam_167=0x00B7F3A4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_dllonexit = 49076u;
+
+// [function] j__lock
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_lock
+// RVAs: retail_167=0x00B7FD8A, steam_167=0x00B7F3AA, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_lock = 49077u;
+
+// [function] j__time32
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_time32
+// RVAs: retail_167=0x00B7FF8A, steam_167=0x00B7F5AA, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_time32 = 49087u;
+
+// [function] j__amsg_exit
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_amsg_exit
+// RVAs: retail_167=0x00B7FFDC, steam_167=0x00B7F5FC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_amsg_exit = 49090u;
+
+// [function] j__XcptFilter
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_XcptFilter
+// RVAs: retail_167=0x00B8002A, steam_167=0x00B7F64A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_XcptFilter = 49092u;
+
+// [function] j__initterm
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_initterm
+// RVAs: retail_167=0x00B8016C, steam_167=0x00B7F78C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_initterm = 49098u;
+
+// [function] j__initterm_e
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_initterm_e
+// RVAs: retail_167=0x00B80172, steam_167=0x00B7F792, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_initterm_e = 49099u;
+
+// [function] j_?terminate@@YAXXZ
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!?terminate@@YAXXZ
+// RVAs: retail_167=0x00B80342, steam_167=0x00B7F962, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_terminate_YAXXZ = 49103u;
+
+// [function] j__invoke_watson
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_invoke_watson
+// RVAs: retail_167=0x00B8034E, steam_167=0x00B7F96E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_invoke_watson = 49104u;
+
+// [function] j__crt_debugger_hook
+// [verified: disassembly] Direct IAT import thunk to msvcr80.dll!_crt_debugger_hook
+// RVAs: retail_167=0x00B80354, steam_167=0x00B7F974, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_crt_debugger_hook = 49105u;
+
+// [function] j_ImmReleaseContext
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmReleaseContext
+// RVAs: retail_167=0x00B8035A, steam_167=0x00B7F97A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmReleaseContext = 49106u;
+
+// [function] j_ImmGetOpenStatus
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmGetOpenStatus
+// RVAs: retail_167=0x00B80360, steam_167=0x00B7F980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmGetOpenStatus = 49107u;
+
+// [function] j_ImmGetContext
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmGetContext
+// RVAs: retail_167=0x00B80366, steam_167=0x00B7F986, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmGetContext = 49108u;
+
+// [function] j_ImmSetOpenStatus
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmSetOpenStatus
+// RVAs: retail_167=0x00B8036C, steam_167=0x00B7F98C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmSetOpenStatus = 49109u;
+
+// [function] j_ImmNotifyIME
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmNotifyIME
+// RVAs: retail_167=0x00B80372, steam_167=0x00B7F992, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmNotifyIME = 49110u;
+
+// [function] j_ImmSetCompositionStringW
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmSetCompositionStringW
+// RVAs: retail_167=0x00B80378, steam_167=0x00B7F998, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmSetCompositionStringW = 49111u;
+
+// [function] j_ImmGetCompositionStringW
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmGetCompositionStringW
+// RVAs: retail_167=0x00B8037E, steam_167=0x00B7F99E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmGetCompositionStringW = 49112u;
+
+// [function] j_ImmGetCandidateListW
+// [verified: disassembly] Direct IAT import thunk to imm32.dll!ImmGetCandidateListW
+// RVAs: retail_167=0x00B80384, steam_167=0x00B7F9A4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ImmGetCandidateListW = 49113u;
+
+// [function] j_ScriptBreak
+// [verified: disassembly] Direct IAT import thunk to usp10.dll!ScriptBreak
+// RVAs: retail_167=0x00B8038A, steam_167=0x00B7F9AA, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ScriptBreak = 49114u;
+
+// [function] j_ScriptItemize
+// [verified: disassembly] Direct IAT import thunk to usp10.dll!ScriptItemize
+// RVAs: retail_167=0x00B80390, steam_167=0x00B7F9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ScriptItemize = 49115u;
+
+// [function] j_GetModuleInformation
+// [verified: disassembly] Direct IAT import thunk to psapi.dll!GetModuleInformation
+// RVAs: retail_167=0x00B80396, steam_167=0x00B7F9B6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetModuleInformation = 49116u;
+
+// [function] j_VerQueryValueA
+// [verified: disassembly] Direct IAT import thunk to version.dll!VerQueryValueA
+// RVAs: retail_167=0x00B8039C, steam_167=0x00B7F9BC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_VerQueryValueA = 49117u;
+
+// [function] j_GetFileVersionInfoA
+// [verified: disassembly] Direct IAT import thunk to version.dll!GetFileVersionInfoA
+// RVAs: retail_167=0x00B803A2, steam_167=0x00B7F9C2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetFileVersionInfoA = 49118u;
+
+// [function] j_GetFileVersionInfoSizeA
+// [verified: disassembly] Direct IAT import thunk to version.dll!GetFileVersionInfoSizeA
+// RVAs: retail_167=0x00B803A8, steam_167=0x00B7F9C8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetFileVersionInfoSizeA = 49119u;
+
+// [function] j_Netbios
+// [verified: disassembly] Direct IAT import thunk to netapi32.dll!Netbios
+// RVAs: retail_167=0x00B803AE, steam_167=0x00B7F9CE, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_Netbios = 49120u;
+
+// [function] j_inet_addr
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!inet_addr
+// RVAs: retail_167=0x00B803B4, steam_167=0x00B7F9D4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_inet_addr = 49121u;
+
+// [function] j_inet_ntoa
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!inet_ntoa
+// RVAs: retail_167=0x00B803BA, steam_167=0x00B7F9DA, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_inet_ntoa = 49122u;
+
+// [function] j_gethostbyname
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!gethostbyname
+// RVAs: retail_167=0x00B803C0, steam_167=0x00B7F9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_gethostbyname = 49123u;
+
+// [function] j_gethostname
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!gethostname
+// RVAs: retail_167=0x00B803C6, steam_167=0x00B7F9E6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_gethostname = 49124u;
+
+// [function] j_closesocket
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!closesocket
+// RVAs: retail_167=0x00B803CC, steam_167=0x00B7F9EC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_closesocket = 49125u;
+
+// [function] j_WSAIoctl
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAIoctl
+// RVAs: retail_167=0x00B803D2, steam_167=0x00B7F9F2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAIoctl = 49126u;
+
+// [function] j_WSAStartup
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAStartup
+// RVAs: retail_167=0x00B803D8, steam_167=0x00B7F9F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAStartup = 49127u;
+
+// [function] j_ws2_32_WSACleanup
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSACleanup
+// RVAs: retail_167=0x00B803DE, steam_167=0x00B7F9FE, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ws2_32_WSACleanup = 49128u;
+
+// [function] j_ws2_32_WSAGetLastError
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAGetLastError
+// RVAs: retail_167=0x00B803E4, steam_167=0x00B7FA04, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ws2_32_WSAGetLastError = 49129u;
+
+// [function] j_socket
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!socket
+// RVAs: retail_167=0x00B803EA, steam_167=0x00B7FA0A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_socket = 49130u;
+
+// [function] j_bind
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!bind
+// RVAs: retail_167=0x00B803F0, steam_167=0x00B7FA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_bind = 49131u;
+
+// [function] j_shutdown
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!shutdown
+// RVAs: retail_167=0x00B803F6, steam_167=0x00B7FA16, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_shutdown = 49132u;
+
+// [function] j_getpeername
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!getpeername
+// RVAs: retail_167=0x00B803FC, steam_167=0x00B7FA1C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_getpeername = 49133u;
+
+// [function] j_ioctlsocket
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!ioctlsocket
+// RVAs: retail_167=0x00B80402, steam_167=0x00B7FA22, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ioctlsocket = 49134u;
+
+// [function] j_select
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!select
+// RVAs: retail_167=0x00B80408, steam_167=0x00B7FA28, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_select = 49135u;
+
+// [function] j___WSAFDIsSet
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!__WSAFDIsSet
+// RVAs: retail_167=0x00B8040E, steam_167=0x00B7FA2E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAFDIsSet = 49136u;
+
+// [function] j_getsockopt
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!getsockopt
+// RVAs: retail_167=0x00B80414, steam_167=0x00B7FA34, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_getsockopt = 49137u;
+
+// [function] j_setsockopt
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!setsockopt
+// RVAs: retail_167=0x00B8041A, steam_167=0x00B7FA3A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_setsockopt = 49138u;
+
+// [function] j_recvfrom
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!recvfrom
+// RVAs: retail_167=0x00B80420, steam_167=0x00B7FA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_recvfrom = 49139u;
+
+// [function] j_sendto
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!sendto
+// RVAs: retail_167=0x00B80426, steam_167=0x00B7FA46, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_sendto = 49140u;
+
+// [function] j_recv
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!recv
+// RVAs: retail_167=0x00B8042C, steam_167=0x00B7FA4C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_recv = 49141u;
+
+// [function] j_send
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!send
+// RVAs: retail_167=0x00B80432, steam_167=0x00B7FA52, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_send = 49142u;
+
+// [function] j_listen
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!listen
+// RVAs: retail_167=0x00B80438, steam_167=0x00B7FA58, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_listen = 49143u;
+
+// [function] j_connect
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!connect
+// RVAs: retail_167=0x00B8043E, steam_167=0x00B7FA5E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_connect = 49144u;
+
+// [function] j_accept
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!accept
+// RVAs: retail_167=0x00B80444, steam_167=0x00B7FA64, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_accept = 49145u;
+
+// [function] j_getsockname
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!getsockname
+// RVAs: retail_167=0x00B8044A, steam_167=0x00B7FA6A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_getsockname = 49146u;
+
+// [function] j_htons
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!htons
+// RVAs: retail_167=0x00B80450, steam_167=0x00B7FA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_htons = 49147u;
+
+// [function] j_htonl
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!htonl
+// RVAs: retail_167=0x00B80456, steam_167=0x00B7FA76, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_htonl = 49148u;
+
+// [function] j_ntohl
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!ntohl
+// RVAs: retail_167=0x00B8045C, steam_167=0x00B7FA7C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ntohl = 49149u;
+
+// [function] j_ntohs
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!ntohs
+// RVAs: retail_167=0x00B80462, steam_167=0x00B7FA82, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ntohs = 49150u;
+
+// [function] j_WSACreateEvent
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSACreateEvent
+// RVAs: retail_167=0x00B80468, steam_167=0x00B7FA88, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSACreateEvent = 49151u;
+
+// [function] j_WSACloseEvent
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSACloseEvent
+// RVAs: retail_167=0x00B8046E, steam_167=0x00B7FA8E, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSACloseEvent = 49152u;
+
+// [function] j_WSASetEvent
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSASetEvent
+// RVAs: retail_167=0x00B80474, steam_167=0x00B7FA94, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSASetEvent = 49153u;
+
+// [function] j_WSARecv
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSARecv
+// RVAs: retail_167=0x00B8047A, steam_167=0x00B7FA9A, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSARecv = 49154u;
+
+// [function] j_WSARecvFrom
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSARecvFrom
+// RVAs: retail_167=0x00B80480, steam_167=0x00B7FAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSARecvFrom = 49155u;
+
+// [function] j_WSAResetEvent
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAResetEvent
+// RVAs: retail_167=0x00B80486, steam_167=0x00B7FAA6, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAResetEvent = 49156u;
+
+// [function] j_WSAWaitForMultipleEvents
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAWaitForMultipleEvents
+// RVAs: retail_167=0x00B8048C, steam_167=0x00B7FAAC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAWaitForMultipleEvents = 49157u;
+
+// [function] j_WSAGetOverlappedResult
+// [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSAGetOverlappedResult
+// RVAs: retail_167=0x00B80492, steam_167=0x00B7FAB2, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WSAGetOverlappedResult = 49158u;
+
+// [function] j_#9
+// [verified: disassembly] Direct IAT import thunk to dsound.dll!#9
+// RVAs: retail_167=0x00B80498, steam_167=0x00B7FAB8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_9 = 49159u;
+
+// [function] j_#1
+// [verified: disassembly] Direct IAT import thunk to dsound.dll!#1
+// RVAs: retail_167=0x00B8049E, steam_167=0x00B7FABE, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_1 = 49160u;
 
 // [function] SimdMasks_InitializeXyzKeepMask | void SimdMasks_InitializeXyzKeepMask(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
