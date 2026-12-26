@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 17,
+  "db_revision": 18,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -53442,6 +53442,34 @@
       }
     },
     {
+      "id": 10015,
+      "name": "TransitionController_Construct",
+      "cpp_identifier": "TransitionController_Construct",
+      "kind": "function",
+      "signature": "void TransitionController_Construct(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared constructor installing vt_TransitionController (Animation/TransitionController)",
+      "rvas": {
+        "retail_167": "0x0016C140",
+        "steam_167": "0x0016BDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10026,
+      "name": "TransitionController_DeletingDtor",
+      "cpp_identifier": "TransitionController_DeletingDtor",
+      "kind": "function",
+      "signature": "void TransitionController_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for TransitionController",
+      "rvas": {
+        "retail_167": "0x0016C680",
+        "steam_167": "0x0016C2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10034,
       "name": "Animation_CreateTimeController",
       "cpp_identifier": "Animation_CreateTimeController",
@@ -70993,6 +71021,34 @@
       "rvas": {
         "retail_167": "0x0094AA60",
         "steam_167": "0x00377910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18732,
+      "name": "ScriptThumbnailNotifier_Construct",
+      "cpp_identifier": "ScriptThumbnailNotifier_Construct",
+      "kind": "function",
+      "signature": "void ScriptThumbnailNotifier_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared constructor installing vt_ScriptThumbnailNotifier (Scripting/ScriptThumbnailNotifier)",
+      "rvas": {
+        "retail_167": "0x00377C70",
+        "steam_167": "0x003779B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18736,
+      "name": "ScriptThumbnailNotifier_DeletingDtor",
+      "cpp_identifier": "ScriptThumbnailNotifier_DeletingDtor",
+      "kind": "function",
+      "signature": "void ScriptThumbnailNotifier_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ScriptThumbnailNotifier",
+      "rvas": {
+        "retail_167": "0x00377D10",
+        "steam_167": "0x00377A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -88899,6 +88955,20 @@
       "rvas": {
         "retail_167": "0x0055AC90",
         "steam_167": "0x0055C320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26415,
+      "name": "SpeedTreeTreeData_DeletingDtor",
+      "cpp_identifier": "SpeedTreeTreeData_DeletingDtor",
+      "kind": "function",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for SpeedTreeTreeData",
+      "rvas": {
+        "retail_167": "0x0055B0D0",
+        "steam_167": "0x0055C7D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -125136,6 +125206,20 @@
       }
     },
     {
+      "id": 46054,
+      "name": "ServicesGameHost_DeletingDtor",
+      "cpp_identifier": "ServicesGameHost_DeletingDtor",
+      "kind": "function",
+      "signature": "void ServicesGameHost_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ServicesGameHost",
+      "rvas": {
+        "retail_167": "0x00AC1870",
+        "steam_167": "0x00AC16F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46060,
       "name": "SceneReadyNotifier_Construct",
       "cpp_identifier": "SceneReadyNotifier_Construct",
@@ -133018,6 +133102,20 @@
       }
     },
     {
+      "id": 49632,
+      "name": "StaticInit_TreeRandomGlobalHandle",
+      "cpp_identifier": "StaticInit_TreeRandomGlobalHandle",
+      "kind": "function",
+      "signature": "void __cdecl StaticInit_TreeRandomGlobalHandle(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] .CRT$XCU static initializer calling TreeRandom_ConstructHandle and registering atexit handler",
+      "rvas": {
+        "retail_167": "0x00B852B0",
+        "steam_167": "0x00B848D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50119,
       "name": "TransformBounds_InitializeMinimum",
       "cpp_identifier": "TransformBounds_InitializeMinimum",
@@ -140405,6 +140503,160 @@
       "rvas": {
         "retail_167": "0x00CF3218",
         "steam_167": "0x00CF21D8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51760,
+      "name": "vt_UTFWinWindow",
+      "cpp_identifier": "vt_UTFWinWindow",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag UI/UTFWin/Window",
+      "rvas": {
+        "retail_167": "0x00BBC9B0",
+        "steam_167": "0x00BBB968",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51761,
+      "name": "vt_TransitionController",
+      "cpp_identifier": "vt_TransitionController",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Animation/TransitionController",
+      "rvas": {
+        "retail_167": "0x00BC2E18",
+        "steam_167": "0x00BC1D98",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51762,
+      "name": "vt_DebugCustomDebugVar",
+      "cpp_identifier": "vt_DebugCustomDebugVar",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Debug/VarMan/CustomDebugVar",
+      "rvas": {
+        "retail_167": "0x00BDEFDC",
+        "steam_167": "0x00BDDF7C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51763,
+      "name": "vt_ScriptThumbnailNotifier",
+      "cpp_identifier": "vt_ScriptThumbnailNotifier",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Scripting/ScriptThumbnailNotifier",
+      "rvas": {
+        "retail_167": "0x00C0E230",
+        "steam_167": "0x00C0D1C8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51764,
+      "name": "vt_ControllerBuilderBase",
+      "cpp_identifier": "vt_ControllerBuilderBase",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Locomotion/ControllerBuilderBase",
+      "rvas": {
+        "retail_167": "0x00C24210",
+        "steam_167": "0x00C231BC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51765,
+      "name": "vt_SIGSUploadData",
+      "cpp_identifier": "vt_SIGSUploadData",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag SIGS/OnlineInformationManager/UploadData",
+      "rvas": {
+        "retail_167": "0x00C2DC8C",
+        "steam_167": "0x00C2CC60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51766,
+      "name": "vt_EffectsWorld",
+      "cpp_identifier": "vt_EffectsWorld",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Swarm/EffectsWorld",
+      "rvas": {
+        "retail_167": "0x00C41F30",
+        "steam_167": "0x00C40F18",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51767,
+      "name": "vt_SpeedTreeTreeData",
+      "cpp_identifier": "vt_SpeedTreeTreeData",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag SpeedTree/TreeData",
+      "rvas": {
+        "retail_167": "0x00C45998",
+        "steam_167": "0x00C44988",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51768,
+      "name": "vt_VideoRecordingSceneCaptureUITexture",
+      "cpp_identifier": "vt_VideoRecordingSceneCaptureUITexture",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag VideoRecording/SceneCaptureUITexture",
+      "rvas": {
+        "retail_167": "0x00C532D4",
+        "steam_167": "0x00C52244",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51769,
+      "name": "vt_LotElevationLayer",
+      "cpp_identifier": "vt_LotElevationLayer",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Lot/FloorManager/ElevationLayer",
+      "rvas": {
+        "retail_167": "0x00C63DD8",
+        "steam_167": "0x00C62D7C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51770,
+      "name": "vt_ServicesGameHost",
+      "cpp_identifier": "vt_ServicesGameHost",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Services/GameHost",
+      "rvas": {
+        "retail_167": "0x00CF31B0",
+        "steam_167": "0x00CF2170",
         "ea_169": null,
         "origin_169": null
       }

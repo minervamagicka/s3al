@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 17u;
+inline constexpr uint32_t kDatabaseRevision = 18u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -19093,6 +19093,16 @@ inline constexpr uint32_t PhaseMatchedBlendController_Construct = 9955u;
 // RVAs: retail_167=0x0016BCD0, steam_167=0x0016B950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Animation_CreateTransformController = 10006u;
 
+// [function] TransitionController_Construct | void TransitionController_Construct(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared constructor installing vt_TransitionController (Animation/TransitionController)
+// RVAs: retail_167=0x0016C140, steam_167=0x0016BDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TransitionController_Construct = 10015u;
+
+// [function] TransitionController_DeletingDtor | void TransitionController_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for TransitionController
+// RVAs: retail_167=0x0016C680, steam_167=0x0016C2E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TransitionController_DeletingDtor = 10026u;
+
 // [function] Animation_CreateTimeController | void Animation_CreateTimeController(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Animation_CreateTimeController (callers=1)
 // RVAs: retail_167=0x0016C9A0, steam_167=0x0016C650, ea_169=unmapped, origin_169=unmapped
@@ -25362,6 +25372,16 @@ inline constexpr uint32_t GetNativeRegistrationTable_VisualEffect = 18729u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0094AA60, steam_167=0x00377910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_ThumbnailManager = 18730u;
+
+// [function] ScriptThumbnailNotifier_Construct | void ScriptThumbnailNotifier_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared constructor installing vt_ScriptThumbnailNotifier (Scripting/ScriptThumbnailNotifier)
+// RVAs: retail_167=0x00377C70, steam_167=0x003779B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptThumbnailNotifier_Construct = 18732u;
+
+// [function] ScriptThumbnailNotifier_DeletingDtor | void ScriptThumbnailNotifier_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ScriptThumbnailNotifier
+// RVAs: retail_167=0x00377D10, steam_167=0x00377A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptThumbnailNotifier_DeletingDtor = 18736u;
 
 // [function] UIThumbnail_InitializeRequestDescriptor | void * UIThumbnail_InitializeRequestDescriptor(void * this, undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9, undefined1 param_10, undefined4 param_11, undefined1 param_12, undefined4 param_13, undefined4 param_14, undefined1 param_15)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31757,6 +31777,11 @@ inline constexpr uint32_t TreeComponent_ReloadTemplateAndInitializePrimitives = 
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_TreesWithinRadialRangeImpl (callers=1)
 // RVAs: retail_167=0x0055AC90, steam_167=0x0055C320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_TreesWithinRadialRange = 26406u;
+
+// [function] SpeedTreeTreeData_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for SpeedTreeTreeData
+// RVAs: retail_167=0x0055B0D0, steam_167=0x0055C7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTreeTreeData_DeletingDtor = 26415u;
 
 // [function] TreeComponent_CombineCluster | undefined4 __thiscall TreeComponent_CombineCluster(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44698,6 +44723,11 @@ inline constexpr uint32_t mono_bitset_copyto = 46025u;
 // RVAs: retail_167=0x00AC11F0, steam_167=0x00AC1070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_GameUtils = 46052u;
 
+// [function] ServicesGameHost_DeletingDtor | void ServicesGameHost_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ServicesGameHost
+// RVAs: retail_167=0x00AC1870, steam_167=0x00AC16F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ServicesGameHost_DeletingDtor = 46054u;
+
 // [function] SceneReadyNotifier_Construct | void * SceneReadyNotifier_Construct(void * this, undefined4 param_1, undefined4 param_2, undefined4 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AC1920, steam_167=0x00AC17D0, ea_169=unmapped, origin_169=unmapped
@@ -47513,6 +47543,11 @@ inline constexpr uint32_t UiEventDefaults_InitializeZeroFloat = 49621u;
 // RVAs: retail_167=0x00B85140, steam_167=0x00B84760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiEventDefaults_InitializeEmptyText = 49622u;
 
+// [function] StaticInit_TreeRandomGlobalHandle | void __cdecl StaticInit_TreeRandomGlobalHandle(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] .CRT$XCU static initializer calling TreeRandom_ConstructHandle and registering atexit handler
+// RVAs: retail_167=0x00B852B0, steam_167=0x00B848D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_TreeRandomGlobalHandle = 49632u;
+
 // [function] TransformBounds_InitializeMinimum | void TransformBounds_InitializeMinimum(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B8AB00, steam_167=0x00B8A120, ea_169=unmapped, origin_169=unmapped
@@ -50152,5 +50187,60 @@ inline constexpr uint32_t vt_DebugHeapSnapshot = 51758u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable installed by SceneReadyNotifier_Construct
 // RVAs: retail_167=0x00CF3218, steam_167=0x00CF21D8, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t vt_SceneReadyNotifier = 51759u;
+
+// [vtable] vt_UTFWinWindow
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag UI/UTFWin/Window
+// RVAs: retail_167=0x00BBC9B0, steam_167=0x00BBB968, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFWinWindow = 51760u;
+
+// [vtable] vt_TransitionController
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Animation/TransitionController
+// RVAs: retail_167=0x00BC2E18, steam_167=0x00BC1D98, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TransitionController = 51761u;
+
+// [vtable] vt_DebugCustomDebugVar
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Debug/VarMan/CustomDebugVar
+// RVAs: retail_167=0x00BDEFDC, steam_167=0x00BDDF7C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DebugCustomDebugVar = 51762u;
+
+// [vtable] vt_ScriptThumbnailNotifier
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Scripting/ScriptThumbnailNotifier
+// RVAs: retail_167=0x00C0E230, steam_167=0x00C0D1C8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ScriptThumbnailNotifier = 51763u;
+
+// [vtable] vt_ControllerBuilderBase
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Locomotion/ControllerBuilderBase
+// RVAs: retail_167=0x00C24210, steam_167=0x00C231BC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ControllerBuilderBase = 51764u;
+
+// [vtable] vt_SIGSUploadData
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag SIGS/OnlineInformationManager/UploadData
+// RVAs: retail_167=0x00C2DC8C, steam_167=0x00C2CC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SIGSUploadData = 51765u;
+
+// [vtable] vt_EffectsWorld
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Swarm/EffectsWorld
+// RVAs: retail_167=0x00C41F30, steam_167=0x00C40F18, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EffectsWorld = 51766u;
+
+// [vtable] vt_SpeedTreeTreeData
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag SpeedTree/TreeData
+// RVAs: retail_167=0x00C45998, steam_167=0x00C44988, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SpeedTreeTreeData = 51767u;
+
+// [vtable] vt_VideoRecordingSceneCaptureUITexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag VideoRecording/SceneCaptureUITexture
+// RVAs: retail_167=0x00C532D4, steam_167=0x00C52244, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_VideoRecordingSceneCaptureUITexture = 51768u;
+
+// [vtable] vt_LotElevationLayer
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Lot/FloorManager/ElevationLayer
+// RVAs: retail_167=0x00C63DD8, steam_167=0x00C62D7C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LotElevationLayer = 51769u;
+
+// [vtable] vt_ServicesGameHost
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for multi-site tag Services/GameHost
+// RVAs: retail_167=0x00CF31B0, steam_167=0x00CF2170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ServicesGameHost = 51770u;
 
 }  // namespace s3al::id
