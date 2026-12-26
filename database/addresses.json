@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 63,
+  "db_revision": 64,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -72076,6 +72076,20 @@
       }
     },
     {
+      "id": 6715,
+      "name": "ExceptionReportWriter_Construct",
+      "cpp_identifier": "ExceptionReportWriter_Construct",
+      "kind": "function",
+      "signature": "void ExceptionReportWriter_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs ExceptionReportWriter (vtable 0x00FB8B80), clearing the FILE* at +0x104; called by ExceptionHandler_BuildDescription and Services_CrashReporter_Construct.",
+      "rvas": {
+        "retail_167": "0x000D7650",
+        "steam_167": "0x000D7420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6717,
       "name": "ExceptionReportWriter_Open",
       "cpp_identifier": "ExceptionReportWriter_Open",
@@ -72328,6 +72342,20 @@
       }
     },
     {
+      "id": 6745,
+      "name": "ExceptionReportWriter_Destruct",
+      "cpp_identifier": "ExceptionReportWriter_Destruct",
+      "kind": "function",
+      "signature": "void ExceptionReportWriter_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Destroys ExceptionReportWriter (vtable 0x00FB8B80) by closing the FILE* at +0x104 if non-null; called by ExceptionReportWriter_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x000D8BE0",
+        "steam_167": "0x000D89B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6746,
       "name": "ExceptionReport_FormatTime",
       "cpp_identifier": "ExceptionReport_FormatTime",
@@ -72365,6 +72393,20 @@
       "rvas": {
         "retail_167": "0x000D8CC0",
         "steam_167": "0x000D8A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6749,
+      "name": "ExceptionReportWriter_ScalarDeletingDtor",
+      "cpp_identifier": "ExceptionReportWriter_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void ExceptionReportWriter_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor at slot s0 of vtable 0x00BB8B80: closes FILE* at +0x104 and frees when (param_1 & 1) is set.",
+      "rvas": {
+        "retail_167": "0x000D8D70",
+        "steam_167": "0x000D8B40",
         "ea_169": null,
         "origin_169": null
       }
@@ -79566,6 +79608,20 @@
       }
     },
     {
+      "id": 7647,
+      "name": "UTFSockets_Construct",
+      "cpp_identifier": "UTFSockets_Construct",
+      "kind": "function",
+      "signature": "void UTFSockets_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs UTFSockets (vtable 0x00FBAA98), zeroing the 400-byte WSADATA buffer and preparing rasapi32.dll function pointers.",
+      "rvas": {
+        "retail_167": "0x001023E0",
+        "steam_167": "0x001021A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7654,
       "name": "UTFSockets_CheckConnectivity",
       "cpp_identifier": "UTFSockets_CheckConnectivity",
@@ -79608,6 +79664,20 @@
       }
     },
     {
+      "id": 7668,
+      "name": "UTFSockets_DeletingDtor",
+      "cpp_identifier": "UTFSockets_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFSockets_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor at slot s0 of vtable 0x00BBAA98: unloads rasapi32.dll handle, calls WSACleanup, and conditionally frees.",
+      "rvas": {
+        "retail_167": "0x00102F40",
+        "steam_167": "0x00102D00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7677,
       "name": "UTFSockets_SetLastError",
       "cpp_identifier": "UTFSockets_SetLastError",
@@ -79622,6 +79692,62 @@
       }
     },
     {
+      "id": 7731,
+      "name": "UTFSockets_Socket_Construct",
+      "cpp_identifier": "UTFSockets_Socket_Construct",
+      "kind": "function",
+      "signature": "void UTFSockets_Socket_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Base socket constructor (vtable 0x00FBACD0) setting refcount 0, fd -1, AF_INET (2), and SOCK_STREAM (1).",
+      "rvas": {
+        "retail_167": "0x00104400",
+        "steam_167": "0x001041C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7740,
+      "name": "UTFSockets_UdpSocket_Construct",
+      "cpp_identifier": "UTFSockets_UdpSocket_Construct",
+      "kind": "function",
+      "signature": "void UTFSockets_UdpSocket_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UDP socket constructor called by UTFSockets_CreateSocket; calls base socket ctor, sets AF_INET (2)/SOCK_DGRAM (2), and installs vtable 0x00FBADD0.",
+      "rvas": {
+        "retail_167": "0x00104580",
+        "steam_167": "0x00104350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7745,
+      "name": "UTFSockets_TcpSocket_Construct",
+      "cpp_identifier": "UTFSockets_TcpSocket_Construct",
+      "kind": "function",
+      "signature": "void UTFSockets_TcpSocket_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: TCP socket constructor called by UTFSockets_CreateSocket; installs primary vtable 0x00FBAEF8 and secondary vtable 0x00BBAEB0 at +0x7C with AF_INET (2)/SOCK_STREAM (1).",
+      "rvas": {
+        "retail_167": "0x00104600",
+        "steam_167": "0x00104410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7746,
+      "name": "UTFSockets_TcpSocket_Adj124_DeletingDtor",
+      "cpp_identifier": "UTFSockets_TcpSocket_Adj124_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * UTFSockets_TcpSocket_Adj124_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_UTFSockets_TcpSocket_Adj124.",
+      "rvas": {
+        "retail_167": "0x00104640",
+        "steam_167": "0x00104450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7749,
       "name": "AddAtomicReference",
       "cpp_identifier": "AddAtomicReference",
@@ -79631,6 +79757,48 @@
       "rvas": {
         "retail_167": "0x00AC1C10",
         "steam_167": "0x001044C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7754,
+      "name": "UTFSockets_Socket_DeletingDtor",
+      "cpp_identifier": "UTFSockets_Socket_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFSockets_Socket_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor at slot s0 of vtable 0x00BBACD0: closes socket if valid, restores base vtable 0x00FBABC0, and conditionally frees.",
+      "rvas": {
+        "retail_167": "0x00104730",
+        "steam_167": "0x00104510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7755,
+      "name": "UTFSockets_UdpSocket_DeletingDtor",
+      "cpp_identifier": "UTFSockets_UdpSocket_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFSockets_UdpSocket_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor at slot s0 of vtable 0x00BBADD0: resets vtables to base socket, closes fd if valid, and conditionally frees.",
+      "rvas": {
+        "retail_167": "0x00104770",
+        "steam_167": "0x00104550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7756,
+      "name": "UTFSockets_TcpSocket_DeletingDtor",
+      "cpp_identifier": "UTFSockets_TcpSocket_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFSockets_TcpSocket_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_UTFSockets_TcpSocket.",
+      "rvas": {
+        "retail_167": "0x001047C0",
+        "steam_167": "0x001045A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -81120,6 +81288,20 @@
       }
     },
     {
+      "id": 8099,
+      "name": "BiStateControllerEffect_Adj16_DeletingDtor",
+      "cpp_identifier": "BiStateControllerEffect_Adj16_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * BiStateControllerEffect_Adj16_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjustor-16 scalar deleting destructor for BiStateControllerEffect; resets vtables 0x00FBBC40 (+16), 0x00FBC994 (+4), and 0x00FA2B80 (+0), then frees this-16 via FreeWithAllocatorHeader.",
+      "rvas": {
+        "retail_167": "0x00116440",
+        "steam_167": "0x00116030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8100,
       "name": "UiEffectKind6_InitializeInterfaces",
       "cpp_identifier": "UiEffectKind6_InitializeInterfaces",
@@ -81969,6 +82151,20 @@
       "rvas": {
         "retail_167": "0x0011B140",
         "steam_167": "0x0011ACC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8228,
+      "name": "CascadeEffect_Adj4_DeletingDtor",
+      "cpp_identifier": "CascadeEffect_Adj4_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * CascadeEffect_Adj4_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 2 scalar deleting destructor of vt_CascadeEffect_Adj4.",
+      "rvas": {
+        "retail_167": "0x0011B1B0",
+        "steam_167": "0x0011AD30",
         "ea_169": null,
         "origin_169": null
       }
@@ -89548,6 +89744,20 @@
       }
     },
     {
+      "id": 9461,
+      "name": "UIEAUTFWinControlsWatchGraph_Adj4_DeletingDtor",
+      "cpp_identifier": "UIEAUTFWinControlsWatchGraph_Adj4_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * UIEAUTFWinControlsWatchGraph_Adj4_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjustor-4 scalar deleting destructor for UIEAUTFWinControlsWatchGraph; resets vt_UIEAUTFWinControlsWatchGraph and 0x00FC15F8, calls Window_Dtor, and frees this-4.",
+      "rvas": {
+        "retail_167": "0x001480D0",
+        "steam_167": "0x00147DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9462,
       "name": "UIEAUTFWinControlsWatchGraph_SetHistoryLength",
       "cpp_identifier": "UIEAUTFWinControlsWatchGraph_SetHistoryLength",
@@ -90607,6 +90817,48 @@
       "rvas": {
         "retail_167": "0x0014BC00",
         "steam_167": "0x0014B890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9583,
+      "name": "EvalNode_Destruct",
+      "cpp_identifier": "EvalNode_Destruct",
+      "kind": "function",
+      "signature": "void EvalNode_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Base EvalNode destructor resetting vtable to 0x00FC20E0; called by OrientEvalNode_DeletingDtor and sibling subclass destructors.",
+      "rvas": {
+        "retail_167": "0x0014C4A0",
+        "steam_167": "0x0014C130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9588,
+      "name": "EvalNode_Construct",
+      "cpp_identifier": "EvalNode_Construct",
+      "kind": "function",
+      "signature": "void EvalNode_Construct(uint32_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Base EvalNode constructor (vtable 0x00FC20E0) initializing the intrusive doubly-linked list sentinel at +0x0C, owner at +0x18, and float weights 1.0f at +0x1C/+0x20.",
+      "rvas": {
+        "retail_167": "0x0014C540",
+        "steam_167": "0x0014C1D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9589,
+      "name": "EvalNode_DeletingDtor",
+      "cpp_identifier": "EvalNode_DeletingDtor",
+      "kind": "function",
+      "signature": "void EvalNode_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor at slot s5 of vtable 0x00BC20E0: sets vtable to 0x00FC20E0 and conditionally frees via Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x0014C580",
+        "steam_167": "0x0014C210",
         "ea_169": null,
         "origin_169": null
       }
@@ -96417,6 +96669,90 @@
       "rvas": {
         "retail_167": "0x0018F2B0",
         "steam_167": "0x0018EEC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10918,
+      "name": "DeviceConfig_SetOptionCommand_GetName",
+      "cpp_identifier": "DeviceConfig_SetOptionCommand_GetName",
+      "kind": "function",
+      "signature": "void * DeviceConfig_SetOptionCommand_GetName(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 6 name getter for DeviceConfig setOption command (0x00BCDE10), exclusive string 'setOption'.",
+      "rvas": {
+        "retail_167": "0x0018F4C0",
+        "steam_167": "0x0018F0D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10919,
+      "name": "DeviceConfig_SetOptionCommand_ParseLine",
+      "cpp_identifier": "DeviceConfig_SetOptionCommand_ParseLine",
+      "kind": "function",
+      "signature": "void DeviceConfig_SetOptionCommand_ParseLine(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 1 handler for DeviceConfig setOption command (0x00BCDE10), exclusive strings 'configParserErrorCode' and \"Unknown option: '%s'\".",
+      "rvas": {
+        "retail_167": "0x0018F4D0",
+        "steam_167": "0x0018F0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10920,
+      "name": "DeviceConfig_SetPropCommand_GetName",
+      "cpp_identifier": "DeviceConfig_SetPropCommand_GetName",
+      "kind": "function",
+      "signature": "void * DeviceConfig_SetPropCommand_GetName(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 6 name getter for DeviceConfig setProp command (0x00BCDE50), exclusive string 'setProp'.",
+      "rvas": {
+        "retail_167": "0x0018F570",
+        "steam_167": "0x0018F180",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10921,
+      "name": "DeviceConfig_SetPropCommand_ParseLine",
+      "cpp_identifier": "DeviceConfig_SetPropCommand_ParseLine",
+      "kind": "function",
+      "signature": "void DeviceConfig_SetPropCommand_ParseLine(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 1 handler for DeviceConfig setProp command (0x00BCDE50), exclusive strings 'configParserErrorCode' and 'wrong arg count'.",
+      "rvas": {
+        "retail_167": "0x0018F580",
+        "steam_167": "0x0018F190",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10922,
+      "name": "DeviceConfig_LogSystemInfoCommand_GetName",
+      "cpp_identifier": "DeviceConfig_LogSystemInfoCommand_GetName",
+      "kind": "function",
+      "signature": "void * DeviceConfig_LogSystemInfoCommand_GetName(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 6 name getter for DeviceConfig logSystemInfo command (0x00BCDE84), exclusive string 'logSystemInfo'.",
+      "rvas": {
+        "retail_167": "0x0018F6E0",
+        "steam_167": "0x0018F2F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10923,
+      "name": "DeviceConfig_LogSystemInfoCommand_ParseLine",
+      "cpp_identifier": "DeviceConfig_LogSystemInfoCommand_ParseLine",
+      "kind": "function",
+      "signature": "void DeviceConfig_LogSystemInfoCommand_ParseLine(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 1 handler for DeviceConfig logSystemInfo command (0x00BCDE84), exclusive strings 'configParserErrorCode' and 'wrong arg count'.",
+      "rvas": {
+        "retail_167": "0x0018F6F0",
+        "steam_167": "0x0018F300",
         "ea_169": null,
         "origin_169": null
       }
@@ -104542,6 +104878,34 @@
       }
     },
     {
+      "id": 12548,
+      "name": "SimOutfitResource_DeletingDtorThunk",
+      "cpp_identifier": "SimOutfitResource_DeletingDtorThunk",
+      "kind": "function",
+      "signature": "uint32_t * SimOutfitResource_DeletingDtorThunk(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Multiple-inheritance deleting destructor thunk for SimOutfitResource subobject at +0x28 (in_ECX + -10): restores primary vtable 0x00fe5ba0 and secondary vtables at +0x28..+0x34, calls SimOutfitResource_Destruct(), and conditionally frees pu",
+      "rvas": {
+        "retail_167": "0x001E7AF0",
+        "steam_167": "0x001E77F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12550,
+      "name": "SimOutfitResource_ScalarDeletingDtor",
+      "cpp_identifier": "SimOutfitResource_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SimOutfitResource_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor at slot 2 of vt_SimOutfitResource (0x00BE5BA0): restores primary vtable 0x00fe5ba0 and secondary vtables at in_ECX[10..13], calls SimOutfitResource_Destruct(), and conditionally frees on param_1 & 1.",
+      "rvas": {
+        "retail_167": "0x001E7B10",
+        "steam_167": "0x001E7810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12556,
       "name": "SimOutfitResourceFactory_VSlot7",
       "cpp_identifier": "SimOutfitResourceFactory_VSlot7",
@@ -106306,6 +106670,20 @@
       }
     },
     {
+      "id": 12865,
+      "name": "CompositorOp_Construct",
+      "cpp_identifier": "CompositorOp_Construct",
+      "kind": "function",
+      "signature": "void CompositorOp_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Base constructor for CompositorOp called by CASBlitOp_Create and TextureCompositor_DispatchPropertyOperation; installs vtable 0x00FE70D0 and initializes header flags.",
+      "rvas": {
+        "retail_167": "0x001F83F0",
+        "steam_167": "0x001F7E20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12868,
       "name": "TextureBuilder_SubmitGeometryOrGlobalQuad",
       "cpp_identifier": "TextureBuilder_SubmitGeometryOrGlobalQuad",
@@ -106894,6 +107272,20 @@
       }
     },
     {
+      "id": 12981,
+      "name": "CompositorOp_DeletingDtor",
+      "cpp_identifier": "CompositorOp_DeletingDtor",
+      "kind": "function",
+      "signature": "void CompositorOp_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor (slot 19) for base CompositorOp; restores vtable 0x00FE70D0 and conditionally calls Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x001F78A0",
+        "steam_167": "0x001FE360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12982,
       "name": "StreamReader_ReadByteInto",
       "cpp_identifier": "StreamReader_ReadByteInto",
@@ -107015,6 +107407,20 @@
       "rvas": {
         "retail_167": "0x001FFC20",
         "steam_167": "0x001FF6A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13028,
+      "name": "HSVToRGBOp_ScalarDeletingDtor",
+      "cpp_identifier": "HSVToRGBOp_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void HSVToRGBOp_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor immediately following HSVToRGBOp constructors 0x002001E0/0x00200300: releases in_ECX[0x16] and in_ECX[0x15], resets base vtable 0x00fe4608, calls s3al_fn_12901(), and conditionally frees on param_1 & 1.",
+      "rvas": {
+        "retail_167": "0x00200400",
+        "steam_167": "0x001FFE30",
         "ea_169": null,
         "origin_169": null
       }
@@ -110123,6 +110529,20 @@
       "rvas": {
         "retail_167": "0x00225730",
         "steam_167": "0x00224EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13770,
+      "name": "ObjectFootprint_DeletingDtor",
+      "cpp_identifier": "ObjectFootprint_DeletingDtor",
+      "kind": "function",
+      "signature": "void ObjectFootprint_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor for ObjectFootprint; restores vtable 0x00FEC9F8 and secondary vtable vt_FootprintIface_FEB970, calls ObjectFootprint_Destruct, and conditionally frees this.",
+      "rvas": {
+        "retail_167": "0x00225740",
+        "steam_167": "0x00224EF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -113600,6 +114020,20 @@
       }
     },
     {
+      "id": 14709,
+      "name": "BurninateFixupLOD_Construct",
+      "cpp_identifier": "BurninateFixupLOD_Construct",
+      "kind": "function",
+      "signature": "void BurninateFixupLOD_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs base FixupLOD (0x00FF0FDC), zeroes refcount, and installs vt_BurninateFixupLOD (0x00FF18E8); called by Renderer_ApplyBurninateFixupLOD.",
+      "rvas": {
+        "retail_167": "0x0028E0E0",
+        "steam_167": "0x0028DCF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14718,
       "name": "CounterCutout_BindMaterialParameters",
       "cpp_identifier": "CounterCutout_BindMaterialParameters",
@@ -114197,6 +114631,20 @@
       "rvas": {
         "retail_167": "0x002939F0",
         "steam_167": "0x002935E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14859,
+      "name": "FrostedGlassFixupLOD_Construct",
+      "cpp_identifier": "FrostedGlassFixupLOD_Construct",
+      "kind": "function",
+      "signature": "void FrostedGlassFixupLOD_Construct(uint32_t param_1,uint8_t param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs base FixupLOD (0x00FF0FDC), installs vt_FrostedGlassFixupLOD (0x00FF3850), and stores flag param_2; called by WeatherGeometry_UpdateFrostedGlassFixupAttachments.",
+      "rvas": {
+        "retail_167": "0x00293FE0",
+        "steam_167": "0x00293BD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -115387,6 +115835,48 @@
       "rvas": {
         "retail_167": "0x002B1DC0",
         "steam_167": "0x002B1C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15487,
+      "name": "Lighting_LightProbe_Destruct",
+      "cpp_identifier": "Lighting_LightProbe_Destruct",
+      "kind": "function",
+      "signature": "void Lighting_LightProbe_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Installs vt_Lighting_LightProbe (0x00FF4D5C) and subtracts owned probe memory metrics at +0x2C50 and +0x2C58 from globals 0x011D16F8/0x011D16FC; called by 0x002B4420.",
+      "rvas": {
+        "retail_167": "0x002B2A80",
+        "steam_167": "0x002B2900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15509,
+      "name": "Lighting_LightProbe_Construct",
+      "cpp_identifier": "Lighting_LightProbe_Construct",
+      "kind": "function",
+      "signature": "void Lighting_LightProbe_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Initializes base lighting object, installs vt_Lighting_LightProbe (0x00FF4D5C), and zeroes fields at +0x2C50..+0x2C64; called by Lighting_AcquireLightProbe.",
+      "rvas": {
+        "retail_167": "0x002B43C0",
+        "steam_167": "0x002B4240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15510,
+      "name": "Lighting_LightProbe_DeletingDtor",
+      "cpp_identifier": "Lighting_LightProbe_DeletingDtor",
+      "kind": "function",
+      "signature": "void Lighting_LightProbe_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_Lighting_LightProbe.",
+      "rvas": {
+        "retail_167": "0x002B4420",
+        "steam_167": "0x002B42A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -122826,6 +123316,20 @@
       }
     },
     {
+      "id": 17488,
+      "name": "ThumbnailFixupLOD_Construct",
+      "cpp_identifier": "ThumbnailFixupLOD_Construct",
+      "kind": "function",
+      "signature": "void ThumbnailFixupLOD_Construct(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs base FixupLOD (0x00FF0FDC), installs vt_ThumbnailFixupLOD (0x00FFDDC8), and stores flag param_1; called by Renderer_SetThumbnailFixupLOD.",
+      "rvas": {
+        "retail_167": "0x00323360",
+        "steam_167": "0x003233D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17491,
       "name": "SceneManager_RegisterShadowDebugOptions",
       "cpp_identifier": "SceneManager_RegisterShadowDebugOptions",
@@ -124627,6 +125131,20 @@
       "rvas": {
         "retail_167": "0x00334030",
         "steam_167": "0x00334220",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17894,
+      "name": "DatabasePackedStream_Construct",
+      "cpp_identifier": "DatabasePackedStream_Construct",
+      "kind": "function",
+      "signature": "void DatabasePackedStream_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Calls PackedStream_Construct(0), installs vt_DatabasePackedStream (0x00FFF140) and secondary vtable at +8 (0x00FFF0E8), and initializes critical section at +0xC0.",
+      "rvas": {
+        "retail_167": "0x00334100",
+        "steam_167": "0x003342F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -135692,6 +136210,20 @@
       }
     },
     {
+      "id": 19825,
+      "name": "IniFileMem_Construct",
+      "cpp_identifier": "IniFileMem_Construct",
+      "kind": "function",
+      "signature": "void IniFileMem_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Calls UTFFoundation_EAIniFile_ConstructEx(0, 1, 0), installs vt_IniFileMem (0x01018B80), and zeroes members at +0x48C and +0x490.",
+      "rvas": {
+        "retail_167": "0x003D0120",
+        "steam_167": "0x003CFEA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19826,
       "name": "IniFileMem_Close",
       "cpp_identifier": "IniFileMem_Close",
@@ -135720,6 +136252,20 @@
       }
     },
     {
+      "id": 19828,
+      "name": "IniFileMem_Destruct",
+      "cpp_identifier": "IniFileMem_Destruct",
+      "kind": "function",
+      "signature": "void IniFileMem_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Installs vt_IniFileMem (0x01018B80), calls IniFileMem_Close, restores vt_UTFFoundation_EAIniFile, and frees EASTL string RB-tree nodes.",
+      "rvas": {
+        "retail_167": "0x003D0250",
+        "steam_167": "0x003CFFD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19829,
       "name": "EAIniFile_LoadFile",
       "cpp_identifier": "EAIniFile_LoadFile",
@@ -135729,6 +136275,20 @@
       "rvas": {
         "retail_167": "0x003D0270",
         "steam_167": "0x003CFFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19830,
+      "name": "IniFileMem_DeletingDtor",
+      "cpp_identifier": "IniFileMem_DeletingDtor",
+      "kind": "function",
+      "signature": "void IniFileMem_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Installs vt_IniFileMem (0x01018B80), calls IniFileMem_Close and UTFFoundation_EAIniFile_Destruct, and frees memory when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x003D0300",
+        "steam_167": "0x003D0080",
         "ea_169": null,
         "origin_169": null
       }
@@ -139668,6 +140228,20 @@
       }
     },
     {
+      "id": 20422,
+      "name": "IME_CandidateList_DeletingDtor",
+      "cpp_identifier": "IME_CandidateList_DeletingDtor",
+      "kind": "function",
+      "signature": "void IME_CandidateList_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 2 scalar deleting destructor of vt_IME_CandidateList.",
+      "rvas": {
+        "retail_167": "0x003E6BF0",
+        "steam_167": "0x003E67D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20423,
       "name": "IMEService_Shutdown",
       "cpp_identifier": "IMEService_Shutdown",
@@ -140018,6 +140592,34 @@
       }
     },
     {
+      "id": 20468,
+      "name": "StringBinder_Construct",
+      "cpp_identifier": "StringBinder_Construct",
+      "kind": "function",
+      "signature": "void StringBinder_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor called by SerializationService_Init that writes vt_StringBinder (0x0101D948) to *this, secondary vtable 0x0101D944 to this[1], zeroes refcount this[2] and buffer pointer this[3].",
+      "rvas": {
+        "retail_167": "0x003E87F0",
+        "steam_167": "0x003E8440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20473,
+      "name": "StringBinder_Destruct",
+      "cpp_identifier": "StringBinder_Destruct",
+      "kind": "function",
+      "signature": "void StringBinder_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Destructor called by LayoutFactory_dtorBody and StringBinder_DeletingDtor; restores vt_StringBinder (0x0101D948) and frees the wide-string buffer stored at this[3].",
+      "rvas": {
+        "retail_167": "0x003E88D0",
+        "steam_167": "0x003E8550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20474,
       "name": "UILayoutFactory_Construct",
       "cpp_identifier": "UILayoutFactory_Construct",
@@ -140055,6 +140657,20 @@
       "rvas": {
         "retail_167": "0x003E8BA0",
         "steam_167": "0x003E88D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20479,
+      "name": "StringBinder_DeletingDtor",
+      "cpp_identifier": "StringBinder_DeletingDtor",
+      "kind": "function",
+      "signature": "void StringBinder_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 2 scalar deleting destructor of vt_StringBinder.",
+      "rvas": {
+        "retail_167": "0x003E8F40",
+        "steam_167": "0x003E8C70",
         "ea_169": null,
         "origin_169": null
       }
@@ -141385,6 +142001,20 @@
       "rvas": {
         "retail_167": "0x003F1F60",
         "steam_167": "0x003F1B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20711,
+      "name": "UIService_RegisterCommandHandler",
+      "cpp_identifier": "UIService_RegisterCommandHandler",
+      "kind": "function",
+      "signature": "void UIService_RegisterCommandHandler(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Called by UIService_Init: allocates a 0xc-byte refcounted CommandHandler service object (vtables 0x0101f86c and 0x0108403c) referencing string 'Services/CommandHandler'.",
+      "rvas": {
+        "retail_167": "0x003F2220",
+        "steam_167": "0x003F1E30",
         "ea_169": null,
         "origin_169": null
       }
@@ -148124,6 +148754,48 @@
       }
     },
     {
+      "id": 22093,
+      "name": "BicycleBody_InitBones",
+      "cpp_identifier": "BicycleBody_InitBones",
+      "kind": "function",
+      "signature": "void BicycleBody_InitBones(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive s9 slot of vt_BicycleBody referencing bone strings 'transformBone', 'lowerBracket_anim', 'L_pedal_upright', 'R_pedal_upright', and 'lowerBracket_anim_child'.",
+      "rvas": {
+        "retail_167": "0x00456170",
+        "steam_167": "0x00456B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22108,
+      "name": "SteeringBody_Destruct",
+      "cpp_identifier": "SteeringBody_Destruct",
+      "kind": "function",
+      "signature": "void SteeringBody_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Installs vt_SteeringBody (0x01028764) and secondary vtable 0x01028760, tears down subobjects at +0x20/+0x40/+0x64, and restores base vtable 0x01023E1C.",
+      "rvas": {
+        "retail_167": "0x00457B00",
+        "steam_167": "0x00458430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22114,
+      "name": "SteeringBody_Construct",
+      "cpp_identifier": "SteeringBody_Construct",
+      "kind": "function",
+      "signature": "void SteeringBody_Construct(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Installs vt_SteeringBody (0x01028764) and secondary vtable 0x01028760; sole caller is SteeringComponent_CreateBody.",
+      "rvas": {
+        "retail_167": "0x00457BE0",
+        "steam_167": "0x00458510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22119,
       "name": "VehicleBody_GetType",
       "cpp_identifier": "VehicleBody_GetType",
@@ -148749,6 +149421,20 @@
       "rvas": {
         "retail_167": "0x00468460",
         "steam_167": "0x00468E50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22336,
+      "name": "Audio_AmbienceManager_Adj4_DeletingDtor",
+      "cpp_identifier": "Audio_AmbienceManager_Adj4_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * Audio_AmbienceManager_Adj4_DeletingDtor(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjustor-4 scalar deleting destructor for Audio_AmbienceManager; resets vtables 0x01029E30/0x01029E1C, deletes critical section, destroys base AudioSystem, and frees this-4.",
+      "rvas": {
+        "retail_167": "0x004684A0",
+        "steam_167": "0x00468E90",
         "ea_169": null,
         "origin_169": null
       }
@@ -149813,6 +150499,34 @@
       "rvas": {
         "retail_167": "0x004750C0",
         "steam_167": "0x00475D00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22654,
+      "name": "SIGS_MediaItemProxy_Construct",
+      "cpp_identifier": "SIGS_MediaItemProxy_Construct",
+      "kind": "function",
+      "signature": "void SIGS_MediaItemProxy_Construct(uint32_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor installing vtable 0x0102BC9C (vt_SIGS_MediaItemProxy) after ThreadJobManager_InitCancelObject.",
+      "rvas": {
+        "retail_167": "0x00475F30",
+        "steam_167": "0x00476B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22658,
+      "name": "SIGS_MediaItemProxy_DeletingDtor",
+      "cpp_identifier": "SIGS_MediaItemProxy_DeletingDtor",
+      "kind": "function",
+      "signature": "void SIGS_MediaItemProxy_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor (s0) for vtable 0x0102BC9C (vt_SIGS_MediaItemProxy).",
+      "rvas": {
+        "retail_167": "0x00475FD0",
+        "steam_167": "0x00476BC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -151213,6 +151927,20 @@
       "rvas": {
         "retail_167": "0x00485E90",
         "steam_167": "0x00486990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22988,
+      "name": "SIGS_MediaItemProxy_Create",
+      "cpp_identifier": "SIGS_MediaItemProxy_Create",
+      "kind": "function",
+      "signature": "uint32_t * SIGS_MediaItemProxy_Create(uint32_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Factory function tagged 'SIGS/ProxyFactory/T' allocating 0x490 bytes, calling ThreadJobManager_InitCancelObject, and installing vtable 0x0102BC9C (vt_SIGS_MediaItemProxy).",
+      "rvas": {
+        "retail_167": "0x00486290",
+        "steam_167": "0x00486D90",
         "ea_169": null,
         "origin_169": null
       }
@@ -153906,6 +154634,20 @@
       }
     },
     {
+      "id": 23639,
+      "name": "Audio_ResourceConfiguration_PropCommand_ParseLine",
+      "cpp_identifier": "Audio_ResourceConfiguration_PropCommand_ParseLine",
+      "kind": "function",
+      "signature": "void Audio_ResourceConfiguration_PropCommand_ParseLine(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScript command slot 1 handler for Audio_ResourceConfiguration prop command (0x00C3B674), exclusive string 'bool'.",
+      "rvas": {
+        "retail_167": "0x004A97D0",
+        "steam_167": "0x004AA310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23642,
       "name": "AudioCurve_EvaluateLinear",
       "cpp_identifier": "AudioCurve_EvaluateLinear",
@@ -154867,6 +155609,34 @@
       "rvas": {
         "retail_167": "0x004BCE90",
         "steam_167": "0x004BE390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24033,
+      "name": "AudioSystem_Destruct",
+      "cpp_identifier": "AudioSystem_Destruct",
+      "kind": "function",
+      "signature": "void AudioSystem_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Destructor for AudioSystem (called by Audio_AmbienceManager deleting dtors 0x004684A0/0x004684B0); resets vtables 0x0103C030/0x0103C020 and frees cache maps.",
+      "rvas": {
+        "retail_167": "0x004BE9B0",
+        "steam_167": "0x004BFEB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24036,
+      "name": "AudioSystem_Construct",
+      "cpp_identifier": "AudioSystem_Construct",
+      "kind": "function",
+      "signature": "void AudioSystem_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor for AudioSystem called by Audio_AmbienceManager ctor helper 0x00468380; initializes 'Audio/ResourceCacheMap', 'Audio/BinaryCacheMap', 'Audio/PrirorityMap', 'Audio/PlaylistMap', and 'Audio/SymbolMap'.",
+      "rvas": {
+        "retail_167": "0x004BF220",
+        "steam_167": "0x004C0720",
         "ea_169": null,
         "origin_169": null
       }
@@ -162343,6 +163113,20 @@
       "rvas": {
         "retail_167": "0x00522830",
         "steam_167": "0x005240F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25280,
+      "name": "Swarm_CollectionResource_Adj28_DeletingDtor",
+      "cpp_identifier": "Swarm_CollectionResource_Adj28_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * Swarm_CollectionResource_Adj28_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjustor-28 scalar deleting destructor for Swarm_CollectionResource; resets vtables 0x010431F8/0x010431C0/0x010431BC, calls Swarm_Collection_Destruct, and frees this-28.",
+      "rvas": {
+        "retail_167": "0x00522860",
+        "steam_167": "0x00524120",
         "ea_169": null,
         "origin_169": null
       }
@@ -174892,6 +175676,20 @@
       }
     },
     {
+      "id": 27686,
+      "name": "InventoryStorage_DeletingDtor_Adj8",
+      "cpp_identifier": "InventoryStorage_DeletingDtor_Adj8",
+      "kind": "function",
+      "signature": "uint32_t * InventoryStorage_DeletingDtor_Adj8(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjusted deleting destructor thunk (in_ECX - 2) for secondary subobject vtable 0x0104D8B4 (vt_InventoryStorage_Adj8).",
+      "rvas": {
+        "retail_167": "0x005AFF30",
+        "steam_167": "0x005B1750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27688,
       "name": "InventoryContent_ReadLocalKeyList",
       "cpp_identifier": "InventoryContent_ReadLocalKeyList",
@@ -174943,6 +175741,20 @@
       "rvas": {
         "retail_167": "0x005B0440",
         "steam_167": "0x005B1C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27696,
+      "name": "InventoryStorage_Construct",
+      "cpp_identifier": "InventoryStorage_Construct",
+      "kind": "function",
+      "signature": "void InventoryStorage_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor called by DownloadContent_ContentManager_Init installing primary vtable 0x0104D90C and offset +8 subobject vtable 0x0104D8B4 (vt_InventoryStorage_Adj8).",
+      "rvas": {
+        "retail_167": "0x005B0550",
+        "steam_167": "0x005B1D60",
         "ea_169": null,
         "origin_169": null
       }
@@ -175517,6 +176329,34 @@
       "rvas": {
         "retail_167": "0x005C0090",
         "steam_167": "0x005C18D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27861,
+      "name": "ComplateRemapper_Adj4_DeletingDtor",
+      "cpp_identifier": "ComplateRemapper_Adj4_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * ComplateRemapper_Adj4_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjustor-4 scalar deleting destructor (slot 2) for ComplateRemapper; resets vtables 0x01050398 (+0), 0x01050384 (+4), and 0x01050374 (+8), calls XMLWriter_Destruct, and frees this-4.",
+      "rvas": {
+        "retail_167": "0x005C03F0",
+        "steam_167": "0x005C1C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27862,
+      "name": "ComplateRemapper_Adj8_DeletingDtor",
+      "cpp_identifier": "ComplateRemapper_Adj8_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * ComplateRemapper_Adj8_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Adjustor-8 scalar deleting destructor for ComplateRemapper; resets vtables 0x01050398 (+0), 0x01050384 (+4), and 0x01050374 (+8), calls XMLWriter_Destruct, and frees this-8.",
+      "rvas": {
+        "retail_167": "0x005C0400",
+        "steam_167": "0x005C1C50",
         "ea_169": null,
         "origin_169": null
       }
@@ -177426,6 +178266,20 @@
       }
     },
     {
+      "id": 28366,
+      "name": "AudioEncoder_Pcm_DeletingDtor",
+      "cpp_identifier": "AudioEncoder_Pcm_DeletingDtor",
+      "kind": "function",
+      "signature": "void AudioEncoder_Pcm_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_AudioEncoder_Pcm.",
+      "rvas": {
+        "retail_167": "0x005DF200",
+        "steam_167": "0x005E0C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28369,
       "name": "VideoRecording_Init",
       "cpp_identifier": "VideoRecording_Init",
@@ -178630,6 +179484,34 @@
       }
     },
     {
+      "id": 28596,
+      "name": "BrowserViewNotification_Construct",
+      "cpp_identifier": "BrowserViewNotification_Construct",
+      "kind": "function",
+      "signature": "void BrowserViewNotification_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs the 16-byte BrowserViewNotification object by storing vtable 0x01055780 and zeroing fields at +0x04..+0x0C.",
+      "rvas": {
+        "retail_167": "0x005EAAB0",
+        "steam_167": "0x005EC280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28597,
+      "name": "BrowserViewNotification_DeletingDtor",
+      "cpp_identifier": "BrowserViewNotification_DeletingDtor",
+      "kind": "function",
+      "signature": "void BrowserViewNotification_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_BrowserViewNotification.",
+      "rvas": {
+        "retail_167": "0x005EAAD0",
+        "steam_167": "0x005EC2A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28604,
       "name": "BrowserWinView_Destruct",
       "cpp_identifier": "BrowserWinView_Destruct",
@@ -178751,6 +179633,20 @@
       "rvas": {
         "retail_167": "0x005EB290",
         "steam_167": "0x005ECA90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28622,
+      "name": "BrowserViewNotification_ViewProcessStatus",
+      "cpp_identifier": "BrowserViewNotification_ViewProcessStatus",
+      "kind": "function",
+      "signature": "uint32_t BrowserViewNotification_ViewProcessStatus(int param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive string slot s22 of vtable 0x00C55780 referencing allocator tag 'SIGS/BrowserViewNotification/ViewProcessStatus'.",
+      "rvas": {
+        "retail_167": "0x005EC9B0",
+        "steam_167": "0x005EE080",
         "ea_169": null,
         "origin_169": null
       }
@@ -179582,6 +180478,34 @@
       }
     },
     {
+      "id": 28893,
+      "name": "gSOAP_xsd_boolean_Construct",
+      "cpp_identifier": "gSOAP_xsd_boolean_Construct",
+      "kind": "function",
+      "signature": "void gSOAP_xsd_boolean_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs the gSOAP xsd:boolean wrapper by storing vtable 0x01056DF8 and zeroing its value/soap fields.",
+      "rvas": {
+        "retail_167": "0x005F6920",
+        "steam_167": "0x005F8000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28894,
+      "name": "gSOAP_xsd_long_Construct",
+      "cpp_identifier": "gSOAP_xsd_long_Construct",
+      "kind": "function",
+      "signature": "void gSOAP_xsd_long_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs the gSOAP xsd:long wrapper by storing vtable 0x01056E18 and zeroing its 64-bit value/soap fields.",
+      "rvas": {
+        "retail_167": "0x005F6940",
+        "steam_167": "0x005F8020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28918,
       "name": "gsoap_s2bool",
       "cpp_identifier": "gsoap_s2bool",
@@ -179675,6 +180599,34 @@
       "rvas": {
         "retail_167": "0x005FE490",
         "steam_167": "0x005FFB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29117,
+      "name": "gSOAP_xsd_long_soap_out",
+      "cpp_identifier": "gSOAP_xsd_long_soap_out",
+      "kind": "function",
+      "signature": "void gSOAP_xsd_long_soap_out(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive string slot s4 of gSOAP vtable 0x00C56E18 emitting 'xsd:long' and invoked at offset +0x10 by soap_put.",
+      "rvas": {
+        "retail_167": "0x005FE6D0",
+        "steam_167": "0x005FFDC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29118,
+      "name": "gSOAP_xsd_boolean_soap_out",
+      "cpp_identifier": "gSOAP_xsd_boolean_soap_out",
+      "kind": "function",
+      "signature": "void gSOAP_xsd_boolean_soap_out(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive string slot s4 of gSOAP vtable 0x00C56DF8 emitting 'xsd:boolean' and invoked at offset +0x10 by soap_put.",
+      "rvas": {
+        "retail_167": "0x005FE700",
+        "steam_167": "0x005FFDF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -179960,6 +180912,20 @@
       }
     },
     {
+      "id": 29225,
+      "name": "gSOAP_xsd_string_soap_out",
+      "cpp_identifier": "gSOAP_xsd_string_soap_out",
+      "kind": "function",
+      "signature": "void gSOAP_xsd_string_soap_out(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive string slot s4 of gSOAP vtable 0x00C56E38 emitting 'xsd:string' and invoked at offset +0x10 by soap_put.",
+      "rvas": {
+        "retail_167": "0x00604260",
+        "steam_167": "0x00605950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29230,
       "name": "gsoap_in_SOAP_ENV_Code",
       "cpp_identifier": "gsoap_in_SOAP_ENV_Code",
@@ -180011,6 +180977,146 @@
       "rvas": {
         "retail_167": "0x00607F90",
         "steam_167": "0x00609680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29369,
+      "name": "Sims3UploadDownloadServiceProxy_Destruct",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_Destruct",
+      "kind": "function",
+      "signature": "void Sims3UploadDownloadServiceProxy_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Destructor resetting vtable 0x01057688 (vt_Sims3UploadDownloadServiceProxy) to base vtable 0x0105936C and running cleanup calls.",
+      "rvas": {
+        "retail_167": "0x00608F00",
+        "steam_167": "0x0060A5F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29380,
+      "name": "Sims3UploadDownloadServiceProxy_getParameters",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_getParameters",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_getParameters(uint32_t param_1,int *param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s12 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:getParameters' and 'urn:getParameters'.",
+      "rvas": {
+        "retail_167": "0x00608FF0",
+        "steam_167": "0x0060A6E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29381,
+      "name": "Sims3UploadDownloadServiceProxy_validateAuthToken",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_validateAuthToken",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_validateAuthToken(uint32_t param_1,int *param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s13 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:validateAuthToken' and 'urn:validateAuthToken'.",
+      "rvas": {
+        "retail_167": "0x00609220",
+        "steam_167": "0x0060A910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29382,
+      "name": "Sims3UploadDownloadServiceProxy_getAuthToken",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_getAuthToken",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_getAuthToken(uint32_t param_1,int *param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s14 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:getAuthToken' and 'urn:getAuthToken'.",
+      "rvas": {
+        "retail_167": "0x00609450",
+        "steam_167": "0x0060AB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29383,
+      "name": "Sims3UploadDownloadServiceProxy_getDownloadManifest",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_getDownloadManifest",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_getDownloadManifest(uint32_t param_1,int *param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s15 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:getDownloadManifest' and 'urn:getDownloadManifest'.",
+      "rvas": {
+        "retail_167": "0x00609680",
+        "steam_167": "0x0060AD70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29384,
+      "name": "Sims3UploadDownloadServiceProxy_getUploadServiceUrl",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_getUploadServiceUrl",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_getUploadServiceUrl(int *param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s16 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:getUploadServiceUrl' and 'urn:getUploadServiceUrl'.",
+      "rvas": {
+        "retail_167": "0x006098B0",
+        "steam_167": "0x0060AFA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29385,
+      "name": "Sims3UploadDownloadServiceProxy_resolveUploadManifest",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_resolveUploadManifest",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_resolveUploadManifest(uint32_t param_1,int *param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s17 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:resolveUploadManifest' and 'urn:resolveUploadManifest'.",
+      "rvas": {
+        "retail_167": "0x00609AE0",
+        "steam_167": "0x0060B1D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29386,
+      "name": "Sims3UploadDownloadServiceProxy_resolveChallengeUploadManifest",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_resolveChallengeUploadManifest",
+      "kind": "function",
+      "signature": "uint32_t Sims3UploadDownloadServiceProxy_resolveChallengeUploadManifest(uint32_t param_1,int *param_2)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive vtable slot s18 of vt_Sims3UploadDownloadServiceProxy containing '-ns2:resolveChallengeUploadManifest' and 'urn:resolveChallengeUploadManifest'.",
+      "rvas": {
+        "retail_167": "0x00609D10",
+        "steam_167": "0x0060B400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29393,
+      "name": "Sims3UploadDownloadServiceProxy_Construct",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_Construct",
+      "kind": "function",
+      "signature": "void Sims3UploadDownloadServiceProxy_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor referencing 'SOAP-ENV' that installs vtable 0x01057688 (vt_Sims3UploadDownloadServiceProxy) and initializes default namespace table pointer.",
+      "rvas": {
+        "retail_167": "0x0060AC60",
+        "steam_167": "0x0060C350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29394,
+      "name": "Sims3UploadDownloadServiceProxy_DeletingDtor",
+      "cpp_identifier": "Sims3UploadDownloadServiceProxy_DeletingDtor",
+      "kind": "function",
+      "signature": "void Sims3UploadDownloadServiceProxy_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor (s0) for vtable 0x01057688 (vt_Sims3UploadDownloadServiceProxy).",
+      "rvas": {
+        "retail_167": "0x0060AC90",
+        "steam_167": "0x0060C380",
         "ea_169": null,
         "origin_169": null
       }
@@ -204502,6 +205608,20 @@
       }
     },
     {
+      "id": 34750,
+      "name": "RoofCollisionShape_Construct",
+      "cpp_identifier": "RoofCollisionShape_Construct",
+      "kind": "function",
+      "signature": "void RoofCollisionShape_Construct(int *param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Called by RoofManager_CreateAndRegisterCollisionShape; invokes base ctor s3al_fn_14543, writes vt_RoofCollisionShape (0x00C70B5C), and stores owner pointer param_1 at in_ECX[0x24].",
+      "rvas": {
+        "retail_167": "0x007943F0",
+        "steam_167": "0x00795B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34754,
       "name": "World_LotGetRoofSlopeAngle",
       "cpp_identifier": "World_LotGetRoofSlopeAngle",
@@ -204908,6 +206028,34 @@
       }
     },
     {
+      "id": 34857,
+      "name": "RoofMansard_Construct",
+      "cpp_identifier": "RoofMansard_Construct",
+      "kind": "function",
+      "signature": "void RoofMansard_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor calling BaseRoofRenderer_Construct and installing vtable 0x010713E8 (vt_RoofMansard).",
+      "rvas": {
+        "retail_167": "0x0079ACD0",
+        "steam_167": "0x0079C300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34858,
+      "name": "RoofMansard_DeletingDtor",
+      "cpp_identifier": "RoofMansard_DeletingDtor",
+      "kind": "function",
+      "signature": "void RoofMansard_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_RoofMansard.",
+      "rvas": {
+        "retail_167": "0x0079ACF0",
+        "steam_167": "0x0079C320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34862,
       "name": "PayloadCleanup_NoOperation",
       "cpp_identifier": "PayloadCleanup_NoOperation",
@@ -205071,6 +206219,20 @@
       "rvas": {
         "retail_167": "0x0079F050",
         "steam_167": "0x007A0610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34949,
+      "name": "RoofMansard_Destruct",
+      "cpp_identifier": "RoofMansard_Destruct",
+      "kind": "function",
+      "signature": "void RoofMansard_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Destructor installing vtable 0x010713E8 (vt_RoofMansard) and releasing owned subobjects, called by deleting dtor 0x0079ACF0.",
+      "rvas": {
+        "retail_167": "0x0079F900",
+        "steam_167": "0x007A0EC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -205692,6 +206854,48 @@
       }
     },
     {
+      "id": 35328,
+      "name": "MansardRoofType_Construct",
+      "cpp_identifier": "MansardRoofType_Construct",
+      "kind": "function",
+      "signature": "void MansardRoofType_Construct(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs base MansardRoofType (writes vt 0x010739c0), calls RoofType_IsPagoda to initialize field 0x1f, and is invoked by PagodaMansardRoofType_Construct (0x007FA4E0).",
+      "rvas": {
+        "retail_167": "0x007F8180",
+        "steam_167": "0x007F9650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35334,
+      "name": "ShedRoofType_Construct",
+      "cpp_identifier": "ShedRoofType_Construct",
+      "kind": "function",
+      "signature": "void ShedRoofType_Construct(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs non-diagonal ShedRoofType (writes vt 0x01073ab0) paired with DiagonalShedRoofType (0x00C73B28) and called by ShedPagodaRoofType_Construct (0x007FA250).",
+      "rvas": {
+        "retail_167": "0x007F9850",
+        "steam_167": "0x007FAD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35335,
+      "name": "DiagonalShedRoofType_Construct",
+      "cpp_identifier": "DiagonalShedRoofType_Construct",
+      "kind": "function",
+      "signature": "void DiagonalShedRoofType_Construct(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs DiagonalShedRoofType (writes vt 0x01073b28); called by AppendRoofWallLocator_AddDiagonalShedWallLocators and MakeDiagonalShedWalls_Alloc.",
+      "rvas": {
+        "retail_167": "0x007F98E0",
+        "steam_167": "0x007FADB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35336,
       "name": "HalfHippedRoofType_Construct",
       "cpp_identifier": "HalfHippedRoofType_Construct",
@@ -205715,6 +206919,34 @@
       "rvas": {
         "retail_167": "0x007F9A00",
         "steam_167": "0x007FAED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35339,
+      "name": "DiagonalTallGableRoofType_Construct",
+      "cpp_identifier": "DiagonalTallGableRoofType_Construct",
+      "kind": "function",
+      "signature": "void DiagonalTallGableRoofType_Construct(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs DiagonalTallGableRoofType (writes vt 0x01073cd8); called by DiagonalTallGablePagodaRoofType_Construct.",
+      "rvas": {
+        "retail_167": "0x007F9B20",
+        "steam_167": "0x007FAFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35350,
+      "name": "ShedPagodaRoofType_Construct",
+      "cpp_identifier": "ShedPagodaRoofType_Construct",
+      "kind": "function",
+      "signature": "void ShedPagodaRoofType_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs ShedPagodaRoofType (writes vt 0x01074028) by chaining ShedRoofType_Construct (0x007F9850).",
+      "rvas": {
+        "retail_167": "0x007FA250",
+        "steam_167": "0x007FB730",
         "ea_169": null,
         "origin_169": null
       }
@@ -205748,6 +206980,62 @@
       }
     },
     {
+      "id": 35356,
+      "name": "DiagonalShedPagodaRoofType_Construct",
+      "cpp_identifier": "DiagonalShedPagodaRoofType_Construct",
+      "kind": "function",
+      "signature": "void DiagonalShedPagodaRoofType_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs DiagonalShedPagodaRoofType (writes vt 0x01074280) on top of DiagonalShedRoofType; called by AppendRoofWallLocator_AddDiagonalShedWallLocators.",
+      "rvas": {
+        "retail_167": "0x007FA4B0",
+        "steam_167": "0x007FB990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35357,
+      "name": "PagodaMansardRoofType_Construct",
+      "cpp_identifier": "PagodaMansardRoofType_Construct",
+      "kind": "function",
+      "signature": "void PagodaMansardRoofType_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs PagodaMansardRoofType (writes vt 0x010742f8) by chaining MansardRoofType_Construct (0x007F8180).",
+      "rvas": {
+        "retail_167": "0x007FA4E0",
+        "steam_167": "0x007FB9C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35358,
+      "name": "DiagonalPagodaMansardRoofType_Construct",
+      "cpp_identifier": "DiagonalPagodaMansardRoofType_Construct",
+      "kind": "function",
+      "signature": "void DiagonalPagodaMansardRoofType_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs DiagonalPagodaMansardRoofType (writes vt 0x01074370).",
+      "rvas": {
+        "retail_167": "0x007FA510",
+        "steam_167": "0x007FB9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35363,
+      "name": "ShedRoofType_DeletingDtor",
+      "cpp_identifier": "ShedRoofType_DeletingDtor",
+      "kind": "function",
+      "signature": "void ShedRoofType_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor for vt 0x01073ab0 (ShedRoofType), also shared as slot 0 of ShedPagodaRoofType (0x00C74028).",
+      "rvas": {
+        "retail_167": "0x007FA6A0",
+        "steam_167": "0x007FBB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35364,
       "name": "HalfHippedRoofType_DeletingDtor",
       "cpp_identifier": "HalfHippedRoofType_DeletingDtor",
@@ -205776,6 +207064,20 @@
       }
     },
     {
+      "id": 35366,
+      "name": "DiagonalTallGableRoofType_DeletingDtor",
+      "cpp_identifier": "DiagonalTallGableRoofType_DeletingDtor",
+      "kind": "function",
+      "signature": "void DiagonalTallGableRoofType_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor for vt 0x01073cd8 (DiagonalTallGableRoofType).",
+      "rvas": {
+        "retail_167": "0x007FA8C0",
+        "steam_167": "0x007FBC20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35370,
       "name": "UserToolAddDiagonalGableWallLocators_DeletingDtor",
       "cpp_identifier": "UserToolAddDiagonalGableWallLocators_DeletingDtor",
@@ -205785,6 +207087,34 @@
       "rvas": {
         "retail_167": "0x007FA880",
         "steam_167": "0x007FBDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35371,
+      "name": "DiagonalShedRoofType_DeletingDtor",
+      "cpp_identifier": "DiagonalShedRoofType_DeletingDtor",
+      "kind": "function",
+      "signature": "void DiagonalShedRoofType_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor for vt 0x01073b28 (DiagonalShedRoofType), also shared as slot 0 of DiagonalShedPagodaRoofType (0x00C74280).",
+      "rvas": {
+        "retail_167": "0x007FA6E0",
+        "steam_167": "0x007FBDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35372,
+      "name": "MansardRoofType_DeletingDtor",
+      "cpp_identifier": "MansardRoofType_DeletingDtor",
+      "kind": "function",
+      "signature": "void MansardRoofType_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Deleting destructor for vt 0x010739c0 (MansardRoofType), also shared as slot 0 of PagodaMansardRoofType (0x00C742F8).",
+      "rvas": {
+        "retail_167": "0x007FA900",
+        "steam_167": "0x007FBE20",
         "ea_169": null,
         "origin_169": null
       }
@@ -205827,6 +207157,20 @@
       "rvas": {
         "retail_167": "0x00801630",
         "steam_167": "0x00802B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35403,
+      "name": "DiagonalPagodaMansardRoofType_ComputeGridElevation",
+      "cpp_identifier": "DiagonalPagodaMansardRoofType_ComputeGridElevation",
+      "kind": "function",
+      "signature": "void DiagonalPagodaMansardRoofType_ComputeGridElevation(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 8 of DiagonalPagodaMansardRoofType (0x00C74370) referencing 'Lot/PagodaMansardRoofType/ComputeGridElevation/cornerCurveHeights'.",
+      "rvas": {
+        "retail_167": "0x00801910",
+        "steam_167": "0x00802DF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -207624,6 +208968,20 @@
       }
     },
     {
+      "id": 35967,
+      "name": "Terrain_ClonedHFShape_Construct",
+      "cpp_identifier": "Terrain_ClonedHFShape_Construct",
+      "kind": "function",
+      "signature": "void Terrain_ClonedHFShape_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs Terrain_ClonedHFShape (writes vt 0x0107795c) with 4 parameters; called by WorldCellGrid_SetCellShapes.",
+      "rvas": {
+        "retail_167": "0x008285F0",
+        "steam_167": "0x00829B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35968,
       "name": "TerrainData_ReleaseHeightMap",
       "cpp_identifier": "TerrainData_ReleaseHeightMap",
@@ -207689,6 +209047,20 @@
       "rvas": {
         "retail_167": "0x00828C50",
         "steam_167": "0x0082A1F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35984,
+      "name": "Terrain_ClonedHFShape_CopyConstruct",
+      "cpp_identifier": "Terrain_ClonedHFShape_CopyConstruct",
+      "kind": "function",
+      "signature": "void Terrain_ClonedHFShape_CopyConstruct(int param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Copy-constructs Terrain_ClonedHFShape (writes vt 0x0107795c); called directly by Terrain_ClonedHFShape_Clone.",
+      "rvas": {
+        "retail_167": "0x00828D50",
+        "steam_167": "0x0082A240",
         "ea_169": null,
         "origin_169": null
       }
@@ -253418,6 +254790,34 @@
       }
     },
     {
+      "id": 46151,
+      "name": "GameflowLoadState_Construct",
+      "cpp_identifier": "GameflowLoadState_Construct",
+      "kind": "function",
+      "signature": "void GameflowLoadState_Construct(uint32_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor called by LoadState_CreateState that initializes state id 0x20 and writes vt_GameflowLoadState (0x010F4F50) to *this and secondary vtable 0x010F4F48 to this[4].",
+      "rvas": {
+        "retail_167": "0x00AC5D30",
+        "steam_167": "0x00AC5BE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46153,
+      "name": "GameflowLoadState_DeletingDtor",
+      "cpp_identifier": "GameflowLoadState_DeletingDtor",
+      "kind": "function",
+      "signature": "void GameflowLoadState_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_GameflowLoadState.",
+      "rvas": {
+        "retail_167": "0x00AC5D70",
+        "steam_167": "0x00AC5C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46157,
       "name": "LoadState_OpenEALogoMovie",
       "cpp_identifier": "LoadState_OpenEALogoMovie",
@@ -253511,6 +254911,20 @@
       "rvas": {
         "retail_167": "0x00AC69F0",
         "steam_167": "0x00AC6910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46183,
+      "name": "LoadState_Warnings_ScalarDeletingDtor",
+      "cpp_identifier": "LoadState_Warnings_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void LoadState_Warnings_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor at slot 0 of vt_LoadState_Warnings (0x00CF5254, string 'Misc/LoadState/Warnings'): writes vtable 0x010f5254, calls s3al_fn_46174(), resets base vtable 0x010f4e24, and conditionally frees on param_1 & 1.",
+      "rvas": {
+        "retail_167": "0x00AC6B30",
+        "steam_167": "0x00AC6A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -257688,6 +259102,20 @@
       }
     },
     {
+      "id": 46858,
+      "name": "rw_audio_core_SndPlayer1_DeletingDtor",
+      "cpp_identifier": "rw_audio_core_SndPlayer1_DeletingDtor",
+      "kind": "function",
+      "signature": "void rw_audio_core_SndPlayer1_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 3 scalar deleting destructor of vt_rw_audio_core_SndPlayer1.",
+      "rvas": {
+        "retail_167": "0x00AFBE30",
+        "steam_167": "0x00AFB160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46859,
       "name": "AudioDsp_SndPlayer1_GetSize",
       "cpp_identifier": "AudioDsp_SndPlayer1_GetSize",
@@ -257767,6 +259195,20 @@
       "rvas": {
         "retail_167": "0x00AFCE10",
         "steam_167": "0x00AFC140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46876,
+      "name": "rw_audio_core_ReverbIR1_DeletingDtor",
+      "cpp_identifier": "rw_audio_core_ReverbIR1_DeletingDtor",
+      "kind": "function",
+      "signature": "void rw_audio_core_ReverbIR1_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 3 scalar deleting destructor of vt_rw_audio_core_ReverbIR1.",
+      "rvas": {
+        "retail_167": "0x00AFCF00",
+        "steam_167": "0x00AFC250",
         "ea_169": null,
         "origin_169": null
       }
@@ -259830,6 +261272,48 @@
       }
     },
     {
+      "id": 47226,
+      "name": "Pcm16BeEncoder_Create",
+      "cpp_identifier": "Pcm16BeEncoder_Create",
+      "kind": "function",
+      "signature": "uint32_t * Pcm16BeEncoder_Create(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Allocates (0x20 bytes via AudioDsp_AllocAligned) and initializes a Pcm16BeEncoder instance (vt 0x0112d188).",
+      "rvas": {
+        "retail_167": "0x00B16EF0",
+        "steam_167": "0x00B15AC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47227,
+      "name": "XasEncoder32_Create",
+      "cpp_identifier": "XasEncoder32_Create",
+      "kind": "function",
+      "signature": "uint32_t * XasEncoder32_Create(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Allocates (0x324 bytes via AudioDsp_AllocAligned) and initializes an XasEncoder32 instance (vt 0x0112d1a0).",
+      "rvas": {
+        "retail_167": "0x00B16F40",
+        "steam_167": "0x00B15B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47228,
+      "name": "XasEncoder128_Create",
+      "cpp_identifier": "XasEncoder128_Create",
+      "kind": "function",
+      "signature": "uint32_t * XasEncoder128_Create(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Allocates (0x8024 bytes via AudioDsp_AllocAligned) and initializes an XasEncoder128 instance (vt 0x0112d1b8).",
+      "rvas": {
+        "retail_167": "0x00B16F90",
+        "steam_167": "0x00B15B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47229,
       "name": "Pcm16BeEncoder_Encode",
       "cpp_identifier": "Pcm16BeEncoder_Encode",
@@ -260259,6 +261743,20 @@
       "rvas": {
         "retail_167": "0x00B1DC10",
         "steam_167": "0x00B1C800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47323,
+      "name": "SList_DeletingDtor",
+      "cpp_identifier": "SList_DeletingDtor",
+      "kind": "function",
+      "signature": "void SList_DeletingDtor(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Scalar deleting destructor for SList (vtable 0x0112D548): calls SList_Clear, restores base vtable 0x0112D218, and conditionally frees.",
+      "rvas": {
+        "retail_167": "0x00B1E6A0",
+        "steam_167": "0x00B1D290",
         "ea_169": null,
         "origin_169": null
       }
@@ -261603,6 +263101,48 @@
       "rvas": {
         "retail_167": "0x00B2C4A0",
         "steam_167": "0x00B2BB50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47562,
+      "name": "RWMovie_AudioRendererRwac_Construct",
+      "cpp_identifier": "RWMovie_AudioRendererRwac_Construct",
+      "kind": "function",
+      "signature": "void RWMovie_AudioRendererRwac_Construct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructs RWMovie_AudioRendererRwac (writes vt 0x01139798) with an EAThread mutex and audio buffer queue.",
+      "rvas": {
+        "retail_167": "0x00B2C970",
+        "steam_167": "0x00B2C020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47563,
+      "name": "RWMovie_AudioRendererRwac_Destruct",
+      "cpp_identifier": "RWMovie_AudioRendererRwac_Destruct",
+      "kind": "function",
+      "signature": "void RWMovie_AudioRendererRwac_Destruct(void)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Destructs RWMovie_AudioRendererRwac (writes vt 0x01139798), draining queued buffers under its mutex.",
+      "rvas": {
+        "retail_167": "0x00B2CA50",
+        "steam_167": "0x00B2C100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47566,
+      "name": "RWMovie_AudioRendererRwac_DeletingDtor",
+      "cpp_identifier": "RWMovie_AudioRendererRwac_DeletingDtor",
+      "kind": "function",
+      "signature": "void RWMovie_AudioRendererRwac_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive slot 0 scalar deleting destructor of vt_RWMovie_AudioRendererRwac.",
+      "rvas": {
+        "retail_167": "0x00B2CEB0",
+        "steam_167": "0x00B2C560",
         "ea_169": null,
         "origin_169": null
       }
@@ -302273,6 +303813,1574 @@
       "rvas": {
         "retail_167": "0x00D1ED70",
         "steam_167": "0x00D1DC70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52519,
+      "name": "vt_ArgScript",
+      "cpp_identifier": "vt_ArgScript",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable for ArgScript, stored in ArgScript_Construct, ArgScript_Destruct, and ArgScript_Create with allocator tag 'Services/ArgScript/ArgScript'.",
+      "rvas": {
+        "retail_167": "0x00B99C74",
+        "steam_167": "0x00B98C6C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52520,
+      "name": "vt_InputMan_Adj848",
+      "cpp_identifier": "vt_InputMan_Adj848",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable (offset 848) for InputMan, stored at in_ECX[0xd4] in InputMan_ctor with InputMan_GetCursorPos and InputMan_SetCursorPos slots.",
+      "rvas": {
+        "retail_167": "0x00BB1DD8",
+        "steam_167": "0x00BB0DD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52521,
+      "name": "vt_PackedFileProvider_Adj4",
+      "cpp_identifier": "vt_PackedFileProvider_Adj4",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Multiple-inheritance secondary subobject vtable stored at this[1] (+4) in PackedFileProvider_Destruct and PackedFile_InitializeProvider with refcount slots and PackedFileProvider_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x00BB3600",
+        "steam_167": "0x00BB25EC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52522,
+      "name": "vt_UTFSockets",
+      "cpp_identifier": "vt_UTFSockets",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Proven by named slots UTFSockets_CheckConnectivity/CreateSocket/IsAutodialEnabled plus WSAStartup/WSACleanup and rasapi32.dll initialization.",
+      "rvas": {
+        "retail_167": "0x00BBAA98",
+        "steam_167": "0x00BB9A58",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52523,
+      "name": "vt_UTFSockets_Socket",
+      "cpp_identifier": "vt_UTFSockets_Socket",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Base UTFSockets socket vtable with refcount, socket fd, AF_INET/SOCK_STREAM defaults, and named slot s54 UTFSockets_SetLastError.",
+      "rvas": {
+        "retail_167": "0x00BBACD0",
+        "steam_167": "0x00BB9C90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52524,
+      "name": "vt_UTFSockets_UdpSocket",
+      "cpp_identifier": "vt_UTFSockets_UdpSocket",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UDP socket subclass vtable constructed by UTFSockets_CreateSocket with AF_INET (2) and SOCK_DGRAM (2).",
+      "rvas": {
+        "retail_167": "0x00BBADD0",
+        "steam_167": "0x00BB9D90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52525,
+      "name": "vt_UTFSockets_TcpSocket_Adj124",
+      "cpp_identifier": "vt_UTFSockets_TcpSocket_Adj124",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable at offset +0x7C (+124) of UTFSockets_TcpSocket; slots s0/s1/s2 adjust this by -0x7C.",
+      "rvas": {
+        "retail_167": "0x00BBAEB0",
+        "steam_167": "0x00BB9E70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52526,
+      "name": "vt_UTFSockets_TcpSocket",
+      "cpp_identifier": "vt_UTFSockets_TcpSocket",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: TCP socket subclass vtable constructed by UTFSockets_CreateSocket with AF_INET (2) and SOCK_STREAM (1), pairing with Adj124 subobject vtable.",
+      "rvas": {
+        "retail_167": "0x00BBAEF8",
+        "steam_167": "0x00BB9EB8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52527,
+      "name": "vt_AnimationCurveFactory",
+      "cpp_identifier": "vt_AnimationCurveFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 AnimationCurve_Create, s6 AnimationCurve_GetTypeName, and s4 returning type ID 0x3852d17.",
+      "rvas": {
+        "retail_167": "0x00BBB150",
+        "steam_167": "0x00BBA110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52528,
+      "name": "vt_AnimationPath2DFactory",
+      "cpp_identifier": "vt_AnimationPath2DFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s1 returning type ID 0x3852d14, s2 AnimationPath2D_Create, and s3 AnimationPath2D_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBB17C",
+        "steam_167": "0x00BBA13C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52529,
+      "name": "vt_UTFWin_WindowFactory",
+      "cpp_identifier": "vt_UTFWin_WindowFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s1 returning type ID 0x4ec1b8d8, s2 UTFWin_Window_Create, and s3 UTFWin_Window_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBB4A0",
+        "steam_167": "0x00BBA448",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52530,
+      "name": "vt_BiStateControllerEffectFactory",
+      "cpp_identifier": "vt_BiStateControllerEffectFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 BiStateControllerEffect_Create and s6 BiStateControllerEffect_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBBBDC",
+        "steam_167": "0x00BBAB7C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52531,
+      "name": "vt_BiStateControllerEffect_Adj16",
+      "cpp_identifier": "vt_BiStateControllerEffect_Adj16",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable (offset 16, WinProc interface) for BiStateControllerEffect, stored at puVar1[4] in BiStateControllerEffect_Create and reset in BiStateControllerEffect_Adj4_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x00BBBC40",
+        "steam_167": "0x00BBABE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52532,
+      "name": "vt_WinButtonFactory",
+      "cpp_identifier": "vt_WinButtonFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 WinButton_Create and s6 WinButton_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBC204",
+        "steam_167": "0x00BBB144",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52533,
+      "name": "vt_ButtonDrawableStandardFactory",
+      "cpp_identifier": "vt_ButtonDrawableStandardFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s1 returning type ID 0xaf3a9e26, s2 ButtonDrawableStandard_Create, and s3 ButtonDrawableStandard_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBC22C",
+        "steam_167": "0x00BBB16C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52534,
+      "name": "vt_ButtonDrawableRadioFactory",
+      "cpp_identifier": "vt_ButtonDrawableRadioFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s1 returning type ID 0x2f3adc5d, s2 ButtonDrawableRadio_Create, and s3 ButtonDrawableRadio_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBC254",
+        "steam_167": "0x00BBB194",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52535,
+      "name": "vt_CascadeEffectFactory",
+      "cpp_identifier": "vt_CascadeEffectFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 CascadeEffect_Create and s6 CascadeEffect_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBC73C",
+        "steam_167": "0x00BBB670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52536,
+      "name": "vt_CascadeEffect_Adj4",
+      "cpp_identifier": "vt_CascadeEffect_Adj4",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Multiple-inheritance secondary subobject vtable stored at this[1] (+4) in CascadeEffect_Construct with +4 refcount slots and -4 deleting dtor thunk 0x0011B1B0.",
+      "rvas": {
+        "retail_167": "0x00BBC7B0",
+        "steam_167": "0x00BBB6E4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52537,
+      "name": "vt_WinComboBoxFactory",
+      "cpp_identifier": "vt_WinComboBoxFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 WinComboBox_Create and s6 WinComboBox_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBC8E8",
+        "steam_167": "0x00BBB820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52538,
+      "name": "vt_ComboBoxDrawable",
+      "cpp_identifier": "vt_ComboBoxDrawable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable stored at *this in ComboBoxDrawable_Destruct and ComboBoxDrawable_Create with ComboBoxDrawable_ScalarDeletingDtor, QueryInterface, Draw, and GetDimensions slots.",
+      "rvas": {
+        "retail_167": "0x00BBC970",
+        "steam_167": "0x00BBB944",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52539,
+      "name": "vt_WinDialogFactory",
+      "cpp_identifier": "vt_WinDialogFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 WinDialog_Create and s6 WinDialog_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBD12C",
+        "steam_167": "0x00BBC108",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52540,
+      "name": "vt_DialogDrawableFactory",
+      "cpp_identifier": "vt_DialogDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s1 returning type ID 0x6f0c7aea, s2 DialogDrawable_Create, and s3 DialogDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBD154",
+        "steam_167": "0x00BBC130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52541,
+      "name": "vt_ExplicitNavigatorFactory",
+      "cpp_identifier": "vt_ExplicitNavigatorFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 ExplicitNavigator_Create and s6 ExplicitNavigator_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBD574",
+        "steam_167": "0x00BBC554",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52542,
+      "name": "vt_FadeEffectFactory",
+      "cpp_identifier": "vt_FadeEffectFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 FadeEffect_Create and s6 FadeEffect_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBD82C",
+        "steam_167": "0x00BBC804",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52543,
+      "name": "vt_FrameDrawableFactory",
+      "cpp_identifier": "vt_FrameDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 FrameDrawable_Create and s6 FrameDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBD924",
+        "steam_167": "0x00BBC8FC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52544,
+      "name": "vt_GlideEffectFactory",
+      "cpp_identifier": "vt_GlideEffectFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 GlideEffect_Create and s6 GlideEffect_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBD9FC",
+        "steam_167": "0x00BBC9C8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52545,
+      "name": "vt_GlideEffect_Adj112",
+      "cpp_identifier": "vt_GlideEffect_Adj112",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable stored at this+0x70 (112) in GlideEffect_Construct, GlideEffect_Create, and GlideEffect_DeletingDtor, with s4 returning in_ECX - 0x70.",
+      "rvas": {
+        "retail_167": "0x00BBDA24",
+        "steam_167": "0x00BBC9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52546,
+      "name": "vt_WinGridFactory",
+      "cpp_identifier": "vt_WinGridFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 WinGrid_Create and s6 WinGrid_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBDD9C",
+        "steam_167": "0x00BBCD6C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52547,
+      "name": "vt_ImageDrawableFactory",
+      "cpp_identifier": "vt_ImageDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 ImageDrawable_Create and s6 ImageDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBE558",
+        "steam_167": "0x00BBD52C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52548,
+      "name": "vt_ImageCursorProviderFactory",
+      "cpp_identifier": "vt_ImageCursorProviderFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s4 returning type ID 0x2cde37e, s5 ImageCursorProvider_Create, and s6 ImageCursorProvider_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBE690",
+        "steam_167": "0x00BBD6B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52549,
+      "name": "vt_InflateEffectFactory",
+      "cpp_identifier": "vt_InflateEffectFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 InflateEffect_Create and s6 InflateEffect_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBE830",
+        "steam_167": "0x00BBD850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52550,
+      "name": "vt_SimpleLayoutFactory",
+      "cpp_identifier": "vt_SimpleLayoutFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 SimpleLayout_Create and s6 SimpleLayout_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBEA0C",
+        "steam_167": "0x00BBDA2C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52551,
+      "name": "vt_ProportionalLayoutFactory",
+      "cpp_identifier": "vt_ProportionalLayoutFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s1 returning type ID 0xaf3df411, s2 ProportionalLayout_Create, and s3 ProportionalLayout_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBEA38",
+        "steam_167": "0x00BBDA58",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52552,
+      "name": "vt_WinMessageBoxFactory",
+      "cpp_identifier": "vt_WinMessageBoxFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFWin factory vtable containing s5 UIEAUTFWinControlsWinMessageBox_Create and s6 WinMessageBox_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBEBD8",
+        "steam_167": "0x00BBDC04",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52553,
+      "name": "vt_ScrollbarDrawableFactory",
+      "cpp_identifier": "vt_ScrollbarDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x001368B0 (0x0f034637), ScrollbarDrawable_Create, and ScrollbarDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBFA10",
+        "steam_167": "0x00BBE9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52554,
+      "name": "vt_SliderDrawableFactory",
+      "cpp_identifier": "vt_SliderDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x00139630 (0xef034604), SliderDrawable_Create, and SliderDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BBFE00",
+        "steam_167": "0x00BBEE08",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52555,
+      "name": "vt_SliderDrawable",
+      "cpp_identifier": "vt_SliderDrawable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable for SliderDrawable, stored in SliderDrawable_Destruct and SliderDrawable_Create with allocator tag 'UI/UTFWin/EA::UTFWinControls::SliderDrawable'.",
+      "rvas": {
+        "retail_167": "0x00BC00A4",
+        "steam_167": "0x00BBF0AC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52556,
+      "name": "vt_SpinnerDrawableFactory",
+      "cpp_identifier": "vt_SpinnerDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x0013BB00 (0xef063c4a), SpinnerDrawable_Create, and SpinnerDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BC0208",
+        "steam_167": "0x00BBF210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52557,
+      "name": "vt_SpinnerDrawable",
+      "cpp_identifier": "vt_SpinnerDrawable",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable for SpinnerDrawable, stored in SpinnerDrawable_Destruct and SpinnerDrawable_Create with allocator tag 'UI/UTFWin/EA::UTFWinControls::SpinnerDrawable'.",
+      "rvas": {
+        "retail_167": "0x00BC04D4",
+        "steam_167": "0x00BBF4DC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52558,
+      "name": "vt_TreeExpanderDrawableFactory",
+      "cpp_identifier": "vt_TreeExpanderDrawableFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x00145770 (0xf02c7c44), TreeExpanderDrawable_Create, and TreeExpanderDrawable_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BC11A8",
+        "steam_167": "0x00BC0148",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52559,
+      "name": "vt_WatchGraphFactory",
+      "cpp_identifier": "vt_WatchGraphFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x00147FD0 (0x0295571a), UIEAUTFWinControlsWatchGraph_Create, and WatchGraph_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BC15D8",
+        "steam_167": "0x00BC0578",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52560,
+      "name": "vt_UIEAUTFWinControlsWatchGraph_Adj4",
+      "cpp_identifier": "vt_UIEAUTFWinControlsWatchGraph_Adj4",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable (offset 4, window interface) for UIEAUTFWinControlsWatchGraph, stored at in_ECX[1] in UIEAUTFWinControlsWatchGraph_Construct and UIEAUTFWinControlsWatchGraph_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x00BC15F8",
+        "steam_167": "0x00BC0598",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52561,
+      "name": "vt_WatchWindowFactory",
+      "cpp_identifier": "vt_WatchWindowFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x001485F0 (0x6fb339c9), WatchWindow_Create, and WatchWindow_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00BC1844",
+        "steam_167": "0x00BC07E4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52562,
+      "name": "vt_EvalNode",
+      "cpp_identifier": "vt_EvalNode",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Abstract EvalNode base vtable (s2 j__purecall, type hash 0x73deb8c8, intrusive list at +0x0C) whose destructor is called by OrientEvalNode_DeletingDtor and 17 sibling subclasses.",
+      "rvas": {
+        "retail_167": "0x00BC20E0",
+        "steam_167": "0x00BC1080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52563,
+      "name": "vt_SacsListener",
+      "cpp_identifier": "vt_SacsListener",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 5-slot base SacsListener vtable with all slots bound to SacsListener_OnControllerLoopedNoOp, stored at this[10] by 24 animation controller constructors.",
+      "rvas": {
+        "retail_167": "0x00BC2C0C",
+        "steam_167": "0x00BC2104",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52564,
+      "name": "vt_DeviceConfig_SetOptionCommand",
+      "cpp_identifier": "vt_DeviceConfig_SetOptionCommand",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScriptCommand vtable for the 'setOption' command registered in DeviceConfig_RegisterGraphicsRulesCommands (slot 6 returns 'setOption', slot 1 logs unknown option error).",
+      "rvas": {
+        "retail_167": "0x00BCDE10",
+        "steam_167": "0x00BCCDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52565,
+      "name": "vt_DeviceConfig_SetPropCommand",
+      "cpp_identifier": "vt_DeviceConfig_SetPropCommand",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScriptCommand vtable for the 'setProp' command registered in DeviceConfig_RegisterGraphicsRulesCommands (slot 6 returns 'setProp', slot 1 checks arg count).",
+      "rvas": {
+        "retail_167": "0x00BCDE50",
+        "steam_167": "0x00BCCDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52566,
+      "name": "vt_DeviceConfig_LogSystemInfoCommand",
+      "cpp_identifier": "vt_DeviceConfig_LogSystemInfoCommand",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScriptCommand vtable for the 'logSystemInfo' command registered in DeviceConfig_RegisterGraphicsRulesCommands (slot 6 returns 'logSystemInfo', slot 1 checks arg count).",
+      "rvas": {
+        "retail_167": "0x00BCDE84",
+        "steam_167": "0x00BCCE14",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52567,
+      "name": "vt_DeviceConfig_SettingPropCommand",
+      "cpp_identifier": "vt_DeviceConfig_SettingPropCommand",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScriptCommand vtable for the 'prop' setting command registered in DeviceConfig_RegisterSettingCommands (slot 1 is DeviceConfigParser_HandleOptionCommand, slot 6 is 'prop' getter 0x0018FB90).",
+      "rvas": {
+        "retail_167": "0x00BCDF20",
+        "steam_167": "0x00BCCEB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52568,
+      "name": "vt_CompositorOp",
+      "cpp_identifier": "vt_CompositorOp",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Abstract base vtable for CompositorOp (purecall slots 2-7 and 14-15), restored in CompositorClearOp_Destruct and CompositorFabricOp_Destruct.",
+      "rvas": {
+        "retail_167": "0x00BE70D0",
+        "steam_167": "0x00BE6058",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52569,
+      "name": "vt_BurninateFixupLOD",
+      "cpp_identifier": "vt_BurninateFixupLOD",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: FixupLOD subclass vtable constructed by Renderer_ApplyBurninateFixupLOD with exclusive s4 strings 'DirtOverlay', 'GlassForPortals', and 'BurnedWindowGlass'.",
+      "rvas": {
+        "retail_167": "0x00BF18E8",
+        "steam_167": "0x00BF0870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52570,
+      "name": "vt_FrostedGlassFixupLOD",
+      "cpp_identifier": "vt_FrostedGlassFixupLOD",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: FixupLOD subclass vtable constructed by WeatherGeometry_UpdateFrostedGlassFixupAttachments with exclusive s4 strings 'GlassForObjects', 'GlassForRabbitHoles', and 'GlassForObjectsTranslucent'.",
+      "rvas": {
+        "retail_167": "0x00BF3850",
+        "steam_167": "0x00BF27D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52571,
+      "name": "vt_Lighting_LightProbe",
+      "cpp_identifier": "vt_Lighting_LightProbe",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Light probe vtable constructed by Lighting_AcquireLightProbe with exclusive s4 strings 'Lighting/LightProbeResultCubeMap', 'Lprobe', and 'Lighting/OldDiffuseProbe'.",
+      "rvas": {
+        "retail_167": "0x00BF4D5C",
+        "steam_167": "0x00BF3CDC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52572,
+      "name": "vt_SceneModelArray_Adj812",
+      "cpp_identifier": "vt_SceneModelArray_Adj812",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable (offset 812) for SceneModelArray, stored at in_ECX[0xcb] in SceneModelArray_Construct with slot 6 referencing 'SceneModelArrayFixupProxy'.",
+      "rvas": {
+        "retail_167": "0x00BFA9B8",
+        "steam_167": "0x00BF9970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52573,
+      "name": "vt_ThumbnailFixupLOD",
+      "cpp_identifier": "vt_ThumbnailFixupLOD",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: FixupLOD subclass vtable constructed by Renderer_SetThumbnailFixupLOD with exclusive s4 string 'ThumbnailEnvironment'.",
+      "rvas": {
+        "retail_167": "0x00BFDDC8",
+        "steam_167": "0x00BFCD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52574,
+      "name": "vt_DatabasePackedStream_Adj8",
+      "cpp_identifier": "vt_DatabasePackedStream_Adj8",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable stored at *(this + 8) with PackedStream_* slots, -8 dtor thunk, and s6 string 'ResourceSystem/DatabasePackedStream'.",
+      "rvas": {
+        "retail_167": "0x00BFF0E8",
+        "steam_167": "0x00BFE078",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52575,
+      "name": "vt_DatabasePackedStream",
+      "cpp_identifier": "vt_DatabasePackedStream",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable inheriting PackedStream with exclusive s5/s7 string 'ResourceSystem/DatabaseIndex' and secondary subobject vtable vt_DatabasePackedStream_Adj8 at +8.",
+      "rvas": {
+        "retail_167": "0x00BFF140",
+        "steam_167": "0x00BFE0D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52576,
+      "name": "vt_Sims3CustomDialogFactory",
+      "cpp_identifier": "vt_Sims3CustomDialogFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x00379610 (0x03aa4148), Sims3CustomDialog_Create, and Sims3CustomDialog_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C0EED4",
+        "steam_167": "0x00C0DE6C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52577,
+      "name": "vt_Sims3CustomWindowFactory",
+      "cpp_identifier": "vt_Sims3CustomWindowFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x0037A0F0 (0x03aa4128), Sims3CustomWindow_Create, and Sims3CustomWindow_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C0EFE8",
+        "steam_167": "0x00C0DF8C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52578,
+      "name": "vt_Sims3CustomDialog_Adj856",
+      "cpp_identifier": "vt_Sims3CustomDialog_Adj856",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Multiple-inheritance secondary subobject vtable at offset +0x358 (856) of Sims3CustomDialog: s3=Sims3CustomDialog_DeletingDtor and s1/s2 adjust this by -0x358 for atomic refcount AddRef/Release.",
+      "rvas": {
+        "retail_167": "0x00C0F614",
+        "steam_167": "0x00C0E5B4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52579,
+      "name": "vt_Sims3CustomDialog_Adj592",
+      "cpp_identifier": "vt_Sims3CustomDialog_Adj592",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable (offset 592, window interface) for Sims3CustomDialog, stored at in_ECX[0x94] in Sims3CustomDialog_Construct and reset in Sims3CustomDialog_DeletingDtor_Adj592.",
+      "rvas": {
+        "retail_167": "0x00C0F638",
+        "steam_167": "0x00C0E5D8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52580,
+      "name": "vt_IniFileMem",
+      "cpp_identifier": "vt_IniFileMem",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: UTFFoundation_EAIniFile subclass vtable whose destructors call IniFileMem_Close (s9) before restoring vt_UTFFoundation_EAIniFile.",
+      "rvas": {
+        "retail_167": "0x00C18B80",
+        "steam_167": "0x00C17B00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52581,
+      "name": "vt_IME_CandidateList",
+      "cpp_identifier": "vt_IME_CandidateList",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable for IME_CandidateList, stored in IME_CandidateList_Construct and IME_CandidateList_Destruct.",
+      "rvas": {
+        "retail_167": "0x00C1D360",
+        "steam_167": "0x00C1C2F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52582,
+      "name": "vt_StringBinder",
+      "cpp_identifier": "vt_StringBinder",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 7-slot StringBinder vtable containing RefCounted_AddRefAt8, RefCounted_ReleaseAt8, StringBinder_InitStringBuffer (s4), and wide-string buffer cleanup; embedded in UILayoutFactory_Construct.",
+      "rvas": {
+        "retail_167": "0x00C1D948",
+        "steam_167": "0x00C1C8D8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52583,
+      "name": "vt_FloatingLayoutFactory",
+      "cpp_identifier": "vt_FloatingLayoutFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x003E9840 (0xaf023d64), FloatingLayout_Create, and FloatingLayout_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C1DBCC",
+        "steam_167": "0x00C1CB5C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52584,
+      "name": "vt_CenterInParentLayoutFactory",
+      "cpp_identifier": "vt_CenterInParentLayoutFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x003E9870 (0x5f1863a5), CenterInParentLayout_Create, and CenterInParentLayout_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C1DBEC",
+        "steam_167": "0x00C1CB7C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52585,
+      "name": "vt_SceneWindowFactory",
+      "cpp_identifier": "vt_SceneWindowFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x003EB1B0 (0x034b248b), SceneWindow_Create, and SceneWindow_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C1E134",
+        "steam_167": "0x00C1D0C4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52586,
+      "name": "vt_SceneMgrWindowFactory",
+      "cpp_identifier": "vt_SceneMgrWindowFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared slot 0x00118670, type ID writer 0x003EB600 (0x03961f13), SceneMgrWindow_Create, and SceneMgrWindow_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C1E1A8",
+        "steam_167": "0x00C1D138",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52587,
+      "name": "vt_ScrollAreaWinProcFactory",
+      "cpp_identifier": "vt_ScrollAreaWinProcFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared deleting dtor 0x00118670, class-ID reporter 0x003EC460 (0x34DEC59), ScrollAreaWinProc_Create, and ScrollAreaWinProc_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C1E5C4",
+        "steam_167": "0x00C1D568",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52588,
+      "name": "vt_ScrollAreaWinProc_Adj4",
+      "cpp_identifier": "vt_ScrollAreaWinProc_Adj4",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Multiple-inheritance secondary subobject vtable stored at this[1] (+4) in ScrollAreaWinProc_Construct and ScrollAreaWinProc_Create with +4 refcount slots and -4 deleting dtor thunk 0x0037F3D0.",
+      "rvas": {
+        "retail_167": "0x00C1E5E8",
+        "steam_167": "0x00C1D58C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52589,
+      "name": "vt_UIService_CommandHandler",
+      "cpp_identifier": "vt_UIService_CommandHandler",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: CommandHandler service vtable (0xc-byte refcounted object with s2=Service_AddRef) allocated and registered with 'Services/CommandHandler' in 0x003F2220, called by UIService_Init.",
+      "rvas": {
+        "retail_167": "0x00C1F86C",
+        "steam_167": "0x00C1E82C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52590,
+      "name": "vt_WindowCursorProviderFactory",
+      "cpp_identifier": "vt_WindowCursorProviderFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared deleting dtor 0x00118670, class-ID reporter 0x003F2720 (0x54946E8), WindowCursorProvider_Create, and WindowCursorProvider_GetTypeName.",
+      "rvas": {
+        "retail_167": "0x00C1F910",
+        "steam_167": "0x00C1E8D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52591,
+      "name": "vt_BicycleBody",
+      "cpp_identifier": "vt_BicycleBody",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: VehicleBody subclass vtable with exclusive s9 bicycle rig strings 'lowerBracket_anim', 'L_pedal_upright', 'R_pedal_upright', and 'lowerBracket_anim_child'.",
+      "rvas": {
+        "retail_167": "0x00C2862C",
+        "steam_167": "0x00C275D4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52592,
+      "name": "vt_SteeringBody",
+      "cpp_identifier": "vt_SteeringBody",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Steering body vtable constructed exclusively by SteeringComponent_CreateBody (0x00457BE0) with type id 0xF4CFBAEC.",
+      "rvas": {
+        "retail_167": "0x00C28764",
+        "steam_167": "0x00C2770C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52593,
+      "name": "vt_SIGS_MediaItemProxy",
+      "cpp_identifier": "vt_SIGS_MediaItemProxy",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Exclusive s8 string 'SIGS/MediaItemProxy/fullpath' and SIGS/ProxyFactory/T factory allocating 0x490 bytes with ThreadJobManager_InitCancelObject.",
+      "rvas": {
+        "retail_167": "0x00C2BC9C",
+        "steam_167": "0x00C2AC6C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52594,
+      "name": "vt_Audio_ResourceConfiguration_PropCommand",
+      "cpp_identifier": "vt_Audio_ResourceConfiguration_PropCommand",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: ArgScriptCommand vtable for Audio_ResourceConfiguration's 'prop' command created in Audio_ResourceConfiguration_Construct (slot 1 references 'bool', slot 6 is shared 'prop' getter 0x0018FB90).",
+      "rvas": {
+        "retail_167": "0x00C3B674",
+        "steam_167": "0x00C3A63C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52595,
+      "name": "vt_AudioSystem",
+      "cpp_identifier": "vt_AudioSystem",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable for AudioSystem (base class of Audio_AmbienceManager), with slot 0 referencing 'AudioSystem'/'Audio/FactoryConfiguration' and ctor 0x004BF220 initializing audio cache maps.",
+      "rvas": {
+        "retail_167": "0x00C3C030",
+        "steam_167": "0x00C3B018",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52596,
+      "name": "vt_Swarm_CollectionResource",
+      "cpp_identifier": "vt_Swarm_CollectionResource",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable for Swarm_CollectionResource, stored in Swarm_CollectionResource_Construct and Swarm_CollectionResource_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x00C431F8",
+        "steam_167": "0x00C421E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52597,
+      "name": "vt_InventoryStorage_Adj8",
+      "cpp_identifier": "vt_InventoryStorage_Adj8",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable at offset +8 (in_ECX[2]) initialized by 0x005B0550 from DownloadContent_ContentManager_Init, with exclusive s6 string 'InventoryStorage'.",
+      "rvas": {
+        "retail_167": "0x00C4D8B4",
+        "steam_167": "0x00C4C8A4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52598,
+      "name": "vt_ComplateRemapper_Adj4",
+      "cpp_identifier": "vt_ComplateRemapper_Adj4",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Secondary subobject vtable (offset 4) for ComplateRemapper, referenced by ComplateRemapper_StaticInit/StaticDestruct and reset in ComplateRemapper_Adj4/Adj8_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x00C50384",
+        "steam_167": "0x00C4F364",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52599,
+      "name": "vt_VideoAllocator",
+      "cpp_identifier": "vt_VideoAllocator",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 6-slot video allocator vtable containing Video_MemalignTagged (s1), Video_AllocTagged (s2), GeneralAllocator_Free wrapper (s3), and forwarding thunks (s4/s5).",
+      "rvas": {
+        "retail_167": "0x00C52C78",
+        "steam_167": "0x00C51C48",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52600,
+      "name": "vt_AudioEncoder_Pcm",
+      "cpp_identifier": "vt_AudioEncoder_Pcm",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 27-slot PCM audio encoder vtable containing AudioEncoder_Pcm_EncodeSamples (s20) and AudioEncoder_Pcm_DeletingDtor (s0).",
+      "rvas": {
+        "retail_167": "0x00C53968",
+        "steam_167": "0x00C528D8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52601,
+      "name": "vt_BrowserWinFactory",
+      "cpp_identifier": "vt_BrowserWinFactory",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: 4-slot UTFWin factory vtable with shared deleting dtor 0x00118670, class-ID reporter 0x005E5C10 (0x8B39CF0), BrowserWin_Create, and BrowserWin_GetName.",
+      "rvas": {
+        "retail_167": "0x00C54CC0",
+        "steam_167": "0x00C53BF8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52602,
+      "name": "vt_BrowserViewNotification",
+      "cpp_identifier": "vt_BrowserViewNotification",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Proven by named slot s30 BrowserViewNotification_SubmitJob and exclusive slot s22 string 'SIGS/BrowserViewNotification/ViewProcessStatus'.",
+      "rvas": {
+        "retail_167": "0x00C55780",
+        "steam_167": "0x00C546B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52603,
+      "name": "vt_gSOAP_xsd_boolean",
+      "cpp_identifier": "vt_gSOAP_xsd_boolean",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: gSOAP wrapper vtable for xsd:boolean: referenced by gsoap_instantiate, s0 returns type id 9, and exclusive slot s4 has 'xsd:boolean'.",
+      "rvas": {
+        "retail_167": "0x00C56DF8",
+        "steam_167": "0x00C55D9C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52604,
+      "name": "vt_gSOAP_xsd_long",
+      "cpp_identifier": "vt_gSOAP_xsd_long",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: gSOAP wrapper vtable for xsd:long: referenced by gsoap_instantiate, type id 0xB with 64-bit value at +0x10, and exclusive slot s4 has 'xsd:long'.",
+      "rvas": {
+        "retail_167": "0x00C56E18",
+        "steam_167": "0x00C55DBC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52605,
+      "name": "vt_gSOAP_xsd_string",
+      "cpp_identifier": "vt_gSOAP_xsd_string",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: gSOAP wrapper vtable for xsd:string: referenced by gsoap_instantiate, s0 returns type id 0xD, and exclusive slot s4 has 'xsd:string'.",
+      "rvas": {
+        "retail_167": "0x00C56E38",
+        "steam_167": "0x00C55DDC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52606,
+      "name": "vt_Sims3UploadDownloadServiceProxy",
+      "cpp_identifier": "vt_Sims3UploadDownloadServiceProxy",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: gSOAP client proxy vtable with 'SOAP-ENV' and exclusive operation slots s12-s18 for Sims3UploadDownloadService ('urn:getParameters' through 'urn:resolveChallengeUploadManifest').",
+      "rvas": {
+        "retail_167": "0x00C57688",
+        "steam_167": "0x00C56628",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52607,
+      "name": "vt_RoofCollisionShape",
+      "cpp_identifier": "vt_RoofCollisionShape",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Stored at *this in RoofCollisionShape_Clone ('World/RoofCollisionShape') and constructor 0x007943F0 called by RoofManager_CreateAndRegisterCollisionShape.",
+      "rvas": {
+        "retail_167": "0x00C70B5C",
+        "steam_167": "0x00C6FB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52608,
+      "name": "vt_RoofMansard",
+      "cpp_identifier": "vt_RoofMansard",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: BaseRoofRenderer subclass vtable with named slot s16 RoofMansard_EmitCollarCells.",
+      "rvas": {
+        "retail_167": "0x00C713E8",
+        "steam_167": "0x00C703B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52609,
+      "name": "vt_MansardRoofType",
+      "cpp_identifier": "vt_MansardRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Base of PagodaMansardRoofType (0x00C742F8), sharing deleting dtor 0x007FA900; ctor 0x007F8180 checks RoofType_IsPagoda.",
+      "rvas": {
+        "retail_167": "0x00C739C0",
+        "steam_167": "0x00C72908",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52610,
+      "name": "vt_ShedRoofType",
+      "cpp_identifier": "vt_ShedRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Non-diagonal counterpart (s3=Stub_ReturnFalseAl) to DiagonalShedRoofType (0x00C73B28) sharing s8 0x007F4690 and base of ShedPagodaRoofType (0x00C74028).",
+      "rvas": {
+        "retail_167": "0x00C73AB0",
+        "steam_167": "0x00C729F8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52611,
+      "name": "vt_DiagonalShedRoofType",
+      "cpp_identifier": "vt_DiagonalShedRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Diagonal roof type (s3=Stub_ReturnTrueAl) whose ctor 0x007F98E0 is called by AppendRoofWallLocator_AddDiagonalShedWallLocators and MakeDiagonalShedWalls_Alloc.",
+      "rvas": {
+        "retail_167": "0x00C73B28",
+        "steam_167": "0x00C72A70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52612,
+      "name": "vt_DiagonalTallGableRoofType",
+      "cpp_identifier": "vt_DiagonalTallGableRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Diagonal roof type (s3=Stub_ReturnTrueAl, s1=0x00645C50, s4=0x00644340) whose ctor 0x007F9B20 is called by DiagonalTallGablePagodaRoofType_Construct.",
+      "rvas": {
+        "retail_167": "0x00C73CD8",
+        "steam_167": "0x00C72C98",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52613,
+      "name": "vt_ShedPagodaRoofType",
+      "cpp_identifier": "vt_ShedPagodaRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Pagoda subclass of ShedRoofType (0x00C73AB0) sharing dtor 0x007FA6A0 and pagoda curveHeights slot s8 0x00800A40 with DiagonalShedPagodaRoofType.",
+      "rvas": {
+        "retail_167": "0x00C74028",
+        "steam_167": "0x00C72FE8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52614,
+      "name": "vt_DiagonalShedPagodaRoofType",
+      "cpp_identifier": "vt_DiagonalShedPagodaRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Diagonal pagoda subclass of DiagonalShedRoofType (0x00C73B28) called by AppendRoofWallLocator_AddDiagonalShedWallLocators and using s8 0x00800A40 curveHeights.",
+      "rvas": {
+        "retail_167": "0x00C74280",
+        "steam_167": "0x00C73240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52615,
+      "name": "vt_PagodaMansardRoofType",
+      "cpp_identifier": "vt_PagodaMansardRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Non-diagonal roof type inheriting from MansardRoofType (0x00C739C0) with named slot s8 PagodaMansardRoofType_ComputeGridElevation.",
+      "rvas": {
+        "retail_167": "0x00C742F8",
+        "steam_167": "0x00C732B8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52616,
+      "name": "vt_DiagonalPagodaMansardRoofType",
+      "cpp_identifier": "vt_DiagonalPagodaMansardRoofType",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Diagonal roof type (s3=Stub_ReturnTrueAl) with exclusive s8 0x00801910 referencing 'Lot/PagodaMansardRoofType/ComputeGridElevation/cornerCurveHeights'.",
+      "rvas": {
+        "retail_167": "0x00C74370",
+        "steam_167": "0x00C73330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52617,
+      "name": "vt_SceneObjectSky",
+      "cpp_identifier": "vt_SceneObjectSky",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Proven by named refs SceneObjectSky_Construct/Destruct/DeletingDtor, slot s25 SceneObjectSky_GetDebugInfo, and 'halo'/'Sky_Reflection'/'moonhalo' strings.",
+      "rvas": {
+        "retail_167": "0x00C752A0",
+        "steam_167": "0x00C74260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52618,
+      "name": "vt_Terrain_ClonedHFShape",
+      "cpp_identifier": "vt_Terrain_ClonedHFShape",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Physics shape vtable with named slot s2 Terrain_ClonedHFShape_Clone, which calls copy ctor 0x00828D50 writing 0x0107795c.",
+      "rvas": {
+        "retail_167": "0x00C7795C",
+        "steam_167": "0x00C7690C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52619,
+      "name": "vt_TerrainSculptProduct",
+      "cpp_identifier": "vt_TerrainSculptProduct",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Primary vtable of TerrainSculptProduct with CatalogProduct_DeletingDtor (s2), TerrainSculptProduct_ReadCatalog (s6), and QueryInterface 0x0089B030 (s3).",
+      "rvas": {
+        "retail_167": "0x00C7D36C",
+        "steam_167": "0x00C7C334",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52620,
+      "name": "vt_NativeDescriptor_TaskControl",
+      "cpp_identifier": "vt_NativeDescriptor_TaskControl",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Native descriptor vtable for TaskControl (s0=NativeDescriptor_ScalarDeletingDestructor, s3=GetNativeDescriptorTypeName_TaskControl, s4=GetNativeRegistrationTable_TaskControl), referenced by IC_TaskControl_SaveNativeYieldObject ('P:t').",
+      "rvas": {
+        "retail_167": "0x00C8D5FC",
+        "steam_167": "0x00C8C5BC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52621,
+      "name": "vt_GameflowLoadState",
+      "cpp_identifier": "vt_GameflowLoadState",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: LoadState subclass vtable (state id 0x20) created by LoadState_CreateState with exclusive slot 0x00AC64C0 referencing 'gameflow' and 'Sims3.Gameplay.Gameflow,Sims3GameplaySystems'.",
+      "rvas": {
+        "retail_167": "0x00CF4F50",
+        "steam_167": "0x00CF3F14",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52622,
+      "name": "vt_LoadState_Warnings",
+      "cpp_identifier": "vt_LoadState_Warnings",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Warnings/health-advices LoadState vtable installed by LoadState_Construct (string 'Misc/LoadState/Warnings'), with s0=0x00AC6B30 scalar deleting dtor and s1=LoadState_QueueHealthAdvices.",
+      "rvas": {
+        "retail_167": "0x00CF5254",
+        "steam_167": "0x00CF421C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52623,
+      "name": "vt_rw_audio_core_SndPlayer1",
+      "cpp_identifier": "vt_rw_audio_core_SndPlayer1",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: RenderWare audio core SndPlayer1 DSP vtable installed by AudioDsp_SndPlayer1_Init (strings 'SndPlayer1 RequestHandle and RequestExternal array', 'SndPlayer'), with s0 calling rw_audio_core_SndPlayer1_Reset.",
+      "rvas": {
+        "retail_167": "0x00D1EC44",
+        "steam_167": "0x00D1DB44",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52624,
+      "name": "vt_AudioDsp_VuMeter",
+      "cpp_identifier": "vt_AudioDsp_VuMeter",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: VuMeter audio DSP vtable installed by AudioDsp_VuMeter_Init (string 'VuMeter'), with s3=AudioDsp_Base_ScalarDeletingDtor.",
+      "rvas": {
+        "retail_167": "0x00D1EC54",
+        "steam_167": "0x00D1DB54",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52625,
+      "name": "vt_rw_audio_core_ReverbIR1",
+      "cpp_identifier": "vt_rw_audio_core_ReverbIR1",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: RenderWare audio core ReverbIR1 DSP vtable installed by rw_audio_core_ReverbIR1_Construct, with s0=Nop_RetStub, s2=Stub_Return0, and s3=0x00AFCF00 scalar deleting dtor.",
+      "rvas": {
+        "retail_167": "0x00D1ECA4",
+        "steam_167": "0x00D1DBA4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52626,
+      "name": "vt_Pcm16BeEncoder",
+      "cpp_identifier": "vt_Pcm16BeEncoder",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Audio encoder vtable with named slot s0 Pcm16BeEncoder_Encode and 0x20-byte factory 0x00B16EF0.",
+      "rvas": {
+        "retail_167": "0x00D2D188",
+        "steam_167": "0x00D2C088",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52627,
+      "name": "vt_XasEncoder32",
+      "cpp_identifier": "vt_XasEncoder32",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Audio encoder vtable with named slots s0 XasEncoder32_Encode and s1 XasEncoder32_Flush and 0x324-byte factory 0x00B16F40.",
+      "rvas": {
+        "retail_167": "0x00D2D1A0",
+        "steam_167": "0x00D2C0A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52628,
+      "name": "vt_XasEncoder128",
+      "cpp_identifier": "vt_XasEncoder128",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Audio encoder vtable with named slots s0 XasEncoder128_Encode and s1 XasEncoder128_Flush and 0x8024-byte factory 0x00B16F90.",
+      "rvas": {
+        "retail_167": "0x00D2D1B8",
+        "steam_167": "0x00D2C0B8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52629,
+      "name": "vt_SList",
+      "cpp_identifier": "vt_SList",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Proven by named SList_* slots (GetAt, Find, Contains, Append, InsertAfter, InsertAt), SList_Clear in deleting dtor, and 'SNode' strings.",
+      "rvas": {
+        "retail_167": "0x00D2D548",
+        "steam_167": "0x00D2C450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 52630,
+      "name": "vt_RWMovie_AudioRendererRwac",
+      "cpp_identifier": "vt_RWMovie_AudioRendererRwac",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: RWMovie audio renderer vtable anchored by exclusive slot s9 0x00B2CED0 string 'RWMovie audiorenderer_rwac'.",
+      "rvas": {
+        "retail_167": "0x00D39798",
+        "steam_167": "0x00D386B8",
         "ea_169": null,
         "origin_169": null
       }
