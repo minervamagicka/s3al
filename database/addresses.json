@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 40,
+  "db_revision": 41,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -48374,6 +48374,20 @@
       }
     },
     {
+      "id": 4145,
+      "name": "png_default_malloc",
+      "cpp_identifier": "png_default_malloc",
+      "kind": "function",
+      "signature": "int png_default_malloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): libpng: malloc wrapper calling png_error('Out of Memory').",
+      "rvas": {
+        "retail_167": "0x000365E0",
+        "steam_167": "0x00036600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4146,
       "name": "png_memcpy_check",
       "cpp_identifier": "png_memcpy_check",
@@ -49503,6 +49517,20 @@
       "rvas": {
         "retail_167": "0x00044000",
         "steam_167": "0x00044020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4312,
+      "name": "EAGimex_BufferNew",
+      "cpp_identifier": "EAGimex_BufferNew",
+      "kind": "function",
+      "signature": "void EAGimex_BufferNew(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): EAGimex: EAAllocator_AllocTagged wrapper with tag 'UI/EAGimex/BufferNew'.",
+      "rvas": {
+        "retail_167": "0x00044060",
+        "steam_167": "0x00044080",
         "ea_169": null,
         "origin_169": null
       }
@@ -106222,6 +106250,20 @@
       }
     },
     {
+      "id": 26763,
+      "name": "CameraControllerGlue_Construct",
+      "cpp_identifier": "CameraControllerGlue_Construct",
+      "kind": "function",
+      "signature": "void CameraControllerGlue_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for CameraControllerGlue.",
+      "rvas": {
+        "retail_167": "0x0056C490",
+        "steam_167": "0x0056DC30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26766,
       "name": "Camera_SetPhotoRenderCamera",
       "cpp_identifier": "Camera_SetPhotoRenderCamera",
@@ -106866,6 +106908,20 @@
       }
     },
     {
+      "id": 27088,
+      "name": "DownloadContent_ContentManagerService_Construct",
+      "cpp_identifier": "DownloadContent_ContentManagerService_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_ContentManagerService_Construct(uint32_t param_1,short *param_2)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for DownloadContent_ContentManagerService.",
+      "rvas": {
+        "retail_167": "0x00584AC0",
+        "steam_167": "0x00586150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27089,
       "name": "DownloadContentManagerService_Construct",
       "cpp_identifier": "DownloadContentManagerService_Construct",
@@ -107155,6 +107211,20 @@
       "rvas": {
         "retail_167": "0x005904B0",
         "steam_167": "0x00591A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27286,
+      "name": "SIGS_ContentPatchInfo_Construct",
+      "cpp_identifier": "SIGS_ContentPatchInfo_Construct",
+      "kind": "function",
+      "signature": "void SIGS_ContentPatchInfo_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for SIGS_ContentPatchInfo.",
+      "rvas": {
+        "retail_167": "0x00590C40",
+        "steam_167": "0x00592220",
         "ea_169": null,
         "origin_169": null
       }
@@ -108182,6 +108252,20 @@
       }
     },
     {
+      "id": 27646,
+      "name": "DownloadContent_GameStateResourceTable_Construct",
+      "cpp_identifier": "DownloadContent_GameStateResourceTable_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_GameStateResourceTable_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for DownloadContent_GameStateResourceTable.",
+      "rvas": {
+        "retail_167": "0x005AE480",
+        "steam_167": "0x005AFCB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27655,
       "name": "GameVersion_Format",
       "cpp_identifier": "GameVersion_Format",
@@ -108294,6 +108378,20 @@
       }
     },
     {
+      "id": 27671,
+      "name": "DownloadContent_HouseholdResource_Construct",
+      "cpp_identifier": "DownloadContent_HouseholdResource_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_HouseholdResource_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for DownloadContent_HouseholdResource.",
+      "rvas": {
+        "retail_167": "0x005AFBF0",
+        "steam_167": "0x005B1420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27679,
       "name": "InventoryExportCallbackHandler_DeletingDtor",
       "cpp_identifier": "InventoryExportCallbackHandler_DeletingDtor",
@@ -108350,6 +108448,20 @@
       }
     },
     {
+      "id": 27711,
+      "name": "DownloadContent_LauncherCommunicator_Construct",
+      "cpp_identifier": "DownloadContent_LauncherCommunicator_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_LauncherCommunicator_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for DownloadContent_LauncherCommunicator.",
+      "rvas": {
+        "retail_167": "0x005B0BF0",
+        "steam_167": "0x005B2370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27712,
       "name": "LauncherCommunicator_Alloc",
       "cpp_identifier": "LauncherCommunicator_Alloc",
@@ -108364,6 +108476,20 @@
       }
     },
     {
+      "id": 27719,
+      "name": "DownloadContent_LotContentMetadata_Construct",
+      "cpp_identifier": "DownloadContent_LotContentMetadata_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_LotContentMetadata_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for DownloadContent_LotContentMetadata.",
+      "rvas": {
+        "retail_167": "0x005B11A0",
+        "steam_167": "0x005B2920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27743,
       "name": "U64PairMap_InsertUnique",
       "cpp_identifier": "U64PairMap_InsertUnique",
@@ -108373,6 +108499,20 @@
       "rvas": {
         "retail_167": "0x00511250",
         "steam_167": "0x005B4330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27748,
+      "name": "DownloadContent_ManifestHouseholdMember_Construct",
+      "cpp_identifier": "DownloadContent_ManifestHouseholdMember_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_ManifestHouseholdMember_Construct(uint32_t *param_1)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for DownloadContent_ManifestHouseholdMember.",
+      "rvas": {
+        "retail_167": "0x005B2D50",
+        "steam_167": "0x005B4640",
         "ea_169": null,
         "origin_169": null
       }
@@ -109162,6 +109302,20 @@
       }
     },
     {
+      "id": 28137,
+      "name": "Audio_PacketData_Construct",
+      "cpp_identifier": "Audio_PacketData_Construct",
+      "kind": "function",
+      "signature": "void Audio_PacketData_Construct(int *param_1,int param_2,uint32_t *param_3)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for Audio_PacketData.",
+      "rvas": {
+        "retail_167": "0x005D6320",
+        "steam_167": "0x005D7DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28142,
       "name": "ObjectVideoManager_TryInitializeResources",
       "cpp_identifier": "ObjectVideoManager_TryInitializeResources",
@@ -109414,6 +109568,20 @@
       }
     },
     {
+      "id": 28279,
+      "name": "VideoRecording_SceneCaptureManager_Construct",
+      "cpp_identifier": "VideoRecording_SceneCaptureManager_Construct",
+      "kind": "function",
+      "signature": "void VideoRecording_SceneCaptureManager_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for VideoRecording_SceneCaptureManager.",
+      "rvas": {
+        "retail_167": "0x005DBFE0",
+        "steam_167": "0x005DDA20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28290,
       "name": "VidCapEngine_Alloc",
       "cpp_identifier": "VidCapEngine_Alloc",
@@ -109423,6 +109591,20 @@
       "rvas": {
         "retail_167": "0x005DC9A0",
         "steam_167": "0x005DE3E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28293,
+      "name": "VideoRecording_ScreenGrabber_Construct",
+      "cpp_identifier": "VideoRecording_ScreenGrabber_Construct",
+      "kind": "function",
+      "signature": "void VideoRecording_ScreenGrabber_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for VideoRecording_ScreenGrabber.",
+      "rvas": {
+        "retail_167": "0x005DCCE0",
+        "steam_167": "0x005DE720",
         "ea_169": null,
         "origin_169": null
       }
@@ -109633,6 +109815,20 @@
       "rvas": {
         "retail_167": "0x005E2F90",
         "steam_167": "0x005E4740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28456,
+      "name": "RADSDK_RadCellsVector_Construct",
+      "cpp_identifier": "RADSDK_RadCellsVector_Construct",
+      "kind": "function",
+      "signature": "void RADSDK_RadCellsVector_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for RADSDK_RadCellsVector.",
+      "rvas": {
+        "retail_167": "0x005E3820",
+        "steam_167": "0x005E4FD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -110179,6 +110375,20 @@
       "rvas": {
         "retail_167": "0x005F5410",
         "steam_167": "0x005F6C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28871,
+      "name": "SIGS_ServerAddresses_Construct",
+      "cpp_identifier": "SIGS_ServerAddresses_Construct",
+      "kind": "function",
+      "signature": "void SIGS_ServerAddresses_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for SIGS_ServerAddresses.",
+      "rvas": {
+        "retail_167": "0x005F57D0",
+        "steam_167": "0x005F6EB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -113390,6 +113600,20 @@
       }
     },
     {
+      "id": 29962,
+      "name": "Crossroads_SendPost_Construct",
+      "cpp_identifier": "Crossroads_SendPost_Construct",
+      "kind": "function",
+      "signature": "void Crossroads_SendPost_Construct(uint32_t param_1,char *param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for Crossroads_SendPost.",
+      "rvas": {
+        "retail_167": "0x00626B50",
+        "steam_167": "0x00628210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29963,
       "name": "CrossroadsSendComment_Construct",
       "cpp_identifier": "CrossroadsSendComment_Construct",
@@ -115140,6 +115364,20 @@
       }
     },
     {
+      "id": 30867,
+      "name": "World_DesignModeSwap_Construct",
+      "cpp_identifier": "World_DesignModeSwap_Construct",
+      "kind": "function",
+      "signature": "void World_DesignModeSwap_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for World_DesignModeSwap.",
+      "rvas": {
+        "retail_167": "0x00660110",
+        "steam_167": "0x006618E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30869,
       "name": "World_DesignModeSwap_StartMaterialBuild",
       "cpp_identifier": "World_DesignModeSwap_StartMaterialBuild",
@@ -115513,6 +115751,20 @@
       "rvas": {
         "retail_167": "0x0066CA70",
         "steam_167": "0x0066E140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31102,
+      "name": "FenceRenderManager_Construct",
+      "cpp_identifier": "FenceRenderManager_Construct",
+      "kind": "function",
+      "signature": "void FenceRenderManager_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for FenceRenderManager.",
+      "rvas": {
+        "retail_167": "0x0066D0A0",
+        "steam_167": "0x0066E770",
         "ea_169": null,
         "origin_169": null
       }
@@ -115896,6 +116148,20 @@
       }
     },
     {
+      "id": 31270,
+      "name": "FloorFeatureGeometry_GeometryPart_Construct",
+      "cpp_identifier": "FloorFeatureGeometry_GeometryPart_Construct",
+      "kind": "function",
+      "signature": "void FloorFeatureGeometry_GeometryPart_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for FloorFeatureGeometry_GeometryPart.",
+      "rvas": {
+        "retail_167": "0x0067D2F0",
+        "steam_167": "0x0067EED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31275,
       "name": "FloorFeatureGeometry_Construct",
       "cpp_identifier": "FloorFeatureGeometry_Construct",
@@ -116129,6 +116395,20 @@
       "rvas": {
         "retail_167": "0x006813B0",
         "steam_167": "0x00683110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31336,
+      "name": "FloorFeatureRenderManager_Construct",
+      "cpp_identifier": "FloorFeatureRenderManager_Construct",
+      "kind": "function",
+      "signature": "void FloorFeatureRenderManager_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for FloorFeatureRenderManager.",
+      "rvas": {
+        "retail_167": "0x006816A0",
+        "steam_167": "0x00683400",
         "ea_169": null,
         "origin_169": null
       }
@@ -116857,6 +117137,20 @@
       "rvas": {
         "retail_167": "0x00691F40",
         "steam_167": "0x00693950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31602,
+      "name": "FloorManager_LotFloorCollisionShape_Construct",
+      "cpp_identifier": "FloorManager_LotFloorCollisionShape_Construct",
+      "kind": "function",
+      "signature": "void FloorManager_LotFloorCollisionShape_Construct(int param_1)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for FloorManager_LotFloorCollisionShape.",
+      "rvas": {
+        "retail_167": "0x006920F0",
+        "steam_167": "0x00693B00",
         "ea_169": null,
         "origin_169": null
       }
@@ -120096,6 +120390,20 @@
       }
     },
     {
+      "id": 32448,
+      "name": "Lot_CompositorsAndPresets_Construct",
+      "cpp_identifier": "Lot_CompositorsAndPresets_Construct",
+      "kind": "function",
+      "signature": "void Lot_CompositorsAndPresets_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for Lot_CompositorsAndPresets.",
+      "rvas": {
+        "retail_167": "0x006D3F00",
+        "steam_167": "0x006D4D80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32450,
       "name": "LotContentManagerService_Init",
       "cpp_identifier": "LotContentManagerService_Init",
@@ -120427,6 +120735,20 @@
       "rvas": {
         "retail_167": "0x006D9E20",
         "steam_167": "0x006DAD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32625,
+      "name": "LotLightingManager_Construct",
+      "cpp_identifier": "LotLightingManager_Construct",
+      "kind": "function",
+      "signature": "void LotLightingManager_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for LotLightingManager.",
+      "rvas": {
+        "retail_167": "0x006DC3E0",
+        "steam_167": "0x006DD2C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -123036,6 +123358,20 @@
       }
     },
     {
+      "id": 33709,
+      "name": "ModularStairsRenderManager_Construct",
+      "cpp_identifier": "ModularStairsRenderManager_Construct",
+      "kind": "function",
+      "signature": "void ModularStairsRenderManager_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for ModularStairsRenderManager.",
+      "rvas": {
+        "retail_167": "0x0072A590",
+        "steam_167": "0x0072BE00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33712,
       "name": "LotRendererModularStairsSnowRenderer_Create",
       "cpp_identifier": "LotRendererModularStairsSnowRenderer_Create",
@@ -124422,6 +124758,34 @@
       }
     },
     {
+      "id": 34036,
+      "name": "ChangeInWallsToBeHiddenMsgData_Construct",
+      "cpp_identifier": "ChangeInWallsToBeHiddenMsgData_Construct",
+      "kind": "function",
+      "signature": "void ChangeInWallsToBeHiddenMsgData_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for ChangeInWallsToBeHiddenMsgData.",
+      "rvas": {
+        "retail_167": "0x0074A450",
+        "steam_167": "0x0074BA60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34039,
+      "name": "WallsNotDrawnMsgData_Construct",
+      "cpp_identifier": "WallsNotDrawnMsgData_Construct",
+      "kind": "function",
+      "signature": "void WallsNotDrawnMsgData_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for WallsNotDrawnMsgData.",
+      "rvas": {
+        "retail_167": "0x0074A590",
+        "steam_167": "0x0074BBA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34042,
       "name": "WallSide_ReadResourceKeys",
       "cpp_identifier": "WallSide_ReadResourceKeys",
@@ -124529,6 +124893,20 @@
       "rvas": {
         "retail_167": "0x0074C3E0",
         "steam_167": "0x0074DA60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34072,
+      "name": "TriangulationChangeInfos_Construct",
+      "cpp_identifier": "TriangulationChangeInfos_Construct",
+      "kind": "function",
+      "signature": "void TriangulationChangeInfos_Construct(void)",
+      "comment": "Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for TriangulationChangeInfos.",
+      "rvas": {
+        "retail_167": "0x0074D2E0",
+        "steam_167": "0x0074E960",
         "ea_169": null,
         "origin_169": null
       }
@@ -124772,6 +125150,20 @@
       }
     },
     {
+      "id": 34142,
+      "name": "PlatformManager_Construct",
+      "cpp_identifier": "PlatformManager_Construct",
+      "kind": "function",
+      "signature": "void PlatformManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for PlatformManager.",
+      "rvas": {
+        "retail_167": "0x00754AE0",
+        "steam_167": "0x007561F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34170,
       "name": "PolygonTriangulation_QueryStructure",
       "cpp_identifier": "PolygonTriangulation_QueryStructure",
@@ -124851,6 +125243,20 @@
       "rvas": {
         "retail_167": "0x0075E390",
         "steam_167": "0x0075FC40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34243,
+      "name": "Pond_GeometryGenerator_Construct",
+      "cpp_identifier": "Pond_GeometryGenerator_Construct",
+      "kind": "function",
+      "signature": "void Pond_GeometryGenerator_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Pond_GeometryGenerator.",
+      "rvas": {
+        "retail_167": "0x0075EB90",
+        "steam_167": "0x00760440",
         "ea_169": null,
         "origin_169": null
       }
@@ -124977,6 +125383,20 @@
       "rvas": {
         "retail_167": "0x00763840",
         "steam_167": "0x00764F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34308,
+      "name": "PondManager_Construct",
+      "cpp_identifier": "PondManager_Construct",
+      "kind": "function",
+      "signature": "void PondManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for PondManager.",
+      "rvas": {
+        "retail_167": "0x00763A30",
+        "steam_167": "0x00765120",
         "ea_169": null,
         "origin_169": null
       }
@@ -125192,6 +125612,20 @@
       }
     },
     {
+      "id": 34383,
+      "name": "PoolManager_Construct",
+      "cpp_identifier": "PoolManager_Construct",
+      "kind": "function",
+      "signature": "void PoolManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for PoolManager.",
+      "rvas": {
+        "retail_167": "0x00768CB0",
+        "steam_167": "0x0076A2C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34385,
       "name": "World_GetPoolObjectIdForPoolBelowPosition",
       "cpp_identifier": "World_GetPoolObjectIdForPoolBelowPosition",
@@ -125397,6 +125831,20 @@
       "rvas": {
         "retail_167": "0x0076E390",
         "steam_167": "0x0076F7B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34420,
+      "name": "Lot_PuddlePossibilityTilePartSet_Construct",
+      "cpp_identifier": "Lot_PuddlePossibilityTilePartSet_Construct",
+      "kind": "function",
+      "signature": "void Lot_PuddlePossibilityTilePartSet_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Lot_PuddlePossibilityTilePartSet.",
+      "rvas": {
+        "retail_167": "0x0076E570",
+        "steam_167": "0x0076F990",
         "ea_169": null,
         "origin_169": null
       }
@@ -125635,6 +126083,20 @@
       "rvas": {
         "retail_167": "0x002B5BC0",
         "steam_167": "0x0077AAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34639,
+      "name": "RoadNetwork_Construct",
+      "cpp_identifier": "RoadNetwork_Construct",
+      "kind": "function",
+      "signature": "void RoadNetwork_Construct(uint32_t param_1)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoadNetwork.",
+      "rvas": {
+        "retail_167": "0x0077A510",
+        "steam_167": "0x0077BD60",
         "ea_169": null,
         "origin_169": null
       }
@@ -126046,6 +126508,20 @@
       }
     },
     {
+      "id": 34979,
+      "name": "RoofRenderData_Construct",
+      "cpp_identifier": "RoofRenderData_Construct",
+      "kind": "function",
+      "signature": "void RoofRenderData_Construct(uint8_t param_1,int *param_2)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoofRenderData.",
+      "rvas": {
+        "retail_167": "0x007A3040",
+        "steam_167": "0x007A44D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34987,
       "name": "BaseRoofRenderer_SmoothSnowNormals",
       "cpp_identifier": "BaseRoofRenderer_SmoothSnowNormals",
@@ -126223,6 +126699,20 @@
       "rvas": {
         "retail_167": "0x007ED100",
         "steam_167": "0x007EE570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35154,
+      "name": "RoofRenderManager_Construct",
+      "cpp_identifier": "RoofRenderManager_Construct",
+      "kind": "function",
+      "signature": "void RoofRenderManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoofRenderManager.",
+      "rvas": {
+        "retail_167": "0x007EE400",
+        "steam_167": "0x007EF870",
         "ea_169": null,
         "origin_169": null
       }
@@ -126676,6 +127166,20 @@
       }
     },
     {
+      "id": 35481,
+      "name": "RoomManager_Construct",
+      "cpp_identifier": "RoomManager_Construct",
+      "kind": "function",
+      "signature": "void RoomManager_Construct(uint32_t param_1)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoomManager.",
+      "rvas": {
+        "retail_167": "0x00805990",
+        "steam_167": "0x00807000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35484,
       "name": "LotRoomSeeds_SetGuidLocationAndRoom",
       "cpp_identifier": "LotRoomSeeds_SetGuidLocationAndRoom",
@@ -126998,6 +127502,20 @@
       }
     },
     {
+      "id": 35553,
+      "name": "RugManager_Construct",
+      "cpp_identifier": "RugManager_Construct",
+      "kind": "function",
+      "signature": "void RugManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RugManager.",
+      "rvas": {
+        "retail_167": "0x008099A0",
+        "steam_167": "0x0080AF80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35595,
       "name": "Renderer_Sea_Destruct",
       "cpp_identifier": "Renderer_Sea_Destruct",
@@ -127040,6 +127558,20 @@
       }
     },
     {
+      "id": 35604,
+      "name": "SeaLifeManager_Construct",
+      "cpp_identifier": "SeaLifeManager_Construct",
+      "kind": "function",
+      "signature": "void SeaLifeManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for SeaLifeManager.",
+      "rvas": {
+        "retail_167": "0x0080DF00",
+        "steam_167": "0x0080F4E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35617,
       "name": "LotSeaLife_ReadRows",
       "cpp_identifier": "LotSeaLife_ReadRows",
@@ -127049,6 +127581,20 @@
       "rvas": {
         "retail_167": "0x0080E440",
         "steam_167": "0x0080FA50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35630,
+      "name": "SeaLifeRenderManager_Construct",
+      "cpp_identifier": "SeaLifeRenderManager_Construct",
+      "kind": "function",
+      "signature": "void SeaLifeRenderManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for SeaLifeRenderManager.",
+      "rvas": {
+        "retail_167": "0x0080EC60",
+        "steam_167": "0x00810280",
         "ea_169": null,
         "origin_169": null
       }
@@ -127194,6 +127740,20 @@
       }
     },
     {
+      "id": 35818,
+      "name": "StiltedFoundationManager_Construct",
+      "cpp_identifier": "StiltedFoundationManager_Construct",
+      "kind": "function",
+      "signature": "void StiltedFoundationManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for StiltedFoundationManager.",
+      "rvas": {
+        "retail_167": "0x0081C190",
+        "steam_167": "0x0081D860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35830,
       "name": "StiltedFoundation_CollectPreExistingStilts",
       "cpp_identifier": "StiltedFoundation_CollectPreExistingStilts",
@@ -127217,6 +127777,20 @@
       "rvas": {
         "retail_167": "0x0081F500",
         "steam_167": "0x00820B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35863,
+      "name": "StiltedFoundationRenderManager_Construct",
+      "cpp_identifier": "StiltedFoundationRenderManager_Construct",
+      "kind": "function",
+      "signature": "void StiltedFoundationRenderManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for StiltedFoundationRenderManager.",
+      "rvas": {
+        "retail_167": "0x0081FA80",
+        "steam_167": "0x00821110",
         "ea_169": null,
         "origin_169": null
       }
@@ -127530,6 +128104,20 @@
       }
     },
     {
+      "id": 35955,
+      "name": "Terrain_Compositor_Construct",
+      "cpp_identifier": "Terrain_Compositor_Construct",
+      "kind": "function",
+      "signature": "void Terrain_Compositor_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_Compositor.",
+      "rvas": {
+        "retail_167": "0x00826D30",
+        "steam_167": "0x008282C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35968,
       "name": "TerrainData_ReleaseHeightMap",
       "cpp_identifier": "TerrainData_ReleaseHeightMap",
@@ -127712,6 +128300,20 @@
       }
     },
     {
+      "id": 36027,
+      "name": "Terrain_TerrainData_Construct",
+      "cpp_identifier": "Terrain_TerrainData_Construct",
+      "kind": "function",
+      "signature": "void Terrain_TerrainData_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_TerrainData.",
+      "rvas": {
+        "retail_167": "0x0082B7D0",
+        "steam_167": "0x0082CCD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36029,
       "name": "LotLayerCoverageMask_Alloc",
       "cpp_identifier": "LotLayerCoverageMask_Alloc",
@@ -127721,6 +128323,20 @@
       "rvas": {
         "retail_167": "0x0082B990",
         "steam_167": "0x0082CE90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36039,
+      "name": "Terrain_ChunkInfo_Construct",
+      "cpp_identifier": "Terrain_ChunkInfo_Construct",
+      "kind": "function",
+      "signature": "void Terrain_ChunkInfo_Construct(uint32_t param_1)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_ChunkInfo.",
+      "rvas": {
+        "retail_167": "0x0082C490",
+        "steam_167": "0x0082D990",
         "ea_169": null,
         "origin_169": null
       }
@@ -127936,6 +128552,20 @@
       }
     },
     {
+      "id": 36101,
+      "name": "Terrain_TexturePreloads_Construct",
+      "cpp_identifier": "Terrain_TexturePreloads_Construct",
+      "kind": "function",
+      "signature": "void Terrain_TexturePreloads_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_TexturePreloads.",
+      "rvas": {
+        "retail_167": "0x008308E0",
+        "steam_167": "0x00831D70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36102,
       "name": "TerrainTileLoad_Abort",
       "cpp_identifier": "TerrainTileLoad_Abort",
@@ -128048,6 +128678,20 @@
       }
     },
     {
+      "id": 36165,
+      "name": "WallCutawayManager_Construct",
+      "cpp_identifier": "WallCutawayManager_Construct",
+      "kind": "function",
+      "signature": "void WallCutawayManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for WallCutawayManager.",
+      "rvas": {
+        "retail_167": "0x008336A0",
+        "steam_167": "0x00834C70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36167,
       "name": "WallCutawayManager_RemoveForbiddenVertices",
       "cpp_identifier": "WallCutawayManager_RemoveForbiddenVertices",
@@ -128085,6 +128729,20 @@
       "rvas": {
         "retail_167": "0x008348E0",
         "steam_167": "0x00835EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36195,
+      "name": "WallCutoutAtlasManager_Construct",
+      "cpp_identifier": "WallCutoutAtlasManager_Construct",
+      "kind": "function",
+      "signature": "void WallCutoutAtlasManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for WallCutoutAtlasManager.",
+      "rvas": {
+        "retail_167": "0x00835EA0",
+        "steam_167": "0x008373B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -128757,6 +129415,20 @@
       "rvas": {
         "retail_167": "0x00852590",
         "steam_167": "0x00852AA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36697,
+      "name": "WallRenderManager_Construct",
+      "cpp_identifier": "WallRenderManager_Construct",
+      "kind": "function",
+      "signature": "void WallRenderManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for WallRenderManager.",
+      "rvas": {
+        "retail_167": "0x00854A90",
+        "steam_167": "0x00854FA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -129644,6 +130316,20 @@
       }
     },
     {
+      "id": 37072,
+      "name": "World_CopyKeyFilter_Construct",
+      "cpp_identifier": "World_CopyKeyFilter_Construct",
+      "kind": "function",
+      "signature": "void World_CopyKeyFilter_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for World_CopyKeyFilter.",
+      "rvas": {
+        "retail_167": "0x0086F980",
+        "steam_167": "0x0086FB60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37084,
       "name": "ObjectManager_AdmitAndNotify",
       "cpp_identifier": "ObjectManager_AdmitAndNotify",
@@ -129653,6 +130339,20 @@
       "rvas": {
         "retail_167": "0x00871160",
         "steam_167": "0x00871340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37089,
+      "name": "World_ObjectSaveInfo_Construct",
+      "cpp_identifier": "World_ObjectSaveInfo_Construct",
+      "kind": "function",
+      "signature": "void World_ObjectSaveInfo_Construct(uint32_t param_1)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for World_ObjectSaveInfo.",
+      "rvas": {
+        "retail_167": "0x008717A0",
+        "steam_167": "0x00871980",
         "ea_169": null,
         "origin_169": null
       }
@@ -129709,6 +130409,20 @@
       "rvas": {
         "retail_167": "0x008757F0",
         "steam_167": "0x00875920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37151,
+      "name": "WorldPlacementErrorList_Construct",
+      "cpp_identifier": "WorldPlacementErrorList_Construct",
+      "kind": "function",
+      "signature": "void WorldPlacementErrorList_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for WorldPlacementErrorList.",
+      "rvas": {
+        "retail_167": "0x008783E0",
+        "steam_167": "0x00878510",
         "ea_169": null,
         "origin_169": null
       }
@@ -130031,6 +130745,48 @@
       "rvas": {
         "retail_167": "0x008834A0",
         "steam_167": "0x008834F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37303,
+      "name": "Terrain_LotChunkInfo_Construct",
+      "cpp_identifier": "Terrain_LotChunkInfo_Construct",
+      "kind": "function",
+      "signature": "void Terrain_LotChunkInfo_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_LotChunkInfo.",
+      "rvas": {
+        "retail_167": "0x00886120",
+        "steam_167": "0x00886170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37317,
+      "name": "Terrain_Skirt_Construct",
+      "cpp_identifier": "Terrain_Skirt_Construct",
+      "kind": "function",
+      "signature": "void Terrain_Skirt_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_Skirt.",
+      "rvas": {
+        "retail_167": "0x00886B80",
+        "steam_167": "0x00886C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37329,
+      "name": "Terrain_TessGL_Construct",
+      "cpp_identifier": "Terrain_TessGL_Construct",
+      "kind": "function",
+      "signature": "void Terrain_TessGL_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_TessGL.",
+      "rvas": {
+        "retail_167": "0x00887630",
+        "steam_167": "0x008876E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -130591,6 +131347,20 @@
       "rvas": {
         "retail_167": "0x0088DB20",
         "steam_167": "0x0088DC30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37533,
+      "name": "CTCatalog_Construct",
+      "cpp_identifier": "CTCatalog_Construct",
+      "kind": "function",
+      "signature": "void CTCatalog_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for CTCatalog.",
+      "rvas": {
+        "retail_167": "0x0088E460",
+        "steam_167": "0x0088E500",
         "ea_169": null,
         "origin_169": null
       }
@@ -132416,6 +133186,20 @@
       }
     },
     {
+      "id": 37864,
+      "name": "CTStoreFeaturedItem_Construct",
+      "cpp_identifier": "CTStoreFeaturedItem_Construct",
+      "kind": "function",
+      "signature": "void CTStoreFeaturedItem_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for CTStoreFeaturedItem.",
+      "rvas": {
+        "retail_167": "0x0089BF40",
+        "steam_167": "0x0089C0A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37875,
       "name": "BasementRegion_TestInvalidShape",
       "cpp_identifier": "BasementRegion_TestInvalidShape",
@@ -132663,6 +133447,20 @@
       "rvas": {
         "retail_167": "0x0089F7C0",
         "steam_167": "0x0089F920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37918,
+      "name": "UserToolUndoableObject_ObjectCreationParams_Construct",
+      "cpp_identifier": "UserToolUndoableObject_ObjectCreationParams_Construct",
+      "kind": "function",
+      "signature": "void UserToolUndoableObject_ObjectCreationParams_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for UserToolUndoableObject_ObjectCreationParams.",
+      "rvas": {
+        "retail_167": "0x008A0120",
+        "steam_167": "0x008A02C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -133069,6 +133867,20 @@
       "rvas": {
         "retail_167": "0x008C4790",
         "steam_167": "0x008C48E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38217,
+      "name": "RoofManager_AutoRoofData_Construct",
+      "cpp_identifier": "RoofManager_AutoRoofData_Construct",
+      "kind": "function",
+      "signature": "void RoofManager_AutoRoofData_Construct(int param_1,int param_2)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoofManager_AutoRoofData.",
+      "rvas": {
+        "retail_167": "0x008C7250",
+        "steam_167": "0x008C73A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -133718,6 +134530,48 @@
       }
     },
     {
+      "id": 38510,
+      "name": "UserToolEffect_Construct",
+      "cpp_identifier": "UserToolEffect_Construct",
+      "kind": "function",
+      "signature": "void UserToolEffect_Construct(uint32_t param_1,char *param_2)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for UserToolEffect.",
+      "rvas": {
+        "retail_167": "0x008DC230",
+        "steam_167": "0x008DC340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38518,
+      "name": "PlaceElevatorOutlinesMsgData_Construct",
+      "cpp_identifier": "PlaceElevatorOutlinesMsgData_Construct",
+      "kind": "function",
+      "signature": "void PlaceElevatorOutlinesMsgData_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for PlaceElevatorOutlinesMsgData.",
+      "rvas": {
+        "retail_167": "0x008DC5F0",
+        "steam_167": "0x008DC700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38533,
+      "name": "SetHighlightStateForStiltedFoundationsMsgData_Construct",
+      "cpp_identifier": "SetHighlightStateForStiltedFoundationsMsgData_Construct",
+      "kind": "function",
+      "signature": "void SetHighlightStateForStiltedFoundationsMsgData_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for SetHighlightStateForStiltedFoundationsMsgData.",
+      "rvas": {
+        "retail_167": "0x008DCC70",
+        "steam_167": "0x008DCD80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38534,
       "name": "UserToolEyeDropper_BuildDisplayInfo",
       "cpp_identifier": "UserToolEyeDropper_BuildDisplayInfo",
@@ -134049,6 +134903,20 @@
       "rvas": {
         "retail_167": "0x008EAF30",
         "steam_167": "0x008EB080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38664,
+      "name": "BlueprintHelper_Construct",
+      "cpp_identifier": "BlueprintHelper_Construct",
+      "kind": "function",
+      "signature": "void BlueprintHelper_Construct(uint32_t param_1)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for BlueprintHelper.",
+      "rvas": {
+        "retail_167": "0x008EB790",
+        "steam_167": "0x008EB8E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -137946,6 +138814,20 @@
       }
     },
     {
+      "id": 40109,
+      "name": "ThumbnailManager_PendingRequest_Construct",
+      "cpp_identifier": "ThumbnailManager_PendingRequest_Construct",
+      "kind": "function",
+      "signature": "void ThumbnailManager_PendingRequest_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for ThumbnailManager_PendingRequest.",
+      "rvas": {
+        "retail_167": "0x0094EBF0",
+        "steam_167": "0x0094E9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40111,
       "name": "ThumbnailCamera_FindByHash",
       "cpp_identifier": "ThumbnailCamera_FindByHash",
@@ -137969,6 +138851,20 @@
       "rvas": {
         "retail_167": "0x0094F0E0",
         "steam_167": "0x0094EEE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40121,
+      "name": "ThumbnailManager_InProgressRequest_Construct",
+      "cpp_identifier": "ThumbnailManager_InProgressRequest_Construct",
+      "kind": "function",
+      "signature": "void ThumbnailManager_InProgressRequest_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for ThumbnailManager_InProgressRequest.",
+      "rvas": {
+        "retail_167": "0x0094FAC0",
+        "steam_167": "0x0094F810",
         "ea_169": null,
         "origin_169": null
       }
@@ -138641,6 +139537,20 @@
       "rvas": {
         "retail_167": "0x009664E0",
         "steam_167": "0x009663E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40344,
+      "name": "Weather_PrecipitationManager_Construct",
+      "cpp_identifier": "Weather_PrecipitationManager_Construct",
+      "kind": "function",
+      "signature": "void Weather_PrecipitationManager_Construct(void)",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Weather_PrecipitationManager.",
+      "rvas": {
+        "retail_167": "0x00966940",
+        "steam_167": "0x00966840",
         "ea_169": null,
         "origin_169": null
       }
@@ -140396,6 +141306,20 @@
       }
     },
     {
+      "id": 44108,
+      "name": "eglib_g_prefix_error",
+      "cpp_identifier": "eglib_g_prefix_error",
+      "kind": "function",
+      "signature": "void eglib_g_prefix_error(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): eglib gerror.c: prepends prefix via ': ' / '%s%s%s' format.",
+      "rvas": {
+        "retail_167": "0x00A46DA0",
+        "steam_167": "0x00A46AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44109,
       "name": "Diagnostic_FormatPrintWithAbortMask",
       "cpp_identifier": "Diagnostic_FormatPrintWithAbortMask",
@@ -140830,6 +141754,20 @@
       }
     },
     {
+      "id": 44152,
+      "name": "eglib_g_strconcat",
+      "cpp_identifier": "eglib_g_strconcat",
+      "kind": "function",
+      "signature": "int eglib_g_strconcat(char *param_1,char *param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): eglib gstr.c: concatenates NULL-terminated varargs string list.",
+      "rvas": {
+        "retail_167": "0x00A47BD0",
+        "steam_167": "0x00A478E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44153,
       "name": "g_strreverse",
       "cpp_identifier": "g_strreverse",
@@ -141180,6 +142118,20 @@
       }
     },
     {
+      "id": 44190,
+      "name": "GC_freehblk",
+      "cpp_identifier": "GC_freehblk",
+      "kind": "function",
+      "signature": "void GC_freehblk(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC allchblk.c: checks 'Duplicate large block deallocation' and returns hblk to free list.",
+      "rvas": {
+        "retail_167": "0x00A49A20",
+        "steam_167": "0x00A49730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44192,
       "name": "GC_adj_bytes_allocd",
       "cpp_identifier": "GC_adj_bytes_allocd",
@@ -141217,6 +142169,34 @@
       "rvas": {
         "retail_167": "0x00A49D40",
         "steam_167": "0x00A49A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44195,
+      "name": "GC_add_to_heap",
+      "cpp_identifier": "GC_add_to_heap",
+      "kind": "function",
+      "signature": "void GC_add_to_heap(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC alloc.c: checks MAXHINCR/MAX_HEAP_SECTS and installs heap section header.",
+      "rvas": {
+        "retail_167": "0x00A49E00",
+        "steam_167": "0x00A49B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44196,
+      "name": "GC_print_heap_sects",
+      "cpp_identifier": "GC_print_heap_sects",
+      "kind": "function",
+      "signature": "void GC_print_heap_sects(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC alloc.c: prints 'Section %ld from 0x%lx to 0x%lx '.",
+      "rvas": {
+        "retail_167": "0x00A49EA0",
+        "steam_167": "0x00A49BB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -141287,6 +142267,20 @@
       "rvas": {
         "retail_167": "0x00A4A640",
         "steam_167": "0x00A4A350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44203,
+      "name": "GC_print_obj",
+      "cpp_identifier": "GC_print_obj",
+      "kind": "function",
+      "signature": "void GC_print_obj(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC headers.c: prints 'start: 0x%lx, appr. length: %ld'.",
+      "rvas": {
+        "retail_167": "0x00A4A700",
+        "steam_167": "0x00A4A410",
         "ea_169": null,
         "origin_169": null
       }
@@ -141740,6 +142734,20 @@
       }
     },
     {
+      "id": 44269,
+      "name": "GC_exclude_static_roots_inner",
+      "cpp_identifier": "GC_exclude_static_roots_inner",
+      "kind": "function",
+      "signature": "void GC_exclude_static_roots_inner(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC mark_rts.c: checks 'exclusion ranges overlap' / 'Too many exclusions'.",
+      "rvas": {
+        "retail_167": "0x00A4DAD0",
+        "steam_167": "0x00A4D7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44272,
       "name": "GC_extend_size_map",
       "cpp_identifier": "GC_extend_size_map",
@@ -141796,6 +142804,20 @@
       }
     },
     {
+      "id": 44277,
+      "name": "GC_set_log_file",
+      "cpp_identifier": "GC_set_log_file",
+      "kind": "function",
+      "signature": "int GC_set_log_file(uint8_t param_1,int param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: opens 'gc.log' under GC_write_cs.",
+      "rvas": {
+        "retail_167": "0x00A4E040",
+        "steam_167": "0x00A4DD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44278,
       "name": "GC_printf",
       "cpp_identifier": "GC_printf",
@@ -141838,6 +142860,76 @@
       }
     },
     {
+      "id": 44282,
+      "name": "GC_new_free_list",
+      "cpp_identifier": "GC_new_free_list",
+      "kind": "function",
+      "signature": "int GC_new_free_list(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: allocates 0x804-byte freelist table for a new GC object kind.",
+      "rvas": {
+        "retail_167": "0x00A4E2E0",
+        "steam_167": "0x00A4DFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44283,
+      "name": "GC_new_kind",
+      "cpp_identifier": "GC_new_kind",
+      "kind": "function",
+      "signature": "int GC_new_kind(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: registers new GC object kind ('Too many kinds').",
+      "rvas": {
+        "retail_167": "0x00A4E320",
+        "steam_167": "0x00A4E030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44284,
+      "name": "GC_new_proc",
+      "cpp_identifier": "GC_new_proc",
+      "kind": "function",
+      "signature": "int GC_new_proc(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: registers new GC mark procedure ('Too many mark procedures').",
+      "rvas": {
+        "retail_167": "0x00A4E380",
+        "steam_167": "0x00A4E090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44286,
+      "name": "GC_init_inner",
+      "cpp_identifier": "GC_init_inner",
+      "kind": "function",
+      "signature": "void GC_init_inner(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: reads GC_PRINT_STATS/GC_DUMP_REGULARLY/GC_FIND_LEAK env vars and initializes collector.",
+      "rvas": {
+        "retail_167": "0x00A4E450",
+        "steam_167": "0x00A4E160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44287,
+      "name": "GC_init_win32",
+      "cpp_identifier": "GC_init_win32",
+      "kind": "function",
+      "signature": "void GC_init_win32(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: resolves InitializeCriticalSectionAndSpinCount in kernel32.dll and initializes Win32 GC state.",
+      "rvas": {
+        "retail_167": "0x00A4E7B0",
+        "steam_167": "0x00A4E4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44295,
       "name": "Pool_BuildAndPublishClassHead",
       "cpp_identifier": "Pool_BuildAndPublishClassHead",
@@ -141875,6 +142967,20 @@
       "rvas": {
         "retail_167": "0x00A4EDC0",
         "steam_167": "0x00A4EAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44308,
+      "name": "GC_expand_hp_add_section",
+      "cpp_identifier": "GC_expand_hp_add_section",
+      "kind": "function",
+      "signature": "uint32_t GC_expand_hp_add_section(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC os_dep.c/alloc.c: checks page alignment and adds heap section.",
+      "rvas": {
+        "retail_167": "0x00A4F1E0",
+        "steam_167": "0x00A4EEF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -141959,6 +143065,20 @@
       "rvas": {
         "retail_167": "0x00A4F560",
         "steam_167": "0x00A4F270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44318,
+      "name": "GC_print_smashed_obj",
+      "cpp_identifier": "GC_print_smashed_obj",
+      "kind": "function",
+      "signature": "void GC_print_smashed_obj(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC dbg_mlc.c: reports 'Leaked atomic/composite object at '.",
+      "rvas": {
+        "retail_167": "0x00A4F5D0",
+        "steam_167": "0x00A4F2E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -142090,6 +143210,48 @@
       }
     },
     {
+      "id": 44379,
+      "name": "mono_interp_sigsegv_handler",
+      "cpp_identifier": "mono_interp_sigsegv_handler",
+      "kind": "function",
+      "signature": "void mono_interp_sigsegv_handler(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: throws NullReferenceException ('Null Reference (SIGSEGV)').",
+      "rvas": {
+        "retail_167": "0x00A53420",
+        "steam_167": "0x00A53130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44380,
+      "name": "mono_interp_sigquit_handler",
+      "cpp_identifier": "mono_interp_sigquit_handler",
+      "kind": "function",
+      "signature": "void mono_interp_sigquit_handler(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: handles 'Interrupted (SIGQUIT).'.",
+      "rvas": {
+        "retail_167": "0x00A53460",
+        "steam_167": "0x00A53170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44381,
+      "name": "mono_interp_sigabrt_handler",
+      "cpp_identifier": "mono_interp_sigabrt_handler",
+      "kind": "function",
+      "signature": "void mono_interp_sigabrt_handler(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: handles 'Abort (SIGABRT).'.",
+      "rvas": {
+        "retail_167": "0x00A53490",
+        "steam_167": "0x00A531A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44382,
       "name": "ves_icall_get_frame_info",
       "cpp_identifier": "ves_icall_get_frame_info",
@@ -142141,6 +143303,90 @@
       "rvas": {
         "retail_167": "0x00A53730",
         "steam_167": "0x00A53440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44392,
+      "name": "mono_interp_print_exception",
+      "cpp_identifier": "mono_interp_print_exception",
+      "kind": "function",
+      "signature": "void mono_interp_print_exception(uint32_t *param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: prints uncaught exception chain ('Nothing can catch this exception: ').",
+      "rvas": {
+        "retail_167": "0x00A53A30",
+        "steam_167": "0x00A53740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44398,
+      "name": "mono_interp_exec_runtime_method",
+      "cpp_identifier": "mono_interp_exec_runtime_method",
+      "kind": "function",
+      "signature": "void mono_interp_exec_runtime_method(int param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: dispatches runtime method or errors 'Don't know how to exec runtime method'.",
+      "rvas": {
+        "retail_167": "0x00A54040",
+        "steam_167": "0x00A53D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44402,
+      "name": "mono_interp_disasm_op",
+      "cpp_identifier": "mono_interp_disasm_op",
+      "kind": "function",
+      "signature": "uint16_t * mono_interp_disasm_op(int param_1,uint16_t *param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono mintops.c: disassembles interpreter opcode ('IL_%04x: %-10s').",
+      "rvas": {
+        "retail_167": "0x00A5AAB0",
+        "steam_167": "0x00A5A7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44420,
+      "name": "mono_interp_ensure_code_space",
+      "cpp_identifier": "mono_interp_ensure_code_space",
+      "kind": "function",
+      "signature": "void mono_interp_ensure_code_space(uint32_t param_1,int param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono transform.c: ensures interpreter code buffer capacity ('transform.c: out of memory').",
+      "rvas": {
+        "retail_167": "0x00A5C810",
+        "steam_167": "0x00A5C520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44433,
+      "name": "mono_domain_lookup_type_resolve",
+      "cpp_identifier": "mono_domain_lookup_type_resolve",
+      "kind": "function",
+      "signature": "bool mono_domain_lookup_type_resolve(int param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: looks up 'TypeResolve' field on AppDomain.",
+      "rvas": {
+        "retail_167": "0x00A64EC0",
+        "steam_167": "0x00A64BD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44434,
+      "name": "mono_try_type_resolve",
+      "cpp_identifier": "mono_try_type_resolve",
+      "kind": "function",
+      "signature": "uint32_t mono_try_type_resolve(int param_1,int param_2,int param_3)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: invokes 'DoTypeResolve' on AppDomain.",
+      "rvas": {
+        "retail_167": "0x00A64F30",
+        "steam_167": "0x00A64C40",
         "ea_169": null,
         "origin_169": null
       }
@@ -142239,6 +143485,48 @@
       "rvas": {
         "retail_167": "0x00A65340",
         "steam_167": "0x00A65050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44443,
+      "name": "mono_try_assembly_resolve",
+      "cpp_identifier": "mono_try_assembly_resolve",
+      "kind": "function",
+      "signature": "uint32_t mono_try_assembly_resolve(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: invokes 'DoAssemblyResolve' on AppDomain.",
+      "rvas": {
+        "retail_167": "0x00A65420",
+        "steam_167": "0x00A65130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44446,
+      "name": "mono_domain_fire_assembly_load",
+      "cpp_identifier": "mono_domain_fire_assembly_load",
+      "kind": "function",
+      "signature": "void mono_domain_fire_assembly_load(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: fires 'AssemblyLoad' event on AppDomain.",
+      "rvas": {
+        "retail_167": "0x00A65640",
+        "steam_167": "0x00A65350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44448,
+      "name": "mono_assembly_shadow_copy",
+      "cpp_identifier": "mono_assembly_shadow_copy",
+      "kind": "function",
+      "signature": "char * mono_assembly_shadow_copy(char *param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: shadow-copies assembly using 'shadow-XXXXXX' / CopyFile.",
+      "rvas": {
+        "retail_167": "0x00A65A20",
+        "steam_167": "0x00A65730",
         "ea_169": null,
         "origin_169": null
       }
@@ -142407,6 +143695,20 @@
       "rvas": {
         "retail_167": "0x00A66210",
         "steam_167": "0x00A65F20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44467,
+      "name": "mono_domain_finalize",
+      "cpp_identifier": "mono_domain_finalize",
+      "kind": "function",
+      "signature": "uint32_t mono_domain_finalize(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: aborts threads and finalizes AppDomain with 10s timeout.",
+      "rvas": {
+        "retail_167": "0x00A662D0",
+        "steam_167": "0x00A65FE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -154480,6 +155782,20 @@
       }
     },
     {
+      "id": 47972,
+      "name": "luaL_checkudata_RAD",
+      "cpp_identifier": "luaL_checkudata_RAD",
+      "kind": "function",
+      "signature": "int luaL_checkudata_RAD(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lauxlib.c variant: checks userdata metatable or errors '%s expected, got %s'.",
+      "rvas": {
+        "retail_167": "0x00B4CDA0",
+        "steam_167": "0x00B4C450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47973,
       "name": "luaL_checktype",
       "cpp_identifier": "luaL_checktype",
@@ -155698,6 +157014,20 @@
       }
     },
     {
+      "id": 48130,
+      "name": "luaG_getobjname",
+      "cpp_identifier": "luaG_getobjname",
+      "kind": "function",
+      "signature": "void * luaG_getobjname(int param_1,int param_2,int *param_3)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 ldebug.c getobjname: resolves 'local'/'upvalue'/'global'/'field' name.",
+      "rvas": {
+        "retail_167": "0x00B52EB0",
+        "steam_167": "0x00B52540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48134,
       "name": "luaG_runerror",
       "cpp_identifier": "luaG_runerror",
@@ -155707,6 +157037,20 @@
       "rvas": {
         "retail_167": "0x00B531D0",
         "steam_167": "0x00B52860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48135,
+      "name": "luaG_auxgetinfo",
+      "cpp_identifier": "luaG_auxgetinfo",
+      "kind": "function",
+      "signature": "uint32_t luaG_auxgetinfo(uint32_t param_1,char *param_2,int param_3,int param_4)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 ldebug.c auxgetinfo: populates debug info including 'tail' / '=(tail call)'.",
+      "rvas": {
+        "retail_167": "0x00B53200",
+        "steam_167": "0x00B52890",
         "ea_169": null,
         "origin_169": null
       }
@@ -155777,6 +157121,20 @@
       "rvas": {
         "retail_167": "0x00B534F0",
         "steam_167": "0x00B52B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48141,
+      "name": "luaG_typeerror_arith",
+      "cpp_identifier": "luaG_typeerror_arith",
+      "kind": "function",
+      "signature": "void luaG_typeerror_arith(int param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 ldebug.c: reports 'perform arithmetic on' type error.",
+      "rvas": {
+        "retail_167": "0x00B53550",
+        "steam_167": "0x00B52BE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -156860,6 +158218,48 @@
       }
     },
     {
+      "id": 48251,
+      "name": "lstrlib_start_capture",
+      "cpp_identifier": "lstrlib_start_capture",
+      "kind": "function",
+      "signature": "void lstrlib_start_capture(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lstrlib.c start_capture: checks 'too many captures' (MAXCAPTURES=32).",
+      "rvas": {
+        "retail_167": "0x00B57FD0",
+        "steam_167": "0x00B57660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48252,
+      "name": "lstrlib_capture_to_close",
+      "cpp_identifier": "lstrlib_capture_to_close",
+      "kind": "function",
+      "signature": "void lstrlib_capture_to_close(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lstrlib.c capture_to_close: finds unclosed capture or errors 'invalid pattern capture'.",
+      "rvas": {
+        "retail_167": "0x00B58020",
+        "steam_167": "0x00B576B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48253,
+      "name": "lstrlib_check_capture",
+      "cpp_identifier": "lstrlib_check_capture",
+      "kind": "function",
+      "signature": "uint8_t * lstrlib_check_capture(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lstrlib.c check_capture: validates capture index or errors 'invalid capture index'.",
+      "rvas": {
+        "retail_167": "0x00B58080",
+        "steam_167": "0x00B57710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48254,
       "name": "lua_str_match_frontier",
       "cpp_identifier": "lua_str_match_frontier",
@@ -156869,6 +158269,20 @@
       "rvas": {
         "retail_167": "0x00B58150",
         "steam_167": "0x00B577E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48256,
+      "name": "lstrlib_push_onecapture",
+      "cpp_identifier": "lstrlib_push_onecapture",
+      "kind": "function",
+      "signature": "void lstrlib_push_onecapture(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lstrlib.c push_onecapture: checks 'unfinished capture' / 'invalid capture index'.",
+      "rvas": {
+        "retail_167": "0x00B58520",
+        "steam_167": "0x00B57BB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -157737,6 +159151,20 @@
       "rvas": {
         "retail_167": "0x00B5BD10",
         "steam_167": "0x00B5B3A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48337,
+      "name": "luaL_loadbuffer_reader",
+      "cpp_identifier": "luaL_loadbuffer_reader",
+      "kind": "function",
+      "signature": "uint32_t luaL_loadbuffer_reader(uint32_t param_1,uint32_t param_2,uint32_t *param_3)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 ldo/lauxlib reader trampoline ('reader function must return a string').",
+      "rvas": {
+        "retail_167": "0x00B5BD50",
+        "steam_167": "0x00B5B3E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -158918,6 +160346,20 @@
       }
     },
     {
+      "id": 48451,
+      "name": "LuaXML_ErrorParserNotLoaded",
+      "cpp_identifier": "LuaXML_ErrorParserNotLoaded",
+      "kind": "function",
+      "signature": "uint32_t LuaXML_ErrorParserNotLoaded(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): LuaXML: pushes 'parser not loaded' and raises lua_error.",
+      "rvas": {
+        "retail_167": "0x00B60FD0",
+        "steam_167": "0x00B60660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48452,
       "name": "luaU_LoadBlock",
       "cpp_identifier": "luaU_LoadBlock",
@@ -159352,6 +160794,20 @@
       }
     },
     {
+      "id": 48568,
+      "name": "LuaSocket_udp_global_create",
+      "cpp_identifier": "LuaSocket_udp_global_create",
+      "kind": "function",
+      "signature": "uint32_t LuaSocket_udp_global_create(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): LuaSocket 2.0.2 udp.c: creates unconnected UDP socket userdata ('udp{unconnected}').",
+      "rvas": {
+        "retail_167": "0x00B661C0",
+        "steam_167": "0x00B65820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48569,
       "name": "LuaSocket_open_tcp",
       "cpp_identifier": "LuaSocket_open_tcp",
@@ -159627,6 +161083,20 @@
       "rvas": {
         "retail_167": "0x00B66960",
         "steam_167": "0x00B65FC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48589,
+      "name": "LuaSocket_gethostname",
+      "cpp_identifier": "LuaSocket_gethostname",
+      "kind": "function",
+      "signature": "uint32_t LuaSocket_gethostname(uint32_t param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): LuaSocket 2.0.2 inet.c: wraps gethostname ('gethostname failed').",
+      "rvas": {
+        "retail_167": "0x00B669A0",
+        "steam_167": "0x00B66000",
         "ea_169": null,
         "origin_169": null
       }
@@ -160178,6 +161648,62 @@
       }
     },
     {
+      "id": 48677,
+      "name": "LuaSocket_io_strerror",
+      "cpp_identifier": "LuaSocket_io_strerror",
+      "kind": "function",
+      "signature": "void * LuaSocket_io_strerror(int param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): LuaSocket 2.0.2 io.c: maps -2/-1 error codes to 'closed'/'timeout'.",
+      "rvas": {
+        "retail_167": "0x00B69D10",
+        "steam_167": "0x00B69370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48837,
+      "name": "DirtySDK_ProtoHttp_FormatHeader",
+      "cpp_identifier": "DirtySDK_ProtoHttp_FormatHeader",
+      "kind": "function",
+      "signature": "int DirtySDK_ProtoHttp_FormatHeader(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,int param_6)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protohttp.c: formats HTTP request headers including 'User-Agent:'.",
+      "rvas": {
+        "retail_167": "0x00B75880",
+        "steam_167": "0x00B74EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48843,
+      "name": "DirtySDK_ProtoHttp_FormatUrl",
+      "cpp_identifier": "DirtySDK_ProtoHttp_FormatUrl",
+      "kind": "function",
+      "signature": "int DirtySDK_ProtoHttp_FormatUrl(int param_1,uint32_t param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protohttp.c: formats '%s://%s:%d' HTTP/HTTPS URL.",
+      "rvas": {
+        "retail_167": "0x00B75E90",
+        "steam_167": "0x00B754F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48847,
+      "name": "DirtySDK_ProtoHttp_ParseResponse",
+      "cpp_identifier": "DirtySDK_ProtoHttp_ParseResponse",
+      "kind": "function",
+      "signature": "uint32_t DirtySDK_ProtoHttp_ParseResponse(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protohttp.c: parses HTTP/1.0 response headers ('chunked', 'close').",
+      "rvas": {
+        "retail_167": "0x00B76080",
+        "steam_167": "0x00B756E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48890,
       "name": "DirtySDK_CryptMD5_Init",
       "cpp_identifier": "DirtySDK_CryptMD5_Init",
@@ -160313,6 +161839,76 @@
       "rvas": {
         "retail_167": "0x00B7AD30",
         "steam_167": "0x00B7A390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48944,
+      "name": "DirtySDK_ProtoUpnp_ParseError",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_ParseError",
+      "kind": "function",
+      "signature": "int DirtySDK_ProtoUpnp_ParseError(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protoupnp.c: parses UPnPError '.errorCode' XML response.",
+      "rvas": {
+        "retail_167": "0x00B7B310",
+        "steam_167": "0x00B7A970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48945,
+      "name": "DirtySDK_ProtoUpnp_ParseDesc",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_ParseDesc",
+      "kind": "function",
+      "signature": "int DirtySDK_ProtoUpnp_ParseDesc(int param_1)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protoupnp.c: parses UPnP root.URLBase / root.device / .serviceList.service.",
+      "rvas": {
+        "retail_167": "0x00B7B390",
+        "steam_167": "0x00B7A9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48946,
+      "name": "DirtySDK_ProtoUpnp_ParseExternalIP",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_ParseExternalIP",
+      "kind": "function",
+      "signature": "int DirtySDK_ProtoUpnp_ParseExternalIP(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protoupnp.c: parses GetExternalIPAddressResponse '.NewExternalIPAddress'.",
+      "rvas": {
+        "retail_167": "0x00B7B740",
+        "steam_167": "0x00B7ADA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48947,
+      "name": "DirtySDK_ProtoUpnp_ParsePortMapping",
+      "cpp_identifier": "DirtySDK_ProtoUpnp_ParsePortMapping",
+      "kind": "function",
+      "signature": "void DirtySDK_ProtoUpnp_ParsePortMapping(void)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protoupnp.c: parses GetSpecificPortMappingEntryResponse.",
+      "rvas": {
+        "retail_167": "0x00B7B7B0",
+        "steam_167": "0x00B7AE10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48960,
+      "name": "DirtySDK_ProtoUdp_Create",
+      "cpp_identifier": "DirtySDK_ProtoUdp_Create",
+      "kind": "function",
+      "signature": "uint32_t * DirtySDK_ProtoUdp_Create(int param_1,int param_2)",
+      "comment": "Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protoudp.c: allocates and initializes 'protoudp' state.",
+      "rvas": {
+        "retail_167": "0x00B7CAB0",
+        "steam_167": "0x00B7C110",
         "ea_169": null,
         "origin_169": null
       }
@@ -173193,6 +174789,20 @@
       "rvas": {
         "retail_167": "0x00C05364",
         "steam_167": "0x00C042F4",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51996,
+      "name": "vt_World_ObjectSaveInfo",
+      "cpp_identifier": "vt_World_ObjectSaveInfo",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 84: gameplay ctors (World/Terrain/UserTool): Steam-matched vtable written last by World_ObjectSaveInfo_Construct.",
+      "rvas": {
+        "retail_167": "0x00C7ADA8",
+        "steam_167": "0x00C79D68",
         "ea_169": null,
         "origin_169": null
       }
