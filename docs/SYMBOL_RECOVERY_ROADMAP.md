@@ -1,9 +1,11 @@
 # Symbol Recovery Roadmap (`s3al`)
 
-At **database revision `74`**, `s3al` indexes **`52,630` contiguous IDs** (`1..52630`) with **100.00% parity** across DVD/Retail 1.67 and Steam 1.67:
+At **database revision `82`**, `s3al` indexes **`52,630` contiguous IDs** (`1..52630`) with **100.00% parity** across DVD/Retail 1.67 and Steam 1.67:
 
-- **Named symbols:** `24,540` (**46.63%**) — `22,974` functions (**44.99%** of all `51,064` functions), `1,448` vtables, `97` data globals, `21` patch sites
-- **Unnamed functions:** `28,090` (**53.37%**) in `database/functions.csv` (all already callable at runtime by permanent numeric ID via `s3al::resolve(id)`)
+- **Named symbols:** `26,646` (**50.63%**) — `25,080` functions (**49.11%** of all `51,064` functions), `1,448` vtables, `97` data globals, `21` patch sites
+- **Unnamed functions:** `25,984` (**49.37%**) in `database/functions.csv` (all already callable at runtime by permanent numeric ID via `s3al::resolve(id)`)
+
+> **Milestone:** more than half of every indexed symbol in `TS3W.exe` 1.67 now has a verified name.
 
 Every remaining unnamed function is accounted for quantitatively by [`tools/census_unnamed.py`](../tools/census_unnamed.py), which splits packed MSVC 8.0 `.rdata` vtables at opcode-validated `.text` immediate-VA constructor xrefs, classifies the entire binary into **7 mutually exclusive, priority-ordered recovery tiers**, and exports prioritized JSON workpacks.
 
@@ -13,7 +15,7 @@ Every remaining unnamed function is accounted for quantitatively by [`tools/cens
 # Fast database-only summary (no executable required):
 python tools/census_unnamed.py
 
-# Full PE structural census across all 28,090 unnamed functions + prioritized JSON workpacks:
+# Full PE structural census across all 25,984 unnamed functions + prioritized JSON workpacks:
 python tools/census_unnamed.py --exe "C:\Path\To\TS3W.exe" --export-workpacks workpacks/
 ```
 
@@ -25,70 +27,71 @@ Generated workpacks:
 - `tier4_exclusive_callee_of_named.json` — unnamed helpers whose direct callers are all already named
 - `tier6_crt_init_or_data_callback.json` — `.CRT$XCU` dynamic initializers and `.data` function pointers
 
-## Post-Round-67 Structural Census (`rev=74`)
+## Post-Round-75 Structural Census (`rev=82`)
 
-Rounds 57–67 (Waves 107–117, introducing opcode-validated packed-vtable splitting, `0x01000000..0x013FFFFF` `.rdata`/`.data` VA scanning, `this+0xNN` class field-offset maps, `.obj` translation-unit class clustering, `2..3`-slot functor mini-vtables, `3+`-callee orchestrators, caller–callee bridges, and re-awakened early-wave passes) added **`+2,949` net-new verified symbols** vs. `rev=63` (`2,837` functions promoted + `112` Steam-matched `.rdata` vtables; **`+6,928`** vs. `rev=52`, **`+12,054`** vs. `rev=41`, **`+13,719`** vs. `rev=30`, and **`+15,655`** vs. PR #5 base `8,885`), pushing named coverage from **`41.11%` → `46.63%`** with **8 of 11 address bands over 50% named**:
+Rounds 68–75 (Waves 118–125) added **`+2,106` net-new verified functions** vs. `rev=74`, pushing named coverage from **`46.63%` → `50.63%`**. Totals vs. earlier checkpoints: **`+5,055`** vs. `rev=63`, **`+9,034`** vs. `rev=52`, **`+14,160`** vs. `rev=41`, **`+15,825`** vs. `rev=30`, and **`+17,761`** vs. PR #5 base `8,885`. This round introduced:
 
-- **Campaign Summary (Rounds 57–67):**
-  - Round 57 (`rev=64`, `+222`): `112` split/deep-slot Steam-matched vtables + `97` writers/string-slots + `13` auto-attached `DeletingDtor`s (`9` shards)
-  - Round 58 (`rev=65`, `+340`): split-vtable Tier-1 slots & `2..3`-slot functor mini-vtables (`14` shards — full `UTFSockets_Socket` class!)
-  - Round 59 (`rev=66`, `+399`): `.obj` translation-unit class clusters A (`< 0x00680000`, `20` shards)
-  - Round 60 (`rev=67`, `+187`): `.obj` translation-unit class clusters B (`>= 0x00680000`, `11` shards — under 30k unnamed!)
-  - Round 61 (`rev=68`, `+368`): remaining `100%`-named & multi-named-caller frontier functions (`14` shards)
-  - Round 62 (`rev=69`, `+119`): `3+`-named-callee orchestrators (`13` shards)
-  - Round 63 (`rev=70`, `+347`): re-awakened `100%`-sandwiched functions from early waves (`20` shards)
-  - Round 64 (`rev=71`, `+349`): re-awakened exclusive named-vtable methods with split bounds & field maps (`18` shards)
-  - Round 65 (`rev=72`, `+316`): newly-unlocked `.obj` translation-unit class clusters pass 2 (`18` shards — `100%` acceptance!)
-  - Round 66 (`rev=73`, `+177`): re-awakened sandwiched tail, leaf-orchestrators & bridges (`19` shards)
-  - Round 67 (`rev=74`, `+125`): final cascade harvest of newly-unlocked virtual slots & sandwiched leaves (`10` shards)
-- **Packed-VTable Splitter Upgrade:** [`tools/census_unnamed.py`](../tools/census_unnamed.py) now splits back-to-back MSVC 8.0 (`-GR-`) `.rdata` vtables at opcode-validated `.text` constructor xrefs, eliminating fake megablocks (`0x00C73EC0` [361] / `0x00C737E0` [240] / `0x00C717F8` [81]). Consequently, `unnamed_vtables` reflects **`855` true individual `>= 4`-slot vtables** (vs. `537` merged runs previously) while `tier2_unnamed_vtable_slots` dropped to **`2,187`** (`-190` vs. `rev=63`, **`-3,754`** vs. `rev=30`).
-- **Deep Frontier Halved:** **Tier 7b (deep internal > 32B)** dropped **`6,430 → 5,401`** (`-1,029` vs. `rev=63`, **`-3,808`** vs. `rev=52`, **`-6,505`** vs. `rev=30` — cut by more than **54%**!).
+- **`FUN_`/`func_0x` call edges** in the live call graph (`+446` edges previously invisible to caller analysis)
+- **2-token class prefixes** (`Subsystem_Class_*`) for `.obj` translation-unit clustering and `this+0xNN` field-offset hints
+- **Re-awakened passes** that revisit functions seen in early waves (`wave_36..62`) after their callers, callees and `.obj` neighbours were named
+- A **stub filter** so constant-return / no-op bodies are never queued for naming
+
+- **Campaign Summary (Rounds 68–75):**
+  - Round 68 (`rev=75`, `+425`): `.obj` translation-unit clusters A (`< 0x00580000`, 1- and 2-token prefixes, unseen + re-awakened)
+  - Round 69 (`rev=76`, `+234`): `.obj` translation-unit clusters B (`>= 0x00580000`)
+  - Round 70 (`rev=77`, `+169`): unseen `100%`-named-caller functions & tight `.obj`-anchored neighbours
+  - Round 71 (`rev=78`, `+266`): re-awakened `100%`-named-caller functions (`<= 3` sub-callees)
+  - Round 72 (`rev=79`, `+114`): split-bounded named-vtable slots (unseen + re-awakened, shared-base contracts)
+  - Round 73 (`rev=80`, `+302`): unseen 1-hop contextual functions (caller/callee bridges, 1-caller leaves, 2-callee anchored)
+  - Round 74 (`rev=81`, `+483`): re-awakened orchestrators & caller–callee bridges — **crossed 50%**
+  - Round 75 (`rev=82`, `+113`): cascade harvest (partial: 6 of 18 shards completed)
+- **Deep Frontier:** **Tier 7b (deep internal > 32B)** dropped **`5,401 → 4,761`** (`-640` vs. `rev=74`; **`-7,145`** vs. `rev=30`'s `11,906`).
 
 ### Mutually Exclusive Unnamed-Function Tiers
 
-| Tier | Classification | Count (`rev=74`) | Delta vs `rev=63` | % of Unnamed | Primary Recovery Strategy |
+| Tier | Classification | Count (`rev=82`) | Delta vs `rev=74` | % of Unnamed | Primary Recovery Strategy |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| **Tier 1** | Named-vtable virtual slots (`1,448` `vt_*` already known) | `2,341` | `-674` | `8.3%` | Propagate shared interface slot contracts across split-bounded derived vtables |
-| **Tier 2** | Unnamed-vtable virtual slots (`855` split `.rdata` vtables, >= 4 slots) | `2,187` | `-190` | `7.8%` | Resolve remaining unreferenced/indirect-factory vtables via `AsType` IIDs and slot-contract diffs |
-| **Tier 3** | ASCII or UTF-16LE string / allocator-tag anchored | `2,128` | `-51` | `7.6%` | Short/ambiguous literals & indirect table strings |
-| **Tier 4** | Exclusive callees of named functions (all direct `E8` callers named) | `4,215` | `+14` | `15.0%` | Context-guided analysis with `>4`-subcallee chains as callers fill in |
-| **Tier 5** | 1-hop neighbors of named functions (at least 1 named caller or callee) | `9,431` | `-738` | `33.6%` | Iterative wave propagation as Tiers 1–4 expand the named frontier |
-| **Tier 6** | `.CRT$XCU` static initializers & `.data` callbacks | `956` | `-1` | `3.4%` | Match remaining initializer → global singleton & `atexit` destructor pairs |
-| **Tier 7a** | Deep/isolated micro-leaves (`<= 32` bytes) | `1,431` | `-168` | `5.1%` | Automated field-offset getter/setter, stub, and template/COMDAT classification |
-| **Tier 7b** | Deep internal functions (`> 32` bytes, 2+ hops from named frontier) | `5,401` | `-1,029` | `19.2%` | Gameplay/World/Lot/CAS subsystem clustering & community propagation |
-| **Total** | **Exact Sum Check** | **`28,090`** | **`-2,837`** | **`100.0%`** | **Every indexed unnamed function accounted for** |
+| **Tier 1** | Named-vtable virtual slots (`1,448` `vt_*` already known) | `2,183` | `-158` | `8.4%` | Propagate shared interface slot contracts across split-bounded derived vtables |
+| **Tier 2** | Unnamed-vtable virtual slots (`855` split `.rdata` vtables, >= 4 slots) | `2,094` | `-93` | `8.1%` | Resolve remaining unreferenced/indirect-factory vtables via `AsType` IIDs and slot-contract diffs |
+| **Tier 3** | ASCII or UTF-16LE string / allocator-tag anchored | `1,726` | `-402` | `6.6%` | Short/ambiguous literals & indirect table strings |
+| **Tier 4** | Exclusive callees of named functions (all direct `E8` callers named) | `4,444` | `+229` | `17.1%` | Context-guided analysis; grows as callers are named (fed from Tier 5) |
+| **Tier 5** | 1-hop neighbors of named functions (at least 1 named caller or callee) | `8,528` | `-903` | `32.8%` | Iterative wave propagation as Tiers 1–4 expand the named frontier |
+| **Tier 6** | `.CRT$XCU` static initializers & `.data` callbacks | `949` | `-7` | `3.7%` | Match remaining initializer → global singleton & `atexit` destructor pairs |
+| **Tier 7a** | Deep/isolated micro-leaves (`<= 32` bytes) | `1,299` | `-132` | `5.0%` | Automated field-offset getter/setter, stub, and template/COMDAT classification |
+| **Tier 7b** | Deep internal functions (`> 32` bytes, 2+ hops from named frontier) | `4,761` | `-640` | `18.3%` | Gameplay/World/Lot/CAS subsystem clustering & community propagation |
+| **Total** | **Exact Sum Check** | **`25,984`** | **`-2,106`** | **`100.0%`** | **Every indexed unnamed function accounted for** |
 
-### Address-Band Coverage (`rev=74` vs `rev=63`)
+### Address-Band Coverage (`rev=82` vs `rev=74`)
 
-| Address Band | Named | Unnamed | % Named (`rev=74`) | Was (`rev=63`) |
+| Address Band | Named | Unnamed | % Named (`rev=82`) | Was (`rev=74`) |
 | :--- | ---: | ---: | ---: | ---: |
-| Low Engine / EACOM / UTFFoundation (`0x00001000..0x00019000`) | `333` | `270` | **`55.2%`** | `41.1%` |
-| Static Media & Compression (`JPEG`/`Gimex`/`zlib`/`libpng`, `0x00019000..0x00046000`) | `541` | `47` | **`92.0%`** | `92.0%` |
-| Core Engine / `EAIO` / `EAText` / `UTFXml` / `Expat` / `T2K` (`0x00046000..0x00100000`) | `1,922` | `1,399` | **`57.9%`** | `54.4%` |
-| `UTFWin` / UI Core (`0x00100000..0x00170000`) | `1,384` | `1,250` | **`52.5%`** | `39.9%` |
-| Animation / CAS / Renderer (`0x00170000..0x00340000`) | `3,801` | `4,995` | **`43.2%`** | `36.3%` |
-| Scripting / SACS / Routing / Audio (`0x00340000..0x00530000`) | `4,556` | `4,224` | **`51.9%`** | `46.4%` |
-| Objects / World / Lot / Gameplay (`0x00530000..0x00A44000`) | `6,150` | `12,833` | **`32.4%`** | `26.7%` |
-| Embedded Mono VM / `eglib` / Boehm GC (`0x00A44000..0x00AC2000`) | `1,911` | `254` | **`88.3%`** | `87.0%` |
-| Audio DSP / SND / Codecs (`0x00AC2000..0x00B4A600`) | `968` | `862` | **`52.9%`** | `47.4%` |
-| Lua 5.1.4 / LuaXML / LuaSocket (`0x00B4A600..0x00B6A500`) | `784` | `34` | **`95.8%`** | `95.7%` |
-| CRT / STL / High Libraries (`0x00B6A500..0x00C00000`) | `624` | `1,922` | **`24.5%`** | `24.3%` |
+| Low Engine / EACOM / UTFFoundation (`0x00001000..0x00019000`) | `398` | `205` | **`66.0%`** | `55.2%` |
+| Static Media & Compression (`JPEG`/`Gimex`/`zlib`/`libpng`, `0x00019000..0x00046000`) | `545` | `43` | **`92.7%`** | `92.0%` |
+| Core Engine / `EAIO` / `EAText` / `UTFXml` / `Expat` / `T2K` (`0x00046000..0x00100000`) | `2,198` | `1,123` | **`66.2%`** | `57.9%` |
+| `UTFWin` / UI Core (`0x00100000..0x00170000`) | `1,471` | `1,163` | **`55.9%`** | `52.5%` |
+| Animation / CAS / Renderer (`0x00170000..0x00340000`) | `4,274` | `4,522` | **`48.6%`** | `43.2%` |
+| Scripting / SACS / Routing / Audio (`0x00340000..0x00530000`) | `4,895` | `3,885` | **`55.8%`** | `51.9%` |
+| Objects / World / Lot / Gameplay (`0x00530000..0x00A44000`) | `6,852` | `12,131` | **`36.1%`** | `32.4%` |
+| Embedded Mono VM / `eglib` / Boehm GC (`0x00A44000..0x00AC2000`) | `1,983` | `182` | **`91.6%`** | `88.3%` |
+| Audio DSP / SND / Codecs (`0x00AC2000..0x00B4A600`) | `1,043` | `787` | **`57.0%`** | `52.9%` |
+| Lua 5.1.4 / LuaXML / LuaSocket (`0x00B4A600..0x00B6A500`) | `787` | `31` | **`96.2%`** | `95.8%` |
+| CRT / STL / High Libraries (`0x00B6A500..0x00C00000`) | `634` | `1,912` | **`24.9%`** | `24.5%` |
 
-## 7-Phase Execution Pipeline to Map the Remaining ~28.1k Symbols
+## 7-Phase Execution Pipeline to Map the Remaining ~26.0k Symbols
 
-1. **Phase 1 — Remaining Split Unnamed VTables (`Tier 2`: `855` split vtables, `2,187` fns):**
-   Start from the top of `top_unnamed_vtables.json` (`0x00C29E30` [125 slots / 103 unnamed], `0x00BAE848` [259 / 70], `0x00B96C78` [67 / 65], `0x00BEC9F8` [65 / 44], `0x00C56A14` [48 / 43]).
-2. **Phase 2 — Multi-Owner Interface Slot Contracts (`Tier 1`: `2,341` fns):**
+1. **Phase 1 — Remaining Split Unnamed VTables (`Tier 2`: `855` split vtables, `2,094` fns):**
+   Start from the top of `top_unnamed_vtables.json` (`0x00C29E30` [125 slots / 99 unnamed], `0x00B96C78` [67 / 65], `0x00C56A14` [48 / 43], `0x00BEC9F8` [65 / 42], `0x00BEC680` [64 / 37]).
+2. **Phase 2 — Multi-Owner Interface Slot Contracts (`Tier 1`: `2,183` fns):**
    Apply exact split-vtable slot-index contracts across derived `IWindow`/`LotObject`/`UserTool`/`IService`/`IResource` hierarchies.
-3. **Phase 3 — Remaining Short / Indirect Literal Sweep (`Tier 3`: `2,128` fns):**
+3. **Phase 3 — Remaining Short / Indirect Literal Sweep (`Tier 3`: `1,726` fns):**
    Resolve short/generic literal references once owning classes and struct fields are typed.
 4. **Phase 4 — Remaining Audio DSP, On2 VP6, gSOAP & MSVC 8.0 CRT/STL:**
-   Apply Ghidra FunctionID / exact upstream matching to the remaining `862` Audio DSP/SND functions and `1,922` CRT/STL/High-Library functions (`gSOAP`, `DirtySDK`, `SpeedTreeRT`, MSVC 8.0 STL).
-5. **Phase 5 — Iterative Caller- & `.obj`-Cluster Frontier Propagation (`Tiers 4 & 5`: `13,646` fns):**
-   With **`46.63%`** of `s3al` named, `4,215` exclusive callees and `9,431` 1-hop neighbors sit directly adjacent to the named frontier.
-6. **Phase 6 — `.CRT$XCU` Static Initializers & Micro-Accessors (`Tiers 6 & 7a`: `2,387` fns):**
+   Apply Ghidra FunctionID / exact upstream matching to the remaining `787` Audio DSP/SND functions and `1,912` CRT/STL/High-Library functions (`gSOAP`, `DirtySDK`, `SpeedTreeRT`, MSVC 8.0 STL).
+5. **Phase 5 — Iterative Caller- & `.obj`-Cluster Frontier Propagation (`Tiers 4 & 5`: `12,972` fns):**
+   With **`50.63%`** of `s3al` named, `4,444` exclusive callees and `8,528` 1-hop neighbors sit directly adjacent to the named frontier.
+6. **Phase 6 — `.CRT$XCU` Static Initializers & Micro-Accessors (`Tiers 6 & 7a`: `2,248` fns):**
    Pair remaining `.CRT$XCU` initializers with `atexit` destructors and classify micro-leaf getters/setters (`<= 32` bytes).
-7. **Phase 7 — Deep Internal Gameplay Subsystems (`Tier 7b`: `5,401` fns):**
+7. **Phase 7 — Deep Internal Gameplay Subsystems (`Tier 7b`: `4,761` fns):**
    Cluster the remaining 2+-hop internal functions (down from `11,906` at `rev=30`!) by address locality and call-graph community.
 
 ## Extending Coverage to EA App `1.69` & Origin `1.69`
