@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 11u;
+inline constexpr uint32_t kDatabaseRevision = 12u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -15983,6 +15983,11 @@ inline constexpr uint32_t NativeUtf16String_Clear = 3473u;
 // RVAs: retail_167=0x0000A4B0, steam_167=0x0000A580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptCommand_SetParser = 3474u;
 
+// [function] ArgScript_Namespace_VSlot3 | void ArgScript_Namespace_VSlot3(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[3] (VSlot3) for Services/ArgScript/Namespace
+// RVAs: retail_167=0x0000A480, steam_167=0x0000A5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Namespace_VSlot3 = 3475u;
+
 // [function] ArgScriptFunction_DeletingDtor | void * __thiscall ArgScriptFunction_DeletingDtor(void *this, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0000A4E0, steam_167=0x0000A5E0, ea_169=unmapped, origin_169=unmapped
@@ -16103,6 +16108,11 @@ inline constexpr uint32_t ArgScriptCmd_Setv4_GetDescription = 3511u;
 // RVAs: retail_167=0x0000B0F0, steam_167=0x0000B1F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptCmd_Namespace_ParseLine = 3512u;
 
+// [function] ArgScript_Namespace_VSlot6 | void ArgScript_Namespace_VSlot6(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[6] (VSlot6) for Services/ArgScript/Namespace
+// RVAs: retail_167=0x0000B130, steam_167=0x0000B230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Namespace_VSlot6 = 3513u;
+
 // [function] ArgScriptCmd_Namespace_GetDescription | const char * __thiscall ArgScriptCmd_Namespace_GetDescription(void *this, int mode)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'namespace' help description
 // RVAs: retail_167=0x0000B140, steam_167=0x0000B240, ea_169=unmapped, origin_169=unmapped
@@ -16163,6 +16173,11 @@ inline constexpr uint32_t ArgScriptCmd_Trace_ParseLine = 3525u;
 // RVAs: retail_167=0x0000B3D0, steam_167=0x0000B4D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptCmd_Trace_GetDescription = 3526u;
 
+// [function] ArgScript_SetE_DeletingDtor | void ArgScript_SetE_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/SetE
+// RVAs: retail_167=0x0000B3E0, steam_167=0x0000B4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_SetE_DeletingDtor = 3527u;
+
 // [function] ArgScriptCmd_List_ParseLine | void __thiscall ArgScriptCmd_List_ParseLine(void *this, void *line)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'list' command handler
 // RVAs: retail_167=0x0000B630, steam_167=0x0000B880, ea_169=unmapped, origin_169=unmapped
@@ -16207,6 +16222,11 @@ inline constexpr uint32_t ArgScriptCmd_Define_ParseLine = 3570u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers all built-in ArgScript commands and expression functions
 // RVAs: retail_167=0x0000D730, steam_167=0x0000D810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptParser_InitBuiltins = 3571u;
+
+// [function] ArgScript_Define_DeletingDtor | void ArgScript_Define_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/Define
+// RVAs: retail_167=0x0000DEA0, steam_167=0x0000DF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Define_DeletingDtor = 3572u;
 
 // [function] ArgScriptCmd_Create_ParseLine | void __thiscall ArgScriptCmd_Create_ParseLine(void *this, void *line)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'create' command handler
@@ -27328,25 +27348,1045 @@ inline constexpr uint32_t AudioInstrumentBankFactory_VSlot9 = 23967u;
 // RVAs: retail_167=0x004BCE90, steam_167=0x004BE390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioFactories_Register = 24017u;
 
+// [function] ArgScript_GroupBeams_ParseLine | void ArgScript_GroupBeams_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupBeams
+// RVAs: retail_167=0x004C10A0, steam_167=0x004C2560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupBeams_ParseLine = 24077u;
+
+// [function] ArgScript_BeamSize_ParseLine | void ArgScript_BeamSize_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamSize
+// RVAs: retail_167=0x004C1760, steam_167=0x004C2C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamSize_ParseLine = 24085u;
+
+// [function] ArgScript_BeamSegments_ParseLine | void ArgScript_BeamSegments_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamSegments
+// RVAs: retail_167=0x004C17D0, steam_167=0x004C2C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamSegments_ParseLine = 24086u;
+
+// [function] ArgScript_BeamSlope_ParseLine | void ArgScript_BeamSlope_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamSlope
+// RVAs: retail_167=0x004C1810, steam_167=0x004C2CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamSlope_ParseLine = 24087u;
+
+// [function] ArgScript_BeamRotate_ParseLine | void ArgScript_BeamRotate_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamRotate
+// RVAs: retail_167=0x004C18E0, steam_167=0x004C2DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamRotate_ParseLine = 24088u;
+
+// [function] ArgScript_BeamOffset_ParseLine | void ArgScript_BeamOffset_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamOffset
+// RVAs: retail_167=0x004C1A40, steam_167=0x004C2F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamOffset_ParseLine = 24089u;
+
+// [function] ArgScript_BeamEndPoints_ParseLine | void ArgScript_BeamEndPoints_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamEndPoints
+// RVAs: retail_167=0x004C1AC0, steam_167=0x004C2F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamEndPoints_ParseLine = 24090u;
+
+// [function] ArgScript_BeamFade_ParseLine | void ArgScript_BeamFade_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamFade
+// RVAs: retail_167=0x004C1B40, steam_167=0x004C3000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamFade_ParseLine = 24091u;
+
+// [function] ArgScript_BeamMaterial_ParseLine | void ArgScript_BeamMaterial_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamMaterial
+// RVAs: retail_167=0x004C1C00, steam_167=0x004C30C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamMaterial_ParseLine = 24092u;
+
+// [function] ArgScript_BeamTexture_ParseLine | void ArgScript_BeamTexture_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamTexture
+// RVAs: retail_167=0x004C1C70, steam_167=0x004C3130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamTexture_ParseLine = 24093u;
+
+// [function] Swarm_RegisterBeamCommands | void Swarm_RegisterBeamCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004C1D70, steam_167=0x004C3230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterBeamCommands = 24094u;
+
+// [function] Swarm_RegisterBeamEffect | void Swarm_RegisterBeamEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004C25F0, steam_167=0x004C3A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterBeamEffect = 24099u;
+
+// [function] ArgScript_BeamEffect_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/BeamEffect
+// RVAs: retail_167=0x004C2690, steam_167=0x004C3B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamEffect_DeletingDtor = 24100u;
+
+// [function] ArgScript_BeamEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/BeamEffect
+// RVAs: retail_167=0x004C26B0, steam_167=0x004C3B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_BeamEffect_ParseLine = 24101u;
+
+// [function] ArgScript_GroupCamera_ParseLine | void ArgScript_GroupCamera_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupCamera
+// RVAs: retail_167=0x004C58A0, steam_167=0x004C6D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupCamera_ParseLine = 24139u;
+
+// [function] ArgScript_CameraControl_ParseLine | void ArgScript_CameraControl_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraControl
+// RVAs: retail_167=0x004C5A40, steam_167=0x004C6EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraControl_ParseLine = 24142u;
+
+// [function] ArgScript_CameraSnapshot_ParseLine | void ArgScript_CameraSnapshot_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraSnapshot
+// RVAs: retail_167=0x004C5AE0, steam_167=0x004C6F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraSnapshot_ParseLine = 24143u;
+
+// [function] ArgScript_CameraSelect_ParseLine | void ArgScript_CameraSelect_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraSelect
+// RVAs: retail_167=0x004C5B30, steam_167=0x004C6FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraSelect_ParseLine = 24144u;
+
+// [function] ArgScript_CameraSwitch_ParseLine | int ArgScript_CameraSwitch_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraSwitch
+// RVAs: retail_167=0x004C5B80, steam_167=0x004C7030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraSwitch_ParseLine = 24145u;
+
+// [function] ArgScript_CameraLife_ParseLine | void ArgScript_CameraLife_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraLife
+// RVAs: retail_167=0x004C5BC0, steam_167=0x004C7070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraLife_ParseLine = 24146u;
+
+// [function] ArgScript_CameraHeading_ParseLine | int ArgScript_CameraHeading_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraHeading
+// RVAs: retail_167=0x004C5C40, steam_167=0x004C70F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraHeading_ParseLine = 24147u;
+
+// [function] ArgScript_CameraPitch_ParseLine | int ArgScript_CameraPitch_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraPitch
+// RVAs: retail_167=0x004C5CC0, steam_167=0x004C7170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraPitch_ParseLine = 24148u;
+
+// [function] ArgScript_CameraRoll_ParseLine | int ArgScript_CameraRoll_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraRoll
+// RVAs: retail_167=0x004C5D40, steam_167=0x004C71F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraRoll_ParseLine = 24149u;
+
+// [function] ArgScript_CameraDistance_ParseLine | int ArgScript_CameraDistance_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraDistance
+// RVAs: retail_167=0x004C5DC0, steam_167=0x004C7270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraDistance_ParseLine = 24150u;
+
+// [function] ArgScript_CameraFOV_ParseLine | void ArgScript_CameraFOV_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraFOV
+// RVAs: retail_167=0x004C5E40, steam_167=0x004C72F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraFOV_ParseLine = 24151u;
+
+// [function] ArgScript_CameraNearClip_ParseLine | void ArgScript_CameraNearClip_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraNearClip
+// RVAs: retail_167=0x004C5EC0, steam_167=0x004C7370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraNearClip_ParseLine = 24152u;
+
+// [function] ArgScript_CameraFarClip_ParseLine | void ArgScript_CameraFarClip_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraFarClip
+// RVAs: retail_167=0x004C5F40, steam_167=0x004C73F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraFarClip_ParseLine = 24153u;
+
+// [function] Swarm_RegisterCameraCommands | void Swarm_RegisterCameraCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004C6190, steam_167=0x004C7640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterCameraCommands = 24156u;
+
+// [function] Swarm_RegisterCameraEffect | void Swarm_RegisterCameraEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004C6700, steam_167=0x004C7BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterCameraEffect = 24159u;
+
+// [function] ArgScript_CameraEffect_DeletingDtor | void ArgScript_CameraEffect_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/CameraEffect
+// RVAs: retail_167=0x004C68A0, steam_167=0x004C7D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraEffect_DeletingDtor = 24162u;
+
+// [function] ArgScript_CameraEffect_ParseLine | void ArgScript_CameraEffect_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraEffect
+// RVAs: retail_167=0x004C68F0, steam_167=0x004C7DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_CameraEffect_ParseLine = 24163u;
+
+// [function] ArgScript_GroupDecal_ParseLine | void ArgScript_GroupDecal_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupDecal
+// RVAs: retail_167=0x004C77B0, steam_167=0x004C8C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupDecal_ParseLine = 24180u;
+
+// [function] ArgScript_DecalSize_ParseLine | void ArgScript_DecalSize_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DecalSize
+// RVAs: retail_167=0x004C7AB0, steam_167=0x004C8F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalSize_ParseLine = 24186u;
+
+// [function] ArgScript_DecalAspect_ParseLine | void ArgScript_DecalAspect_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DecalAspect
+// RVAs: retail_167=0x004C7B80, steam_167=0x004C8FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalAspect_ParseLine = 24187u;
+
+// [function] ArgScript_DecalRotate_ParseLine | void ArgScript_DecalRotate_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DecalRotate
+// RVAs: retail_167=0x004C7BF0, steam_167=0x004C9050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalRotate_ParseLine = 24188u;
+
+// [function] ArgScript_DecalLife_ParseLine | void ArgScript_DecalLife_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DecalLife
+// RVAs: retail_167=0x004C7C90, steam_167=0x004C90F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalLife_ParseLine = 24189u;
+
+// [function] ArgScript_DecalTexture_ParseLine | void ArgScript_DecalTexture_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DecalTexture
+// RVAs: retail_167=0x004C7D50, steam_167=0x004C91B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalTexture_ParseLine = 24190u;
+
+// [function] Swarm_RegisterDecalCommands | void Swarm_RegisterDecalCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004C7EF0, steam_167=0x004C9350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterDecalCommands = 24192u;
+
+// [function] Swarm_RegisterDecalEffect | void Swarm_RegisterDecalEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004C84F0, steam_167=0x004C9950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterDecalEffect = 24195u;
+
+// [function] ArgScript_DecalEffect_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/DecalEffect
+// RVAs: retail_167=0x004C8710, steam_167=0x004C9B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalEffect_DeletingDtor = 24199u;
+
+// [function] ArgScript_DecalEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DecalEffect
+// RVAs: retail_167=0x004C8BC0, steam_167=0x004CA020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DecalEffect_ParseLine = 24202u;
+
+// [function] ArgScript_GroupDistribute_ParseLine | void ArgScript_GroupDistribute_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupDistribute
+// RVAs: retail_167=0x004C9E90, steam_167=0x004CB2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupDistribute_ParseLine = 24222u;
+
 // [function] Stream_ReadZeroTerminatedByteString | void * Stream_ReadZeroTerminatedByteString(void * stream, void * stringBuffer)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x004CA2E0, steam_167=0x004CB700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_ReadZeroTerminatedByteString = 24228u;
+
+// [function] ArgScript_DistributeDensity_ParseLine | void ArgScript_DistributeDensity_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeDensity
+// RVAs: retail_167=0x004CA930, steam_167=0x004CBD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeDensity_ParseLine = 24239u;
+
+// [function] ArgScript_DistributeSource_ParseLine | void ArgScript_DistributeSource_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeSource
+// RVAs: retail_167=0x004CA9C0, steam_167=0x004CBDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeSource_ParseLine = 24240u;
+
+// [function] ArgScript_DistributeSubdivide_ParseLine | void ArgScript_DistributeSubdivide_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeSubdivide
+// RVAs: retail_167=0x004CAA40, steam_167=0x004CBE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeSubdivide_ParseLine = 24241u;
+
+// [function] ArgScript_DistributeMapEmit_ParseLine | void ArgScript_DistributeMapEmit_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeMapEmit
+// RVAs: retail_167=0x004CAAB0, steam_167=0x004CBEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeMapEmit_ParseLine = 24242u;
+
+// [function] ArgScript_DistributeMapPin_ParseLine | void ArgScript_DistributeMapPin_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeMapPin
+// RVAs: retail_167=0x004CAC60, steam_167=0x004CC070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeMapPin_ParseLine = 24244u;
+
+// [function] ArgScript_DistributeModel_ParseLine | void ArgScript_DistributeModel_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeModel
+// RVAs: retail_167=0x004CACA0, steam_167=0x004CC0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeModel_ParseLine = 24245u;
+
+// [function] ArgScript_DistributeTexture_ParseLine | void ArgScript_DistributeTexture_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeTexture
+// RVAs: retail_167=0x004CAD90, steam_167=0x004CC1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeTexture_ParseLine = 24246u;
+
+// [function] ArgScript_DistributeMaterial_ParseLine | void ArgScript_DistributeMaterial_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeMaterial
+// RVAs: retail_167=0x004CAE80, steam_167=0x004CC290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeMaterial_ParseLine = 24247u;
+
+// [function] ArgScript_DistributeMessage_ParseLine | void ArgScript_DistributeMessage_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeMessage
+// RVAs: retail_167=0x004CAF40, steam_167=0x004CC350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeMessage_ParseLine = 24248u;
+
+// [function] ArgScript_DistributeSize_ParseLine | void ArgScript_DistributeSize_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeSize
+// RVAs: retail_167=0x004CB220, steam_167=0x004CC630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeSize_ParseLine = 24251u;
+
+// [function] ArgScript_DistributePitch_ParseLine | void ArgScript_DistributePitch_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributePitch
+// RVAs: retail_167=0x004CB2D0, steam_167=0x004CC7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributePitch_ParseLine = 24253u;
+
+// [function] ArgScript_DistributeRoll_ParseLine | void ArgScript_DistributeRoll_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeRoll
+// RVAs: retail_167=0x004CB3B0, steam_167=0x004CC8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeRoll_ParseLine = 24254u;
+
+// [function] ArgScript_DistributeClusters_ParseLine | void ArgScript_DistributeClusters_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeClusters
+// RVAs: retail_167=0x004CB590, steam_167=0x004CC9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeClusters_ParseLine = 24255u;
+
+// [function] Swarm_RegisterDistributeCommands | void Swarm_RegisterDistributeCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004CB810, steam_167=0x004CCC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterDistributeCommands = 24256u;
+
+// [function] ArgScript_DistributeEffectBase_ParseLine | void ArgScript_DistributeEffectBase_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeEffectBase
+// RVAs: retail_167=0x004CBEE0, steam_167=0x004CD2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeEffectBase_ParseLine = 24258u;
+
+// [function] ArgScript_DistributeEffect_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/DistributeEffect
+// RVAs: retail_167=0x004CC370, steam_167=0x004CD780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeEffect_DeletingDtor = 24262u;
+
+// [function] Swarm_RegisterDistributeEffect | void Swarm_RegisterDistributeEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004CC3C0, steam_167=0x004CD7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterDistributeEffect = 24263u;
+
+// [function] ArgScript_DistributeSurface_ParseLine | void ArgScript_DistributeSurface_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeSurface
+// RVAs: retail_167=0x004CCC70, steam_167=0x004CE080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeSurface_ParseLine = 24270u;
+
+// [function] ArgScript_DistributeEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/DistributeEffect
+// RVAs: retail_167=0x004CCD70, steam_167=0x004CE180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_DistributeEffect_ParseLine = 24271u;
+
+// [function] ArgScript_FastParticle_ParticleSize_ParseLine | void ArgScript_FastParticle_ParticleSize_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleSize
+// RVAs: retail_167=0x004D6970, steam_167=0x004D7D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleSize_ParseLine = 24343u;
+
+// [function] ArgScript_FastParticle_ParticleSource_ParseLine | void ArgScript_FastParticle_ParticleSource_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleSource
+// RVAs: retail_167=0x004D69E0, steam_167=0x004D7DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleSource_ParseLine = 24344u;
+
+// [function] ArgScript_FastParticle_ParticleEmit_ParseLine | void ArgScript_FastParticle_ParticleEmit_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleEmit
+// RVAs: retail_167=0x004D6CF0, steam_167=0x004D80F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleEmit_ParseLine = 24345u;
+
+// [function] ArgScript_FastParticle_ParticleForce_ParseLine | void ArgScript_FastParticle_ParticleForce_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleForce
+// RVAs: retail_167=0x004D6EE0, steam_167=0x004D82E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleForce_ParseLine = 24346u;
+
+// [function] ArgScript_FastParticle_ParticleRate_ParseLine | void ArgScript_FastParticle_ParticleRate_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleRate
+// RVAs: retail_167=0x004D7220, steam_167=0x004D8550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleRate_ParseLine = 24347u;
+
+// [function] ArgScript_FastParticle_ParticleInject_ParseLine | void ArgScript_FastParticle_ParticleInject_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleInject
+// RVAs: retail_167=0x004D72B0, steam_167=0x004D85E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleInject_ParseLine = 24348u;
+
+// [function] ArgScript_FastParticle_ParticleMaintain_ParseLine | void ArgScript_FastParticle_ParticleMaintain_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMaintain
+// RVAs: retail_167=0x004D7370, steam_167=0x004D86A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleMaintain_ParseLine = 24349u;
+
+// [function] ArgScript_FastParticle_ParticleMaterial_ParseLine | void ArgScript_FastParticle_ParticleMaterial_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMaterial
+// RVAs: retail_167=0x004D74C0, steam_167=0x004D87F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleMaterial_ParseLine = 24350u;
+
+// [function] ArgScript_FastParticle_ParticleTexture_ParseLine | void ArgScript_FastParticle_ParticleTexture_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleTexture
+// RVAs: retail_167=0x004D7530, steam_167=0x004D8860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticle_ParticleTexture_ParseLine = 24351u;
+
+// [function] Swarm_RegisterFastParticleCommands | void Swarm_RegisterFastParticleCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004D75F0, steam_167=0x004D8920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterFastParticleCommands = 24352u;
 
 // [function] ServicesFastParticleEffect_Create | void ServicesFastParticleEffect_Create(uint32_t param_1,int *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Services/ArgScript/FastParticleEffect (vt_ServicesFastParticleEffect)
 // RVAs: retail_167=0x004D7E20, steam_167=0x004D9150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesFastParticleEffect_Create = 24355u;
 
+// [function] ArgScript_FastParticleEffect_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/FastParticleEffect
+// RVAs: retail_167=0x004D80F0, steam_167=0x004D9420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticleEffect_DeletingDtor = 24359u;
+
+// [function] ArgScript_FastParticleEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/FastParticleEffect
+// RVAs: retail_167=0x004D8140, steam_167=0x004D9470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastParticleEffect_ParseLine = 24360u;
+
 // [function] ServicesGroupGame_Create | void ServicesGroupGame_Create(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Services/ArgScript/GroupGame (vt_ServicesGroupGame)
 // RVAs: retail_167=0x004DBA30, steam_167=0x004DCD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesGroupGame_Create = 24393u;
 
+// [function] ArgScript_GroupMetaParticles_ParseLine | void ArgScript_GroupMetaParticles_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupMetaParticles
+// RVAs: retail_167=0x004DCA00, steam_167=0x004DDDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupMetaParticles_ParseLine = 24421u;
+
+// [function] ArgScript_MetaParticlePitch_ParseLine | void ArgScript_MetaParticlePitch_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticlePitch
+// RVAs: retail_167=0x004DE160, steam_167=0x004DF530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticlePitch_ParseLine = 24440u;
+
+// [function] ArgScript_MetaParticleRoll_ParseLine | void ArgScript_MetaParticleRoll_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleRoll
+// RVAs: retail_167=0x004DE240, steam_167=0x004DF610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleRoll_ParseLine = 24441u;
+
+// [function] ArgScript_MetaParticleSource_ParseLine | void ArgScript_MetaParticleSource_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleSource
+// RVAs: retail_167=0x004DE320, steam_167=0x004DF6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleSource_ParseLine = 24442u;
+
+// [function] ArgScript_MetaParticleEmit_ParseLine | void ArgScript_MetaParticleEmit_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleEmit
+// RVAs: retail_167=0x004DE7E0, steam_167=0x004DFBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleEmit_ParseLine = 24443u;
+
+// [function] ArgScript_MetaParticleDirectedWalk_ParseLine | void ArgScript_MetaParticleDirectedWalk_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleDirectedWalk
+// RVAs: retail_167=0x004DE9D0, steam_167=0x004DFDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleDirectedWalk_ParseLine = 24444u;
+
+// [function] ArgScript_MetaParticleRandomWalk_ParseLine | void ArgScript_MetaParticleRandomWalk_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleRandomWalk
+// RVAs: retail_167=0x004DED10, steam_167=0x004E00E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleRandomWalk_ParseLine = 24445u;
+
+// [function] ArgScript_MetaParticleLife_ParseLine | void ArgScript_MetaParticleLife_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleLife
+// RVAs: retail_167=0x004DEF80, steam_167=0x004E0350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleLife_ParseLine = 24446u;
+
+// [function] ArgScript_MetaParticleRate_ParseLine | void ArgScript_MetaParticleRate_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleRate
+// RVAs: retail_167=0x004DF040, steam_167=0x004E0410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleRate_ParseLine = 24447u;
+
+// [function] ArgScript_MetaParticleInject_ParseLine | void ArgScript_MetaParticleInject_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleInject
+// RVAs: retail_167=0x004DF0D0, steam_167=0x004E04A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleInject_ParseLine = 24448u;
+
+// [function] ArgScript_MetaParticleMaintain_ParseLine | void ArgScript_MetaParticleMaintain_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleMaintain
+// RVAs: retail_167=0x004DF190, steam_167=0x004E0560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleMaintain_ParseLine = 24449u;
+
+// [function] ArgScript_MetaParticleAlignment_ParseLine | void ArgScript_MetaParticleAlignment_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleAlignment
+// RVAs: retail_167=0x004DF2E0, steam_167=0x004E06B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleAlignment_ParseLine = 24450u;
+
+// [function] ArgScript_MetaParticleMapEmit_ParseLine | void ArgScript_MetaParticleMapEmit_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleMapEmit
+// RVAs: retail_167=0x004DF5F0, steam_167=0x004E09C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleMapEmit_ParseLine = 24453u;
+
+// [function] ArgScript_MetaParticleMapCollide_ParseLine | void ArgScript_MetaParticleMapCollide_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleMapCollide
+// RVAs: retail_167=0x004DF770, steam_167=0x004E0B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleMapCollide_ParseLine = 24455u;
+
+// [function] ArgScript_MetaParticleMapRepel_ParseLine | void ArgScript_MetaParticleMapRepel_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleMapRepel
+// RVAs: retail_167=0x004DF890, steam_167=0x004E0C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleMapRepel_ParseLine = 24456u;
+
+// [function] ArgScript_MetaParticleMapAdvect_ParseLine | void ArgScript_MetaParticleMapAdvect_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleMapAdvect
+// RVAs: retail_167=0x004DFA00, steam_167=0x004E0DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleMapAdvect_ParseLine = 24457u;
+
+// [function] ArgScript_MetaParticleMapForce_ParseLine | void ArgScript_MetaParticleMapForce_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleMapForce
+// RVAs: retail_167=0x004DFAC0, steam_167=0x004E0E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleMapForce_ParseLine = 24458u;
+
+// [function] Swarm_RegisterMetaParticleCommands | void Swarm_RegisterMetaParticleCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004DFBF0, steam_167=0x004E0FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterMetaParticleCommands = 24461u;
+
+// [function] ArgScript_MetaParticleEffectBase_ParseLine | void ArgScript_MetaParticleEffectBase_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleEffectBase
+// RVAs: retail_167=0x004E0C70, steam_167=0x004E2060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleEffectBase_ParseLine = 24471u;
+
+// [function] ArgScript_MetaParticleForce_ParseLine | void ArgScript_MetaParticleForce_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleForce
+// RVAs: retail_167=0x004E0DE0, steam_167=0x004E21D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleForce_ParseLine = 24473u;
+
+// [function] ArgScript_MetaParticleWarp_ParseLine | void ArgScript_MetaParticleWarp_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleWarp
+// RVAs: retail_167=0x004E16E0, steam_167=0x004E2AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleWarp_ParseLine = 24474u;
+
+// [function] ArgScript_MetaParticleEffect_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/MetaParticleEffect
+// RVAs: retail_167=0x004E2150, steam_167=0x004E3540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleEffect_DeletingDtor = 24477u;
+
+// [function] Swarm_RegisterMetaParticleEffect | void Swarm_RegisterMetaParticleEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004E21A0, steam_167=0x004E3590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterMetaParticleEffect = 24478u;
+
+// [function] ArgScript_MetaParticleSurface_ParseLine | void ArgScript_MetaParticleSurface_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleSurface
+// RVAs: retail_167=0x004E2910, steam_167=0x004E3D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleSurface_ParseLine = 24480u;
+
+// [function] ArgScript_MetaParticleEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MetaParticleEffect
+// RVAs: retail_167=0x004E2A20, steam_167=0x004E3E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MetaParticleEffect_ParseLine = 24481u;
+
+// [function] ArgScript_GroupModel_ParseLine | void ArgScript_GroupModel_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupModel
+// RVAs: retail_167=0x004EABA0, steam_167=0x004EBF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupModel_ParseLine = 24541u;
+
+// [function] ArgScript_ModelName_ParseLine | void ArgScript_ModelName_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelName
+// RVAs: retail_167=0x004EB190, steam_167=0x004EC580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ModelName_ParseLine = 24548u;
+
+// [function] ArgScript_ModelSize_ParseLine | void ArgScript_ModelSize_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelSize
+// RVAs: retail_167=0x004EB200, steam_167=0x004EC5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ModelSize_ParseLine = 24549u;
+
+// [function] ArgScript_ModelColor_ParseLine | void ArgScript_ModelColor_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelColor
+// RVAs: retail_167=0x004EB230, steam_167=0x004EC620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ModelColor_ParseLine = 24550u;
+
+// [function] ArgScript_ModelAlpha_ParseLine | void ArgScript_ModelAlpha_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelAlpha
+// RVAs: retail_167=0x004EB280, steam_167=0x004EC670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ModelAlpha_ParseLine = 24551u;
+
+// [function] ArgScript_ModelMaterial_ParseLine | void ArgScript_ModelMaterial_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelMaterial
+// RVAs: retail_167=0x004EB2B0, steam_167=0x004EC6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ModelMaterial_ParseLine = 24552u;
+
+// [function] Swarm_RegisterModelCommands | void Swarm_RegisterModelCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004EB300, steam_167=0x004EC6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterModelCommands = 24553u;
+
+// [function] Swarm_RegisterModelEffect | void Swarm_RegisterModelEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004EB640, steam_167=0x004ECA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterModelEffect = 24558u;
+
+// [function] ArgScript_ModelAnimate_ParseLine | void ArgScript_ModelAnimate_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelAnimate
+// RVAs: retail_167=0x004EBB00, steam_167=0x004ECED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ModelAnimate_ParseLine = 24564u;
+
+// [function] ArgScript_ParticleAspect_ParseLine | void ArgScript_ParticleAspect_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleAspect
+// RVAs: retail_167=0x004EDD40, steam_167=0x004EF020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleAspect_ParseLine = 24592u;
+
+// [function] ArgScript_ParticleRotate_ParseLine | void ArgScript_ParticleRotate_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleRotate
+// RVAs: retail_167=0x004EDDF0, steam_167=0x004EF0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleRotate_ParseLine = 24593u;
+
+// [function] ArgScript_ParticleAxis_ParseLine | void ArgScript_ParticleAxis_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleAxis
+// RVAs: retail_167=0x004EDED0, steam_167=0x004EF1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleAxis_ParseLine = 24594u;
+
+// [function] ArgScript_ParticleEnvironmentHide_ParseLine | void ArgScript_ParticleEnvironmentHide_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleEnvironmentHide
+// RVAs: retail_167=0x004EDFB0, steam_167=0x004EF290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleEnvironmentHide_ParseLine = 24595u;
+
+// [function] ArgScript_Particle_ParticleSource_ParseLine | void ArgScript_Particle_ParticleSource_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleSource
+// RVAs: retail_167=0x004EE030, steam_167=0x004EF310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleSource_ParseLine = 24596u;
+
+// [function] ArgScript_Particle_ParticleEmit_ParseLine | void ArgScript_Particle_ParticleEmit_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleEmit
+// RVAs: retail_167=0x004EE4F0, steam_167=0x004EF7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleEmit_ParseLine = 24597u;
+
+// [function] ArgScript_Particle_ParticleForce_ParseLine | void ArgScript_Particle_ParticleForce_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleForce
+// RVAs: retail_167=0x004EE700, steam_167=0x004EF9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleForce_ParseLine = 24598u;
+
+// [function] ArgScript_ParticleDirectedWalk_ParseLine | void ArgScript_ParticleDirectedWalk_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleDirectedWalk
+// RVAs: retail_167=0x004EEAB0, steam_167=0x004EFD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleDirectedWalk_ParseLine = 24599u;
+
+// [function] ArgScript_ParticleRandomWalk_ParseLine | void ArgScript_ParticleRandomWalk_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleRandomWalk
+// RVAs: retail_167=0x004EED70, steam_167=0x004F0050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleRandomWalk_ParseLine = 24600u;
+
+// [function] ArgScript_ParticleStretch_ParseLine | void ArgScript_ParticleStretch_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleStretch
+// RVAs: retail_167=0x004EEF60, steam_167=0x004F0240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleStretch_ParseLine = 24601u;
+
+// [function] ArgScript_ParticleLife_ParseLine | void ArgScript_ParticleLife_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleLife
+// RVAs: retail_167=0x004D7150, steam_167=0x004F0270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleLife_ParseLine = 24602u;
+
+// [function] ArgScript_Particle_ParticleRate_ParseLine | void ArgScript_Particle_ParticleRate_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleRate
+// RVAs: retail_167=0x004EEF90, steam_167=0x004F0340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleRate_ParseLine = 24603u;
+
+// [function] ArgScript_Particle_ParticleInject_ParseLine | void ArgScript_Particle_ParticleInject_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleInject
+// RVAs: retail_167=0x004EF020, steam_167=0x004F03D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleInject_ParseLine = 24604u;
+
+// [function] ArgScript_Particle_ParticleMaintain_ParseLine | void ArgScript_Particle_ParticleMaintain_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMaintain
+// RVAs: retail_167=0x004EF0E0, steam_167=0x004F0490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleMaintain_ParseLine = 24605u;
+
+// [function] ArgScript_Particle_ParticleMaterial_ParseLine | void ArgScript_Particle_ParticleMaterial_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMaterial
+// RVAs: retail_167=0x004EF230, steam_167=0x004F05E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleMaterial_ParseLine = 24606u;
+
+// [function] ArgScript_Particle_ParticleTexture_ParseLine | void ArgScript_Particle_ParticleTexture_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleTexture
+// RVAs: retail_167=0x004EF310, steam_167=0x004F06C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Particle_ParticleTexture_ParseLine = 24607u;
+
+// [function] ArgScript_ParticleModel_ParseLine | void ArgScript_ParticleModel_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleModel
+// RVAs: retail_167=0x004EF440, steam_167=0x004F07F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleModel_ParseLine = 24608u;
+
+// [function] ArgScript_ParticleFrames_ParseLine | void ArgScript_ParticleFrames_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleFrames
+// RVAs: retail_167=0x004EF530, steam_167=0x004F08E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleFrames_ParseLine = 24609u;
+
+// [function] ArgScript_ParticleAlignment_ParseLine | void ArgScript_ParticleAlignment_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleAlignment
+// RVAs: retail_167=0x004EF600, steam_167=0x004F09B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleAlignment_ParseLine = 24610u;
+
+// [function] ArgScript_ParticleMapEmit_ParseLine | void ArgScript_ParticleMapEmit_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMapEmit
+// RVAs: retail_167=0x004EF860, steam_167=0x004F0C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleMapEmit_ParseLine = 24613u;
+
+// [function] ArgScript_ParticleMapCollide_ParseLine | void ArgScript_ParticleMapCollide_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMapCollide
+// RVAs: retail_167=0x004EF9E0, steam_167=0x004F0D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleMapCollide_ParseLine = 24615u;
+
+// [function] ArgScript_ParticleMapRepel_ParseLine | void ArgScript_ParticleMapRepel_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMapRepel
+// RVAs: retail_167=0x004EFB00, steam_167=0x004F0EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleMapRepel_ParseLine = 24616u;
+
+// [function] ArgScript_ParticleMapAdvect_ParseLine | void ArgScript_ParticleMapAdvect_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMapAdvect
+// RVAs: retail_167=0x004EFC70, steam_167=0x004F1020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleMapAdvect_ParseLine = 24617u;
+
+// [function] ArgScript_ParticleMapForce_ParseLine | void ArgScript_ParticleMapForce_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleMapForce
+// RVAs: retail_167=0x004EFD30, steam_167=0x004F10E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleMapForce_ParseLine = 24618u;
+
+// [function] ArgScript_ParticlePhysics_ParseLine | void ArgScript_ParticlePhysics_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticlePhysics
+// RVAs: retail_167=0x004EFDF0, steam_167=0x004F11A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticlePhysics_ParseLine = 24619u;
+
+// [function] Swarm_RegisterParticleCommands | void Swarm_RegisterParticleCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x004EFE20, steam_167=0x004F11D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterParticleCommands = 24620u;
+
+// [function] ArgScript_ParticleWarp_ParseLine | void ArgScript_ParticleWarp_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleWarp
+// RVAs: retail_167=0x004F0860, steam_167=0x004F1C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleWarp_ParseLine = 24621u;
+
+// [function] ArgScript_ParticleEffect_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/ParticleEffect
+// RVAs: retail_167=0x004F0C80, steam_167=0x004F2030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleEffect_DeletingDtor = 24622u;
+
 // [function] ServicesParticleEffect_Create | void ServicesParticleEffect_Create(uint32_t param_1,int *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Services/ArgScript/ParticleEffect (vt_ServicesParticleEffect)
 // RVAs: retail_167=0x004F12B0, steam_167=0x004F2660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesParticleEffect_Create = 24624u;
+
+// [function] ArgScript_ParticleSurface_ParseLine | void ArgScript_ParticleSurface_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleSurface
+// RVAs: retail_167=0x004F19B0, steam_167=0x004F2D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleSurface_ParseLine = 24627u;
+
+// [function] ArgScript_ParticleEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ParticleEffect
+// RVAs: retail_167=0x004F1AC0, steam_167=0x004F2E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ParticleEffect_ParseLine = 24628u;
+
+// [function] ArgScript_GroupRibbons_ParseLine | void ArgScript_GroupRibbons_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupRibbons
+// RVAs: retail_167=0x004FF3E0, steam_167=0x00500790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupRibbons_ParseLine = 24682u;
+
+// [function] ArgScript_RibbonWidth_ParseLine | void ArgScript_RibbonWidth_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonWidth
+// RVAs: retail_167=0x004FFE90, steam_167=0x005012B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonWidth_ParseLine = 24697u;
+
+// [function] ArgScript_RibbonTaper_ParseLine | void ArgScript_RibbonTaper_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonTaper
+// RVAs: retail_167=0x004FFF00, steam_167=0x00501320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonTaper_ParseLine = 24698u;
+
+// [function] ArgScript_RibbonFade_ParseLine | void ArgScript_RibbonFade_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonFade
+// RVAs: retail_167=0x004FFF60, steam_167=0x00501380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonFade_ParseLine = 24699u;
+
+// [function] ArgScript_RibbonAlphaDecay_ParseLine | void ArgScript_RibbonAlphaDecay_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonAlphaDecay
+// RVAs: retail_167=0x004FFF90, steam_167=0x005013B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonAlphaDecay_ParseLine = 24700u;
+
+// [function] ArgScript_RibbonFace_ParseLine | void ArgScript_RibbonFace_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonFace
+// RVAs: retail_167=0x004FFFD0, steam_167=0x005013F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonFace_ParseLine = 24701u;
+
+// [function] ArgScript_RibbonSlipCurve_ParseLine | void ArgScript_RibbonSlipCurve_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonSlipCurve
+// RVAs: retail_167=0x00500060, steam_167=0x00501480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonSlipCurve_ParseLine = 24702u;
+
+// [function] ArgScript_RibbonAnimateUV_ParseLine | void ArgScript_RibbonAnimateUV_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonAnimateUV
+// RVAs: retail_167=0x005000D0, steam_167=0x005014F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonAnimateUV_ParseLine = 24703u;
+
+// [function] ArgScript_RibbonSlipUV_ParseLine | void ArgScript_RibbonSlipUV_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonSlipUV
+// RVAs: retail_167=0x00500100, steam_167=0x00501520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonSlipUV_ParseLine = 24704u;
+
+// [function] ArgScript_RibbonTileUV_ParseLine | void ArgScript_RibbonTileUV_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonTileUV
+// RVAs: retail_167=0x00500180, steam_167=0x005015A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonTileUV_ParseLine = 24705u;
+
+// [function] ArgScript_RibbonSegments_ParseLine | void ArgScript_RibbonSegments_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonSegments
+// RVAs: retail_167=0x005001B0, steam_167=0x005015D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonSegments_ParseLine = 24706u;
+
+// [function] ArgScript_RibbonSegmentLength_ParseLine | void ArgScript_RibbonSegmentLength_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonSegmentLength
+// RVAs: retail_167=0x005001E0, steam_167=0x00501600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonSegmentLength_ParseLine = 24707u;
+
+// [function] ArgScript_RibbonStatic_ParseLine | void ArgScript_RibbonStatic_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonStatic
+// RVAs: retail_167=0x00500210, steam_167=0x00501630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonStatic_ParseLine = 24708u;
+
+// [function] ArgScript_RibbonLife_ParseLine | void ArgScript_RibbonLife_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonLife
+// RVAs: retail_167=0x00500270, steam_167=0x00501690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonLife_ParseLine = 24709u;
+
+// [function] ArgScript_RibbonTexture_ParseLine | void ArgScript_RibbonTexture_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonTexture
+// RVAs: retail_167=0x00500320, steam_167=0x00501740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonTexture_ParseLine = 24710u;
+
+// [function] ArgScript_RibbonMaterial_ParseLine | void ArgScript_RibbonMaterial_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonMaterial
+// RVAs: retail_167=0x005003C0, steam_167=0x005017E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonMaterial_ParseLine = 24711u;
+
+// [function] ArgScript_RibbonForce_ParseLine | void ArgScript_RibbonForce_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonForce
+// RVAs: retail_167=0x00500430, steam_167=0x00501850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonForce_ParseLine = 24712u;
+
+// [function] ArgScript_RibbonMapAdvect_ParseLine | void ArgScript_RibbonMapAdvect_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonMapAdvect
+// RVAs: retail_167=0x00500650, steam_167=0x00501A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonMapAdvect_ParseLine = 24714u;
+
+// [function] ArgScript_RibbonRigid_ParseLine | void ArgScript_RibbonRigid_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonRigid
+// RVAs: retail_167=0x005006F0, steam_167=0x00501B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonRigid_ParseLine = 24715u;
+
+// [function] ArgScript_RibbonSustain_ParseLine | void ArgScript_RibbonSustain_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonSustain
+// RVAs: retail_167=0x00500730, steam_167=0x00501B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonSustain_ParseLine = 24716u;
+
+// [function] Swarm_RegisterRibbonCommands | void Swarm_RegisterRibbonCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x00500770, steam_167=0x00501B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterRibbonCommands = 24717u;
+
+// [function] Swarm_RegisterRibbonBlockCommands | void Swarm_RegisterRibbonBlockCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x00501810, steam_167=0x00502C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterRibbonBlockCommands = 24721u;
+
+// [function] Swarm_RegisterRibbonEffect | void Swarm_RegisterRibbonEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x00501C80, steam_167=0x005030A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterRibbonEffect = 24724u;
+
+// [function] ArgScript_RibbonEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/RibbonEffect
+// RVAs: retail_167=0x00501D90, steam_167=0x005031B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_RibbonEffect_ParseLine = 24725u;
+
+// [function] ArgScript_FastRibbonEffect_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/FastRibbonEffect
+// RVAs: retail_167=0x00501EA0, steam_167=0x005032C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_FastRibbonEffect_ParseLine = 24726u;
+
+// [function] ArgScript_GroupScreen_ParseLine | void ArgScript_GroupScreen_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupScreen
+// RVAs: retail_167=0x005086C0, steam_167=0x00509A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupScreen_ParseLine = 24762u;
+
+// [function] ArgScript_ScreenMode_ParseLine | void ArgScript_ScreenMode_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenMode
+// RVAs: retail_167=0x00509920, steam_167=0x0050ACD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenMode_ParseLine = 24798u;
+
+// [function] ArgScript_ScreenStrength_ParseLine | void ArgScript_ScreenStrength_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenStrength
+// RVAs: retail_167=0x00509950, steam_167=0x0050AD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenStrength_ParseLine = 24799u;
+
+// [function] ArgScript_ScreenLength_ParseLine | void ArgScript_ScreenLength_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenLength
+// RVAs: retail_167=0x005099F0, steam_167=0x0050ADA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenLength_ParseLine = 24800u;
+
+// [function] ArgScript_ScreenTexture_ParseLine | void ArgScript_ScreenTexture_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenTexture
+// RVAs: retail_167=0x00509A80, steam_167=0x0050AE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenTexture_ParseLine = 24801u;
+
+// [function] ArgScript_ScreenFilter_ParseLine | void ArgScript_ScreenFilter_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilter
+// RVAs: retail_167=0x00509AB0, steam_167=0x0050AE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilter_ParseLine = 24802u;
+
+// [function] Swarm_RegisterScreenFilterCommands | void Swarm_RegisterScreenFilterCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x00509AD0, steam_167=0x0050AE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterScreenFilterCommands = 24803u;
+
+// [function] Swarm_RegisterScreenCommands | void Swarm_RegisterScreenCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x00509FA0, steam_167=0x0050B350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterScreenCommands = 24804u;
+
+// [function] ArgScript_ScreenFilterTexture_ParseLine | void ArgScript_ScreenFilterTexture_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterTexture
+// RVAs: retail_167=0x0050A900, steam_167=0x0050BF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterTexture_ParseLine = 24816u;
+
+// [function] ArgScript_ScreenEffect_DeletingDtor | void ArgScript_ScreenEffect_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/ScreenEffect
+// RVAs: retail_167=0x0050AF70, steam_167=0x0050C570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenEffect_DeletingDtor = 24823u;
+
+// [function] Swarm_RegisterScreenEffect | void Swarm_RegisterScreenEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0050B020, steam_167=0x0050C620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterScreenEffect = 24825u;
+
+// [function] ArgScript_ScreenFilterCopy_ParseLine | void ArgScript_ScreenFilterCopy_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterCopy
+// RVAs: retail_167=0x0050B170, steam_167=0x0050C770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterCopy_ParseLine = 24827u;
+
+// [function] ArgScript_ScreenFilterCompress_ParseLine | void ArgScript_ScreenFilterCompress_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterCompress
+// RVAs: retail_167=0x0050B430, steam_167=0x0050CA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterCompress_ParseLine = 24828u;
+
+// [function] ArgScript_ScreenFilterAdd_ParseLine | void ArgScript_ScreenFilterAdd_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterAdd
+// RVAs: retail_167=0x0050B5C0, steam_167=0x0050CBC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterAdd_ParseLine = 24829u;
+
+// [function] ArgScript_ScreenFilterColorize_ParseLine | void ArgScript_ScreenFilterColorize_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterColorize
+// RVAs: retail_167=0x0050B870, steam_167=0x0050CE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterColorize_ParseLine = 24830u;
+
+// [function] ArgScript_ScreenFilterBlurX_ParseLine | void ArgScript_ScreenFilterBlurX_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterBlurX
+// RVAs: retail_167=0x0050BA00, steam_167=0x0050D000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterBlurX_ParseLine = 24831u;
+
+// [function] ArgScript_ScreenFilterBlurY_ParseLine | void ArgScript_ScreenFilterBlurY_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterBlurY
+// RVAs: retail_167=0x0050BB20, steam_167=0x0050D120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterBlurY_ParseLine = 24832u;
+
+// [function] ArgScript_ScreenFilterBlur1D_ParseLine | void ArgScript_ScreenFilterBlur1D_ParseLine(uint8_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterBlur1D
+// RVAs: retail_167=0x0050BC40, steam_167=0x0050D240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterBlur1D_ParseLine = 24833u;
+
+// [function] ArgScript_ScreenFilterEdge_ParseLine | void ArgScript_ScreenFilterEdge_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterEdge
+// RVAs: retail_167=0x0050BE20, steam_167=0x0050D420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterEdge_ParseLine = 24834u;
+
+// [function] ArgScript_ScreenFilterEdgeX_ParseLine | void ArgScript_ScreenFilterEdgeX_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterEdgeX
+// RVAs: retail_167=0x0050C030, steam_167=0x0050D630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterEdgeX_ParseLine = 24835u;
+
+// [function] ArgScript_ScreenFilterEdgeY_ParseLine | void ArgScript_ScreenFilterEdgeY_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterEdgeY
+// RVAs: retail_167=0x0050C0C0, steam_167=0x0050D6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterEdgeY_ParseLine = 24836u;
+
+// [function] ArgScript_ScreenFilterDistort_ParseLine | void ArgScript_ScreenFilterDistort_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterDistort
+// RVAs: retail_167=0x0050C150, steam_167=0x0050D750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterDistort_ParseLine = 24837u;
+
+// [function] ArgScript_ScreenFilterDepthBlend_ParseLine | void ArgScript_ScreenFilterDepthBlend_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterDepthBlend
+// RVAs: retail_167=0x0050C3C0, steam_167=0x0050D9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterDepthBlend_ParseLine = 24838u;
+
+// [function] ArgScript_ScreenFilterEdgeBlend_ParseLine | void ArgScript_ScreenFilterEdgeBlend_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterEdgeBlend
+// RVAs: retail_167=0x0050C570, steam_167=0x0050DB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterEdgeBlend_ParseLine = 24839u;
+
+// [function] ArgScript_ScreenFilterExtract_ParseLine | void ArgScript_ScreenFilterExtract_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterExtract
+// RVAs: retail_167=0x0050C680, steam_167=0x0050DC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterExtract_ParseLine = 24840u;
+
+// [function] ArgScript_ScreenFilterMultiply_ParseLine | void ArgScript_ScreenFilterMultiply_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterMultiply
+// RVAs: retail_167=0x0050C770, steam_167=0x0050DD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterMultiply_ParseLine = 24841u;
+
+// [function] ArgScript_ScreenFilterDilation_ParseLine | void ArgScript_ScreenFilterDilation_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterDilation
+// RVAs: retail_167=0x0050CA90, steam_167=0x0050E090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterDilation_ParseLine = 24842u;
+
+// [function] ArgScript_ScreenFilterContrast_ParseLine | void ArgScript_ScreenFilterContrast_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterContrast
+// RVAs: retail_167=0x0050CB20, steam_167=0x0050E120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterContrast_ParseLine = 24843u;
+
+// [function] ArgScript_ScreenFilterCustomMaterial_ParseLine | void ArgScript_ScreenFilterCustomMaterial_ParseLine(float param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterCustomMaterial
+// RVAs: retail_167=0x0050CCA0, steam_167=0x0050E2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenFilterCustomMaterial_ParseLine = 24844u;
+
+// [function] ArgScript_ScreenEffect_ParseLine | void ArgScript_ScreenEffect_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenEffect
+// RVAs: retail_167=0x0050D310, steam_167=0x0050E910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ScreenEffect_ParseLine = 24847u;
+
+// [function] ArgScript_GroupSequence_ParseLine | void ArgScript_GroupSequence_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupSequence
+// RVAs: retail_167=0x0050DBB0, steam_167=0x0050F1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupSequence_ParseLine = 24860u;
+
+// [function] Swarm_RegisterSequenceCommands | void Swarm_RegisterSequenceCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0050E060, steam_167=0x0050F630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterSequenceCommands = 24871u;
+
+// [function] Swarm_RegisterSequenceEffect | void Swarm_RegisterSequenceEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0050E2A0, steam_167=0x0050F810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterSequenceEffect = 24876u;
+
+// [function] ArgScript_SequencePlay_ParseLine | void ArgScript_SequencePlay_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/SequencePlay
+// RVAs: retail_167=0x0050E970, steam_167=0x0050FEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_SequencePlay_ParseLine = 24883u;
+
+// [function] ArgScript_SequenceWait_ParseLine | void ArgScript_SequenceWait_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/SequenceWait
+// RVAs: retail_167=0x0050EAD0, steam_167=0x00510040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_SequenceWait_ParseLine = 24884u;
+
+// [function] ArgScript_GroupShake_ParseLine | void ArgScript_GroupShake_ParseLine(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupShake
+// RVAs: retail_167=0x0050F600, steam_167=0x00510B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_GroupShake_ParseLine = 24901u;
+
+// [function] ArgScript_ShakeLength_ParseLine | void ArgScript_ShakeLength_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ShakeLength
+// RVAs: retail_167=0x0050F8A0, steam_167=0x00510E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ShakeLength_ParseLine = 24909u;
+
+// [function] ArgScript_ShakeAmplitude_ParseLine | void ArgScript_ShakeAmplitude_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ShakeAmplitude
+// RVAs: retail_167=0x0050F910, steam_167=0x00510E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ShakeAmplitude_ParseLine = 24910u;
+
+// [function] ArgScript_ShakeAspect_ParseLine | void ArgScript_ShakeAspect_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ShakeAspect
+// RVAs: retail_167=0x0050FA20, steam_167=0x00510F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ShakeAspect_ParseLine = 24911u;
+
+// [function] ArgScript_ShakeBaseTable_ParseLine | void ArgScript_ShakeBaseTable_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ShakeBaseTable
+// RVAs: retail_167=0x0050FA50, steam_167=0x00510F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_ShakeBaseTable_ParseLine = 24912u;
+
+// [function] Swarm_RegisterShakeCommands | void Swarm_RegisterShakeCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0050FB10, steam_167=0x00511010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterShakeCommands = 24914u;
+
+// [function] Swarm_RegisterShakeEffect | void Swarm_RegisterShakeEffect(uint32_t param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0050FDB0, steam_167=0x005112B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterShakeEffect = 24917u;
 
 // [function] SwarmShakeEffect_Create | uint32_t * SwarmShakeEffect_Create(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Swarm/ShakeEffect (vt_SwarmShakeEffect)
@@ -27368,6 +28408,26 @@ inline constexpr uint32_t ServicesGroupSound_Create = 24930u;
 // RVAs: retail_167=0x00510A00, steam_167=0x00511F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SwarmSoundEffect_Create = 24936u;
 
+// [function] Swarm_RegisterEffectMapCommand | void Swarm_RegisterEffectMapCommand(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0051E230, steam_167=0x0051F910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterEffectMapCommand = 25214u;
+
+// [function] ArgScript_EffectMap_ParseLine | void ArgScript_EffectMap_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/EffectMap
+// RVAs: retail_167=0x0051E8B0, steam_167=0x0051FF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_EffectMap_ParseLine = 25220u;
+
+// [function] ArgScript_MaterialShader_ParseLine | void ArgScript_MaterialShader_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialShader
+// RVAs: retail_167=0x0051F220, steam_167=0x005208E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialShader_ParseLine = 25228u;
+
+// [function] Swarm_RegisterMaterialCommands | void Swarm_RegisterMaterialCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x0051F250, steam_167=0x00520910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterMaterialCommands = 25229u;
+
 // [function] ServicesMaterial_Create | void ServicesMaterial_Create(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Services/ArgScript/Material (vt_ServicesMaterial)
 // RVAs: retail_167=0x0051F560, steam_167=0x00520C20, ea_169=unmapped, origin_169=unmapped
@@ -27377,6 +28437,66 @@ inline constexpr uint32_t ServicesMaterial_Create = 25231u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ServicesMaterial
 // RVAs: retail_167=0x0051F5F0, steam_167=0x00520EB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesMaterial_DeletingDtor = 25233u;
+
+// [function] ArgScript_MaterialParam_ParseLine | void ArgScript_MaterialParam_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialParam
+// RVAs: retail_167=0x0051F760, steam_167=0x00521020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialParam_ParseLine = 25235u;
+
+// [function] ArgScript_MaterialTextureParam_ParseLine | void ArgScript_MaterialTextureParam_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialTextureParam
+// RVAs: retail_167=0x0051FA00, steam_167=0x005212C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialTextureParam_ParseLine = 25236u;
+
+// [function] ArgScript_MaterialFloatParam_ParseLine | void ArgScript_MaterialFloatParam_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialFloatParam
+// RVAs: retail_167=0x0051FA90, steam_167=0x00521350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialFloatParam_ParseLine = 25237u;
+
+// [function] ArgScript_MaterialIntParam_ParseLine | void ArgScript_MaterialIntParam_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialIntParam
+// RVAs: retail_167=0x0051FB10, steam_167=0x005213D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialIntParam_ParseLine = 25238u;
+
+// [function] ArgScript_MaterialBoolParam_ParseLine | void ArgScript_MaterialBoolParam_ParseLine(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialBoolParam
+// RVAs: retail_167=0x0051FB90, steam_167=0x00521450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialBoolParam_ParseLine = 25239u;
+
+// [function] ArgScript_MaterialFloatsParam_ParseLine | void ArgScript_MaterialFloatsParam_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialFloatsParam
+// RVAs: retail_167=0x0051FC10, steam_167=0x005214D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialFloatsParam_ParseLine = 25240u;
+
+// [function] ArgScript_MaterialIntsParam_ParseLine | void ArgScript_MaterialIntsParam_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialIntsParam
+// RVAs: retail_167=0x0051FD30, steam_167=0x005215F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialIntsParam_ParseLine = 25241u;
+
+// [function] ArgScript_MaterialBoolsParam_ParseLine | void ArgScript_MaterialBoolsParam_ParseLine(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/MaterialBoolsParam
+// RVAs: retail_167=0x0051FE50, steam_167=0x00521710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_MaterialBoolsParam_ParseLine = 25242u;
+
+// [function] ArgScript_Path_ParseLine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/Path
+// RVAs: retail_167=0x00521620, steam_167=0x00522EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Path_ParseLine = 25262u;
+
+// [function] Swarm_RegisterPathCommands | void Swarm_RegisterPathCommands(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x00521670, steam_167=0x00522F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterPathCommands = 25263u;
+
+// [function] ArgScript_Path_DeletingDtor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/Path
+// RVAs: retail_167=0x00521990, steam_167=0x00523250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Path_DeletingDtor = 25264u;
+
+// [function] Swarm_RegisterPathBlock | void Swarm_RegisterPathBlock(int *param_1,uint32_t param_2,int *param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
+// RVAs: retail_167=0x005219F0, steam_167=0x005232B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterPathBlock = 25265u;
 
 // [function] SwarmRefVector_Resize | void SwarmRefVector_Resize(void * this, uint requestedCount)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -43397,5 +44517,1055 @@ inline constexpr uint32_t vt_MiscIntroWinProc = 51432u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] VTable for UI/BoxedUint64
 // RVAs: retail_167=0x00CF58F0, steam_167=0x00CF48B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t vt_UIBoxedUint64 = 51433u;
+
+// [vtable] vt_ArgScript_Include
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Include
+// RVAs: retail_167=0x00B9A270, steam_167=0x00B99268, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Include = 51434u;
+
+// [vtable] vt_ArgScript_Sinclude
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Sinclude
+// RVAs: retail_167=0x00B9A2A0, steam_167=0x00B99298, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Sinclude = 51435u;
+
+// [vtable] vt_ArgScript_End
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/End
+// RVAs: retail_167=0x00B9A2FC, steam_167=0x00B992F4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_End = 51436u;
+
+// [vtable] vt_ArgScript_List
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/List
+// RVAs: retail_167=0x00B9A334, steam_167=0x00B9932C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_List = 51437u;
+
+// [vtable] vt_ArgScript_Help
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Help
+// RVAs: retail_167=0x00B9A398, steam_167=0x00B99390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Help = 51438u;
+
+// [vtable] vt_ArgScript_Eval
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Eval
+// RVAs: retail_167=0x00B9A4B8, steam_167=0x00B994B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Eval = 51439u;
+
+// [vtable] vt_ArgScript_Set
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Set
+// RVAs: retail_167=0x00B9A4F8, steam_167=0x00B994F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Set = 51440u;
+
+// [vtable] vt_ArgScript_SetE
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetE
+// RVAs: retail_167=0x00B9A52C, steam_167=0x00B99524, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetE = 51441u;
+
+// [vtable] vt_ArgScript_SetB
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetB
+// RVAs: retail_167=0x00B9A58C, steam_167=0x00B99584, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetB = 51442u;
+
+// [vtable] vt_ArgScript_SetI
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetI
+// RVAs: retail_167=0x00B9A5CC, steam_167=0x00B995C4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetI = 51443u;
+
+// [vtable] vt_ArgScript_SetF
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetF
+// RVAs: retail_167=0x00B9A60C, steam_167=0x00B99604, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetF = 51444u;
+
+// [vtable] vt_ArgScript_SetC
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetC
+// RVAs: retail_167=0x00B9A650, steam_167=0x00B99648, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetC = 51445u;
+
+// [vtable] vt_ArgScript_SetV2
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetV2
+// RVAs: retail_167=0x00B9A698, steam_167=0x00B99690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetV2 = 51446u;
+
+// [vtable] vt_ArgScript_SetV3
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetV3
+// RVAs: retail_167=0x00B9A6C8, steam_167=0x00B996C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetV3 = 51447u;
+
+// [vtable] vt_ArgScript_SetV4
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SetV4
+// RVAs: retail_167=0x00B9A6F8, steam_167=0x00B996F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SetV4 = 51448u;
+
+// [vtable] vt_ArgScript_Namespace
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Namespace
+// RVAs: retail_167=0x00B9A728, steam_167=0x00B99720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Namespace = 51449u;
+
+// [vtable] vt_ArgScript_Purge
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Purge
+// RVAs: retail_167=0x00B9A76C, steam_167=0x00B99764, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Purge = 51450u;
+
+// [vtable] vt_ArgScript_Undefine
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Undefine
+// RVAs: retail_167=0x00B9A7DC, steam_167=0x00B997D4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Undefine = 51451u;
+
+// [vtable] vt_ArgScript_Create
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Create
+// RVAs: retail_167=0x00B9A818, steam_167=0x00B99810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Create = 51452u;
+
+// [vtable] vt_ArgScript_SCreate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SCreate
+// RVAs: retail_167=0x00B9A854, steam_167=0x00B9984C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SCreate = 51453u;
+
+// [vtable] vt_ArgScript_ArrayCreate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ArrayCreate
+// RVAs: retail_167=0x00B9A86C, steam_167=0x00B99864, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ArrayCreate = 51454u;
+
+// [vtable] vt_ArgScript_ShowArguments
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ShowArguments
+// RVAs: retail_167=0x00B9A900, steam_167=0x00B998F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ShowArguments = 51455u;
+
+// [vtable] vt_ArgScript_Version
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Version
+// RVAs: retail_167=0x00B9A954, steam_167=0x00B9994C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Version = 51456u;
+
+// [vtable] vt_ArgScript_Trace
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Trace
+// RVAs: retail_167=0x00B9AA1C, steam_167=0x00B99A14, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Trace = 51457u;
+
+// [vtable] vt_ArgScript_Define
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Define
+// RVAs: retail_167=0x00B9ACB0, steam_167=0x00B99CA8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Define = 51458u;
+
+// [vtable] vt_ArgScript_GroupBeams
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupBeams
+// RVAs: retail_167=0x00C3C5B8, steam_167=0x00C3B5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupBeams = 51459u;
+
+// [vtable] vt_ArgScript_BeamEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamEffect
+// RVAs: retail_167=0x00C3C5F0, steam_167=0x00C3B5D8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamEffect = 51460u;
+
+// [vtable] vt_ArgScript_BeamSize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamSize
+// RVAs: retail_167=0x00C3C648, steam_167=0x00C3B630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamSize = 51461u;
+
+// [vtable] vt_ArgScript_BeamSegments
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamSegments
+// RVAs: retail_167=0x00C3C660, steam_167=0x00C3B648, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamSegments = 51462u;
+
+// [vtable] vt_ArgScript_BeamSlope
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamSlope
+// RVAs: retail_167=0x00C3C678, steam_167=0x00C3B660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamSlope = 51463u;
+
+// [vtable] vt_ArgScript_BeamRotate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamRotate
+// RVAs: retail_167=0x00C3C69C, steam_167=0x00C3B684, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamRotate = 51464u;
+
+// [vtable] vt_ArgScript_BeamOffset
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamOffset
+// RVAs: retail_167=0x00C3C6C4, steam_167=0x00C3B6AC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamOffset = 51465u;
+
+// [vtable] vt_ArgScript_BeamEndPoints
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamEndPoints
+// RVAs: retail_167=0x00C3C6DC, steam_167=0x00C3B6C4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamEndPoints = 51466u;
+
+// [vtable] vt_ArgScript_BeamFade
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamFade
+// RVAs: retail_167=0x00C3C6F4, steam_167=0x00C3B6DC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamFade = 51467u;
+
+// [vtable] vt_ArgScript_BeamMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamMaterial
+// RVAs: retail_167=0x00C3C70C, steam_167=0x00C3B6F4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamMaterial = 51468u;
+
+// [vtable] vt_ArgScript_BeamTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/BeamTexture
+// RVAs: retail_167=0x00C3C724, steam_167=0x00C3B70C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_BeamTexture = 51469u;
+
+// [vtable] vt_ArgScript_GroupCamera
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupCamera
+// RVAs: retail_167=0x00C3CAD4, steam_167=0x00C3BAC4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupCamera = 51470u;
+
+// [vtable] vt_ArgScript_CameraEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraEffect
+// RVAs: retail_167=0x00C3CB2C, steam_167=0x00C3BB1C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraEffect = 51471u;
+
+// [vtable] vt_ArgScript_CameraControl
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraControl
+// RVAs: retail_167=0x00C3CB50, steam_167=0x00C3BB40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraControl = 51472u;
+
+// [vtable] vt_ArgScript_CameraSnapshot
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraSnapshot
+// RVAs: retail_167=0x00C3CBA0, steam_167=0x00C3BB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraSnapshot = 51473u;
+
+// [vtable] vt_ArgScript_CameraSelect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraSelect
+// RVAs: retail_167=0x00C3CBC8, steam_167=0x00C3BBB8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraSelect = 51474u;
+
+// [vtable] vt_ArgScript_CameraSwitch
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraSwitch
+// RVAs: retail_167=0x00C3CBEC, steam_167=0x00C3BBDC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraSwitch = 51475u;
+
+// [vtable] vt_ArgScript_CameraLife
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraLife
+// RVAs: retail_167=0x00C3CC04, steam_167=0x00C3BBF4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraLife = 51476u;
+
+// [vtable] vt_ArgScript_CameraHeading
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraHeading
+// RVAs: retail_167=0x00C3CC1C, steam_167=0x00C3BC0C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraHeading = 51477u;
+
+// [vtable] vt_ArgScript_CameraPitch
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraPitch
+// RVAs: retail_167=0x00C3CC34, steam_167=0x00C3BC24, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraPitch = 51478u;
+
+// [vtable] vt_ArgScript_CameraRoll
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraRoll
+// RVAs: retail_167=0x00C3CC4C, steam_167=0x00C3BC3C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraRoll = 51479u;
+
+// [vtable] vt_ArgScript_CameraDistance
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraDistance
+// RVAs: retail_167=0x00C3CC64, steam_167=0x00C3BC54, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraDistance = 51480u;
+
+// [vtable] vt_ArgScript_CameraFOV
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraFOV
+// RVAs: retail_167=0x00C3CC7C, steam_167=0x00C3BC6C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraFOV = 51481u;
+
+// [vtable] vt_ArgScript_CameraNearClip
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraNearClip
+// RVAs: retail_167=0x00C3CC94, steam_167=0x00C3BC84, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraNearClip = 51482u;
+
+// [vtable] vt_ArgScript_CameraFarClip
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/CameraFarClip
+// RVAs: retail_167=0x00C3CCAC, steam_167=0x00C3BC9C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_CameraFarClip = 51483u;
+
+// [vtable] vt_ArgScript_GroupDecal
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupDecal
+// RVAs: retail_167=0x00C3D040, steam_167=0x00C3C030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupDecal = 51484u;
+
+// [vtable] vt_ArgScript_DecalEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DecalEffect
+// RVAs: retail_167=0x00C3D090, steam_167=0x00C3C080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DecalEffect = 51485u;
+
+// [vtable] vt_ArgScript_DecalSize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DecalSize
+// RVAs: retail_167=0x00C3D0E4, steam_167=0x00C3C0D4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DecalSize = 51486u;
+
+// [vtable] vt_ArgScript_DecalAspect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DecalAspect
+// RVAs: retail_167=0x00C3D114, steam_167=0x00C3C104, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DecalAspect = 51487u;
+
+// [vtable] vt_ArgScript_DecalRotate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DecalRotate
+// RVAs: retail_167=0x00C3D12C, steam_167=0x00C3C11C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DecalRotate = 51488u;
+
+// [vtable] vt_ArgScript_DecalLife
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DecalLife
+// RVAs: retail_167=0x00C3D144, steam_167=0x00C3C134, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DecalLife = 51489u;
+
+// [vtable] vt_ArgScript_DecalTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DecalTexture
+// RVAs: retail_167=0x00C3D16C, steam_167=0x00C3C15C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DecalTexture = 51490u;
+
+// [vtable] vt_ArgScript_GroupDistribute
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupDistribute
+// RVAs: retail_167=0x00C3D580, steam_167=0x00C3C570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupDistribute = 51491u;
+
+// [vtable] vt_ArgScript_DistributeEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeEffect
+// RVAs: retail_167=0x00C3D640, steam_167=0x00C3C630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeEffect = 51492u;
+
+// [vtable] vt_ArgScript_DistributeDensity
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeDensity
+// RVAs: retail_167=0x00C3D664, steam_167=0x00C3C654, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeDensity = 51493u;
+
+// [vtable] vt_ArgScript_DistributeSource
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeSource
+// RVAs: retail_167=0x00C3D690, steam_167=0x00C3C680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeSource = 51494u;
+
+// [vtable] vt_ArgScript_DistributeSubdivide
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeSubdivide
+// RVAs: retail_167=0x00C3D6A8, steam_167=0x00C3C698, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeSubdivide = 51495u;
+
+// [vtable] vt_ArgScript_DistributeSurface
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeSurface
+// RVAs: retail_167=0x00C3D6D0, steam_167=0x00C3C6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeSurface = 51496u;
+
+// [vtable] vt_ArgScript_DistributeMapEmit
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeMapEmit
+// RVAs: retail_167=0x00C3D6E8, steam_167=0x00C3C6D8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeMapEmit = 51497u;
+
+// [vtable] vt_ArgScript_DistributeMapPin
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeMapPin
+// RVAs: retail_167=0x00C3D75C, steam_167=0x00C3C74C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeMapPin = 51498u;
+
+// [vtable] vt_ArgScript_DistributeEffectBase
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeEffectBase
+// RVAs: retail_167=0x00C3D774, steam_167=0x00C3C764, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeEffectBase = 51499u;
+
+// [vtable] vt_ArgScript_DistributeModel
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeModel
+// RVAs: retail_167=0x00C3D78C, steam_167=0x00C3C77C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeModel = 51500u;
+
+// [vtable] vt_ArgScript_DistributeTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeTexture
+// RVAs: retail_167=0x00C3D7A4, steam_167=0x00C3C794, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeTexture = 51501u;
+
+// [vtable] vt_ArgScript_DistributeMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeMaterial
+// RVAs: retail_167=0x00C3D7BC, steam_167=0x00C3C7AC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeMaterial = 51502u;
+
+// [vtable] vt_ArgScript_DistributeMessage
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeMessage
+// RVAs: retail_167=0x00C3D7D4, steam_167=0x00C3C7C4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeMessage = 51503u;
+
+// [vtable] vt_ArgScript_DistributeSize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeSize
+// RVAs: retail_167=0x00C3D81C, steam_167=0x00C3C80C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeSize = 51504u;
+
+// [vtable] vt_ArgScript_DistributePitch
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributePitch
+// RVAs: retail_167=0x00C3D84C, steam_167=0x00C3C83C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributePitch = 51505u;
+
+// [vtable] vt_ArgScript_DistributeRoll
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeRoll
+// RVAs: retail_167=0x00C3D864, steam_167=0x00C3C854, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeRoll = 51506u;
+
+// [vtable] vt_ArgScript_DistributeClusters
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/DistributeClusters
+// RVAs: retail_167=0x00C3D87C, steam_167=0x00C3C86C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_DistributeClusters = 51507u;
+
+// [vtable] vt_ArgScript_FastParticleEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/FastParticleEffect
+// RVAs: retail_167=0x00C3DEB4, steam_167=0x00C3CEAC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticleEffect = 51508u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleSize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleSize
+// RVAs: retail_167=0x00C3DF08, steam_167=0x00C3CF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleSize = 51509u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleSource
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleSource
+// RVAs: retail_167=0x00C3DF20, steam_167=0x00C3CF18, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleSource = 51510u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleEmit
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleEmit
+// RVAs: retail_167=0x00C3DF4C, steam_167=0x00C3CF44, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleEmit = 51511u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleForce
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleForce
+// RVAs: retail_167=0x00C3DF70, steam_167=0x00C3CF68, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleForce = 51512u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleRate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleRate
+// RVAs: retail_167=0x00C3DFCC, steam_167=0x00C3CFC4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleRate = 51513u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleInject
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleInject
+// RVAs: retail_167=0x00C3DFE4, steam_167=0x00C3CFDC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleInject = 51514u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleMaintain
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMaintain
+// RVAs: retail_167=0x00C3DFFC, steam_167=0x00C3CFF4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleMaintain = 51515u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMaterial
+// RVAs: retail_167=0x00C3E014, steam_167=0x00C3D00C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleMaterial = 51516u;
+
+// [vtable] vt_ArgScript_FastParticle_ParticleTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleTexture
+// RVAs: retail_167=0x00C3E02C, steam_167=0x00C3D024, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastParticle_ParticleTexture = 51517u;
+
+// [vtable] vt_ArgScript_GroupMetaParticles
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupMetaParticles
+// RVAs: retail_167=0x00C3E5A8, steam_167=0x00C3D5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupMetaParticles = 51518u;
+
+// [vtable] vt_ArgScript_MetaParticleEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleEffect
+// RVAs: retail_167=0x00C3E6A8, steam_167=0x00C3D6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleEffect = 51519u;
+
+// [vtable] vt_ArgScript_MetaParticlePitch
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticlePitch
+// RVAs: retail_167=0x00C3E714, steam_167=0x00C3D70C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticlePitch = 51520u;
+
+// [vtable] vt_ArgScript_MetaParticleRoll
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleRoll
+// RVAs: retail_167=0x00C3E72C, steam_167=0x00C3D724, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleRoll = 51521u;
+
+// [vtable] vt_ArgScript_MetaParticleSource
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleSource
+// RVAs: retail_167=0x00C3E744, steam_167=0x00C3D73C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleSource = 51522u;
+
+// [vtable] vt_ArgScript_MetaParticleEmit
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleEmit
+// RVAs: retail_167=0x00C3E798, steam_167=0x00C3D790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleEmit = 51523u;
+
+// [vtable] vt_ArgScript_MetaParticleForce
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleForce
+// RVAs: retail_167=0x00C3E7B0, steam_167=0x00C3D7A8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleForce = 51524u;
+
+// [vtable] vt_ArgScript_MetaParticleWarp
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleWarp
+// RVAs: retail_167=0x00C3E7C8, steam_167=0x00C3D7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleWarp = 51525u;
+
+// [vtable] vt_ArgScript_MetaParticleDirectedWalk
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleDirectedWalk
+// RVAs: retail_167=0x00C3E7E0, steam_167=0x00C3D7D8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleDirectedWalk = 51526u;
+
+// [vtable] vt_ArgScript_MetaParticleRandomWalk
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleRandomWalk
+// RVAs: retail_167=0x00C3E81C, steam_167=0x00C3D814, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleRandomWalk = 51527u;
+
+// [vtable] vt_ArgScript_MetaParticleLife
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleLife
+// RVAs: retail_167=0x00C3E83C, steam_167=0x00C3D834, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleLife = 51528u;
+
+// [vtable] vt_ArgScript_MetaParticleRate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleRate
+// RVAs: retail_167=0x00C3E854, steam_167=0x00C3D84C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleRate = 51529u;
+
+// [vtable] vt_ArgScript_MetaParticleInject
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleInject
+// RVAs: retail_167=0x00C3E86C, steam_167=0x00C3D864, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleInject = 51530u;
+
+// [vtable] vt_ArgScript_MetaParticleMaintain
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleMaintain
+// RVAs: retail_167=0x00C3E884, steam_167=0x00C3D87C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleMaintain = 51531u;
+
+// [vtable] vt_ArgScript_MetaParticleAlignment
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleAlignment
+// RVAs: retail_167=0x00C3E89C, steam_167=0x00C3D894, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleAlignment = 51532u;
+
+// [vtable] vt_ArgScript_MetaParticleSurface
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleSurface
+// RVAs: retail_167=0x00C3E908, steam_167=0x00C3D900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleSurface = 51533u;
+
+// [vtable] vt_ArgScript_MetaParticleMapEmit
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleMapEmit
+// RVAs: retail_167=0x00C3E920, steam_167=0x00C3D918, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleMapEmit = 51534u;
+
+// [vtable] vt_ArgScript_MetaParticleMapCollide
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleMapCollide
+// RVAs: retail_167=0x00C3E950, steam_167=0x00C3D948, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleMapCollide = 51535u;
+
+// [vtable] vt_ArgScript_MetaParticleMapRepel
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleMapRepel
+// RVAs: retail_167=0x00C3E994, steam_167=0x00C3D98C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleMapRepel = 51536u;
+
+// [vtable] vt_ArgScript_MetaParticleMapAdvect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleMapAdvect
+// RVAs: retail_167=0x00C3E9CC, steam_167=0x00C3D9C4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleMapAdvect = 51537u;
+
+// [vtable] vt_ArgScript_MetaParticleMapForce
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleMapForce
+// RVAs: retail_167=0x00C3E9E4, steam_167=0x00C3D9DC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleMapForce = 51538u;
+
+// [vtable] vt_ArgScript_MetaParticleEffectBase
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MetaParticleEffectBase
+// RVAs: retail_167=0x00C3E9FC, steam_167=0x00C3D9F4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MetaParticleEffectBase = 51539u;
+
+// [vtable] vt_ArgScript_GroupModel
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupModel
+// RVAs: retail_167=0x00C3F1C4, steam_167=0x00C3E1BC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupModel = 51540u;
+
+// [vtable] vt_ArgScript_ModelName
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ModelName
+// RVAs: retail_167=0x00C3F238, steam_167=0x00C3E230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ModelName = 51541u;
+
+// [vtable] vt_ArgScript_ModelSize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ModelSize
+// RVAs: retail_167=0x00C3F250, steam_167=0x00C3E248, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ModelSize = 51542u;
+
+// [vtable] vt_ArgScript_ModelColor
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ModelColor
+// RVAs: retail_167=0x00C3F268, steam_167=0x00C3E260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ModelColor = 51543u;
+
+// [vtable] vt_ArgScript_ModelAlpha
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ModelAlpha
+// RVAs: retail_167=0x00C3F280, steam_167=0x00C3E278, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ModelAlpha = 51544u;
+
+// [vtable] vt_ArgScript_ModelAnimate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ModelAnimate
+// RVAs: retail_167=0x00C3F298, steam_167=0x00C3E290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ModelAnimate = 51545u;
+
+// [vtable] vt_ArgScript_ModelMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ModelMaterial
+// RVAs: retail_167=0x00C3F2B0, steam_167=0x00C3E2A8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ModelMaterial = 51546u;
+
+// [vtable] vt_ArgScript_ParticleEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleEffect
+// RVAs: retail_167=0x00C3F5C8, steam_167=0x00C3E5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleEffect = 51547u;
+
+// [vtable] vt_ArgScript_ParticleAspect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleAspect
+// RVAs: retail_167=0x00C3F634, steam_167=0x00C3E62C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleAspect = 51548u;
+
+// [vtable] vt_ArgScript_ParticleRotate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleRotate
+// RVAs: retail_167=0x00C3F64C, steam_167=0x00C3E644, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleRotate = 51549u;
+
+// [vtable] vt_ArgScript_ParticleAxis
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleAxis
+// RVAs: retail_167=0x00C3F664, steam_167=0x00C3E65C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleAxis = 51550u;
+
+// [vtable] vt_ArgScript_ParticleEnvironmentHide
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleEnvironmentHide
+// RVAs: retail_167=0x00C3F67C, steam_167=0x00C3E674, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleEnvironmentHide = 51551u;
+
+// [vtable] vt_ArgScript_Particle_ParticleSource
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleSource
+// RVAs: retail_167=0x00C3F6C0, steam_167=0x00C3E6B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleSource = 51552u;
+
+// [vtable] vt_ArgScript_Particle_ParticleEmit
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleEmit
+// RVAs: retail_167=0x00C3F6D8, steam_167=0x00C3E6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleEmit = 51553u;
+
+// [vtable] vt_ArgScript_Particle_ParticleForce
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleForce
+// RVAs: retail_167=0x00C3F700, steam_167=0x00C3E6F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleForce = 51554u;
+
+// [vtable] vt_ArgScript_ParticleWarp
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleWarp
+// RVAs: retail_167=0x00C3F718, steam_167=0x00C3E710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleWarp = 51555u;
+
+// [vtable] vt_ArgScript_ParticleDirectedWalk
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleDirectedWalk
+// RVAs: retail_167=0x00C3F730, steam_167=0x00C3E728, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleDirectedWalk = 51556u;
+
+// [vtable] vt_ArgScript_ParticleRandomWalk
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleRandomWalk
+// RVAs: retail_167=0x00C3F748, steam_167=0x00C3E740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleRandomWalk = 51557u;
+
+// [vtable] vt_ArgScript_ParticleStretch
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleStretch
+// RVAs: retail_167=0x00C3F760, steam_167=0x00C3E758, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleStretch = 51558u;
+
+// [vtable] vt_ArgScript_ParticleLife
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleLife
+// RVAs: retail_167=0x00C3F778, steam_167=0x00C3E770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleLife = 51559u;
+
+// [vtable] vt_ArgScript_Particle_ParticleRate
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleRate
+// RVAs: retail_167=0x00C3F790, steam_167=0x00C3E788, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleRate = 51560u;
+
+// [vtable] vt_ArgScript_Particle_ParticleInject
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleInject
+// RVAs: retail_167=0x00C3F7A8, steam_167=0x00C3E7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleInject = 51561u;
+
+// [vtable] vt_ArgScript_Particle_ParticleMaintain
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMaintain
+// RVAs: retail_167=0x00C3F7C0, steam_167=0x00C3E7B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleMaintain = 51562u;
+
+// [vtable] vt_ArgScript_Particle_ParticleMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMaterial
+// RVAs: retail_167=0x00C3F7D8, steam_167=0x00C3E7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleMaterial = 51563u;
+
+// [vtable] vt_ArgScript_Particle_ParticleTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleTexture
+// RVAs: retail_167=0x00C3F7F0, steam_167=0x00C3E7E8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Particle_ParticleTexture = 51564u;
+
+// [vtable] vt_ArgScript_ParticleModel
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleModel
+// RVAs: retail_167=0x00C3F810, steam_167=0x00C3E808, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleModel = 51565u;
+
+// [vtable] vt_ArgScript_ParticleFrames
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleFrames
+// RVAs: retail_167=0x00C3F828, steam_167=0x00C3E820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleFrames = 51566u;
+
+// [vtable] vt_ArgScript_ParticleAlignment
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleAlignment
+// RVAs: retail_167=0x00C3F848, steam_167=0x00C3E840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleAlignment = 51567u;
+
+// [vtable] vt_ArgScript_ParticleSurface
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleSurface
+// RVAs: retail_167=0x00C3F890, steam_167=0x00C3E888, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleSurface = 51568u;
+
+// [vtable] vt_ArgScript_ParticleMapEmit
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMapEmit
+// RVAs: retail_167=0x00C3F8A8, steam_167=0x00C3E8A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleMapEmit = 51569u;
+
+// [vtable] vt_ArgScript_ParticleMapCollide
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMapCollide
+// RVAs: retail_167=0x00C3F8D8, steam_167=0x00C3E8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleMapCollide = 51570u;
+
+// [vtable] vt_ArgScript_ParticleMapRepel
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMapRepel
+// RVAs: retail_167=0x00C3F8F0, steam_167=0x00C3E8E8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleMapRepel = 51571u;
+
+// [vtable] vt_ArgScript_ParticleMapAdvect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMapAdvect
+// RVAs: retail_167=0x00C3F908, steam_167=0x00C3E900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleMapAdvect = 51572u;
+
+// [vtable] vt_ArgScript_ParticleMapForce
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticleMapForce
+// RVAs: retail_167=0x00C3F920, steam_167=0x00C3E918, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticleMapForce = 51573u;
+
+// [vtable] vt_ArgScript_ParticlePhysics
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ParticlePhysics
+// RVAs: retail_167=0x00C3F938, steam_167=0x00C3E930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ParticlePhysics = 51574u;
+
+// [vtable] vt_ArgScript_GroupRibbons
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupRibbons
+// RVAs: retail_167=0x00C3FFBC, steam_167=0x00C3EFA4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupRibbons = 51575u;
+
+// [vtable] vt_ArgScript_RibbonEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonEffect
+// RVAs: retail_167=0x00C40010, steam_167=0x00C3EFF8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonEffect = 51576u;
+
+// [vtable] vt_ArgScript_RibbonOffset
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonOffset
+// RVAs: retail_167=0x00C400F4, steam_167=0x00C3F0DC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonOffset = 51577u;
+
+// [vtable] vt_ArgScript_RibbonWidth
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonWidth
+// RVAs: retail_167=0x00C4010C, steam_167=0x00C3F0F4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonWidth = 51578u;
+
+// [vtable] vt_ArgScript_RibbonTaper
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonTaper
+// RVAs: retail_167=0x00C40124, steam_167=0x00C3F10C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonTaper = 51579u;
+
+// [vtable] vt_ArgScript_RibbonFade
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonFade
+// RVAs: retail_167=0x00C4013C, steam_167=0x00C3F124, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonFade = 51580u;
+
+// [vtable] vt_ArgScript_RibbonAlphaDecay
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonAlphaDecay
+// RVAs: retail_167=0x00C40154, steam_167=0x00C3F13C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonAlphaDecay = 51581u;
+
+// [vtable] vt_ArgScript_RibbonFace
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonFace
+// RVAs: retail_167=0x00C4016C, steam_167=0x00C3F154, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonFace = 51582u;
+
+// [vtable] vt_ArgScript_RibbonSlipCurve
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonSlipCurve
+// RVAs: retail_167=0x00C40198, steam_167=0x00C3F180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonSlipCurve = 51583u;
+
+// [vtable] vt_ArgScript_RibbonAnimateUV
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonAnimateUV
+// RVAs: retail_167=0x00C401B0, steam_167=0x00C3F198, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonAnimateUV = 51584u;
+
+// [vtable] vt_ArgScript_RibbonSlipUV
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonSlipUV
+// RVAs: retail_167=0x00C401C8, steam_167=0x00C3F1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonSlipUV = 51585u;
+
+// [vtable] vt_ArgScript_RibbonTileUV
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonTileUV
+// RVAs: retail_167=0x00C401E0, steam_167=0x00C3F1C8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonTileUV = 51586u;
+
+// [vtable] vt_ArgScript_RibbonSegments
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonSegments
+// RVAs: retail_167=0x00C401F8, steam_167=0x00C3F1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonSegments = 51587u;
+
+// [vtable] vt_ArgScript_RibbonSegmentLength
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonSegmentLength
+// RVAs: retail_167=0x00C40210, steam_167=0x00C3F1F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonSegmentLength = 51588u;
+
+// [vtable] vt_ArgScript_RibbonStatic
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonStatic
+// RVAs: retail_167=0x00C40228, steam_167=0x00C3F210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonStatic = 51589u;
+
+// [vtable] vt_ArgScript_RibbonLife
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonLife
+// RVAs: retail_167=0x00C40240, steam_167=0x00C3F228, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonLife = 51590u;
+
+// [vtable] vt_ArgScript_RibbonTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonTexture
+// RVAs: retail_167=0x00C40258, steam_167=0x00C3F240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonTexture = 51591u;
+
+// [vtable] vt_ArgScript_RibbonMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonMaterial
+// RVAs: retail_167=0x00C40270, steam_167=0x00C3F258, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonMaterial = 51592u;
+
+// [vtable] vt_ArgScript_RibbonForce
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonForce
+// RVAs: retail_167=0x00C40288, steam_167=0x00C3F270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonForce = 51593u;
+
+// [vtable] vt_ArgScript_RibbonMapAdvect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonMapAdvect
+// RVAs: retail_167=0x00C402B8, steam_167=0x00C3F2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonMapAdvect = 51594u;
+
+// [vtable] vt_ArgScript_RibbonRigid
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonRigid
+// RVAs: retail_167=0x00C402D0, steam_167=0x00C3F2B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonRigid = 51595u;
+
+// [vtable] vt_ArgScript_RibbonSustain
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/RibbonSustain
+// RVAs: retail_167=0x00C402E8, steam_167=0x00C3F2D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_RibbonSustain = 51596u;
+
+// [vtable] vt_ArgScript_FastRibbonEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/FastRibbonEffect
+// RVAs: retail_167=0x00C40944, steam_167=0x00C3F92C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_FastRibbonEffect = 51597u;
+
+// [vtable] vt_ArgScript_GroupScreen
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupScreen
+// RVAs: retail_167=0x00C40BEC, steam_167=0x00C3FBD4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupScreen = 51598u;
+
+// [vtable] vt_ArgScript_ScreenEffect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenEffect
+// RVAs: retail_167=0x00C40C8C, steam_167=0x00C3FC74, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenEffect = 51599u;
+
+// [vtable] vt_ArgScript_ScreenMode
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenMode
+// RVAs: retail_167=0x00C40CB0, steam_167=0x00C3FC98, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenMode = 51600u;
+
+// [vtable] vt_ArgScript_ScreenStrength
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenStrength
+// RVAs: retail_167=0x00C40CC8, steam_167=0x00C3FCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenStrength = 51601u;
+
+// [vtable] vt_ArgScript_ScreenLength
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenLength
+// RVAs: retail_167=0x00C40CE8, steam_167=0x00C3FCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenLength = 51602u;
+
+// [vtable] vt_ArgScript_ScreenTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenTexture
+// RVAs: retail_167=0x00C40D18, steam_167=0x00C3FD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenTexture = 51603u;
+
+// [vtable] vt_ArgScript_ScreenFilter
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilter
+// RVAs: retail_167=0x00C40D30, steam_167=0x00C3FD18, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilter = 51604u;
+
+// [vtable] vt_ArgScript_ScreenFilterTexture
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterTexture
+// RVAs: retail_167=0x00C40D54, steam_167=0x00C3FD3C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterTexture = 51605u;
+
+// [vtable] vt_ArgScript_ScreenFilterCopy
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterCopy
+// RVAs: retail_167=0x00C40D6C, steam_167=0x00C3FD54, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterCopy = 51606u;
+
+// [vtable] vt_ArgScript_ScreenFilterCompress
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterCompress
+// RVAs: retail_167=0x00C40D84, steam_167=0x00C3FD6C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterCompress = 51607u;
+
+// [vtable] vt_ArgScript_ScreenFilterAdd
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterAdd
+// RVAs: retail_167=0x00C40D9C, steam_167=0x00C3FD84, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterAdd = 51608u;
+
+// [vtable] vt_ArgScript_ScreenFilterColorize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterColorize
+// RVAs: retail_167=0x00C40DB4, steam_167=0x00C3FD9C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterColorize = 51609u;
+
+// [vtable] vt_ArgScript_ScreenFilterBlurX
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterBlurX
+// RVAs: retail_167=0x00C40DCC, steam_167=0x00C3FDB4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterBlurX = 51610u;
+
+// [vtable] vt_ArgScript_ScreenFilterBlurY
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterBlurY
+// RVAs: retail_167=0x00C40DE4, steam_167=0x00C3FDCC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterBlurY = 51611u;
+
+// [vtable] vt_ArgScript_ScreenFilterBlur1D
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterBlur1D
+// RVAs: retail_167=0x00C40DFC, steam_167=0x00C3FDE4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterBlur1D = 51612u;
+
+// [vtable] vt_ArgScript_ScreenFilterEdgeX
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterEdgeX
+// RVAs: retail_167=0x00C40E14, steam_167=0x00C3FDFC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterEdgeX = 51613u;
+
+// [vtable] vt_ArgScript_ScreenFilterEdgeY
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterEdgeY
+// RVAs: retail_167=0x00C40E2C, steam_167=0x00C3FE14, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterEdgeY = 51614u;
+
+// [vtable] vt_ArgScript_ScreenFilterEdge
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterEdge
+// RVAs: retail_167=0x00C40E44, steam_167=0x00C3FE2C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterEdge = 51615u;
+
+// [vtable] vt_ArgScript_ScreenFilterDistort
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterDistort
+// RVAs: retail_167=0x00C40E5C, steam_167=0x00C3FE44, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterDistort = 51616u;
+
+// [vtable] vt_ArgScript_ScreenFilterDepthBlend
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterDepthBlend
+// RVAs: retail_167=0x00C40E74, steam_167=0x00C3FE5C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterDepthBlend = 51617u;
+
+// [vtable] vt_ArgScript_ScreenFilterEdgeBlend
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterEdgeBlend
+// RVAs: retail_167=0x00C40E8C, steam_167=0x00C3FE74, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterEdgeBlend = 51618u;
+
+// [vtable] vt_ArgScript_ScreenFilterExtract
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterExtract
+// RVAs: retail_167=0x00C40EA4, steam_167=0x00C3FE8C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterExtract = 51619u;
+
+// [vtable] vt_ArgScript_ScreenFilterMultiply
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterMultiply
+// RVAs: retail_167=0x00C40EBC, steam_167=0x00C3FEA4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterMultiply = 51620u;
+
+// [vtable] vt_ArgScript_ScreenFilterDilation
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterDilation
+// RVAs: retail_167=0x00C40ED4, steam_167=0x00C3FEBC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterDilation = 51621u;
+
+// [vtable] vt_ArgScript_ScreenFilterContrast
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterContrast
+// RVAs: retail_167=0x00C40EEC, steam_167=0x00C3FED4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterContrast = 51622u;
+
+// [vtable] vt_ArgScript_ScreenFilterCustomMaterial
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ScreenFilterCustomMaterial
+// RVAs: retail_167=0x00C40F04, steam_167=0x00C3FEEC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ScreenFilterCustomMaterial = 51623u;
+
+// [vtable] vt_ArgScript_GroupSequence
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupSequence
+// RVAs: retail_167=0x00C41668, steam_167=0x00C40650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupSequence = 51624u;
+
+// [vtable] vt_ArgScript_SequenceWait
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SequenceWait
+// RVAs: retail_167=0x00C41708, steam_167=0x00C406F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SequenceWait = 51625u;
+
+// [vtable] vt_ArgScript_SequencePlay
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/SequencePlay
+// RVAs: retail_167=0x00C41720, steam_167=0x00C40708, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_SequencePlay = 51626u;
+
+// [vtable] vt_ArgScript_GroupShake
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/GroupShake
+// RVAs: retail_167=0x00C418AC, steam_167=0x00C40894, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_GroupShake = 51627u;
+
+// [vtable] vt_ArgScript_ShakeLength
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ShakeLength
+// RVAs: retail_167=0x00C41920, steam_167=0x00C40908, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ShakeLength = 51628u;
+
+// [vtable] vt_ArgScript_ShakeAmplitude
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ShakeAmplitude
+// RVAs: retail_167=0x00C41938, steam_167=0x00C40920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ShakeAmplitude = 51629u;
+
+// [vtable] vt_ArgScript_ShakeFrequency
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ShakeFrequency
+// RVAs: retail_167=0x00C41950, steam_167=0x00C40938, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ShakeFrequency = 51630u;
+
+// [vtable] vt_ArgScript_ShakeAspect
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ShakeAspect
+// RVAs: retail_167=0x00C41968, steam_167=0x00C40950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ShakeAspect = 51631u;
+
+// [vtable] vt_ArgScript_ShakeBaseTable
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/ShakeBaseTable
+// RVAs: retail_167=0x00C41980, steam_167=0x00C40968, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_ShakeBaseTable = 51632u;
+
+// [vtable] vt_ArgScript_EffectMap
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/EffectMap
+// RVAs: retail_167=0x00C42ABC, steam_167=0x00C41AA4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_EffectMap = 51633u;
+
+// [vtable] vt_ArgScript_MaterialShader
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialShader
+// RVAs: retail_167=0x00C42C38, steam_167=0x00C41C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialShader = 51634u;
+
+// [vtable] vt_ArgScript_MaterialParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialParam
+// RVAs: retail_167=0x00C42C50, steam_167=0x00C41C38, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialParam = 51635u;
+
+// [vtable] vt_ArgScript_MaterialTextureParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialTextureParam
+// RVAs: retail_167=0x00C42C68, steam_167=0x00C41C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialTextureParam = 51636u;
+
+// [vtable] vt_ArgScript_MaterialBoolParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialBoolParam
+// RVAs: retail_167=0x00C42C80, steam_167=0x00C41C68, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialBoolParam = 51637u;
+
+// [vtable] vt_ArgScript_MaterialFloatParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialFloatParam
+// RVAs: retail_167=0x00C42C98, steam_167=0x00C41C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialFloatParam = 51638u;
+
+// [vtable] vt_ArgScript_MaterialIntParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialIntParam
+// RVAs: retail_167=0x00C42CB0, steam_167=0x00C41C98, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialIntParam = 51639u;
+
+// [vtable] vt_ArgScript_MaterialBoolsParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialBoolsParam
+// RVAs: retail_167=0x00C42CC8, steam_167=0x00C41CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialBoolsParam = 51640u;
+
+// [vtable] vt_ArgScript_MaterialFloatsParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialFloatsParam
+// RVAs: retail_167=0x00C42CE0, steam_167=0x00C41CC8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialFloatsParam = 51641u;
+
+// [vtable] vt_ArgScript_MaterialIntsParam
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/MaterialIntsParam
+// RVAs: retail_167=0x00C42CF8, steam_167=0x00C41CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_MaterialIntsParam = 51642u;
+
+// [vtable] vt_ArgScript_Path
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IArgScriptCommand/Block vtable for Services/ArgScript/Path
+// RVAs: retail_167=0x00C42F50, steam_167=0x00C41F38, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScript_Path = 51643u;
 
 }  // namespace s3al::id
