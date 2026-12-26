@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 45u;
+inline constexpr uint32_t kDatabaseRevision = 46u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -15913,6 +15913,26 @@ inline constexpr uint32_t GC_static_roots = 3180u;
 // RVAs: retail_167=0x00E35320, steam_167=0x00E34320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_allocate_ml = 3181u;
 
+// [function] RwFileSystem_Manager_Allocate | void RwFileSystem_Manager_Allocate(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates memory through the RenderWare core filesystem allocator singleton using tag 'Services/rw/core/filesystem/Manager/Allocate'.
+// RVAs: retail_167=0x00001EF0, steam_167=0x00001EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_Manager_Allocate = 3213u;
+
+// [function] RwCore_FilesystemManager_Create | uint32_t RwCore_FilesystemManager_Create(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Stores the allocator and allocates/initializes the 0x48-byte singleton manager tagged 'Services/rw/core/filesystem/Manager/Allocate'.
+// RVAs: retail_167=0x00002100, steam_167=0x00002100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwCore_FilesystemManager_Create = 3222u;
+
+// [function] RwFileSystemManager_Allocate | uint32_t * RwFileSystemManager_Allocate(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by ResourceSystem_InitializeServices; allocates 200 bytes tagged 'Services/rw/core/filesystem/Manager/Allocate', constructs it via s3al_fn_3212, and appends it to the manager list.
+// RVAs: retail_167=0x000021D0, steam_167=0x000021D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystemManager_Allocate = 3224u;
+
+// [function] RwFileSystemManager_Init | void RwFileSystemManager_Init(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates RenderWare filesystem manager buffers under 'Services/rw/core/filesystem/Manager/Allocate', registers 'null:', and records GetCurrentDirectoryA.
+// RVAs: retail_167=0x00002410, steam_167=0x00002410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystemManager_Init = 3227u;
+
 // [function] ByteVector_ResizeZeroed | void __thiscall ByteVector_ResizeZeroed(uint elementCount)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00012E20, steam_167=0x00005410, ea_169=unmapped, origin_169=unmapped
@@ -15942,6 +15962,31 @@ inline constexpr uint32_t ArgScript_BlockCommandBase_DeletingDtor = 3355u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers an ArgScript expression function
 // RVAs: retail_167=0x00007820, steam_167=0x000077C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptParser_AddFunction = 3378u;
+
+// [function] ArgScript_Expression_EvalPrimary | int ArgScript_Expression_EvalPrimary(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Evaluates a primary integer expression via strtoul, parenthesized recursion, and identifier/keyword lookup ('floor', 'ceil', 'round', 'true', 'false'; tag 'Services/ArgScript/Expression/varName').
+// RVAs: retail_167=0x000079A0, steam_167=0x00007940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Expression_EvalPrimary = 3382u;
+
+// [function] ArgScript_Expression_ParsePrimary | uint32_t ArgScript_Expression_ParsePrimary(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Parses a primary ArgScript expression (parenthesized sub-expression or [a-zA-Z][a-zA-Z0-9_]* identifier including 'true'/'false'), tagged 'Services/ArgScript/Expression/varName'.
+// RVAs: retail_167=0x00007F00, steam_167=0x00007EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Expression_ParsePrimary = 3387u;
+
+// [function] ArgScript_Construct | void ArgScript_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a 0x60-byte ArgScript object (matching the vtables, layout, and ElapsedClock init inlined in 0x00009A20) with allocator tag 'Services/ArgScript/'.
+// RVAs: retail_167=0x00009680, steam_167=0x00009780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Construct = 3432u;
+
+// [function] ArgScriptParser_Create | uint32_t * ArgScriptParser_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by Audio_ResourceConfiguration_Construct and DeviceConfig_RunGraphicsRules; allocates 0x198 bytes tagged 'Services/ArgScript/ArgScript' and initializes the parser vtable and sub-objects.
+// RVAs: retail_167=0x000099F0, steam_167=0x00009AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScriptParser_Create = 3439u;
+
+// [function] ArgScript_Create | uint32_t * ArgScript_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x60 bytes with tag 'Services/ArgScript/ArgScript' and constructs the ArgScript instance (identical field and vtable initialization to 0x00009680).
+// RVAs: retail_167=0x00009A20, steam_167=0x00009B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Create = 3440u;
 
 // [function] ArgScriptBoolFunction_EvalFloatError | double __thiscall ArgScriptBoolFunction_EvalFloatError(void *this, void *lexer)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Reports 'boolean function' error when boolean expression function is evaluated as float
@@ -16268,6 +16313,11 @@ inline constexpr uint32_t ArgScriptParser_ProcessStream = 3549u;
 // RVAs: retail_167=0x0000C6A0, steam_167=0x0000C820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptCmd_Define_GetDescription = 3554u;
 
+// [function] ArgScript_cParser_ExpandParameters | void ArgScript_cParser_ExpandParameters(int *param_1,uint32_t param_2,uint32_t param_3,void **param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Scans ArgScript text for '&' parameter references and emits 'missing parameter name', 'bad parameter name', or "missing '}'" errors under 'Services/ArgScript/cParser/result'.
+// RVAs: retail_167=0x0000CC60, steam_167=0x0000CEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_cParser_ExpandParameters = 3562u;
+
 // [function] ArgScriptCmd_Define_ParseLine | void __thiscall ArgScriptCmd_Define_ParseLine(void *this, void *line)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'define' command handler
 // RVAs: retail_167=0x0000D5E0, steam_167=0x0000D6C0, ea_169=unmapped, origin_169=unmapped
@@ -16312,6 +16362,16 @@ inline constexpr uint32_t ArgScriptCmd_If_ParseLine = 3592u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'undefine' command handler
 // RVAs: retail_167=0x0000EFE0, steam_167=0x0000F0C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptCmd_Undefine_ParseLine = 3594u;
+
+// [function] ArgScript_StringMap_GetOrInsert | int ArgScript_StringMap_GetOrInsert(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up or inserts a string entry in the hash map tagged 'Services/ArgScript/tString', returning the entry payload at +0x10.
+// RVAs: retail_167=0x0000F310, steam_167=0x0000F3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_StringMap_GetOrInsert = 3599u;
+
+// [function] ArgScriptParser_SetVariable | void ArgScriptParser_SetVariable(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Assigns an ArgScript variable using tag 'Services/ArgScript/tString', called by ArgScriptCmd_Set_ParseLine, ArgScriptCmd_Sete_ParseLine, and ArgScriptCmd_Setb_ParseLine.
+// RVAs: retail_167=0x0000F520, steam_167=0x0000F600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScriptParser_SetVariable = 3602u;
 
 // [function] ArgScriptCmd_Set_ParseLine | void __thiscall ArgScriptCmd_Set_ParseLine(void *this, void *line)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'set' command handler
@@ -16487,6 +16547,16 @@ inline constexpr uint32_t Canvas_SetStyle = 3668u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_Canvas slot 13/45 measuring/copying the wide string and passing it to Win32 SetWindowTextW on HWND +0x70.
 // RVAs: retail_167=0x000122B0, steam_167=0x00012380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Canvas_SetWindowText = 3669u;
+
+// [function] EAApp_IMEStringDataVector_Resize | void EAApp_IMEStringDataVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x10-byte string elements using allocator tag 'Services/EAApp/IME/StringData'.
+// RVAs: retail_167=0x000133A0, steam_167=0x000133C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAApp_IMEStringDataVector_Resize = 3703u;
+
+// [function] EAApp_IME_GetCandidateList | void EAApp_IME_GetCandidateList(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Queries Windows IME candidate lists via ImmGetContext/ImmGetCandidateListW using tags 'Services/EAApp/IME/pCandidateListData' and 'Services/EAApp/IME/StringData'.
+// RVAs: retail_167=0x000134C0, steam_167=0x000134E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAApp_IME_GetCandidateList = 3705u;
 
 // [function] IMEMsgData_Alloc | uint32_t IMEMsgData_Alloc(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint8_t *param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/EAApp/IME/MsgData'
@@ -19198,6 +19268,16 @@ inline constexpr uint32_t EAGimex_BlitIndexedToSurface16 = 4352u;
 // RVAs: retail_167=0x00045400, steam_167=0x00045430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_Factory_Construct = 4354u;
 
+// [function] EAGimex_galloc | void EAGimex_galloc(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Calls EAAllocator_AllocTagged with tag 'UI/EAGimex/galloc'; called by EAGimex_JpegAbout, EAGimex_JpegOpen, and EAGimex_JpegDecode.
+// RVAs: retail_167=0x00046150, steam_167=0x00046180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_galloc = 4363u;
+
+// [function] EALocale_NormalizeLocaleCode | uint32_t * EALocale_NormalizeLocaleCode(uint32_t *param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Extracts and normalizes a 2-char language or 5-char 'xx-yy' locale code (checking '-' at offset 4) into a 'Services/EALocale/String'.
+// RVAs: retail_167=0x000484D0, steam_167=0x00048450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EALocale_NormalizeLocaleCode = 4412u;
+
 // [function] MessageDispatch_GetCurrent | undefined4 __stdcall MessageDispatch_GetCurrent(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0004C4F0, steam_167=0x0004C470, ea_169=unmapped, origin_169=unmapped
@@ -19282,6 +19362,11 @@ inline constexpr uint32_t EAText_BmpFont_RenderGlyphBitmap = 4506u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAText BmpFont (tag 'UI/EAText/BmpFont/BmpTextureInfo')
 // RVAs: retail_167=0x0004ED40, steam_167=0x0004EE50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_BmpFont_Construct = 4511u;
+
+// [function] EAText_BmpFont_ConstructWithAllocator | void EAText_BmpFont_ConstructWithAllocator(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Calls base font constructor with allocator param_1, sets BmpFont vtable, and initializes 'UI/EAText/BmpFont/BmpGlyphMetricsMap', 'KerningMap', and 'CharGlyphMap'.
+// RVAs: retail_167=0x0004EE00, steam_167=0x0004EF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_BmpFont_ConstructWithAllocator = 4513u;
 
 // [function] EAText_BmpFont_Open | char EAText_BmpFont_Open(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Locks CS, checks already-open flag, loads first stream via s3al_fn_4515 and remaining streams via slot 31 (+0x7c).
@@ -19523,6 +19608,11 @@ inline constexpr uint32_t EAText_PolygonFont_DeletingDtor = 4780u;
 // RVAs: retail_167=0x0005EFE0, steam_167=0x0005EE80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextStyle_Initialize = 4788u;
 
+// [function] EAText_StyleManager_Construct | void EAText_StyleManager_Construct(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by EATextService_Construct; sets vtables, initializes the style map tagged 'UI/EAText/mStyleMap', and calls InitializeCriticalSection.
+// RVAs: retail_167=0x0005FA50, steam_167=0x0005F7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_StyleManager_Construct = 4799u;
+
 // [function] EAText_TextStyleReader_Construct | void EAText_TextStyleReader_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAText_TextStyleReader.
 // RVAs: retail_167=0x000623F0, steam_167=0x00062140, ea_169=unmapped, origin_169=unmapped
@@ -19532,6 +19622,16 @@ inline constexpr uint32_t EAText_TextStyleReader_Construct = 4858u;
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAText_Typesetter.
 // RVAs: retail_167=0x00066910, steam_167=0x000667E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_Typesetter_Construct = 4932u;
+
+// [function] EAText_Bitmap32_Init | bool EAText_Bitmap32_Init(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes a 32-bit-per-pixel EAText bitmap buffer (size w*h*4, stride w*4) using tag 'UI/EAText/Bitmap8'.
+// RVAs: retail_167=0x00067D90, steam_167=0x00067C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap32_Init = 4954u;
+
+// [function] EAText_Bitmap8_Init | bool EAText_Bitmap8_Init(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes an 8-bit-per-pixel EAText bitmap buffer (size w*h, stride w) using tag 'UI/EAText/Bitmap8'.
+// RVAs: retail_167=0x00067E90, steam_167=0x00067D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_Bitmap8_Init = 4958u;
 
 // [function] IStream_Release | int IStream_Release(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Decrements reference count at in_ECX[3] in vt_IStream slot 17, calling slot 0 and allocator +0x2c slot 3 when reaching zero.
@@ -19607,6 +19707,11 @@ inline constexpr uint32_t XMLWriter_Construct = 5095u;
 // Wave 86: parallel Steam-matched vtables & writers: Destructor for XMLWriter (vtable 0x00BAE684) called by XMLWriter_DeletingDtor to release the underlying stream via slot +8.
 // RVAs: retail_167=0x00071F40, steam_167=0x00072050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XMLWriter_Destruct = 5096u;
+
+// [function] Type1_ExtractFontName | uint8_t * Type1_ExtractFontName(uint32_t *param_1,uint32_t param_2,short param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Searches a Type 1 font dictionary for '/FamilyName' (param_3==3) or '/FullName' (param_3==4) and copies the parenthesized string (up to 0x50 bytes) into a newly allocated buffer.
+// RVAs: retail_167=0x000833A0, steam_167=0x000834B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Type1_ExtractFontName = 5317u;
 
 // [function] InputMan_DetectXInputController | void InputMan_DetectXInputController(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Controller', 'XInput Controller', 'xbox'
@@ -20003,6 +20108,16 @@ inline constexpr uint32_t ResourceManager_LoadDecodedResource = 6023u;
 // RVAs: retail_167=0x000B12B0, steam_167=0x000B10E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceManager_FindFactoryForType = 6045u;
 
+// [function] ResourceMan_UInt32StringMap_FindOrInsert | int ResourceMan_UInt32StringMap_FindOrInsert(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a 32-bit key in a hash map and inserts an empty string16 tagged 'ResourceSystem/ResourceMan/String' if missing, returning a pointer to the value.
+// RVAs: retail_167=0x000B1FA0, steam_167=0x000B1DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_UInt32StringMap_FindOrInsert = 6064u;
+
+// [function] ResourceMan_ResourceKeyStringMap_FindOrInsert | int ResourceMan_ResourceKeyStringMap_FindOrInsert(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a 16-byte key via DbpfIndex_FindIterator and inserts an empty string16 tagged 'ResourceSystem/ResourceMan/String' if missing, returning a pointer to the value.
+// RVAs: retail_167=0x000B2050, steam_167=0x000B1E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_ResourceKeyStringMap_FindOrInsert = 6065u;
+
 // [function] ResourceMan_Shutdown | uint32_t ResourceMan_Shutdown(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Called by ResourceSystem_ShutdownServices; clears the initialized flag at this + 4 and shuts down registered factory entries.
 // RVAs: retail_167=0x000B2940, steam_167=0x000B2770, ea_169=unmapped, origin_169=unmapped
@@ -20033,6 +20148,16 @@ inline constexpr uint32_t ResourceMan_DeletingDtor = 6082u;
 // RVAs: retail_167=0x000B47A0, steam_167=0x000B4560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomNode_Destruct = 6117u;
 
+// [function] UTFXML_DomAttribute_CopyConstruct | void UTFXML_DomAttribute_CopyConstruct(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copy-constructs the two eastl::string members tagged 'Services/UTFXML/DomAttribute' with self-assignment guards.
+// RVAs: retail_167=0x000B4830, steam_167=0x000B45F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomAttribute_CopyConstruct = 6119u;
+
+// [function] UTFXML_DomNode_ConstructBase | void UTFXML_DomNode_ConstructBase(uint32_t param_1,char *param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Base constructor invoked by UTFXML_DomDocument_Construct, UTFXML_DomNode_Construct, and UTFXML_DomProcessingInstruction_Construct; initializes node type, name string, and child list tagged 'Services/UTFXML/DomNode'.
+// RVAs: retail_167=0x000B48B0, steam_167=0x000B4670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomNode_ConstructBase = 6120u;
+
 // [function] UTFXML_DomDocument_Construct | void UTFXML_DomDocument_Construct(uint32_t param_1,uint32_t param_2)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomDocument (vtable 0x00BB405C) by calling the DomNode base constructor with node type 1.
 // RVAs: retail_167=0x000B4960, steam_167=0x000B4720, ea_169=unmapped, origin_169=unmapped
@@ -20057,6 +20182,11 @@ inline constexpr uint32_t UTFXML_DomEntityRef_Construct = 6124u;
 // Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomDeclaration (vtable 0x00BB40CC) by calling the DomNode base constructor with the supplied node type.
 // RVAs: retail_167=0x000B4A30, steam_167=0x000B4810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomDeclaration_Construct = 6126u;
+
+// [function] UTFXML_DomAttribute_Construct | void UTFXML_DomAttribute_Construct(char *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs both name and value eastl::string members from C-strings using allocator param_3 and tag 'Services/UTFXML/DomAttribute'.
+// RVAs: retail_167=0x000B4B30, steam_167=0x000B48F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomAttribute_Construct = 6129u;
 
 // [function] UTFXML_DomPrologue_Construct | void UTFXML_DomPrologue_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomPrologue (vtable 0x00BB4104) with node name 'xml' and tag 'Services/UTFXML/DomPrologue'.
@@ -20143,15 +20273,40 @@ inline constexpr uint32_t UTFXML_DomEntityRef_Clone = 6148u;
 // RVAs: retail_167=0x000B5270, steam_167=0x000B5030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomDeclaration_Clone = 6149u;
 
+// [function] UTFXML_XmlDomReader_Build | uint32_t UTFXML_XmlDomReader_Build(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Builds a UTFXML DOM tree from the XmlReader stream by looping on read and allocating node types on the document allocator (tags 'Services/UTFXML/DomElement', 'DomComment', 'DomCharacterData', 'DomProcessingInstruction', 'DomPrologue', 'vers
+// RVAs: retail_167=0x000B52B0, steam_167=0x000B5070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlDomReader_Build = 6150u;
+
 // [function] UTFXML_DomElement_Clone | uint32_t UTFXML_DomElement_Clone(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_UTFXML_DomNode slot 1 override allocates 0x4c bytes tagged 'Services/UTFXML/DomElement' and copy-constructs a DomElement via s3al_fn_6151.
 // RVAs: retail_167=0x000B5680, steam_167=0x000B5440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomElement_Clone = 6152u;
 
+// [function] UTFXML_XmlReader_StrDup | int UTFXML_XmlReader_StrDup(int *param_1,char *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Duplicates a null-terminated C string via the supplied allocator using tag 'Services/UTFXML/XmlReader/StrDup'.
+// RVAs: retail_167=0x000B5C70, steam_167=0x000B5A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_StrDup = 6159u;
+
+// [function] UTFXML_XmlReader_PushInputStream | void UTFXML_XmlReader_PushInputStream(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Pushes an input stream and 0x2000-byte default buffer onto the XML reader stack with tags 'Services/UTFXML/XmlReader/InputStream' and error codes 0x2a7c0007/0x2a7c0003.
+// RVAs: retail_167=0x000B6C00, steam_167=0x000B69C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_PushInputStream = 6177u;
+
+// [function] UTFXML_XmlReader_PushInputBuffer | void UTFXML_XmlReader_PushInputBuffer(uint32_t param_1,char param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Pushes a memory input buffer onto the UTFXML XmlReader input stack (max depth 0x10), optionally copying the buffer and reporting OOM code 0x2a7c0003 (tags 'Services/UTFXML/XmlReader/InputStream', 'Services/UTFXML/XmlReader/InputStream/Buffe
+// RVAs: retail_167=0x000B6D40, steam_167=0x000B6B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlReader_PushInputBuffer = 6178u;
+
 // [function] UTFXML_XmlReader_Construct | void UTFXML_XmlReader_Construct(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs UTFXML XmlReader (tags EntityDecls/Attributes)
 // RVAs: retail_167=0x000B8890, steam_167=0x000B8480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlReader_Construct = 6193u;
+
+// [function] UTFXML_XmlTokenBuffer_ExpandBuffer | void UTFXML_XmlTokenBuffer_ExpandBuffer(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Grows the linked UTFXML token buffer (doubling from 0x2000 bytes) using tag 'Services/UTFXML/XmlTokenBuffer' and copies existing token bytes.
+// RVAs: retail_167=0x000B8A30, steam_167=0x000B8620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlTokenBuffer_ExpandBuffer = 6197u;
 
 // [function] XmlParser_SetUserData | void __cdecl XmlParser_SetUserData(void * parser, void * userData)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20223,10 +20378,25 @@ inline constexpr uint32_t EACallStack_EntryCache_DeletingDtor = 6522u;
 // RVAs: retail_167=0x000CF520, steam_167=0x000CF390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_FindSymbolFile = 6532u;
 
+// [function] EACallstack_AddressRepEntry_Construct | int EACallstack_AddressRepEntry_Construct(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes the four eastl::string members tagged 'Services/EACallStack/EACallstack/AddressRepEntry' with allocator param_1 (or default) and clears +0x60..+0x63.
+// RVAs: retail_167=0x000CFCF0, steam_167=0x000CFC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_AddressRepEntry_Construct = 6542u;
+
+// [function] EACallstack_CreateSymbolDatabase | uint32_t EACallstack_CreateSymbolDatabase(int param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Calls EACallstack_FindSymbolFile and switches to allocate and construct MapFileMSVC, MapFileGCC3, PDBFileWin32, or DWARF2File using the EACallstack symbol database allocator tags; called by EACallstack_OpenSymbolDB.
+// RVAs: retail_167=0x000D0140, steam_167=0x000D0060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_CreateSymbolDatabase = 6551u;
+
 // [function] EACallstack_OpenSymbolDB | void EACallstack_OpenSymbolDB(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.map', '.pdb'
 // RVAs: retail_167=0x000D0290, steam_167=0x000D01B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_OpenSymbolDB = 6552u;
+
+// [function] EACallstack_AddressRepLookupSet_AddDatabaseFile | int EACallstack_AddressRepLookupSet_AddDatabaseFile(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Checks capacity (< 0x40), verifies file existence via EAIO_FileExistsW, and searches directory entries to register a symbol database path in EACallstack AddressRepLookupSet ('Services/EACallStack/EACallstack/AddressRepLookupSet').
+// RVAs: retail_167=0x000D0370, steam_167=0x000D0290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_AddressRepLookupSet_AddDatabaseFile = 6553u;
 
 // [function] EACallstack_AddressRepLookup_Construct | void EACallstack_AddressRepLookup_Construct(int param_1)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EACallstack_AddressRepLookup.
@@ -20403,6 +20573,11 @@ inline constexpr uint32_t EAProfiler_ProfilerTimestamper_Construct = 6668u;
 // RVAs: retail_167=0x000D5A60, steam_167=0x000D5870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProfileHelperServices_Init = 6670u;
 
+// [function] ExceptionHandler_SetEnabled | uint32_t ExceptionHandler_SetEnabled(char param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and installs or tears down the exception handler tagged 'Debug/ExceptionHandler/ExceptionHandler' via SetUnhandledExceptionFilter.
+// RVAs: retail_167=0x000D7400, steam_167=0x000D71D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExceptionHandler_SetEnabled = 6712u;
+
 // [function] ExceptionHandler_BuildDescription | void ExceptionHandler_BuildDescription(void)
 // Wave 77-79: Globally-unique slash tag 'Debug/ExceptionHandler/BuildDescription'.
 // RVAs: retail_167=0x000D74C0, steam_167=0x000D7290, ea_169=unmapped, origin_169=unmapped
@@ -20488,6 +20663,16 @@ inline constexpr uint32_t QueryableFactories_ConstructTables = 6771u;
 // RVAs: retail_167=0x000D9C70, steam_167=0x000D9AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t QueryableFactoriesTable_DeletingDtor = 6772u;
 
+// [function] EAIO_PathString16_Construct | void EAIO_PathString16_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Default constructor for PathString16 tagged 'Services/EAIO/PathString', pointing inline UTF-16 begin/end/capacity pointers into the embedded buffer and initializing the EAIO allocator via s3al_fn_6773.
+// RVAs: retail_167=0x000DA320, steam_167=0x000DA160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_PathString16_Construct = 6784u;
+
+// [function] EAIO_EntryFindFirst | int EAIO_EntryFindFirst(short *param_1,uint16_t *param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements EAIO EntryFindFirst for wide paths, defaulting the filter pattern to '*' (0x002A) and allocating with tags 'Services/EAIO/PathString' and 'Services/EAIO/EAFileDirectory/EntryFindData'.
+// RVAs: retail_167=0x000DA360, steam_167=0x000DA1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_EntryFindFirst = 6785u;
+
 // [function] FileReadStream_Release | int FileReadStream_Release(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_FileReadStream slot 2/20: decrements refcount at in_ECX[0x84] and invokes vtable slot 0 with arg 1 to self-delete when it drops below 2.
 // RVAs: retail_167=0x000DB560, steam_167=0x000DB390, ea_169=unmapped, origin_169=unmapped
@@ -20537,6 +20722,21 @@ inline constexpr uint32_t FilePath_GetTempDirectoryW = 6837u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resolves Windows special folder via SHELL32!SHGetFolderPathW
 // RVAs: retail_167=0x000DC2D0, steam_167=0x000DC100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_GetSpecialFolderPathW = 6844u;
+
+// [function] EAIO_File_Remove | bool EAIO_File_Remove(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts param_1 to a wide 'Services/EAIO/PathString', calls DeleteFileW, frees any heap allocation, and returns true on success.
+// RVAs: retail_167=0x000DC640, steam_167=0x000DC340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_File_Remove = 6846u;
+
+// [function] EAIO_MakeTempPathNameW | uint32_t EAIO_MakeTempPathNameW(int param_1,uint8_t *param_2,uint32_t param_3,short *param_4,uint32_t param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Matches upstream EA::IO::MakeTempPathNameW using _time64, FilePath_GetTempDirectoryW fallback when param_2 is null, buffer length 0x104, and tag 'Services/EAIO/PathString'.
+// RVAs: retail_167=0x000DC7A0, steam_167=0x000DC4A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_MakeTempPathNameW = 6848u;
+
+// [function] EAIO_MakeTempPathName | uint32_t EAIO_MakeTempPathName(int param_1,int *param_2,uint32_t param_3,char *param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Generates a temporary file path seeded with _time64(0) and defaulting the extension parameter to '.tmp', tagged 'Services/EAIO/PathString' and matching EAIO::MakeTempPathName's 5-arg callsite at 0x005ED720.
+// RVAs: retail_167=0x000DCA50, steam_167=0x000DC750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_MakeTempPathName = 6849u;
 
 // [function] Stream_ReadBoolean | bool Stream_ReadBoolean(void * stream, void * outBoolean)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20608,6 +20808,11 @@ inline constexpr uint32_t Stream_WriteUInt32 = 6879u;
 // RVAs: retail_167=0x000DE100, steam_167=0x000DDD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_WriteUInt64ArrayByByteOrder = 6884u;
 
+// [function] EAIO_StreamBuffer_Realloc | int EAIO_StreamBuffer_Realloc(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reallocates a StreamBuffer backing buffer using tag 'Services/EAIO/StreamBuffer', copying up to the smaller size and freeing the old pointer.
+// RVAs: retail_167=0x000DE3B0, steam_167=0x000DE010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_StreamBuffer_Realloc = 6890u;
+
 // [function] StreamBuffer_Construct | void StreamBuffer_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
 // Wave 86: parallel Steam-matched vtables & writers: Constructor for EAIO StreamBuffer (vtable 0x00BB947C) configuring read/write buffer sizes, stream, and ICoreAllocator pointer.
 // RVAs: retail_167=0x000DEB20, steam_167=0x000DE780, ea_169=unmapped, origin_169=unmapped
@@ -20627,6 +20832,16 @@ inline constexpr uint32_t StreamBuffer_DeletingDtor = 6909u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000DEE00, steam_167=0x000DEA80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MemoryBacking_ReleaseReference = 6921u;
+
+// [function] MemoryStream_SharedPointer_Construct | void MemoryStream_SharedPointer_Construct(uint32_t param_1,int *param_2,void *param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs the EAStreamMemory SharedPointer backing object tagged 'Services/EAIO/EAStreamMemory/data', allocating the buffer via the provided or default EAIO allocator with refcount 0 and owned flag 1; called by MemoryStream_ReplaceBackingC
+// RVAs: retail_167=0x000DEF60, steam_167=0x000DEBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_SharedPointer_Construct = 6925u;
+
+// [function] EAIO_MemoryStream_SetData | uint8_t EAIO_MemoryStream_SetData(int param_1,int param_2,char param_3,uint8_t param_4,int *param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EA::IO::MemoryStream::SetData implementation allocating backing storage with tags 'Services/EAIO/EAStreamMemory/data' and 'Services/EAIO/EAStreamMemory/ptr'.
+// RVAs: retail_167=0x000DF010, steam_167=0x000DEC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_MemoryStream_SetData = 6927u;
 
 // [function] MemoryStream_ReplaceBackingCapacity
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20673,10 +20888,20 @@ inline constexpr uint32_t ElapsedClock_Restart = 7048u;
 // RVAs: retail_167=0x000E38E0, steam_167=0x000E33D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf16_CompareLowByteCaseFoldedPrefix = 7049u;
 
+// [function] EATrace_TraceHelperTable_Create | uint32_t * EATrace_TraceHelperTable_Create(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and constructs the 0x58-byte TraceHelperTable object tagged 'Debug/EATrace/TraceHelperTable' via EA_AllocObject_A, initializing its dual vtables and zeroing the atomic refcount at offset 0x50.
+// RVAs: retail_167=0x000E3CA0, steam_167=0x000E3760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATrace_TraceHelperTable_Create = 7068u;
+
 // [function] Debug_GetLogTraceHelpers | void * Debug_GetLogTraceHelpers(void)
 // Wave 68: Returns lazy-initialized LogTraceHelpers singleton (tag 'Debug/LogTraceHelpers').
 // RVAs: retail_167=0x000E3E00, steam_167=0x000E38C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Debug_GetLogTraceHelpers = 7071u;
+
+// [function] EATrace_TraceHelper_Create | uint32_t EATrace_TraceHelper_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Under DualModeLock, allocates a 0x28-byte object from DefaultAllocator tagged 'Debug/EATrace/TraceHelper' and initializes it via s3al_fn_7072.
+// RVAs: retail_167=0x000E3F90, steam_167=0x000E3A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATrace_TraceHelper_Create = 7075u;
 
 // [function] EATrace_TempTraceHelperMap_Construct | void EATrace_TempTraceHelperMap_Construct(void)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EATrace_TempTraceHelperMap.
@@ -20703,10 +20928,35 @@ inline constexpr uint32_t EAAllocator_AllocTagged = 7091u;
 // RVAs: retail_167=0x000E4520, steam_167=0x000E3FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAAllocator_Memalign = 7092u;
 
+// [function] ZoneObject_Alloc | uint32_t * ZoneObject_Alloc(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a ZoneObject with a 0x10-byte allocator header from DefaultAllocator() using tag 'Services/MemoryMan/ZoneObject'.
+// RVAs: retail_167=0x000E46E0, steam_167=0x000E4170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ZoneObject_Alloc = 7097u;
+
+// [function] ZoneObject_AllocFromAllocator | uint32_t * ZoneObject_AllocFromAllocator(int param_1,int *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a ZoneObject with a 0x10-byte allocator header from the given allocator (falling back to DefaultAllocator()) using tag 'Services/MemoryMan/ZoneObject'.
+// RVAs: retail_167=0x000E4720, steam_167=0x000E41B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ZoneObject_AllocFromAllocator = 7098u;
+
+// [function] EACallback_Processor_Construct | void EACallback_Processor_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes vtable, allocator tag 'Services/UTFFoundation/EACallback/Processor', stopwatch, callback lists, RNG seed, and queue.
+// RVAs: retail_167=0x000E9250, steam_167=0x000E8CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallback_Processor_Construct = 7177u;
+
+// [function] EACallback_Init | uint32_t EACallback_Init(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes the global EACallback allocator and allocates one 'Services/UTFFoundation/EACallback/Stopwatch' and two 'Services/UTFFoundation/EACallback/Processor' instances.
+// RVAs: retail_167=0x000E9580, steam_167=0x000E9000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallback_Init = 7179u;
+
 // [function] Clipboard_SetData | uint8_t Clipboard_SetData(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] OpenClipboard -> EmptyClipboard -> SetClipboardData -> CloseClipboard
 // RVAs: retail_167=0x000E9960, steam_167=0x000E93E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Clipboard_SetData = 7185u;
+
+// [function] EAClipboard_CreateText16Data | int * EAClipboard_CreateText16Data(uint32_t param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a UTF-16 clipboard data object of size count*2+0x1a tagged 'Services/UTFFoundation/EAClipboard/data', constructs it via s3al_fn_7186, and AddRefs via vslot +4; called by UiTextEdit_HandleKeyDown.
+// RVAs: retail_167=0x000E9AA0, steam_167=0x000E9500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAClipboard_CreateText16Data = 7187u;
 
 // [function] Clipboard_DestroyViewerWindow | uint32_t Clipboard_DestroyViewerWindow(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ChangeClipboardChain -> DestroyWindow
@@ -20717,6 +20967,11 @@ inline constexpr uint32_t Clipboard_DestroyViewerWindow = 7193u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/UTFFoundation/EAClipboard/Clipboard'
 // RVAs: retail_167=0x000E9E90, steam_167=0x000E98F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Clipboard_Alloc = 7196u;
+
+// [function] EAClipboard_SetData | uint8_t EAClipboard_SetData(uint8_t param_1,uint32_t param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a refcounted 'Services/UTFFoundation/EAClipboard/data' object sized param_3*2+0x1a, locks clipboard state, replaces *(unaff_EBX+0x150), and stores param_1 at +0x154.
+// RVAs: retail_167=0x000E9EF0, steam_167=0x000E9950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAClipboard_SetData = 7197u;
 
 // [function] Clipboard_UnregisterViewer | uint32_t Clipboard_UnregisterViewer(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ChangeClipboardChain -> DestroyWindow
@@ -20773,6 +21028,11 @@ inline constexpr uint32_t GameUtils_IsValidFilename = 7295u;
 // RVAs: retail_167=0x000EE940, steam_167=0x000EE330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_NormalizeUNCPath = 7296u;
 
+// [function] EAIniFile_ReserveBuffer | void EAIniFile_ReserveBuffer(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reserves a UTF-16 buffer (count * 2 bytes) with tag 'Services/UTFFoundation/EAIniFile', freeing the previous heap buffer if not using the inline buffer.
+// RVAs: retail_167=0x000EF6A0, steam_167=0x000EF0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_ReserveBuffer = 7309u;
+
 // [function] EAIniFile_Alloc | void EAIniFile_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/UTFFoundation/EAIniFile'
 // RVAs: retail_167=0x000EF710, steam_167=0x000EF150, ea_169=unmapped, origin_169=unmapped
@@ -20797,6 +21057,11 @@ inline constexpr uint32_t UTFFoundation_EAIniFile_Construct = 7341u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor writing vt_UTFFoundation_EAIniFile
 // RVAs: retail_167=0x000F0D20, steam_167=0x000F08D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFFoundation_EAIniFile_Destruct = 7342u;
+
+// [function] IniFile_EnumSections | uint32_t IniFile_EnumSections(void *param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Iterates INI sections into a list tagged 'Services/UTFFoundation/INI/SectionList' and invokes the caller-supplied callback.
+// RVAs: retail_167=0x000F16C0, steam_167=0x000F1270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IniFile_EnumSections = 7345u;
 
 // [function] UTFFoundation_EAIniFile_ConstructEx | void UTFFoundation_EAIniFile_ConstructEx(uint8_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs EAIniFile with flags/allocator
@@ -20863,6 +21128,11 @@ inline constexpr uint32_t ServicesEASharedLibrary_Construct = 7381u;
 // RVAs: retail_167=0x000F2DC0, steam_167=0x000F29E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesEASharedLibrary_Create = 7382u;
 
+// [function] EASharedLibraryManager_FindOrCreate | int * EASharedLibraryManager_FindOrCreate(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Searches the shared library vector by UTF-16 name under DualModeLock and allocates a 0x60-byte 'Services/UTFFoundation/EASharedLibrary' instance on miss.
+// RVAs: retail_167=0x000F2E80, steam_167=0x000F2AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASharedLibraryManager_FindOrCreate = 7383u;
+
 // [function] ElapsedClock_InitializeCalibrationScales | undefined __stdcall ElapsedClock_InitializeCalibrationScales(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F3160, steam_167=0x000F2D60, ea_169=unmapped, origin_169=unmapped
@@ -20908,6 +21178,11 @@ inline constexpr uint32_t EaString_FromUtf8Bytes = 7404u;
 // RVAs: retail_167=0x000F3CC0, steam_167=0x000F38C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf_ConvertWideSpanToByteStorage = 7406u;
 
+// [function] Utf_ConvertEncodingUnitsViaUtf16 | int Utf_ConvertEncodingUnitsViaUtf16(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5,uint32_t param_6)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts text units via an intermediate UTF-16 stack buffer (heap-allocated with tag 'Services/UTFFoundation/EATextEncoding' if > 0x200 bytes) using Utf_ConvertEncodingUnits.
+// RVAs: retail_167=0x000F3FD0, steam_167=0x000F3BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf_ConvertEncodingUnitsViaUtf16 = 7412u;
+
 // [function] Utf_GetTrailingByteCount | int __cdecl Utf_GetTrailingByteCount(byte * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F40D0, steam_167=0x000F3CA0, ea_169=unmapped, origin_169=unmapped
@@ -20927,6 +21202,26 @@ inline constexpr uint32_t Utf_EncodeWideBufferReportedLength = 7416u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F46E0, steam_167=0x000F42B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Utf_DecodeByteBufferWithOptionalTerminator = 7417u;
+
+// [function] EATextEncoding_DecodeToUtf16 | uint32_t EATextEncoding_DecodeToUtf16(int param_1,uint32_t param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Decodes a byte buffer from encoding param_3 (1/0x10=UTF-16, 2=GetACP(), else Utf_ConvertEncodingUnits) into UTF-16 using 'Services/UTFFoundation/EATextEncoding' heap fallback.
+// RVAs: retail_167=0x000F4730, steam_167=0x000F4300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextEncoding_DecodeToUtf16 = 7418u;
+
+// [function] EATextEncoding_ConvertEncoding | int EATextEncoding_ConvertEncoding(int param_1,int param_2,int param_3,uint32_t param_4,int param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts a byte buffer from encoding param_3 to param_5 (mapping 1->0x10 and 2->GetACP()) using 'Services/UTFFoundation/EATextEncoding' heap fallback for outputs >= 0x180 bytes.
+// RVAs: retail_167=0x000F4830, steam_167=0x000F4400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextEncoding_ConvertEncoding = 7419u;
+
+// [function] UTFFoundation_ParseDelimitedText | uint32_t UTFFoundation_ParseDelimitedText(short *param_1,int *param_2,short param_3,int *param_4,uint32_t param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Splits a UTF-16 string by a delimiter character (defaulting length -1 to string length and skipping leading spaces/tabs), tagged 'Services/UTFFoundation/ParseDelimitedText'.
+// RVAs: retail_167=0x000F4AD0, steam_167=0x000F4930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_ParseDelimitedText = 7425u;
+
+// [function] UTFFoundation_ParseDelimitedText8 | uint32_t UTFFoundation_ParseDelimitedText8(int *param_1,uint32_t param_2,char param_3,int *param_4,uint32_t param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: 8-bit char overload that trims leading spaces/tabs and splits delimited text into a string vector (tag 'Services/UTFFoundation/ParseDelimitedText'; called with ';' and '=' delimiters).
+// RVAs: retail_167=0x000F50E0, steam_167=0x000F4F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_ParseDelimitedText8 = 7427u;
 
 // [function] Variant_AssignUInt32 | void * Variant_AssignUInt32(void * this, uint * value32)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21023,6 +21318,16 @@ inline constexpr uint32_t CString_CompareFoldedTableBytes = 7589u;
 // RVAs: retail_167=0x000FFF10, steam_167=0x000FFCE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConsoleCommandText_ReadTokenBounds = 7596u;
 
+// [function] EATextUtil_WildcardMatchW | uint8_t EATextUtil_WildcardMatchW(uint32_t param_1,uint32_t param_2,char param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Wide-char wildcard matcher allocating lowercase scratch buffers tagged 'EATextUtil/StringAllocated/char16[]' and 'EATextUtil/PatternAllocated/char16[]' when case-insensitive.
+// RVAs: retail_167=0x00100320, steam_167=0x001000F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextUtil_WildcardMatchW = 7602u;
+
+// [function] EATextUtil_WildcardMatchA | uint8_t EATextUtil_WildcardMatchA(uint32_t param_1,uint32_t param_2,char param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Narrow-char wildcard matcher allocating lowercase scratch buffers tagged 'EATextUtil/StringAllocated/char[]' and 'EATextUtil/PatternAllocated/char[]'; called by ArgScriptFn_Match_EvalBool and ArgScriptCmd_Help_ParseLine.
+// RVAs: retail_167=0x00100440, steam_167=0x00100210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextUtil_WildcardMatchA = 7603u;
+
 // [function] UInt128_Equal | uint32_t UInt128_Equal(int *param_1,int *param_2)
 // Wave 69: Compares two 128-bit values (4 dwords) for equality, returning 1 if equal.
 // RVAs: retail_167=0x00100CF0, steam_167=0x00100AC0, ea_169=unmapped, origin_169=unmapped
@@ -21037,6 +21342,11 @@ inline constexpr uint32_t UInt128_NotEqual = 7622u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Creates socket via WSASocketA and configures via WSAIoctl
 // RVAs: retail_167=0x00102200, steam_167=0x00101FD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NetSocket_CreateWithIoctl = 7641u;
+
+// [function] UTFSockets_CreateSocket | int * UTFSockets_CreateSocket(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Factory creating and AddRef'ing a 'UTFSockets/DatagramSocket' (type 2, 0x80 bytes) or 'UTFSockets/StreamSocket' (type 3, 0x84 bytes).
+// RVAs: retail_167=0x00102650, steam_167=0x00102410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFSockets_CreateSocket = 7656u;
 
 // [function] AddAtomicReference
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21132,6 +21442,11 @@ inline constexpr uint32_t Renderable2D_DeletingDtor = 7861u;
 // [verified: disassembly] Scalar deleting destructor in UTFWinRC_vtable
 // RVAs: retail_167=0x0010A080, steam_167=0x00109CA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFWinRC_DeletingDtor = 7863u;
+
+// [function] UTFWin_Window_Create | int UTFWin_Window_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x250 bytes with tag 'UI/UTFWin/Window', invokes Window_ctor, and returns the IWindow interface pointer at offset +4.
+// RVAs: retail_167=0x0010A110, steam_167=0x00109D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFWin_Window_Create = 7866u;
 
 // [function] UiFocusService_GetWindow | void * __thiscall UiFocusService_GetWindow(void * this, uint inputContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21323,6 +21638,11 @@ inline constexpr uint32_t UiEffectKind6_ResetVtablesAndConditionallyDestroy = 81
 // RVAs: retail_167=0x00116510, steam_167=0x001160F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BiStateControllerEffect_Create = 8104u;
 
+// [function] BiStateControllerEffect_CollectMatching | void BiStateControllerEffect_CollectMatching(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Traverses the window tree via vslot +0x110, queries IID 0x8f2b630b, matches vslot +0x1c against this+0x20, and collects matches for callers using 'UI/UTFWin/BiStateControllerEffect/TempProcList'.
+// RVAs: retail_167=0x00116580, steam_167=0x00116160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BiStateControllerEffect_CollectMatching = 8105u;
+
 // [function] ModelComponent_GetMaterialHash | uint __thiscall ModelComponent_GetMaterialHash(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00548870, steam_167=0x00116A90, ea_169=unmapped, origin_169=unmapped
@@ -21438,6 +21758,11 @@ inline constexpr uint32_t UiButton_UpdateContentBoundsAndRadioGroup = 8210u;
 // RVAs: retail_167=0x0011AC00, steam_167=0x0011A7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinButton_Create = 8212u;
 
+// [function] WinButton_CreateWithStandardDrawable | int * WinButton_CreateWithStandardDrawable(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x2e0-byte WinButton ('UI/UTFWin/WinButton'), configures it via WinButton_Construct, and attaches a 0x18-byte ButtonDrawableStandard ('UI/UTFWin/ButtonDrawableStandard').
+// RVAs: retail_167=0x0011ACB0, steam_167=0x0011A830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinButton_CreateWithStandardDrawable = 8213u;
+
 // [function] ButtonDrawableStandard_Create | uint32_t * ButtonDrawableStandard_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ButtonDrawableStandard'
 // RVAs: retail_167=0x0011ADA0, steam_167=0x0011A920, ea_169=unmapped, origin_169=unmapped
@@ -21472,6 +21797,11 @@ inline constexpr uint32_t CascadeEffect_DeletingDtor = 8230u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::CascadeEffect'
 // RVAs: retail_167=0x0011B210, steam_167=0x0011AD90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CascadeEffect_Create = 8231u;
+
+// [function] CircularAllocator_SetSize | void CircularAllocator_SetSize(int param_1,void *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes or frees the ring buffer in CircularAllocator, allocating with the supplied tag or defaulting to 'UI/UTFWin/CircularAllocator'.
+// RVAs: retail_167=0x0011B260, steam_167=0x0011ADE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CircularAllocator_SetSize = 8234u;
 
 // [function] CircularAllocator_Alloc | void CircularAllocator_Alloc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/UTFWin/CircularAllocator'
@@ -21873,6 +22203,11 @@ inline constexpr uint32_t UiGrid_OnMouseMove = 8654u;
 // RVAs: retail_167=0x00129520, steam_167=0x00129050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiGrid_HandleTrackedWindowChange = 8655u;
 
+// [function] UiGrid_SetCellPayload | uint32_t UiGrid_SetCellPayload(uint32_t param_1,uint32_t param_2,int *param_3,void *param_4,int param_5,int *param_6)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Retires any existing payload via UiGrid_RetireCellPayload, returns 0 for type 1, otherwise allocates/reuses a 0x1c-byte 'UI/UTFWin/Grid' cell payload and populates it.
+// RVAs: retail_167=0x00129910, steam_167=0x00129440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiGrid_SetCellPayload = 8659u;
+
 // [function] UiGrid_HandleKeyDown | uint32_t UiGrid_HandleKeyDown(int param_1,uint32_t param_2,uint32_t param_3)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_UiGrid slot 12 handles keyboard virtual key codes 0x21 (Page Up), 0x22 (Page Down), and 0x23 (End) when focus flag 0x4000000 is set.
 // RVAs: retail_167=0x00129C60, steam_167=0x001297F0, ea_169=unmapped, origin_169=unmapped
@@ -21887,6 +22222,11 @@ inline constexpr uint32_t UiGrid_OnMouseDown = 8666u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0012A340, steam_167=0x00129ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiGrid_AdmitAndPlaceCellWindow = 8667u;
+
+// [function] UiGrid_UInt32StringMap_FindOrInsert | int UiGrid_UInt32StringMap_FindOrInsert(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a 32-bit key in a hash map and inserts an empty string16 tagged 'UI/Grid' if missing, returning a pointer to the value.
+// RVAs: retail_167=0x0012A750, steam_167=0x0012A2E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiGrid_UInt32StringMap_FindOrInsert = 8676u;
 
 // [function] UiGrid_ClearCell | bool __thiscall UiGrid_ClearCell(void * this, int column, int row)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22398,6 +22738,11 @@ inline constexpr uint32_t WinScrollbar_Create = 9033u;
 // RVAs: retail_167=0x00139020, steam_167=0x00138D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScrollbarDrawable_Create = 9034u;
 
+// [function] WinScrollbar_CreateWithDrawable | int * WinScrollbar_CreateWithDrawable(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x320-byte WinScrollbar ('UI/UTFWin/WinScrollbar'), calls WinScrollbar_Construct, and attaches a 0x2c-byte ScrollbarDrawable ('UI/UTFWin/ScrollbarDrawable').
+// RVAs: retail_167=0x00139080, steam_167=0x00138DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinScrollbar_CreateWithDrawable = 9035u;
+
 // [function] WinSlider_QueryInterface | int WinSlider_QueryInterface(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinSlider
 // RVAs: retail_167=0x001391C0, steam_167=0x00138F10, ea_169=unmapped, origin_169=unmapped
@@ -22623,6 +22968,11 @@ inline constexpr uint32_t WinSpinner_Create = 9138u;
 // RVAs: retail_167=0x0013CFA0, steam_167=0x0013CD10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpinnerDrawable_Create = 9139u;
 
+// [function] WinSpinner_UpdateLayout | void WinSpinner_UpdateLayout(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Checks and clears the dirty flag (+0x270) on WinSpinner (tag 'UI/UTFWin/Controls/Spinner' near WinSpinner_Create), queries the drawable (+0x204) and window rect (vslot +0x38), and recalculates part layout for mode +0x26c.
+// RVAs: retail_167=0x0013D000, steam_167=0x0013CD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_UpdateLayout = 9140u;
+
 // [function] StaticRotate_QueryInterface | undefined StaticRotate_QueryInterface(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0013D350, steam_167=0x0013D0E0, ea_169=unmapped, origin_169=unmapped
@@ -22823,6 +23173,11 @@ inline constexpr uint32_t UiTextEdit_ValidateCurrentText = 9272u;
 // RVAs: retail_167=0x0013FF30, steam_167=0x0013FCC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiTextEdit_HandleCharacter = 9283u;
 
+// [function] WinTextEdit_UpdateScrollbar | void WinTextEdit_UpdateScrollbar(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Creates or removes a WinTextEdit scrollbar at offset +0x5d8 + axis*0x14 using tags 'UI/UTFWin/WinTextEdit/Scrollbar' and 'UI/UTFWin/WinTextEdit/ScrollbarDrawable'.
+// RVAs: retail_167=0x00140090, steam_167=0x0013FE20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTextEdit_UpdateScrollbar = 9285u;
+
 // [function] UiTextEdit_ReplaceSelection | bool __thiscall UiTextEdit_ReplaceSelection(void * this, void * characters, uint characterCount, bool notify)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001404D0, steam_167=0x00140220, ea_169=unmapped, origin_169=unmapped
@@ -22962,6 +23317,16 @@ inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_QueryInterface = 9454u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_UIEAUTFWinControlsWatchGraph (UI/UTFWin/EA::UTFWinControls::WatchGraph)
 // RVAs: retail_167=0x00148050, steam_167=0x00147D40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_Construct = 9459u;
+
+// [function] UIEAUTFWinControlsWatchGraph_SetHistoryLength | void UIEAUTFWinControlsWatchGraph_SetHistoryLength(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Updates WatchGraph history length (+0x264) and reallocates each channel's float history buffer using tag 'UI/UTFWin/Controls/WatchGraph/ChannelHistory'.
+// RVAs: retail_167=0x001480E0, steam_167=0x00147DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_SetHistoryLength = 9462u;
+
+// [function] UIEAUTFWinControlsWatchGraph_ResizeHistoryForRect | void UIEAUTFWinControlsWatchGraph_ResizeHistoryForRect(float *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Computes ROUND(rect.right - rect.left) and reallocates each WatchGraph channel history buffer using tag 'UI/UTFWin/Controls/WatchGraph/ChannelHistory' when changed.
+// RVAs: retail_167=0x001481A0, steam_167=0x00147E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_ResizeHistoryForRect = 9463u;
 
 // [function] UIEAUTFWinControlsWatchGraph_DrawSelf | uint32_t UIEAUTFWinControlsWatchGraph_DrawSelf(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_UIEAUTFWinControlsWatchGraph
@@ -23953,6 +24318,16 @@ inline constexpr uint32_t AnimationSystemService_GetDependencies = 10169u;
 // RVAs: retail_167=0x00170A90, steam_167=0x00170960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationSystemService_Register = 10170u;
 
+// [function] AnimationClipController_Create | uint32_t AnimationClipController_Create(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x600 bytes with tag 'Animation/Controller' and constructs it via AnimationClipController_Construct.
+// RVAs: retail_167=0x00170ED0, steam_167=0x00170DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationClipController_Create = 10207u;
+
+// [function] ConformToRouteController_Create | uint32_t * ConformToRouteController_Create(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x48 bytes with tag 'Animation/Controller', calls AnimController_ctor, and sets vtable vt_ConformToRouteController.
+// RVAs: retail_167=0x00170F10, steam_167=0x00170E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConformToRouteController_Create = 10208u;
+
 // [function] Sequence_Construct | uint32_t * Sequence_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for Sequence (primary vtable vt_Sequence at 0x00BC3040)
 // RVAs: retail_167=0x00170F70, steam_167=0x00170E70, ea_169=unmapped, origin_169=unmapped
@@ -23977,6 +24352,11 @@ inline constexpr uint32_t NullController_DeletingDtor = 10217u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for TransformController (vtable 0x00BC2D98, EASTL tag 'Animation/TransformController/BoneMap')
 // RVAs: retail_167=0x00171130, steam_167=0x00171030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformController_Construct = 10219u;
+
+// [function] OrientEvalNode_Create | uint32_t * OrientEvalNode_Create(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x5c bytes with tag 'Animation/Controller', calls AnimController_ctor, and initializes OrientEvalNode RotorAry and OrientationAry arrays.
+// RVAs: retail_167=0x00171190, steam_167=0x00171090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OrientEvalNode_Create = 10221u;
 
 // [function] NullController_CreateSuppressEventsController | uint32_t * NullController_CreateSuppressEventsController(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Allocates 0x30 bytes tagged 'Animation/Controller', calls AnimController_ctor(param_1), and installs vt_AnimationSuppressEventsController.
@@ -24098,6 +24478,16 @@ inline constexpr uint32_t AnimationRenderState_ReplaceRetainedInput = 10305u;
 // RVAs: retail_167=0x00174200, steam_167=0x00174100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationRenderState_InitializeStorage = 10306u;
 
+// [function] Animation_BoneDeltas_Construct | void Animation_BoneDeltas_Construct(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a BoneDeltas object, initializes refcount and vtable, and allocates param_1 zeroed 0x30-byte entries tagged 'Animation/BoneDeltas'.
+// RVAs: retail_167=0x00174850, steam_167=0x00174750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_BoneDeltas_Construct = 10327u;
+
+// [function] BoneDeltas_Clone | int BoneDeltas_Clone(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x14-byte object tagged 'Animation/BoneDeltas', constructs it with the element count at this+8 via s3al_fn_10327, and copies count*0x30 bytes of bone delta entries via j_memcpy.
+// RVAs: retail_167=0x00174900, steam_167=0x00174800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BoneDeltas_Clone = 10329u;
+
 // [function] RigPose_InitVertexAnimBlendWeights | void RigPose_InitVertexAnimBlendWeights(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Animation/RigPose/mVertexAnimBlendWeights
 // RVAs: retail_167=0x00174DD0, steam_167=0x00174CD0, ea_169=unmapped, origin_169=unmapped
@@ -24107,6 +24497,11 @@ inline constexpr uint32_t RigPose_InitVertexAnimBlendWeights = 10339u;
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_Skeleton_Joint.
 // RVAs: retail_167=0x00175820, steam_167=0x00175720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Animation_Skeleton_Joint_Construct = 10363u;
+
+// [function] RigResource_MirrorBoneName | uint32_t * RigResource_MirrorBoneName(uint32_t *param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Computes a mirrored skeleton bone name under 'Animation/RigResource' by rewriting leading 'l_'/'L_'/'left'/'Left' prefixes to 'r_'/'R_'/'right'/'Right' (strings 'right', 'Right', 'left', 'Left').
+// RVAs: retail_167=0x00175CC0, steam_167=0x00175B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RigResource_MirrorBoneName = 10370u;
 
 // [function] Animation_Skeleton_Construct | void Animation_Skeleton_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_Skeleton.
@@ -24217,6 +24612,11 @@ inline constexpr uint32_t CASPoseObject_Construct = 10494u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates CAS/PoseObject and invokes constructor
 // RVAs: retail_167=0x0017B410, steam_167=0x0017B110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPoseObject_Create = 10498u;
+
+// [function] CASPoseObjectFactory_Register | void CASPoseObjectFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates the 8-byte factory tagged 'CAS/PoseObjectFactory' and registers it with ResourceMan (vtable +0x28), matching neighbor CASPoseObject_Create.
+// RVAs: retail_167=0x0017B440, steam_167=0x0017B140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPoseObjectFactory_Register = 10499u;
 
 // [function] RigResourceFactory_Construct | void RigResourceFactory_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs RigResourceFactory via TypedFactory_ctor(0x8eaf13de, 0x81d94df4) and installs vtable 0x00fc4298; called by AnimationFactories_Register.
@@ -24443,10 +24843,25 @@ inline constexpr uint32_t SceneEntityParentRecord_Alloc = 10667u;
 // RVAs: retail_167=0x001820B0, steam_167=0x00181D80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneEntity_ReleaseOwnedProp = 10670u;
 
+// [function] Animation_NamespaceMap_SceneEntityRecord_Construct | void Animation_NamespaceMap_SceneEntityRecord_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs SceneEntityRecord tagged 'Animation/NamespaceMap/SceneEntityRecord', initializing its vtable, atomic refcount at +4, and embedded 8-byte-stride vector reserved to 8 elements.
+// RVAs: retail_167=0x00182340, steam_167=0x00182010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_NamespaceMap_SceneEntityRecord_Construct = 10677u;
+
 // [function] AnimationNamespaces_InsertFirstBinding | undefined4 __thiscall AnimationNamespaces_InsertFirstBinding(void * this, int param_1, int * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001823C0, steam_167=0x00182090, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationNamespaces_InsertFirstBinding = 10678u;
+
+// [function] Animation_NamespaceMap_Read | char Animation_NamespaceMap_Read(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads uint32 count and key/value pairs via Stream_ReadUInt32 and StreamReader_AccumulateStatus into a namespace map tagged 'Animation/NamespaceMap/SceneEntity'.
+// RVAs: retail_167=0x00182450, steam_167=0x00182120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_NamespaceMap_Read = 10679u;
+
+// [function] Animation_SequencedControllerGroup_Construct | void Animation_SequencedControllerGroup_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes the controller intrusive list sentinel and vtable for a SequencedControllerGroup with allocator tag 'Animation/SequencedControllerGroup/mControllers' (called by SequencedControllerGroup_Alloc).
+// RVAs: retail_167=0x00182850, steam_167=0x00182520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_SequencedControllerGroup_Construct = 10684u;
 
 // [function] Animation_SynchronizedControllerGroup_Construct | void Animation_SynchronizedControllerGroup_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_SynchronizedControllerGroup.
@@ -24477,6 +24892,11 @@ inline constexpr uint32_t AnimationTrackManager_StopAll = 10695u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00182D40, steam_167=0x00182930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationScene_DispatchParentOrUnparentEvent = 10702u;
+
+// [function] EffectEventHandler_HandleEvent | void EffectEventHandler_HandleEvent(int *param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Handles animation effect events (tag 'Animation/EffectEventHandler/SceneEntity'); called by TrackManager_OnEventSwitch to create visual effects for event -0x3e1bfffb and call Swarm_StopVisualEffect for -0x3e1bfff6.
+// RVAs: retail_167=0x001839D0, steam_167=0x001835C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EffectEventHandler_HandleEvent = 10708u;
 
 // [function] AnimationTrackMap_FindOrCreate | int * * AnimationTrackMap_FindOrCreate(void * this, uint track)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24713,6 +25133,11 @@ inline constexpr uint32_t ConsoleCommandManager_ParseText = 10827u;
 // RVAs: retail_167=0x0018AB80, steam_167=0x0018A820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConsoleCommandManager_ExecuteText = 10828u;
 
+// [function] Config_GetBoolUtf8 | uint8_t Config_GetBoolUtf8(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts a UTF-8 key via EaString_FromUtf8Bytes using tag 'Services/Config', forwards to Config_GetBool, frees any heap string buffer, and returns the bool.
+// RVAs: retail_167=0x0018B460, steam_167=0x0018B100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Config_GetBoolUtf8 = 10843u;
+
 // [function] Profiler_RegisterDebugVars | void Profiler_RegisterDebugVars(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'ProfileFrames', 'ProfileAverages', 'ProfileEnabled'
 // RVAs: retail_167=0x0018B670, steam_167=0x0018B310, ea_169=unmapped, origin_169=unmapped
@@ -24722,6 +25147,16 @@ inline constexpr uint32_t Profiler_RegisterDebugVars = 10848u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'LocalIni', 'gameplayscripts', '%lsDefault.ini'
 // RVAs: retail_167=0x0018B790, steam_167=0x0018B440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Config_LoadLocalIni = 10851u;
+
+// [function] ConfigRegistry_LoadIniFile | uint32_t ConfigRegistry_LoadIniFile(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Opens an INI file via FileStream_Open, StreamBuffer_Construct, and UTFFoundation_EAIniFile_Construct into ConfigRegistry ('Services/ConfigRegistry').
+// RVAs: retail_167=0x0018BF70, steam_167=0x0018BD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConfigRegistry_LoadIniFile = 10862u;
+
+// [function] ConfigRegistry_SetValue | uint8_t ConfigRegistry_SetValue(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Sets a key/value entry in the ConfigRegistry value map (tags 'Services/ConfigRegistry' and 'Services/Config/ValueMap'); called by DeviceConfig_SetOption.
+// RVAs: retail_167=0x0018CC30, steam_167=0x0018C9D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConfigRegistry_SetValue = 10872u;
 
 // [function] Config_InitGroupMapAndSavePath | void Config_InitGroupMapAndSavePath(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EASTL tags 'Services/Config/GroupMap' & 'DefaultSavePath'
@@ -24762,6 +25197,11 @@ inline constexpr uint32_t DeviceConfig_GetOption = 10914u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_GetOptionDefault (callers=1)
 // RVAs: retail_167=0x0018F1D0, steam_167=0x0018EDE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DeviceConfig_GetOptionDefault = 10915u;
+
+// [function] DeviceConfigManager_StringVector_Resize | void DeviceConfigManager_StringVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes a vector of 0x10-byte strings using allocator tag 'Debug/DeviceConfigManager' and empty string default &DAT_011c8e54.
+// RVAs: retail_167=0x00192690, steam_167=0x00191E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfigManager_StringVector_Resize = 10972u;
 
 // [function] DeviceConfigManager_Alloc | void DeviceConfigManager_Alloc(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Debug/DeviceConfigManager'
@@ -24833,6 +25273,11 @@ inline constexpr uint32_t QueryableFactoriesService_Create = 10994u;
 // RVAs: retail_167=0x00193E70, steam_167=0x00193370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderCommand_CopyRecord = 10995u;
 
+// [function] FrameDb_AllocBlock | void FrameDb_AllocBlock(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a FrameDatabase block of size in_ECX[2] + 0x10 tagged 'Services/FrameDatabase/Block' and initializes its begin/end/link header pointers.
+// RVAs: retail_167=0x00193F00, steam_167=0x00193400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FrameDb_AllocBlock = 10997u;
+
 // [function] FrameDbService_Init | bool __thiscall FrameDbService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_FrameDbService
 // RVAs: retail_167=0x00193FD0, steam_167=0x001934D0, ea_169=unmapped, origin_169=unmapped
@@ -24897,6 +25342,11 @@ inline constexpr uint32_t GameConfig_Init = 11049u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '$EXE'
 // RVAs: retail_167=0x00195B30, steam_167=0x00195170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceCfg_ExpandExeVar = 11057u;
+
+// [function] GameConfig_Construct | void GameConfig_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Default constructor for GameConfig near GameConfig_Init, zeroing leading scalar fields and initializing multiple empty eastl::string16 members tagged 'Services/GameConfig'.
+// RVAs: retail_167=0x00195D30, steam_167=0x00195370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameConfig_Construct = 11061u;
 
 // [function] ResourceCfg_ExpandDataVar | uint32_t ResourceCfg_ExpandDataVar(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '$DATA'
@@ -25538,6 +25988,11 @@ inline constexpr uint32_t BlendUnitResource_VSlot2 = 11312u;
 // RVAs: retail_167=0x001A3DB0, steam_167=0x001A34F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BlendUnitResource_Construct = 11313u;
 
+// [function] BlendUnitResource_Read | uint32_t BlendUnitResource_Read(void *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Deserializes a BlendUnitResource stream (versions 1-3) and loads its key table tagged 'UI/BlendUnitResource/KeyTable' via ReferenceTable_ReadResourceKeys; called by BlendUnitResourceFactory_VSlot15.
+// RVAs: retail_167=0x001A3E10, steam_167=0x001A3550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlendUnitResource_Read = 11314u;
+
 // [function] BlendUnitResourceFactory_VSlot13
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for BlendUnitResourceFactory
 // RVAs: retail_167=0x001A3FF0, steam_167=0x001A3730, ea_169=unmapped, origin_169=unmapped
@@ -25788,6 +26243,11 @@ inline constexpr uint32_t CASPartDataResource_VSlot2 = 11490u;
 // RVAs: retail_167=0x001B1F00, steam_167=0x001B13D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPartDataResourceFactory_VSlot13 = 11498u;
 
+// [function] CASPartDataResourceKeys_Resize | void CASPartDataResourceKeys_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x1c-byte element vector tagged 'CAS/PartDataResource/Keys', appending default-constructed elements or erasing trailing ones; called by CASPartDataResource_Parse.
+// RVAs: retail_167=0x001B23B0, steam_167=0x001B1880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPartDataResourceKeys_Resize = 11504u;
+
 // [function] CAS_PartDataResource_Assets_Construct | void CAS_PartDataResource_Assets_Construct(uint32_t param_1)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_PartDataResource_Assets.
 // RVAs: retail_167=0x001B2D30, steam_167=0x001B2200, ea_169=unmapped, origin_169=unmapped
@@ -25833,6 +26293,16 @@ inline constexpr uint32_t CASPartResourceFactory_VSlot13 = 11538u;
 // RVAs: retail_167=0x001B51F0, steam_167=0x001B47E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPartResource_VSlot2 = 11539u;
 
+// [function] CASPartResource_LODInfoVector_Resize | void CASPartResource_LODInfoVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes a vector of 0x18-byte LODInfo elements using allocator tag 'CAS/PartResource/LODInfo'.
+// RVAs: retail_167=0x001B5540, steam_167=0x001B4B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPartResource_LODInfoVector_Resize = 11543u;
+
+// [function] CASPartResource_Read | uint32_t CASPartResource_Read(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Deserializes a CASPartResource from an input stream starting with Stream_ReadUInt32 version check (tags 'CAS/TempBytes', 'CAS/PartResource'; caller CASPartResourceFactory_VSlot15).
+// RVAs: retail_167=0x001B55F0, steam_167=0x001B4BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPartResource_Read = 11544u;
+
 // [function] CASPartResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for CASPartResourceFactory
 // RVAs: retail_167=0x001B5C20, steam_167=0x001B5210, ea_169=unmapped, origin_169=unmapped
@@ -25852,6 +26322,11 @@ inline constexpr uint32_t ColorInfoResource_Construct = 11559u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ColorInfoResource slot 6/28 returning constant resource/type ID 0x06302271.
 // RVAs: retail_167=0x001B6170, steam_167=0x001B5750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ColorInfoResource_GetType = 11560u;
+
+// [function] HairColorInfoResource_Construct | void HairColorInfoResource_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a ColorInfoResource subclass (called by DownloadContent_GetHairColorInfo) with 'CAS/ColorInfoResource/mColors' and 'CAS/ColorInfoResource/mFabrics' allocator tags and vtable 0x00fe3028.
+// RVAs: retail_167=0x001B6190, steam_167=0x001B5760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HairColorInfoResource_Construct = 11561u;
 
 // [function] ColorInfoResourceFactory_VSlot13
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for ColorInfoResourceFactory
@@ -25902,6 +26377,11 @@ inline constexpr uint32_t CASColorInfoResourceFactory_VSlot10 = 11582u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[10] method for ObjectColorInfoResourceFactory
 // RVAs: retail_167=0x001B6C90, steam_167=0x001B6160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectColorInfoResourceFactory_VSlot10 = 11583u;
+
+// [function] CASFabricInfo_ResizeVector | void CASFabricInfo_ResizeVector(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x30-byte element vector tagged 'CAS/FabricInfo', appending zero-initialized elements or erasing trailing ones.
+// RVAs: retail_167=0x001B6F50, steam_167=0x001B6420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASFabricInfo_ResizeVector = 11587u;
 
 // [function] ColorInfoResource_Load | uint32_t ColorInfoResource_Load(int param_1)
 // Wave 77-79: Globally-unique slash tag 'CAS/ColorInfoResource/Load'.
@@ -25993,6 +26473,16 @@ inline constexpr uint32_t ComplateSteps_DeletingDtor = 11639u;
 // RVAs: retail_167=0x001B8AD0, steam_167=0x001B7FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ComplateSteps_ScalarDeletingDtor = 11640u;
 
+// [function] ComplateDetailsMap_AllocNode | uint32_t * ComplateDetailsMap_AllocNode(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0xa0-byte hash table node, copies its 16-byte key, calls ComplateDetails_Construct for the value, and clears the next pointer at offset 0x98.
+// RVAs: retail_167=0x001B8D30, steam_167=0x001B83C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ComplateDetailsMap_AllocNode = 11649u;
+
+// [function] CAS_ComplateDetails_CopyConstruct | void CAS_ComplateDetails_CopyConstruct(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copy-constructs a CAS Complate details object, initializing its map tagged 'CAS/Complate/Details' and copying addref'd entries from param_1.
+// RVAs: retail_167=0x001B8EE0, steam_167=0x001B8620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ComplateDetails_CopyConstruct = 11654u;
+
 // [function] ComplateDetailsHash_FreeBuckets | void ComplateDetailsHash_FreeBuckets(int param_1,uint32_t param_2)
 // Wave 70: Frees ComplateDetails hash table bucket nodes and destroys each entry via ComplateDetails_DestroyFields.
 // RVAs: retail_167=0x001B8FA0, steam_167=0x001B86E0, ea_169=unmapped, origin_169=unmapped
@@ -26007,6 +26497,11 @@ inline constexpr uint32_t ComplateVectorSelFunction_Construct = 11664u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001BA4A0, steam_167=0x001B9BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ComplateNative_CompileStep = 11678u;
+
+// [function] ComplateDetailsVector_Insert | void ComplateDetailsVector_Insert(uint32_t *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EASTL vector insert for 0x1c-byte ComplateDetails elements, called by ComplateDetailsVector_EmplaceDefault.
+// RVAs: retail_167=0x001BA930, steam_167=0x001BA070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ComplateDetailsVector_Insert = 11679u;
 
 // [function] ComplateDetailsVector_EmplaceDefault | void ComplateDetailsVector_EmplaceDefault(void)
 // Wave 68: Appends default-constructed ComplateDetails element (tag 'CAS/Complate/Details', vtable 0x00BE34A0).
@@ -26067,6 +26562,11 @@ inline constexpr uint32_t TCDependencyResourceFactory_CreateResource = 11744u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for TCDependencyResource
 // RVAs: retail_167=0x001BDA00, steam_167=0x001BD160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TCDependencyResource_VSlot2 = 11745u;
+
+// [function] CAS_CacheData_ResizeTextureKeys | void CAS_CacheData_ResizeTextureKeys(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x1c-byte element vector tagged 'CAS/CacheData/TextureKeys', appending default elements or erasing trailing ones.
+// RVAs: retail_167=0x001BE410, steam_167=0x001BDB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_CacheData_ResizeTextureKeys = 11758u;
 
 // [function] CompoundBlendResourceFactory_Register | void CompoundBlendResourceFactory_Register(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource factory constructor/registrar
@@ -26328,6 +26828,11 @@ inline constexpr uint32_t CAS_FacialBlendResource_DeletingDtor = 11981u;
 // RVAs: retail_167=0x001C6B00, steam_167=0x001C6370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FacialBlendResource_Load = 11983u;
 
+// [function] FacialBlendResource_LoadDefinition | uint8_t FacialBlendResource_LoadDefinition(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Loads a FacialBlendResource definition via FacialBlendResource_BuildKeyList and FacialBlendResource_Load (called by FacialBlendResourceFactory_VSlot9), referencing 'CAS/BlendResourceDefinition/Regions'.
+// RVAs: retail_167=0x001C70A0, steam_167=0x001C6910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FacialBlendResource_LoadDefinition = 11985u;
+
 // [function] FacialBlendResourceFactory_VSlot9
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[9] method for FacialBlendResourceFactory
 // RVAs: retail_167=0x001C7180, steam_167=0x001C69F0, ea_169=unmapped, origin_169=unmapped
@@ -26378,6 +26883,11 @@ inline constexpr uint32_t CatalogWire_ReadWideString = 12013u;
 // RVAs: retail_167=0x001C7A10, steam_167=0x001C7140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASGeometryResource_VSlot2 = 12014u;
 
+// [function] CASGeometryResource_ReadMaterialData | int CASGeometryResource_ReadMaterialData(uint32_t param_1,int *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads stream bytes into a 16-byte aligned buffer tagged 'CAS/GeometryResource/MaterialData' and populates material entries in *(in_ECX+0x2c); adjacent to CASGeometryResource_VSlot2.
+// RVAs: retail_167=0x001C7A70, steam_167=0x001C7160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASGeometryResource_ReadMaterialData = 12015u;
+
 // [function] CASGeometryResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for CASGeometryResourceFactory
 // RVAs: retail_167=0x001C8660, steam_167=0x001C7D50, ea_169=unmapped, origin_169=unmapped
@@ -26422,6 +26932,16 @@ inline constexpr uint32_t HairToneResourceFactory_VSlot13 = 12032u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for HairToneResourceFactory
 // RVAs: retail_167=0x001C8D70, steam_167=0x001C8320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HairToneResourceFactory_VSlot15 = 12033u;
+
+// [function] CAS_CreateFinIndexBuffer | int CAS_CreateFinIndexBuffer(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x24-byte IndexBuffer tagged 'CAS/CreateFinIndexBuffer/IndexBuffer', creates a buffer sized indexCount*9, and locks source/destination buffers to emit expanded fin triangle indices.
+// RVAs: retail_167=0x001C92B0, steam_167=0x001C8860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_CreateFinIndexBuffer = 12047u;
+
+// [function] CAS_CreateDoubleSidedIndexBuffer | uint32_t CAS_CreateDoubleSidedIndexBuffer(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x24-byte IndexBuffer tagged 'CAS/CreateFinIndexBuffer/IndexBuffer', creates a buffer sized indexCount*2, and emits each source triangle followed by its reversed-winding offset duplicate.
+// RVAs: retail_167=0x001C9430, steam_167=0x001C8A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_CreateDoubleSidedIndexBuffer = 12049u;
 
 // [function] AnimationActor_SetCasFlags | undefined __thiscall AnimationActor_SetCasFlags(void * this, uint param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -26503,6 +27023,11 @@ inline constexpr uint32_t VertexStreams_PackRequestedAttributes = 12213u;
 // RVAs: retail_167=0x001D2F90, steam_167=0x001D2610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CAS_ModelBuilder_Construct = 12229u;
 
+// [function] CAS_ModelBuilder_VertexIds_Construct | void CAS_ModelBuilder_VertexIds_Construct(uint16_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs the VertexIds helper tagged 'CAS/ModelBuilder/VertexIds' near CAS_ModelBuilder_Construct, allocating and zero-initializing param_1 uint16_t elements with count 0 and vtable installed.
+// RVAs: retail_167=0x001D3050, steam_167=0x001D26D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ModelBuilder_VertexIds_Construct = 12230u;
+
 // [function] CasModelBuilder_BuildMissingMaterials | undefined __thiscall CasModelBuilder_BuildMissingMaterials(void * this, int param_1, undefined4 param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001D30D0, steam_167=0x001D2750, ea_169=unmapped, origin_169=unmapped
@@ -26512,6 +27037,16 @@ inline constexpr uint32_t CasModelBuilder_BuildMissingMaterials = 12232u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001D4100, steam_167=0x001D3760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CasModelBuilder_FillDrawable = 12254u;
+
+// [function] CasModelBuilder_GetTCRemapVF | uint32_t * CasModelBuilder_GetTCRemapVF(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily creates and returns the cached texture-coordinate remap vertex format in _DAT_011cf620 via VertexFormatCache_GetOrCreate using tag 'CAS/ModelBuilder/GetTCRemapVF elements'.
+// RVAs: retail_167=0x001D43A0, steam_167=0x001D3A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CasModelBuilder_GetTCRemapVF = 12255u;
+
+// [function] CasModelBuilder_AppendCompositorSteps | void CasModelBuilder_AppendCompositorSteps(int param_1,int *param_2,uint32_t param_3,uint32_t param_4,int *param_5,char param_6,uint32_t param_7,uint32_t param_8)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends compositor texture-builder steps in CasModelBuilder (tag 'CAS/ModelBuidler/AppendCompositorSteps/TextureBuilder'; neighbor CasModelBuilder_FillDrawable).
+// RVAs: retail_167=0x001D4460, steam_167=0x001D3AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CasModelBuilder_AppendCompositorSteps = 12256u;
 
 // [function] CAS_LoadVertexAnimBlendWeights | void CAS_LoadVertexAnimBlendWeights(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/LoadVertexAnimBlendWeights/ExpressionKeyList'
@@ -26523,6 +27058,11 @@ inline constexpr uint32_t CAS_LoadVertexAnimBlendWeights = 12275u;
 // RVAs: retail_167=0x001D7C10, steam_167=0x001D7290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelBuilder_BuildSlotDeltasAndScaledPoses = 12285u;
 
+// [function] CAS_ModelBuilderMap_AllocNode | uint32_t * CAS_ModelBuilderMap_AllocNode(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 16-byte-aligned 0x100-byte hash table node, copies its 8-byte key, calls CAS_ModelBuilder_Construct, and clears the next pointer at offset 0xf0.
+// RVAs: retail_167=0x001D81A0, steam_167=0x001D7820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ModelBuilderMap_AllocNode = 12288u;
+
 // [function] ModelBuilder_LoadGeometryCallback | void ModelBuilder_LoadGeometryCallback(uint32_t *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/ModelBuilder/LoadGeometryCallback'
 // RVAs: retail_167=0x001DA6F0, steam_167=0x001D9DC0, ea_169=unmapped, origin_169=unmapped
@@ -26532,6 +27072,16 @@ inline constexpr uint32_t ModelBuilder_LoadGeometryCallback = 12321u;
 // Wave 77-79: Globally-unique slash tag 'CAS/ModelBuilder/LoadBlendGeometryCallback'.
 // RVAs: retail_167=0x001DA9F0, steam_167=0x001DA0C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelBuilder_LoadBlendGeometryCallback = 12322u;
+
+// [function] CAS_ModelBuilder_GetOrCreateIndexData | int CAS_ModelBuilder_GetOrCreateIndexData(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements map::operator[] keyed by a 4-uint ResourceKey and tagged 'CAS/ModelBuilder/indexData', returning the mapped value pointer at node+0x20 or inserting a new entry.
+// RVAs: retail_167=0x001DBB60, steam_167=0x001DB230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ModelBuilder_GetOrCreateIndexData = 12336u;
+
+// [function] CAS_SetupDrawable | void CAS_SetupDrawable(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Sets up CAS drawable geometry buffers using tags 'CAS/SetupDrawable/VertexBuffer', 'CAS/SetupDrawable/IndexBuffer', and 'RemapVB', called by SimBuilder_BuildSkinStep.
+// RVAs: retail_167=0x001DC690, steam_167=0x001DBD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_SetupDrawable = 12345u;
 
 // [function] CASBuildLOD_Create | uint32_t CASBuildLOD_Create(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs CAS/BuildLOD (vt_CASBuildLOD)
@@ -26568,6 +27118,11 @@ inline constexpr uint32_t CASResourceLookupService_Shutdown = 12372u;
 // RVAs: retail_167=0x001DFC10, steam_167=0x001DF2E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceLookup_FindDefaultPart = 12373u;
 
+// [function] CASResourceLookupService_GetDefaultThumbnailPart | uint8_t CASResourceLookupService_GetDefaultThumbnailPart(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up or resolves a default thumbnail CAS part ResourceKey using a packed key and map tagged 'CAS/ResourceLookupService/DefaultThumbnailPart'; called by IC_CASUtils_GetDefaultThumbnailCASPartKeyImpl.
+// RVAs: retail_167=0x001DFCC0, steam_167=0x001DF390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASResourceLookupService_GetDefaultThumbnailPart = 12374u;
+
 // [function] CASResourceLookupService_DeletingDtor | void * __thiscall CASResourceLookupService_DeletingDtor(void *this, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_CASResourceLookupService
 // RVAs: retail_167=0x001DFD70, steam_167=0x001DF440, ea_169=unmapped, origin_169=unmapped
@@ -26587,6 +27142,11 @@ inline constexpr uint32_t ResourceLookupTableFactory_Construct = 12378u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for ResourceLookupTable
 // RVAs: retail_167=0x001E0100, steam_167=0x001DF7D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceLookupTable_VSlot3 = 12379u;
+
+// [function] ResourceLookupTableFactory_Register | uint32_t ResourceLookupTableFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x10-byte factory tagged 'CAS/ResourceLookupTableFactory', runs TypedFactory_ctor(0xc37a5b5, 0x92614739), and registers it with ResourceMan (vtable +0x28).
+// RVAs: retail_167=0x001E0140, steam_167=0x001DF810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceLookupTableFactory_Register = 12380u;
 
 // [function] ResourceLookupTable_Construct | void ResourceLookupTable_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ResourceLookupTable (IResource refcount init -> ResourceLookupTable subobject vtables)
@@ -26668,6 +27228,11 @@ inline constexpr uint32_t CASUtils_SimBuilderSetSelectionIndex = 12419u;
 // RVAs: retail_167=0x001E1860, steam_167=0x001E0F80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_SimBuilderGetFacialBlend = 12421u;
 
+// [function] SimBuilder_BuildBoneDeltas | uint32_t SimBuilder_BuildBoneDeltas(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates the 'CAS/SimBuilder/BoneDeltas' object if missing and calls ModelBuilder_BuildSlotDeltasAndScaledPoses, invoked lazily by CASUtils_SimBuilderGetBoneDelta.
+// RVAs: retail_167=0x001E18B0, steam_167=0x001E0FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimBuilder_BuildBoneDeltas = 12422u;
+
 // [function] CASUtils_SimBuilderAttachToSceneObject | void CASUtils_SimBuilderAttachToSceneObject(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderAttachToSceneObjectImpl (callers=1)
 // RVAs: retail_167=0x001E1990, steam_167=0x001E10B0, ea_169=unmapped, origin_169=unmapped
@@ -26727,6 +27292,11 @@ inline constexpr uint32_t SimBuilder_SetFacialBlend = 12453u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderUncachePartImpl (callers=1)
 // RVAs: retail_167=0x001E3F70, steam_167=0x001E3840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_SimBuilderUncachePart = 12460u;
+
+// [function] SimBuilder_GetOrCreatePartLoadInfo | uint32_t * SimBuilder_GetOrCreatePartLoadInfo(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up or inserts a PartLoadInfo map entry by 16-byte ResourceKey using allocator tag 'CAS/SimBuilder/PartLoadInfo::textureBuilders', called by CASUtils_SimBuilderCachePart.
+// RVAs: retail_167=0x001E3FE0, steam_167=0x001E38B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimBuilder_GetOrCreatePartLoadInfo = 12462u;
 
 // [function] CASUtils_SimBuilderRemovePart | void CASUtils_SimBuilderRemovePart(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderRemovePartImpl (callers=1)
@@ -26798,6 +27368,11 @@ inline constexpr uint32_t SimOutfitResource_Save = 12518u;
 // RVAs: retail_167=0x001E67B0, steam_167=0x001E6370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_SimOutfitGetPartPreset = 12519u;
 
+// [function] DownloadContent_ExportInfo_Construct | void DownloadContent_ExportInfo_Construct(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copies a 16-byte ResourceKey and initializes export metadata strings tagged 'Scratch/DownloadContent/{ExportContentName,ExportContentDescription,PresetStr,WorldFilePath,NameList,DescList}'; called by World_ObjectDesigner_ShareDesignPreset.
+// RVAs: retail_167=0x001E6D30, steam_167=0x001E6A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ExportInfo_Construct = 12530u;
+
 // [function] SimOutfitResource_Construct | void SimOutfitResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SimOutfitResource (IResource refcount init -> SimOutfitResource subobject vtables)
 // RVAs: retail_167=0x001E6F00, steam_167=0x001E6C00, ea_169=unmapped, origin_169=unmapped
@@ -26858,6 +27433,11 @@ inline constexpr uint32_t SimOutfitResource_UpdateDesign = 12563u;
 // RVAs: retail_167=0x001E8920, steam_167=0x001E8620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimOutfit_WriteCachedRecord = 12564u;
 
+// [function] CAS_SimOutfitResource_Share | uint32_t CAS_SimOutfitResource_Share(short *param_1,short *param_2,int *param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Shares a SimOutfitResource by allocating an 0xE8-byte object tagged 'CAS/SimOutfitResource/Share' and converting wide presetName/pDescription strings, called from CASUtils_SimBuilderShareOutfit.
+// RVAs: retail_167=0x001E93A0, steam_167=0x001E90A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_SimOutfitResource_Share = 12572u;
+
 // [function] SimOutfitResourcePreset_Alloc | void SimOutfitResourcePreset_Alloc(int *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/SimOutfitResource/Preset'
 // RVAs: retail_167=0x001E9A80, steam_167=0x001E9780, ea_169=unmapped, origin_169=unmapped
@@ -26887,6 +27467,11 @@ inline constexpr uint32_t SimService_Shutdown = 12594u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'MinSimLOD', 'RenderSimLODDistances', 'RenderSimUseSpecular'
 // RVAs: retail_167=0x001EC4C0, steam_167=0x001EC1D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CAS_RegisterSimLodDebugVars = 12595u;
+
+// [function] CAS_SimService_LoadSpeciesDefinitions | bool CAS_SimService_LoadSpeciesDefinitions(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Queries ResourceMan_GetManager for 'Species Definitions' keys using tags 'CAS/SpeciesDefinition/keyList' and 'CAS/SimService' and populates species definitions on SimService.
+// RVAs: retail_167=0x001ECB10, steam_167=0x001EC820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_SimService_LoadSpeciesDefinitions = 12599u;
 
 // [function] CASUtils_GetRigKey | uint32_t CASUtils_GetRigKey(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_GetRigKeyImpl (callers=5)
@@ -26942,6 +27527,11 @@ inline constexpr uint32_t SimService_ReadLegacyOutfitCache = 12669u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001EFBA0, steam_167=0x001EF7F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_ReadOutfitCaches = 12670u;
+
+// [function] SimService_CachedBuildListCustomMap_AllocNode | void SimService_CachedBuildListCustomMap_AllocNode(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x14-byte hash table node, copies a uint32 key, initializes an embedded list tagged 'CAS/SimService/CachedBuildListCustom', and clears its next pointer.
+// RVAs: retail_167=0x001EFE40, steam_167=0x001EFA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimService_CachedBuildListCustomMap_AllocNode = 12671u;
 
 // [function] SimService_WriteOutfitCacheChunks | undefined4 __thiscall SimService_WriteOutfitCacheChunks(void * param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27113,6 +27703,11 @@ inline constexpr uint32_t SkinToneResource_Construct = 12743u;
 // RVAs: retail_167=0x001F3540, steam_167=0x001F30F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SkinToneResource_VSlot2 = 12744u;
 
+// [function] SkinToneResource_ReadStream | uint32_t SkinToneResource_ReadStream(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Deserializes a SkinToneResource (versions 2..6) from a stream via Stream_ReadUInt32 and ReferenceTable_ReadResourceKeys using tag 'CAS/SkinToneResource/keyList', called by SkinToneResourceFactory_VSlot15.
+// RVAs: retail_167=0x001F3560, steam_167=0x001F3110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SkinToneResource_ReadStream = 12745u;
+
 // [function] SkinToneResourceFactory_VSlot13
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for SkinToneResourceFactory
 // RVAs: retail_167=0x001F39D0, steam_167=0x001F3580, ea_169=unmapped, origin_169=unmapped
@@ -27153,15 +27748,35 @@ inline constexpr uint32_t SpeciesDefinitionResource_VSlot2 = 12779u;
 // RVAs: retail_167=0x001F4690, steam_167=0x001F4240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeciesDefinitionResourceFactory_VSlot13 = 12782u;
 
+// [function] SpeciesDefinitionResource_Read | uint32_t SpeciesDefinitionResource_Read(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Deserializes a SpeciesDefinition resource from an input stream via StreamReader_Construct with version validation 1..7 (tag 'CAS/SpeciesDefinition/rigName'; caller SpeciesDefinitionResourceFactory_VSlot15).
+// RVAs: retail_167=0x001F46C0, steam_167=0x001F4270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeciesDefinitionResource_Read = 12783u;
+
 // [function] SpeciesDefinitionResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for SpeciesDefinitionResourceFactory
 // RVAs: retail_167=0x001F4EB0, steam_167=0x001F4A60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeciesDefinitionResourceFactory_VSlot15 = 12785u;
 
+// [function] CAS_PooledStrMap_Insert | void CAS_PooledStrMap_Insert(uint32_t *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Inserts a pooled string entry tagged 'CAS/PooledStr' into the hash table using HashGrowth_SelectPrimeCapacity.
+// RVAs: retail_167=0x001F50B0, steam_167=0x001F4C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_PooledStrMap_Insert = 12789u;
+
 // [function] CAS_DesignModePresetResource_StringPool_Construct | void CAS_DesignModePresetResource_StringPool_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_DesignModePresetResource_StringPool.
 // RVAs: retail_167=0x001F54F0, steam_167=0x001F5040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CAS_DesignModePresetResource_StringPool_Construct = 12795u;
+
+// [function] CAS_DesignModePresetResource_StringPool_Find | void * CAS_DesignModePresetResource_StringPool_Find(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Thread-safely initializes the pool via CAS_DesignModePresetResource_StringPool_Construct (tag 'CAS/DesignModePresetResource'), looks up an entry under critical section, and increments its refcount or returns empty string.
+// RVAs: retail_167=0x001F5610, steam_167=0x001F5160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_DesignModePresetResource_StringPool_Find = 12798u;
+
+// [function] CAS_DesignModePresetResource_ReadString | uint32_t CAS_DesignModePresetResource_ReadString(int param_1,int *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads a compact/interned string from a stream using Stream_ReadByte and StreamReader_AccumulateStatus, backed by 'CAS/TempLoadString' and CAS_DesignModePresetResource_StringPool_Construct.
+// RVAs: retail_167=0x001F58F0, steam_167=0x001F5440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_DesignModePresetResource_ReadString = 12801u;
 
 // [function] Preset_ExtractTattooOpacityWord | uint Preset_ExtractTattooOpacityWord(void * managedPreset)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27373,6 +27988,11 @@ inline constexpr uint32_t CompositorBlitOp_ScalarDeletingDtor = 12916u;
 // RVAs: retail_167=0x001FBCB0, steam_167=0x001FB6D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompositorFabricOp_DeletingDtor = 12918u;
 
+// [function] CompositorFabricOp_GetNumFabrics | uint32_t CompositorFabricOp_GetNumFabrics(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Collects non-zero fabric resource keys into a unique set tagged 'CAS/GetNumFabrics/KeySet' to count unique fabrics on a CompositorFabricOp.
+// RVAs: retail_167=0x001FBCD0, steam_167=0x001FB6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorFabricOp_GetNumFabrics = 12919u;
+
 // [function] CompositorFabricOp_CollectResourceKeys | void CompositorFabricOp_CollectResourceKeys(int param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_CompositorFabricOp slot 18/26 appending the ResourceKey at +0x10..+0x1c to the output vector and traversing sub-resources under +0x28.
 // RVAs: retail_167=0x001FBDA0, steam_167=0x001FB7C0, ea_169=unmapped, origin_169=unmapped
@@ -27392,6 +28012,11 @@ inline constexpr uint32_t FabricOp_IsLoaded = 12923u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'RttSizeSmall', 'RttSizeLarge'
 // RVAs: retail_167=0x001FC150, steam_167=0x001FBB70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CAS_RegisterRttSizeVars = 12924u;
+
+// [function] CAS_TextureBuilder_Construct | void CAS_TextureBuilder_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes TextureBuilder vectors, allocator tags ('CAS/TextureBuilder/LevelInfos', 'CAS/TextureBuilder/mMemBuffer0', 'CAS/TextureBuilder/mMemBuffer1'), and default fields.
+// RVAs: retail_167=0x001FCEF0, steam_167=0x001FC8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_TextureBuilder_Construct = 12942u;
 
 // [function] GetTextureBuilder_Construct | void GetTextureBuilder_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_GetTextureBuilder (CAS/TextureCompositorResource/GetTextureBuilder)
@@ -27678,6 +28303,16 @@ inline constexpr uint32_t UserPresetListResourceFactory_VSlot13 = 13217u;
 // RVAs: retail_167=0x0020A930, steam_167=0x0020A2E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserPresetListResource_VSlot2 = 13218u;
 
+// [function] UserPresetListResource_PresetVector_PushBack | void UserPresetListResource_PresetVector_PushBack(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends a default-constructed 0x1c-byte preset element tagged 'CAS/UserPresetListResource/Preset' to the preset vector, reallocating via s3al_fn_13221 when full.
+// RVAs: retail_167=0x0020AE30, steam_167=0x0020A7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserPresetListResource_PresetVector_PushBack = 13224u;
+
+// [function] UserPresetListResource_ResizePresets | void UserPresetListResource_ResizePresets(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x1c-byte preset vector tagged 'CAS/UserPresetListResource/Preset', appending default preset entries or erasing trailing ones.
+// RVAs: retail_167=0x0020AF70, steam_167=0x0020A920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserPresetListResource_ResizePresets = 13226u;
+
 // [function] UserPresetListResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for UserPresetListResourceFactory
 // RVAs: retail_167=0x0020B3F0, steam_167=0x0020ADA0, ea_169=unmapped, origin_169=unmapped
@@ -27698,10 +28333,20 @@ inline constexpr uint32_t NPMessageServerService_Shutdown = 13236u;
 // RVAs: retail_167=0x0020B860, steam_167=0x0020B210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LauncherIPC_HandleGameMessages = 13241u;
 
+// [function] NamedPipes_PipeData_Construct | void NamedPipes_PipeData_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a ref-counted NamedPipes PipeData object tagged 'SIGS/NamedPipes/PipeData' with base vtable 0x0102bba4, derived vtables 0x00fe7f64/0x00fe7f54, and copies the string argument via s3al_fn_3532.
+// RVAs: retail_167=0x0020B9D0, steam_167=0x0020B380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NamedPipes_PipeData_Construct = 13243u;
+
 // [function] NPMessageServerService_Dtor | void __thiscall NPMessageServerService_Dtor(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by NPMessageServerService_DeletingDtor
 // RVAs: retail_167=0x0020BC00, steam_167=0x0020B5B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NPMessageServerService_Dtor = 13248u;
+
+// [function] NPMessageServerService_PostPipeMessage | uint32_t NPMessageServerService_PostPipeMessage(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x2c-byte PipeMessage tagged 'SIGS/PostPipeMessage/PipeMessage' and enqueues it onto NPMessageServerService's locked message queue.
+// RVAs: retail_167=0x0020BF10, steam_167=0x0020B8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NPMessageServerService_PostPipeMessage = 13253u;
 
 // [function] NPMessageServerService_DeletingDtor | void * __thiscall NPMessageServerService_DeletingDtor(void *this, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_NPMessageServerService
@@ -27732,6 +28377,11 @@ inline constexpr uint32_t NPMessageServerService_Construct = 13260u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_NPMessageServerService
 // RVAs: retail_167=0x0020CBF0, steam_167=0x0020C5A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NPMessageServerService_Update = 13263u;
+
+// [function] NPMessageServerService_SendPipeMessage | uint8_t NPMessageServerService_SendPipeMessage(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x2c-byte PipeMessage tagged 'SIGS/SendPipeMessage/PipeMessage', dispatches it synchronously, and releases the temporary reference.
+// RVAs: retail_167=0x0020CCB0, steam_167=0x0020C660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NPMessageServerService_SendPipeMessage = 13264u;
 
 // [function] NPMessageServerService_PreShutdown | void __thiscall NPMessageServerService_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_NPMessageServerService
@@ -27853,6 +28503,11 @@ inline constexpr uint32_t RenderDevice_BeginTechniqueStateScope = 13336u;
 // RVAs: retail_167=0x00210BB0, steam_167=0x00210500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Graphics_RegisterResetOwner = 13346u;
 
+// [function] Device_Construct | void Device_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes Device member fields including the allocator-tagged 'Services/Device/PendingFences' container, called from ServicesCanvas_Construct near Device_Create and Device_Destroy.
+// RVAs: retail_167=0x00211540, steam_167=0x00210E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Device_Construct = 13350u;
+
 // [function] D3DFakeW32_GetAvailableTextureMem | uint32_t D3DFakeW32_GetAvailableTextureMem(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: IDirect3DDevice9 GetAvailableTextureMem (offset 4 from vt_D3DFakeW32 slot 18): returns 0x8000000 (128 MB).
 // RVAs: retail_167=0x00212010, steam_167=0x00211900, ea_169=unmapped, origin_169=unmapped
@@ -27947,6 +28602,11 @@ inline constexpr uint32_t DxDiag_ReadDisplayDevices = 13404u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00216D70, steam_167=0x002165A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DdsTexture_WriteLegacyMipChain = 13459u;
+
+// [function] Graphics_IndexBuffer_Create | uint32_t Graphics_IndexBuffer_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Creates the D3D index buffer in in_ECX[3] via GraphicsDevice_Get() with tags 'Graphics/IndexBuffer' and 'GraphicsSys/IndexBuffer', supporting dynamic usage flag 0x208 and 16/32-bit formats.
+// RVAs: retail_167=0x00217670, steam_167=0x00216EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Graphics_IndexBuffer_Create = 13467u;
 
 // [function] ServicesCanvas_Dtor | void __thiscall ServicesCanvas_Dtor(void *this)
 // [verified: disassembly] Destructor for vt_ServicesCanvas
@@ -28063,6 +28723,21 @@ inline constexpr uint32_t OccluderVizVertexFormat_DeletingDtor = 13561u;
 // RVAs: retail_167=0x0021B090, steam_167=0x0021A9B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VertexFormatCache_GetOrCreate = 13576u;
 
+// [function] VertexFormatCache_Construct | void VertexFormatCache_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs VertexFormatCache (called by Device_Create) by initializing its hash table via s3al_fn_13578 and storing allocator tag 'Services/VertexFormatCache/mCachedFormts' at offset +0x20.
+// RVAs: retail_167=0x0021B2F0, steam_167=0x0021AC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VertexFormatCache_Construct = 13579u;
+
+// [function] cAStarGoalNode_InitAllocator | void cAStarGoalNode_InitAllocator(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x50-byte fixed pool allocator for 'Routing/cAStarGoalNode' tagged 'Routing/cAStarGoalNode/Allocator' in _DAT_011cff50 (called by PathPlanner_Reset).
+// RVAs: retail_167=0x0021B410, steam_167=0x0021AD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cAStarGoalNode_InitAllocator = 13581u;
+
+// [function] cAStarGraphNode_InitAllocator | void cAStarGraphNode_InitAllocator(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x40-byte fixed pool allocator tagged 'Routing/cAStarGraphNode/Allocator' in _DAT_011cff68 (called by PathPlanner_Reset).
+// RVAs: retail_167=0x0021B600, steam_167=0x0021AEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cAStarGraphNode_InitAllocator = 13585u;
+
 // [function] AStarGraphNode_Destruct | void AStarGraphNode_Destruct(void)
 // Wave 73: Destructor tearing down vt_AStarGraphNode.
 // RVAs: retail_167=0x0021BB60, steam_167=0x0021B490, ea_169=unmapped, origin_169=unmapped
@@ -28073,10 +28748,20 @@ inline constexpr uint32_t AStarGraphNode_Destruct = 13598u;
 // RVAs: retail_167=0x0021BBF0, steam_167=0x0021B520, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AStarGraphNode_DeletingDtor = 13599u;
 
+// [function] AStarSearch_Initialize | void AStarSearch_Initialize(uint32_t param_1,int param_2,uint32_t *param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes an AStarSearch run by incrementing the search counter, storing start/goal parameters, resetting node indices, and allocating or clearing the vector tagged 'Routing/AStarSearch'.
+// RVAs: retail_167=0x0021EBF0, steam_167=0x0021E360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AStarSearch_Initialize = 13630u;
+
 // [function] Routing_AStarSearch | uint32_t Routing_AStarSearch(int param_1,int param_2,uint32_t param_3,float param_4,uint32_t param_5,char param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/AStarSearch/{tmpNeighborCellRefs,tmpStack,tmpCellPosStack}'
 // RVAs: retail_167=0x0021ED90, steam_167=0x0021E500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_AStarSearch = 13631u;
+
+// [function] cAStarStartNode_InitAllocator | void cAStarStartNode_InitAllocator(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x48-byte fixed pool allocator for 'Routing/cAStarStartNode' tagged 'Routing/cAStarStartNode/Allocator' in _DAT_011cff90 (called by PathPlanner_Reset).
+// RVAs: retail_167=0x0021F490, steam_167=0x0021EC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cAStarStartNode_InitAllocator = 13633u;
 
 // [function] LotWallFootprint_Distance2D | double LotWallFootprint_Distance2D(float param_1,float param_2,uint32_t param_3,uint32_t param_4,float *param_5)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_LotWallFootprint slot 68/69: computes 2D Euclidean distance sqrt((param_2 - param_5[1])^2 + (param_1 - param_5[0])^2).
@@ -28238,6 +28923,11 @@ inline constexpr uint32_t PortalGraphSearch_GetNodePosition = 13837u;
 // RVAs: retail_167=0x0053AD70, steam_167=0x00226610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PickCandidateMap_Begin = 13838u;
 
+// [function] PolygonProcessor_Construct | void PolygonProcessor_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes two vector headers with the 'Physics/PolygonProcessor' allocator tag; called from Routing_PhysicsRayVertical.
+// RVAs: retail_167=0x00227780, steam_167=0x00226EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PolygonProcessor_Construct = 13855u;
+
 // [function] PortalGraphSearch_EstimateDistance | float PortalGraphSearch_EstimateDistance(void * this, void * routeContext, void * lotGraph, uint fromKey, uint toKey)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00227D90, steam_167=0x002274D0, ea_169=unmapped, origin_169=unmapped
@@ -28252,6 +28942,11 @@ inline constexpr uint32_t PortalSaveList_Alloc = 13932u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0022B950, steam_167=0x0022B2A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingFootprintTable_Write = 13934u;
+
+// [function] Routing_GetWallSegmentPolysAndBounds | uint32_t Routing_GetWallSegmentPolysAndBounds(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Collects wall segment polygons and bounds using tags 'Routing/GetWallSegmentPolysAndBounds/wallLocators' and 'Routing/PathPlan/FootprintPoly'.
+// RVAs: retail_167=0x0022C9E0, steam_167=0x0022C370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_GetWallSegmentPolysAndBounds = 13949u;
 
 // [function] PathPlanner_InitPortalAndFootprintMaps | void PathPlanner_InitPortalAndFootprintMaps(char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Routing/PathPlanner Portal/Footprint Load/Save maps
@@ -28328,10 +29023,20 @@ inline constexpr uint32_t Routing_GetFootprintsWithinNode = 14010u;
 // RVAs: retail_167=0x00235730, steam_167=0x00234F10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PathPlan_TestRoutablePoint = 14012u;
 
+// [function] LotRouting_IsPotentiallySeparatingRoom | bool LotRouting_IsPotentiallySeparatingRoom(uint32_t param_1,short *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Tests whether a footprint potentially separates a room, directly anchored by tag 'Routing/IsPotentiallySeparatingRoom/wallHits', 'Routing/tempFootprintSet', and caller LotRouting_FootprintRoomIds.
+// RVAs: retail_167=0x002359C0, steam_167=0x002351A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotRouting_IsPotentiallySeparatingRoom = 14014u;
+
 // [function] RouteManager_MarkRoomForUpdate | void RouteManager_MarkRoomForUpdate(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_MarkRoomForUpdate (callers=2)
 // RVAs: retail_167=0x00235E20, steam_167=0x00235600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteManager_MarkRoomForUpdate = 14015u;
+
+// [function] Routing_HangingFootprintMaps_Resize | void Routing_HangingFootprintMaps_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes a vector of 0x20-byte 'Routing/HangingFootprintMap' entries (called from PathPlanner_Reset and PathPlanner_AddHangingFootprint), fill-inserting when growing or erasing tail entries when shrinking.
+// RVAs: retail_167=0x00235E40, steam_167=0x00235620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_HangingFootprintMaps_Resize = 14016u;
 
 // [function] Routing_ValidateLotDataAndPortals | bool Routing_ValidateLotDataAndPortals(int *param_1,uint32_t param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/ValidateLotData/activePortalSet' & 'ValidatePortals'
@@ -28498,6 +29203,11 @@ inline constexpr uint32_t RoutingSearchPath_Construct = 14127u;
 // RVAs: retail_167=0x0024EE40, steam_167=0x0024E5E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_PathObstacleInfo_Construct = 14128u;
 
+// [function] PortalLockCache_AllocNode | void PortalLockCache_AllocNode(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes a 0x20-byte hash node with a 16-byte key for PortalLockCache_Find using allocator at this+0x38.
+// RVAs: retail_167=0x0024F700, steam_167=0x0024EEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PortalLockCache_AllocNode = 14140u;
+
 // [function] Portal_Construct | void Portal_Construct(void)
 // Wave 73: Constructor initializing vt_Portal.
 // RVAs: retail_167=0x0024F750, steam_167=0x0024EEF0, ea_169=unmapped, origin_169=unmapped
@@ -28507,6 +29217,11 @@ inline constexpr uint32_t Portal_Construct = 14141u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0024F7D0, steam_167=0x0024EF70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Portal_Initialize = 14142u;
+
+// [function] PortalLockCache_Rehash | void PortalLockCache_Rehash(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Rehashes the PortalLockCache_Find hash table bucket array (this+0x20, count this+0x24) over 0x20-byte nodes linked at +0x18.
+// RVAs: retail_167=0x0024F8E0, steam_167=0x0024F080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PortalLockCache_Rehash = 14143u;
 
 // [function] PortalPermissionCache_FindObjectRoomKey | void * PortalPermissionCache_FindObjectRoomKey(void * chain, void * key, uint unusedHash)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28602,6 +29317,21 @@ inline constexpr uint32_t World_ArePointsConnectedByLand = 14266u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0025E520, steam_167=0x0025E0D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteGraph_PlanAcrossLotsAndRegions = 14267u;
+
+// [function] QuadTreeLeaf_InitAllocator | void QuadTreeLeaf_InitAllocator(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x14-byte fixed pool allocator tagged 'Routing/QuadTreeLeaf/Allocator' in _DAT_011d042c (called by PathPlanner_Reset).
+// RVAs: retail_167=0x00267CD0, steam_167=0x00267A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadTreeLeaf_InitAllocator = 14326u;
+
+// [function] QuadTreeBranch_InitAllocator | void QuadTreeBranch_InitAllocator(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x1c-byte fixed pool allocator for 'Routing/QuadTreeBranch' tagged 'Routing/QuadTreeBranch/Allocator' in _DAT_011d0430 (called by PathPlanner_Reset).
+// RVAs: retail_167=0x00267D30, steam_167=0x00267A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadTreeBranch_InitAllocator = 14327u;
+
+// [function] QTCellRef_InitAllocator | void QTCellRef_InitAllocator(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x3c-byte fixed pool allocator tagged 'Routing/QTCellRef/Allocator' in _DAT_011d0448 (called by PathPlanner_Reset).
+// RVAs: retail_167=0x0026BEA0, steam_167=0x0026BBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QTCellRef_InitAllocator = 14366u;
 
 // [function] Object_GetPhysicsComponent | uint32_t Object_GetPhysicsComponent(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Object_GetComponentByMask(_g_CompBit_Physics)
@@ -28868,6 +29598,11 @@ inline constexpr uint32_t AOSolver_CastInterpolatedRays = 14655u;
 // RVAs: retail_167=0x0028A720, steam_167=0x0028A330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AORoofSolver_Reset = 14663u;
 
+// [function] AOSolver_ResizeAOVisValues | void AOSolver_ResizeAOVisValues(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x2c-byte element vector tagged 'Renderer/AOSolver/mAOVisValues', appending default entries or erasing trailing ones.
+// RVAs: retail_167=0x0028B400, steam_167=0x0028B010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AOSolver_ResizeAOVisValues = 14671u;
+
 // [function] AABB_UnionSIMD | void AABB_UnionSIMD(uint8_t (*param_1) [16])
 // Wave 69: Expands SIMD min/max AABB in-place using minps/maxps.
 // RVAs: retail_167=0x0028BE20, steam_167=0x0028BA30, ea_169=unmapped, origin_169=unmapped
@@ -28972,6 +29707,11 @@ inline constexpr uint32_t RenderObject_SetOffsetScaleMaterial = 14745u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0028F1A0, steam_167=0x0028ECC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Drawable_SetMaterialSetInterface = 14746u;
+
+// [function] Drawable_SetJointMapSkin | uint32_t Drawable_SetJointMapSkin(int param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Replaces drawable joint map (this+0x58) and skinning matrix buffer (this+0x5c, count*0x30) using tags 'Renderer/Drawable/JointMapSkin' and 'Renderer/Drawable/SkinningMatrices'.
+// RVAs: retail_167=0x0028F230, steam_167=0x0028ED50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Drawable_SetJointMapSkin = 14751u;
 
 // [function] RenderObject_SubmitSelectedGeometryRange | void RenderObject_SubmitSelectedGeometryRange(RenderDrawCallbackContext12 * context)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29098,6 +29838,11 @@ inline constexpr uint32_t GhostFixupLOD_DumpDebugInfo = 14889u;
 // RVAs: retail_167=0x00296860, steam_167=0x00296540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GhostFixup_RebuildLodShaderOverrides = 14890u;
 
+// [function] BatcherLibrary_Construct | void BatcherLibrary_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a BatcherLibrary tagged 'Renderer/BatcherLibrary' and pre-allocates storage for 0x20 pointer entries.
+// RVAs: retail_167=0x002975D0, steam_167=0x002972B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BatcherLibrary_Construct = 14907u;
+
 // [function] InstancingBatcher_Alloc | uint32_t InstancingBatcher_Alloc(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/InstancingBatcher'
 // RVAs: retail_167=0x002976D0, steam_167=0x002973B0, ea_169=unmapped, origin_169=unmapped
@@ -29107,6 +29852,21 @@ inline constexpr uint32_t InstancingBatcher_Alloc = 14908u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/InstanceLibrary'
 // RVAs: retail_167=0x002977A0, steam_167=0x00297480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InstanceLibrary_Alloc = 14909u;
+
+// [function] Renderer_Batcher_Init | void Renderer_Batcher_Init(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 'Renderer/Batcher'-tagged array of batchers and populates each slot via InstancingBatcher_Alloc.
+// RVAs: retail_167=0x00297810, steam_167=0x002974F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_Batcher_Init = 14910u;
+
+// [function] Renderer_InteriorShadowManager_Construct | void Renderer_InteriorShadowManager_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs InteriorShadowManager with its vtable and scene-object list tagged 'Renderer/InteriorShadowManager/SceneObjects'; called by Renderer_ExteriorBlobShadowManager_Construct.
+// RVAs: retail_167=0x00299B20, steam_167=0x00299850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_InteriorShadowManager_Construct = 14945u;
+
+// [function] InteriorShadowManager_Construct | void InteriorShadowManager_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs InteriorShadowManager (called from Renderer_Init), initializing 'Renderer/InteriorShadowManager/SceneObjects' and 'Renderer/InteriorShadowManager/RenderData' containers and resolving shader 0x1785d271 variants.
+// RVAs: retail_167=0x00299B80, steam_167=0x002998B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InteriorShadowManager_Construct = 14947u;
 
 // [function] CASUtils_SetPieMenuHeadScale | void CASUtils_SetPieMenuHeadScale(float param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SetPieMenuHeadScale (callers=1)
@@ -29173,6 +29933,11 @@ inline constexpr uint32_t Bounds_WriteCenterAndHalfDiagonalRadius = 15003u;
 // RVAs: retail_167=0x0029E040, steam_167=0x0029DE20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lighting_LightingOccluder_Construct = 15016u;
 
+// [function] Lighting3DOccluderObject_AddOccluder | void Lighting3DOccluderObject_AddOccluder(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends a 0x40-byte occluder entry into the mOccluders vector using allocator tag 'Lighting/Lighting3DOccluderObject/mOccluders'.
+// RVAs: retail_167=0x0029E530, steam_167=0x0029E310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting3DOccluderObject_AddOccluder = 15024u;
+
 // [function] RoomLighting_GetDesiredQualityForOwnerState | undefined4 __fastcall RoomLighting_GetDesiredQualityForOwnerState(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0029E920, steam_167=0x0029E710, ea_169=unmapped, origin_169=unmapped
@@ -29217,6 +29982,11 @@ inline constexpr uint32_t LightingRoom_Construct = 15107u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightingWall'
 // RVAs: retail_167=0x002A2540, steam_167=0x002A23F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingWall_Alloc = 15109u;
+
+// [function] Lighting3DOccluderObject_ResizeOccluders | void Lighting3DOccluderObject_ResizeOccluders(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x10-byte element vector tagged 'Lighting/Lighting3DOccluderObject/mOccluders', appending zeroed entries or erasing trailing ones.
+// RVAs: retail_167=0x002A3030, steam_167=0x002A3040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting3DOccluderObject_ResizeOccluders = 15116u;
 
 // [function] RoomLight_WriteSurfaceSamples | undefined __thiscall RoomLight_WriteSurfaceSamples(int * param_1, int * param_2, char * param_3, void * param_4, char param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29323,10 +30093,30 @@ inline constexpr uint32_t LightingTile_CollectRoomAtlasOriginGroups = 15308u;
 // RVAs: retail_167=0x002AC6F0, steam_167=0x002AC4F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lighting_WallTexelPool_Construct = 15339u;
 
+// [function] Lighting_CreateLight | uint32_t Lighting_CreateLight(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Switch factory allocating and constructing light objects by type enum with tags 'Lighting/BareBulb', 'Lighting/Spot', 'Lighting/ShadedLamp', 'Lighting/TubeLight', 'Lighting/RectangleWindowLight', and 'Lighting/CircleWindowLight'.
+// RVAs: retail_167=0x002AC790, steam_167=0x002AC590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_CreateLight = 15342u;
+
 // [function] CustomLightRigCatalog_FindReadyName | int * __thiscall CustomLightRigCatalog_FindReadyName(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002AD190, steam_167=0x002ACF90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CustomLightRigCatalog_FindReadyName = 15367u;
+
+// [function] Lighting_AcquireLightProbe | int * Lighting_AcquireLightProbe(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Acquires an unused LightProbe from the pool or allocates a 0x2ca0-byte 16-byte-aligned one tagged 'Lighting/LightProbe' if below the pool cap.
+// RVAs: retail_167=0x002AF570, steam_167=0x002AF390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_AcquireLightProbe = 15425u;
+
+// [function] Lighting_CreateLightingSolver | uint32_t *** Lighting_CreateLightingSolver(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 16-byte-aligned 0x3e0-byte object tagged 'Lighting/LightingSolver', constructs it via LightingSolver_Construct, and appends it to the vector at offset +0x8c.
+// RVAs: retail_167=0x002AF930, steam_167=0x002AF750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_CreateLightingSolver = 15428u;
+
+// [function] Lighting_CreateLightProbeProxy | int * Lighting_CreateLightProbeProxy(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a ref-counted 0x40-byte object tagged 'Lighting/LightProbeProxy' with vtable 0x00ff4a78, appends it to the vector at offset +0x7c, and returns it.
+// RVAs: retail_167=0x002AF9A0, steam_167=0x002AF7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_CreateLightProbeProxy = 15429u;
 
 // [function] Lighting_CustomLightRigData_Init | void Lighting_CustomLightRigData_Init(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes Lighting/CustomLightRigData, LightProbeUpdateQueue, mLightProbeStorage
@@ -29352,6 +30142,11 @@ inline constexpr uint32_t Renderer_LightObjectMap_Construct = 15465u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/CubeToParaTex'
 // RVAs: retail_167=0x002B4660, steam_167=0x002B44E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CubeToParaTex_Alloc = 15513u;
+
+// [function] Lighting_LightProbes_CreateVertexBuffers | void Lighting_LightProbes_CreateVertexBuffers(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the light probe diffuse and specular D3D vertex buffers tagged 'Lighting/DiffuseVB', 'LightProbes', and 'Lighting/SpecVB' via VertexBuffer_CreateD3D.
+// RVAs: retail_167=0x002B4B70, steam_167=0x002B49F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_LightProbes_CreateVertexBuffers = 15516u;
 
 // [function] CubeCapture_ReadFacesAndPublishMipLevels
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29668,6 +30463,11 @@ inline constexpr uint32_t SubstitutedMaterialDefResource_Construct = 15956u;
 // RVAs: retail_167=0x002CB260, steam_167=0x002CAFD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SubstitutedMaterialDefResource_VSlot2 = 15957u;
 
+// [function] MaterialShaderBinding_Construct | void MaterialShaderBinding_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs the ref-counted MaterialShaderBinding (called by MaterialShaderBinding_Create) with vtable 0x00ff6b88 and 'Renderer/BindingEnvVars' vector at offset +0x40, then calls s3al_fn_19095.
+// RVAs: retail_167=0x002CB940, steam_167=0x002CB6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialShaderBinding_Construct = 15962u;
+
 // [function] RendererTexCompositor_Create | uint32_t RendererTexCompositor_Create(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Renderer/Material/TexCompositor and invokes constructor
 // RVAs: retail_167=0x002CC3D0, steam_167=0x002CC140, ea_169=unmapped, origin_169=unmapped
@@ -29768,6 +30568,11 @@ inline constexpr uint32_t ModelResource_Destruct = 16094u;
 // RVAs: retail_167=0x002D06C0, steam_167=0x002D0460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelResource_VSlot2 = 16098u;
 
+// [function] Model_AllocateLODs | uint32_t Model_AllocateLODs(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and default-constructs an array of param_1 0x28-byte LOD records tagged 'Renderer/Model/LODs' with overflow checking.
+// RVAs: retail_167=0x002D0750, steam_167=0x002D04F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Model_AllocateLODs = 16100u;
+
 // [function] ModelResource_Construct | void ModelResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ModelResource (IResource refcount init -> ModelResource vtable)
 // RVAs: retail_167=0x002D07D0, steam_167=0x002D0570, ea_169=unmapped, origin_169=unmapped
@@ -29813,6 +30618,26 @@ inline constexpr uint32_t MODL_WriteChunk = 16136u;
 // RVAs: retail_167=0x002D2450, steam_167=0x002D2250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MLOD_WriteChunk = 16141u;
 
+// [function] ModelBuilder_Construct | void ModelBuilder_Construct(uint8_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs ModelBuilder initializing its vertex, index, mesh, position, normal, and tangent vectors with 'Renderer/ModelBuilder/*' tags.
+// RVAs: retail_167=0x002D3B70, steam_167=0x002D3E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelBuilder_Construct = 16160u;
+
+// [function] ModelBuilder_BuildModel | uint32_t ModelBuilder_BuildModel(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Builds a Model with ModelLOD, VertexBuffer, IndexBuffer, and vfElements (tags 'Renderer/ModelBuilder/*'); called by ThicknessSceneModel_Alloc and CeilingRenderer_EmitRoomModel.
+// RVAs: retail_167=0x002D4950, steam_167=0x002D4C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelBuilder_BuildModel = 16178u;
+
+// [function] ModelBuilder_StorePerElementIndices | void ModelBuilder_StorePerElementIndices(uint32_t param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copies uint32 element indices directly into offset +0x128 or allocates a buffer tagged 'Renderer/ModelBuilder/PerElementIndices' and appends it to param_4 when flag +0x13 is set.
+// RVAs: retail_167=0x002D50B0, steam_167=0x002D53E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelBuilder_StorePerElementIndices = 16180u;
+
+// [function] ModelBuilder_ResizeColorVertexArray | void ModelBuilder_ResizeColorVertexArray(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x18-byte element vector tagged 'Renderer/ModelBuilder/ColorVertexArray', appending default entries or erasing trailing ones.
+// RVAs: retail_167=0x002D6170, steam_167=0x002D64A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelBuilder_ResizeColorVertexArray = 16209u;
+
 // [function] MaterialSetResource_QueryInterface | void * __thiscall MaterialSetResource_QueryInterface(void * this, uint interfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002D7550, steam_167=0x002D7880, ea_169=unmapped, origin_169=unmapped
@@ -29857,6 +30682,21 @@ inline constexpr uint32_t MaterialSetResource_FindHashOrdinal = 16230u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002D7DA0, steam_167=0x002D80C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SkinResource_ReadJointNamesAndBindPose = 16231u;
+
+// [function] ModelResource_ReadCustomBBoxes | uint32_t ModelResource_ReadCustomBBoxes(int *param_1,uint32_t param_2,char param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads custom bounding box resource data, optionally calling ResourceBytes_SwapDwordsInPlace and validating counts, using tag 'Renderer/Model/CustomBBoxes'; called by ModelFactory_VSlot14.
+// RVAs: retail_167=0x002D7FB0, steam_167=0x002D82D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelResource_ReadCustomBBoxes = 16233u;
+
+// [function] SWVertexBuffer_Load | uint8_t SWVertexBuffer_Load(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Decodes a VBUF chunk into a 16-byte-aligned buffer tagged 'Renderer/SWVertexBuffer' and updates resource cache size; called by ModelSWVBFactory_VSlot14.
+// RVAs: retail_167=0x002D85A0, steam_167=0x002D88F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SWVertexBuffer_Load = 16241u;
+
+// [function] SWIndexBuffer_Load | uint8_t SWIndexBuffer_Load(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Decodes an IBUF chunk into a 16-byte-aligned buffer tagged 'Renderer/SWIndexBuffer' and updates resource cache size; called by ModelSWIBFactory_VSlot14.
+// RVAs: retail_167=0x002D8640, steam_167=0x002D8990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SWIndexBuffer_Load = 16242u;
 
 // [function] MaterialSetResource_MaterialSetInterface_HasMaterialHash | bool MaterialSetResource_MaterialSetInterface_HasMaterialHash(int param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_MaterialSetResource_MaterialSetInterface slot 6/17: scans 0x18-byte entries in +0x18..0x1c comparing hash field +0x14 to param_1.
@@ -30133,6 +30973,11 @@ inline constexpr uint32_t ModelLODMaterialSubResource_VSlot5 = 16320u;
 // RVAs: retail_167=0x002DA990, steam_167=0x002DACA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelLodResource_AllocateDrawables = 16323u;
 
+// [function] ModelLodResource_AddDrawable | uint32_t ModelLodResource_AddDrawable(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Grows the drawable pointer array at this+0x40 tagged 'Renderer/Model/Drawables' by one entry and appends param_1.
+// RVAs: retail_167=0x002DAAA0, steam_167=0x002DADB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModelLodResource_AddDrawable = 16324u;
+
 // [function] ModelLodResource_SetContextOrdinal | void ModelLodResource_SetContextOrdinal(void * this, ushort ordinal)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002DAC00, steam_167=0x002DAF10, ea_169=unmapped, origin_169=unmapped
@@ -30223,6 +31068,11 @@ inline constexpr uint32_t PaintingFixup_Construct = 16391u;
 // RVAs: retail_167=0x002DD4D0, steam_167=0x002DD7A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PaintingFixup_ApplyLod = 16392u;
 
+// [function] SceneObjectManager_SetObjectFadingEnabled | void SceneObjectManager_SetObjectFadingEnabled(char param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Updates object fading flag DAT_01159f0c while respecting config key 'DisableObjectFading', then dispatches message 0xc415b92d tagged 'Renderer/SceneObjectManager/Msg' via MessageDispatch_GetCurrent.
+// RVAs: retail_167=0x002DE500, steam_167=0x002DE7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObjectManager_SetObjectFadingEnabled = 16420u;
+
 // [function] DependencyEntry_Alloc | void DependencyEntry_Alloc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/DependencyEntry'
 // RVAs: retail_167=0x002DEA80, steam_167=0x002DED60, ea_169=unmapped, origin_169=unmapped
@@ -30247,6 +31097,11 @@ inline constexpr uint32_t PickCandidateMap_InsertFirst = 16461u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002DFDE0, steam_167=0x002E01B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderPick_ConsumeMappedTile = 16463u;
+
+// [function] RenderSet_Construct | void RenderSet_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes an empty RenderSet container with the 'Renderer/RenderSet/Set' allocator tag; called by DisplayList_InitBins.
+// RVAs: retail_167=0x002E0170, steam_167=0x002E0540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RenderSet_Construct = 16464u;
 
 // [function] RenderSystem_InitializeAndPublishGlobal | bool __fastcall RenderSystem_InitializeAndPublishGlobal(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30398,6 +31253,11 @@ inline constexpr uint32_t Renderer_Scene_Construct = 16539u;
 // RVAs: retail_167=0x002E43E0, steam_167=0x002E4770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneQuadtree_Alloc = 16543u;
 
+// [function] RenderObject_AttachIsolateSimHeadFixupLOD | void RenderObject_AttachIsolateSimHeadFixupLOD(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0xc-byte modifier tagged 'Renderer/IsolateSimHeadFixupLOD' via SimHeadIsolationModifier_Construct and attaches it to the render object.
+// RVAs: retail_167=0x002E6550, steam_167=0x002E6710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RenderObject_AttachIsolateSimHeadFixupLOD = 16561u;
+
 // [function] CASPieHeadLodOverride_Create | void CASPieHeadLodOverride_Create(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs CAS/HostMsg/PieHeadLodOverride (vt_CASPieHeadLodOverride)
 // RVAs: retail_167=0x002E7140, steam_167=0x002E7300, ea_169=unmapped, origin_169=unmapped
@@ -30463,6 +31323,16 @@ inline constexpr uint32_t Renderer_PublishFrameTimeConstants = 16657u;
 // RVAs: retail_167=0x002EAF90, steam_167=0x002EB100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraFlags_TestBelowHeightThreshold = 16662u;
 
+// [function] Renderer_EnsureSceneManagerCamera | uint32_t Renderer_EnsureSceneManagerCamera(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily allocates a 16-byte-aligned 0x730-byte camera tagged 'Renderer/SceneManagerCamera' for Renderer_InitScene, constructing via s3al_fn_26550 and calling Renderer_Shutdown on failure.
+// RVAs: retail_167=0x002EB430, steam_167=0x002EB5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_EnsureSceneManagerCamera = 16670u;
+
+// [function] Renderer_NotifyLightingSolverDeleted | void Renderer_NotifyLightingSolverDeleted(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Gathers targets into a vector tagged 'Renderer/NotifyLightingSolverDeleted' and notifies each of lighting solver deletion.
+// RVAs: retail_167=0x002EB750, steam_167=0x002EB8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_NotifyLightingSolverDeleted = 16672u;
+
 // [function] RenderCopy_TransferRectangleByUnsignedDivisor | undefined RenderCopy_TransferRectangleByUnsignedDivisor(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002EB820, steam_167=0x002EB990, ea_169=unmapped, origin_169=unmapped
@@ -30477,6 +31347,11 @@ inline constexpr uint32_t SceneRenderer_RenderShadowMap = 16677u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002EC6D0, steam_167=0x002EC840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TS3W_RenderPrecipitationShadow = 16678u;
+
+// [function] SceneManager_InitPerFrameMaterial | uint8_t SceneManager_InitPerFrameMaterial(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by Renderer_Init to set up 'Renderer/SceneManager/PerFrameMaterial' with shader parameters including 'TimeData', 'GameTimeData', 'TerrainCenterPos', 'TerrainGeomorphDistances', and 'LightingTweaks'.
+// RVAs: retail_167=0x002ED140, steam_167=0x002ED2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneManager_InitPerFrameMaterial = 16681u;
 
 // [function] SceneManager_HasPendingSubtreeFlags | undefined4 __thiscall SceneManager_HasPendingSubtreeFlags(void * this, int param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30517,6 +31392,11 @@ inline constexpr uint32_t SceneAnimation_GetRenderState = 16729u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002F4D60, steam_167=0x002F4ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneAnimation_InvokePostPoseCallback = 16744u;
+
+// [function] Renderer_SetThumbnailFixupLOD | void Renderer_SetThumbnailFixupLOD(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Updates the thumbnail LOD fixup state, allocating a fixup object tagged 'Renderer/ThumbnailFixupLOD' for mode 1 or 2 or applying material bindings otherwise.
+// RVAs: retail_167=0x002F4E90, steam_167=0x002F5000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_SetThumbnailFixupLOD = 16753u;
 
 // [function] SceneAnimation_ReplaceOwnedRenderState | undefined __thiscall SceneAnimation_ReplaceOwnedRenderState(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30653,6 +31533,11 @@ inline constexpr uint32_t SceneObject_SetLocalBoundsAndRefresh = 16916u;
 // RVAs: retail_167=0x002FD260, steam_167=0x002FD4D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneObject_SetTintOpacity = 16925u;
 
+// [function] SceneObject_GetDebugInfo | uint32_t * SceneObject_GetDebugInfo(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Formats scene object debug text with tags 'Renderer/SceneObject/DebugInfo' and format strings 'Object 0x%016I64X' and ' at [%4.2f,%4.2f,%4.2f](%4.2f)'.
+// RVAs: retail_167=0x002FD840, steam_167=0x002FDA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObject_GetDebugInfo = 16931u;
+
 // [function] SceneObject_PublishOpacityEndpoint | void SceneObject_PublishOpacityEndpoint(void * sceneObject)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002FDC60, steam_167=0x002FDE90, ea_169=unmapped, origin_169=unmapped
@@ -30688,10 +31573,30 @@ inline constexpr uint32_t ObjectRenderer_ApplyVideoTextureOverride = 16961u;
 // RVAs: retail_167=0x002FE520, steam_167=0x002FE7B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderObject_AttachPaintingFixup = 16962u;
 
+// [function] RenderObject_AttachGhostFixupLOD | uint32_t RenderObject_AttachGhostFixupLOD(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Finds a render object via SceneObjMgr_FindObject and attaches a 0x18-byte fixup tagged 'Renderer/GhostFixupLOD' if fixup 0x5b702fa is not already present (sibling of RenderObject_AttachPaintingFixup).
+// RVAs: retail_167=0x002FE9E0, steam_167=0x002FEC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RenderObject_AttachGhostFixupLOD = 16964u;
+
+// [function] Renderer_ApplyBurninateFixupLOD | void Renderer_ApplyBurninateFixupLOD(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up the scene object via SceneObjMgr_FindObject and attaches a fixup object tagged 'Renderer/BurninateFixupLOD' when not already present; called by RenderObject_HandleNotification.
+// RVAs: retail_167=0x002FECA0, steam_167=0x002FEF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_ApplyBurninateFixupLOD = 16966u;
+
+// [function] Renderer_ApplyScratchFixupLOD | void Renderer_ApplyScratchFixupLOD(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up the scene object via SceneObjMgr_FindObject and attaches or removes a fixup object tagged 'Renderer/ScratchFixupLOD'; called by RenderObject_HandleNotification.
+// RVAs: retail_167=0x002FEDC0, steam_167=0x002FF050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_ApplyScratchFixupLOD = 16967u;
+
 // [function] MeteorShadowFixupLOD_Alloc | uint32_t MeteorShadowFixupLOD_Alloc(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/MeteorShadowFixupLOD'
 // RVAs: retail_167=0x002FEF00, steam_167=0x002FF190, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MeteorShadowFixupLOD_Alloc = 16968u;
+
+// [function] DistantTerrainFixupLOD_AttachToObject | uint32_t DistantTerrainFixupLOD_AttachToObject(uint32_t param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and constructs a DistantTerrainFixupLOD tagged 'Renderer/DistantTerrainFixupLOD' and attaches it to the queried scene object interface.
+// RVAs: retail_167=0x002FF6D0, steam_167=0x002FF960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DistantTerrainFixupLOD_AttachToObject = 16970u;
 
 // [function] WeatherGeometry_UpdateFrostedGlassFixupAttachments | undefined __thiscall WeatherGeometry_UpdateFrostedGlassFixupAttachments(char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30723,6 +31628,26 @@ inline constexpr uint32_t SceneManager_SetDeferredMaterialHashByGuid = 16991u;
 // RVAs: retail_167=0x00300C20, steam_167=0x00300DC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldManager_HasPendingGuidComponents = 17007u;
 
+// [function] Renderer_CreateSceneModel | uint32_t Renderer_CreateSceneModel(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x2d0-byte 16-byte-aligned object tagged 'Renderer/SceneModel', initializes it via RenderComponent_InitializeSceneModel, and registers it; called by RenderObject_HandleNotification.
+// RVAs: retail_167=0x00300CB0, steam_167=0x00300E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_CreateSceneModel = 17008u;
+
+// [function] SceneModelFur_Create | uint32_t SceneModelFur_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x2e0-byte 16-byte-aligned object tagged 'Renderer/SceneModelFur', constructs and initializes it, and returns a refcounted pointer.
+// RVAs: retail_167=0x00300D40, steam_167=0x00300EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneModelFur_Create = 17009u;
+
+// [function] Renderer_CreateSceneModelInstance | uint32_t Renderer_CreateSceneModelInstance(uint32_t param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x230-byte 16-byte-aligned object tagged 'Renderer/SceneModelInstance', initializes it, and returns the instance; called by RenderObject_HandleNotification.
+// RVAs: retail_167=0x00300DD0, steam_167=0x00300F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_CreateSceneModelInstance = 17010u;
+
+// [function] SceneModelArray_Create | uint32_t SceneModelArray_Create(uint32_t param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Factory that allocates a 16-byte-aligned 0x340-byte object tagged 'Renderer/SceneModelArray', constructs via SceneModelArray_Construct, initializes via s3al_fn_17004, and outputs the ref-counted pointer.
+// RVAs: retail_167=0x00300E60, steam_167=0x00301000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneModelArray_Create = 17011u;
+
 // [function] Renderer_FindOrInsertColorTransition | void * Renderer_FindOrInsertColorTransition(void * this, void * outNodeAndInserted, uint * guid64, uint unusedWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00301710, steam_167=0x003018B0, ea_169=unmapped, origin_169=unmapped
@@ -30732,6 +31657,11 @@ inline constexpr uint32_t Renderer_FindOrInsertColorTransition = 17015u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003021A0, steam_167=0x00302270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Renderer_RequestObjectOpacityTransition = 17026u;
+
+// [function] Renderer_GetOrCreateSceneModelArray | int * Renderer_GetOrCreateSceneModelArray(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a SceneModelArray in the handle map or allocates and constructs a 0x340-byte 16-byte-aligned instance tagged 'Renderer/SceneModelArray'.
+// RVAs: retail_167=0x00302780, steam_167=0x00302850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_GetOrCreateSceneModelArray = 17029u;
 
 // [function] Renderer_DecodeOpacityTransition | void Renderer_DecodeOpacityTransition(void * this, uint objectIdLo, uint objectIdHi, uint * payload16)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30782,6 +31712,11 @@ inline constexpr uint32_t ScreenCaptureEffects_EffectBin_CollectActiveIndices = 
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DeleteSculptureMesh (callers=1)
 // RVAs: retail_167=0x00309850, steam_167=0x00309980, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_DeleteSculptureMesh = 17087u;
+
+// [function] SculptureCaptureMessage_Send | void SculptureCaptureMessage_Send(int param_1,int param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x10-byte message tagged 'Renderer/SculptureCaptureMessage', populates two fields, and dispatches ID 0x6b08859b via MessageDispatch_GetCurrent.
+// RVAs: retail_167=0x0030A770, steam_167=0x0030A810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SculptureCaptureMessage_Send = 17097u;
 
 // [function] ShaderSystem_SelectByNameAndDeclaration | void * __cdecl ShaderSystem_SelectByNameAndDeclaration(char * param_1, void * vertexDeclaration, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30898,6 +31833,11 @@ inline constexpr uint32_t Flora_DrawNearCategoriesAndBillboards = 17196u;
 // RVAs: retail_167=0x00312040, steam_167=0x00312030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTreeClusterModel_Construct = 17198u;
 
+// [function] SpeedTree_IdxVector_Resize | void SpeedTree_IdxVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes the 0x10-byte index vector tagged 'SpeedTree/IdxVector'; called by Flora_InitializeClusterBillboardsAndPitchConstants.
+// RVAs: retail_167=0x00312960, steam_167=0x00312950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_IdxVector_Resize = 17199u;
+
 // [function] Flora_InitializeClusterBillboardsAndPitchConstants | undefined4 __fastcall Flora_InitializeClusterBillboardsAndPitchConstants(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003129D0, steam_167=0x003129C0, ea_169=unmapped, origin_169=unmapped
@@ -30962,6 +31902,11 @@ inline constexpr uint32_t Flora_PrepareBatchLightWindAndDispatch = 17225u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00314420, steam_167=0x00314410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_RegisterTreeShaderInputs = 17231u;
+
+// [function] SpeedTreeFactory_CreateClusterModel | uint32_t SpeedTreeFactory_CreateClusterModel(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily allocates a 0x330-byte 'SpeedTree/SpeedTreeVariant' then allocates and constructs a 0x5d0-byte 'SpeedTree/SpeedTreeClusterModel' via SpeedTreeClusterModel_Construct.
+// RVAs: retail_167=0x00314B00, steam_167=0x00314AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTreeFactory_CreateClusterModel = 17235u;
 
 // [function] SpeedTreeFactory_VSlot0 | void SpeedTreeFactory_VSlot0(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[0] method for SpeedTreeFactory
@@ -31077,6 +32022,16 @@ inline constexpr uint32_t StiltedFoundationFixupLOD_Apply = 17276u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Slot 6/8 writes 'StiltedFoundationFixupLOD' via s3al_fn_9876.
 // RVAs: retail_167=0x003187F0, steam_167=0x00318820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StiltedFoundationFixupLOD_DumpDebugInfo = 17277u;
+
+// [function] FrameEventIntParams_Construct | void FrameEventIntParams_Construct(uint32_t param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a frame-event int-parameter vector tagged 'Renderer/FrameEvents/IntParams' and populates it from param_2 through param_2 + param_3 * 4 via s3al_fn_4996.
+// RVAs: retail_167=0x003188E0, steam_167=0x00318910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FrameEventIntParams_Construct = 17281u;
+
+// [function] Swarm_CreateSceneModel | int * Swarm_CreateSceneModel(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 16-byte-aligned 0x2d0 object tagged 'Swarm/SceneModel', initializes it with RenderComponent_InitializeSceneModel, or returns the cached sentinel model for key (0x7f000000, 0).
+// RVAs: retail_167=0x0031A610, steam_167=0x0031A640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CreateSceneModel = 17308u;
 
 // [function] ModelProxy_Alloc | uint32_t ModelProxy_Alloc(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/SwarmRenderer/ModelProxy'
@@ -31343,6 +32298,11 @@ inline constexpr uint32_t WerewolfFixupLOD_DeletingDtor = 17545u;
 // RVAs: retail_167=0x00326060, steam_167=0x003260C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WerewolfFixupLOD_DebugPrint = 17547u;
 
+// [function] ResourceLoad_AsyncFactoryContext_Construct | void ResourceLoad_AsyncFactoryContext_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes an async factory context struct with the 'ResourceLoad/AsyncFactory/Context' allocator tag.
+// RVAs: retail_167=0x00326360, steam_167=0x003263C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceLoad_AsyncFactoryContext_Construct = 17557u;
+
 // [function] RcolContext_MaterializeTaggedBlock | undefined4 __thiscall RcolContext_MaterializeTaggedBlock(void * this, uint combinedIndexOrExtent)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00326420, steam_167=0x00326480, ea_169=unmapped, origin_169=unmapped
@@ -31352,6 +32312,11 @@ inline constexpr uint32_t RcolContext_MaterializeTaggedBlock = 17560u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00326630, steam_167=0x00326690, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RcolContext_ResolveOneBasedBlock = 17562u;
+
+// [function] AsyncLoader_CreateMemoryStream | uint32_t AsyncLoader_CreateMemoryStream(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and opens a 'ResourceLoad/AsyncLoader/MemoryStream' object and wraps it in a 0x28 stream container; called by AsyncLoader_IssueRead.
+// RVAs: retail_167=0x00327020, steam_167=0x00327140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AsyncLoader_CreateMemoryStream = 17569u;
 
 // [function] ResourceRequests_GetGlobal | void * ResourceRequests_GetGlobal(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31367,6 +32332,11 @@ inline constexpr uint32_t ResourceRequests_ExchangeGlobal = 17574u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Zeros atomic counters at +0x70..+0x7c, reads budget limit via Config_GetInt (default 0x1400000), and creates worker via JobManager_Get vtable +0x14 (vt_AsyncLoader slot 1/18).
 // RVAs: retail_167=0x003273A0, steam_167=0x003274D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AsyncLoader_Init = 17582u;
+
+// [function] AsyncLoader_ReadToMemoryStream | uint32_t AsyncLoader_ReadToMemoryStream(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 'ResourceLoad/AsyncLoader/MemoryStream', queries the source stream size via vtable+0x1c, resizes the memory stream via vtable+0x20, and reads the source contents into it via vtable+0x30.
+// RVAs: retail_167=0x00327410, steam_167=0x00327540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AsyncLoader_ReadToMemoryStream = 17583u;
 
 // [function] ResourceRequests_PumpIOPendingQueue
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31468,6 +32438,11 @@ inline constexpr uint32_t MemoryDB_Lock = 17654u;
 // RVAs: retail_167=0x0032ADB0, steam_167=0x0032AE50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MemoryDB_Open = 17655u;
 
+// [function] MemoryDB_DecompressRecord | uint32_t MemoryDB_DecompressRecord(uint32_t param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Decompresses a MemoryDB record, instantiating RefPackCodec tagged 'ResourceLoad/CompressionRefpack' when param_1 is 0xffff; called by MemoryDB_OpenRecord.
+// RVAs: retail_167=0x0032AF10, steam_167=0x0032AFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryDB_DecompressRecord = 17660u;
+
 // [function] MemoryDB_Close | uint32_t MemoryDB_Close(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_MemoryDB slot 7 (called by MemoryDB_Destruct): clears open mode +0x18, frees all record buffers via allocator +0x10 slot +0x0c and list nodes via allocator +0x68, and resets list count +0x64.
 // RVAs: retail_167=0x0032B3E0, steam_167=0x0032B480, ea_169=unmapped, origin_169=unmapped
@@ -31548,6 +32523,11 @@ inline constexpr uint32_t PackedStream_Construct = 17705u;
 // RVAs: retail_167=0x0032D140, steam_167=0x0032D150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TempIndexBuffer_Alloc = 17713u;
 
+// [function] PackedStream_ReadAndDecompressRecord | uint8_t PackedStream_ReadAndDecompressRecord(uint32_t param_1,int param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a temporary buffer tagged 'ResourceLoad/PackedStream/Raw', reads packed data via s3al_fn_17714, decompresses via PackedStream_Decompress, and frees the temporary buffer (called by PackedStream_OpenRecord).
+// RVAs: retail_167=0x0032D350, steam_167=0x0032D360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedStream_ReadAndDecompressRecord = 17715u;
+
 // [function] PackedStream_OpenRecord | bool PackedStream_OpenRecord(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_PackedStream slot 13 uses allocator tags 'ResourceLoad/PackedStream/RecordData', 'RecordRead', and 'DecompressedRecordData' while verifying access mask at +0x14 and delegating to inner vtable+0x28.
 // RVAs: retail_167=0x0032D460, steam_167=0x0032D470, ea_169=unmapped, origin_169=unmapped
@@ -31563,6 +32543,11 @@ inline constexpr uint32_t ResourceMan_DatabaseIndex_Init = 17724u;
 // RVAs: retail_167=0x0032E9F0, steam_167=0x0032EA70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectoryManager_UpdateDBList = 17761u;
 
+// [function] DirectoryManager_GetInstance | uint32_t * DirectoryManager_GetInstance(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Thread-safe singleton getter allocating DirectoryManager tagged 'ResourceSystem/ResourceMan/DirectoryManager' with its 'mPackages' vector tag.
+// RVAs: retail_167=0x0032EB80, steam_167=0x0032EC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirectoryManager_GetInstance = 17762u;
+
 // [function] ResourceManager_ReplaceGlobalInterface | undefined4 __cdecl ResourceManager_ReplaceGlobalInterface(undefined4 newInterface)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0032F150, steam_167=0x0032F1D0, ea_169=unmapped, origin_169=unmapped
@@ -31572,6 +32557,11 @@ inline constexpr uint32_t ResourceManager_ReplaceGlobalInterface = 17768u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for KeyNameMapResource
 // RVAs: retail_167=0x0032F160, steam_167=0x0032F1E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t KeyNameMapResource_VSlot3 = 17769u;
+
+// [function] KeyNameMap_AllocNode | void KeyNameMap_AllocNode(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x20-byte KeyNameMap hash node holding an 8-byte key and an empty string tagged 'Services/KeyName'; neighbor to KeyNameMap_FindTextByKey.
+// RVAs: retail_167=0x0032F1D0, steam_167=0x0032F250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t KeyNameMap_AllocNode = 17771u;
 
 // [function] KeyNameMap_FindTextByKey | undefined4 __thiscall KeyNameMap_FindTextByKey(void * this, uint * instanceWords)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31723,10 +32713,20 @@ inline constexpr uint32_t ResourceSystemService_Shutdown = 17884u;
 // RVAs: retail_167=0x00334930, steam_167=0x00334AF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceSystem_LoadAndQueryInterface = 17914u;
 
+// [function] ResourceSystem_OpenDatabase | int * ResourceSystem_OpenDatabase(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Checks path existence and cache, tests the EAIO directory attribute bit, and opens either 'ResourceSystem/DBDirFiles' or 'ResourceSystem/DBPackedStream' via PackedStream_Construct.
+// RVAs: retail_167=0x00334990, steam_167=0x00334B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceSystem_OpenDatabase = 17915u;
+
 // [function] DatabaseIndex_Alloc | void DatabaseIndex_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'ResourceSystem/DatabaseShadow/DatabaseIndex'
 // RVAs: retail_167=0x00335160, steam_167=0x00335320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DatabaseIndex_Alloc = 17919u;
+
+// [function] DebugVarMan_RegisterCmdCallback | void DebugVarMan_RegisterCmdCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x10-byte command callback wrapper tagged 'Debug/DebugVarMan/CmdCallback' and registers it via vslot +0x58.
+// RVAs: retail_167=0x003352A0, steam_167=0x00335460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugVarMan_RegisterCmdCallback = 17920u;
 
 // [function] ResourceManager_BuildEnabledKeyNameMaps | int * __fastcall ResourceManager_BuildEnabledKeyNameMaps(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31763,6 +32763,11 @@ inline constexpr uint32_t ResourceSystemService_PreShutdown = 17958u;
 // RVAs: retail_167=0x00337820, steam_167=0x003377F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceSystemService_Update = 17959u;
 
+// [function] ResourceSystem_AddPathDdfInfo | int ResourceSystem_AddPathDdfInfo(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a 0x14-byte path entry tagged 'ResourceSystem/PathDdfInfo' and appends it to the vector at in_ECX+0x724..0x72c.
+// RVAs: retail_167=0x00337BD0, steam_167=0x00337BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceSystem_AddPathDdfInfo = 17962u;
+
 // [function] ResourceSystem_InitializeServices | bool ResourceSystem_InitializeServices(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003386A0, steam_167=0x00338670, ea_169=unmapped, origin_169=unmapped
@@ -31792,6 +32797,16 @@ inline constexpr uint32_t ResourceSystemService_Create = 17971u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D3070, steam_167=0x00339270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceBytes_SwapDwordsInPlace = 17973u;
+
+// [function] ResourceLoad_ReadToMemoryStream | uint32_t ResourceLoad_ReadToMemoryStream(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 'ResourceLoad/MemoryStream' buffer, queries the source stream size via vtable+0x1c, opens the memory stream via vtable+0x20, and reads the source data into it via vtable+0x30.
+// RVAs: retail_167=0x00339330, steam_167=0x00339320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceLoad_ReadToMemoryStream = 17975u;
+
+// [function] PSRecordRead_Create | uint32_t PSRecordRead_Create(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Factory that allocates a 0x58-byte object tagged 'ResourceSystem/PSRecordRead' via EA_AllocObject_A, constructs it via s3al_fn_18012, increments its ref-count, and stores it into *param_1.
+// RVAs: retail_167=0x0033A000, steam_167=0x00339F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PSRecordRead_Create = 18013u;
 
 // [function] GetNativeDescriptorTypeName_Animation | char * __stdcall GetNativeDescriptorTypeName_Animation(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31823,6 +32838,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_Animation = 18019u;
 // RVAs: retail_167=0x0033B840, steam_167=0x0033B770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AssemblyManifestResource_VSlot3 = 18022u;
 
+// [function] AssemblyManifestResourceFactory_Register | uint32_t AssemblyManifestResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an AssemblyManifestResource factory tagged 'Scripting/AssemblyManifestResourceFactory' and registers it with ResourceMan; called by ScriptService_Init.
+// RVAs: retail_167=0x0033B920, steam_167=0x0033B850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AssemblyManifestResourceFactory_Register = 18024u;
+
 // [function] Characters_Alloc | void Characters_Alloc(short param_1,uint8_t param_2,uint32_t param_3,char param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scripting/AssemblyManifestResource/Characters'
 // RVAs: retail_167=0x0033B990, steam_167=0x0033B8C0, ea_169=unmapped, origin_169=unmapped
@@ -31842,6 +32862,11 @@ inline constexpr uint32_t AssemblyManifestResource_VSlot2 = 18031u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Loads Scripting/AssemblyManifestResource
 // RVAs: retail_167=0x0033BC60, steam_167=0x0033BB90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AssemblyManifestResource_Load = 18032u;
+
+// [function] AssemblyManifestResource_Create | uint32_t * AssemblyManifestResource_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes a 0x30-byte AssemblyManifestResource tagged 'Scripting/AssemblyManifestResource'.
+// RVAs: retail_167=0x0033BE70, steam_167=0x0033BDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AssemblyManifestResource_Create = 18033u;
 
 // [function] CharBuffer_Alloc | char CharBuffer_Alloc(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scripting/AssemblyManifestResource/CharBuffer'
@@ -31868,6 +32893,11 @@ inline constexpr uint32_t AutomationUtilsNativeDescriptor_Construct = 18040u;
 // RVAs: retail_167=0x0033C480, steam_167=0x0033C3B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AutomationUtilsNativeDescriptor_DeletingDtor = 18041u;
 
+// [function] AutomationUtilsNativeDescriptor_Create | void AutomationUtilsNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0xc-byte AutomationUtilsNativeDescriptor tagged 'Scripting/ScriptFunctions', constructs it, and registers it via RegisterNativeScriptClasses.
+// RVAs: retail_167=0x0033C4A0, steam_167=0x0033C3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AutomationUtilsNativeDescriptor_Create = 18042u;
+
 // [function] GetNativeRegistrationTable_AutomationUtils | undefined __stdcall GetNativeRegistrationTable_AutomationUtils(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033C6D0, steam_167=0x0033C600, ea_169=unmapped, origin_169=unmapped
@@ -31877,6 +32907,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_AutomationUtils = 18043u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033C720, steam_167=0x0033C650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_CacheManager = 18045u;
+
+// [function] CacheManagerNativeDescriptor_Create | void CacheManagerNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an 8-byte CacheManager native descriptor tagged 'Scripting/ScriptFunctions' and registers it; flanked by GetNativeDescriptorTypeName_CacheManager and IC_CacheManager_*.
+// RVAs: retail_167=0x0033C740, steam_167=0x0033C670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CacheManagerNativeDescriptor_Create = 18047u;
 
 // [function] CacheManager_ReadCachedData | uint32_t CacheManager_ReadCachedData(int *param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CacheManager_ReadCachedData (callers=1)
@@ -31918,6 +32953,11 @@ inline constexpr uint32_t Scripting_CacheManager_LoadDB = 18054u;
 // RVAs: retail_167=0x0033D7F0, steam_167=0x0033D720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_CameraController = 18055u;
 
+// [function] CameraControllerNativeDescriptor_Create | void CameraControllerNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte CameraController native descriptor tagged 'Scripting/ScriptFunctions' and registers it; flanked by IC_Camera_* and Camera_DispatchRegisteredEventCallback.
+// RVAs: retail_167=0x0033E3F0, steam_167=0x0033E320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraControllerNativeDescriptor_Create = 18056u;
+
 // [function] Camera_DispatchRegisteredEventCallback | undefined4 * __cdecl Camera_DispatchRegisteredEventCallback(undefined4 * param_1, int param_2, undefined4 param_3, undefined4 param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033E460, steam_167=0x0033E390, ea_169=unmapped, origin_169=unmapped
@@ -31927,6 +32967,11 @@ inline constexpr uint32_t Camera_DispatchRegisteredEventCallback = 18058u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033EA80, steam_167=0x0033E960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_CameraController = 18059u;
+
+// [function] ScriptCommand_Construct | void ScriptCommand_Construct(short *param_1,short *param_2,uint32_t param_3,uint8_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Hashes command name via Hash_Fnv1CrtLowerUtf16Z and copies UTF-16 name and description using 'Scripting/Command/CommandName' and 'Scripting/Command/CommandDesc' tags.
+// RVAs: retail_167=0x0033EA90, steam_167=0x0033E970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptCommand_Construct = 18060u;
 
 // [function] GetNativeDescriptorTypeName_CommandSystem | char * __stdcall GetNativeDescriptorTypeName_CommandSystem(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31948,6 +32993,16 @@ inline constexpr uint32_t CommandDispatcher_Map_Construct = 18071u;
 // RVAs: retail_167=0x0033F210, steam_167=0x0033F0A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CommandDispatcher_Map_DeletingDtor = 18072u;
 
+// [function] CommandDispatcher_Map_Create | void CommandDispatcher_Map_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x38-byte CommandDispatcher_Map tagged 'Scripting/ScriptFunctions', calls CommandDispatcher_Map_Construct, and registers it in RegisterNativeScriptClasses.
+// RVAs: retail_167=0x0033F2F0, steam_167=0x0033F180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CommandDispatcher_Map_Create = 18073u;
+
+// [function] Scripting_CommandList_PushBackEmpty | void Scripting_CommandList_PushBackEmpty(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends a default-constructed empty wide string tagged 'Scripting/Command/CommandList' to the command list vector, reallocating via s3al_fn_8325 when full.
+// RVAs: retail_167=0x0033FCE0, steam_167=0x0033FBC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_CommandList_PushBackEmpty = 18080u;
+
 // [function] GetNativeRegistrationTable_CommandSystem | undefined __stdcall GetNativeRegistrationTable_CommandSystem(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00340020, steam_167=0x0033FF00, ea_169=unmapped, origin_169=unmapped
@@ -31962,6 +33017,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_DataFactory = 18084u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00340130, steam_167=0x00340010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_DataFactory = 18085u;
+
+// [function] DataFactoryNativeDescriptor_Create | void DataFactoryNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte DataFactory native descriptor tagged 'Scripting/ScriptFunctions' and registers it; immediately follows GetNativeDescriptorTypeName_DataFactory.
+// RVAs: retail_167=0x00340140, steam_167=0x00340020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DataFactoryNativeDescriptor_Create = 18086u;
 
 // [function] GetNativeDescriptorTypeName_DebugDraw | char * __stdcall GetNativeDescriptorTypeName_DebugDraw(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31998,6 +33058,11 @@ inline constexpr uint32_t TimedDebugLineSet_Construct = 18094u;
 // RVAs: retail_167=0x00340570, steam_167=0x00340450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TimedDebugLineSet_Destruct = 18095u;
 
+// [function] TimedDebugLineSet_Create | void TimedDebugLineSet_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x78-byte TimedDebugLineSet tagged 'Scripting/ScriptFunctions', calls TimedDebugLineSet_Construct, and registers it in RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00340630, steam_167=0x00340510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TimedDebugLineSet_Create = 18096u;
+
 // [function] TimedDebugLineSet_DeletingDtor | void TimedDebugLineSet_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_TimedDebugLineSet.
 // RVAs: retail_167=0x00340670, steam_167=0x00340550, ea_169=unmapped, origin_169=unmapped
@@ -32033,6 +33098,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_DebugDraw = 18108u;
 // RVAs: retail_167=0x00341110, steam_167=0x00340FF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_DeviceConfig = 18109u;
 
+// [function] DeviceConfigNativeDescriptor_Create | void DeviceConfigNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte DeviceConfig native descriptor tagged 'Scripting/ScriptFunctions' and registers it; flanked by IC_DeviceConfig_* functions.
+// RVAs: retail_167=0x00341310, steam_167=0x00341170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfigNativeDescriptor_Create = 18113u;
+
 // [function] GetNativeRegistrationTable_DeviceConfig | undefined __stdcall GetNativeRegistrationTable_DeviceConfig(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003419A0, steam_167=0x00341800, ea_169=unmapped, origin_169=unmapped
@@ -32063,10 +33133,20 @@ inline constexpr uint32_t EATextScriptHost_Construct = 18126u;
 // RVAs: retail_167=0x00341E80, steam_167=0x00341CE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_EAText = 18127u;
 
+// [function] EATextScriptHost_Create | void EATextScriptHost_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x1c-byte EATextScriptHost tagged 'Scripting/ScriptFunctions', calls EATextScriptHost_Construct, and registers it in RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00341EB0, steam_167=0x00341D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextScriptHost_Create = 18129u;
+
 // [function] GetNativeRegistrationTable_EATrace | undefined __stdcall GetNativeRegistrationTable_EATrace(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00341F10, steam_167=0x00341D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_EATrace = 18130u;
+
+// [function] EATraceNativeDescriptor_Create | void EATraceNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an 8-byte EATrace native descriptor tagged 'Scripting/ScriptFunctions' with the 'EATrace' string pointer and registers it.
+// RVAs: retail_167=0x00341F20, steam_167=0x00341D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATraceNativeDescriptor_Create = 18131u;
 
 // [function] EATraceNativeDescriptor_DeletingDtor | void EATraceNativeDescriptor_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for the EATrace native script descriptor (vtable 0x00C02190); clears _DAT_011d4f18 and DAT_011d4f70 and resets base vtable 0x00fdf6c0.
@@ -32133,6 +33213,11 @@ inline constexpr uint32_t UiScriptEventRegistry_Register = 18148u;
 // RVAs: retail_167=0x003427A0, steam_167=0x00342590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_EventQueueInitializer = 18149u;
 
+// [function] EventQueueNativeDescriptor_Create | void EventQueueNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte EventQueue native descriptor tagged 'Scripting/ScriptFunctions', stores its singleton pointer, and registers it; adjacent to IC_EventQueue_CreateEventQueueImpl.
+// RVAs: retail_167=0x00342840, steam_167=0x00342630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EventQueueNativeDescriptor_Create = 18153u;
+
 // [function] DecrementReferenceCountAndDispatchAtZero
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AC7190, steam_167=0x00342680, ea_169=unmapped, origin_169=unmapped
@@ -32162,6 +33247,11 @@ inline constexpr uint32_t DirectTargetOf_LoadSaveManager_LoadSaveManager_SaveCha
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00342DA0, steam_167=0x00342BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_LoadSaveManager_LoadSaveManager_SavePassportData = 18163u;
+
+// [function] LoadSaveManagerNativeDescriptor_Create | void LoadSaveManagerNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte LoadSaveManager native descriptor tagged 'Scripting/ScriptFunctions', stores its singleton pointer, and registers it; adjacent to IC_LoadSaveManager_*.
+// RVAs: retail_167=0x00342F70, steam_167=0x00342D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LoadSaveManagerNativeDescriptor_Create = 18167u;
 
 // [function] SaveWorld_DeliverCompletionBoolean | undefined __thiscall SaveWorld_DeliverCompletionBoolean(void * this, undefined1 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32213,6 +33303,11 @@ inline constexpr uint32_t LookAtMgrScriptHost_MessageListener_DeletingDtor = 181
 // RVAs: retail_167=0x00343AE0, steam_167=0x003438E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LookAtMgrScriptHost_MessageListener_HandleMessage = 18182u;
 
+// [function] LookAtMgrScriptHost_Create | void LookAtMgrScriptHost_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an 8-byte LookAtMgrScriptHost tagged 'Scripting/ScriptFunctions', subscribes its MessageListener to 0xaf7b0957, and registers it.
+// RVAs: retail_167=0x00343B80, steam_167=0x00343980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAtMgrScriptHost_Create = 18183u;
+
 // [function] LookAtMgrScriptHost_DeletingDtor | void LookAtMgrScriptHost_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for LookAtMgrScriptHost (0x00C02DD8), unregistering listener 0xaf7b0957 from ScriptMessageServer_Get and clearing the singleton pointer.
 // RVAs: retail_167=0x00343C00, steam_167=0x00343A00, ea_169=unmapped, origin_169=unmapped
@@ -32233,10 +33328,20 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_NameGuidMapService = 18186
 // RVAs: retail_167=0x00344B70, steam_167=0x00344970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_NameGuidMapService = 18187u;
 
+// [function] NameGuidMapServiceNativeDescriptor_Create | void NameGuidMapServiceNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte NameGuidMapService native descriptor tagged 'Scripting/ScriptFunctions' and registers it; immediately follows GetNativeRegistrationTable_NameGuidMapService.
+// RVAs: retail_167=0x00344B80, steam_167=0x00344980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NameGuidMapServiceNativeDescriptor_Create = 18188u;
+
 // [function] GetNativeDescriptorTypeName_Objects | char * __stdcall GetNativeDescriptorTypeName_Objects(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0046DE20, steam_167=0x00344A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Objects = 18189u;
+
+// [function] ObjectsNativeDescriptor_Create | void ObjectsNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte Objects native descriptor tagged 'Scripting/ScriptFunctions' and registers it; flanked by IC_Objects_SetVisibleForLOS and IC_Objects_SetRotation.
+// RVAs: retail_167=0x003454E0, steam_167=0x003452F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectsNativeDescriptor_Create = 18191u;
 
 // [function] GetNativeRegistrationTable_Objects | undefined __stdcall GetNativeRegistrationTable_Objects(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32253,6 +33358,16 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_OnlineFeatures = 18200u;
 // RVAs: retail_167=0x00345F60, steam_167=0x00345D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineFeaturesNativeDescriptor_Construct = 18209u;
 
+// [function] OnlineFeaturesNativeDescriptor_Create | void OnlineFeaturesNativeDescriptor_Create(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x1c-byte OnlineFeaturesNativeDescriptor tagged 'Scripting/ScriptFunctions', calls OnlineFeaturesNativeDescriptor_Construct, and registers it.
+// RVAs: retail_167=0x00346000, steam_167=0x00345E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesNativeDescriptor_Create = 18211u;
+
+// [function] OnlineInformationManager_SendMemoryShareInfoMsg | void OnlineInformationManager_SendMemoryShareInfoMsg(int param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x18-byte message tagged 'SIGS/OnlineInformationManager/MemoryShareInfoMsg' and dispatches ID 0xb7e5df2 via ScriptMessageServer_Get.
+// RVAs: retail_167=0x00346210, steam_167=0x00346020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_SendMemoryShareInfoMsg = 18212u;
+
 // [function] OnlineFeaturesNativeDescriptor_Destruct | void OnlineFeaturesNativeDescriptor_Destruct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Destroys the OnlineFeatures native script descriptor (vtable 0x00C03A74), unregistering its message listener and releasing _DAT_011d5000.
 // RVAs: retail_167=0x00346650, steam_167=0x00346450, ea_169=unmapped, origin_169=unmapped
@@ -32267,6 +33382,16 @@ inline constexpr uint32_t OnlineFeaturesHost_SetCookieValueByKey = 18229u;
 // Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_OnlineFeaturesNativeDescriptor.
 // RVAs: retail_167=0x00346920, steam_167=0x00346720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineFeaturesNativeDescriptor_DeletingDtor = 18231u;
+
+// [function] OnlineFeaturesHost_FunctionProxy | uint32_t * OnlineFeaturesHost_FunctionProxy(uint32_t *param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Dispatches FunctionProxy calls by ID and returns a string tagged 'SIGS/FunctionProxy/return' ('SIGS/FunctionProxy/tmpVal'), called by IC_OnlineFeaturesHost_FunctionProxy.
+// RVAs: retail_167=0x003470C0, steam_167=0x00346EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_FunctionProxy = 18236u;
+
+// [function] BrowserWin_OpenUrlInDefaultBrowser | uint32_t BrowserWin_OpenUrlInDefaultBrowser(uint32_t param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Opens a URL with ShellExecuteW or resolves the default browser using tags 'SIGS/BrowserWin/defaultBrowserEntry' and 'Services/GameHost/pCmdLine'.
+// RVAs: retail_167=0x00347260, steam_167=0x00347060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BrowserWin_OpenUrlInDefaultBrowser = 18237u;
 
 // [function] ThreadJobManager_InitCancelObject | void ThreadJobManager_InitCancelObject(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/ThreadJobManager/mpCancelObject
@@ -32283,6 +33408,21 @@ inline constexpr uint32_t ThreadJobManager_DeletingDtor = 18243u;
 // RVAs: retail_167=0x00347980, steam_167=0x003477B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GameSharableItemProxy_Construct = 18247u;
 
+// [function] SIGS_PromptForCredentials | uint8_t SIGS_PromptForCredentials(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts param_1 from UTF-8 using tag 'SIGS/PromptForCredentials/params' via EaString_FromUtf8Bytes and forwards the credential prompt request through ScriptHost_GetWorld().
+// RVAs: retail_167=0x00348510, steam_167=0x00348340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_PromptForCredentials = 18254u;
+
+// [function] SIGS_PromptForShareCredentials | uint8_t SIGS_PromptForShareCredentials(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts param_1 from UTF-8 using tag 'SIGS/PromptForShareCredentials/params' via EaString_FromUtf8Bytes and forwards the share-credential prompt request through ScriptHost_GetWorld().
+// RVAs: retail_167=0x00348620, steam_167=0x00348450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_PromptForShareCredentials = 18255u;
+
+// [function] GameSharableItemProxy_Create | uint32_t * GameSharableItemProxy_Create(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0xee0-byte object tagged 'SIGS/ProxyFactory/T', calls GameSharableItemProxy_Construct, sets its vtable, and clears its trailing buffer.
+// RVAs: retail_167=0x00348A80, steam_167=0x003488B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameSharableItemProxy_Create = 18257u;
+
 // [function] GetNativeRegistrationTable_OnlineFeatures | undefined __stdcall GetNativeRegistrationTable_OnlineFeatures(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00349770, steam_167=0x003495A0, ea_169=unmapped, origin_169=unmapped
@@ -32298,10 +33438,20 @@ inline constexpr uint32_t GetNativeRegistrationTable_ProfilerUtils = 18267u;
 // RVAs: retail_167=0x00349790, steam_167=0x003495C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_ProfilerUtils = 18268u;
 
+// [function] Scripting_RegisterProfilerUtilsHost | void Scripting_RegisterProfilerUtilsHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte ProfilerUtils script host tagged 'Scripting/ScriptFunctions' (adjacent to GetNativeDescriptorTypeName_ProfilerUtils) and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x003497A0, steam_167=0x003495D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterProfilerUtilsHost = 18269u;
+
 // [function] GetNativeDescriptorTypeName_Queries | char * __stdcall GetNativeDescriptorTypeName_Queries(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00349820, steam_167=0x00349650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Queries = 18270u;
+
+// [function] Scripting_RegisterQueriesHost | void Scripting_RegisterQueriesHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte Queries script host tagged 'Scripting/ScriptFunctions' (adjacent to GetNativeDescriptorTypeName_Queries) and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00349830, steam_167=0x003496A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterQueriesHost = 18272u;
 
 // [function] FootprintPolygonVector_Destroy | undefined FootprintPolygonVector_Destroy(uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32312,6 +33462,11 @@ inline constexpr uint32_t FootprintPolygonVector_Destroy = 18274u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00349D30, steam_167=0x00349B40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AppendGlobalQueryObjectHandles = 18278u;
+
+// [function] Physics_CollisionHelpers_PushBackEmpty | void Physics_CollisionHelpers_PushBackEmpty(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends a default-constructed empty vector tagged 'Physics/CollisionHelpers' (called by IC_Query_GetSimsOverlappingFootprint), reallocating via s3al_fn_14250 when full.
+// RVAs: retail_167=0x0034A240, steam_167=0x0034A050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Physics_CollisionHelpers_PushBackEmpty = 18279u;
 
 // [function] GetNativeRegistrationTable_Queries | undefined __stdcall GetNativeRegistrationTable_Queries(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32327,6 +33482,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_Random = 18281u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0034A9A0, steam_167=0x0034A7B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Random = 18282u;
+
+// [function] Scripting_RegisterRandomHost | void Scripting_RegisterRandomHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte Random script host tagged 'Scripting/ScriptFunctions' (adjacent to GetNativeDescriptorTypeName_Random) and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x0034A9B0, steam_167=0x0034A7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterRandomHost = 18283u;
 
 // [function] RouteDestination_GetTypeTag | uint32_t RouteDestination_GetTypeTag(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_RouteDestination slot 0 matches sibling GetTypeTag(3), returning constant type tag 0x7216a38.
@@ -32352,6 +33512,11 @@ inline constexpr uint32_t RadialRangeDestination_Read = 18293u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_RadialRangeDestination slot 30 serializes version 2 destination fields (+0x18..+0x54) via Stream_WriteUInt16 and StreamReader_AccumulateStatus, mirroring slot 29.
 // RVAs: retail_167=0x0034AC80, steam_167=0x0034AA90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RadialRangeDestination_Write = 18294u;
+
+// [function] Routing_ReadRouteAnimationArrays | void Routing_ReadRouteAnimationArrays(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Deserializes route animation arrays tagged 'Routing/RouteAnimationSpecArray' and 'Routing/RouteAnimationObjectsArray' using Stream_ReadUInt32 and StreamReader_AccumulateStatus.
+// RVAs: retail_167=0x0034B060, steam_167=0x0034AE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_ReadRouteAnimationArrays = 18304u;
 
 // [function] Route_SetFollower | void Route_SetFollower(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_SetFollower (callers=1)
@@ -32503,6 +33668,11 @@ inline constexpr uint32_t RouteGoal_GetFirstTargetObjectId = 18390u;
 // RVAs: retail_167=0x00350620, steam_167=0x00350430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IC_Route_FindObstaclesForSimAlongRoute = 18396u;
 
+// [function] Locomotion_AnimationStyleDefinition_Construct | void Locomotion_AnimationStyleDefinition_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Default-initializes an AnimationStyleDefinition with an empty UTF-16 string tagged 'Locomotion/Manager/AnimationStyleDefinition/mLoopSound', called by LocomotionSystemService_Init.
+// RVAs: retail_167=0x003515C0, steam_167=0x003513F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Locomotion_AnimationStyleDefinition_Construct = 18405u;
+
 // [function] SlotArrayDestination_DeletingDtor | void SlotArrayDestination_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 2 scalar deleting destructor of vt_SlotArrayDestination.
 // RVAs: retail_167=0x00351620, steam_167=0x00351450, ea_169=unmapped, origin_169=unmapped
@@ -32588,6 +33758,11 @@ inline constexpr uint32_t Route_UpdateRouteAnimationSpecMult = 18424u;
 // RVAs: retail_167=0x00355790, steam_167=0x00355600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IC_Route_SetAGS = 18427u;
 
+// [function] Scripting_RegisterRouteGoalHost | void Scripting_RegisterRouteGoalHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0xa0-byte object tagged 'Scripting/ScriptFunctions', constructs it via Routing_RouteGoal_Construct, and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00356360, steam_167=0x00356230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterRouteGoalHost = 18432u;
+
 // [function] Route_ResetCurrentPath | void Route_ResetCurrentPath(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_ResetCurrentPath (callers=5)
 // RVAs: retail_167=0x00356970, steam_167=0x00356840, ea_169=unmapped, origin_169=unmapped
@@ -32612,6 +33787,11 @@ inline constexpr uint32_t Route_BeginFollowingRouteAnimationSpec = 18447u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_BeginFollowingRouteAnimationSpecMult (callers=1)
 // RVAs: retail_167=0x00357590, steam_167=0x00357460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Route_BeginFollowingRouteAnimationSpecMult = 18448u;
+
+// [function] Routing_Destination_Create | uint32_t * Routing_Destination_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Factory that allocates a 0x38-byte object tagged 'Routing/Destination', sets vtable 0x010052cc and default float 1.0 at +0x2c, and initializes it via s3al_fn_18433.
+// RVAs: retail_167=0x003586A0, steam_167=0x00358570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_Destination_Create = 18452u;
 
 // [function] PointDestination_Clone | uint32_t * PointDestination_Clone(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Allocates 0x50 bytes tagged 'Routing/Destination', initializes PointDestination fields, copies state from this via s3al_fn_18434, and clears +4/+8.
@@ -32677,6 +33857,11 @@ inline constexpr uint32_t SlotArrayDestination_Clone = 18485u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0035FEC0, steam_167=0x0035FE30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotGoals_ResizeWithUnitWeight = 18489u;
+
+// [function] RouteGoal_Construct | void RouteGoal_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a RouteGoal instance, installing vtables and initializing vectors tagged 'Routing/RouteGoal/mWeightedSlots', 'Routing/RouteGoal/mSlotWeights', 'Routing/Host', and 'Routing/RouteGoal/mRoutingPaths'.
+// RVAs: retail_167=0x00360290, steam_167=0x00360200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteGoal_Construct = 18492u;
 
 // [function] Route_CopyConstruct | void Route_CopyConstruct(int param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Copy-constructs a Route instance (vtable 0x00C0583C) from another Route; called by IC_Route_CreateRouteWithSameGoal and IC_Route_Clone.
@@ -32813,6 +33998,11 @@ inline constexpr uint32_t ScriptHostBase_SaveObject = 18585u;
 // RVAs: retail_167=0x00369ED0, steam_167=0x00369E60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptHostBase_SaveObjectStack = 18586u;
 
+// [function] ScriptHandleTypeMap_Rehash | void ScriptHandleTypeMap_Rehash(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Rehashes an EASTL hashtable (byte key hash, next pointer at +0x44), called directly by ScriptHandleTypeMap_InsertUniqueBucket.
+// RVAs: retail_167=0x0036A370, steam_167=0x0036A300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptHandleTypeMap_Rehash = 18592u;
+
 // [function] ScriptHandle_ReleaseRegistration | uint __thiscall ScriptHandle_ReleaseRegistration(void * this, uint handleOrPointerBits)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0036A7A0, steam_167=0x0036A730, ea_169=unmapped, origin_169=unmapped
@@ -32847,6 +34037,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_ScriptProxy = 18617u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0036B170, steam_167=0x0036B0B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_ScriptProxy = 18618u;
+
+// [function] Scripting_RegisterScriptProxyHost | void Scripting_RegisterScriptProxyHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte ScriptProxy script host tagged 'Scripting/ScriptFunctions' (adjacent to GetNativeDescriptorTypeName_ScriptProxy) and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x0036B180, steam_167=0x0036B0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterScriptProxyHost = 18619u;
 
 // [function] ScriptService_Construct | void * __thiscall ScriptService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for ScriptService (vt 0x00C08C5C)
@@ -32912,6 +34107,11 @@ inline constexpr uint32_t SignedAssemblyResourceFactory_Construct = 18632u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for SignedAssemblyResource
 // RVAs: retail_167=0x0036B910, steam_167=0x0036B850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SignedAssemblyResource_VSlot3 = 18633u;
+
+// [function] SignedAssemblyResourceFactory_Register | uint32_t SignedAssemblyResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x10-byte factory tagged 'Scripting/SignedAssemblyResourceFactory', initializes it with TypedFactory_ctor(0x73faa07, 0x8cc17895), and registers it with ResourceMan_GetManager.
+// RVAs: retail_167=0x0036BA20, steam_167=0x0036B960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SignedAssemblyResourceFactory_Register = 18635u;
 
 // [function] SignedAssemblyResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for SignedAssemblyResourceFactory
@@ -32983,6 +34183,11 @@ inline constexpr uint32_t World_CreateObjectByNameHash = 18684u;
 // RVAs: retail_167=0x0036D2A0, steam_167=0x0036D1E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_DestroyObjectByGuid = 18685u;
 
+// [function] Scripting_RegisterSimulatorHost | void Scripting_RegisterSimulatorHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an 8-byte Simulator script host tagged 'Scripting/ScriptFunctions' and 'Simulator' and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x0036D2E0, steam_167=0x0036D220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterSimulatorHost = 18686u;
+
 // [function] SimulatorHost_LoadNthXml | uint32_t SimulatorHost_LoadNthXml(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t *******param_5)
 // Wave 77-79: Globally-unique slash tag 'Scratch/SimulatorHost/LoadNthXml/dbList'.
 // RVAs: retail_167=0x0036D5C0, steam_167=0x0036D500, ea_169=unmapped, origin_169=unmapped
@@ -32997,6 +34202,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_Simulator = 18689u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0036E3E0, steam_167=0x0036E320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Slots = 18690u;
+
+// [function] Scripting_RegisterSlotsHost | void Scripting_RegisterSlotsHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte Slots script host tagged 'Scripting/ScriptFunctions' (between IC_Slots_DetachFromParentImpl and IC_Slots_AttachToSlotWithOffsetImpl), caches singleton _DAT_011d7810, and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x0036E600, steam_167=0x0036E540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterSlotsHost = 18693u;
 
 // [function] GetNativeRegistrationTable_Slots | undefined __stdcall GetNativeRegistrationTable_Slots(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33018,6 +34228,11 @@ inline constexpr uint32_t SocialFeaturesScriptHost_Construct = 18698u;
 // RVAs: retail_167=0x003710B0, steam_167=0x00370FF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SocialFeaturesScriptHost_Destruct = 18700u;
 
+// [function] Scripting_RegisterSocialFeaturesScriptHost | void Scripting_RegisterSocialFeaturesScriptHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x1c-byte object tagged 'Scripting/ScriptFunctions', constructs it via SocialFeaturesScriptHost_Construct, and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00371130, steam_167=0x00371070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterSocialFeaturesScriptHost = 18701u;
+
 // [function] SocialFeaturesScriptHost_DeletingDtor | void SocialFeaturesScriptHost_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_SocialFeaturesScriptHost.
 // RVAs: retail_167=0x003711C0, steam_167=0x00371100, ea_169=unmapped, origin_169=unmapped
@@ -33032,6 +34247,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_SocialFeatures = 18703u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00374A80, steam_167=0x003749C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_StopWatch = 18704u;
+
+// [function] Scripting_RegisterStopWatchHost | void Scripting_RegisterStopWatchHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte StopWatch script host tagged 'Scripting/ScriptFunctions' (between IC_StopWatch_IsRunningStopwatch and IC_StopWatch_DestroyStopwatch), caches singleton _DAT_011d7834, and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x00374D70, steam_167=0x00374CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterStopWatchHost = 18706u;
 
 // [function] GetNativeRegistrationTable_StopWatch | undefined __stdcall GetNativeRegistrationTable_StopWatch(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33063,6 +34283,11 @@ inline constexpr uint32_t StreamHost_CreateFromBuffer = 18711u;
 // RVAs: retail_167=0x00374EF0, steam_167=0x00374E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CloseStreamHandleAndInvalidateCache = 18712u;
 
+// [function] Scripting_RegisterStreamHost | void Scripting_RegisterStreamHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte StreamHost script host tagged 'Scripting/ScriptFunctions' (between IC_StreamHost_ToArray and IC_StreamHost_WriteCharArrayUTF8) and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00375D60, steam_167=0x00375CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterStreamHost = 18713u;
+
 // [function] GetNativeRegistrationTable_StreamHost | undefined __stdcall GetNativeRegistrationTable_StreamHost(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00376910, steam_167=0x00376650, ea_169=unmapped, origin_169=unmapped
@@ -33083,6 +34308,11 @@ inline constexpr uint32_t SwarmScriptHost_MessageListener_DeletingDtor = 18721u;
 // RVAs: retail_167=0x00376B80, steam_167=0x003768B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_SetEffectHeadlineTextureOverride = 18723u;
 
+// [function] Scripting_RegisterSwarmHost | void Scripting_RegisterSwarmHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an 8-byte dual-vtable Swarm script host tagged 'Scripting/ScriptFunctions' (after IC_Swarm_SetPosAndOrient), caches singleton _DAT_011d7840, and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x00376DA0, steam_167=0x00376AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterSwarmHost = 18724u;
+
 // [function] GetNativeRegistrationTable_VisualEffect | undefined __stdcall GetNativeRegistrationTable_VisualEffect(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003777C0, steam_167=0x003774F0, ea_169=unmapped, origin_169=unmapped
@@ -33092,6 +34322,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_VisualEffect = 18729u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0094AA60, steam_167=0x00377910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_ThumbnailManager = 18730u;
+
+// [function] Scripting_RegisterThumbnailManagerHost | void Scripting_RegisterThumbnailManagerHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte ThumbnailManager script host tagged 'Scripting/ScriptFunctions' (after IC_ThumbnailManager_AddDisplacement, before ScriptThumbnailNotifier_Construct) and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x00377C30, steam_167=0x00377970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterThumbnailManagerHost = 18731u;
 
 // [function] ScriptThumbnailNotifier_Construct | void ScriptThumbnailNotifier_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared constructor installing vt_ScriptThumbnailNotifier (Scripting/ScriptThumbnailNotifier)
@@ -33338,6 +34573,11 @@ inline constexpr uint32_t Scripting_UIHost_Construct = 18829u;
 // RVAs: retail_167=0x00383E30, steam_167=0x00383AA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Scripting_UIHost_DeletingDtor = 18830u;
 
+// [function] Scripting_RegisterUIHost | void Scripting_RegisterUIHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x58-byte UIHost tagged 'Scripting/ScriptFunctions' and 'UIManager', constructs it via Scripting_UIHost_Construct, and registers it via vtable +0x48 from RegisterNativeScriptClasses.
+// RVAs: retail_167=0x00384120, steam_167=0x00383D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterUIHost = 18831u;
+
 // [function] GetNativeRegistrationTable_UIManager | undefined __stdcall GetNativeRegistrationTable_UIManager(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00384170, steam_167=0x00383DE0, ea_169=unmapped, origin_169=unmapped
@@ -33348,6 +34588,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_UIManager = 18832u;
 // RVAs: retail_167=0x00384470, steam_167=0x003840E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_VideoRecorder = 18833u;
 
+// [function] Scripting_RegisterVideoRecorderHost | void Scripting_RegisterVideoRecorderHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte VideoRecorder script host tagged 'Scripting/ScriptFunctions' (between IC_VideoRecorder_SetSettings and IC_VideoRecorder_GetLastPath) and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x003845C0, steam_167=0x00384230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterVideoRecorderHost = 18834u;
+
 // [function] GetNativeRegistrationTable_VideoRecorder | undefined __stdcall GetNativeRegistrationTable_VideoRecorder(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003847A0, steam_167=0x00384410, ea_169=unmapped, origin_169=unmapped
@@ -33357,6 +34602,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_VideoRecorder = 18835u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003847B0, steam_167=0x00384420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_WeatherControl = 18836u;
+
+// [function] Scripting_RegisterWeatherControlHost | void Scripting_RegisterWeatherControlHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte WeatherControl script host tagged 'Scripting/ScriptFunctions' (between IC_WeatherControl_GetSettings and IC_WeatherControl_SetSettings) and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x00384A30, steam_167=0x003846A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterWeatherControlHost = 18837u;
 
 // [function] GetNativeRegistrationTable_WeatherControl | undefined __stdcall GetNativeRegistrationTable_WeatherControl(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33432,6 +34682,11 @@ inline constexpr uint32_t World_CanSeePoint = 18872u;
 // [verified: script binding table] ScriptCore.World::World_ObjectSetHiddenFlags
 // RVAs: retail_167=0x0038D700, steam_167=0x0038D360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IC_World_ObjectSetHiddenFlags = 18873u;
+
+// [function] Scripting_RegisterWorldHost | void Scripting_RegisterWorldHost(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte World script host tagged 'Scripting/ScriptFunctions' (between IC_World_IsSimOnHill and IC_World_HasAnySnowAtPoint), caches singleton _DAT_011d7a40, and registers it via param_1 vtable +0x48.
+// RVAs: retail_167=0x0038E9F0, steam_167=0x0038E650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_RegisterWorldHost = 18874u;
 
 // [function] ObjectVideo_QueuePlayWithPairedSound | undefined4 __cdecl ObjectVideo_QueuePlayWithPairedSound(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined1 param_7, undefined2 param_8, undefined2 param_9)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33588,6 +34843,11 @@ inline constexpr uint32_t TextureHook_Alloc = 19019u;
 // RVAs: retail_167=0x0039A530, steam_167=0x0039A160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderParameterRegistry_RegisterNamedRow = 19021u;
 
+// [function] Shader_StatePairs_Read | uint8_t Shader_StatePairs_Read(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads shader state-pair count with Stream_ReadUInt32, validates byte size with StreamReader_CheckArrayBytes, allocates the pair buffer tagged 'Shader/StatePairs', and reads the pairs.
+// RVAs: retail_167=0x0039A5B0, steam_167=0x0039A1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Shader_StatePairs_Read = 19024u;
+
 // [function] ShaderDefinition_SelectTechniqueOrdinal | void __thiscall ShaderDefinition_SelectTechniqueOrdinal(void * this, uint techniqueOrdinal)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0039A6A0, steam_167=0x0039A2D0, ea_169=unmapped, origin_169=unmapped
@@ -33643,10 +34903,20 @@ inline constexpr uint32_t ShaderLibrary_FindByName = 19056u;
 // RVAs: retail_167=0x0039C050, steam_167=0x0039BC70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Shader_ShaderSetList_Construct = 19061u;
 
+// [function] ShaderSystem_AllocateDatabases | bool ShaderSystem_AllocateDatabases(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and constructs the ShaderDB, SamplerDB, and KeyNameMap sub-databases tagged 'Shader/ShaderDB', 'Shader/SamplerDB', and 'Shader/KeyNameMap' for ShaderSystem_LoadPackage.
+// RVAs: retail_167=0x0039C0B0, steam_167=0x0039BCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderSystem_AllocateDatabases = 19063u;
+
 // [function] ShaderPackage_ReadSBLKDefinitions | undefined ShaderPackage_ReadSBLKDefinitions(void * this, void * param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0039C4E0, steam_167=0x0039C100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderPackage_ReadSBLKDefinitions = 19071u;
+
+// [function] ShaderSet_ResizeEntries | void ShaderSet_ResizeEntries(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes a vector of 0x20-byte shader set entries using allocator tag 'Shader/Set' and empty string default &DAT_011c8e54 (called by ShaderSet_ReadSSET).
+// RVAs: retail_167=0x0039CB50, steam_167=0x0039C770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderSet_ResizeEntries = 19074u;
 
 // [function] ShaderSet_ReadSSET | undefined4 ShaderSet_ReadSSET(undefined4 * param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33778,6 +35048,11 @@ inline constexpr uint32_t ShaderSystem_Dtor = 19142u;
 // RVAs: retail_167=0x003A13D0, steam_167=0x003A0E90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderWatcher_TrackFile = 19143u;
 
+// [function] SpeedTree_Branch_Construct | void SpeedTree_Branch_Construct(uint32_t param_1,uint8_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a SpeedTree branch object with allocator tag 'SpeedTree/Branch' and initializes 10 embedded 0x15-dword transform records, called by TreeEngine_ComputeWithPreparedRandom.
+// RVAs: retail_167=0x003A3A50, steam_167=0x003A3560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_Branch_Construct = 19182u;
+
 // [function] SpeedTree_Branch_BuildIndexStrip | void SpeedTree_Branch_BuildIndexStrip(void)
 // Wave 68: Builds triangle strip indices across SpeedTree branch ring segments (tag 'SpeedTree/Branch').
 // RVAs: retail_167=0x003A8AC0, steam_167=0x003A8580, ea_169=unmapped, origin_169=unmapped
@@ -33817,6 +35092,21 @@ inline constexpr uint32_t DwordVector_InsertCopies = 19249u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SpeedTree/FrondEngine'
 // RVAs: retail_167=0x003AD0B0, steam_167=0x003ACD70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FrondEngine_Alloc = 19265u;
+
+// [function] SpeedTree_FreeStrips | void SpeedTree_FreeStrips(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Frees SpeedTree strip counts tagged 'SpeedTree/NumStrips' and releases each strip index array through the SpeedTree allocator.
+// RVAs: retail_167=0x003AF7C0, steam_167=0x003AF480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_FreeStrips = 19284u;
+
+// [function] SpeedTree_IndexedGeometry_Construct | void SpeedTree_IndexedGeometry_Construct(uint32_t param_1,uint8_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructor for SpeedTree CIndexedGeometry (tag 'SpeedTree/IndexedGeometry'); initializes geometry fields on this and is called twice from SpeedTree_ConstructDefaultWrapper with flag 0 and 1.
+// RVAs: retail_167=0x003B00E0, steam_167=0x003AFD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_IndexedGeometry_Construct = 19292u;
+
+// [function] SpeedTree_LeafGeometry_AllocArray | int * SpeedTree_LeafGeometry_AllocArray(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a count-prefixed array of 0x60-byte SpeedTree leaf geometry entries tagged 'SpeedTree/LeafGeometry' via the SpeedTree allocator and updates its tracked byte counter.
+// RVAs: retail_167=0x003B25B0, steam_167=0x003B2260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_LeafGeometry_AllocArray = 19317u;
 
 // [function] SpeedTree_LeafInfo_Construct | void SpeedTree_LeafInfo_Construct(void)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SpeedTree_LeafInfo.
@@ -33933,6 +35223,11 @@ inline constexpr uint32_t SpeedTree_GetHorizontalBillboardTextureRow = 19421u;
 // RVAs: retail_167=0x003B8890, steam_167=0x003B8530, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTree_ExportBillboardGeometry = 19422u;
 
+// [function] SpeedTree_LoadProjectedShadow | void SpeedTree_LoadProjectedShadow(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x34-byte object tagged 'SpeedTree/CProjectedShadow', calls SpeedTree_ProjectedShadow_Init, and parses its SPT section fields via SptCursor_ReadWordLE; called by SptTree_LoadAndDispatchSections.
+// RVAs: retail_167=0x003B8910, steam_167=0x003B85B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_LoadProjectedShadow = 19423u;
+
 // [function] SpeedTree_SetGlobalTextureVInversion | undefined __cdecl SpeedTree_SetGlobalTextureVInversion(undefined1 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003B8AD0, steam_167=0x003B8770, ea_169=unmapped, origin_169=unmapped
@@ -33983,6 +35278,16 @@ inline constexpr uint32_t SpeedTree_SetLodFraction = 19448u;
 // RVAs: retail_167=0x003B9BE0, steam_167=0x003B9880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SptMaps_ExportBorrowedStringViews = 19453u;
 
+// [function] SpeedTree_MatrixArray_Resize | void SpeedTree_MatrixArray_Resize(uint16_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Frees the previous array, allocates param_1 entries tagged 'SpeedTree/Matrices', and initializes each matrix element.
+// RVAs: retail_167=0x003BA410, steam_167=0x003BA070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_MatrixArray_Resize = 19460u;
+
+// [function] SpeedTree_ReleaseBranchGeometry | void SpeedTree_ReleaseBranchGeometry(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Conditionally releases SpeedTree branch geometry tagged 'SpeedTree/BranchGeometry' from Flora_InitializeSpeciesGeometry.
+// RVAs: retail_167=0x003BA480, steam_167=0x003BA0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_ReleaseBranchGeometry = 19462u;
+
 // [function] SptTree_ReadEmbeddedTextureCoordinates | undefined __thiscall SptTree_ReadEmbeddedTextureCoordinates(void * this, uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003BA820, steam_167=0x003BA480, ea_169=unmapped, origin_169=unmapped
@@ -34018,6 +35323,11 @@ inline constexpr uint32_t SpeedTree_ConstructDefaultWrapper = 19489u;
 // RVAs: retail_167=0x003BBDF0, steam_167=0x003BBA50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTree_ComputeGeometryAndBillboardBounds = 19491u;
 
+// [function] SpeedTree_CSpeedTreeRT_Destruct | void SpeedTree_CSpeedTreeRT_Destruct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: CSpeedTreeRT destructor that unlinks this from the global tree vector, decrements the base tree refcount, removes instances from the parent list, and deletes transient geometry/lighting/wind data (string 'DeleteTransientData() called with n
+// RVAs: retail_167=0x003BC470, steam_167=0x003BC0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_CSpeedTreeRT_Destruct = 19493u;
+
 // [function] SptTree_LoadAndDispatchSections | bool SptTree_LoadAndDispatchSections(void * this, uint sourceWord0, uint sourceWord1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003BCBE0, steam_167=0x003BC840, ea_169=unmapped, origin_169=unmapped
@@ -34033,6 +35343,21 @@ inline constexpr uint32_t SptTree_ReadBranchTextureControls = 19508u;
 // RVAs: retail_167=0x003BD860, steam_167=0x003BD4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SptTree_InheritMissingTextureControls = 19509u;
 
+// [function] SpeedTree_BillboardLeaf_AllocArray | int * SpeedTree_BillboardLeaf_AllocArray(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and constructs a cookie-prefixed array of 0x10-byte billboard leaf entries tagged 'SpeedTree/BillboardLeaf', updating allocation counter _DAT_011d9628.
+// RVAs: retail_167=0x003BDE20, steam_167=0x003BDA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_BillboardLeaf_AllocArray = 19513u;
+
+// [function] SpeedTree_Engine_Construct | void SpeedTree_Engine_Construct(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs the SpeedTree engine object: sets vtable, calls base ctor, constructs TreeRandom and SpeedTree_LeafInfo handles, and initializes default float fields (tag 'SpeedTree/Engine', caller SpeedTree_ConstructDefaultWrapper).
+// RVAs: retail_167=0x003BDF40, steam_167=0x003BDBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_Engine_Construct = 19516u;
+
+// [function] SpeedTree_ReadLeafLods | void SpeedTree_ReadLeafLods(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads SpeedTree leaf LOD entries via SptCursor_ReadWordLE and block sentinels 0x1b59/0x1b5b into the array tagged 'SpeedTree/LeafLods'.
+// RVAs: retail_167=0x003BEC30, steam_167=0x003BE9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_ReadLeafLods = 19529u;
+
 // [function] TreeEngine_ComputeWithPreparedRandom | void TreeEngine_ComputeWithPreparedRandom(void * this, float argument)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003BF130, steam_167=0x003BEEF0, ea_169=unmapped, origin_169=unmapped
@@ -34047,6 +35372,11 @@ inline constexpr uint32_t SptTree_ReadLeafMeshSection = 19534u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003C0290, steam_167=0x003C0050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_ParseTreeUserDataFields = 19544u;
+
+// [function] SpeedTree_ReleaseMatrices | void SpeedTree_ReleaseMatrices(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Decrements the global SpeedTree matrix refcount and frees the matrix buffer tagged 'SpeedTree/Matrices' when the count reaches zero.
+// RVAs: retail_167=0x003C0930, steam_167=0x003C0710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_ReleaseMatrices = 19549u;
 
 // [function] j_TreeRandom_NextGlobal
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to TreeRandom_NextGlobal (0x003C0C50)
@@ -34098,10 +35428,55 @@ inline constexpr uint32_t TreeSpline_EvaluateWithoutVariance = 19565u;
 // RVAs: retail_167=0x003C10B0, steam_167=0x003C0E90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeSpline_EvaluateWithVariance = 19568u;
 
+// [function] SpeedTree_FrondEngine_Ctor | void SpeedTree_FrondEngine_Ctor(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes member spline containers tagged 'SpeedTree/Spline' and two 10-element arrays; called from FrondEngine_Alloc.
+// RVAs: retail_167=0x003C1EB0, steam_167=0x003C1C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_FrondEngine_Ctor = 19579u;
+
 // [function] SpeedTree_WindFloatVector_Construct | void SpeedTree_WindFloatVector_Construct(void)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SpeedTree_WindFloatVector.
 // RVAs: retail_167=0x003C42F0, steam_167=0x003C4240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTree_WindFloatVector_Construct = 19613u;
+
+// [function] SIGS_Sims3WebKitCookie_WriteToFile | void SIGS_Sims3WebKitCookie_WriteToFile(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Opens a file stream tagged 'SIGS/Sims3WebKitCookie/pFile', writes the 4-byte header and payload buffer, flushes, and releases the stream.
+// RVAs: retail_167=0x003C45A0, steam_167=0x003C44F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_Sims3WebKitCookie_WriteToFile = 19616u;
+
+// [function] SIGS_ByteBuffer_Construct | void SIGS_ByteBuffer_Construct(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a SIGS ByteBuffer object with vtable &UNK_01017f5c and an empty string member tagged 'SIGS/ByteBuffer'.
+// RVAs: retail_167=0x003C47D0, steam_167=0x003C4670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_ByteBuffer_Construct = 19621u;
+
+// [function] Sims3WebKitCookie_SerializeToMemStream | uint32_t * Sims3WebKitCookie_SerializeToMemStream(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a memory stream tagged 'SIGS/Sims3WebKitCookie/pMemStream' and serializes cookies from the list at in_ECX+4 into it.
+// RVAs: retail_167=0x003C4930, steam_167=0x003C47D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3WebKitCookie_SerializeToMemStream = 19626u;
+
+// [function] SIGS_RefCountedString8_ConstructFromString | void SIGS_RefCountedString8_ConstructFromString(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a ref-counted string8 object tagged 'SIGS/RefCountedString8' by copying the string pointer from *param_1.
+// RVAs: retail_167=0x003C4D60, steam_167=0x003C4C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_RefCountedString8_ConstructFromString = 19637u;
+
+// [function] SIGS_RefCountedString8_ConstructFromCStr | void SIGS_RefCountedString8_ConstructFromCStr(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a ref-counted string8 object tagged 'SIGS/RefCountedString8' directly from a C-string pointer argument.
+// RVAs: retail_167=0x003C4DB0, steam_167=0x003C4C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_RefCountedString8_ConstructFromCStr = 19638u;
+
+// [function] SIGS_Sims3WebKitCookie_SplitRecords | void SIGS_Sims3WebKitCookie_SplitRecords(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Splits cookie data into non-empty ref-counted string8 records allocated with tag 'SIGS/Sims3WebKitCookie/pRecord' and initialized with 'SIGS/RefCountedString8'.
+// RVAs: retail_167=0x003C4E00, steam_167=0x003C4CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_Sims3WebKitCookie_SplitRecords = 19639u;
+
+// [function] Sims3WebKitCookie_LoadFromFile | void Sims3WebKitCookie_LoadFromFile(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x228-byte FileReadStream tagged 'SIGS/Sims3WebKitCookie/pFile', opens the file, and checks the 4-byte magic header at &UNK_01017ee4.
+// RVAs: retail_167=0x003C5970, steam_167=0x003C5810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3WebKitCookie_LoadFromFile = 19646u;
+
+// [function] CookieDatabase_Clear | void CookieDatabase_Clear(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Clears the cookie database entries and resets its domain using tag 'SIGS/CookieDatabase/domain' (called by SIGS_LoadCookieDatabase and CookieDatabase_Destruct).
+// RVAs: retail_167=0x003C7A10, steam_167=0x003C78A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CookieDatabase_Clear = 19661u;
 
 // [function] SIGS_LoadCookieDatabase | void SIGS_LoadCookieDatabase(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Loads SIGS/LoadCookieDatabase
@@ -34168,10 +35543,30 @@ inline constexpr uint32_t CsvFile_ValueDbReader_NextRow = 19696u;
 // RVAs: retail_167=0x003C9280, steam_167=0x003C9100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CsvFile_ValueDbReader_Reset = 19697u;
 
+// [function] SIGS_tRow_Construct | void SIGS_tRow_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a refcounted SIGS tRow object with vtables &UNK_01018678/&UNK_01018668 and a zeroed vector tagged 'SIGS/tRow'.
+// RVAs: retail_167=0x003C95A0, steam_167=0x003C9420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_tRow_Construct = 19705u;
+
+// [function] CsvFile_EscapeString | uint32_t * CsvFile_EscapeString(uint32_t *param_1,int *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copies a UTF-16 string into a buffer tagged 'Services/CsvFile/buffer', escaping LF, CR, and comma by subtracting 0x2000 into the private-use range.
+// RVAs: retail_167=0x003C9650, steam_167=0x003C94A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_EscapeString = 19708u;
+
+// [function] CsvFile_UnescapeString | uint32_t * CsvFile_UnescapeString(uint32_t *param_1,int *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copies a UTF-16 string into a buffer tagged 'Services/CsvFile/buffer', unescaping characters in 0xE000-0xF8FF by adding 0x2000 back to LF, CR, and comma.
+// RVAs: retail_167=0x003C96E0, steam_167=0x003C9530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_UnescapeString = 19709u;
+
 // [function] CsvFile_ValueDbReader_GetCurrentData | uint32_t CsvFile_ValueDbReader_GetCurrentData(uint32_t *param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_CsvFile_ValueDbReader slot 6 reads current row entries into param_1 and bears tag 'Services/GetCurrentData/k'.
 // RVAs: retail_167=0x003C9D20, steam_167=0x003C9B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CsvFile_ValueDbReader_GetCurrentData = 19716u;
+
+// [function] CsvFile_FindKeyIndex | void * CsvFile_FindKeyIndex(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a string key (temporarily copied with tag 'Services/CsvFile/k') in the CSV hash map and returns its index or -1 if absent; called by SIGS_CsvValueDatabase_GetValue.
+// RVAs: retail_167=0x003CA550, steam_167=0x003CA3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_FindKeyIndex = 19725u;
 
 // [function] SIGS_CsvValueDatabase_GetValue | uint32_t * SIGS_CsvValueDatabase_GetValue(uint32_t *param_1,short *param_2,short *param_3)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Allocates its return string with tag 'Services/GetValue/return' and looks up the CSV cell by key ('Services/CsvFile_HashMap/key') and column name.
@@ -34183,6 +35578,11 @@ inline constexpr uint32_t SIGS_CsvValueDatabase_GetValue = 19726u;
 // RVAs: retail_167=0x003CA810, steam_167=0x003CA660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_CsvValueDatabase_GetCurrentValue = 19727u;
 
+// [function] SIGS_CsvValueDatabase_FindLargestValue | uint32_t * SIGS_CsvValueDatabase_FindLargestValue(short *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocator tag names 'Services/FindLargestValue/return'; sits beside SIGS_CsvValueDatabase_GetValue and SIGS_CsvValueDatabase_GetCurrentValue and iterates PickCandidateMap_Begin.
+// RVAs: retail_167=0x003CA890, steam_167=0x003CA6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_CsvValueDatabase_FindLargestValue = 19728u;
+
 // [function] CsvFile_ValueDbReader_GetValue | uint32_t * CsvFile_ValueDbReader_GetValue(uint32_t *param_1,uint32_t param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_CsvFile_ValueDbReader slot 3 looking up column index param_2 via s3al_fn_19725 on the current row iterator (this+0x5c) and returning its 16-byte string entry or an empty default.
 // RVAs: retail_167=0x003CAC90, steam_167=0x003CAAE0, ea_169=unmapped, origin_169=unmapped
@@ -34192,6 +35592,11 @@ inline constexpr uint32_t CsvFile_ValueDbReader_GetValue = 19731u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for Services_CsvFile (vtable 0x00C185C8, EASTL tag 'Services/CsvFile/{mpBuffers,mUtf8Buffer,mUcs2Buffer,pStreamBuffer}')
 // RVAs: retail_167=0x003CAEF0, steam_167=0x003CAD40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Services_CsvFile_Construct = 19735u;
+
+// [function] Services_CsvFile_Parse | uint8_t Services_CsvFile_Parse(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Clears the CSV object via vslot +0x20 and parses buffered bytes through FileReadStream_Construct (tag 'Services/CsvFile/pMemStream'; called by OnlineInformationManager_GetEmailAndPersonaCSV and CsvFile_List_Alloc).
+// RVAs: retail_167=0x003CB580, steam_167=0x003CB3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Services_CsvFile_Parse = 19737u;
 
 // [function] SIGS_CsvValueDatabase_AddRow | void SIGS_CsvValueDatabase_AddRow(int param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Extracts column 0 of param_1 as the key ('Services/CsvFile_HashMap/key'), probes the hash map, and inserts param_1 if absent.
@@ -34223,6 +35628,11 @@ inline constexpr uint32_t cCurve_SetCurveData = 19754u;
 // RVAs: retail_167=0x003CCC50, steam_167=0x003CCA50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DataClassResourceFactory_Construct = 19755u;
 
+// [function] DataClassResourceFactory_Register | void DataClassResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x10-byte factory tagged 'Services/Utility/DataClassResourceFactory', initializes it with TypedFactory_ctor(0x2d6e819, 0x2d6eb3d), and registers it with ResourceMan_GetManager.
+// RVAs: retail_167=0x003CCC80, steam_167=0x003CCA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DataClassResourceFactory_Register = 19756u;
+
 // [function] DataClassResource_VSlot3 | void DataClassResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for DataClassResource
 // RVAs: retail_167=0x003CCCE0, steam_167=0x003CCAE0, ea_169=unmapped, origin_169=unmapped
@@ -34253,10 +35663,20 @@ inline constexpr uint32_t DataClassResource_VSlot2 = 19761u;
 // RVAs: retail_167=0x003CCE30, steam_167=0x003CCC30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DataClassResourceFactory_VSlot13 = 19762u;
 
+// [function] DataClassResource_Read | uint32_t DataClassResource_Read(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Deserializes a DataClassResource from a stream (requires version 1), reading a length-prefixed string through a buffer tagged 'Services/Utility/tempBytes' (called by DataClassResourceFactory_VSlot15).
+// RVAs: retail_167=0x003CCE60, steam_167=0x003CCC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DataClassResource_Read = 19763u;
+
 // [function] DataClassResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for DataClassResourceFactory
 // RVAs: retail_167=0x003CCFE0, steam_167=0x003CCDE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DataClassResourceFactory_VSlot15 = 19764u;
+
+// [function] Services_FileUtil_ReplaceFile | uint32_t Services_FileUtil_ReplaceFile(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Replaces an existing file safely via temporary backup move/rename/delete using EAIO_FileExistsW and tag 'Services/FileUtil'; called by LotLayer_BuildSaveFilename and Lot_Save_Slot.
+// RVAs: retail_167=0x003CD250, steam_167=0x003CD050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Services_FileUtil_ReplaceFile = 19772u;
 
 // [function] Geometry_PointInPolygonCrossing | bool __cdecl Geometry_PointInPolygonCrossing(float * param_1, float * param_2, int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34348,10 +35768,25 @@ inline constexpr uint32_t Registry_WriteWideValue = 19838u;
 // RVAs: retail_167=0x003D0800, steam_167=0x003D0580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Win32_GetCurrentModuleFileNameW = 19839u;
 
+// [function] Services_GetProductID | int Services_GetProductID(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads 'ProductID' from HKLM via RegOpenKeyExA with tag 'Services/ProductID'; called by App_StartupFlags, Config_LoadLocalIni, and IC_SocialFeaturesHost_GetHighestRegCode.
+// RVAs: retail_167=0x003D0DB0, steam_167=0x003D0AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Services_GetProductID = 19844u;
+
+// [function] Services_UrlEncode | void Services_UrlEncode(void **param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Percent-encodes reserved characters (' ', '<', '>', '#', '%') using format '%%%02x' with scratch strings tagged 'Services/strTemp' and 'Services/encodedChar'.
+// RVAs: retail_167=0x003D1590, steam_167=0x003D1200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Services_UrlEncode = 19848u;
+
 // [function] VariationWords_Lookup1999 | uint __cdecl VariationWords_Lookup1999(uint identity)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D2340, steam_167=0x003D1FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VariationWords_Lookup1999 = 19853u;
+
+// [function] MessageDispatch_SendGenericFence | void MessageDispatch_SendGenericFence(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Flushes MessageDispatch directly on the main thread, or posts a fence message tagged 'Scratch/GenericFenceMessage' (0x74cf26d) and waits via EASemaphore_Wait.
+// RVAs: retail_167=0x003D3380, steam_167=0x003D2FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MessageDispatch_SendGenericFence = 19869u;
 
 // [function] Services_PageSpaceAllocator_Page_Construct | void Services_PageSpaceAllocator_Page_Construct(void)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Services_PageSpaceAllocator_Page.
@@ -34493,6 +35928,11 @@ inline constexpr uint32_t NativeObjectTable_ReadAndMaterialize = 19918u;
 // RVAs: retail_167=0x001BD2C0, steam_167=0x003D4B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamReader_ReadBytesInto = 19919u;
 
+// [function] PropertyStreamWriter_Construct | void PropertyStreamWriter_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a PropertyStreamWriter with vtable &UNK_0101b2e4 and an empty entries vector tagged 'Services/PropertyStreamWriter/Entries'.
+// RVAs: retail_167=0x003D5030, steam_167=0x003D4D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PropertyStreamWriter_Construct = 19924u;
+
 // [function] NativePropertyStream_SeekEncodedEntry | uint __fastcall NativePropertyStream_SeekEncodedEntry(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D5160, steam_167=0x003D4E30, ea_169=unmapped, origin_169=unmapped
@@ -34563,6 +36003,11 @@ inline constexpr uint32_t NativePropertyStream_ReadByteString = 19942u;
 // RVAs: retail_167=0x003D5680, steam_167=0x003D5350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NativePropertyStream_ReadUtf16Entry = 19943u;
 
+// [function] PropertyStreamReader_Construct | void PropertyStreamReader_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a PropertyStreamReader with vtable &UNK_0101b2e8 and an entries hashtable tagged 'Services/PropertyStreamReader/Entries', called by DownloadContent_Manifest_Metadata_ParseMetaDataPropertyStream.
+// RVAs: retail_167=0x003D56C0, steam_167=0x003D5390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PropertyStreamReader_Construct = 19944u;
+
 // [function] NativePropertyStream_OpenIndex | undefined4 __thiscall NativePropertyStream_OpenIndex(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D5770, steam_167=0x003D5440, ea_169=unmapped, origin_169=unmapped
@@ -34582,6 +36027,11 @@ inline constexpr uint32_t PropertyStreamWriter_Alloc = 19950u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource factory constructor/registrar
 // RVAs: retail_167=0x003D5FF0, steam_167=0x003D5CC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PrototypeResourceFactory_Construct = 19962u;
+
+// [function] PrototypeResourceFactory_Register | void PrototypeResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x10-byte factory tagged 'Scripting/PrototypeResourceFactory', initializes it with TypedFactory_ctor(0x2d6e559, 0x2d6ec60), and registers it with ResourceMan_GetManager.
+// RVAs: retail_167=0x003D6020, steam_167=0x003D5CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PrototypeResourceFactory_Register = 19963u;
 
 // [function] PrototypeResource_VSlot3 | void PrototypeResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for PrototypeResource
@@ -34612,6 +36062,11 @@ inline constexpr uint32_t PrototypeResource_VSlot2 = 19970u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for PrototypeResourceFactory
 // RVAs: retail_167=0x003D62E0, steam_167=0x003D5FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PrototypeResourceFactory_VSlot13 = 19971u;
+
+// [function] PrototypeResource_Read | uint32_t PrototypeResource_Read(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads a version-1 PrototypeResource stream, loading length-prefixed strings via a temporary buffer tagged 'Scripting/PrototypeResourceFactory/tempBytes'; called by PrototypeResourceFactory_VSlot15.
+// RVAs: retail_167=0x003D6310, steam_167=0x003D5FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PrototypeResource_Read = 19972u;
 
 // [function] PrototypeResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for PrototypeResourceFactory
@@ -34743,6 +36198,11 @@ inline constexpr uint32_t StreamReader_CheckArrayBytes = 20015u;
 // RVAs: retail_167=0x003D7A70, steam_167=0x003D7840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceStreamContext_Close = 20016u;
 
+// [function] ResourceMan_MountDDFDatabase | uint8_t ResourceMan_MountDDFDatabase(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Loads DDF list, allocates a 0xb0-byte database tagged 'ResourceSystem/Database' via ResourceMan_DDF_Construct, opens it, and registers it with ResourceMan_GetManager.
+// RVAs: retail_167=0x003D8260, steam_167=0x003D8030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_MountDDFDatabase = 20035u;
+
 // [function] ResourceKey_CopyWithMountedCandidate | void __cdecl ResourceKey_CopyWithMountedCandidate(uint * outKey, uint * key)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D8310, steam_167=0x003D80E0, ea_169=unmapped, origin_169=unmapped
@@ -34778,6 +36238,11 @@ inline constexpr uint32_t ResourceStreamContext_OpenRead = 20042u;
 // RVAs: retail_167=0x003D9040, steam_167=0x003D8E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t KeyNames_FindFirstMappedName = 20059u;
 
+// [function] ResourceMan_UnmountDatabase | void ResourceMan_UnmountDatabase(int *param_1,int *param_2,char param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Unregisters a database from ResourceMan, optionally fetches its key list tagged 'World/KeyList' to notify ResourceSystem vtable +0x54, and closes the database via vtable +0x1c.
+// RVAs: retail_167=0x003D9080, steam_167=0x003D8E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_UnmountDatabase = 20060u;
+
 // [function] StreamReader_Construct | void * StreamReader_Construct(void * this, void * stream, uint endianFlag)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D93E0, steam_167=0x003D91B0, ea_169=unmapped, origin_169=unmapped
@@ -34802,6 +36267,16 @@ inline constexpr uint32_t StreamContext_ReadUtf16String = 20072u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D9700, steam_167=0x003D94B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderStream_ReadAlignedString = 20073u;
+
+// [function] ResourceSystem_GetKeyName | uint32_t * ResourceSystem_GetKeyName(uint32_t *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Formats a resource key name into a string tagged 'Scratch/ResourceSystem' using KeyNames_FindFirstMappedName or falling back to "%08x'%08x".
+// RVAs: retail_167=0x003D9770, steam_167=0x003D9520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceSystem_GetKeyName = 20074u;
+
+// [function] ResourceKey_ToString | uint32_t * ResourceKey_ToString(uint32_t param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Formats a ResourceKey into string form using '%08x!', KeyNames_FindFirstMappedName, "%08x'%08x", and '.%08x'.
+// RVAs: retail_167=0x003D9830, steam_167=0x003D95E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_ToString = 20076u;
 
 // [function] StreamContext_ReadResourceKeyVector | undefined1 __thiscall StreamContext_ReadResourceKeyVector(void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34853,10 +36328,35 @@ inline constexpr uint32_t XmlStreamAdapter_CopyCurrentElementName = 20113u;
 // RVAs: retail_167=0x003DAA80, steam_167=0x003DA840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlStreamAdapter_ReadStringAttribute = 20114u;
 
+// [function] XmlStreamAdapter_ReadUint8AttributeTokens | uint32_t XmlStreamAdapter_ReadUint8AttributeTokens(uint32_t param_1,uint8_t *param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads comma-separated uint8 XML attribute tokens via s3al_fn_5067 and s3al_fn_7425 (tag 'Services/XmlStreamAdapter/ReadAttributeUint8/ Tokens', neighbor XmlStreamAdapter_ReadInt32AttributeTokens).
+// RVAs: retail_167=0x003DAD00, steam_167=0x003DAAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_ReadUint8AttributeTokens = 20117u;
+
+// [function] XmlStreamAdapter_ReadUint32AttributeTokens | uint32_t XmlStreamAdapter_ReadUint32AttributeTokens(uint32_t param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads comma-separated uint32 XML attribute tokens via s3al_fn_5067 and s3al_fn_7425 (tag 'Services/XmlStreamAdapter/ReadAttributeUint32/ Tokens', neighbor XmlStreamAdapter_ReadInt32AttributeTokens).
+// RVAs: retail_167=0x003DAE40, steam_167=0x003DAC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_ReadUint32AttributeTokens = 20118u;
+
+// [function] XmlStreamAdapter_ReadUint64AttributeTokens | uint32_t XmlStreamAdapter_ReadUint64AttributeTokens(uint32_t param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads comma-separated uint64 XML attribute tokens via s3al_fn_5067 and s3al_fn_7425 (tag 'Services/XmlStreamAdapter/ReadAttributeUint64/ Tokens', neighbor XmlStreamAdapter_ReadInt32AttributeTokens).
+// RVAs: retail_167=0x003DAF60, steam_167=0x003DAD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_ReadUint64AttributeTokens = 20119u;
+
+// [function] XmlStreamAdapter_ReadInt8AttributeTokens | uint32_t XmlStreamAdapter_ReadInt8AttributeTokens(uint32_t param_1,uint8_t *param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads comma-separated int8 XML attribute tokens via s3al_fn_5067 and s3al_fn_7425 (tag 'Services/XmlStreamAdapter/ReadAttributeInt8/ Tokens', neighbor XmlStreamAdapter_ReadInt32AttributeTokens).
+// RVAs: retail_167=0x003DB080, steam_167=0x003DAE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_ReadInt8AttributeTokens = 20120u;
+
 // [function] XmlStreamAdapter_ReadInt32AttributeTokens | undefined4 __thiscall XmlStreamAdapter_ReadInt32AttributeTokens(void * this, ushort * param_1, int param_2, uint param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003DB1C0, steam_167=0x003DAF80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlStreamAdapter_ReadInt32AttributeTokens = 20121u;
+
+// [function] XmlStreamAdapter_ReadFloatAttributeTokens | uint32_t XmlStreamAdapter_ReadFloatAttributeTokens(uint32_t param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads comma-separated float XML attribute tokens via s3al_fn_5067 and s3al_fn_7425 (tag 'Services/XmlStreamAdapter/ReadAttributeFloat/ Tokens', neighbor XmlStreamAdapter_ReadInt32AttributeTokens).
+// RVAs: retail_167=0x003DB2E0, steam_167=0x003DB0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_ReadFloatAttributeTokens = 20122u;
 
 // [function] XmlStreamAdapter_AttachReader | uint __thiscall XmlStreamAdapter_AttachReader(void * this, int param_1, undefined4 param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34872,6 +36372,11 @@ inline constexpr uint32_t XmlStreamAdapter_AdvanceElement = 20129u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003DBBD0, steam_167=0x003DB8F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlStreamAdapter_FindExactElement = 20133u;
+
+// [function] XmlStreamAdapter_Construct | void XmlStreamAdapter_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs an XmlStreamAdapter with vtable &UNK_0101b9f0 and tags 'Services/XmlStream Adapter/CDATA Section' and 'Services/XmlStream Adapter/Element Map'.
+// RVAs: retail_167=0x003DBD40, steam_167=0x003DBA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XmlStreamAdapter_Construct = 20134u;
 
 // [function] Service_AddRef | int __thiscall Service_AddRef(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Atomic increment of Service refcount at [this+8]
@@ -35313,6 +36818,11 @@ inline constexpr uint32_t IME_TextAttributeHandler_ResetColors = 20385u;
 // RVAs: retail_167=0x003E6070, steam_167=0x003E5C50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IME_TextAttributeHandler_HandleCharacter = 20387u;
 
+// [function] IME_CreateCandidateList | void IME_CreateCandidateList(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily allocates a 0x290 candidate list tagged 'UI/IME/IMECandidateList' and registers it with the parent IME handler via vtable+0xdc and +0xec.
+// RVAs: retail_167=0x003E6900, steam_167=0x003E64E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IME_CreateCandidateList = 20405u;
+
 // [function] IME_TextAttributeHandler_Construct | void IME_TextAttributeHandler_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for IME_TextAttributeHandler (vtable 0x00C1D6A0, EASTL tag 'UI/IME/mTextAttributeArray')
 // RVAs: retail_167=0x003E69B0, steam_167=0x003E6590, ea_169=unmapped, origin_169=unmapped
@@ -35347,6 +36857,11 @@ inline constexpr uint32_t IMEService_Shutdown = 20423u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_IMEService
 // RVAs: retail_167=0x003E6C60, steam_167=0x003E6840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IMEService_Update = 20424u;
+
+// [function] IMEService_CreateCompositionWindow | void IMEService_CreateCompositionWindow(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily allocates and attaches the IME_TextAttributeHandler composition window using tag 'UI/IME/mpWinComposition'.
+// RVAs: retail_167=0x003E6CC0, steam_167=0x003E68A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IMEService_CreateCompositionWindow = 20426u;
 
 // [function] IME_TextAttributeHandler_DeletingDtor | void IME_TextAttributeHandler_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 2 scalar deleting destructor of vt_IME_TextAttributeHandler.
@@ -35407,6 +36922,11 @@ inline constexpr uint32_t UITextureResource_DeletingDtor = 20458u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[5] method for UILayoutFactory
 // RVAs: retail_167=0x003E8280, steam_167=0x003E7ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UILayoutFactory_VSlot5 = 20460u;
+
+// [function] UITextureResourceFactory_CreateResource | uint32_t UITextureResourceFactory_CreateResource(int *param_1,int *param_2,uint32_t param_3,int param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x50-byte object tagged 'UI/UITextureResource', constructs it, and loads it via the factory virtual method.
+// RVAs: retail_167=0x003E8380, steam_167=0x003E7FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UITextureResourceFactory_CreateResource = 20463u;
 
 // [function] UITextureResource_Construct | void UITextureResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs UITextureResource (IResource refcount init -> UITextureResource subobject vtables)
@@ -35523,6 +37043,11 @@ inline constexpr uint32_t SceneWindowRenderable_DeletingDtor = 20569u;
 // RVAs: retail_167=0x003EBF70, steam_167=0x003EBC90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3CustomWindow_Destruct = 20571u;
 
+// [function] SceneMgrWindow_EnsureData | uint32_t SceneMgrWindow_EnsureData(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily allocates and initializes the 0xe0-byte data object tagged 'Renderer/SceneMgrWindow/Data' and links it back to the owning window.
+// RVAs: retail_167=0x003EC0C0, steam_167=0x003EBDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneMgrWindow_EnsureData = 20572u;
+
 // [function] SceneMgrWindow_Construct | void * __thiscall SceneMgrWindow_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by SceneMgrWindow_Create ('UI/UTFWin/Sims3::UI::SceneMgrWindow')
 // RVAs: retail_167=0x003EC2A0, steam_167=0x003EBFB0, ea_169=unmapped, origin_169=unmapped
@@ -35572,6 +37097,11 @@ inline constexpr uint32_t SerializationService_Init = 20589u;
 // Wave 68: Initializes UI sound manager sound-groups map (tag 'UI/SoundManager/SoundGroupsMap').
 // RVAs: retail_167=0x003ED650, steam_167=0x003ED360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UISoundManager_SoundGroupsMap_Construct = 20604u;
+
+// [function] UISoundManager_LoadSoundEvents | void UISoundManager_LoadSoundEvents(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Queries ResourceMan_GetManager for 'SoundEvents' and loads UI sound event mappings (tags 'UI/SoundManager/MessageIdString' and 'UI/SoundManager/SoundName'; near UISoundManager_SoundGroupsMap_Construct).
+// RVAs: retail_167=0x003ED760, steam_167=0x003ED470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UISoundManager_LoadSoundEvents = 20606u;
 
 // [function] World_UpdateMoodState | void World_UpdateMoodState(uint32_t param_1,char param_2,float param_3,float param_4,float param_5,int param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_UpdateMoodStateImpl (callers=1)
@@ -35733,6 +37263,11 @@ inline constexpr uint32_t UIService_DeletingDtor = 20703u;
 // RVAs: retail_167=0x003F1BF0, steam_167=0x003F1800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIService_Shutdown = 20704u;
 
+// [function] UIService_InitCursorProviders | uint32_t UIService_InitCursorProviders(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and registers cursor providers tagged 'UI/WindowCursorProvider' and 'UI/WindowsHardwareCursorProvider' during UIService_Init.
+// RVAs: retail_167=0x003F1D00, steam_167=0x003F1910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIService_InitCursorProviders = 20705u;
+
 // [function] UiPresentation_HandleDisplayModeMessages | bool __thiscall UiPresentation_HandleDisplayModeMessages(pointer receiver, uint messageId, pointer payload)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F1F60, steam_167=0x003F1B70, ea_169=unmapped, origin_169=unmapped
@@ -35813,6 +37348,11 @@ inline constexpr uint32_t WindowsHardwareCursorFactory_Register = 20751u;
 // RVAs: retail_167=0x003F3930, steam_167=0x003F3450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UI_LoadSystemCursor = 20754u;
 
+// [function] UI_WindowsHardwareCursor_Construct | void UI_WindowsHardwareCursor_Construct(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a WindowsHardwareCursor object with vtables &UNK_0101fc14/&UNK_0101fc04 and a cursor map hashtable tagged 'UI/WindowsHardwareCursor/Map'.
+// RVAs: retail_167=0x003F3A70, steam_167=0x003F3590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UI_WindowsHardwareCursor_Construct = 20755u;
+
 // [function] SacsContext_ReadParameterText | undefined __thiscall SacsContext_ReadParameterText(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F3B60, steam_167=0x003F3680, ea_169=unmapped, origin_169=unmapped
@@ -35822,6 +37362,11 @@ inline constexpr uint32_t SacsContext_ReadParameterText = 20759u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F3B80, steam_167=0x003F36A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsContext_ReadParameterHash = 20760u;
+
+// [function] SACS_ExpandParameterizedStringPropertyName | uint8_t SACS_ExpandParameterizedStringPropertyName(int *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Clears the output string and expands a parameterized wide string property name under tag 'SACS/ExpandParameterizedStringPropertyName'.
+// RVAs: retail_167=0x003F3BC0, steam_167=0x003F36E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACS_ExpandParameterizedStringPropertyName = 20762u;
 
 // [function] DecisionGraph_SynchronizationGroup | uint32_t DecisionGraph_SynchronizationGroup(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SACS/DecisionGraph/SynchronizationGroup'
@@ -36008,6 +37553,11 @@ inline constexpr uint32_t JazzActorOperationNode_ReadResource = 20858u;
 // RVAs: retail_167=0x003F7D40, steam_167=0x003F8480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WordSetRecords36_FreeStorage = 20864u;
 
+// [function] SACS_DecisionGraph_Preload | void SACS_DecisionGraph_Preload(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a resource key in ResourceKeyMap and queues an async preload request (type 0xeb54b802) with a handle tagged 'SACS/DecisionGraph/Preload' if missing.
+// RVAs: retail_167=0x003F7E30, steam_167=0x003F8570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACS_DecisionGraph_Preload = 20867u;
+
 // [function] SacsRandomNode_ChooseAndAdmitChildren | undefined SacsRandomNode_ChooseAndAdmitChildren(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F81D0, steam_167=0x003F88D0, ea_169=unmapped, origin_169=unmapped
@@ -36037,6 +37587,11 @@ inline constexpr uint32_t SacsPlayAnimationNode_SubmitResolvedClip = 20879u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F9AE0, steam_167=0x003FA220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsCreatePropNode_Execute = 20884u;
+
+// [function] SacsDecisionMakerSetCustomVector_Resize | void SacsDecisionMakerSetCustomVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x24-byte elements using allocator tag 'SACS/DecisionMakerSetCustom'.
+// RVAs: retail_167=0x003FA110, steam_167=0x003FA850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsDecisionMakerSetCustomVector_Resize = 20888u;
 
 // [function] SacsRandomNode_ReadOutcomes | uint __thiscall SacsRandomNode_ReadOutcomes(void * this, uint param_1, uint * param_2, int param_3, void * param_4, char param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -36698,6 +38253,16 @@ inline constexpr uint32_t SacsDriver_CanStepWalker = 21105u;
 // RVAs: retail_167=0x00402030, steam_167=0x004024E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsEventFilters_AppendRow = 21107u;
 
+// [function] Scripting_EventQueue_Event_ConstructFormatted | uint32_t *Scripting_EventQueue_Event_ConstructFormatted(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint8_t param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Variadic constructor that initializes an event tagged 'Scripting/EventQueue/Event' and formats its message text via s3al_fn_3449(param_4, &param_5).
+// RVAs: retail_167=0x004020A0, steam_167=0x00402550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_EventQueue_Event_ConstructFormatted = 21108u;
+
+// [function] Scripting_EventQueue_Event_ConstructVFormatted | void Scripting_EventQueue_Event_ConstructVFormatted(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Thiscall constructor that initializes an event tagged 'Scripting/EventQueue/Event' and formats its message text via s3al_fn_3449(param_3, param_4).
+// RVAs: retail_167=0x00402100, steam_167=0x004025B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_EventQueue_Event_ConstructVFormatted = 21109u;
+
 // [function] SacsDriver_AdmitAndQueueGraphWalk | undefined SacsDriver_AdmitAndQueueGraphWalk()
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x004022F0, steam_167=0x004027A0, ea_169=unmapped, origin_169=unmapped
@@ -36883,6 +38448,11 @@ inline constexpr uint32_t SacsListener_ControllerCompletedAdapter = 21163u;
 // RVAs: retail_167=0x00405DE0, steam_167=0x00406290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SACS_Load = 21165u;
 
+// [function] RoutingPathPlanFootprintPolyVector_Resize | void RoutingPathPlanFootprintPolyVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x10-byte elements using allocator tag 'Routing/PathPlan/FootprintPoly'.
+// RVAs: retail_167=0x00406250, steam_167=0x00406700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingPathPlanFootprintPolyVector_Resize = 21168u;
+
 // [function] FootprintMemberIface_Write | uint32_t FootprintMemberIface_Write(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_FootprintMemberIface slot 48/63: serializes member ID for +0xc plus fields +0x10, +0x18/+0x1c, and +0x20 via Stream_WriteUInt32 and Stream_WriteBoolean while accumulating status with StreamReader_AccumulateStatus.
 // RVAs: retail_167=0x004068A0, steam_167=0x00406D50, ea_169=unmapped, origin_169=unmapped
@@ -36963,6 +38533,11 @@ inline constexpr uint32_t SlotPlacement_MatchesProductFlags = 21258u;
 // RVAs: retail_167=0x0040DDF0, steam_167=0x0040E170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingPolygonFootprint_WritePayload = 21273u;
 
+// [function] RoutingFootprint_AllocatePolygons | uint32_t RoutingFootprint_AllocatePolygons(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x24-byte polygon array tagged 'Routing/UnnamedFootprintPolygon' for Footprint_MidCtor and RoutingPolygonFootprint_ReadPayload.
+// RVAs: retail_167=0x0040EA40, steam_167=0x0040EDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingFootprint_AllocatePolygons = 21285u;
+
 // [function] RoutingPolygonFootprint_ReadPayload | byte __thiscall RoutingPolygonFootprint_ReadPayload(void * this, void * stream, void * routingOwner, uint recordIndex, uint serializerVersion)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0040F080, steam_167=0x0040F3F0, ea_169=unmapped, origin_169=unmapped
@@ -36988,6 +38563,11 @@ inline constexpr uint32_t Routing_RoutingDataCT_Construct = 21316u;
 // RVAs: retail_167=0x00410360, steam_167=0x004106D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_RoutingDataCT_Chunks_Construct = 21323u;
 
+// [function] RTData_PackFromChunks | void RTData_PackFromChunks(uint32_t param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Clears destination RTData and allocates its chunk offset and raw data buffers tagged 'Routing/RTData/chunkOffset' and 'Routing/RTData/rawData'.
+// RVAs: retail_167=0x004103B0, steam_167=0x00410720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RTData_PackFromChunks = 21324u;
+
 // [function] DwordVector_CopyAssign_5D3680 | void * __thiscall DwordVector_CopyAssign_5D3680(void * this, int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001D3680, steam_167=0x00410DF0, ea_169=unmapped, origin_169=unmapped
@@ -37007,6 +38587,11 @@ inline constexpr uint32_t HashChainsNext12_EraseIterator = 21365u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/DisplayQuadtree'
 // RVAs: retail_167=0x00415ED0, steam_167=0x004162D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DisplayQuadtree_Alloc = 21370u;
+
+// [function] Routing_RoutingSystemImpl_Construct | void Routing_RoutingSystemImpl_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes member fields and four critical sections for RoutingSystemImpl using tag 'Routing/RoutingSystemImpl/DebugRoutesMap'.
+// RVAs: retail_167=0x00416270, steam_167=0x00416610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_RoutingSystemImpl_Construct = 21372u;
 
 // [function] Routing_DebugPortals | void Routing_DebugPortals(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Debug/DebugPortals'
@@ -37047,6 +38632,11 @@ inline constexpr uint32_t RoutingJob_DeletingDtor = 21386u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0041AF00, steam_167=0x0041B2A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingJob_ExecuteAndAssembleSubpaths = 21398u;
+
+// [function] RoutingOptions_ConstructWithParams | void RoutingOptions_ConstructWithParams(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs RoutingOptions storing 4 parameter values and initializing vectors tagged 'Routing/RoutingOptions/mLockKeys', 'mObjectsToIgnore', 'mEndTurnObjectsToIgnore', and 'mObstaclesToIgnore'.
+// RVAs: retail_167=0x0041C7B0, steam_167=0x0041CB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingOptions_ConstructWithParams = 21401u;
 
 // [function] Route_SetLockKeys | void Route_SetLockKeys(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_SetLockKeys (callers=1)
@@ -37103,10 +38693,20 @@ inline constexpr uint32_t RouteManager_PlaceDestinationPoint = 21519u;
 // RVAs: retail_167=0x00423F60, steam_167=0x004243E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_UpdateSocialPlacementFootprints = 21537u;
 
+// [function] Routing_PlacementCircle_Construct | void Routing_PlacementCircle_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Default-constructs a Routing PlacementCircle with float defaults and vector tagged 'Routing/PlacementCircle', called by IC_RouteManager_PlaceGroupSocialImpl.
+// RVAs: retail_167=0x00424340, steam_167=0x004247C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_PlacementCircle_Construct = 21545u;
+
 // [function] Routing_SocialGroupPlacementRayCast | uint32_t Routing_SocialGroupPlacementRayCast(uint32_t *param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Routing/SocialGroupPlacementRayCast/FootprintSet'
 // RVAs: retail_167=0x004243D0, steam_167=0x00424850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_SocialGroupPlacementRayCast = 21546u;
+
+// [function] Routing_PlacementCircle_CopyConstruct | void Routing_PlacementCircle_CopyConstruct(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copy-constructs a placement circle structure and its vector tagged 'Routing/PlacementCircle'.
+// RVAs: retail_167=0x00424AA0, steam_167=0x00424F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_PlacementCircle_CopyConstruct = 21551u;
 
 // [function] Routing_ComputePlacementCirclePositions | bool Routing_ComputePlacementCirclePositions(void)
 // Wave 68: Computes candidate routing placement circle positions (tags 'Routing/TempNewPositions', 'Routing/PlacementCircle').
@@ -37158,6 +38758,11 @@ inline constexpr uint32_t RoutingSystem_Get = 21579u;
 // RVAs: retail_167=0x00428D00, steam_167=0x004292E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_RoutingSystemService_Construct = 21580u;
 
+// [function] RoutingSystem_InitPathPlanners | uint32_t RoutingSystem_InitPathPlanners(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Marks routing initialized (DAT_011da12c = 1), locks global singleton _DAT_011da128 under tag 'Routing/Init-PathPlanner', and lazily constructs PathPlanner and PathPlannerWorld.
+// RVAs: retail_167=0x00428D10, steam_167=0x004292F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingSystem_InitPathPlanners = 21581u;
+
 // [function] RoutingSystem_QueryHeightForLevel | float10 RoutingSystem_QueryHeightForLevel(void * param_1, float param_2, float param_3, int param_4, char param_5, char param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00428E90, steam_167=0x00429470, ea_169=unmapped, origin_169=unmapped
@@ -37173,6 +38778,11 @@ inline constexpr uint32_t Quaternion_RotateVec3 = 21592u;
 // RVAs: retail_167=0x00429290, steam_167=0x00429890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_BuildTypedFootprintOwnerId = 21596u;
 
+// [function] RoutingWorld_InitPathPlanners | uint32_t RoutingWorld_InitPathPlanners(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Locks RoutingWorld under tag 'Routing/Init-PathPlanner' and lazily constructs PathPlanner and PathPlannerWorld, called by RoutingSystemService_Init.
+// RVAs: retail_167=0x00429300, steam_167=0x00429900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingWorld_InitPathPlanners = 21597u;
+
 // [function] RouteManager_RemovePrivateFootprint | uint32_t RouteManager_RemovePrivateFootprint(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_RemovePrivateFootprint (callers=2)
 // RVAs: retail_167=0x00429AC0, steam_167=0x0042A0C0, ea_169=unmapped, origin_169=unmapped
@@ -37187,6 +38797,11 @@ inline constexpr uint32_t RoutingManager_FindMatchingPortalEndpoints = 21606u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00429F90, steam_167=0x0042A590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteManager_SetMinimumCarTravelDistance = 21608u;
+
+// [function] Routing_InitPathPlanner | void Routing_InitPathPlanner(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and constructs the PathPlanner (0x110, PathPlanner_Init) and PathPlannerWorld (0x198, PathPlannerWorld_ctor) instances using allocator tag 'Routing/Init-PathPlanner'.
+// RVAs: retail_167=0x0042A280, steam_167=0x0042A810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_InitPathPlanner = 21613u;
 
 // [function] FootprintPolygon_CopyConstruct | void * FootprintPolygon_CopyConstruct(void * this, undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37223,10 +38838,20 @@ inline constexpr uint32_t RoutingManager_AddPoolOrPlatformPortals = 21659u;
 // RVAs: retail_167=0x0042F1A0, steam_167=0x0042F770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingManager_AddStairPortals = 21660u;
 
+// [function] FootprintPolygonVector_Insert | void FootprintPolygonVector_Insert(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EASTL vector insert for 0x40-byte FootprintPolygon elements, invoking FootprintPolygon_CopyConstruct on reallocation/push.
+// RVAs: retail_167=0x0042F220, steam_167=0x0042F7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FootprintPolygonVector_Insert = 21662u;
+
 // [function] Routing_RoutingSystemImpl_UpdateLotWallsInPlanner | void Routing_RoutingSystemImpl_UpdateLotWallsInPlanner(int param_1,char param_2,char param_3)
 // Wave 77-79: Globally-unique slash tag 'Scratch/Routing/RoutingSystemImpl/UpdateLotWallsInPlanner'.
 // RVAs: retail_167=0x00430370, steam_167=0x00430940, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_RoutingSystemImpl_UpdateLotWallsInPlanner = 21669u;
+
+// [function] Routing_GetOrCreateFootprintSet | uint32_t * Routing_GetOrCreateFootprintSet(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a 64-bit key via RoutingWorld_LockKeyFind, inserts a default-constructed 'Routing/FootprintSet' entry if absent, and returns a pointer to the mapped value.
+// RVAs: retail_167=0x00430610, steam_167=0x00430BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_GetOrCreateFootprintSet = 21670u;
 
 // [function] TerrainFootprint_Alloc | void TerrainFootprint_Alloc(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/TerrainFootprint'
@@ -37248,10 +38873,20 @@ inline constexpr uint32_t Routing_ObjectFootprint_Construct = 21675u;
 // RVAs: retail_167=0x00433230, steam_167=0x004336F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_RefreshLevelFootprints = 21680u;
 
+// [function] RouteManager_AddDiscourageFootprint | uint32_t RouteManager_AddDiscourageFootprint(int param_1,int *param_2,char param_3,uint8_t param_4,char param_5)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Adds a routing discourage footprint using tags 'Objects/FootprintPolygon' and 'Routing/DiscourageFootprint'; called by IC_RouteManager_AddDiscourageFootprint and sibling to RouteManager_RemoveDiscourageFootprint.
+// RVAs: retail_167=0x00433EB0, steam_167=0x00434370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_AddDiscourageFootprint = 21683u;
+
 // [function] RouteManager_RemoveDiscourageFootprint | uint32_t RouteManager_RemoveDiscourageFootprint(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_RemoveDiscourageFootprint (callers=1)
 // RVAs: retail_167=0x004343A0, steam_167=0x00434860, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteManager_RemoveDiscourageFootprint = 21684u;
+
+// [function] RoutingFloorLevelSetMap_GetOrInsert | int RoutingFloorLevelSetMap_GetOrInsert(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Finds or default-inserts an entry tagged 'Routing/FloorLevelSet' in a hash map via RoutingWorld_LockKeyFind.
+// RVAs: retail_167=0x00434630, steam_167=0x00434AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingFloorLevelSetMap_GetOrInsert = 21686u;
 
 // [function] RoutingSystemService_Init | bool __thiscall RoutingSystemService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_RoutingSystemService
@@ -37288,6 +38923,11 @@ inline constexpr uint32_t RoutingSystemService_DeletingDtor = 21698u;
 // RVAs: retail_167=0x00435E80, steam_167=0x00436340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Footprint_Construct = 21699u;
 
+// [function] Routing_UnnamedFootprintPolygonVector_Resize | void Routing_UnnamedFootprintPolygonVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements EASTL vector resize (element stride 0x24) tagged 'Routing/UnnamedFootprintPolygon'.
+// RVAs: retail_167=0x00436490, steam_167=0x004368F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UnnamedFootprintPolygonVector_Resize = 21712u;
+
 // [function] Triangulation_Alloc | void Triangulation_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/Triangulation'
 // RVAs: retail_167=0x00438140, steam_167=0x004385A0, ea_169=unmapped, origin_169=unmapped
@@ -37313,6 +38953,16 @@ inline constexpr uint32_t LocomotionClipDescription_ComputeMotionMetadata = 2184
 // RVAs: retail_167=0x0043D110, steam_167=0x0043DA80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ControllerBuilderBase_Construct = 21861u;
 
+// [function] LocomotionAnimationClipNameMap_GetOrInsert | int LocomotionAnimationClipNameMap_GetOrInsert(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Finds or default-inserts an entry tagged 'Locomotion/AnimationClipName' in a hash map via DbpfIndex_FindIterator.
+// RVAs: retail_167=0x0043D5A0, steam_167=0x0043DF60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LocomotionAnimationClipNameMap_GetOrInsert = 21875u;
+
+// [function] Locomotion_AnimationClipNameMap_GetOrInsert | uint16_t * Locomotion_AnimationClipNameMap_GetOrInsert(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up or inserts an entry in the hash map tagged 'Locomotion/AnimationClipName', returning the entry payload at +0x10.
+// RVAs: retail_167=0x0043D660, steam_167=0x0043E0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Locomotion_AnimationClipNameMap_GetOrInsert = 21877u;
+
 // [function] PhaseMatchedBlendController_Create | uint32_t PhaseMatchedBlendController_Create(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Animation/PhaseMatchedBlendController and invokes constructor
 // RVAs: retail_167=0x0043DC50, steam_167=0x0043E380, ea_169=unmapped, origin_169=unmapped
@@ -37327,6 +38977,11 @@ inline constexpr uint32_t LocomotionSystemService_Shutdown = 21933u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Locomotion/LineSet'
 // RVAs: retail_167=0x00441C30, steam_167=0x00442700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LocomotionLineSet_Alloc = 21936u;
+
+// [function] Locomotion_StyleProgressionEntry_AddAgeGenderExclusion | void Locomotion_StyleProgressionEntry_AddAgeGenderExclusion(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends a default-constructed vector tagged 'Locomotion/StyleProgressionEntry/AgeGenderExclusionVector' to the style progression entry's exclusion vector.
+// RVAs: retail_167=0x00443CD0, steam_167=0x004447A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Locomotion_StyleProgressionEntry_AddAgeGenderExclusion = 21941u;
 
 // [function] LocomotionManager_SelectAnimationStyleDefinition | uint8_t LocomotionManager_SelectAnimationStyleDefinition(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6,char param_7)
 // Wave 68: Selects matching animation style definition for locomotion params (tag 'Locomotion/Manager/AnimationStyleDefinition/mLoopSound').
@@ -37593,6 +39248,11 @@ inline constexpr uint32_t Audio_AmbienceManager_Construct = 22317u;
 // RVAs: retail_167=0x00468060, steam_167=0x00468A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_SoundArray_Construct = 22324u;
 
+// [function] AudioManager_CreateSoundArray | uint32_t AudioManager_CreateSoundArray(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and constructs a SoundArray via Audio_SoundArray_Construct after checking the map at this+0x27d30 (tags 'Audio/AudioManager/soundArrayName' and 'Audio/AudioManager/soundArray').
+// RVAs: retail_167=0x00468130, steam_167=0x00468B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioManager_CreateSoundArray = 22326u;
+
 // [function] j_AudioFactories_Register
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to AudioFactories_Register (0x004BCE90)
 // RVAs: retail_167=0x00468460, steam_167=0x00468E50, ea_169=unmapped, origin_169=unmapped
@@ -37677,6 +39337,11 @@ inline constexpr uint32_t AudioCustomUserPlayer_Destruct = 22371u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor wrapping AudioCustomUserPlayer_Destruct
 // RVAs: retail_167=0x00469830, steam_167=0x0046A220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioCustomUserPlayer_DeletingDtor = 22372u;
+
+// [function] EmitterPacketPlayer_HandleMessage | uint32_t EmitterPacketPlayer_HandleMessage(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Dispatches EmitterPacketPlayer message IDs (0xf183ea41, 0xb28d0ad1, 0x775f209, 0x201d0413) and forwards unhandled messages to s3al_fn_23437 (adjacent to EmitterPacketPlayer_ScalarDeletingDtor).
+// RVAs: retail_167=0x0046A730, steam_167=0x0046B150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EmitterPacketPlayer_HandleMessage = 22390u;
 
 // [function] EmitterPacketPlayer_ScalarDeletingDtor | uint32_t * EmitterPacketPlayer_ScalarDeletingDtor(uint8_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_Audio_PacketList slot 0 is the multiple-inheritance deleting destructor thunk adjusting this by -8, restoring vt_EmitterPacketPlayer and vt_Audio_PacketList, and freeing when (param_1 & 1) != 0.
@@ -37808,20 +39473,50 @@ inline constexpr uint32_t DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_Handl
 // RVAs: retail_167=0x004724D0, steam_167=0x00473030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_HandlePromptForShareCredentialsResponse = 22565u;
 
+// [function] SIGS_MessageQueue_ThreadProc | uint32_t SIGS_MessageQueue_ThreadProc(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Worker loop for the SIGS message queue (tag 'SIGS/MessageQueue/mItemName'); loops while DAT_01169e88 is non-zero and sleeps 10 ms when DAT_011da624 is zero.
+// RVAs: retail_167=0x00473930, steam_167=0x00474500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_MessageQueue_ThreadProc = 22600u;
+
 // [function] SIGS_KeyMapToProxy_DeletingDtor | uint32_t * SIGS_KeyMapToProxy_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 3 scalar deleting destructor of vt_SIGS_KeyMapToProxy.
 // RVAs: retail_167=0x00473ED0, steam_167=0x00474AA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_KeyMapToProxy_DeletingDtor = 22603u;
+
+// [function] SIGS_DefaultSettings_GetString | uint32_t SIGS_DefaultSettings_GetString(short *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Converts a wide-string key using temp storage tagged 'SIGS/DefaultSettings/pKey' and forwards it to retrieve a string setting value.
+// RVAs: retail_167=0x00473EE0, steam_167=0x00474AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DefaultSettings_GetString = 22604u;
 
 // [function] SIGS_DefaultSettings_Construct | void SIGS_DefaultSettings_Construct(void)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_DefaultSettings.
 // RVAs: retail_167=0x004747C0, steam_167=0x00475450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_DefaultSettings_Construct = 22619u;
 
+// [function] SIGS_DefaultSettings_Load | uint8_t SIGS_DefaultSettings_Load(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Guarded by initialized flag at +4, loads an embedded Win32 resource via FindResourceW/LoadResource/LockResource/SizeofResource using tags 'SIGS/DefaultSettings/pSettingsString', 'settingsStr', and 'setting'.
+// RVAs: retail_167=0x00474830, steam_167=0x004754C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DefaultSettings_Load = 22621u;
+
+// [function] SIGS_DoExchangeDownload_CreateTempFileStream | uint32_t * SIGS_DoExchangeDownload_CreateTempFileStream(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and opens a FileReadStream (0x228 bytes, tag 'SIGS/DoExchangeDownload/tempFileStream') from the path at this+0x268 and returns it as a ref-counted pointer.
+// RVAs: retail_167=0x00474EC0, steam_167=0x00475B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DoExchangeDownload_CreateTempFileStream = 22635u;
+
 // [function] HttpError_InitMessages | void HttpError_InitMessages(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes SIGS/WebServices/HttpError/{mFriendlyMsg,mDebugMsg}
 // RVAs: retail_167=0x00475080, steam_167=0x00475CC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HttpError_InitMessages = 22638u;
+
+// [function] ContentManagerHost_DecryptData | uint8_t ContentManagerHost_DecryptData(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Loads keys tagged 'Scratch/ContentManagerHost/globalKey' and 'Scratch/ContentManagerHost/userKey', allocates 'Scratch/TSLHost/pTmpBuffer', and invokes Crypto_DecryptData.
+// RVAs: retail_167=0x004750C0, steam_167=0x00475D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ContentManagerHost_DecryptData = 22639u;
+
+// [function] DownloadInfoMin_CopyConstruct | void DownloadInfoMin_CopyConstruct(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copy constructor for DownloadInfoMin initializing member strings tagged 'SIGS/DownloadInfoMin/mContentName', 'mOfbId', 'mManifestXml', and 'mStoreDownloadUrl'; called by SimpleDownloadManifest_Construct.
+// RVAs: retail_167=0x004763A0, steam_167=0x00476E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadInfoMin_CopyConstruct = 22662u;
 
 // [function] SimpleDownloadManifest_Construct | void SimpleDownloadManifest_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for SimpleDownloadManifest (vtable 0x00C2BDF4, EASTL tag 'SIGS/SimpleDownloadManifest/mManifest')
@@ -37838,10 +39533,20 @@ inline constexpr uint32_t SimpleDownloadManifest_Destruct = 22665u;
 // RVAs: retail_167=0x00476680, steam_167=0x00477140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimpleDownloadManifest_DeletingDtor = 22666u;
 
+// [function] DownloadManifestJob_Construct | void DownloadManifestJob_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructor for DownloadManifestJob allocating its SimpleDownloadManifest member under tag 'SIGS/DownloadManifestJob/mpDownloadInfo'.
+// RVAs: retail_167=0x004766A0, steam_167=0x00477160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadManifestJob_Construct = 22667u;
+
 // [function] Sims3Web_DownloadData | uint32_t Sims3Web_DownloadData(void)
 // Wave 77-79: Globally-unique slash tag 'SIGS/Sims3Web/DownloadData/pJob'.
 // RVAs: retail_167=0x004768B0, steam_167=0x00477370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3Web_DownloadData = 22672u;
+
+// [function] SIGS_DownloadInfo_Run_GetExchangeManifest | void SIGS_DownloadInfo_Run_GetExchangeManifest(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements DownloadInfo::Run_GetExchangeManifest, identified by allocator tags 'SIGS/DownloadInfo/Run_GetExchangeManifest/filenameBase' and 'filenameExt' and caller TSLHost_ParseDownloadManifestResponse.
+// RVAs: retail_167=0x00476D60, steam_167=0x00477820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadInfo_Run_GetExchangeManifest = 22675u;
 
 // [function] DownloadInfo_MoveTempFileToDownloads | uint32_t DownloadInfo_MoveTempFileToDownloads(void)
 // Wave 77-79: Globally-unique slash tag 'SIGS/DownloadInfo/MoveTempFileToDownloads/fullFilename'.
@@ -37863,6 +39568,16 @@ inline constexpr uint32_t TSLHost_ParseDownloadManifestResponse = 22703u;
 // RVAs: retail_167=0x0047A9D0, steam_167=0x0047B450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TSLHost_ParseAuthorizedManifestResponse = 22704u;
 
+// [function] DownloadStateInfo_MakeUniqueFileName | uint32_t DownloadStateInfo_MakeUniqueFileName(uint32_t param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Generates a unique filename by iterating suffixes 1..1000 under tag 'SIGS/DownloadStateInfo/uniqueFileName' until the uniqueness check passes.
+// RVAs: retail_167=0x0047BEE0, steam_167=0x0047CA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadStateInfo_MakeUniqueFileName = 22731u;
+
+// [function] SIGS_DownloadStateInfo_MakeUniqueFileName | uint32_t SIGS_DownloadStateInfo_MakeUniqueFileName(uint32_t param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Loops up to 1000 attempts formatting candidate names tagged 'SIGS/DownloadStateInfo/uniqueFileName' until s3al_fn_22724 confirms uniqueness.
+// RVAs: retail_167=0x0047BFC0, steam_167=0x0047CB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStateInfo_MakeUniqueFileName = 22732u;
+
 // [function] DownloadsManager_InstallOpDataList | uint32_t * DownloadsManager_InstallOpDataList(uint32_t *param_1,int param_2,uint32_t param_3)
 // Wave 77-79: Globally-unique slash tag 'SIGS/DownloadsManager/InstallOpDataList'.
 // RVAs: retail_167=0x0047C950, steam_167=0x0047D4C0, ea_169=unmapped, origin_169=unmapped
@@ -37877,6 +39592,11 @@ inline constexpr uint32_t SIGS_ExchangeError_Construct = 22743u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ves_icall_System_Environment_get_Platform (0x00376990)
 // RVAs: retail_167=0x0047CF80, steam_167=0x0047DAF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_ves_icall_System_Environment_get_Platform = 22749u;
+
+// [function] SIGS_FolderManager_Init | uint32_t SIGS_FolderManager_Init(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes FolderManager once (guarded by init byte at +0x2), configuring directory watching and allocating the init job tagged 'SIGS/FolderManager/Init/job'.
+// RVAs: retail_167=0x0047DA50, steam_167=0x0047E550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_FolderManager_Init = 22767u;
 
 // [function] SIGS_InstallWaitJob_DeletingDtor | void SIGS_InstallWaitJob_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_SIGS_InstallWaitJob.
@@ -37908,15 +39628,40 @@ inline constexpr uint32_t InstalledContentManager_Init = 22798u;
 // RVAs: retail_167=0x0047EA00, steam_167=0x0047F500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VideosManager_StartLoadThumbnail = 22799u;
 
+// [function] SIGS_InstalledContentManager_CreateVideoItemProxy | uint32_t * SIGS_InstalledContentManager_CreateVideoItemProxy(uint32_t *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a proxy tagged 'SIGS/InstalledContentManager/pProxy' and constructs it with SIGS_VideoItemProxy_Construct using DownloadContent_GetOwnerFromGlobalLink.
+// RVAs: retail_167=0x0047EBF0, steam_167=0x0047F710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_InstalledContentManager_CreateVideoItemProxy = 22805u;
+
 // [function] PngHeader_IsNon64x64IHDR | uint32_t PngHeader_IsNon64x64IHDR(int param_1)
 // Wave 69: Checks whether PNG buffer IHDR chunk dimensions differ from 64x64.
 // RVAs: retail_167=0x0047EE10, steam_167=0x0047F930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PngHeader_IsNon64x64IHDR = 22810u;
 
+// [function] FolderManager_StartLoadThumbnail | void FolderManager_StartLoadThumbnail(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Checks cached thumbnail state and file existence before allocating a thumbnail load job tagged 'SIGS/FolderManager/StartLoadThumbnail/job'.
+// RVAs: retail_167=0x0047F460, steam_167=0x0047FF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FolderManager_StartLoadThumbnail = 22834u;
+
+// [function] SIGS_DownloadItemProxy_Init | uint32_t SIGS_DownloadItemProxy_Init(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes a DownloadItemProxy from param_1, copying its name ('SIGS/DownloadItemProxy/name') and metadata fields (+0x250..+0x25c) and returning status.
+// RVAs: retail_167=0x0047F740, steam_167=0x00480260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadItemProxy_Init = 22836u;
+
+// [function] SIGS_FolderManager_StartLoadThumbnail | void SIGS_FolderManager_StartLoadThumbnail(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Checks EAIO_FileExistsW on the path tagged 'SIGS/FolderManager/fp' and allocates a 0x18-byte thumbnail load job tagged 'SIGS/FolderManager/StartLoadThumbnail/job'.
+// RVAs: retail_167=0x0047F8D0, steam_167=0x004803F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_FolderManager_StartLoadThumbnail = 22837u;
+
 // [function] ItemProxy_InitCCOverlays | void ItemProxy_InitCCOverlays(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/ItemProxy mpUserCCOverlay & mpStoreCCOverlay
 // RVAs: retail_167=0x0047FDF0, steam_167=0x00480910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ItemProxy_InitCCOverlays = 22842u;
+
+// [function] ItemProxy_LoadCCOverlays | void ItemProxy_LoadCCOverlays(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Loads embedded Win32 resources 0x84 and 0x83 once via FindResourceW/LoadResource/LockResource/SizeofResource into static overlay objects (tags 'SIGS/ItemProxy/mpUserCCOverlay', 'SIGS/ItemProxy/mpStoreCCOverlay'; neighbor ItemProxy_InitCCOve
+// RVAs: retail_167=0x0047FFB0, steam_167=0x00480AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ItemProxy_LoadCCOverlays = 22844u;
 
 // [function] SIGS_LoadDownloadThumbnailJob_Run | uint32_t SIGS_LoadDownloadThumbnailJob_Run(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Opens DBPF thumbnail from Sims3Pack
@@ -38018,20 +39763,55 @@ inline constexpr uint32_t OnlineFeaturesHost_RequestStatusUpdate = 22928u;
 // RVAs: retail_167=0x00482970, steam_167=0x00483470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StartCheckServiceStatus_Create = 22929u;
 
+// [function] OnlineInformationManager_UploadData | uint32_t OnlineInformationManager_UploadData(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a SIGS_UploadInfo object (0x48 bytes) and its 0x1c-byte wrapper before queuing the upload (tags 'SIGS/OnlineInformationManager/UploadData', 'SIGS/OnlineInformationManager/DownloadData/pDD'; calls SIGS_UploadInfo_Construct).
+// RVAs: retail_167=0x00482A80, steam_167=0x00483580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_UploadData = 22931u;
+
 // [function] SIGSUploadData_Construct | uint32_t SIGSUploadData_Construct(int *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for SIGSUploadData (primary vtable vt_SIGSUploadData at 0x00C2DC8C)
 // RVAs: retail_167=0x00482B80, steam_167=0x00483680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGSUploadData_Construct = 22932u;
+
+// [function] SIGS_Utility_LoadThumbnailFromSims3PackFile | uint8_t SIGS_Utility_LoadThumbnailFromSims3PackFile(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocator tag explicitly identifies the function as 'SIGS/Utility/LoadThumbnailFromSims3PackFile/pOutputStream'.
+// RVAs: retail_167=0x00482D30, steam_167=0x00483830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_Utility_LoadThumbnailFromSims3PackFile = 22936u;
+
+// [function] SIGS_InGameStoreMsg_Construct | void SIGS_InGameStoreMsg_Construct(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a ref-counted in-game store message tagged 'SIGS/InGameStoreMsg' with the given message type ID and string payload.
+// RVAs: retail_167=0x00483820, steam_167=0x00484320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_InGameStoreMsg_Construct = 22954u;
 
 // [function] OnlineInformationService_Shutdown | void __thiscall OnlineInformationService_Shutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_OnlineInformationService
 // RVAs: retail_167=0x004838C0, steam_167=0x004843C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationService_Shutdown = 22956u;
 
+// [function] LauncherCookie_UpdateFromSigsCookie | void LauncherCookie_UpdateFromSigsCookie(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads cookie 0xc using tag 'SIGS/LauncherCookie_UpdateFromSigsCookie/val' and updates the host cookie via OnlineFeaturesHost_SetCookieValueByKey.
+// RVAs: retail_167=0x00483AF0, steam_167=0x004845F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LauncherCookie_UpdateFromSigsCookie = 22958u;
+
+// [function] Scripting_PostInGameStoreMessage | void Scripting_PostInGameStoreMessage(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x1c message tagged 'Scripting/InGameStoreMsg' under critical section in_ECX+0xde8 and dispatches message ID 0x49afd6a0 via ScriptMessageServer_Get().
+// RVAs: retail_167=0x00483B90, steam_167=0x00484690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Scripting_PostInGameStoreMessage = 22959u;
+
 // [function] OnlineInformationManager_NormalizeUrl | int * OnlineInformationManager_NormalizeUrl(int *param_1,uint32_t *param_2)
 // Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/NormalizeUrl/url'.
 // RVAs: retail_167=0x004843A0, steam_167=0x00484EA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationManager_NormalizeUrl = 22966u;
+
+// [function] SIGS_GetCurrentGameVersion | uint32_t * SIGS_GetCurrentGameVersion(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads runtime game version via GameVersion_ReadRuntimeAndMergeCompatibility and returns it as a string tagged 'SIGS/GetCurrentGameVersion/return'.
+// RVAs: retail_167=0x00484410, steam_167=0x00484F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_GetCurrentGameVersion = 22967u;
+
+// [function] OnlineInformationManager_GetDefaultCountryCode | uint32_t OnlineInformationManager_GetDefaultCountryCode(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Builds the default 2-character country code from LocStrSvc_Get under allocator tag 'SIGS/OnlineInformationManager/defaultCountryCode'.
+// RVAs: retail_167=0x00484710, steam_167=0x00485210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_GetDefaultCountryCode = 22969u;
 
 // [function] OnlineInformationManager_GetUserDataPath | uint32_t * OnlineInformationManager_GetUserDataPath(uint32_t *param_1)
 // Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetUserDataPath/return'.
@@ -38053,6 +39833,21 @@ inline constexpr uint32_t OnlineInformationManager_GetPlatformCookiePath = 22972
 // RVAs: retail_167=0x00484AE0, steam_167=0x004855E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationManager_GetSigsCookiePath = 22973u;
 
+// [function] OnlineInformationManager_GetCountryCode | int * OnlineInformationManager_GetCountryCode(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Retrieves the country code via s3al_fn_18230(5, ...) and falls back to OnlineInformationManager_GetDefaultCountryCode (0x00484710) and a 2-byte default.
+// RVAs: retail_167=0x00485300, steam_167=0x00485E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_GetCountryCode = 22979u;
+
+// [function] OnlineInformationManager_GetDomainFromUrl | uint32_t * OnlineInformationManager_GetDomainFromUrl(uint32_t param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Extracts the domain substring from a URL by skipping past '://' (tags 'SIGS/OnlineInformationManager/CookieDatabase/tmpUrl' and 'SIGS/OnlineInformationManager/DomainFromUrl/return').
+// RVAs: retail_167=0x004857F0, steam_167=0x004862F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_GetDomainFromUrl = 22983u;
+
+// [function] OnlineInformationManager_DomainFromUrl | uint32_t * OnlineInformationManager_DomainFromUrl(uint32_t param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Extracts the domain substring after '://' as evidenced by the 'SIGS/OnlineInformationManager/DomainFromUrl/return' and 'CookieDatabase/tmpUrl' tags and caller OnlineFeaturesHost_CheckConnectionURL.
+// RVAs: retail_167=0x00485C20, steam_167=0x00486720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_DomainFromUrl = 22984u;
+
 // [function] OnlineInformationManager_GetInGameStoreWebServicesUrl | uint32_t * OnlineInformationManager_GetInGameStoreWebServicesUrl(void)
 // Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetInGameStoreWebServicesUrl/return'.
 // RVAs: retail_167=0x00485DB0, steam_167=0x004868B0, ea_169=unmapped, origin_169=unmapped
@@ -38062,6 +39857,11 @@ inline constexpr uint32_t OnlineInformationManager_GetInGameStoreWebServicesUrl 
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/OnlineInformationManager/HandleImageDownload'
 // RVAs: retail_167=0x00485E90, steam_167=0x00486990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationManager_HandleImageDownload = 22986u;
+
+// [function] DownloadInfoMin_Construct | void DownloadInfoMin_Construct(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Parameterized constructor for DownloadInfoMin initializing member strings tagged 'SIGS/DownloadInfoMin/mContentName', 'mOfbId', 'mManifestXml', and 'mStoreDownloadUrl'.
+// RVAs: retail_167=0x00486810, steam_167=0x00487310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadInfoMin_Construct = 22994u;
 
 // [function] OnlineFeaturesHost_CheckConnectionURL | uint8_t OnlineFeaturesHost_CheckConnectionURL(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_CheckConnectionURL (callers=3)
@@ -38168,6 +39968,11 @@ inline constexpr uint32_t OnlineInformationService_Init = 23039u;
 // RVAs: retail_167=0x0048A070, steam_167=0x0048ACA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CsvFile_CopyConstruct = 23040u;
 
+// [function] OnlineInformationManager_GenerateSecuredToken | uint8_t OnlineInformationManager_GenerateSecuredToken(int param_1,uint32_t param_2,int param_3,int param_4,void *param_5,void *param_6,int *param_7,void *param_8)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Requests a secured authentication token via form-urlencoded POST to '%s/api/users/generateSecuredToken' using 'emailId=%s&password=%s' and tag 'SIGS/OnlineInformationManager/SecuredAuthTokenUrl'.
+// RVAs: retail_167=0x0048A0E0, steam_167=0x0048AD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_GenerateSecuredToken = 23041u;
+
 // [function] OnlineInformationManager_DownloadChallengeManifest | uint32_t OnlineInformationManager_DownloadChallengeManifest(uint32_t param_1,void *param_2,void *param_3,void *param_4,int param_5,void *param_6,void *param_7,uint32_t param_8,int *param_9,void *param_10,void *param_11)
 // Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/DownloadChallengeManifest/webServicesUrl'.
 // RVAs: retail_167=0x0048A7B0, steam_167=0x0048B3E0, ea_169=unmapped, origin_169=unmapped
@@ -38178,10 +39983,30 @@ inline constexpr uint32_t OnlineInformationManager_DownloadChallengeManifest = 2
 // RVAs: retail_167=0x0048B5F0, steam_167=0x0048C220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_CsvValueDatabase_ConstructFromParam = 23048u;
 
+// [function] OnlineInformationManager_GetMemoryShareStatusDetails | uint32_t OnlineInformationManager_GetMemoryShareStatusDetails(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Requests '%s/simMemory/statusDetails.html' (with optional authToken and responseFormat=csv) and uses 'SIGS/OnlineInformationManager/MemoryShareInfoMsg'.
+// RVAs: retail_167=0x0048BC60, steam_167=0x0048C890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_GetMemoryShareStatusDetails = 23051u;
+
+// [function] OnlineInformationManager_GetEmailAndPersonaCSV | uint32_t OnlineInformationManager_GetEmailAndPersonaCSV(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Requests email and persona CSV data using format string '%s/authTokenInfo/getEmailAndPersonaCSV.html?authTok=%s' (tags 'SIGS/OnlineInformationManager/webServicesUrl', 'RealEndURL', and 'path').
+// RVAs: retail_167=0x0048BFF0, steam_167=0x0048CC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_GetEmailAndPersonaCSV = 23054u;
+
+// [function] OnlineInformationManager_Login | int OnlineInformationManager_Login(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called directly by IC_OnlineFeaturesHost_Login under critical section this+0xde8; delegates credential/auth-token handling to s3al_fn_23047 and formats errors via HttpError_InitMessages (tag 'SIGS/Sims3Web/errString').
+// RVAs: retail_167=0x0048C390, steam_167=0x0048CFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInformationManager_Login = 23055u;
+
 // [function] CsvFile_List_Alloc | uint32_t * CsvFile_List_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/OnlineInformationManager/CsvFile_List/'
 // RVAs: retail_167=0x0048C7D0, steam_167=0x0048D400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CsvFile_List_Alloc = 23058u;
+
+// [function] OnlineFeaturesHost_GetUserID | void OnlineFeaturesHost_GetUserID(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads the user ID cookie/auth token using tag 'Sims3Web/sim3web_userId'; called by IC_OnlineFeaturesHost_GetUserID.
+// RVAs: retail_167=0x0048CE60, steam_167=0x0048DA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_GetUserID = 23059u;
 
 // [function] OnlineInformationManager_DownloadUserManifest_Internal | void OnlineInformationManager_DownloadUserManifest_Internal(void)
 // Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/DownloadUserManifest_Internal/webServicesUrl'.
@@ -38193,10 +40018,60 @@ inline constexpr uint32_t OnlineInformationManager_DownloadUserManifest_Internal
 // RVAs: retail_167=0x0048D6D0, steam_167=0x0048E300, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineFeaturesHost_GetStoreManifestFile = 23067u;
 
+// [function] SIGS_FolderManager_StartInitJob | void SIGS_FolderManager_StartInitJob(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x20-byte job tagged 'SIGS/FolderManager/Init/job', atomically increments its refcount, and queues it for execution via s3al_fn_22569.
+// RVAs: retail_167=0x0048DD00, steam_167=0x0048E930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_FolderManager_StartInitJob = 23092u;
+
+// [function] FolderManager_Init | void FolderManager_Init(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and submits the FolderManager initialization job tagged 'SIGS/FolderManager/Init/job'.
+// RVAs: retail_167=0x0048DD80, steam_167=0x0048E9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FolderManager_Init = 23093u;
+
+// [function] SIGS_XmlMessage_Construct | void SIGS_XmlMessage_Construct(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a ref-counted SIGS message containing 'SIGS/mMessageText' and 'SIGS/mXml' string fields.
+// RVAs: retail_167=0x0048E0F0, steam_167=0x0048ED20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_XmlMessage_Construct = 23102u;
+
+// [function] SIGS_DownloadFSIParamsJob_SendError | void SIGS_DownloadFSIParamsJob_SendError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resets FSI params globals, looks up localized 'SIGS/DownloadFSIParamsJob/errString', and dispatches message 0x1d via ScriptMessageServer_Get.
+// RVAs: retail_167=0x0048E1B0, steam_167=0x0048ED80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadFSIParamsJob_SendError = 23103u;
+
+// [function] StoreItemsManager_LoadConfigXml | void StoreItemsManager_LoadConfigXml(char *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Opens a file stream and reads XML configuration values with numeric defaults via XmlStreamAdapter_AttachReader (tag 'Scratch/StoreItemsManager/fileStream').
+// RVAs: retail_167=0x0048E2B0, steam_167=0x0048EE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StoreItemsManager_LoadConfigXml = 23104u;
+
+// [function] SIGS_DownloadStoreFeaturedItemsJob_SendError | void SIGS_DownloadStoreFeaturedItemsJob_SendError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up localized 'SIGS/DownloadStoreFeaturedItemsJob/errString' and dispatches message 0x1f (event 0x526701d1) via ScriptMessageServer_Get.
+// RVAs: retail_167=0x0048E550, steam_167=0x0048F120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreFeaturedItemsJob_SendError = 23105u;
+
+// [function] SIGS_DownloadStoreSetsJob_SendError | void SIGS_DownloadStoreSetsJob_SendError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up localized 'SIGS/DownloadStoreSetsJob/errString' and dispatches message 0x21 (event 0x526701d1) via ScriptMessageServer_Get.
+// RVAs: retail_167=0x0048E750, steam_167=0x0048F320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreSetsJob_SendError = 23107u;
+
+// [function] SIGS_DownloadStoreFeaturedMainMenuJob_SendError | void SIGS_DownloadStoreFeaturedMainMenuJob_SendError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up localized 'SIGS/DownloadStoreFeaturedMainMenuJob/errString' and dispatches message 0x23 (event 0x526701d1) via ScriptMessageServer_Get.
+// RVAs: retail_167=0x0048E950, steam_167=0x0048F520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreFeaturedMainMenuJob_SendError = 23109u;
+
+// [function] SIGS_DownloadStoreSimPointsBalanceJob_SendError | void SIGS_DownloadStoreSimPointsBalanceJob_SendError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up localized 'SIGS/DownloadStoreSimPointsBalanceJob/errString' and dispatches message 0x26 (event 0x526701d1) via ScriptMessageServer_Get.
+// RVAs: retail_167=0x0048EB50, steam_167=0x0048F720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreSimPointsBalanceJob_SendError = 23111u;
+
 // [function] SIGS_DownloadPngJob_Construct | void SIGS_DownloadPngJob_Construct(uint32_t *param_1)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_DownloadPngJob.
 // RVAs: retail_167=0x0048EC20, steam_167=0x0048F7F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_DownloadPngJob_Construct = 23112u;
+
+// [function] SIGS_DownloadPngJob_SendError | void SIGS_DownloadPngJob_SendError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up localized 'SIGS/DownloadPngJob/errString' and dispatches message 0x1b (event 0x49afd6a0) via ScriptMessageServer_Get.
+// RVAs: retail_167=0x0048ED70, steam_167=0x0048F940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadPngJob_SendError = 23117u;
 
 // [function] SIGS_IgsPurchaseJob_Construct | void SIGS_IgsPurchaseJob_Construct(void)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_IgsPurchaseJob.
@@ -38207,6 +40082,76 @@ inline constexpr uint32_t SIGS_IgsPurchaseJob_Construct = 23118u;
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_InGameStorePurchaseResultMsg.
 // RVAs: retail_167=0x0048F040, steam_167=0x0048FC10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_InGameStorePurchaseResultMsg_Construct = 23125u;
+
+// [function] SIGS_IgsPurchaseJob_PostErrorResult | void SIGS_IgsPurchaseJob_PostErrorResult(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Builds a localized error string tagged 'SIGS/IgsPurchaseJob/errString', allocates a SIGS_InGameStorePurchaseResultMsg tagged 'SIGS/pMsg', and posts event 0xccfb69d to ScriptMessageServer.
+// RVAs: retail_167=0x0048F0B0, steam_167=0x0048FCE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_IgsPurchaseJob_PostErrorResult = 23127u;
+
+// [function] SIGS_SendInGameStorePurchaseResultMsg | void SIGS_SendInGameStorePurchaseResultMsg(int *param_1,uint32_t *param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a SIGS_InGameStorePurchaseResultMsg (0x30 bytes, tag 'SIGS/pMsg', id 0x19), dispatches message 0xccfb69d via param_1 vfunc +0x1c, and releases its reference.
+// RVAs: retail_167=0x0048F180, steam_167=0x0048FDB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_SendInGameStorePurchaseResultMsg = 23128u;
+
+// [function] SIGS_OnlineInGameStore_GetInGameStoreWebServicesUrl | uint32_t * SIGS_OnlineInGameStore_GetInGameStoreWebServicesUrl(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Retrieves OnlineInformationManager_GetInGameStoreWebServicesUrl(), appends '/api', and returns the result tagged 'SIGS/OnlineInGameStore/GetInGameStoreWebServicesUrl/return'.
+// RVAs: retail_167=0x0048F200, steam_167=0x0048FE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_OnlineInGameStore_GetInGameStoreWebServicesUrl = 23129u;
+
+// [function] OnlineInGameStore_GetInGameStoreWebServicesUrl | uint32_t * OnlineInGameStore_GetInGameStoreWebServicesUrl(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Builds and returns the HTTPS in-game store web services URL anchored by 'SIGS/OnlineInGameStore/GetInGameStoreWebServicesUrl/return' and 'https:'.
+// RVAs: retail_167=0x0048F2E0, steam_167=0x0048FF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineInGameStore_GetInGameStoreWebServicesUrl = 23130u;
+
+// [function] SIGS_SubmitIgsPurchaseJob | void SIGS_SubmitIgsPurchaseJob(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a job tagged 'SIGS/FolderManager/Init/job', constructs it with SIGS_IgsPurchaseJob_Construct, and submits it via s3al_fn_22569.
+// RVAs: retail_167=0x0048F5A0, steam_167=0x004901D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_SubmitIgsPurchaseJob = 23132u;
+
+// [function] SIGS_SubmitDownloadPngJob | void SIGS_SubmitDownloadPngJob(uint32_t param_1,uint32_t param_2,char param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a job tagged 'SIGS/FolderManager/Init/job', constructs it with SIGS_DownloadPngJob_Construct, and submits it via s3al_fn_22569.
+// RVAs: retail_167=0x0048F620, steam_167=0x00490250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_SubmitDownloadPngJob = 23133u;
+
+// [function] SIGS_DownloadStoreSimPointsBalanceJob_Run | uint32_t SIGS_DownloadStoreSimPointsBalanceJob_Run(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Job Run method that checks connectivity and queries '/user/balance?token=' using tags 'SIGS/DownloadStoreSimPointsBalanceJob/dummyPath' and 'SIGS/pMsg', matching SIGS_LoadDownloadThumbnailJob_Run.
+// RVAs: retail_167=0x0048F900, steam_167=0x00490530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreSimPointsBalanceJob_Run = 23136u;
+
+// [function] SIGS_IgsPurchaseJob_ReportError | void SIGS_IgsPurchaseJob_ReportError(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up localized 'SIGS/IgsPurchaseJob/errString' via LocStrSvc_Get and forwards it with status code 6.
+// RVAs: retail_167=0x0048FE00, steam_167=0x00490A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_IgsPurchaseJob_ReportError = 23138u;
+
+// [function] SIGS_IgsPurchaseJob_SendPurchaseResult | void SIGS_IgsPurchaseJob_SendPurchaseResult(int *param_1,uint32_t *param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs and dispatches SIGS_InGameStorePurchaseResultMsg (event 0xccfb69d) tagged 'SIGS/pMsg'.
+// RVAs: retail_167=0x0048FE80, steam_167=0x00490AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_IgsPurchaseJob_SendPurchaseResult = 23139u;
+
+// [function] SIGS_DownloadFSIParamsJob_Execute | uint32_t SIGS_DownloadFSIParamsJob_Execute(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Executes the FSI params download job by checking Network_IsInternetConnected, formatting '%s/fsiparams', and using tags 'SIGS/DownloadFSIParamsJob/url', 'dummyPath', 'xmlStr', and 'SIGS/pMsg'.
+// RVAs: retail_167=0x0048FFB0, steam_167=0x00490BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadFSIParamsJob_Execute = 23141u;
+
+// [function] SIGS_DownloadStoreFeaturedItemsJob_Run | uint32_t SIGS_DownloadStoreFeaturedItemsJob_Run(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Job Run method fetching '%s/featureditems?start=%d&rows=%d' using tags 'SIGS/DownloadStoreFeaturedItemsJob/url', 'SIGS/DownloadStoreFeaturedItemsJob/dummyPath', 'SIGS/pMsg', 'SIGS/mMessageText', and 'SIGS/mXml'.
+// RVAs: retail_167=0x00490280, steam_167=0x00490EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreFeaturedItemsJob_Run = 23142u;
+
+// [function] SIGS_DownloadStoreSetsJob_Run | uint32_t SIGS_DownloadStoreSetsJob_Run(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Job Run method fetching '%s/featuredsets?start=%d&rows=%d' using tags 'SIGS/DownloadStoreSetsJob/url', 'SIGS/DownloadStoreSetsJob/dummyPath', 'SIGS/pMsg', 'SIGS/mMessageText', and 'SIGS/mXml'.
+// RVAs: retail_167=0x00490780, steam_167=0x004913B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadStoreSetsJob_Run = 23143u;
+
+// [function] SIGS_StoreFeaturedWorlds_Run | uint32_t SIGS_StoreFeaturedWorlds_Run(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Job Run method fetching '%s/fsimainmenu?start=%d&rows=%d' using tags 'SIGS/StoreFeaturedWorlds/url', 'SIGS/StoreFeaturedWorlds/dummyPath', 'SIGS/pMsg', 'SIGS/mMessageText', and 'SIGS/mXml'.
+// RVAs: retail_167=0x00490C80, steam_167=0x004918B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_StoreFeaturedWorlds_Run = 23144u;
+
+// [function] SIGS_IgsPurchaseJob_ExecutePurchase | uint32_t SIGS_IgsPurchaseJob_ExecutePurchase(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Executes an in-game store purchase request using allocator tags 'SIGS/IgsPurchaseJob/exchangeAuthToken', 'tmpVal', 'errString', and URL format '%s/product/%s/purchase?token=%s&price=%d' after checking Network_IsInternetConnected().
+// RVAs: retail_167=0x004915C0, steam_167=0x004921F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_IgsPurchaseJob_ExecutePurchase = 23146u;
 
 // [function] TelemetryService_Register | void TelemetryService_Register(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates and registers TelemetryService
@@ -38238,6 +40183,11 @@ inline constexpr uint32_t TelemetryService_Shutdown = 23167u;
 // RVAs: retail_167=0x004926B0, steam_167=0x00493210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TelemetryService_DeletingDtor = 23168u;
 
+// [function] Network_Telemetry_LogEvent | void Network_Telemetry_LogEvent(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lazily allocates the telemetry manager singleton tagged 'Misc/Network/Telemetry/Manager' via Network_Telemetry_Construct and forwards the event call, next to OnlineFeaturesHost_LogTelemetryEvent.
+// RVAs: retail_167=0x00492A30, steam_167=0x00493590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Network_Telemetry_LogEvent = 23171u;
+
 // [function] OnlineFeaturesHost_LogTelemetryEvent | void OnlineFeaturesHost_LogTelemetryEvent(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_LogTelemetryEvent (callers=3)
 // RVAs: retail_167=0x00492A80, steam_167=0x004935E0, ea_169=unmapped, origin_169=unmapped
@@ -38248,20 +40198,60 @@ inline constexpr uint32_t OnlineFeaturesHost_LogTelemetryEvent = 23172u;
 // RVAs: retail_167=0x004944C0, steam_167=0x00495020, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UploadThread_InitVidSettings = 23218u;
 
+// [function] SIGS_UploadFileEntryParamData_Construct | void SIGS_UploadFileEntryParamData_Construct(int param_1,uint16_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs UploadFileEntryParamData by installing vtables, zero-initializing refcount, and initializing string members tagged 'SIGS/UploadFileEntryParamData/mHeaderData', 'mPackageIdHeaderData', 'mPackageIdData', 'fileParamName', and 'heade
+// RVAs: retail_167=0x00494C60, steam_167=0x00495770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_UploadFileEntryParamData_Construct = 23222u;
+
+// [function] SIGS_FileTransfer_FetchVideoSettings | uint8_t SIGS_FileTransfer_FetchVideoSettings(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Fetches and caches video transfer settings when connected via Net_InternetGetConnectedState(), parsing values into this via atof using allocator tag 'SIGS/FileTransfer/VideoSettings'.
+// RVAs: retail_167=0x00494EA0, steam_167=0x004959B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_FileTransfer_FetchVideoSettings = 23223u;
+
 // [function] TSLHost_UploadPackage | void TSLHost_UploadPackage(void)
 // Wave 77-79: Globally-unique slash tag 'SIGS/TSLHost/UploadPackage/packageId'.
 // RVAs: retail_167=0x00495780, steam_167=0x00496290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TSLHost_UploadPackage = 23228u;
+
+// [function] UserLog_GetErrorString | uint32_t UserLog_GetErrorString(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resolves a localized error message string by index via LocStrSvc_Get using tag 'SIGS/UserLog/errString'.
+// RVAs: retail_167=0x004979C0, steam_167=0x004984D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserLog_GetErrorString = 23245u;
+
+// [function] SIGS_UserLog_Write | void SIGS_UserLog_Write(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Writes log entries to the SIGS user log file (tag 'SIGS/UserLog/pFile'); called with level, category, source tag, and message across SIGS and NPMessageServerService.
+// RVAs: retail_167=0x00497B10, steam_167=0x00498620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_UserLog_Write = 23247u;
+
+// [function] SIGS_UserLog_WriteFormatted | void SIGS_UserLog_WriteFormatted(char *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Variadic formatted writer for the SIGS user log (tags 'SIGS/UserLog/pFile' and 'SIGS/UserLog/timeStr'); called with format strings and arguments from multiple SIGS callers.
+// RVAs: retail_167=0x00497E40, steam_167=0x00498950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_UserLog_WriteFormatted = 23248u;
 
 // [function] SIGS_ContentManager_OpenArchiveFile | uint32_t * SIGS_ContentManager_OpenArchiveFile(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/ContentManager_OpenArchiveFile/pArchive'
 // RVAs: retail_167=0x00498560, steam_167=0x00499070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_ContentManager_OpenArchiveFile = 23249u;
 
+// [function] SIGS_Utility_UrlDecode | uint32_t * SIGS_Utility_UrlDecode(int *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: URL-decodes '%XX' (0x25) escape sequences from a UTF-16 input string via '0x' (0x780030) hex conversion into a UTF-8 output string tagged 'SIGS/Utility/utf8Str'.
+// RVAs: retail_167=0x00498920, steam_167=0x00499430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_Utility_UrlDecode = 23260u;
+
+// [function] SIGS_Utility_UrlEncode | uint32_t SIGS_Utility_UrlEncode(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: URL-encodes a string after UTF-8 conversion, mapping space (0x20) to '+' (0x2b) and using uppercase hex digits (tags 'SIGS/Utility/utf8Str', '0123456789ABCDEF'; callers CrossroadsSendPostThread_Run and CrossroadsSendCommentThread_Run).
+// RVAs: retail_167=0x00498CA0, steam_167=0x004997B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_Utility_UrlEncode = 23261u;
+
 // [function] YUVBuffer_Alloc | bool YUVBuffer_Alloc(uint32_t param_1,uint32_t *param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/MovieDecoder/YUVBuffer'
 // RVAs: retail_167=0x0049A210, steam_167=0x0049AD20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t YUVBuffer_Alloc = 23281u;
+
+// [function] SIGS_AVIParser_ReadIndex | uint32_t SIGS_AVIParser_ReadIndex(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads the AVI index chunk header from stream at this+0xec, allocates 16-byte index entries tagged 'SIGS/AVIParser/AVIIndex' into this+0xe8, and reads the chunk data.
+// RVAs: retail_167=0x0049A5D0, steam_167=0x0049B0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_AVIParser_ReadIndex = 23287u;
 
 // [function] MsImaAdcPCM_Alloc | void MsImaAdcPCM_Alloc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/MovieDecoder/MsImaAdcPCM'
@@ -38277,6 +40267,11 @@ inline constexpr uint32_t AVIParser_AllocChunkBuffer = 23298u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Shuts down prior state if initialized (*(this + 0x44)), allocates a cubic filter tagged 'SIGS/VideoFrameResampler/filter', and copies the 44-byte config struct into this.
 // RVAs: retail_167=0x0049B110, steam_167=0x0049BC20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_VideoFrameResampler_Init = 23300u;
+
+// [function] SIGS_VideoConverter_ConvertFrame | uint8_t SIGS_VideoConverter_ConvertFrame(int *param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes an EAGimex factory and allocates a width*height*4 frame buffer tagged 'SIGS/VideoConverter/argbFrame' for conversion formats 2 and 3; adjacent to SIGS_VideoFrameResampler_DeletingDtor.
+// RVAs: retail_167=0x0049BF00, steam_167=0x0049CA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_VideoConverter_ConvertFrame = 23308u;
 
 // [function] SIGS_VideoFrameResampler_DeletingDtor | void SIGS_VideoFrameResampler_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for vt_SIGS_VideoFrameResampler (0x00C32120); frees in_ECX[2] and conditionally frees this when (param_1 & 1) != 0.
@@ -38388,6 +40383,11 @@ inline constexpr uint32_t Audio_ResourceConfiguration_Shutdown = 23595u;
 // RVAs: retail_167=0x004A6EF0, steam_167=0x004A7AE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioConfigurationResource_Destruct = 23608u;
 
+// [function] Variant_GetString8 | void * Variant_GetString8(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by MonoScriptHost_VariantToMonoObject; checks variant type tag 0x10/0x12 and flag 0x30 at +0x8, returning the string8 or a lazy static empty string tagged 'Services/Traits'.
+// RVAs: retail_167=0x004A6FC0, steam_167=0x004A7B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Variant_GetString8 = 23609u;
+
 // [function] AudioConfigurationResource_Construct | void AudioConfigurationResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs AudioConfigurationResource (IResource refcount init -> derived subobject vtables)
 // RVAs: retail_167=0x004A70B0, steam_167=0x004A7BF0, ea_169=unmapped, origin_169=unmapped
@@ -38412,6 +40412,11 @@ inline constexpr uint32_t Audio_ResourceConfiguration_ScalarDeletingDtor = 23618
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_Audio_ResourceConfiguration slot 7 allocates 0xb0 bytes tagged 'Audio/ResourceConfiguration', constructs AudioConfigurationResource, copies key, calls vtable +0x24, and outputs via param_1.
 // RVAs: retail_167=0x004A7460, steam_167=0x004A7FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_ResourceConfiguration_CreateResource = 23619u;
+
+// [function] Audio_ReadVariant | char Audio_ReadVariant(int *param_1,void *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads a typed audio configuration variant tag, flags, and payload from a stream as anchored by 'Audio/ReadVariant'.
+// RVAs: retail_167=0x004A7770, steam_167=0x004A82B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_ReadVariant = 23624u;
 
 // [function] ResourceConfiguration_Alloc | uint32_t ResourceConfiguration_Alloc(uint32_t param_1,int param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/ResourceConfiguration'
@@ -38502,6 +40507,11 @@ inline constexpr uint32_t AudioEmitterSndPlayer_Create = 23736u;
 // Wave 69: Computes 64-bit FNV-1a hash (offset 0xcbf29ce484222325, prime 0x100000001b3) over lowercased buffer.
 // RVAs: retail_167=0x004B0650, steam_167=0x004B12C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HashLowercasedBufferFNV1a64 = 23766u;
+
+// [function] AudioVoice_Create | uint32_t AudioVoice_Create(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates an AudioVoice (0x18a0 bytes, tag 'Audio/sound'), constructs it via AudioVoice_Construct, writes it to *param_1, and AddRefs it.
+// RVAs: retail_167=0x004B0740, steam_167=0x004B13B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioVoice_Create = 23771u;
 
 // [function] AudioVoiceTemplateFactory_VSlot6
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[6] method for AudioVoiceTemplateFactory
@@ -38597,6 +40607,11 @@ inline constexpr uint32_t AudioInstrumentBankFactory_VSlot9 = 23967u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/Playlist'
 // RVAs: retail_167=0x004B9A80, steam_167=0x004BACF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Playlist_Alloc = 23972u;
+
+// [function] Audio_CreateGroup | uint32_t Audio_CreateGroup(uint8_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up an audio group via UInt32PairMap_Find and, if absent, allocates and registers a 0x1874-byte 'Audio/Group' instance.
+// RVAs: retail_167=0x004B9D70, steam_167=0x004BAFE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_CreateGroup = 23975u;
 
 // [function] AudioSubmix_Construct | void AudioSubmix_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs an AudioSubmix instance (vtable 0x00C3BF28) with tag Audio/Submix; called by AudioSubmix_Alloc.
@@ -38733,6 +40748,11 @@ inline constexpr uint32_t ArgScript_GroupCamera_ScalarDeletingDestructor = 24137
 // RVAs: retail_167=0x004C58A0, steam_167=0x004C6D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupCamera_ParseLine = 24139u;
 
+// [function] Swarm_CreateCameraDesc | uint32_t Swarm_CreateCameraDesc(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x60-byte descriptor tagged 'Swarm/CameraDesc', constructs it, and registers it.
+// RVAs: retail_167=0x004C5A00, steam_167=0x004C6EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CreateCameraDesc = 24141u;
+
 // [function] ArgScript_CameraControl_ParseLine | void ArgScript_CameraControl_ParseLine(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/CameraControl
 // RVAs: retail_167=0x004C5A40, steam_167=0x004C6EF0, ea_169=unmapped, origin_169=unmapped
@@ -38857,6 +40877,11 @@ inline constexpr uint32_t ArgScript_GroupDecal_ParseLine = 24180u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ArgScript_GroupDecal slot 6; calls class destructor helper s3al_fn_24179 and conditionally calls Memory_FreeIfNonNull when (param_1 & 1) != 0.
 // RVAs: retail_167=0x004C78F0, steam_167=0x004C8D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupDecal_ScalarDeletingDestructor = 24182u;
+
+// [function] Swarm_CreateDecalDesc | uint32_t Swarm_CreateDecalDesc(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x78-byte descriptor tagged 'Swarm/DecalDesc', constructs it, and registers it.
+// RVAs: retail_167=0x004C7A20, steam_167=0x004C8E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CreateDecalDesc = 24184u;
 
 // [function] ArgScript_DecalEffect_Construct | void ArgScript_DecalEffect_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for ArgScript_DecalEffect (primary vtable vt_ArgScript_DecalEffect at 0x00C3D090)
@@ -39093,6 +41118,11 @@ inline constexpr uint32_t DistributeEffect_Start = 24282u;
 // RVAs: retail_167=0x004CD5C0, steam_167=0x004CE9C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DistributeEffect_IsRunning = 24283u;
 
+// [function] Swarm_EffectParams_Construct | void Swarm_EffectParams_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs Swarm EffectParams by zeroing its scalar fields and initializing embedded vectors with allocator tag 'Swarm/EffectParams'.
+// RVAs: retail_167=0x004CE530, steam_167=0x004CF930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_EffectParams_Construct = 24291u;
+
 // [function] DistributeEffect_Stop | void DistributeEffect_Stop(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Clears running bit 0 of +0x28, calls slot 3 (+0xc) and slot 1 (+0x4) on child effects in +0xd0..+0xd4, and clears the vector.
 // RVAs: retail_167=0x004CFEB0, steam_167=0x004D12B0, ea_169=unmapped, origin_169=unmapped
@@ -39137,6 +41167,11 @@ inline constexpr uint32_t ServicesFastParticleEffect_ParseLine = 24335u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ServicesFastParticleEffect slot 6 calls destructor helper s3al_fn_24333 and conditionally frees this via Memory_FreeIfNonNull when (param_1 & 1) != 0.
 // RVAs: retail_167=0x004D6530, steam_167=0x004D7930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesFastParticleEffect_DeletingDestructor = 24337u;
+
+// [function] Swarm_CreateFastParticlesDesc | uint32_t Swarm_CreateFastParticlesDesc(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0xe8-byte descriptor tagged 'Swarm/FastParticlesDesc', constructs it, and registers it.
+// RVAs: retail_167=0x004D6700, steam_167=0x004D7B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CreateFastParticlesDesc = 24339u;
 
 // [function] ArgScript_FastParticleEffect_Construct | void ArgScript_FastParticleEffect_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for ArgScript_FastParticleEffect (primary vtable vt_ArgScript_FastParticleEffect at 0x00C3DEB4)
@@ -39233,6 +41268,11 @@ inline constexpr uint32_t FastParticlesEffect_Alloc = 24378u;
 // RVAs: retail_167=0x004DBA30, steam_167=0x004DCD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesGroupGame_Create = 24393u;
 
+// [function] Swarm_cGameDescription_Create | uint32_t * Swarm_cGameDescription_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x34 bytes tagged 'Swarm/GameDesc', initializes mMessageString tagged 'Swarm/cGameDescription/mMessageString', and populates the description via s3al_fn_24397.
+// RVAs: retail_167=0x004DBC20, steam_167=0x004DCF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_cGameDescription_Create = 24398u;
+
 // [function] ServicesGroupGame_ParseLine | void ServicesGroupGame_ParseLine(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ServicesGroupGame slot 1 matches sibling ParseLine(11), allocating 'Swarm/GameDesc' (0x34 bytes) and reading script keys including 'pauseSim' and 'pauseSimHidden' via s3al_fn_3310.
 // RVAs: retail_167=0x004DBC90, steam_167=0x004DCFC0, ea_169=unmapped, origin_169=unmapped
@@ -39272,6 +41312,11 @@ inline constexpr uint32_t GameEffect_Create = 24407u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupMetaParticles
 // RVAs: retail_167=0x004DCA00, steam_167=0x004DDDD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupMetaParticles_ParseLine = 24421u;
+
+// [function] Swarm_MetaParticlesDesc_Construct | void Swarm_MetaParticlesDesc_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Sets vtable and initializes MetaParticlesDesc member fields with tags 'Swarm/MetaParticlesDesc/mEffectName', 'mDeathEffectName', 'Wiggles', 'Surfaces', and 'PathPoints'; called by ArgScript_MetaParticleEffect_Construct.
+// RVAs: retail_167=0x004DD710, steam_167=0x004DEAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_MetaParticlesDesc_Construct = 24431u;
 
 // [function] ArgScript_MetaParticleEffect_Construct | void ArgScript_MetaParticleEffect_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for ArgScript_MetaParticleEffect (primary vtable vt_ArgScript_MetaParticleEffect at 0x00C3E6A8)
@@ -39413,6 +41458,11 @@ inline constexpr uint32_t ArgScript_MetaParticleSurface_ParseLine = 24480u;
 // RVAs: retail_167=0x004E2A20, steam_167=0x004E3E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_MetaParticleEffect_ParseLine = 24481u;
 
+// [function] Swarm_CreateMetaParticlesDesc | uint32_t Swarm_CreateMetaParticlesDesc(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x238-byte descriptor tagged 'Swarm/MetaParticlesDesc', constructs it, and registers it.
+// RVAs: retail_167=0x004E3010, steam_167=0x004E4400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CreateMetaParticlesDesc = 24483u;
+
 // [function] MetaParticlesEffect_Shutdown | void MetaParticlesEffect_Shutdown(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_MetaParticlesEffect slot 1/18: stops if active via slot 3 and stops/releases sub-objects at this[0x69..0x6b].
 // RVAs: retail_167=0x004E3680, steam_167=0x004E4A70, ea_169=unmapped, origin_169=unmapped
@@ -39478,6 +41528,11 @@ inline constexpr uint32_t MetaParticlesEffect_Stop = 24526u;
 // RVAs: retail_167=0x004EA020, steam_167=0x004EB410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MetaParticlesEffect_Update = 24529u;
 
+// [function] Swarm_ModelDesc_Construct | void Swarm_ModelDesc_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs Swarm ModelDesc (vtable 0x0103f1ec, called by ArgScript_GroupModel_ParseLine) with default fields and allocator tag 'Swarm/ModelDesc'.
+// RVAs: retail_167=0x004EAB30, steam_167=0x004EBF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ModelDesc_Construct = 24540u;
+
 // [function] ArgScript_GroupModel_ParseLine | void ArgScript_GroupModel_ParseLine(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/GroupModel
 // RVAs: retail_167=0x004EABA0, steam_167=0x004EBF90, ea_169=unmapped, origin_169=unmapped
@@ -39528,6 +41583,11 @@ inline constexpr uint32_t Swarm_ModelEffectCommand_DeletingDtor = 24556u;
 // RVAs: retail_167=0x004EB640, steam_167=0x004ECA10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_RegisterModelEffect = 24558u;
 
+// [function] Swarm_ModelEffect_CommitDesc | void Swarm_ModelEffect_CommitDesc(char param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: On non-error completion allocates and registers a 0x50-byte 'Swarm/ModelDesc' from the builder and clears the name buffer.
+// RVAs: retail_167=0x004EB970, steam_167=0x004ECD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ModelEffect_CommitDesc = 24561u;
+
 // [function] ArgScript_ModelAnimate_ParseLine | void ArgScript_ModelAnimate_ParseLine(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ModelAnimate
 // RVAs: retail_167=0x004EBB00, steam_167=0x004ECED0, ea_169=unmapped, origin_169=unmapped
@@ -39537,6 +41597,11 @@ inline constexpr uint32_t ArgScript_ModelAnimate_ParseLine = 24564u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Parses Swarm model effect command lines tagged 'Swarm/FXString' and 'Swarm/ModelDesc', matching sibling slot ParseLine(13).
 // RVAs: retail_167=0x004EBD00, steam_167=0x004ED0D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_ModelEffectCommand_ParseLine = 24565u;
+
+// [function] Swarm_ModelDesc_Create | uint32_t * Swarm_ModelDesc_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x50 bytes tagged 'Swarm/ModelDesc', initializes default fields and vtable, and populates the description via s3al_fn_24567.
+// RVAs: retail_167=0x004EBF80, steam_167=0x004ED350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ModelDesc_Create = 24568u;
 
 // [function] ModelEffect_DeletingDtor | void ModelEffect_DeletingDtor(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ModelEffect
@@ -39597,6 +41662,11 @@ inline constexpr uint32_t ModelEffect_Start = 24581u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Parses Swarm particle effect lines via s3al_fn_3310(1) and s3al_fn_25096, matching sibling slot ParseLine(11).
 // RVAs: retail_167=0x004ECF00, steam_167=0x004EE1E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesParticleEffect_ParseLine = 24583u;
+
+// [function] Swarm_ParticlesDesc_Construct | void Swarm_ParticlesDesc_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Sets vtable and initializes ParticlesDesc member fields with tags 'Swarm/ParticlesDesc/Wiggles', 'Surfaces', and 'PathPoints'; called by ArgScript_ParticleEffect_Construct.
+// RVAs: retail_167=0x004ED550, steam_167=0x004EE830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ParticlesDesc_Construct = 24587u;
 
 // [function] ArgScript_ParticleEffect_Construct | void ArgScript_ParticleEffect_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for ArgScript_ParticleEffect (primary vtable vt_ArgScript_ParticleEffect at 0x00C3F5C8)
@@ -39773,6 +41843,16 @@ inline constexpr uint32_t ArgScript_ParticleSurface_ParseLine = 24627u;
 // RVAs: retail_167=0x004F1AC0, steam_167=0x004F2E70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_ParticleEffect_ParseLine = 24628u;
 
+// [function] Swarm_CreateParticlesDesc | uint32_t Swarm_CreateParticlesDesc(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x210-byte descriptor tagged 'Swarm/ParticlesDesc', constructs it, and registers it.
+// RVAs: retail_167=0x004F2090, steam_167=0x004F3440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CreateParticlesDesc = 24630u;
+
+// [function] Swarm_ParticlesEffect_Construct | void Swarm_ParticlesEffect_Construct(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a Swarm ParticlesEffect (called by ParticlesEffect_Alloc), setting its vtables and initializing descriptor vectors tagged 'Swarm/ParticlesDesc/SurfaceRecs' and 'Swarm/ParticlesDesc/PathPoints'.
+// RVAs: retail_167=0x004FBF10, steam_167=0x004FD2C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ParticlesEffect_Construct = 24663u;
+
 // [function] ParticlesEffect_Alloc | int ParticlesEffect_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Swarm/ParticlesEffect'
 // RVAs: retail_167=0x004FCF00, steam_167=0x004FE2B0, ea_169=unmapped, origin_169=unmapped
@@ -39928,6 +42008,11 @@ inline constexpr uint32_t ArgScript_RibbonEffect_ParseLine = 24725u;
 // RVAs: retail_167=0x00501EA0, steam_167=0x005032C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_FastRibbonEffect_ParseLine = 24726u;
 
+// [function] Swarm_RibbonEffect_Construct | void Swarm_RibbonEffect_Construct(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs a Swarm RibbonEffect (called by RibbonEffect_Alloc), setting its vtables and initializing members tagged 'Swarm/' and 'Swarm/ fixed_vector'.
+// RVAs: retail_167=0x005066F0, steam_167=0x00507AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RibbonEffect_Construct = 24746u;
+
 // [function] RibbonEffect_Alloc | int RibbonEffect_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Swarm/RibbonEffect'
 // RVAs: retail_167=0x00506E20, steam_167=0x00508160, ea_169=unmapped, origin_169=unmapped
@@ -40022,6 +42107,11 @@ inline constexpr uint32_t ArgScript_ScreenEffect_DeletingDtor = 24823u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registers Swarm ArgScript DSL commands/blocks
 // RVAs: retail_167=0x0050B020, steam_167=0x0050C620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_RegisterScreenEffect = 24825u;
+
+// [function] SwarmFilterDescVector_Resize | void SwarmFilterDescVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x20-byte elements using allocator tag 'Swarm/FilterDesc'.
+// RVAs: retail_167=0x0050B0F0, steam_167=0x0050C6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmFilterDescVector_Resize = 24826u;
 
 // [function] ArgScript_ScreenFilterCopy_ParseLine | void ArgScript_ScreenFilterCopy_ParseLine(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/ScreenFilterCopy
@@ -40163,6 +42253,16 @@ inline constexpr uint32_t Swarm_SequenceEffectCommand_DeletingDtor = 24875u;
 // RVAs: retail_167=0x0050E2A0, steam_167=0x0050F810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_RegisterSequenceEffect = 24876u;
 
+// [function] Swarm_SequenceEffect_CommitDesc | void Swarm_SequenceEffect_CommitDesc(char param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: On non-error completion allocates and registers a 0x1c-byte 'Swarm/SequenceDesc' from the builder and clears the name buffer.
+// RVAs: retail_167=0x0050E5A0, steam_167=0x0050FB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SequenceEffect_CommitDesc = 24879u;
+
+// [function] SwarmSequenceDescriptionEffectVector_Resize | void SwarmSequenceDescriptionEffectVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x18-byte elements whose default value uses tag 'Swarm/SequenceDesciption/mEffect'.
+// RVAs: retail_167=0x0050E8C0, steam_167=0x0050FE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmSequenceDescriptionEffectVector_Resize = 24882u;
+
 // [function] ArgScript_SequencePlay_ParseLine | void ArgScript_SequencePlay_ParseLine(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/SequencePlay
 // RVAs: retail_167=0x0050E970, steam_167=0x0050FEE0, ea_169=unmapped, origin_169=unmapped
@@ -40177,6 +42277,11 @@ inline constexpr uint32_t ArgScript_SequenceWait_ParseLine = 24884u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Parses Swarm sequence effect command lines with 'Swarm/FXString', 'Swarm/SequenceDesc', 'loop', and 'noOverlap', matching sibling slot ParseLine(13).
 // RVAs: retail_167=0x0050EBC0, steam_167=0x00510130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_SequenceEffectCommand_ParseLine = 24885u;
+
+// [function] Swarm_SequenceDesc_CreateFromStream | uint32_t * Swarm_SequenceDesc_CreateFromStream(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x1c bytes tagged 'Swarm/SequenceDesc', reads fields via s3al_fn_24886 and Stream_ReadUInt32 (masked by 0xf), and returns the new instance.
+// RVAs: retail_167=0x0050EDB0, steam_167=0x00510320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SequenceDesc_CreateFromStream = 24887u;
 
 // [function] SequenceEffect_DeletingDtor
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for SequenceEffect
@@ -40207,6 +42312,11 @@ inline constexpr uint32_t ArgScript_GroupShake_ParseLine = 24901u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ArgScript_GroupShake slot 6; frees member buffers at +0x1c and +0x14, resets vtable pointer, and conditionally calls Memory_FreeIfNonNull when (param_1 & 1) != 0.
 // RVAs: retail_167=0x0050F630, steam_167=0x00510BA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupShake_ScalarDeletingDestructor = 24902u;
+
+// [function] Swarm_ShakeDesc_Create | uint32_t * Swarm_ShakeDesc_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x30 bytes tagged 'Swarm/ShakeDesc', initializes type 0xcbb908f4 and default floats, and populates the description via s3al_fn_24903.
+// RVAs: retail_167=0x0050F760, steam_167=0x00510CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_ShakeDesc_Create = 24905u;
 
 // [function] Swarm_ShakeEffectCommand_Construct | void Swarm_ShakeEffectCommand_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for Swarm_ShakeEffectCommand (vtable 0x00C418FC, EASTL tag 'Swarm/cShakeEffectCommand/mDescName')
@@ -40273,6 +42383,11 @@ inline constexpr uint32_t ServicesGroupSound_ParseLine = 24929u;
 // RVAs: retail_167=0x00510830, steam_167=0x00511D20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesGroupSound_Create = 24930u;
 
+// [function] Swarm_SoundDesc_Create | uint32_t * Swarm_SoundDesc_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x28 bytes tagged 'Swarm/SoundDesc', initializes vtable and defaults, and populates the description via s3al_fn_24931.
+// RVAs: retail_167=0x005108F0, steam_167=0x00511DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SoundDesc_Create = 24932u;
+
 // [function] SwarmSoundEffect_Create | uint32_t * SwarmSoundEffect_Create(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Swarm/SoundEffect (vt_SwarmSoundEffect)
 // RVAs: retail_167=0x00510A00, steam_167=0x00511F00, ea_169=unmapped, origin_169=unmapped
@@ -40307,6 +42422,26 @@ inline constexpr uint32_t Swarm_Collection_Construct = 24997u;
 // Wave 70: Scalar deleting destructor calling Swarm_Collection_Destruct.
 // RVAs: retail_167=0x00512FE0, steam_167=0x005143C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_Collection_DeletingDtor = 24998u;
+
+// [function] Swarm_Collection_CmptDescriptionsVector_Resize | void Swarm_Collection_CmptDescriptionsVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements EASTL vector resize (element stride 0x10) tagged 'Swarm/Collection/CmptDescriptions'.
+// RVAs: retail_167=0x00513150, steam_167=0x00514530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_Collection_CmptDescriptionsVector_Resize = 25000u;
+
+// [function] Swarm_Collection_AuxDescriptionsVector_Resize | void Swarm_Collection_AuxDescriptionsVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements EASTL vector resize (element stride 0x10) tagged 'Swarm/Collection/AuxDescriptions'.
+// RVAs: retail_167=0x005131E0, steam_167=0x005145C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_Collection_AuxDescriptionsVector_Resize = 25001u;
+
+// [function] Swarm_VisualEffectDesc_RecordsVector_Resize | void Swarm_VisualEffectDesc_RecordsVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements EASTL vector resize (element stride 0x48) tagged 'Swarm/VisualEffectDesc/Records'.
+// RVAs: retail_167=0x005137C0, steam_167=0x00514BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_VisualEffectDesc_RecordsVector_Resize = 25007u;
+
+// [function] Swarm_Collection_FindOrAdd | int Swarm_Collection_FindOrAdd(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Lowercases the lookup key using tag 'Swarm/Collection/mLCName', searches via s3al_fn_24979, and appends a new 0x48-byte entry to in_ECX+0x2c if not found.
+// RVAs: retail_167=0x005138E0, steam_167=0x00514CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_Collection_FindOrAdd = 25008u;
 
 // [function] Swarm_EffectsManager_Destruct | void Swarm_EffectsManager_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor for Swarm_EffectsManager (vtable 0x00C41F90)
@@ -40453,6 +42588,11 @@ inline constexpr uint32_t ArgScript_MaterialIntsParam_ParseLine = 25241u;
 // RVAs: retail_167=0x0051FE50, steam_167=0x00521710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_MaterialBoolsParam_ParseLine = 25242u;
 
+// [function] Swarm_MaterialDesc_Create | uint32_t * Swarm_MaterialDesc_Create(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates 0x28 bytes tagged 'Swarm/MaterialDesc', initializes vtable and four -1 IDs, and populates the description via s3al_fn_25244.
+// RVAs: retail_167=0x00520070, steam_167=0x00521930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_MaterialDesc_Create = 25245u;
+
 // [function] ArgScript_Path_Construct | void ArgScript_Path_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for ArgScript_Path (primary vtable vt_ArgScript_Path at 0x00C42F50)
 // RVAs: retail_167=0x005215B0, steam_167=0x00522E70, ea_169=unmapped, origin_169=unmapped
@@ -40488,6 +42628,26 @@ inline constexpr uint32_t SwarmRefVector_Resize = 25290u;
 // RVAs: retail_167=0x00522FD0, steam_167=0x00524800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SwarmCollection_Read = 25291u;
 
+// [function] Swarm_FindFXString | uint32_t Swarm_FindFXString(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copies and hashes the input key string via 'Swarm/FXString', looks it up in the hash table at in_ECX+0x28, and returns false if missing or copies the 3-dword entry out.
+// RVAs: retail_167=0x00523A60, steam_167=0x005250A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_FindFXString = 25298u;
+
+// [function] Swarm_RegisterFXString | void Swarm_RegisterFXString(int param_1,int param_2,int param_3)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Copies and hashes param_1 via 'Swarm/FXString', inserts a slot with s3al_fn_25302, and stores the associated metadata dwords.
+// RVAs: retail_167=0x00523DB0, steam_167=0x005253F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_RegisterFXString = 25303u;
+
+// [function] TerrainLotDrawRecordVector_Insert | void TerrainLotDrawRecordVector_Insert(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EASTL vector insert for 0x24-byte TerrainLotDrawRecord elements, invoking TerrainLotDrawRecord_CopyConstruct and called by Terrain_AppendLotDrawRecords.
+// RVAs: retail_167=0x00525140, steam_167=0x005267B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainLotDrawRecordVector_Insert = 25331u;
+
+// [function] Sims3DecalManager_Construct | void Sims3DecalManager_Construct(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs Sims3DecalManager, initializing its decal set tagged 'Swarm/Sims3DecalManager/mDecalSet' and shader parameter names ('DecalTexture0'..'DecalTexture3', 'DecalCenters1X').
+// RVAs: retail_167=0x005253B0, steam_167=0x00526A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3DecalManager_Construct = 25335u;
+
 // [function] Swarm_Sims3DecalManager_Construct | void Swarm_Sims3DecalManager_Construct(void)
 // Wave 72: Constructor initializing vt_Swarm_Sims3DecalManager (0x00C433C0).
 // RVAs: retail_167=0x00525A00, steam_167=0x00527070, ea_169=unmapped, origin_169=unmapped
@@ -40512,6 +42672,11 @@ inline constexpr uint32_t TS3W_SwarmSurfaceStepToGame = 25355u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00526A80, steam_167=0x005280F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TS3W_SwarmTerrainSurfaceCollide = 25358u;
+
+// [function] ArgScript_Surface_ParseOptions | void ArgScript_Surface_ParseOptions(uint32_t param_1,uint32_t param_2,uint32_t *param_3,int *param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Parses surface modifier flags ('pinMove', 'pinEmit', 'repel', 'align', 'bounce', 'slide') for ArgScript_DistributeSurface_ParseLine, ArgScript_MetaParticleSurface_ParseLine, and ArgScript_ParticleSurface_ParseLine.
+// RVAs: retail_167=0x00529BB0, steam_167=0x0052B210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScript_Surface_ParseOptions = 25385u;
 
 // [function] Swarm_cVisualEffect_Construct | void Swarm_cVisualEffect_Construct(void)
 // Wave 72: Constructor initializing vt_Swarm_cVisualEffect (0x00C43588).
@@ -40568,6 +42733,11 @@ inline constexpr uint32_t FootprintResource_GetPrimaryPolygonVector = 25533u;
 // RVAs: retail_167=0x00532D60, steam_167=0x005342E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintResource_GetSecondaryPolygonVector = 25534u;
 
+// [function] Objects_FootprintResourceFactory_Register | uint32_t Objects_FootprintResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a FootprintResourceFactory (0x10 bytes, tag 'Objects/FootprintResourceFactory', type 0xd382bf57) and registers it with ResourceMan via vfunc +0x28.
+// RVAs: retail_167=0x00532D70, steam_167=0x005342F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_FootprintResourceFactory_Register = 25535u;
+
 // [function] FootprintPolygon_TransformXZAndRebuildBounds | undefined FootprintPolygon_TransformXZAndRebuildBounds(void * this, float * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00532F90, steam_167=0x005343A0, ea_169=unmapped, origin_169=unmapped
@@ -40587,6 +42757,11 @@ inline constexpr uint32_t FootprintResourceFactory_VSlot13 = 25541u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for FootprintResource
 // RVAs: retail_167=0x00533300, steam_167=0x00534710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintResource_VSlot2 = 25542u;
+
+// [function] ObjectsFootprintPolygonVector_Resize | void ObjectsFootprintPolygonVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x40-byte elements using allocator tag 'Objects/FootprintPolygon'.
+// RVAs: retail_167=0x005339F0, steam_167=0x00534F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectsFootprintPolygonVector_Resize = 25552u;
 
 // [function] FootprintResourceFactory_VSlot15
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[15] method for FootprintResourceFactory
@@ -40683,6 +42858,11 @@ inline constexpr uint32_t ObjectIoContexts_ReadOrInitialize = 25592u;
 // RVAs: retail_167=0x00535E80, steam_167=0x00537450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectIoContexts_WriteSizedEntries = 25593u;
 
+// [function] ObjectIoContexts_Init | uint32_t ObjectIoContexts_Init(uint32_t param_1,uint32_t param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the Objects I/O context pointer array tagged 'Objects/IOContexts' using ObjectService_GetAllocator.
+// RVAs: retail_167=0x00535FD0, steam_167=0x005375A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectIoContexts_Init = 25595u;
+
 // [function] ObjectResourceFactory_Construct | void ObjectResourceFactory_Construct(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource factory constructor/registrar
 // RVAs: retail_167=0x00536090, steam_167=0x00537660, ea_169=unmapped, origin_169=unmapped
@@ -40732,6 +42912,11 @@ inline constexpr uint32_t ObjectResourceFactory_CreateObjectParams = 25609u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for ObjectResource
 // RVAs: retail_167=0x00536B30, steam_167=0x00538100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectResource_VSlot2 = 25610u;
+
+// [function] Objects_ComponentDataVector_Resize | void Objects_ComponentDataVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Implements EASTL vector resize (element stride 0x40) tagged 'Objects/ComponentData'; called by ObjectParams_ReadComponentResource.
+// RVAs: retail_167=0x00536D50, steam_167=0x00538320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_ComponentDataVector_Resize = 25612u;
 
 // [function] ObjectParams_ReadComponentResource | bool __thiscall ObjectParams_ReadComponentResource(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -40898,6 +43083,11 @@ inline constexpr uint32_t SignatureMapResourceFactory_Construct = 25670u;
 // RVAs: retail_167=0x0053A820, steam_167=0x0053BF10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SignatureMapResource_VSlot3 = 25671u;
 
+// [function] Objects_SignatureMapResourceFactory_Register | uint32_t Objects_SignatureMapResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a SignatureMapResourceFactory (0x10 bytes, tag 'Objects/SignatureMapResourceFactory', type 0x94c5d14a, called by SignatureMapService_Init) and registers it with ResourceMan via vfunc +0x28.
+// RVAs: retail_167=0x0053A860, steam_167=0x0053BF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_SignatureMapResourceFactory_Register = 25672u;
+
 // [function] ObjectSignatureMap_WriteVersionOne | void ObjectSignatureMap_WriteVersionOne(void * this, void * stream)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053A8D0, steam_167=0x0053BFC0, ea_169=unmapped, origin_169=unmapped
@@ -40988,6 +43178,11 @@ inline constexpr uint32_t VisualProxyResourceFactory_Construct = 25693u;
 // RVAs: retail_167=0x0053B5C0, steam_167=0x0053CA50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VisualProxyResource_VSlot3 = 25694u;
 
+// [function] Objects_VisualProxyResourceFactory_Register | uint32_t Objects_VisualProxyResourceFactory_Register(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a VisualProxyResourceFactory (0x10 bytes, tag 'Objects/VisualProxyResourceFactory', type 0x736884f1) and registers it with ResourceMan via vfunc +0x28.
+// RVAs: retail_167=0x0053B600, steam_167=0x0053CA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_VisualProxyResourceFactory_Register = 25695u;
+
 // [function] VisualProxy_FindFirstResourceOfType | bool __cdecl VisualProxy_FindFirstResourceOfType(void * visualProxy, uint resourceType, void * outKey)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053B6A0, steam_167=0x0053CCA0, ea_169=unmapped, origin_169=unmapped
@@ -41022,6 +43217,11 @@ inline constexpr uint32_t VisualProxyResource_VSlot2 = 25709u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for VisualProxyResourceFactory
 // RVAs: retail_167=0x0053BED0, steam_167=0x0053D4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VisualProxyResourceFactory_VSlot13 = 25711u;
+
+// [function] VisualProxyResKeyVector_Resize | void VisualProxyResKeyVector_Resize(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes an EASTL vector of 0x14-byte elements using allocator tag 'Objects/VisualProxy/ResKeys', called by VisualProxyResource_ReadStream.
+// RVAs: retail_167=0x0053C1D0, steam_167=0x0053D7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VisualProxyResKeyVector_Resize = 25714u;
 
 // [function] VisualProxyResource_ReadStream | undefined4 __thiscall VisualProxyResource_ReadStream(void * this, int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41228,6 +43428,11 @@ inline constexpr uint32_t ObjectSound_ConstructComponent = 25846u;
 // RVAs: retail_167=0x00542750, steam_167=0x00543D00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectSoundRows_Erase = 25848u;
 
+// [function] ObjectSoundRows_InsertValue | void ObjectSoundRows_InsertValue(uint32_t *param_1,uint32_t *param_2)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EASTL vector single-element insertion for 0x14-byte {int, string} ObjectSoundRows entries (neighbor ObjectSoundRows_Erase, caller ObjectSoundRows_AppendCopy).
+// RVAs: retail_167=0x005427A0, steam_167=0x00543D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectSoundRows_InsertValue = 25849u;
+
 // [function] ObjectSound_FinishAndRetire | void ObjectSound_FinishAndRetire(void * this, uint soundId, byte retireVoice)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00542A00, steam_167=0x00543FB0, ea_169=unmapped, origin_169=unmapped
@@ -41372,6 +43577,11 @@ inline constexpr uint32_t EffectComponent_DeletingDtor = 25892u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_EffectComponent slot 1 (sibling InitializeFromParameters) reads string parameter 0x8cdb555b, checks against 'simcensorfx', and sets bit 0x10 at +0x18.
 // RVAs: retail_167=0x00543F70, steam_167=0x005454F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EffectComponent_InitializeFromParameters = 25893u;
+
+// [function] EffectComponent_SetEffectHeadlineTextureOverride | void EffectComponent_SetEffectHeadlineTextureOverride(short *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by Swarm_SetEffectHeadlineTextureOverride; builds a render message (id 0x955c1c4d) with a UTF-16 string tagged 'Swarm/FrameEvent_SetEffectHeadlineTextureOverride/headlineString' and calls PostRenderMessage.
+// RVAs: retail_167=0x00543FD0, steam_167=0x00545550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EffectComponent_SetEffectHeadlineTextureOverride = 25894u;
 
 // [function] Swarm_SetTargetObjectAndSlotOrBone | uint32_t Swarm_SetTargetObjectAndSlotOrBone(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,char param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetTargetObjectAndSlotOrBone (callers=1)
@@ -42318,6 +44528,11 @@ inline constexpr uint32_t TransformComponent_QueryParentPointAndFlags = 26323u;
 // RVAs: retail_167=0x00556510, steam_167=0x00557AE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformComponent_DescriptorCallback4 = 26330u;
 
+// [function] Objects_TransformComponentContext_Create | uint32_t * Objects_TransformComponentContext_Create(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 0x38 object tagged 'Objects/TransformComponentContext', initializes its vtables and 'Objects/TransformComponentContext/Parents' vector, and returns the interface pointer at +0x18.
+// RVAs: retail_167=0x00556580, steam_167=0x00557B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_TransformComponentContext_Create = 26331u;
+
 // [function] TransformComponent_WriteStreamWithAttachment | undefined1 __thiscall TransformComponent_WriteStreamWithAttachment(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005565F0, steam_167=0x00557BC0, ea_169=unmapped, origin_169=unmapped
@@ -42582,6 +44797,16 @@ inline constexpr uint32_t Object_ApplyTreeTransform = 26432u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for TreeComponent
 // RVAs: retail_167=0x0055CEC0, steam_167=0x0055E500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeComponent_RegisterEvents = 26437u;
+
+// [function] TreeComponentVectorMap_GetOrInsert | int TreeComponentVectorMap_GetOrInsert(int param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Finds or default-inserts a vector tagged 'Objects/TreeComponent/TreeComponentVector' in a hash map via DbpfIndex_FindIterator.
+// RVAs: retail_167=0x0055D0E0, steam_167=0x0055E720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TreeComponentVectorMap_GetOrInsert = 26441u;
+
+// [function] TreeComponent_LocationComponentMap_GetOrCreate | uint32_t * TreeComponent_LocationComponentMap_GetOrCreate(int *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Performs red-black tree lower_bound on key *param_1 in the map tagged 'Objects/TreeComponent/LocationComponentMap' and enters the insert path when missing; called by TreeManager_AutoCluster.
+// RVAs: retail_167=0x0055D4F0, steam_167=0x0055EB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TreeComponent_LocationComponentMap_GetOrCreate = 26447u;
 
 // [function] TreeManager_AutoCluster | undefined __cdecl TreeManager_AutoCluster(int * param_1, int * param_2, int * param_3, int * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -42948,6 +45173,11 @@ inline constexpr uint32_t CameraControllerFlyThrough_Reset = 26669u;
 // RVAs: retail_167=0x00569550, steam_167=0x0056AD10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraControllerFlyThrough_SetActive = 26695u;
 
+// [function] CameraControllerFlyThrough_CameraPathMap_GetOrInsert | int CameraControllerFlyThrough_CameraPathMap_GetOrInsert(uint32_t *param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Finds or default-inserts an entry tagged 'Misc/Camera/CameraControllerFlyThrough/CameraPath' in a hash map via HashMap_Find_Generic.
+// RVAs: retail_167=0x005695B0, steam_167=0x0056AD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraControllerFlyThrough_CameraPathMap_GetOrInsert = 26696u;
+
 // [function] CameraControllerFlyThrough_Construct | void CameraControllerFlyThrough_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for CameraControllerFlyThrough (vtable 0x00C46058, EASTL tag 'Misc/Camera/CameraControllerFlyThrough/PathMap')
 // RVAs: retail_167=0x00569A00, steam_167=0x0056B1C0, ea_169=unmapped, origin_169=unmapped
@@ -43047,6 +45277,11 @@ inline constexpr uint32_t CameraControllerGlue_Construct = 26763u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Misc/Camera/SetPhotoRenderCamera'
 // RVAs: retail_167=0x0056C9E0, steam_167=0x0056E180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Camera_SetPhotoRenderCamera = 26766u;
+
+// [function] CameraControllerGlue_Init | uint32_t CameraControllerGlue_Init(void)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes mpCamera, mpSavedCamera, and mpDebugCamera (size 0x730, aligned 0x10) using tags 'Misc/Camera/CameraControllerGlue/mpCamera', 'mpSavedCamera', and 'mpDebugCamera', called by CameraControllerGlue_Alloc.
+// RVAs: retail_167=0x0056CAE0, steam_167=0x0056E280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraControllerGlue_Init = 26769u;
 
 // [function] CameraControllerGlue_Alloc | void CameraControllerGlue_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Misc/Camera/CameraControllerGlue'
@@ -43223,6 +45458,11 @@ inline constexpr uint32_t Camera_Lock = 26889u;
 // RVAs: retail_167=0x0057A030, steam_167=0x0057B700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AlternateCamera_EnableObjectFollowById = 26910u;
 
+// [function] PhysicsWorld_HasBuildableShellAtPoint | uint32_t PhysicsWorld_HasBuildableShellAtPoint(uint32_t param_1)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Runs PhysicsWorld_RangeQueryFiltered (radius 0.01f, mask 4, tag 'Physics/RangeResult') and returns 1 if any matching object satisfies ObjectCatalog_HasBuildableShellFlag.
+// RVAs: retail_167=0x0057D270, steam_167=0x0057EA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PhysicsWorld_HasBuildableShellAtPoint = 26948u;
+
 // [function] GameplayCamera_DirectionFromPitchYaw | float * __cdecl GameplayCamera_DirectionFromPitchYaw(float *directionOut,float pitchRadians,float yawRadians)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0057D620, steam_167=0x0057EDB0, ea_169=unmapped, origin_169=unmapped
@@ -43232,6 +45472,11 @@ inline constexpr uint32_t GameplayCamera_DirectionFromPitchYaw = 26955u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0057D940, steam_167=0x0057F0D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraInput_TranslationToHorizontalWorld = 26960u;
+
+// [function] Lot_CalculatePhotoCameraSettings | uint32_t Lot_CalculatePhotoCameraSettings(int *param_1,float *param_2,uint8_t (*param_3) [16],float *param_4)
+// Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Calculates photo camera settings from lot bounds, directly anchored by tag 'Lot/CalculatePhotoCameraSettings/bounds' and caller IC_World_CapturePhoto.
+// RVAs: retail_167=0x0057E600, steam_167=0x0057FE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_CalculatePhotoCameraSettings = 26968u;
 
 // [function] CameraPreset_RestoreSlot | undefined __stdcall CameraPreset_RestoreSlot(byte param_1, char param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
