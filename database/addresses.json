@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 18,
+  "db_revision": 19,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -47604,6 +47604,20 @@
       }
     },
     {
+      "id": 6081,
+      "name": "ResourceMan_Construct",
+      "cpp_identifier": "ResourceMan_Construct",
+      "kind": "function",
+      "signature": "void ResourceMan_Construct(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ResourceMan (writes vt_ResourceMan + allocator + embedded subobject vtables)",
+      "rvas": {
+        "retail_167": "0x000B3580",
+        "steam_167": "0x000B33B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6082,
       "name": "ResourceMan_DeletingDtor",
       "cpp_identifier": "ResourceMan_DeletingDtor",
@@ -49816,6 +49830,20 @@
       }
     },
     {
+      "id": 8177,
+      "name": "WinButton_Destruct",
+      "cpp_identifier": "WinButton_Destruct",
+      "kind": "function",
+      "signature": "void WinButton_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys WinButton (writes vt_WinButton -> Window_vtable -> UiWindow_Shutdown -> root vtable)",
+      "rvas": {
+        "retail_167": "0x001186F0",
+        "steam_167": "0x001182A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8185,
       "name": "UiButton_ReplaceStateAndMarkDirty",
       "cpp_identifier": "UiButton_ReplaceStateAndMarkDirty",
@@ -50301,6 +50329,20 @@
       "rvas": {
         "retail_167": "0x001207D0",
         "steam_167": "0x00120320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8414,
+      "name": "WinDialog_Destruct",
+      "cpp_identifier": "WinDialog_Destruct",
+      "kind": "function",
+      "signature": "void WinDialog_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys WinDialog (writes vt_WinDialog -> frees buffers/children -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00121FA0",
+        "steam_167": "0x00121AF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -50964,6 +51006,20 @@
       }
     },
     {
+      "id": 8921,
+      "name": "MultiDrawable_Destruct",
+      "cpp_identifier": "MultiDrawable_Destruct",
+      "kind": "function",
+      "signature": "void MultiDrawable_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys MultiDrawable (writes vt_MultiDrawable -> releases 16 drawable slots -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00135060",
+        "steam_167": "0x00134C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8924,
       "name": "MultiDrawable_Construct",
       "cpp_identifier": "MultiDrawable_Construct",
@@ -51230,6 +51286,20 @@
       }
     },
     {
+      "id": 9030,
+      "name": "ScrollbarDrawable_Destruct",
+      "cpp_identifier": "ScrollbarDrawable_Destruct",
+      "kind": "function",
+      "signature": "void ScrollbarDrawable_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys ScrollbarDrawable (writes vt_ScrollbarDrawable -> releases 7 child drawables -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00138E50",
+        "steam_167": "0x00138B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9031,
       "name": "WinScrollbar_Construct",
       "cpp_identifier": "WinScrollbar_Construct",
@@ -51239,6 +51309,20 @@
       "rvas": {
         "retail_167": "0x00138EA0",
         "steam_167": "0x00138BD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9032,
+      "name": "ScrollbarDrawable_Construct",
+      "cpp_identifier": "ScrollbarDrawable_Construct",
+      "kind": "function",
+      "signature": "void ScrollbarDrawable_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ScrollbarDrawable (writes base vtables -> vt_ScrollbarDrawable sub-vtables, clears 7 slots)",
+      "rvas": {
+        "retail_167": "0x00138FA0",
+        "steam_167": "0x00138CD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -53428,6 +53512,20 @@
       }
     },
     {
+      "id": 9959,
+      "name": "PhaseMatchedBlendController_Destruct",
+      "cpp_identifier": "PhaseMatchedBlendController_Destruct",
+      "kind": "function",
+      "signature": "void PhaseMatchedBlendController_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys PhaseMatchedBlendController (writes vt_PhaseMatchedBlendController -> unregisters listener -> base vtable)",
+      "rvas": {
+        "retail_167": "0x0016AA30",
+        "steam_167": "0x0016A5F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10006,
       "name": "Animation_CreateTransformController",
       "cpp_identifier": "Animation_CreateTransformController",
@@ -53507,6 +53605,20 @@
       "rvas": {
         "retail_167": "0x0016DDD0",
         "steam_167": "0x0016DBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10106,
+      "name": "ConformToRouteController_Construct",
+      "cpp_identifier": "ConformToRouteController_Construct",
+      "kind": "function",
+      "signature": "void ConformToRouteController_Construct(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ConformToRouteController (calls AnimController_ctor, writes vt_ConformToRouteController)",
+      "rvas": {
+        "retail_167": "0x0016E560",
+        "steam_167": "0x0016E420",
         "ea_169": null,
         "origin_169": null
       }
@@ -54086,6 +54198,20 @@
       }
     },
     {
+      "id": 10483,
+      "name": "ClipResource_Construct",
+      "cpp_identifier": "ClipResource_Construct",
+      "kind": "function",
+      "signature": "void ClipResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ClipResource (IResource refcount init -> ClipResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x0017AE10",
+        "steam_167": "0x0017AB10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10484,
       "name": "ClipResource_VSlot6",
       "cpp_identifier": "ClipResource_VSlot6",
@@ -54114,6 +54240,20 @@
       }
     },
     {
+      "id": 10494,
+      "name": "CASPoseObject_Construct",
+      "cpp_identifier": "CASPoseObject_Construct",
+      "kind": "function",
+      "signature": "void CASPoseObject_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs CASPoseObject (IResource refcount init -> CASPoseObject vtable)",
+      "rvas": {
+        "retail_167": "0x0017B330",
+        "steam_167": "0x0017B020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10498,
       "name": "CASPoseObject_Create",
       "cpp_identifier": "CASPoseObject_Create",
@@ -54137,6 +54277,20 @@
       "rvas": {
         "retail_167": "0x0017B650",
         "steam_167": "0x0017B320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10518,
+      "name": "RigResource_Construct",
+      "cpp_identifier": "RigResource_Construct",
+      "kind": "function",
+      "signature": "void RigResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs RigResource (IResource refcount init -> RigResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x0017BBA0",
+        "steam_167": "0x0017B870",
         "ea_169": null,
         "origin_169": null
       }
@@ -54193,6 +54347,20 @@
       "rvas": {
         "retail_167": "0x0017CAD0",
         "steam_167": "0x0017C7B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10541,
+      "name": "TrackMaskResource_Construct",
+      "cpp_identifier": "TrackMaskResource_Construct",
+      "kind": "function",
+      "signature": "void TrackMaskResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs TrackMaskResource (IResource refcount init -> TrackMaskResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x0017CB10",
+        "steam_167": "0x0017C7F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -56060,6 +56228,20 @@
       }
     },
     {
+      "id": 11128,
+      "name": "JobManager_CancelJobLocked",
+      "cpp_identifier": "JobManager_CancelJobLocked",
+      "kind": "function",
+      "signature": "uint8_t JobManager_CancelJobLocked(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Acquires g_jobManagerLock, cancels internal job at this-8, releases lock",
+      "rvas": {
+        "retail_167": "0x0019B530",
+        "steam_167": "0x0019AB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11132,
       "name": "LocalizedStringService_GetOptionalDependencies",
       "cpp_identifier": "LocalizedStringService_GetOptionalDependencies",
@@ -56083,6 +56265,20 @@
       "rvas": {
         "retail_167": "0x0019B690",
         "steam_167": "0x0019AC80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11136,
+      "name": "LocalizedStringService_MapLocaleName",
+      "cpp_identifier": "LocalizedStringService_MapLocaleName",
+      "kind": "function",
+      "signature": "int LocalizedStringService_MapLocaleName(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Maps wide locale name against 5-entry table when g_LocStrSvc is active",
+      "rvas": {
+        "retail_167": "0x0019B850",
+        "steam_167": "0x0019AE40",
         "ea_169": null,
         "origin_169": null
       }
@@ -56648,6 +56844,34 @@
       }
     },
     {
+      "id": 11234,
+      "name": "StringTableResource_Destruct",
+      "cpp_identifier": "StringTableResource_Destruct",
+      "kind": "function",
+      "signature": "void StringTableResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys StringTableResource (calls STBL_Clear -> root vtable)",
+      "rvas": {
+        "retail_167": "0x0019FF20",
+        "steam_167": "0x0019F730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11235,
+      "name": "StringTableResource_Construct",
+      "cpp_identifier": "StringTableResource_Construct",
+      "kind": "function",
+      "signature": "void StringTableResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs StringTableResource (IResource refcount init -> StringTableResource vtable)",
+      "rvas": {
+        "retail_167": "0x0019FFF0",
+        "steam_167": "0x0019F7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11236,
       "name": "StringTableResource_VSlot2",
       "cpp_identifier": "StringTableResource_VSlot2",
@@ -56951,6 +57175,20 @@
       "rvas": {
         "retail_167": "0x001A3D80",
         "steam_167": "0x001A34C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11313,
+      "name": "BlendUnitResource_Construct",
+      "cpp_identifier": "BlendUnitResource_Construct",
+      "kind": "function",
+      "signature": "void BlendUnitResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs BlendUnitResource (IResource refcount init -> BlendUnitResource vtable)",
+      "rvas": {
+        "retail_167": "0x001A3DB0",
+        "steam_167": "0x001A34F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -57460,6 +57698,20 @@
       }
     },
     {
+      "id": 11489,
+      "name": "CASPartDataResource_Construct",
+      "cpp_identifier": "CASPartDataResource_Construct",
+      "kind": "function",
+      "signature": "void CASPartDataResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs CASPartDataResource (IResource refcount init -> CASPartDataResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001B1690",
+        "steam_167": "0x001B0C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11490,
       "name": "CASPartDataResource_VSlot2",
       "cpp_identifier": "CASPartDataResource_VSlot2",
@@ -57796,6 +58048,20 @@
       }
     },
     {
+      "id": 11743,
+      "name": "TCDependencyResource_Construct",
+      "cpp_identifier": "TCDependencyResource_Construct",
+      "kind": "function",
+      "signature": "void TCDependencyResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs TCDependencyResource (IResource refcount init -> TCDependencyResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001BD960",
+        "steam_167": "0x001BD0C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11745,
       "name": "TCDependencyResource_VSlot2",
       "cpp_identifier": "TCDependencyResource_VSlot2",
@@ -57847,6 +58113,20 @@
       "rvas": {
         "retail_167": "0x001BE9F0",
         "steam_167": "0x001BE150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11772,
+      "name": "CompoundBlendResource_Construct",
+      "cpp_identifier": "CompoundBlendResource_Construct",
+      "kind": "function",
+      "signature": "void CompoundBlendResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs CompoundBlendResource (IResource refcount init -> CompoundBlendResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001BEA00",
+        "steam_167": "0x001BE160",
         "ea_169": null,
         "origin_169": null
       }
@@ -58090,6 +58370,20 @@
       }
     },
     {
+      "id": 11814,
+      "name": "DesignModePresetResource_Destruct",
+      "cpp_identifier": "DesignModePresetResource_Destruct",
+      "kind": "function",
+      "signature": "void DesignModePresetResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys DesignModePresetResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x001BFCE0",
+        "steam_167": "0x001BF480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11816,
       "name": "Preset_ReadBinaryOrTextBuffer",
       "cpp_identifier": "Preset_ReadBinaryOrTextBuffer",
@@ -58244,6 +58538,20 @@
       }
     },
     {
+      "id": 11954,
+      "name": "FacialBlendResource_Destruct",
+      "cpp_identifier": "FacialBlendResource_Destruct",
+      "kind": "function",
+      "signature": "void FacialBlendResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys FacialBlendResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x001C5480",
+        "steam_167": "0x001C4CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11955,
       "name": "FacialBlendResource_VSlot6",
       "cpp_identifier": "FacialBlendResource_VSlot6",
@@ -58253,6 +58561,20 @@
       "rvas": {
         "retail_167": "0x001C5510",
         "steam_167": "0x001C4D80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11959,
+      "name": "FacialBlendResource_Construct",
+      "cpp_identifier": "FacialBlendResource_Construct",
+      "kind": "function",
+      "signature": "void FacialBlendResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs FacialBlendResource (IResource refcount init -> FacialBlendResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001C57E0",
+        "steam_167": "0x001C5050",
         "ea_169": null,
         "origin_169": null
       }
@@ -58323,6 +58645,20 @@
       "rvas": {
         "retail_167": "0x001C72C0",
         "steam_167": "0x001C6B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12006,
+      "name": "CASGeometryResource_Construct",
+      "cpp_identifier": "CASGeometryResource_Construct",
+      "kind": "function",
+      "signature": "void CASGeometryResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs CASGeometryResource (IResource refcount init -> CASGeometryResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001C7630",
+        "steam_167": "0x001C6E90",
         "ea_169": null,
         "origin_169": null
       }
@@ -58440,6 +58776,20 @@
       }
     },
     {
+      "id": 12029,
+      "name": "HairToneResource_Construct",
+      "cpp_identifier": "HairToneResource_Construct",
+      "kind": "function",
+      "signature": "void HairToneResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs HairToneResource (IResource refcount init -> HairToneResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001C8AD0",
+        "steam_167": "0x001C8080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12030,
       "name": "HairToneResource_VSlot2",
       "cpp_identifier": "HairToneResource_VSlot2",
@@ -58547,6 +58897,20 @@
       "rvas": {
         "retail_167": "0x001CA260",
         "steam_167": "0x001C9850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12114,
+      "name": "CASBuildLOD_Destruct",
+      "cpp_identifier": "CASBuildLOD_Destruct",
+      "kind": "function",
+      "signature": "void CASBuildLOD_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys CASBuildLOD (writes vt_CASBuildLOD -> root vtable)",
+      "rvas": {
+        "retail_167": "0x001CAD90",
+        "steam_167": "0x001CA4E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -58785,6 +59149,20 @@
       "rvas": {
         "retail_167": "0x001E0100",
         "steam_167": "0x001DF7D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12381,
+      "name": "ResourceLookupTable_Construct",
+      "cpp_identifier": "ResourceLookupTable_Construct",
+      "kind": "function",
+      "signature": "void ResourceLookupTable_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ResourceLookupTable (IResource refcount init -> ResourceLookupTable subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001E01B0",
+        "steam_167": "0x001DF880",
         "ea_169": null,
         "origin_169": null
       }
@@ -59252,6 +59630,20 @@
       }
     },
     {
+      "id": 12532,
+      "name": "SimOutfitResource_Construct",
+      "cpp_identifier": "SimOutfitResource_Construct",
+      "kind": "function",
+      "signature": "void SimOutfitResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SimOutfitResource (IResource refcount init -> SimOutfitResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001E6F00",
+        "steam_167": "0x001E6C00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12533,
       "name": "SimOutfitResource_VSlot6",
       "cpp_identifier": "SimOutfitResource_VSlot6",
@@ -59261,6 +59653,20 @@
       "rvas": {
         "retail_167": "0x001E70F0",
         "steam_167": "0x001E6DF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12543,
+      "name": "SimOutfitResource_Destruct",
+      "cpp_identifier": "SimOutfitResource_Destruct",
+      "kind": "function",
+      "signature": "void SimOutfitResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys SimOutfitResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x001E78A0",
+        "steam_167": "0x001E75A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -59700,6 +60106,20 @@
       }
     },
     {
+      "id": 12703,
+      "name": "SkinControllerResource_Construct",
+      "cpp_identifier": "SkinControllerResource_Construct",
+      "kind": "function",
+      "signature": "void SkinControllerResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SkinControllerResource (IResource refcount init -> SkinControllerResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001F1D20",
+        "steam_167": "0x001F18F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12704,
       "name": "SkinControllerResource_VSlot2",
       "cpp_identifier": "SkinControllerResource_VSlot2",
@@ -60017,6 +60437,20 @@
       "rvas": {
         "retail_167": "0x001F4000",
         "steam_167": "0x001F3BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12778,
+      "name": "SpeciesDefinitionResource_Construct",
+      "cpp_identifier": "SpeciesDefinitionResource_Construct",
+      "kind": "function",
+      "signature": "void SpeciesDefinitionResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SpeciesDefinitionResource (IResource refcount init -> SpeciesDefinitionResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x001F44E0",
+        "steam_167": "0x001F4090",
         "ea_169": null,
         "origin_169": null
       }
@@ -60577,6 +61011,20 @@
       "rvas": {
         "retail_167": "0x00207E10",
         "steam_167": "0x00207870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13150,
+      "name": "MaterialTextureCompositor_GetInstance",
+      "cpp_identifier": "MaterialTextureCompositor_GetInstance",
+      "kind": "function",
+      "signature": "uint32_t MaterialTextureCompositor_GetInstance(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns global g_MaterialTextureCompositor singleton pointer",
+      "rvas": {
+        "retail_167": "0x00207F60",
+        "steam_167": "0x002079C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -61618,6 +62066,20 @@
       }
     },
     {
+      "id": 13545,
+      "name": "Texture_Destruct",
+      "cpp_identifier": "Texture_Destruct",
+      "kind": "function",
+      "signature": "void Texture_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys Texture (derived vtable -> graphics base vtable)",
+      "rvas": {
+        "retail_167": "0x0021A2F0",
+        "steam_167": "0x00219C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13549,
       "name": "Texture_DeletingDtor",
       "cpp_identifier": "Texture_DeletingDtor",
@@ -61627,6 +62089,20 @@
       "rvas": {
         "retail_167": "0x0021A4D0",
         "steam_167": "0x00219DF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13555,
+      "name": "OccluderVizVertexFormat_Destruct",
+      "cpp_identifier": "OccluderVizVertexFormat_Destruct",
+      "kind": "function",
+      "signature": "void OccluderVizVertexFormat_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys OccluderVizVertexFormat (derived vtable -> graphics base vtable)",
+      "rvas": {
+        "retail_167": "0x0021A6B0",
+        "steam_167": "0x00219FD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -61767,6 +62243,20 @@
       "rvas": {
         "retail_167": "0x00225050",
         "steam_167": "0x00224850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13765,
+      "name": "PrivateFootprint_DeletingDtor",
+      "cpp_identifier": "PrivateFootprint_DeletingDtor",
+      "kind": "function",
+      "signature": "void PrivateFootprint_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor for PrivateFootprint (param_1 & 1)",
+      "rvas": {
+        "retail_167": "0x002256D0",
+        "steam_167": "0x00224E80",
         "ea_169": null,
         "origin_169": null
       }
@@ -62402,6 +62892,20 @@
       }
     },
     {
+      "id": 14127,
+      "name": "RoutingSearchPath_Construct",
+      "cpp_identifier": "RoutingSearchPath_Construct",
+      "kind": "function",
+      "signature": "void RoutingSearchPath_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs RoutingSearchPath (writes vt_RoutingSearchPath + embedded vtable)",
+      "rvas": {
+        "retail_167": "0x0024EE20",
+        "steam_167": "0x0024E5C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14142,
       "name": "Portal_Initialize",
       "cpp_identifier": "Portal_Initialize",
@@ -62495,6 +62999,20 @@
       "rvas": {
         "retail_167": "0x00257930",
         "steam_167": "0x00257390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14254,
+      "name": "PathPlannerWorld_Destruct",
+      "cpp_identifier": "PathPlannerWorld_Destruct",
+      "kind": "function",
+      "signature": "void PathPlannerWorld_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys PathPlannerWorld (writes vt_PathPlannerWorld -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00257ED0",
+        "steam_167": "0x00257A80",
         "ea_169": null,
         "origin_169": null
       }
@@ -62626,6 +63144,20 @@
       }
     },
     {
+      "id": 14489,
+      "name": "KDTreeResource_Construct",
+      "cpp_identifier": "KDTreeResource_Construct",
+      "kind": "function",
+      "signature": "void KDTreeResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs KDTreeResource (IResource refcount init -> KDTreeResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x0027E7E0",
+        "steam_167": "0x0027E650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14490,
       "name": "KDTreeResource_VSlot2",
       "cpp_identifier": "KDTreeResource_VSlot2",
@@ -62691,6 +63223,34 @@
       "rvas": {
         "retail_167": "0x00280CA0",
         "steam_167": "0x00280880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14531,
+      "name": "PhysShape_Construct",
+      "cpp_identifier": "PhysShape_Construct",
+      "kind": "function",
+      "signature": "void PhysShape_Construct(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs PhysShape (writes vt_PhysShape)",
+      "rvas": {
+        "retail_167": "0x00282D20",
+        "steam_167": "0x00282950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14550,
+      "name": "PhysShape_ConstructInit",
+      "cpp_identifier": "PhysShape_ConstructInit",
+      "kind": "function",
+      "signature": "void PhysShape_ConstructInit(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs PhysShape variant (base vtable -> vt_PhysShape)",
+      "rvas": {
+        "retail_167": "0x00284040",
+        "steam_167": "0x00283C70",
         "ea_169": null,
         "origin_169": null
       }
@@ -62915,6 +63475,20 @@
       "rvas": {
         "retail_167": "0x00288450",
         "steam_167": "0x00288050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14615,
+      "name": "AnimatedTextureResource_Construct",
+      "cpp_identifier": "AnimatedTextureResource_Construct",
+      "kind": "function",
+      "signature": "void AnimatedTextureResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs AnimatedTextureResource (IResource refcount init -> AnimatedTextureResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x00288490",
+        "steam_167": "0x00288090",
         "ea_169": null,
         "origin_169": null
       }
@@ -64376,6 +64950,34 @@
       }
     },
     {
+      "id": 15955,
+      "name": "SubstitutedMaterialDefResource_Destruct",
+      "cpp_identifier": "SubstitutedMaterialDefResource_Destruct",
+      "kind": "function",
+      "signature": "void SubstitutedMaterialDefResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys SubstitutedMaterialDefResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x002CB1B0",
+        "steam_167": "0x002CAF20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15956,
+      "name": "SubstitutedMaterialDefResource_Construct",
+      "cpp_identifier": "SubstitutedMaterialDefResource_Construct",
+      "kind": "function",
+      "signature": "void SubstitutedMaterialDefResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SubstitutedMaterialDefResource (IResource refcount init -> derived vtable)",
+      "rvas": {
+        "retail_167": "0x002CB210",
+        "steam_167": "0x002CAF80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15957,
       "name": "SubstitutedMaterialDefResource_VSlot2",
       "cpp_identifier": "SubstitutedMaterialDefResource_VSlot2",
@@ -64460,6 +65062,20 @@
       }
     },
     {
+      "id": 16065,
+      "name": "GraphicsDevice_DrawIndexedTriangleList",
+      "cpp_identifier": "GraphicsDevice_DrawIndexedTriangleList",
+      "kind": "function",
+      "signature": "void GraphicsDevice_DrawIndexedTriangleList(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls Device_DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, 0, param[0], param[1], param[2])",
+      "rvas": {
+        "retail_167": "0x002CF680",
+        "steam_167": "0x002CF430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16066,
       "name": "IncrementReferenceCount",
       "cpp_identifier": "IncrementReferenceCount",
@@ -64483,6 +65099,20 @@
       "rvas": {
         "retail_167": "0x002D06C0",
         "steam_167": "0x002D0460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16101,
+      "name": "ModelResource_Construct",
+      "cpp_identifier": "ModelResource_Construct",
+      "kind": "function",
+      "signature": "void ModelResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ModelResource (IResource refcount init -> ModelResource vtable)",
+      "rvas": {
+        "retail_167": "0x002D07D0",
+        "steam_167": "0x002D0570",
         "ea_169": null,
         "origin_169": null
       }
@@ -65127,6 +65757,34 @@
       "rvas": {
         "retail_167": "0x002DAC50",
         "steam_167": "0x002DAF60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16332,
+      "name": "ModelLODMaterialSubResource_Destruct",
+      "cpp_identifier": "ModelLODMaterialSubResource_Destruct",
+      "kind": "function",
+      "signature": "void ModelLODMaterialSubResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys ModelLODMaterialSubResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x002DACB0",
+        "steam_167": "0x002DAFC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16335,
+      "name": "ModelLODMaterialSubResource_Construct",
+      "cpp_identifier": "ModelLODMaterialSubResource_Construct",
+      "kind": "function",
+      "signature": "void ModelLODMaterialSubResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ModelLODMaterialSubResource (IResource refcount init -> derived vtable)",
+      "rvas": {
+        "retail_167": "0x002DADE0",
+        "steam_167": "0x002DB0F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66546,6 +67204,20 @@
       }
     },
     {
+      "id": 17138,
+      "name": "SkinBindPoseResource_Destruct",
+      "cpp_identifier": "SkinBindPoseResource_Destruct",
+      "kind": "function",
+      "signature": "void SkinBindPoseResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys SkinBindPoseResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x0030CFD0",
+        "steam_167": "0x0030D070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17139,
       "name": "SkinResource_AllocateJointStorage",
       "cpp_identifier": "SkinResource_AllocateJointStorage",
@@ -67764,6 +68436,20 @@
       }
     },
     {
+      "id": 17777,
+      "name": "KeyNameMapResource_Construct",
+      "cpp_identifier": "KeyNameMapResource_Construct",
+      "kind": "function",
+      "signature": "void KeyNameMapResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs KeyNameMapResource (IResource refcount init -> KeyNameMapResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x0032F670",
+        "steam_167": "0x0032F690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17778,
       "name": "KeyNameMapResource_VSlot2",
       "cpp_identifier": "KeyNameMapResource_VSlot2",
@@ -68347,6 +69033,20 @@
       "rvas": {
         "retail_167": "0x0033B840",
         "steam_167": "0x0033B770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18030,
+      "name": "AssemblyManifestResource_Construct",
+      "cpp_identifier": "AssemblyManifestResource_Construct",
+      "kind": "function",
+      "signature": "void AssemblyManifestResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs AssemblyManifestResource (IResource refcount init -> derived vtable)",
+      "rvas": {
+        "retail_167": "0x0033BBC0",
+        "steam_167": "0x0033BAF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -70657,6 +71357,20 @@
       "rvas": {
         "retail_167": "0x0036BE10",
         "steam_167": "0x0036BD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18639,
+      "name": "SignedAssemblyResource_Construct",
+      "cpp_identifier": "SignedAssemblyResource_Construct",
+      "kind": "function",
+      "signature": "void SignedAssemblyResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SignedAssemblyResource (IResource refcount init -> derived vtable)",
+      "rvas": {
+        "retail_167": "0x0036BEA0",
+        "steam_167": "0x0036BDE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -73084,6 +73798,20 @@
       }
     },
     {
+      "id": 19760,
+      "name": "DataClassResource_Construct",
+      "cpp_identifier": "DataClassResource_Construct",
+      "kind": "function",
+      "signature": "void DataClassResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs DataClassResource (IResource refcount init -> DataClassResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x003CCD90",
+        "steam_167": "0x003CCB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19761,
       "name": "DataClassResource_VSlot2",
       "cpp_identifier": "DataClassResource_VSlot2",
@@ -73905,6 +74633,20 @@
       "rvas": {
         "retail_167": "0x003D6240",
         "steam_167": "0x003D5F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19969,
+      "name": "PrototypeResource_Construct",
+      "cpp_identifier": "PrototypeResource_Construct",
+      "kind": "function",
+      "signature": "void PrototypeResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs PrototypeResource (IResource refcount init -> PrototypeResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x003D6250",
+        "steam_167": "0x003D5F20",
         "ea_169": null,
         "origin_169": null
       }
@@ -75072,6 +75814,20 @@
       }
     },
     {
+      "id": 20291,
+      "name": "Sims3CustomProxyControl_Destruct",
+      "cpp_identifier": "Sims3CustomProxyControl_Destruct",
+      "kind": "function",
+      "signature": "void Sims3CustomProxyControl_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys Sims3CustomProxyControl (writes vt_Sims3CustomProxyControl -> root vtable)",
+      "rvas": {
+        "retail_167": "0x003E3340",
+        "steam_167": "0x003E2F20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20294,
       "name": "UIManager_RegisterCustomControlDelegates",
       "cpp_identifier": "UIManager_RegisterCustomControlDelegates",
@@ -75352,6 +76108,20 @@
       }
     },
     {
+      "id": 20464,
+      "name": "UITextureResource_Construct",
+      "cpp_identifier": "UITextureResource_Construct",
+      "kind": "function",
+      "signature": "void UITextureResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs UITextureResource (IResource refcount init -> UITextureResource subobject vtables)",
+      "rvas": {
+        "retail_167": "0x003E8440",
+        "steam_167": "0x003E8090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20465,
       "name": "UITextureResource_VSlot2",
       "cpp_identifier": "UITextureResource_VSlot2",
@@ -75501,6 +76271,20 @@
       "rvas": {
         "retail_167": "0x003EB970",
         "steam_167": "0x003EB690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20571,
+      "name": "Sims3CustomWindow_Destruct",
+      "cpp_identifier": "Sims3CustomWindow_Destruct",
+      "kind": "function",
+      "signature": "void Sims3CustomWindow_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys Sims3CustomWindow (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x003EBF70",
+        "steam_167": "0x003EBC90",
         "ea_169": null,
         "origin_169": null
       }
@@ -77214,6 +77998,20 @@
       }
     },
     {
+      "id": 20971,
+      "name": "SacsDecisionGraphResource_Construct",
+      "cpp_identifier": "SacsDecisionGraphResource_Construct",
+      "kind": "function",
+      "signature": "void SacsDecisionGraphResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SacsDecisionGraphResource (IResource refcount init -> derived subobject vtables)",
+      "rvas": {
+        "retail_167": "0x003FDB90",
+        "steam_167": "0x003FDF70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20972,
       "name": "SacsDecisionGraphFactory_VSlot13",
       "cpp_identifier": "SacsDecisionGraphFactory_VSlot13",
@@ -77615,6 +78413,20 @@
       "rvas": {
         "retail_167": "0x003FF270",
         "steam_167": "0x003FFC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21025,
+      "name": "SacsStateMachineResource_Construct",
+      "cpp_identifier": "SacsStateMachineResource_Construct",
+      "kind": "function",
+      "signature": "void SacsStateMachineResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs SacsStateMachineResource (IResource refcount init -> derived subobject vtables)",
+      "rvas": {
+        "retail_167": "0x003FF8C0",
+        "steam_167": "0x003FFC90",
         "ea_169": null,
         "origin_169": null
       }
@@ -78796,6 +79608,20 @@
       }
     },
     {
+      "id": 21210,
+      "name": "LotFloorFootprint_Destruct",
+      "cpp_identifier": "LotFloorFootprint_Destruct",
+      "kind": "function",
+      "signature": "void LotFloorFootprint_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys LotFloorFootprint (writes vt_LotFloorFootprint -> base vtable)",
+      "rvas": {
+        "retail_167": "0x00407840",
+        "steam_167": "0x00407D00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21217,
       "name": "LotFloorFootprint_BuildMaskPolygons",
       "cpp_identifier": "LotFloorFootprint_BuildMaskPolygons",
@@ -78819,6 +79645,20 @@
       "rvas": {
         "retail_167": "0x0040B310",
         "steam_167": "0x0040B6D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21229,
+      "name": "LotWallFootprint_Destruct",
+      "cpp_identifier": "LotWallFootprint_Destruct",
+      "kind": "function",
+      "signature": "void LotWallFootprint_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys LotWallFootprint (writes vt_LotWallFootprint -> base vtable)",
+      "rvas": {
+        "retail_167": "0x0040B420",
+        "steam_167": "0x0040B7E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -79006,6 +79846,20 @@
       }
     },
     {
+      "id": 21494,
+      "name": "RoutingPathImp_Destruct",
+      "cpp_identifier": "RoutingPathImp_Destruct",
+      "kind": "function",
+      "signature": "void RoutingPathImp_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys RoutingPathImp (writes vt_RoutingPathImp -> base vtable)",
+      "rvas": {
+        "retail_167": "0x0041FAD0",
+        "steam_167": "0x0041FF60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21519,
       "name": "RouteManager_PlaceDestinationPoint",
       "cpp_identifier": "RouteManager_PlaceDestinationPoint",
@@ -79057,6 +79911,20 @@
       "rvas": {
         "retail_167": "0x004275A0",
         "steam_167": "0x00427A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21572,
+      "name": "ObjectSlotResource_Construct",
+      "cpp_identifier": "ObjectSlotResource_Construct",
+      "kind": "function",
+      "signature": "void ObjectSlotResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ObjectSlotResource (IResource refcount init -> derived vtable)",
+      "rvas": {
+        "retail_167": "0x004275D0",
+        "steam_167": "0x00427A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -79421,6 +80289,20 @@
       "rvas": {
         "retail_167": "0x0043B750",
         "steam_167": "0x0043BFE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21861,
+      "name": "ControllerBuilderBase_Construct",
+      "cpp_identifier": "ControllerBuilderBase_Construct",
+      "kind": "function",
+      "signature": "void ControllerBuilderBase_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs ControllerBuilderBase (base vtable -> vt_ControllerBuilderBase)",
+      "rvas": {
+        "retail_167": "0x0043D110",
+        "steam_167": "0x0043DA80",
         "ea_169": null,
         "origin_169": null
       }
@@ -79897,6 +80779,20 @@
       "rvas": {
         "retail_167": "0x00468970",
         "steam_167": "0x00469360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22371,
+      "name": "AudioCustomUserPlayer_Destruct",
+      "cpp_identifier": "AudioCustomUserPlayer_Destruct",
+      "kind": "function",
+      "signature": "void AudioCustomUserPlayer_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys AudioCustomUserPlayer (writes vt_AudioCustomUserPlayer -> base vtable)",
+      "rvas": {
+        "retail_167": "0x00469790",
+        "steam_167": "0x0046A180",
         "ea_169": null,
         "origin_169": null
       }
@@ -80457,6 +81353,20 @@
       "rvas": {
         "retail_167": "0x004A66D0",
         "steam_167": "0x004A7250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23611,
+      "name": "AudioConfigurationResource_Construct",
+      "cpp_identifier": "AudioConfigurationResource_Construct",
+      "kind": "function",
+      "signature": "void AudioConfigurationResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs AudioConfigurationResource (IResource refcount init -> derived subobject vtables)",
+      "rvas": {
+        "retail_167": "0x004A70B0",
+        "steam_167": "0x004A7BF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -81834,6 +82744,20 @@
       }
     },
     {
+      "id": 24313,
+      "name": "DistributeEffect_Destruct",
+      "cpp_identifier": "DistributeEffect_Destruct",
+      "kind": "function",
+      "signature": "void DistributeEffect_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys DistributeEffect (writes vt_DistributeEffect -> base vtable)",
+      "rvas": {
+        "retail_167": "0x004D0640",
+        "steam_167": "0x004D1A40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24316,
       "name": "DistributeEffect_Create",
       "cpp_identifier": "DistributeEffect_Create",
@@ -82459,6 +83383,20 @@
       "rvas": {
         "retail_167": "0x004E7470",
         "steam_167": "0x004E8860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24513,
+      "name": "MetaParticlesEffect_Destruct",
+      "cpp_identifier": "MetaParticlesEffect_Destruct",
+      "kind": "function",
+      "signature": "void MetaParticlesEffect_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys MetaParticlesEffect (writes vt_MetaParticlesEffect -> base vtable)",
+      "rvas": {
+        "retail_167": "0x004E79F0",
+        "steam_167": "0x004E8DE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -85824,6 +86762,20 @@
       }
     },
     {
+      "id": 25708,
+      "name": "VisualProxyResource_Construct",
+      "cpp_identifier": "VisualProxyResource_Construct",
+      "kind": "function",
+      "signature": "void VisualProxyResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs VisualProxyResource (IResource refcount init -> derived subobject vtables)",
+      "rvas": {
+        "retail_167": "0x0053BCF0",
+        "steam_167": "0x0053D2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25709,
       "name": "VisualProxyResource_VSlot2",
       "cpp_identifier": "VisualProxyResource_VSlot2",
@@ -86099,6 +87051,20 @@
       "rvas": {
         "retail_167": "0x0053ECF0",
         "steam_167": "0x005402C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25810,
+      "name": "AnimationComponent_Destruct",
+      "cpp_identifier": "AnimationComponent_Destruct",
+      "kind": "function",
+      "signature": "void AnimationComponent_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys AnimationComponent (writes vt_AnimationComponent -> cComponent base vtable)",
+      "rvas": {
+        "retail_167": "0x00540700",
+        "steam_167": "0x00541CD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -86617,6 +87583,20 @@
       "rvas": {
         "retail_167": "0x00543B90",
         "steam_167": "0x00545140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25884,
+      "name": "EffectComponent_Destruct",
+      "cpp_identifier": "EffectComponent_Destruct",
+      "kind": "function",
+      "signature": "void EffectComponent_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys EffectComponent (writes vt_EffectComponent -> cComponent base vtable)",
+      "rvas": {
+        "retail_167": "0x00543CB0",
+        "steam_167": "0x00545260",
         "ea_169": null,
         "origin_169": null
       }
@@ -88274,6 +89254,20 @@
       }
     },
     {
+      "id": 26300,
+      "name": "SteeringComponent_Destruct",
+      "cpp_identifier": "SteeringComponent_Destruct",
+      "kind": "function",
+      "signature": "void SteeringComponent_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys SteeringComponent (writes vt_SteeringComponent -> cComponent base vtable)",
+      "rvas": {
+        "retail_167": "0x00554D20",
+        "steam_167": "0x005562F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26309,
       "name": "SteeringComponent_Construct",
       "cpp_identifier": "SteeringComponent_Construct",
@@ -88941,6 +89935,20 @@
       "rvas": {
         "retail_167": "0x0055A9A0",
         "steam_167": "0x0055C030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26405,
+      "name": "SpeedTreeTreeData_Destruct",
+      "cpp_identifier": "SpeedTreeTreeData_Destruct",
+      "kind": "function",
+      "signature": "void SpeedTreeTreeData_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys SpeedTreeTreeData (writes vt_SpeedTreeTreeData -> base vtable)",
+      "rvas": {
+        "retail_167": "0x0055AC30",
+        "steam_167": "0x0055C2C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -91153,6 +92161,20 @@
       "rvas": {
         "retail_167": "0x005A6410",
         "steam_167": "0x005A7DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27581,
+      "name": "BaseExportResource_Destruct",
+      "cpp_identifier": "BaseExportResource_Destruct",
+      "kind": "function",
+      "signature": "void BaseExportResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys BaseExportResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x005A6510",
+        "steam_167": "0x005A7EB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -96590,6 +97612,20 @@
       }
     },
     {
+      "id": 31227,
+      "name": "FloorRenderer_Destruct",
+      "cpp_identifier": "FloorRenderer_Destruct",
+      "kind": "function",
+      "signature": "void FloorRenderer_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys FloorRenderer (writes vt_FloorRenderer -> root vtable)",
+      "rvas": {
+        "retail_167": "0x006773E0",
+        "steam_167": "0x00679000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31277,
       "name": "FloorFeatureGeometry_AdvanceAndUpload",
       "cpp_identifier": "FloorFeatureGeometry_AdvanceAndUpload",
@@ -98125,6 +99161,20 @@
       "rvas": {
         "retail_167": "0x006AAB00",
         "steam_167": "0x006AC380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31962,
+      "name": "LoadSaveManager_Destruct",
+      "cpp_identifier": "LoadSaveManager_Destruct",
+      "kind": "function",
+      "signature": "void LoadSaveManager_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys LoadSaveManager (writes vt_LoadSaveManager -> root vtable)",
+      "rvas": {
+        "retail_167": "0x006AB1B0",
+        "steam_167": "0x006ACA30",
         "ea_169": null,
         "origin_169": null
       }
@@ -104164,6 +105214,20 @@
       }
     },
     {
+      "id": 34350,
+      "name": "PoolGeometry_Destruct",
+      "cpp_identifier": "PoolGeometry_Destruct",
+      "kind": "function",
+      "signature": "void PoolGeometry_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys PoolGeometry (writes vt_PoolGeometry -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00766840",
+        "steam_167": "0x00767F30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34351,
       "name": "PoolGeometry_RebuildPresenceFromRooms",
       "cpp_identifier": "PoolGeometry_RebuildPresenceFromRooms",
@@ -104383,6 +105447,20 @@
       "rvas": {
         "retail_167": "0x0076DF00",
         "steam_167": "0x0076F320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34414,
+      "name": "PuddleGeometry_Destruct",
+      "cpp_identifier": "PuddleGeometry_Destruct",
+      "kind": "function",
+      "signature": "void PuddleGeometry_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys PuddleGeometry (writes vt_PuddleGeometry -> root vtable)",
+      "rvas": {
+        "retail_167": "0x0076DF30",
+        "steam_167": "0x0076F350",
         "ea_169": null,
         "origin_169": null
       }
@@ -106147,6 +107225,20 @@
       "rvas": {
         "retail_167": "0x0082F370",
         "steam_167": "0x00830860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36077,
+      "name": "TerrainMeshResource_Destruct",
+      "cpp_identifier": "TerrainMeshResource_Destruct",
+      "kind": "function",
+      "signature": "void TerrainMeshResource_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys TerrainMeshResource (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x0082F3F0",
+        "steam_167": "0x008308E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -108952,6 +110044,20 @@
       }
     },
     {
+      "id": 37681,
+      "name": "FenceProduct_Destruct",
+      "cpp_identifier": "FenceProduct_Destruct",
+      "kind": "function",
+      "signature": "void FenceProduct_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys FenceProduct (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00894A10",
+        "steam_167": "0x00894AF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37682,
       "name": "FenceProduct_CountPresetRows",
       "cpp_identifier": "FenceProduct_CountPresetRows",
@@ -109073,6 +110179,20 @@
       "rvas": {
         "retail_167": "0x00895940",
         "steam_167": "0x00895A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37696,
+      "name": "CTProductModularObjectResource_Construct",
+      "cpp_identifier": "CTProductModularObjectResource_Construct",
+      "kind": "function",
+      "signature": "void CTProductModularObjectResource_Construct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs CTProductModularObjectResource (IResource refcount init -> derived vtable)",
+      "rvas": {
+        "retail_167": "0x00895980",
+        "steam_167": "0x00895A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -109204,6 +110324,20 @@
       }
     },
     {
+      "id": 37716,
+      "name": "RailingProduct_Destruct",
+      "cpp_identifier": "RailingProduct_Destruct",
+      "kind": "function",
+      "signature": "void RailingProduct_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys RailingProduct (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00896340",
+        "steam_167": "0x00896400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37720,
       "name": "RailingProduct_ReadCatalog",
       "cpp_identifier": "RailingProduct_ReadCatalog",
@@ -109297,6 +110431,20 @@
       "rvas": {
         "retail_167": "0x00896E10",
         "steam_167": "0x00896EC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37734,
+      "name": "StairsProduct_Destruct",
+      "cpp_identifier": "StairsProduct_Destruct",
+      "kind": "function",
+      "signature": "void StairsProduct_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys StairsProduct (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00896EF0",
+        "steam_167": "0x00896FA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -109675,6 +110823,20 @@
       "rvas": {
         "retail_167": "0x00899F50",
         "steam_167": "0x0089A0C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37806,
+      "name": "CatalogPattern_Destruct",
+      "cpp_identifier": "CatalogPattern_Destruct",
+      "kind": "function",
+      "signature": "void CatalogPattern_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys CatalogPattern (derived vtable -> root vtable)",
+      "rvas": {
+        "retail_167": "0x00899FE0",
+        "steam_167": "0x0089A150",
         "ea_169": null,
         "origin_169": null
       }
@@ -114048,6 +115210,20 @@
       }
     },
     {
+      "id": 40429,
+      "name": "DebugHeapSnapshot_Destruct",
+      "cpp_identifier": "DebugHeapSnapshot_Destruct",
+      "kind": "function",
+      "signature": "void DebugHeapSnapshot_Destruct(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys DebugHeapSnapshot (writes vt_DebugHeapSnapshot -> root vtable)",
+      "rvas": {
+        "retail_167": "0x0096FF70",
+        "steam_167": "0x0096FE70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40433,
       "name": "DebugHeapSnapshot_Construct",
       "cpp_identifier": "DebugHeapSnapshot_Construct",
@@ -114804,6 +115980,34 @@
       }
     },
     {
+      "id": 41163,
+      "name": "N2MCallList_InitSentinel",
+      "cpp_identifier": "N2MCallList_InitSentinel",
+      "kind": "function",
+      "signature": "void N2MCallList_InitSentinel(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes g_n2mCallSentinel and sets g_n2mCallList head to sentinel",
+      "rvas": {
+        "retail_167": "0x0099B2A0",
+        "steam_167": "0x0099B080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41374,
+      "name": "MonoScriptHost_BindDefaultEqualsMethods",
+      "cpp_identifier": "MonoScriptHost_BindDefaultEqualsMethods",
+      "kind": "function",
+      "signature": "void MonoScriptHost_BindDefaultEqualsMethods(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Caches g_defaultEqualsInternalEqualsMethod, g_defaultEqualsInternalEqualsFn, g_defaultEqualsPairEqualsMethod",
+      "rvas": {
+        "retail_167": "0x009A5B50",
+        "steam_167": "0x009A5910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44062,
       "name": "g_array_free",
       "cpp_identifier": "g_array_free",
@@ -115462,6 +116666,48 @@
       }
     },
     {
+      "id": 44192,
+      "name": "GC_adj_bytes_allocd",
+      "cpp_identifier": "GC_adj_bytes_allocd",
+      "kind": "function",
+      "signature": "uint32_t GC_adj_bytes_allocd(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: computes adjusted bytes allocated using GC_non_gc_bytes",
+      "rvas": {
+        "retail_167": "0x00A49BF0",
+        "steam_167": "0x00A49900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44194,
+      "name": "GC_finish_collection",
+      "cpp_identifier": "GC_finish_collection",
+      "kind": "function",
+      "signature": "void GC_finish_collection(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: finalizes collection cycle, calls GC_finalize & GC_min_bytes_allocd, resets GC_non_gc_bytes baseline",
+      "rvas": {
+        "retail_167": "0x00A49D40",
+        "steam_167": "0x00A49A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44217,
+      "name": "GC_print_finalization_stats",
+      "cpp_identifier": "GC_print_finalization_stats",
+      "kind": "function",
+      "signature": "void GC_print_finalization_stats(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: counts GC_finalize_now list and emits finalization stats",
+      "rvas": {
+        "retail_167": "0x00A4B7B0",
+        "steam_167": "0x00A4B4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44228,
       "name": "Pool_AllocateSecondaryHeadTable",
       "cpp_identifier": "Pool_AllocateSecondaryHeadTable",
@@ -115597,6 +116843,20 @@
       "rvas": {
         "retail_167": "0x00A50600",
         "steam_167": "0x00A50310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44346,
+      "name": "GC_init_explicit_typing",
+      "cpp_identifier": "GC_init_explicit_typing",
+      "kind": "function",
+      "signature": "void GC_init_explicit_typing(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: initializes GC_eobjfreelist, GC_explicit_kind, and descriptor mark tables",
+      "rvas": {
+        "retail_167": "0x00A511B0",
+        "steam_167": "0x00A50EC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -116017,6 +117277,20 @@
       "rvas": {
         "retail_167": "0x00A68D00",
         "steam_167": "0x00A68A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44535,
+      "name": "mono_gc_base_init",
+      "cpp_identifier": "mono_gc_base_init",
+      "kind": "function",
+      "signature": "void mono_gc_base_init(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: initializes Boehm GC base runtime (GC_set_warn_proc, GC_finalize_on_demand=1, mono_raise_out_of_memory)",
+      "rvas": {
+        "retail_167": "0x00A69850",
+        "steam_167": "0x00A69570",
         "ea_169": null,
         "origin_169": null
       }
@@ -120404,6 +121678,20 @@
       }
     },
     {
+      "id": 45053,
+      "name": "mono_icall_cleanup",
+      "cpp_identifier": "mono_icall_cleanup",
+      "kind": "function",
+      "signature": "void mono_icall_cleanup(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: destroys icall_hash and associated internal call lookup tables",
+      "rvas": {
+        "retail_167": "0x00A827F0",
+        "steam_167": "0x00A82520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45054,
       "name": "find_method_icall",
       "cpp_identifier": "find_method_icall",
@@ -120488,6 +121776,34 @@
       }
     },
     {
+      "id": 45092,
+      "name": "mono_loader_get_last_error",
+      "cpp_identifier": "mono_loader_get_last_error",
+      "kind": "function",
+      "signature": "void mono_loader_get_last_error(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: reads thread-local loader error record from g_loaderErrorTlsIndex",
+      "rvas": {
+        "retail_167": "0x00A84BA0",
+        "steam_167": "0x00A848B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45093,
+      "name": "mono_loader_clear_error",
+      "cpp_identifier": "mono_loader_clear_error",
+      "kind": "function",
+      "signature": "void mono_loader_clear_error(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: frees and clears thread-local loader error record in g_loaderErrorTlsIndex",
+      "rvas": {
+        "retail_167": "0x00A84BB0",
+        "steam_167": "0x00A848C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45107,
       "name": "mono_stack_walk_get_caller",
       "cpp_identifier": "mono_stack_walk_get_caller",
@@ -120511,6 +121827,34 @@
       "rvas": {
         "retail_167": "0x00A85670",
         "steam_167": "0x00A85390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45114,
+      "name": "mono_loader_set_error_message",
+      "cpp_identifier": "mono_loader_set_error_message",
+      "kind": "function",
+      "signature": "void mono_loader_set_error_message(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: stores kind=1 loader error message into g_loaderErrorTlsIndex",
+      "rvas": {
+        "retail_167": "0x00A85900",
+        "steam_167": "0x00A85620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45115,
+      "name": "mono_loader_set_error_type_load",
+      "cpp_identifier": "mono_loader_set_error_type_load",
+      "kind": "function",
+      "signature": "void mono_loader_set_error_type_load(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: stores kind=2 type-load error into g_loaderErrorTlsIndex",
+      "rvas": {
+        "retail_167": "0x00A85950",
+        "steam_167": "0x00A85670",
         "ea_169": null,
         "origin_169": null
       }
@@ -120889,6 +122233,20 @@
       "rvas": {
         "retail_167": "0x00A88640",
         "steam_167": "0x00A88360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45166,
+      "name": "mono_marshal_cleanup",
+      "cpp_identifier": "mono_marshal_cleanup",
+      "kind": "function",
+      "signature": "void mono_marshal_cleanup(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: frees marshal cache table, g_loadTypeInfoTlsIndex, and marshal critical section",
+      "rvas": {
+        "retail_167": "0x00A88720",
+        "steam_167": "0x00A88440",
         "ea_169": null,
         "origin_169": null
       }
@@ -121720,6 +123078,20 @@
       }
     },
     {
+      "id": 45283,
+      "name": "mono_class_get_marshal_info",
+      "cpp_identifier": "mono_class_get_marshal_info",
+      "kind": "function",
+      "signature": "uint32_t mono_class_get_marshal_info(int param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: loads marshal type info guarded by g_loadTypeInfoTlsIndex recursion set",
+      "rvas": {
+        "retail_167": "0x00A8E480",
+        "steam_167": "0x00A8E170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45288,
       "name": "mono_delegate_to_ftnptr",
       "cpp_identifier": "mono_delegate_to_ftnptr",
@@ -122014,6 +123386,34 @@
       }
     },
     {
+      "id": 45479,
+      "name": "mono_domain_ldstr_cleanup",
+      "cpp_identifier": "mono_domain_ldstr_cleanup",
+      "kind": "function",
+      "signature": "void mono_domain_ldstr_cleanup(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: deletes ldstr_section critical section and destroys interned string tables",
+      "rvas": {
+        "retail_167": "0x00AA0B00",
+        "steam_167": "0x00AA0810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45482,
+      "name": "mono_domain_remove_type_init_entries",
+      "cpp_identifier": "mono_domain_remove_type_init_entries",
+      "kind": "function",
+      "signature": "void mono_domain_remove_type_init_entries(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: removes domain entries from type_initialization_section hash table",
+      "rvas": {
+        "retail_167": "0x00AA0C20",
+        "steam_167": "0x00AA0930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45483,
       "name": "ves_icall_System_Object_obj_address",
       "cpp_identifier": "ves_icall_System_Object_obj_address",
@@ -122135,6 +123535,34 @@
       "rvas": {
         "retail_167": "0x00AA19A0",
         "steam_167": "0x00AA16B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45511,
+      "name": "mono_string_intern",
+      "cpp_identifier": "mono_string_intern",
+      "kind": "function",
+      "signature": "int * mono_string_intern(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: interns MonoString* in domain string table under ldstr_section lock",
+      "rvas": {
+        "retail_167": "0x00AA1A60",
+        "steam_167": "0x00AA1770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45512,
+      "name": "mono_string_intern_utf16",
+      "cpp_identifier": "mono_string_intern_utf16",
+      "kind": "function",
+      "signature": "int mono_string_intern_utf16(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: creates UTF-16 MonoString* and interns it under ldstr_section lock",
+      "rvas": {
+        "retail_167": "0x00AA1AC0",
+        "steam_167": "0x00AA17D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -133167,6 +134595,20 @@
       "rvas": {
         "retail_167": "0x00B8ED30",
         "steam_167": "0x00B8E350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51207,
+      "name": "N2MCallList_AtExitCleanup",
+      "cpp_identifier": "N2MCallList_AtExitCleanup",
+      "kind": "function",
+      "signature": "void N2MCallList_AtExitCleanup(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Walks g_n2mCallSentinel circular list and frees each 16-byte node",
+      "rvas": {
+        "retail_167": "0x00B94E40",
+        "steam_167": "0x00B94460",
         "ea_169": null,
         "origin_169": null
       }
