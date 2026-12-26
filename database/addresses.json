@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 26,
+  "db_revision": 27,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -119116,6 +119116,34 @@
       }
     },
     {
+      "id": 44060,
+      "name": "g_array_maybe_expand",
+      "cpp_identifier": "g_array_maybe_expand",
+      "kind": "function",
+      "signature": "void g_array_maybe_expand(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib garray.c: maybe_expand()",
+      "rvas": {
+        "retail_167": "0x00A453B0",
+        "steam_167": "0x00A450C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44061,
+      "name": "g_array_sized_new",
+      "cpp_identifier": "g_array_sized_new",
+      "kind": "function",
+      "signature": "int g_array_sized_new(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib garray.c: g_array_sized_new()",
+      "rvas": {
+        "retail_167": "0x00A45410",
+        "steam_167": "0x00A45120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44062,
       "name": "g_array_free",
       "cpp_identifier": "g_array_free",
@@ -119139,6 +119167,20 @@
       "rvas": {
         "retail_167": "0x00A454B0",
         "steam_167": "0x00A451C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44064,
+      "name": "g_array_insert_vals",
+      "cpp_identifier": "g_array_insert_vals",
+      "kind": "function",
+      "signature": "int * g_array_insert_vals(int *param_1,int param_2,uint32_t param_3,int param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib garray.c: g_array_insert_vals()",
+      "rvas": {
+        "retail_167": "0x00A45540",
+        "steam_167": "0x00A45250",
         "ea_169": null,
         "origin_169": null
       }
@@ -119256,6 +119298,20 @@
       }
     },
     {
+      "id": 44084,
+      "name": "g_direct_equal",
+      "cpp_identifier": "g_direct_equal",
+      "kind": "function",
+      "signature": "bool g_direct_equal(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib ghashtable.c: g_direct_equal() (return a == b)",
+      "rvas": {
+        "retail_167": "0x00A460C0",
+        "steam_167": "0x00A45DD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44085,
       "name": "g_str_equal",
       "cpp_identifier": "g_str_equal",
@@ -119307,6 +119363,62 @@
       "rvas": {
         "retail_167": "0x00A46260",
         "steam_167": "0x00A45F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44092,
+      "name": "g_list_length",
+      "cpp_identifier": "g_list_length",
+      "kind": "function",
+      "signature": "int g_list_length(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_length()",
+      "rvas": {
+        "retail_167": "0x00A46270",
+        "steam_167": "0x00A45F80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44093,
+      "name": "g_list_remove_link",
+      "cpp_identifier": "g_list_remove_link",
+      "kind": "function",
+      "signature": "int g_list_remove_link(int param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_remove_link()",
+      "rvas": {
+        "retail_167": "0x00A46290",
+        "steam_167": "0x00A45FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44094,
+      "name": "g_list_reverse",
+      "cpp_identifier": "g_list_reverse",
+      "kind": "function",
+      "signature": "int g_list_reverse(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_reverse()",
+      "rvas": {
+        "retail_167": "0x00A462E0",
+        "steam_167": "0x00A45FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44095,
+      "name": "g_list_append",
+      "cpp_identifier": "g_list_append",
+      "kind": "function",
+      "signature": "uint32_t * g_list_append(uint32_t *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_append()",
+      "rvas": {
+        "retail_167": "0x00A46310",
+        "steam_167": "0x00A46020",
         "ea_169": null,
         "origin_169": null
       }
@@ -119382,6 +119494,20 @@
       }
     },
     {
+      "id": 44106,
+      "name": "g_vprintf",
+      "cpp_identifier": "g_vprintf",
+      "kind": "function",
+      "signature": "void g_vprintf(uint32_t param_1,uint8_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib goutput.c: vprintf wrapper",
+      "rvas": {
+        "retail_167": "0x00A46D60",
+        "steam_167": "0x00A46A70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44107,
       "name": "Diagnostic_OrMaskAndReturnPrevious",
       "cpp_identifier": "Diagnostic_OrMaskAndReturnPrevious",
@@ -119419,6 +119545,20 @@
       "rvas": {
         "retail_167": "0x00A46E50",
         "steam_167": "0x00A46B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44111,
+      "name": "g_printf",
+      "cpp_identifier": "g_printf",
+      "kind": "function",
+      "signature": "void g_printf(uint32_t param_1,uint8_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib goutput.c: printf via Vsnprintf_FormatWithGrowingBuffer",
+      "rvas": {
+        "retail_167": "0x00A46EA0",
+        "steam_167": "0x00A46BB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -119620,6 +119760,62 @@
       }
     },
     {
+      "id": 44136,
+      "name": "g_queue_pop_head",
+      "cpp_identifier": "g_queue_pop_head",
+      "kind": "function",
+      "signature": "uint32_t g_queue_pop_head(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_pop_head()",
+      "rvas": {
+        "retail_167": "0x00A478B0",
+        "steam_167": "0x00A475C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44137,
+      "name": "g_queue_is_empty",
+      "cpp_identifier": "g_queue_is_empty",
+      "kind": "function",
+      "signature": "bool g_queue_is_empty(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_is_empty()",
+      "rvas": {
+        "retail_167": "0x00A478E0",
+        "steam_167": "0x00A475F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44138,
+      "name": "g_queue_new",
+      "cpp_identifier": "g_queue_new",
+      "kind": "function",
+      "signature": "void g_queue_new(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_new()",
+      "rvas": {
+        "retail_167": "0x00A47900",
+        "steam_167": "0x00A47610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44139,
+      "name": "g_queue_free",
+      "cpp_identifier": "g_queue_free",
+      "kind": "function",
+      "signature": "void g_queue_free(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_free()",
+      "rvas": {
+        "retail_167": "0x00A47920",
+        "steam_167": "0x00A47630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44140,
       "name": "g_slist_prepend",
       "cpp_identifier": "g_slist_prepend",
@@ -119629,6 +119825,76 @@
       "rvas": {
         "retail_167": "0x00A47940",
         "steam_167": "0x00A47650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44141,
+      "name": "g_slist_free",
+      "cpp_identifier": "g_slist_free",
+      "kind": "function",
+      "signature": "void g_slist_free(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_free()",
+      "rvas": {
+        "retail_167": "0x00A47960",
+        "steam_167": "0x00A47670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44142,
+      "name": "g_slist_foreach",
+      "cpp_identifier": "g_slist_foreach",
+      "kind": "function",
+      "signature": "void g_slist_foreach(uint32_t *param_1,void *param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_foreach()",
+      "rvas": {
+        "retail_167": "0x00A47990",
+        "steam_167": "0x00A476A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44143,
+      "name": "g_slist_find",
+      "cpp_identifier": "g_slist_find",
+      "kind": "function",
+      "signature": "void g_slist_find(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_find()",
+      "rvas": {
+        "retail_167": "0x00A479C0",
+        "steam_167": "0x00A476D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44144,
+      "name": "g_slist_remove",
+      "cpp_identifier": "g_slist_remove",
+      "kind": "function",
+      "signature": "int * g_slist_remove(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_remove()",
+      "rvas": {
+        "retail_167": "0x00A479E0",
+        "steam_167": "0x00A476F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44149,
+      "name": "g_strdup_vprintf",
+      "cpp_identifier": "g_strdup_vprintf",
+      "kind": "function",
+      "signature": "uint32_t g_strdup_vprintf(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: g_strdup_vprintf()",
+      "rvas": {
+        "retail_167": "0x00A47B60",
+        "steam_167": "0x00A47870",
         "ea_169": null,
         "origin_169": null
       }
@@ -119662,6 +119928,76 @@
       }
     },
     {
+      "id": 44153,
+      "name": "g_strreverse",
+      "cpp_identifier": "g_strreverse",
+      "kind": "function",
+      "signature": "char * g_strreverse(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: g_strreverse()",
+      "rvas": {
+        "retail_167": "0x00A47CB0",
+        "steam_167": "0x00A479C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44154,
+      "name": "g_strchug",
+      "cpp_identifier": "g_strchug",
+      "kind": "function",
+      "signature": "char * g_strchug(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: strips leading whitespace via isspace()",
+      "rvas": {
+        "retail_167": "0x00A47D00",
+        "steam_167": "0x00A47A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44155,
+      "name": "g_strchomp",
+      "cpp_identifier": "g_strchomp",
+      "kind": "function",
+      "signature": "char * g_strchomp(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: strips trailing whitespace via isspace()",
+      "rvas": {
+        "retail_167": "0x00A47D70",
+        "steam_167": "0x00A47A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44156,
+      "name": "g_sprintf",
+      "cpp_identifier": "g_sprintf",
+      "kind": "function",
+      "signature": "void g_sprintf(uint32_t param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: vsprintf wrapper",
+      "rvas": {
+        "retail_167": "0x00A47DC0",
+        "steam_167": "0x00A47AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44157,
+      "name": "g_snprintf",
+      "cpp_identifier": "g_snprintf",
+      "kind": "function",
+      "signature": "void g_snprintf(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: _vsnprintf wrapper",
+      "rvas": {
+        "retail_167": "0x00A47DE0",
+        "steam_167": "0x00A47AF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44158,
       "name": "mono_g_filename_to_uri",
       "cpp_identifier": "mono_g_filename_to_uri",
@@ -119685,6 +120021,62 @@
       "rvas": {
         "retail_167": "0x00A47F60",
         "steam_167": "0x00A47C70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44160,
+      "name": "g_strdown",
+      "cpp_identifier": "g_strdown",
+      "kind": "function",
+      "signature": "void g_strdown(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: lowercases string in place via tolower()",
+      "rvas": {
+        "retail_167": "0x00A48180",
+        "steam_167": "0x00A47E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44161,
+      "name": "g_ascii_strdown",
+      "cpp_identifier": "g_ascii_strdown",
+      "kind": "function",
+      "signature": "char * g_ascii_strdown(char *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: allocates lowercased copy of string",
+      "rvas": {
+        "retail_167": "0x00A481D0",
+        "steam_167": "0x00A47EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44164,
+      "name": "g_strdup",
+      "cpp_identifier": "g_strdup",
+      "kind": "function",
+      "signature": "uint32_t g_strdup(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: duplicates C string using GeneralAllocator_Malloc",
+      "rvas": {
+        "retail_167": "0x00A48380",
+        "steam_167": "0x00A48090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44165,
+      "name": "g_ascii_xdigit_value",
+      "cpp_identifier": "g_ascii_xdigit_value",
+      "kind": "function",
+      "signature": "int g_ascii_xdigit_value(char param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: converts hex ASCII char to 0..15 or -1",
+      "rvas": {
+        "retail_167": "0x00A483A0",
+        "steam_167": "0x00A480B0",
         "ea_169": null,
         "origin_169": null
       }

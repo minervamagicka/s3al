@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 26u;
+inline constexpr uint32_t kDatabaseRevision = 27u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -42548,6 +42548,16 @@ inline constexpr uint32_t N2MCallList_InitSentinel = 41163u;
 // RVAs: retail_167=0x009A5B50, steam_167=0x009A5910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MonoScriptHost_BindDefaultEqualsMethods = 41374u;
 
+// [function] g_array_maybe_expand | void g_array_maybe_expand(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib garray.c: maybe_expand()
+// RVAs: retail_167=0x00A453B0, steam_167=0x00A450C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_array_maybe_expand = 44060u;
+
+// [function] g_array_sized_new | int g_array_sized_new(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib garray.c: g_array_sized_new()
+// RVAs: retail_167=0x00A45410, steam_167=0x00A45120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_array_sized_new = 44061u;
+
 // [function] g_array_free | char * __cdecl g_array_free(void *array, int free_segment)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A45450, steam_167=0x00A45160, ea_169=unmapped, origin_169=unmapped
@@ -42557,6 +42567,11 @@ inline constexpr uint32_t g_array_free = 44062u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A454B0, steam_167=0x00A451C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_array_append_vals = 44063u;
+
+// [function] g_array_insert_vals | int * g_array_insert_vals(int *param_1,int param_2,uint32_t param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib garray.c: g_array_insert_vals()
+// RVAs: retail_167=0x00A45540, steam_167=0x00A45250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_array_insert_vals = 44064u;
 
 // [function] g_error_free | void __cdecl g_error_free(void *error)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -42598,6 +42613,11 @@ inline constexpr uint32_t g_hash_table_foreach = 44080u;
 // RVAs: retail_167=0x00A45ED0, steam_167=0x00A45BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_hash_table_foreach_remove = 44082u;
 
+// [function] g_direct_equal | bool g_direct_equal(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib ghashtable.c: g_direct_equal() (return a == b)
+// RVAs: retail_167=0x00A460C0, steam_167=0x00A45DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_direct_equal = 44084u;
+
 // [function] g_str_equal | int __cdecl g_str_equal(const void *v1, const void *v2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A460D0, steam_167=0x00A45DE0, ea_169=unmapped, origin_169=unmapped
@@ -42617,6 +42637,26 @@ inline constexpr uint32_t g_hash_table_new_full = 44088u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to g_free (0x00970C30)
 // RVAs: retail_167=0x00A46260, steam_167=0x00A45F70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_g_free = 44091u;
+
+// [function] g_list_length | int g_list_length(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_length()
+// RVAs: retail_167=0x00A46270, steam_167=0x00A45F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_list_length = 44092u;
+
+// [function] g_list_remove_link | int g_list_remove_link(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_remove_link()
+// RVAs: retail_167=0x00A46290, steam_167=0x00A45FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_list_remove_link = 44093u;
+
+// [function] g_list_reverse | int g_list_reverse(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_reverse()
+// RVAs: retail_167=0x00A462E0, steam_167=0x00A45FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_list_reverse = 44094u;
+
+// [function] g_list_append | uint32_t * g_list_append(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_append()
+// RVAs: retail_167=0x00A46310, steam_167=0x00A46020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_list_append = 44095u;
 
 // [function] mono_g_markup_parse_context_free | void mono_g_markup_parse_context_free(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: frees GMarkupParseContext
@@ -42643,6 +42683,11 @@ inline constexpr uint32_t g_memdup = 44104u;
 // RVAs: retail_167=0x00A46D50, steam_167=0x00A46A60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_getenv = 44105u;
 
+// [function] g_vprintf | void g_vprintf(uint32_t param_1,uint8_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib goutput.c: vprintf wrapper
+// RVAs: retail_167=0x00A46D60, steam_167=0x00A46A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_vprintf = 44106u;
+
 // [function] Diagnostic_OrMaskAndReturnPrevious
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A46D80, steam_167=0x00A46A90, ea_169=unmapped, origin_169=unmapped
@@ -42657,6 +42702,11 @@ inline constexpr uint32_t Diagnostic_FormatPrintWithAbortMask = 44109u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A46E50, steam_167=0x00A46B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_warning = 44110u;
+
+// [function] g_printf | void g_printf(uint32_t param_1,uint8_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib goutput.c: printf via Vsnprintf_FormatWithGrowingBuffer
+// RVAs: retail_167=0x00A46EA0, steam_167=0x00A46BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_printf = 44111u;
 
 // [function] mono_g_build_path | uint32_t mono_g_build_path(char *param_1,char *param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts separator != NULL && first_element != NULL
@@ -42728,10 +42778,55 @@ inline constexpr uint32_t g_ptr_array_add = 44132u;
 // RVAs: retail_167=0x00A47850, steam_167=0x00A47560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_ptr_array_sort = 44134u;
 
+// [function] g_queue_pop_head | uint32_t g_queue_pop_head(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_pop_head()
+// RVAs: retail_167=0x00A478B0, steam_167=0x00A475C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_queue_pop_head = 44136u;
+
+// [function] g_queue_is_empty | bool g_queue_is_empty(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_is_empty()
+// RVAs: retail_167=0x00A478E0, steam_167=0x00A475F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_queue_is_empty = 44137u;
+
+// [function] g_queue_new | void g_queue_new(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_new()
+// RVAs: retail_167=0x00A47900, steam_167=0x00A47610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_queue_new = 44138u;
+
+// [function] g_queue_free | void g_queue_free(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_free()
+// RVAs: retail_167=0x00A47920, steam_167=0x00A47630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_queue_free = 44139u;
+
 // [function] g_slist_prepend | void * __cdecl g_slist_prepend(void *list, void *data)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A47940, steam_167=0x00A47650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_slist_prepend = 44140u;
+
+// [function] g_slist_free | void g_slist_free(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_free()
+// RVAs: retail_167=0x00A47960, steam_167=0x00A47670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_slist_free = 44141u;
+
+// [function] g_slist_foreach | void g_slist_foreach(uint32_t *param_1,void *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_foreach()
+// RVAs: retail_167=0x00A47990, steam_167=0x00A476A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_slist_foreach = 44142u;
+
+// [function] g_slist_find | void g_slist_find(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_find()
+// RVAs: retail_167=0x00A479C0, steam_167=0x00A476D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_slist_find = 44143u;
+
+// [function] g_slist_remove | int * g_slist_remove(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_remove()
+// RVAs: retail_167=0x00A479E0, steam_167=0x00A476F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_slist_remove = 44144u;
+
+// [function] g_strdup_vprintf | uint32_t g_strdup_vprintf(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: g_strdup_vprintf()
+// RVAs: retail_167=0x00A47B60, steam_167=0x00A47870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strdup_vprintf = 44149u;
 
 // [function] g_strdup_printf | char * __cdecl g_strdup_printf(const char *format, ...)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -42743,6 +42838,31 @@ inline constexpr uint32_t g_strdup_printf = 44150u;
 // RVAs: retail_167=0x00A47BC0, steam_167=0x00A478D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_strerror = 44151u;
 
+// [function] g_strreverse | char * g_strreverse(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: g_strreverse()
+// RVAs: retail_167=0x00A47CB0, steam_167=0x00A479C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strreverse = 44153u;
+
+// [function] g_strchug | char * g_strchug(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: strips leading whitespace via isspace()
+// RVAs: retail_167=0x00A47D00, steam_167=0x00A47A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strchug = 44154u;
+
+// [function] g_strchomp | char * g_strchomp(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: strips trailing whitespace via isspace()
+// RVAs: retail_167=0x00A47D70, steam_167=0x00A47A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strchomp = 44155u;
+
+// [function] g_sprintf | void g_sprintf(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: vsprintf wrapper
+// RVAs: retail_167=0x00A47DC0, steam_167=0x00A47AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_sprintf = 44156u;
+
+// [function] g_snprintf | void g_snprintf(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: _vsnprintf wrapper
+// RVAs: retail_167=0x00A47DE0, steam_167=0x00A47AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_snprintf = 44157u;
+
 // [function] mono_g_filename_to_uri | uint8_t * mono_g_filename_to_uri(uint8_t *param_1,int param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gstr.c: 'eglib: g_filename_to_uri: hostname not handled'
 // RVAs: retail_167=0x00A47E00, steam_167=0x00A47B10, ea_169=unmapped, origin_169=unmapped
@@ -42752,6 +42872,26 @@ inline constexpr uint32_t mono_g_filename_to_uri = 44158u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gstr.c: 'eglib: g_filename_from_uri: hostname not handled'
 // RVAs: retail_167=0x00A47F60, steam_167=0x00A47C70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_filename_from_uri = 44159u;
+
+// [function] g_strdown | void g_strdown(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: lowercases string in place via tolower()
+// RVAs: retail_167=0x00A48180, steam_167=0x00A47E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strdown = 44160u;
+
+// [function] g_ascii_strdown | char * g_ascii_strdown(char *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: allocates lowercased copy of string
+// RVAs: retail_167=0x00A481D0, steam_167=0x00A47EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ascii_strdown = 44161u;
+
+// [function] g_strdup | uint32_t g_strdup(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: duplicates C string using GeneralAllocator_Malloc
+// RVAs: retail_167=0x00A48380, steam_167=0x00A48090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strdup = 44164u;
+
+// [function] g_ascii_xdigit_value | int g_ascii_xdigit_value(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: converts hex ASCII char to 0..15 or -1
+// RVAs: retail_167=0x00A483A0, steam_167=0x00A480B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ascii_xdigit_value = 44165u;
 
 // [function] g_string_free | char * __cdecl g_string_free(void *string, int free_segment)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
