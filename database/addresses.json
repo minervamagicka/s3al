@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 76,
+  "db_revision": 77,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -45224,6 +45224,20 @@
       }
     },
     {
+      "id": 3341,
+      "name": "EASTL_String8Vector_PushBack",
+      "cpp_identifier": "EASTL_String8Vector_PushBack",
+      "kind": "function",
+      "signature": "int * EASTL_String8Vector_PushBack(int *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL vector<string8>::push_back appending a stride-16 string8 via placement copy or reallocation helper s3al_fn_3340, called by DownloadContent_Manifest_MetaData_ParseXmlStream.",
+      "rvas": {
+        "retail_167": "0x000061C0",
+        "steam_167": "0x000061F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3342,
       "name": "ArgScriptCommand_Destruct",
       "cpp_identifier": "ArgScriptCommand_Destruct",
@@ -47114,6 +47128,20 @@
       }
     },
     {
+      "id": 3530,
+      "name": "eastl_String8_CompareCString",
+      "cpp_identifier": "eastl_String8_CompareCString",
+      "kind": "function",
+      "signature": "uint32_t eastl_String8_CompareCString(char *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by ArgScriptParser_ProcessLine adjacent to eastl_String8_FindCString (0x001B7B90); computes the length of param_1, compares the prefix via EASTL_CharTraits_Compare, and returns -1, 0, or 1 based on length on tie.",
+      "rvas": {
+        "retail_167": "0x001B7B20",
+        "steam_167": "0x0000B640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3532,
       "name": "eastl_String16_AssignCStr",
       "cpp_identifier": "eastl_String16_AssignCStr",
@@ -47165,6 +47193,20 @@
       "rvas": {
         "retail_167": "0x0000B880",
         "steam_167": "0x0000BAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3538,
+      "name": "eastl_String8_PushBack",
+      "cpp_identifier": "eastl_String8_PushBack",
+      "kind": "function",
+      "signature": "void eastl_String8_PushBack(uint8_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL basic_string<char>::push_back appending a single byte with capacity doubling (min 8) and null termination, called by ArgScript_cParser_ExpandParameters and EAText_StyleReader_ReadNextToken with EASTL allocator sub-callee s3al_fn_3443.",
+      "rvas": {
+        "retail_167": "0x0000B920",
+        "steam_167": "0x0000BB00",
         "ea_169": null,
         "origin_169": null
       }
@@ -87112,6 +87154,20 @@
       }
     },
     {
+      "id": 7961,
+      "name": "UiImageDrawable_DrawTiledScaledOffset",
+      "cpp_identifier": "UiImageDrawable_DrawTiledScaledOffset",
+      "kind": "function",
+      "signature": "void UiImageDrawable_DrawTiledScaledOffset(uint32_t param_1,float *param_2,float *param_3,int param_4,float param_5,float param_6,float param_7,float param_8)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by UiStdDrawable_Draw and DialogDrawable_Draw adjacent to UiImageDrawable_DrawTiled (0x0010FB10); scales tile dimensions by param_5/param_6 and wraps offsets param_7/param_8 using j_floor and ceil.",
+      "rvas": {
+        "retail_167": "0x0010FCF0",
+        "steam_167": "0x0010F900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7965,
       "name": "UiDrawable_DrawBorderSlices",
       "cpp_identifier": "UiDrawable_DrawBorderSlices",
@@ -102568,6 +102624,20 @@
       }
     },
     {
+      "id": 10069,
+      "name": "eastl_VectorResourcePtr_CopyRange",
+      "cpp_identifier": "eastl_VectorResourcePtr_CopyRange",
+      "kind": "function",
+      "signature": "uint32_t * eastl_VectorResourcePtr_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by eastl_VectorResourcePtr_Resize; copy-assigns a range of tagged refcounted resource pointers with AddRef/Release and ResourceCallback_InvokeVirtual04 hooks.",
+      "rvas": {
+        "retail_167": "0x001AFF20",
+        "steam_167": "0x0016D050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10077,
       "name": "Sequence_Create",
       "cpp_identifier": "Sequence_Create",
@@ -104290,6 +104360,20 @@
       }
     },
     {
+      "id": 10366,
+      "name": "Skeleton_Joint_CopyConstruct",
+      "cpp_identifier": "Skeleton_Joint_CopyConstruct",
+      "kind": "function",
+      "signature": "void Skeleton_Joint_CopyConstruct(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a Skeleton Joint record copying transform fields and calling eastl_String8_CopyConstruct at +0x40, called exclusively by Skeleton_JointVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x00175970",
+        "steam_167": "0x00175870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10370,
       "name": "RigResource_MirrorBoneName",
       "cpp_identifier": "RigResource_MirrorBoneName",
@@ -105088,6 +105172,20 @@
       }
     },
     {
+      "id": 10516,
+      "name": "Skeleton_JointIndexCollectionVector_DestroyRange",
+      "cpp_identifier": "Skeleton_JointIndexCollectionVector_DestroyRange",
+      "kind": "function",
+      "signature": "void Skeleton_JointIndexCollectionVector_DestroyRange(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Frees heap buffers owned by each stride 0x4c (0x13 dwords) element via Memory_FreeIfNonNull, called exclusively by Skeleton_JointIndexCollectionVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x0017BB30",
+        "steam_167": "0x0017B800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10518,
       "name": "RigResource_Construct",
       "cpp_identifier": "RigResource_Construct",
@@ -105167,6 +105265,34 @@
       "rvas": {
         "retail_167": "0x0017BF40",
         "steam_167": "0x0017BC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10526,
+      "name": "Skeleton_JointIndexCollectionVector_UninitializedCopy",
+      "cpp_identifier": "Skeleton_JointIndexCollectionVector_UninitializedCopy",
+      "kind": "function",
+      "signature": "int * Skeleton_JointIndexCollectionVector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x4c elements invoking copy-constructor s3al_fn_10525, called exclusively by Skeleton_JointIndexCollectionVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x0017BFD0",
+        "steam_167": "0x0017BCA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10528,
+      "name": "Skeleton_JointIndexCollectionVector_UninitializedFillN",
+      "cpp_identifier": "Skeleton_JointIndexCollectionVector_UninitializedFillN",
+      "kind": "function",
+      "signature": "void Skeleton_JointIndexCollectionVector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x4c elements invoking copy-constructor s3al_fn_10525, called exclusively by Skeleton_JointIndexCollectionVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x0017C090",
+        "steam_167": "0x0017BD60",
         "ea_169": null,
         "origin_169": null
       }
@@ -105816,6 +105942,20 @@
       }
     },
     {
+      "id": 10651,
+      "name": "LookAt_Update",
+      "cpp_identifier": "LookAt_Update",
+      "kind": "function",
+      "signature": "void LookAt_Update(float param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by RigPose_Update near LookAt_FlushLookAtQueue; accumulates elapsed time at +0x30 (wrapping at 3600.0f), clears count when empty, otherwise allocates via LookAtTaskPtr_Alloc and updates flagged nodes.",
+      "rvas": {
+        "retail_167": "0x001816D0",
+        "steam_167": "0x001813C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10653,
       "name": "SceneEntity_RequestPropOwnership",
       "cpp_identifier": "SceneEntity_RequestPropOwnership",
@@ -105881,6 +106021,20 @@
       "rvas": {
         "retail_167": "0x00182230",
         "steam_167": "0x00181F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10674,
+      "name": "SceneEntity_SetOwnedPropId",
+      "cpp_identifier": "SceneEntity_SetOwnedPropId",
+      "kind": "function",
+      "signature": "void SceneEntity_SetOwnedPropId(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by SacsWalker_ReadSavedState adjacent to SceneEntity_SetOwnedProp (0x001822A0); releases the previous prop via SceneEntity_ReleaseOwnedProp when the 64-bit id at +0x10/+0x14 changes and stores the new id.",
+      "rvas": {
+        "retail_167": "0x00182270",
+        "steam_167": "0x00181F40",
         "ea_169": null,
         "origin_169": null
       }
@@ -108252,6 +108406,20 @@
       }
     },
     {
+      "id": 10971,
+      "name": "DeviceConfigManager_OptionVector_Erase",
+      "cpp_identifier": "DeviceConfigManager_OptionVector_Erase",
+      "kind": "function",
+      "signature": "int DeviceConfigManager_OptionVector_Erase(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by DeviceConfigManager_OptionVector_Resize; copies [last, mEnd) over first, destroys trailing 0x3c-byte entries via s3al_fn_10939, and adjusts mEnd at +0x04.",
+      "rvas": {
+        "retail_167": "0x00192630",
+        "steam_167": "0x00191DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10972,
       "name": "DeviceConfigManager_StringVector_Resize",
       "cpp_identifier": "DeviceConfigManager_StringVector_Resize",
@@ -109456,6 +109624,20 @@
       }
     },
     {
+      "id": 11118,
+      "name": "JobManager_RepositionJobByPriority",
+      "cpp_identifier": "JobManager_RepositionJobByPriority",
+      "kind": "function",
+      "signature": "uint32_t JobManager_RepositionJobByPriority(int *param_1,int *param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by JobManager_UpdateEffectivePriority; checks job priority at +0x48 against neighbors in doubly linked list and relinks node via s3al_fn_11114.",
+      "rvas": {
+        "retail_167": "0x0019AD40",
+        "steam_167": "0x0019A380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11119,
       "name": "JobManager_RunJobs",
       "cpp_identifier": "JobManager_RunJobs",
@@ -110338,6 +110520,48 @@
       }
     },
     {
+      "id": 11206,
+      "name": "EASTL_InsertionSortUInt32",
+      "cpp_identifier": "EASTL_InsertionSortUInt32",
+      "kind": "function",
+      "signature": "void EASTL_InsertionSortUInt32(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL insertion_sort for 32-bit unsigned integers, called exclusively by EASTL_IntroSortUInt32 with 0x70-byte (28-element) threshold.",
+      "rvas": {
+        "retail_167": "0x0019F380",
+        "steam_167": "0x0019EB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11207,
+      "name": "EASTL_UnguardedInsertionSortUInt32",
+      "cpp_identifier": "EASTL_UnguardedInsertionSortUInt32",
+      "kind": "function",
+      "signature": "void EASTL_UnguardedInsertionSortUInt32(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by EASTL_IntroSortUInt32; implements textbook EASTL unguarded_insertion_sort shifting uint32 elements backward without lower-bounds checks.",
+      "rvas": {
+        "retail_167": "0x0019F3C0",
+        "steam_167": "0x0019EBD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11209,
+      "name": "EASTL_AdjustHeapUInt32",
+      "cpp_identifier": "EASTL_AdjustHeapUInt32",
+      "kind": "function",
+      "signature": "void EASTL_AdjustHeapUInt32(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL adjust_heap for 32-bit unsigned integers (sift-down followed by push_heap s3al_fn_11208), called by ServiceList_MakeHeap, ServiceList_SortHeap, and EASTL_PartialSortUInt32.",
+      "rvas": {
+        "retail_167": "0x0019F460",
+        "steam_167": "0x0019EC60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11210,
       "name": "ServiceList_PreShutdown",
       "cpp_identifier": "ServiceList_PreShutdown",
@@ -110921,6 +111145,20 @@
       "rvas": {
         "retail_167": "0x001A1A80",
         "steam_167": "0x001A1170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11281,
+      "name": "VariableRegistry_Map_InsertWithHint",
+      "cpp_identifier": "VariableRegistry_Map_InsertWithHint",
+      "kind": "function",
+      "signature": "uint32_t * VariableRegistry_Map_InsertWithHint(uint32_t *param_1,int *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by VariableRegistry_Map_FindOrInsert; performs hinted red-black tree insert using EASTL_RBTreeIncrement and string comparison s3al_fn_4386 before falling back to s3al_fn_11269.",
+      "rvas": {
+        "retail_167": "0x001A1B10",
+        "steam_167": "0x001A1220",
         "ea_169": null,
         "origin_169": null
       }
@@ -112592,6 +112830,20 @@
       }
     },
     {
+      "id": 11525,
+      "name": "CASPartResource_LODInfoVector_CopyConstruct",
+      "cpp_identifier": "CASPartResource_LODInfoVector_CopyConstruct",
+      "kind": "function",
+      "signature": "void CASPartResource_LODInfoVector_CopyConstruct(int *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by CASPartResource_LODInfoVector_DoInsertValues; allocates 0x1c-byte elements using the source allocator at param_1+3, copies range via s3al_fn_11516, and updates mEnd.",
+      "rvas": {
+        "retail_167": "0x001B4990",
+        "steam_167": "0x001B3F80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11526,
       "name": "CASPartResource_LODInfoVector_DestroyRange",
       "cpp_identifier": "CASPartResource_LODInfoVector_DestroyRange",
@@ -112699,6 +112951,20 @@
       "rvas": {
         "retail_167": "0x001B5110",
         "steam_167": "0x001B4700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11537,
+      "name": "CASPartResource_LODInfoVector_Fill",
+      "cpp_identifier": "CASPartResource_LODInfoVector_Fill",
+      "kind": "function",
+      "signature": "void CASPartResource_LODInfoVector_Fill(uint8_t *param_1,uint8_t *param_2,uint8_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL fill loop for stride 0x18 elements performing copy-assignment via s3al_fn_11529, called exclusively by CASPartResource_LODInfoVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x001B5180",
+        "steam_167": "0x001B4770",
         "ea_169": null,
         "origin_169": null
       }
@@ -112998,6 +113264,34 @@
       }
     },
     {
+      "id": 11576,
+      "name": "CASFabricInfo_Vector_UninitializedCopy",
+      "cpp_identifier": "CASFabricInfo_Vector_UninitializedCopy",
+      "kind": "function",
+      "signature": "int * CASFabricInfo_Vector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x30 elements invoking copy-constructor s3al_fn_11575, called exclusively by CASFabricInfo_Vector_InsertFill.",
+      "rvas": {
+        "retail_167": "0x001B6A50",
+        "steam_167": "0x001B5F20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11577,
+      "name": "CASFabricInfo_Vector_Fill",
+      "cpp_identifier": "CASFabricInfo_Vector_Fill",
+      "kind": "function",
+      "signature": "void CASFabricInfo_Vector_Fill(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by CASFabricInfo_Vector_InsertFill; fills [first, last) of 0x30-byte entries from *param_3 using s3al_fn_11567 and DwordVector_CopyAssign_5D3680.",
+      "rvas": {
+        "retail_167": "0x001B6A90",
+        "steam_167": "0x001B5F60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11578,
       "name": "CASFabricInfo_Vector_CopyRange",
       "cpp_identifier": "CASFabricInfo_Vector_CopyRange",
@@ -113007,6 +113301,20 @@
       "rvas": {
         "retail_167": "0x001B6AE0",
         "steam_167": "0x001B5FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11579,
+      "name": "CASFabricInfo_Vector_CopyBackward",
+      "cpp_identifier": "CASFabricInfo_Vector_CopyBackward",
+      "kind": "function",
+      "signature": "uint32_t * CASFabricInfo_Vector_CopyBackward(int param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by CASFabricInfo_Vector_InsertFill; copy-assigns [first, last) backward to result with 0x30-byte stride using s3al_fn_11567 and DwordVector_CopyAssign_5D3680.",
+      "rvas": {
+        "retail_167": "0x001B6B40",
+        "steam_167": "0x001B6010",
         "ea_169": null,
         "origin_169": null
       }
@@ -113063,6 +113371,20 @@
       "rvas": {
         "retail_167": "0x001B6C90",
         "steam_167": "0x001B6160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11584,
+      "name": "CASFabricInfo_Vector_UninitializedFillN",
+      "cpp_identifier": "CASFabricInfo_Vector_UninitializedFillN",
+      "kind": "function",
+      "signature": "void CASFabricInfo_Vector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x30 elements invoking copy-constructor s3al_fn_11575, called exclusively by CASFabricInfo_Vector_InsertFill.",
+      "rvas": {
+        "retail_167": "0x001B6CE0",
+        "steam_167": "0x001B61B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -113572,6 +113894,20 @@
       }
     },
     {
+      "id": 11657,
+      "name": "ComplateDetailsVector_UninitializedCopy",
+      "cpp_identifier": "ComplateDetailsVector_UninitializedCopy",
+      "kind": "function",
+      "signature": "int * ComplateDetailsVector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by ComplateDetailsVector_Insert; copy-constructs a range of 0x1c-byte elements via CAS_ComplateDetails_CopyConstruct, sets vtable &UNK_00fe34a0, and copies the field at +0x18.",
+      "rvas": {
+        "retail_167": "0x001B9000",
+        "steam_167": "0x001B8740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11658,
       "name": "ComplateDetailsVector_CopyBackward",
       "cpp_identifier": "ComplateDetailsVector_CopyBackward",
@@ -114006,6 +114342,20 @@
       }
     },
     {
+      "id": 11748,
+      "name": "CAS_CacheData_TextureKeys_Fill",
+      "cpp_identifier": "CAS_CacheData_TextureKeys_Fill",
+      "kind": "function",
+      "signature": "void CAS_CacheData_TextureKeys_Fill(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL fill loop for stride 0x1c elements performing copy-assignment via s3al_fn_16157 and copying fields +0x10..+0x18, called exclusively by CAS_CacheData_TextureKeys_InsertFill.",
+      "rvas": {
+        "retail_167": "0x001BDBD0",
+        "steam_167": "0x001BD330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11749,
       "name": "CAS_CacheData_CopyTextureKeyRange",
       "cpp_identifier": "CAS_CacheData_CopyTextureKeyRange",
@@ -114393,6 +114743,20 @@
       "rvas": {
         "retail_167": "0x001BF290",
         "steam_167": "0x001BE9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11798,
+      "name": "DesignModePresetResource_SetPropertyByName",
+      "cpp_identifier": "DesignModePresetResource_SetPropertyByName",
+      "kind": "function",
+      "signature": "uint32_t DesignModePresetResource_SetPropertyByName(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by CASUtils_InjectTattooLayerDimensions; interns the property name with CAS_DesignModePresetResource_InternString, calls s3al_fn_11897, and releases the interned string via CAS_DesignModePresetResource_StringPool_Release on fai",
+      "rvas": {
+        "retail_167": "0x001BF3B0",
+        "steam_167": "0x001BEB10",
         "ea_169": null,
         "origin_169": null
       }
@@ -114804,6 +115168,20 @@
       }
     },
     {
+      "id": 11881,
+      "name": "eastl_FixedVectorDword_Reserve",
+      "cpp_identifier": "eastl_FixedVectorDword_Reserve",
+      "kind": "function",
+      "signature": "void eastl_FixedVectorDword_Reserve(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by DesignModePresetResource_SaveValuesAndPatterns; grows a fixed-buffer dword vector via EASTL_VectorDword_AllocateAndCopy and frees the old buffer via Memory_FreeIfNonNull only when it is not the inline buffer at in_ECX[4].",
+      "rvas": {
+        "retail_167": "0x001C1D60",
+        "steam_167": "0x001C15C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11882,
       "name": "PresetProperty_ReadWordByKey",
       "cpp_identifier": "PresetProperty_ReadWordByKey",
@@ -114874,6 +115252,20 @@
       }
     },
     {
+      "id": 11914,
+      "name": "ValueAllocator_GetInstance",
+      "cpp_identifier": "ValueAllocator_GetInstance",
+      "kind": "function",
+      "signature": "void * ValueAllocator_GetInstance(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by ValueAllocator_Alloc (0x001C4230); lazily initializes the singleton state at 0x11cf548 with CRITICAL_SECTION 0x11cf588, registers cleanup via crt_atexit, and returns &DAT_011cf548.",
+      "rvas": {
+        "retail_167": "0x001C41A0",
+        "steam_167": "0x001C3A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11915,
       "name": "ValueAllocator_Alloc",
       "cpp_identifier": "ValueAllocator_Alloc",
@@ -114883,6 +115275,20 @@
       "rvas": {
         "retail_167": "0x001C4230",
         "steam_167": "0x001C3A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11917,
+      "name": "ValueAllocator_DestroyAndFree",
+      "cpp_identifier": "ValueAllocator_DestroyAndFree",
+      "kind": "function",
+      "signature": "void ValueAllocator_DestroyAndFree(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Invokes non-deleting virtual destructor slot 0(0) on a non-null pooled object and returns it to ValueAllocator via critical-section-guarded s3al_fn_11916 (neighbor ValueAllocator_Alloc).",
+      "rvas": {
+        "retail_167": "0x001C4380",
+        "steam_167": "0x001C3BE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -115457,6 +115863,34 @@
       "rvas": {
         "retail_167": "0x001C8DB0",
         "steam_167": "0x001C8360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12044,
+      "name": "SimBuilder_SetHighlightIndex",
+      "cpp_identifier": "SimBuilder_SetHighlightIndex",
+      "kind": "function",
+      "signature": "void SimBuilder_SetHighlightIndex(int param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by CASUtils_SimBuilderSetHighlightIndex; iterates over drawables in *(param_1 + 0x40) up to GetNativeDescriptorTypeName_Field44() calling s3al_fn_12036, which references the string \"HighlightIndex\".",
+      "rvas": {
+        "retail_167": "0x001C9150",
+        "steam_167": "0x001C8700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12045,
+      "name": "SimBuilder_SetSelectionIndex",
+      "cpp_identifier": "SimBuilder_SetSelectionIndex",
+      "kind": "function",
+      "signature": "void SimBuilder_SetSelectionIndex(int param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by CASUtils_SimBuilderSetSelectionIndex; iterates over drawables in *(param_1 + 0x40) up to GetNativeDescriptorTypeName_Field44() calling s3al_fn_12037, which references the string \"SelectionIndex\".",
+      "rvas": {
+        "retail_167": "0x001C91A0",
+        "steam_167": "0x001C8750",
         "ea_169": null,
         "origin_169": null
       }
@@ -116050,6 +116484,20 @@
       }
     },
     {
+      "id": 12249,
+      "name": "CAS_ModelBuilder_ResourceKeyRBTree_InsertNode",
+      "cpp_identifier": "CAS_ModelBuilder_ResourceKeyRBTree_InsertNode",
+      "kind": "function",
+      "signature": "void CAS_ModelBuilder_ResourceKeyRBTree_InsertNode(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by CAS_ModelBuilder_ResourceKeyRBTree_InsertWithHint; compares 4-word ResourceKey fields [0,1,3,2], allocates a node, inserts it via EASTL_RBTreeInsert, and increments the count at +0x14.",
+      "rvas": {
+        "retail_167": "0x001D3F00",
+        "steam_167": "0x001D3560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12254,
       "name": "CasModelBuilder_FillDrawable",
       "cpp_identifier": "CasModelBuilder_FillDrawable",
@@ -116087,6 +116535,34 @@
       "rvas": {
         "retail_167": "0x001D4460",
         "steam_167": "0x001D3AC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12270,
+      "name": "CAS_ModelBuilder_ResourceKeyRBTree_DoInsertValue",
+      "cpp_identifier": "CAS_ModelBuilder_ResourceKeyRBTree_DoInsertValue",
+      "kind": "function",
+      "signature": "void CAS_ModelBuilder_ResourceKeyRBTree_DoInsertValue(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertValue allocating a 0x40-byte node via s3al_fn_12251, comparing 128-bit ResourceKey fields ([0],[1],[3],[2]), and calling EASTL_RBTreeInsert for CAS_ModelBuilder_ResourceKeyRBTree.",
+      "rvas": {
+        "retail_167": "0x001D53E0",
+        "steam_167": "0x001D4A60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12271,
+      "name": "CAS_ModelBuilder_ResourceKeyRBTree_DoInsertUnique",
+      "cpp_identifier": "CAS_ModelBuilder_ResourceKeyRBTree_DoInsertUnique",
+      "kind": "function",
+      "signature": "uint32_t * CAS_ModelBuilder_ResourceKeyRBTree_DoInsertUnique(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertUnique searching from root (in_ECX+0x0c) by 128-bit ResourceKey comparison and using EASTL_RBTreeDecrement, called exclusively by CAS_ModelBuilder_ResourceKeyRBTree_InsertWithHint.",
+      "rvas": {
+        "retail_167": "0x001D5460",
+        "steam_167": "0x001D4AE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -117240,6 +117716,20 @@
       }
     },
     {
+      "id": 12448,
+      "name": "SimBuilder_PartCache_DoInsertValue",
+      "cpp_identifier": "SimBuilder_PartCache_DoInsertValue",
+      "kind": "function",
+      "signature": "void SimBuilder_PartCache_DoInsertValue(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertValue allocating a 0x40-byte node via s3al_fn_12445, comparing 128-bit ResourceKey fields ([0],[1],[3],[2]), and calling EASTL_RBTreeInsert for SimBuilder_PartCache.",
+      "rvas": {
+        "retail_167": "0x001E34F0",
+        "steam_167": "0x001E2DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12449,
       "name": "CAS_SimBuilder_Construct",
       "cpp_identifier": "CAS_SimBuilder_Construct",
@@ -118318,6 +118808,20 @@
       }
     },
     {
+      "id": 12658,
+      "name": "SimService_ClearOutfitCache",
+      "cpp_identifier": "SimService_ClearOutfitCache",
+      "kind": "function",
+      "signature": "void SimService_ClearOutfitCache(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SimService_Clear; invokes CASUtils_SimOutfitUncache for every entry in the +0xd8 hash table, clears buckets via s3al_fn_12629, and zeroes count +0xe0.",
+      "rvas": {
+        "retail_167": "0x001EEEB0",
+        "steam_167": "0x001EEB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12659,
       "name": "CASUtils_BuildSimForTCC",
       "cpp_identifier": "CASUtils_BuildSimForTCC",
@@ -119209,6 +119713,20 @@
       "rvas": {
         "retail_167": "0x001F4000",
         "steam_167": "0x001F3BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12760,
+      "name": "SpeciesDefinitionResource_FindDefinition",
+      "cpp_identifier": "SpeciesDefinitionResource_FindDefinition",
+      "kind": "function",
+      "signature": "int SpeciesDefinitionResource_FindDefinition(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Normalizes CAS age/gender/species flags (& 0xcf7f, defaulting 0x100 and 0x20), queries SpeciesDefinitionResource_Map_Find using map fields +0x2c/+0x30 with a | 0x7f fallback, and is called by CAS_SimService_LoadDefaultRigs beside SpeciesDef",
+      "rvas": {
+        "retail_167": "0x001F4010",
+        "steam_167": "0x001F3BC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -121356,6 +121874,20 @@
       }
     },
     {
+      "id": 13113,
+      "name": "CompositorProperties_FindOrRegisterProperty",
+      "cpp_identifier": "CompositorProperties_FindOrRegisterProperty",
+      "kind": "function",
+      "signature": "uint8_t * CompositorProperties_FindOrRegisterProperty(uint8_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): All 4 callers are CompositorProperties_Set{Bool,ResourceKey,UInt32,Float}; looks up the key via UInt32PairMap_Find, checks the property type tag byte, and registers a new 8-byte slot in the table at _DAT_01158ed4 (max 0xff) or returns senti",
+      "rvas": {
+        "retail_167": "0x00205BA0",
+        "steam_167": "0x00205600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13114,
       "name": "TextureCompositorResourceFactory_Write",
       "cpp_identifier": "TextureCompositorResourceFactory_Write",
@@ -122107,6 +122639,20 @@
       "rvas": {
         "retail_167": "0x0020A340",
         "steam_167": "0x00209CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13205,
+      "name": "UserPresetListResource_PresetVector_DestroyRange",
+      "cpp_identifier": "UserPresetListResource_PresetVector_DestroyRange",
+      "kind": "function",
+      "signature": "void UserPresetListResource_PresetVector_DestroyRange(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by UserPresetListResource_PresetVector_Erase; iterates [param_1, param_2) at stride 0x1c freeing heap-allocated UTF-16 string buffers checked via (param_1[2] - param_1[0]) & 0xfffffffe > 2.",
+      "rvas": {
+        "retail_167": "0x0020A3A0",
+        "steam_167": "0x00209D50",
         "ea_169": null,
         "origin_169": null
       }
@@ -123820,6 +124366,20 @@
       }
     },
     {
+      "id": 13399,
+      "name": "Adapter_DisplayModes_MedianOfThree",
+      "cpp_identifier": "Adapter_DisplayModes_MedianOfThree",
+      "kind": "function",
+      "signature": "uint32_t * Adapter_DisplayModes_MedianOfThree(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Adapter_SortDisplayModes_IntroSortLoop; selects median of three 0x10-byte display mode entries comparing primary uint and packed (param[1]<<16)|param[2] via s3al_fn_13394.",
+      "rvas": {
+        "retail_167": "0x00212B90",
+        "steam_167": "0x002123A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13404,
       "name": "DxDiag_ReadDisplayDevices",
       "cpp_identifier": "DxDiag_ReadDisplayDevices",
@@ -123843,6 +124403,20 @@
       "rvas": {
         "retail_167": "0x002133B0",
         "steam_167": "0x00212BE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13410,
+      "name": "Adapter_DisplayModes_PartialSort",
+      "cpp_identifier": "Adapter_DisplayModes_PartialSort",
+      "kind": "function",
+      "signature": "void Adapter_DisplayModes_PartialSort(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Adapter_SortDisplayModes_IntroSortLoop; executes partial_sort via make_heap (s3al_fn_13406), adjust_heap loop (s3al_fn_13403), and sort_heap (s3al_fn_13407) on 0x10-byte modes.",
+      "rvas": {
+        "retail_167": "0x00213470",
+        "steam_167": "0x00212CA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -124226,6 +124800,20 @@
       }
     },
     {
+      "id": 13483,
+      "name": "SurfaceTagMap_EraseByTag",
+      "cpp_identifier": "SurfaceTagMap_EraseByTag",
+      "kind": "function",
+      "signature": "void SurfaceTagMap_EraseByTag(uint8_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by SurfaceRegistry_SetValueByTag; calls SurfaceTagMap_FindIterator, releases the entry interface at +0x04 via vslot +0x08, and removes the bucket node via s3al_fn_13475.",
+      "rvas": {
+        "retail_167": "0x00217BF0",
+        "steam_167": "0x002174A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13485,
       "name": "SurfaceRegistry_FindValueByTag",
       "cpp_identifier": "SurfaceRegistry_FindValueByTag",
@@ -124375,6 +124963,20 @@
       "rvas": {
         "retail_167": "0x00218050",
         "steam_167": "0x00217900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13499,
+      "name": "Surface_ReleaseResources",
+      "cpp_identifier": "Surface_ReleaseResources",
+      "kind": "function",
+      "signature": "void Surface_ReleaseResources(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by Surface_Destruct and Surface_Adj8_DeletingDtor; releases graphics state via s3al_fn_13420, logs frees via MemoryBudgetTracker_LogFree, and releases the object at +0x24 through vtable +0x8.",
+      "rvas": {
+        "retail_167": "0x002180B0",
+        "steam_167": "0x00217960",
         "ea_169": null,
         "origin_169": null
       }
@@ -125248,6 +125850,20 @@
       }
     },
     {
+      "id": 13642,
+      "name": "ByteMapVector_CopyConstruct",
+      "cpp_identifier": "ByteMapVector_CopyConstruct",
+      "kind": "function",
+      "signature": "void ByteMapVector_CopyConstruct(int *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ByteMapVector_InsertFill; allocates byte buffer using source allocator at param_1+3 via s3al_fn_13636, memmoves source bytes, and updates mEnd.",
+      "rvas": {
+        "retail_167": "0x0021F880",
+        "steam_167": "0x0021F120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13645,
       "name": "ByteMapVector_CopyBackward",
       "cpp_identifier": "ByteMapVector_CopyBackward",
@@ -125929,6 +126545,20 @@
       "rvas": {
         "retail_167": "0x0053AD70",
         "steam_167": "0x00226610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13846,
+      "name": "AStarOpen_UnlinkNode",
+      "cpp_identifier": "AStarOpen_UnlinkNode",
+      "kind": "function",
+      "signature": "void AStarOpen_UnlinkNode(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by AStarOpen_UpdateNode; unlinks node from its 0xc-byte bucket via s3al_fn_13752 and updates max/min bucket indices via s3al_fn_13751 and AStarOpen_AdvanceMin when empty.",
+      "rvas": {
+        "retail_167": "0x002272E0",
+        "steam_167": "0x00226A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -126830,6 +127460,20 @@
       }
     },
     {
+      "id": 14056,
+      "name": "Route_AreLotLevelsEquivalent",
+      "cpp_identifier": "Route_AreLotLevelsEquivalent",
+      "kind": "function",
+      "signature": "bool Route_AreLotLevelsEquivalent(int param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by Route_SmoothenSubPathConnections; compares two (lot, level) pairs for equality while matching (0, 0) against a diving lot level returned by Lot_IsCommercialDivingLot.",
+      "rvas": {
+        "retail_167": "0x00241BB0",
+        "steam_167": "0x002413A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14063,
       "name": "RoutingPathImp_GetNumSegments",
       "cpp_identifier": "RoutingPathImp_GetNumSegments",
@@ -127376,6 +128020,34 @@
       }
     },
     {
+      "id": 14194,
+      "name": "ClosestWaypoints_MakeHeap",
+      "cpp_identifier": "ClosestWaypoints_MakeHeap",
+      "kind": "function",
+      "signature": "void ClosestWaypoints_MakeHeap(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ClosestWaypoints_PartialSort; builds a binary heap over 0x20-byte waypoint entries using sift-down helper s3al_fn_14180.",
+      "rvas": {
+        "retail_167": "0x00252AB0",
+        "steam_167": "0x00252140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14195,
+      "name": "ClosestWaypoints_SortHeap",
+      "cpp_identifier": "ClosestWaypoints_SortHeap",
+      "kind": "function",
+      "signature": "void ClosestWaypoints_SortHeap(uint32_t *param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ClosestWaypoints_PartialSort; repeatedly pops heap top to end of 0x20-byte range using adjust_heap helper s3al_fn_14180.",
+      "rvas": {
+        "retail_167": "0x00252B20",
+        "steam_167": "0x002521B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14201,
       "name": "FootprintRefVec_Destruct",
       "cpp_identifier": "FootprintRefVec_Destruct",
@@ -127390,6 +128062,20 @@
       }
     },
     {
+      "id": 14203,
+      "name": "ByteMapVector_DestroyRange",
+      "cpp_identifier": "ByteMapVector_DestroyRange",
+      "kind": "function",
+      "signature": "void ByteMapVector_DestroyRange(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by ByteMapVector_InsertFill; iterates [param_1, param_2) at stride 0x10 freeing each non-null buffer pointer at +0x00 via Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x00228A40",
+        "steam_167": "0x00252500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14206,
       "name": "GoalOrder_Partition",
       "cpp_identifier": "GoalOrder_Partition",
@@ -127399,6 +128085,20 @@
       "rvas": {
         "retail_167": "0x002530C0",
         "steam_167": "0x00252780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14207,
+      "name": "GoalOrder_PartialSort",
+      "cpp_identifier": "GoalOrder_PartialSort",
+      "kind": "function",
+      "signature": "void GoalOrder_PartialSort(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,void *param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by GoalOrder_IntroSortLoop; executes partial_sort on 8-byte elements with comparator param_4 via s3al_fn_14192 (make_heap), s3al_fn_14178 (adjust_heap), and s3al_fn_14193 (sort_heap).",
+      "rvas": {
+        "retail_167": "0x00253150",
+        "steam_167": "0x00252810",
         "ea_169": null,
         "origin_169": null
       }
@@ -127497,6 +128197,20 @@
       "rvas": {
         "retail_167": "0x002546E0",
         "steam_167": "0x00254110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14230,
+      "name": "EASTL_Vector_Elem32_PushBack",
+      "cpp_identifier": "EASTL_Vector_Elem32_PushBack",
+      "kind": "function",
+      "signature": "void EASTL_Vector_Elem32_PushBack(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Fast-path pushes a 32-byte (8-dword) element when end < capacity and otherwise falls back to EASTL_Vector_Elem32_Insert.",
+      "rvas": {
+        "retail_167": "0x00254870",
+        "steam_167": "0x00254240",
         "ea_169": null,
         "origin_169": null
       }
@@ -131576,6 +132290,20 @@
       }
     },
     {
+      "id": 15163,
+      "name": "LightingSolver_ComputeAtlasUvScale",
+      "cpp_identifier": "LightingSolver_ComputeAtlasUvScale",
+      "kind": "function",
+      "signature": "void LightingSolver_ComputeAtlasUvScale(float *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by CeilingRenderer_EmitRoomModel; divides the atlas table value from s3al_fn_15232 by the rounded power-of-two dimensions from s3al_fn_15236 and stores LightingSolver_ReadIndexedAtlasTableByte() as 1.0f/0.0f in the third compon",
+      "rvas": {
+        "retail_167": "0x002A4E10",
+        "steam_167": "0x002A4E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15165,
       "name": "LightingSolver_HasAdjacentSplitBase",
       "cpp_identifier": "LightingSolver_HasAdjacentSplitBase",
@@ -131893,6 +132621,20 @@
       "rvas": {
         "retail_167": "0x002AABA0",
         "steam_167": "0x002AA9D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15333,
+      "name": "Lighting_WallTexelPool_Destruct",
+      "cpp_identifier": "Lighting_WallTexelPool_Destruct",
+      "kind": "function",
+      "signature": "void Lighting_WallTexelPool_Destruct(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Frees the heap buffers at +0x20 and +0x00 without nulling, matching Lighting_WallTexelPool_Construct (+0x04/+0x08/+0x0C/+0x20) at neighboring 0x002AC6F0.",
+      "rvas": {
+        "retail_167": "0x002AC500",
+        "steam_167": "0x002AC300",
         "ea_169": null,
         "origin_169": null
       }
@@ -132752,6 +133494,20 @@
       }
     },
     {
+      "id": 15561,
+      "name": "NeighborhoodLightGrid_CopyCells",
+      "cpp_identifier": "NeighborhoodLightGrid_CopyCells",
+      "kind": "function",
+      "signature": "int NeighborhoodLightGrid_CopyCells(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by NeighborhoodLightGrid_ResizeCells; forward-copies 0x10-byte cell structs from [param_1, param_2) to param_3 via s3al_fn_15560.",
+      "rvas": {
+        "retail_167": "0x002B6A90",
+        "steam_167": "0x002B6920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15566,
       "name": "Lighting_LightCellInfo_Construct",
       "cpp_identifier": "Lighting_LightCellInfo_Construct",
@@ -133083,6 +133839,34 @@
       "rvas": {
         "retail_167": "0x002BA4B0",
         "steam_167": "0x002BA340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15626,
+      "name": "RigCandidates_MakeHeap",
+      "cpp_identifier": "RigCandidates_MakeHeap",
+      "kind": "function",
+      "signature": "int RigCandidates_MakeHeap(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by RigCandidates_PartialSort; constructs a binary heap over 0x30-byte candidate entries using EASTL_AdjustHeap.",
+      "rvas": {
+        "retail_167": "0x002BA8C0",
+        "steam_167": "0x002BA750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15627,
+      "name": "RigCandidates_SortHeap",
+      "cpp_identifier": "RigCandidates_SortHeap",
+      "kind": "function",
+      "signature": "int RigCandidates_SortHeap(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by RigCandidates_PartialSort; repeatedly calls EASTL_PopHeap across 0x30-byte candidate entries to sort the heap range.",
+      "rvas": {
+        "retail_167": "0x002BA960",
+        "steam_167": "0x002BA7F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -133886,6 +134670,20 @@
       }
     },
     {
+      "id": 15926,
+      "name": "MaterialShaderBinding_ClearTextureEntries",
+      "cpp_identifier": "MaterialShaderBinding_ClearTextureEntries",
+      "kind": "function",
+      "signature": "void MaterialShaderBinding_ClearTextureEntries(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Unlinks and releases all texture entries in the MaterialShaderBinding list at +0x4c/+0x50 using MaterialTextureCompositor_GetInstance and ResourceCallback_InvokeVirtual04, called by Material_Clear and MaterialShaderBinding_CopyMaterialPaylo",
+      "rvas": {
+        "retail_167": "0x002C9CE0",
+        "steam_167": "0x002C9A30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15927,
       "name": "MaterialShaderBinding_FindTextureEntryByName",
       "cpp_identifier": "MaterialShaderBinding_FindTextureEntryByName",
@@ -134082,6 +134880,34 @@
       }
     },
     {
+      "id": 15948,
+      "name": "Material_ReleaseShaderSet",
+      "cpp_identifier": "Material_ReleaseShaderSet",
+      "kind": "function",
+      "signature": "void Material_ReleaseShaderSet(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Material_Clear; calls ShaderSet_Release and nulls the shader set pointer at +0x38 if non-null.",
+      "rvas": {
+        "retail_167": "0x002CAF40",
+        "steam_167": "0x002CACB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15951,
+      "name": "SubstitutedMaterialDefResource_ReleaseMaterialParams",
+      "cpp_identifier": "SubstitutedMaterialDefResource_ReleaseMaterialParams",
+      "kind": "function",
+      "signature": "void SubstitutedMaterialDefResource_ReleaseMaterialParams(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by SubstitutedMaterialDefResource_Destruct; iterates MaterialParams entries at this+0x30 via MaterialParams_GetEntry and releases entries of type 5 (dereferenced) and type 6 via vslot +0x08.",
+      "rvas": {
+        "retail_167": "0x002CAFE0",
+        "steam_167": "0x002CAD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15955,
       "name": "SubstitutedMaterialDefResource_Destruct",
       "cpp_identifier": "SubstitutedMaterialDefResource_Destruct",
@@ -134133,6 +134959,20 @@
       "rvas": {
         "retail_167": "0x002CB940",
         "steam_167": "0x002CB6B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15970,
+      "name": "MaterialShaderBindingCache_FindInBucket",
+      "cpp_identifier": "MaterialShaderBindingCache_FindInBucket",
+      "kind": "function",
+      "signature": "int * MaterialShaderBindingCache_FindInBucket(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by MaterialShaderBindingCache_FindNode; walks a singly linked bucket chain matching keys at +0x38, +0x3c, and array equality helpers s3al_fn_15968 and s3al_fn_19096.",
+      "rvas": {
+        "retail_167": "0x002CBC00",
+        "steam_167": "0x002CB970",
         "ea_169": null,
         "origin_169": null
       }
@@ -137442,6 +138282,20 @@
       }
     },
     {
+      "id": 16512,
+      "name": "RenderSystem_QueueDeferredRelease",
+      "cpp_identifier": "RenderSystem_QueueDeferredRelease",
+      "kind": "function",
+      "signature": "uint32_t RenderSystem_QueueDeferredRelease(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by ModelVBFactory_DestroyVertexBuffer; when GetCurrentThreadId differs from GetMainThreadId, calls AddAtomicReference and appends the resource to the deferred-release vector at this+0x22c/+0x230.",
+      "rvas": {
+        "retail_167": "0x002E3810",
+        "steam_167": "0x002E3BF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16513,
       "name": "RenderSystemService_GetDependencies",
       "cpp_identifier": "RenderSystemService_GetDependencies",
@@ -138263,6 +139117,34 @@
       "rvas": {
         "retail_167": "0x002ED140",
         "steam_167": "0x002ED2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16685,
+      "name": "EASTL_MakeHeapPair8",
+      "cpp_identifier": "EASTL_MakeHeapPair8",
+      "kind": "function",
+      "signature": "void EASTL_MakeHeapPair8(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL make_heap for 8-byte pair elements invoking WaterJps_HeapPop, called by PathPlan_OpenListContainer_Construct and RenderSet_PartialSortPairs.",
+      "rvas": {
+        "retail_167": "0x002ED960",
+        "steam_167": "0x002EDAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16686,
+      "name": "RenderSet_SortHeapPairs",
+      "cpp_identifier": "RenderSet_SortHeapPairs",
+      "kind": "function",
+      "signature": "void RenderSet_SortHeapPairs(uint32_t *param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by RenderSet_PartialSortPairs; implements sort_heap on 8-byte pair elements using WaterJps_HeapPop.",
+      "rvas": {
+        "retail_167": "0x002ED9C0",
+        "steam_167": "0x002EDB30",
         "ea_169": null,
         "origin_169": null
       }
@@ -140186,6 +141068,20 @@
       }
     },
     {
+      "id": 17133,
+      "name": "SphericalHarmonics_EvaluateBasis",
+      "cpp_identifier": "SphericalHarmonics_EvaluateBasis",
+      "kind": "function",
+      "signature": "void SphericalHarmonics_EvaluateBasis(float *param_1,int param_2,float *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by Lighting_LightProbes_BuildVertexBuffer; evaluates spherical harmonic basis functions into param_3[l*(l+1)+m] using 4*pi (12.566370614359172), acos/atan2, factorials (s3al_fn_17125), and associated Legendre polynomials (s3al_fn_171",
+      "rvas": {
+        "retail_167": "0x0030CDF0",
+        "steam_167": "0x0030CE90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17135,
       "name": "SkinBindPoseResource_VSlot5",
       "cpp_identifier": "SkinBindPoseResource_VSlot5",
@@ -141684,6 +142580,20 @@
       }
     },
     {
+      "id": 17390,
+      "name": "SwarmRenderer_PartialSortDrawEntries",
+      "cpp_identifier": "SwarmRenderer_PartialSortDrawEntries",
+      "kind": "function",
+      "signature": "void SwarmRenderer_PartialSortDrawEntries(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SwarmRenderer_IntroSortDrawEntries; implements partial_sort on 0xc-byte draw entries via s3al_fn_17383 (make_heap), s3al_fn_17361 (adjust_heap), and s3al_fn_17384 (sort_heap).",
+      "rvas": {
+        "retail_167": "0x0031E890",
+        "steam_167": "0x0031E890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17391,
       "name": "Renderer_cResourceManager_AcquireMaterial",
       "cpp_identifier": "Renderer_cResourceManager_AcquireMaterial",
@@ -143070,6 +143980,20 @@
       }
     },
     {
+      "id": 17587,
+      "name": "EASTL_DequeIterator_AddOffset",
+      "cpp_identifier": "EASTL_DequeIterator_AddOffset",
+      "kind": "function",
+      "signature": "uint32_t * EASTL_DequeIterator_AddOffset(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by EASTL_Deque_Erase; calls EASTL_DequeIterator_Advance with the 4-dword iterator stored at *this and returns the resulting 4-dword iterator copy.",
+      "rvas": {
+        "retail_167": "0x002AD870",
+        "steam_167": "0x00327780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17589,
       "name": "AsyncLoader_RequestMap_FindInBucket",
       "cpp_identifier": "AsyncLoader_RequestMap_FindInBucket",
@@ -144003,6 +144927,20 @@
       "rvas": {
         "retail_167": "0x0032CD80",
         "steam_167": "0x0032CD90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17710,
+      "name": "PackedStream_ReadAt",
+      "cpp_identifier": "PackedStream_ReadAt",
+      "kind": "function",
+      "signature": "bool PackedStream_ReadAt(int param_1,uint32_t param_2,uint32_t param_3,char param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by PackedStream_FindRecord; selects normal (+0x2c) or throttled (+0x30 via s3al_fn_17709) file handle and runs a synchronous RWFS_ReadRequest_Init read returning true when status is 1.",
+      "rvas": {
+        "retail_167": "0x0032CF80",
+        "steam_167": "0x0032CF90",
         "ea_169": null,
         "origin_169": null
       }
@@ -146206,6 +147144,20 @@
       }
     },
     {
+      "id": 18100,
+      "name": "TimedDebugLineSet_CopyRange",
+      "cpp_identifier": "TimedDebugLineSet_CopyRange",
+      "kind": "function",
+      "signature": "uint32_t * TimedDebugLineSet_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL copy loop for stride 0x28 TimedDebugLineSet elements invoking s3al_fn_16157, called by DebugDraw_RemoveTimedDebugDraw and DebugDrawHostService_UpdateTimedDebugDraws.",
+      "rvas": {
+        "retail_167": "0x003407D0",
+        "steam_167": "0x003406B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18103,
       "name": "DebugDrawHostService_UpdateTimedDebugDraws",
       "cpp_identifier": "DebugDrawHostService_UpdateTimedDebugDraws",
@@ -147545,6 +148497,20 @@
       "rvas": {
         "retail_167": "0x00349830",
         "steam_167": "0x003496A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18273,
+      "name": "FootprintPolygonVector_DestroyRange",
+      "cpp_identifier": "FootprintPolygonVector_DestroyRange",
+      "kind": "function",
+      "signature": "void FootprintPolygonVector_DestroyRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by FootprintPolygonVector_Insert and ObjectsFootprintPolygonVector_InsertValues adjacent to FootprintPolygonVector_Destroy (0x003499E0); frees the buffer at +0x30 across a range of 0x40-byte elements via Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x003499B0",
+        "steam_167": "0x00349820",
         "ea_169": null,
         "origin_169": null
       }
@@ -149295,6 +150261,20 @@
       "rvas": {
         "retail_167": "0x003644B0",
         "steam_167": "0x00364420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18505,
+      "name": "Locomotion_AnimationStyleDefinitionVector_Erase",
+      "cpp_identifier": "Locomotion_AnimationStyleDefinitionVector_Erase",
+      "kind": "function",
+      "signature": "int Locomotion_AnimationStyleDefinitionVector_Erase(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Locomotion_AnimationStyleDefinitionVector_Resize; copies tail 0x7c-byte elements via s3al_fn_21858, destroys trailing entries via s3al_fn_18425, and adjusts mEnd at +0x04.",
+      "rvas": {
+        "retail_167": "0x00364F80",
+        "steam_167": "0x00364EF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -151820,6 +152800,20 @@
       }
     },
     {
+      "id": 18817,
+      "name": "EASTL_Vector_CopyRange_Stride144",
+      "cpp_identifier": "EASTL_Vector_CopyRange_Stride144",
+      "kind": "function",
+      "signature": "uint32_t * EASTL_Vector_CopyRange_Stride144(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL copy loop for stride 0x90 (144-byte) elements invoking eastl_string16_AssignRange and copying 0x20 dwords, called exclusively by EASTL_Vector_Assign_Stride144.",
+      "rvas": {
+        "retail_167": "0x0037FAE0",
+        "steam_167": "0x0037F7B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18818,
       "name": "UiHost_ProcessWindowEvent",
       "cpp_identifier": "UiHost_ProcessWindowEvent",
@@ -152618,6 +153612,20 @@
       }
     },
     {
+      "id": 18960,
+      "name": "MaterialParams_FindEntryIndex",
+      "cpp_identifier": "MaterialParams_FindEntryIndex",
+      "kind": "function",
+      "signature": "uint32_t MaterialParams_FindEntryIndex(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by RenderComponent_BuildDrawPacket adjacent to MaterialParams_GetEntry (0x003991E0); resolves parameter hashes via ShaderParameterRegistry_FindHashRowIndex when magic is 'MTRR' (0x5252544d), then linearly scans 0x10-byte entrie",
+      "rvas": {
+        "retail_167": "0x00399160",
+        "steam_167": "0x00398DE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18962,
       "name": "MaterialParams_GetEntry",
       "cpp_identifier": "MaterialParams_GetEntry",
@@ -152669,6 +153677,20 @@
       "rvas": {
         "retail_167": "0x003992F0",
         "steam_167": "0x00398F70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18973,
+      "name": "MaterialParams_SerializeMTRL",
+      "cpp_identifier": "MaterialParams_SerializeMTRL",
+      "kind": "function",
+      "signature": "void MaterialParams_SerializeMTRL(int param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by CasModelBuilder_BuildMaterial; invokes s3al_fn_18972 to write the 'MTRL' (0x4c52544d) header and entry table sized from this+0x10..0x14, then appends payload bytes via j_memcpy.",
+      "rvas": {
+        "retail_167": "0x00399520",
+        "steam_167": "0x003991A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -153444,6 +154466,20 @@
       }
     },
     {
+      "id": 19067,
+      "name": "ShaderSet_CopyEntries",
+      "cpp_identifier": "ShaderSet_CopyEntries",
+      "kind": "function",
+      "signature": "uint32_t * ShaderSet_CopyEntries(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by ShaderSet_ResizeEntries; copies 32-byte entries over [param_1, param_2) using dword +0x00, eastl_String8_AssignRange at +0x04, and dwords +0x14..+0x1f.",
+      "rvas": {
+        "retail_167": "0x0039C360",
+        "steam_167": "0x0039BF80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19071,
       "name": "ShaderPackage_ReadSBLKDefinitions",
       "cpp_identifier": "ShaderPackage_ReadSBLKDefinitions",
@@ -153691,6 +154727,20 @@
       "rvas": {
         "retail_167": "0x003A0260",
         "steam_167": "0x0039FD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19116,
+      "name": "ShaderSet_DestroyVariantParamRange",
+      "cpp_identifier": "ShaderSet_DestroyVariantParamRange",
+      "kind": "function",
+      "signature": "void ShaderSet_DestroyVariantParamRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by ShaderSet_ReadVariantParametersAndBytecode; iterates [param_1, param_2) at stride 0x3c freeing heap-allocated UTF-16 string buffers at +0x28 (cap +0x30) and +0x18 (cap +0x20).",
+      "rvas": {
+        "retail_167": "0x003A03C0",
+        "steam_167": "0x0039FE80",
         "ea_169": null,
         "origin_169": null
       }
@@ -155460,6 +156510,20 @@
       }
     },
     {
+      "id": 19539,
+      "name": "Seasons_ParseFloat",
+      "cpp_identifier": "Seasons_ParseFloat",
+      "kind": "function",
+      "signature": "uint32_t Seasons_ParseFloat(char *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Calls sscanf with \"%f\" after rejecting null/empty/newline strings and stores the result in *param_2; called twice by Seasons_ParseTreeUserDataFields and sits beside Seasons_ParseRGBColor and Seasons_ParseFloat3.",
+      "rvas": {
+        "retail_167": "0x003BFDD0",
+        "steam_167": "0x003BFB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19540,
       "name": "Seasons_ParseTreeUserDataFlags",
       "cpp_identifier": "Seasons_ParseTreeUserDataFlags",
@@ -157014,6 +158078,20 @@
       }
     },
     {
+      "id": 19769,
+      "name": "EAIO_EnsureTrailingSeparatorW",
+      "cpp_identifier": "EAIO_EnsureTrailingSeparatorW",
+      "kind": "function",
+      "signature": "void EAIO_EnsureTrailingSeparatorW(int *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by EAIO_NormalizeDirectoryPath; strips trailing '\\\\' (0x5c) and '/' (0x2f) UTF-16 characters and appends a single '\\\\' via eastl_String16_PushBack(0x5c).",
+      "rvas": {
+        "retail_167": "0x003CD180",
+        "steam_167": "0x003CCF80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19770,
       "name": "EAIO_MakeAbsolutePathW",
       "cpp_identifier": "EAIO_MakeAbsolutePathW",
@@ -157261,6 +158339,20 @@
       "rvas": {
         "retail_167": "0x003CED20",
         "steam_167": "0x003CEB20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19798,
+      "name": "GUID_GetNodeId",
+      "cpp_identifier": "GUID_GetNodeId",
+      "kind": "function",
+      "signature": "uint16_t GUID_GetNodeId(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by GUID_NextTimestamp; caches a 16-bit machine node ID derived from Hash_CRC16 of the 6-byte MAC address from s3al_fn_19797, falling back to RandomMersenneTwister_NextUInt32Uniform(0xffff).",
+      "rvas": {
+        "retail_167": "0x003CEE60",
+        "steam_167": "0x003CEC60",
         "ea_169": null,
         "origin_169": null
       }
@@ -160864,6 +161956,34 @@
       }
     },
     {
+      "id": 20257,
+      "name": "UserToolUtils_CollectionMap_Insert",
+      "cpp_identifier": "UserToolUtils_CollectionMap_Insert",
+      "kind": "function",
+      "signature": "uint32_t * UserToolUtils_CollectionMap_Insert(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by CollectionsManager_LoadCollection; queries UserToolUtils_LowerBoundCollection by 64-bit key and inserts via s3al_fn_20256 if absent, returning {iterator, inserted}.",
+      "rvas": {
+        "retail_167": "0x003E0C50",
+        "steam_167": "0x003E0830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20259,
+      "name": "UI_CollectionsManager_CollectionMap_InsertWithHint",
+      "cpp_identifier": "UI_CollectionsManager_CollectionMap_InsertWithHint",
+      "kind": "function",
+      "signature": "uint32_t * UI_CollectionsManager_CollectionMap_InsertWithHint(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by UI_CollectionsManager_CollectionMap_GetOrInsert; performs hinted ordered-vector insert for 0x90-byte uint64-keyed collection entries using s3al_fn_20257/s3al_fn_20254/s3al_fn_20221.",
+      "rvas": {
+        "retail_167": "0x003E0D30",
+        "steam_167": "0x003E0910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20260,
       "name": "UserToolUtils_CreateNewCollection",
       "cpp_identifier": "UserToolUtils_CreateNewCollection",
@@ -163916,6 +165036,34 @@
       }
     },
     {
+      "id": 20594,
+      "name": "UISoundManager_SoundGroupsMap_FreeSubtree",
+      "cpp_identifier": "UISoundManager_SoundGroupsMap_FreeSubtree",
+      "kind": "function",
+      "signature": "void UISoundManager_SoundGroupsMap_FreeSubtree(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Recursively frees UISoundManager_SoundGroupsMap RBTree nodes and embedded string buffers via Memory_FreeIfNonNull, called by UISoundManager_SoundGroupsMap_FreeNodes and GetOrInsert.",
+      "rvas": {
+        "retail_167": "0x003ED0D0",
+        "steam_167": "0x003ECDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20598,
+      "name": "UISoundManager_SoundGroupsMap_CopyConstruct",
+      "cpp_identifier": "UISoundManager_SoundGroupsMap_CopyConstruct",
+      "kind": "function",
+      "signature": "void UISoundManager_SoundGroupsMap_CopyConstruct(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a UISoundManager_SoundGroupsMap RBTree header and clones nodes recursively via s3al_fn_20596, adjacent to SoundGroupsMap_FreeNodes and DoInsertValue.",
+      "rvas": {
+        "retail_167": "0x003ED3A0",
+        "steam_167": "0x003ED0B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20599,
       "name": "UISoundManager_SoundGroupsMap_FreeNodes",
       "cpp_identifier": "UISoundManager_SoundGroupsMap_FreeNodes",
@@ -164331,6 +165479,20 @@
       "rvas": {
         "retail_167": "0x003F1010",
         "steam_167": "0x003F0C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20676,
+      "name": "TriggerHookTable_EraseNode",
+      "cpp_identifier": "TriggerHookTable_EraseNode",
+      "kind": "function",
+      "signature": "int * TriggerHookTable_EraseNode(int *param_1,uint32_t *param_2,int *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by UiTriggerHooks_RemoveByHandle near TriggerHookTable_ClearBuckets; advances the bucket iterator, unlinks the node from *param_3, releases param_2[8] via vslot +0x04, and recycles in-pool nodes ([+0x24, +0x28)) to freelist +0x1c.",
+      "rvas": {
+        "retail_167": "0x003F11B0",
+        "steam_167": "0x003F0DB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -165274,6 +166436,20 @@
       }
     },
     {
+      "id": 20799,
+      "name": "WordKeyMapNext36_InsertRange",
+      "cpp_identifier": "WordKeyMapNext36_InsertRange",
+      "kind": "function",
+      "signature": "void WordKeyMapNext36_InsertRange(int param_1,int param_2,int param_3,uint32_t param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by NestedMapChainsNext36_CopyAssign; reserves prime bucket capacity via HashGrowth_SelectPrimeCapacity and WordKeyMapNext36_Rehash before inserting 0x24-byte source nodes via s3al_fn_20798.",
+      "rvas": {
+        "retail_167": "0x003F4A30",
+        "steam_167": "0x003F52E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20800,
       "name": "SACS_LogString",
       "cpp_identifier": "SACS_LogString",
@@ -165703,6 +166879,34 @@
       "rvas": {
         "retail_167": "0x003F7D40",
         "steam_167": "0x003F8480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20865,
+      "name": "SacsDecisionMakerSetCustomVector_UninitializedCopy",
+      "cpp_identifier": "SacsDecisionMakerSetCustomVector_UninitializedCopy",
+      "kind": "function",
+      "signature": "int * SacsDecisionMakerSetCustomVector_UninitializedCopy(int *param_1,uint32_t *param_2,uint32_t *param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x24 elements copying a dword and calling WordSet_CopyConstruct, called exclusively by SacsDecisionMakerSetCustomVector_InsertValues.",
+      "rvas": {
+        "retail_167": "0x003F7DA0",
+        "steam_167": "0x003F84E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20866,
+      "name": "SacsDecisionMakerSetCustomVector_UninitializedFillN",
+      "cpp_identifier": "SacsDecisionMakerSetCustomVector_UninitializedFillN",
+      "kind": "function",
+      "signature": "void SacsDecisionMakerSetCustomVector_UninitializedFillN(uint32_t *param_1,int param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x24 elements copying a dword and calling WordSet_CopyConstruct, called exclusively by SacsDecisionMakerSetCustomVector_InsertValues.",
+      "rvas": {
+        "retail_167": "0x003F7DF0",
+        "steam_167": "0x003F8530",
         "ea_169": null,
         "origin_169": null
       }
@@ -169194,6 +170398,20 @@
       }
     },
     {
+      "id": 21261,
+      "name": "Object_GetSkeletonBoneIndex",
+      "cpp_identifier": "Object_GetSkeletonBoneIndex",
+      "kind": "function",
+      "signature": "uint32_t Object_GetSkeletonBoneIndex(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called 3 times by Swarm_SetTargetObjectAndSlotOrBone; retrieves the _g_CompBit_Animation component via Object_GetComponentByMask, fetches its skeleton through vtable +0x20, looks up the bone in Skeleton_BoneHashTable_Find, and returns the i",
+      "rvas": {
+        "retail_167": "0x0040D610",
+        "steam_167": "0x0040D990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21265,
       "name": "TransformComponent_SetParent",
       "cpp_identifier": "TransformComponent_SetParent",
@@ -170902,6 +172120,34 @@
       }
     },
     {
+      "id": 21632,
+      "name": "FootprintPolygon_UninitializedCopy",
+      "cpp_identifier": "FootprintPolygon_UninitializedCopy",
+      "kind": "function",
+      "signature": "int * FootprintPolygon_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Implements EASTL uninitialized_copy over 0x40-byte FootprintPolygon elements via FootprintPolygon_CopyConstruct; sits beside FootprintPolygon_CopyConstruct/CopyAssign and is called by FootprintPolygonVector_Insert and ObjectsFootprintPolygo",
+      "rvas": {
+        "retail_167": "0x0042B890",
+        "steam_167": "0x0042BF50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21633,
+      "name": "FootprintPolygonVector_CopyBackward",
+      "cpp_identifier": "FootprintPolygonVector_CopyBackward",
+      "kind": "function",
+      "signature": "int FootprintPolygonVector_CopyBackward(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL copy_backward loop for stride 0x40 FootprintPolygon elements invoking s3al_fn_13898, called by FootprintPolygonVector_Insert and ObjectsFootprintPolygonVector_InsertValues.",
+      "rvas": {
+        "retail_167": "0x0042B8D0",
+        "steam_167": "0x0042BF90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21637,
       "name": "PersistentLotRoutingData_Alloc",
       "cpp_identifier": "PersistentLotRoutingData_Alloc",
@@ -171429,6 +172675,62 @@
       "rvas": {
         "retail_167": "0x00435F00",
         "steam_167": "0x004363C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21705,
+      "name": "Routing_UnnamedFootprintPolygonVector_UninitializedCopy",
+      "cpp_identifier": "Routing_UnnamedFootprintPolygonVector_UninitializedCopy",
+      "kind": "function",
+      "signature": "int * Routing_UnnamedFootprintPolygonVector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x24 elements invoking copy-constructor s3al_fn_21704, called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x004360E0",
+        "steam_167": "0x00436540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21706,
+      "name": "Routing_UnnamedFootprintPolygonVector_UninitializedFillN",
+      "cpp_identifier": "Routing_UnnamedFootprintPolygonVector_UninitializedFillN",
+      "kind": "function",
+      "signature": "void Routing_UnnamedFootprintPolygonVector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x24 elements invoking copy-constructor s3al_fn_21704, called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues.",
+      "rvas": {
+        "retail_167": "0x00436120",
+        "steam_167": "0x00436580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21708,
+      "name": "Routing_UnnamedFootprintPolygonVector_CopyBackward",
+      "cpp_identifier": "Routing_UnnamedFootprintPolygonVector_CopyBackward",
+      "kind": "function",
+      "signature": "int Routing_UnnamedFootprintPolygonVector_CopyBackward(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues; copy-assigns 0x24-byte polygon entries backward using s3al_fn_21233.",
+      "rvas": {
+        "retail_167": "0x004361B0",
+        "steam_167": "0x00436610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21709,
+      "name": "Routing_UnnamedFootprintPolygonVector_Fill",
+      "cpp_identifier": "Routing_UnnamedFootprintPolygonVector_Fill",
+      "kind": "function",
+      "signature": "void Routing_UnnamedFootprintPolygonVector_Fill(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues; fills [first, last) of 0x24-byte polygon entries from param_3 using s3al_fn_21233.",
+      "rvas": {
+        "retail_167": "0x00436210",
+        "steam_167": "0x00436670",
         "ea_169": null,
         "origin_169": null
       }
@@ -174990,6 +176292,20 @@
       }
     },
     {
+      "id": 22653,
+      "name": "SimpleDownloadManifest_DestroyEntryRange",
+      "cpp_identifier": "SimpleDownloadManifest_DestroyEntryRange",
+      "kind": "function",
+      "signature": "void SimpleDownloadManifest_DestroyEntryRange(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by SimpleDownloadManifest_Destruct; iterates [param_1, param_2) at stride 0x28 freeing heap-allocated 8-bit string buffers at +0x10 (cap +0x18) and +0x00 (cap +0x08).",
+      "rvas": {
+        "retail_167": "0x00475EE0",
+        "steam_167": "0x00476AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22654,
       "name": "SIGS_MediaItemProxy_Construct",
       "cpp_identifier": "SIGS_MediaItemProxy_Construct",
@@ -175307,6 +176623,20 @@
       "rvas": {
         "retail_167": "0x0047A9D0",
         "steam_167": "0x0047B450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22706,
+      "name": "Utf16_CompareLowByteCaseFolded",
+      "cpp_identifier": "Utf16_CompareLowByteCaseFolded",
+      "kind": "function",
+      "signature": "uint32_t Utf16_CompareLowByteCaseFolded(int param_1,int param_2,int param_3,int param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called 3 times by BrowserWin_AddToHistory; compares two UTF-16 ranges over the shorter length using Utf16_CompareLowByteCaseFoldedPrefix and breaks ties by length returning -1, 0, or 1.",
+      "rvas": {
+        "retail_167": "0x005F0A90",
+        "steam_167": "0x0047BA60",
         "ea_169": null,
         "origin_169": null
       }
@@ -176315,6 +177645,20 @@
       "rvas": {
         "retail_167": "0x00482D30",
         "steam_167": "0x00483830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22939,
+      "name": "EASTL_String8_Compare",
+      "cpp_identifier": "EASTL_String8_Compare",
+      "kind": "function",
+      "signature": "uint32_t EASTL_String8_Compare(int *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Compares two 8-bit string begin/end ranges via EASTL_CharTraits_Compare over the shorter length and returns -1, 0, or 1 on prefix match.",
+      "rvas": {
+        "retail_167": "0x00482FA0",
+        "steam_167": "0x00483AA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -178490,6 +179834,20 @@
       }
     },
     {
+      "id": 23296,
+      "name": "AVIParser_OpenFileStream",
+      "cpp_identifier": "AVIParser_OpenFileStream",
+      "kind": "function",
+      "signature": "uint32_t AVIParser_OpenFileStream(int param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by AVIParser_OpenFile; closes any existing stream via s3al_fn_23283, checks EAIO_FileExistsW, sets path and opens the stream interface at +0xec, storing open state at +0x327.",
+      "rvas": {
+        "retail_167": "0x0049AA60",
+        "steam_167": "0x0049B570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23297,
       "name": "AVIParser_ParseRiffChunks",
       "cpp_identifier": "AVIParser_ParseRiffChunks",
@@ -178821,6 +180179,20 @@
       "rvas": {
         "retail_167": "0x0049D540",
         "steam_167": "0x0049E200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23337,
+      "name": "SIGS_VideoFrameResampler_FilterList_Reserve",
+      "cpp_identifier": "SIGS_VideoFrameResampler_FilterList_Reserve",
+      "kind": "function",
+      "signature": "void SIGS_VideoFrameResampler_FilterList_Reserve(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SIGS_VideoFrameResampler_BuildFilterList; grows 0x10-byte vector capacity by allocating via s3al_fn_13691, destroying old elements via s3al_fn_14203, and freeing the old buffer.",
+      "rvas": {
+        "retail_167": "0x0049D560",
+        "steam_167": "0x0049E220",
         "ea_169": null,
         "origin_169": null
       }
@@ -179759,6 +181131,34 @@
       "rvas": {
         "retail_167": "0x004A71C0",
         "steam_167": "0x004A7D00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23615,
+      "name": "Stream_ReadString8",
+      "cpp_identifier": "Stream_ReadString8",
+      "kind": "function",
+      "signature": "bool Stream_ReadString8(int *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Reads a uint32 length via Stream_ReadUInt32, resizes the output eastl::string8 via s3al_fn_3446, and reads length bytes from stream vtable +0x30.",
+      "rvas": {
+        "retail_167": "0x004A7200",
+        "steam_167": "0x004A7D40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23616,
+      "name": "Stream_ReadString16",
+      "cpp_identifier": "Stream_ReadString16",
+      "kind": "function",
+      "signature": "bool Stream_ReadString16(int *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Reads a uint32 length via Stream_ReadUInt32, resizes the output eastl::string16 via s3al_fn_3540, and reads length*2 bytes from stream vtable +0x30.",
+      "rvas": {
+        "retail_167": "0x004A7270",
+        "steam_167": "0x004A7DB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -182172,6 +183572,20 @@
       }
     },
     {
+      "id": 24161,
+      "name": "Swarm_CameraEffect_WriteCallback",
+      "cpp_identifier": "Swarm_CameraEffect_WriteCallback",
+      "kind": "function",
+      "signature": "void Swarm_CameraEffect_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Registered as a function pointer in Swarm_RegisterEffectFactories adjacent to Swarm_RegisterCameraEffect and ArgScript_CameraEffect_*; forwards (param_2, param_1) to stream writer s3al_fn_24160.",
+      "rvas": {
+        "retail_167": "0x004C6880",
+        "steam_167": "0x004C7D30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24162,
       "name": "ArgScript_CameraEffect_DeletingDtor",
       "cpp_identifier": "ArgScript_CameraEffect_DeletingDtor",
@@ -184365,6 +185779,20 @@
       "rvas": {
         "retail_167": "0x004DBA30",
         "steam_167": "0x004DCD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24395,
+      "name": "Swarm_cGameDescription_WriteCallback",
+      "cpp_identifier": "Swarm_cGameDescription_WriteCallback",
+      "kind": "function",
+      "signature": "void Swarm_cGameDescription_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Registered as a function pointer in Swarm_RegisterEffectFactories directly before Swarm_cGameDescription_ReadFromStream; forwards (param_2, param_1) to stream writer s3al_fn_24394.",
+      "rvas": {
+        "retail_167": "0x004DBB30",
+        "steam_167": "0x004DCE60",
         "ea_169": null,
         "origin_169": null
       }
@@ -188234,6 +189662,20 @@
       }
     },
     {
+      "id": 24864,
+      "name": "SwarmSequenceDescriptionEffectVector_CopyRange",
+      "cpp_identifier": "SwarmSequenceDescriptionEffectVector_CopyRange",
+      "kind": "function",
+      "signature": "uint32_t * SwarmSequenceDescriptionEffectVector_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Copies stride-0x18 elements assigning the eastl::string8 at +8 via eastl_String8_AssignRange; called by SwarmSequenceDescriptionEffectVector_Erase.",
+      "rvas": {
+        "retail_167": "0x0050DDC0",
+        "steam_167": "0x0050F380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24869,
       "name": "Swarm_SequenceEffectCommand_Construct",
       "cpp_identifier": "Swarm_SequenceEffectCommand_Construct",
@@ -190012,6 +191454,20 @@
       }
     },
     {
+      "id": 25219,
+      "name": "Swarm_MapsDescription_WriteCallback",
+      "cpp_identifier": "Swarm_MapsDescription_WriteCallback",
+      "kind": "function",
+      "signature": "void Swarm_MapsDescription_WriteCallback(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Registered as a function pointer in Swarm_RegisterEffectFactories adjacent to Swarm_MapsDescription_Init and MapsDesc_Alloc; forwards (param_2, param_1) to stream writer s3al_fn_25218.",
+      "rvas": {
+        "retail_167": "0x0051E890",
+        "steam_167": "0x0051FF70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25220,
       "name": "ArgScript_EffectMap_ParseLine",
       "cpp_identifier": "ArgScript_EffectMap_ParseLine",
@@ -190665,6 +192121,20 @@
       "rvas": {
         "retail_167": "0x00524E30",
         "steam_167": "0x005264A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25327,
+      "name": "Sims3DecalManager_FreeEntrySubtree",
+      "cpp_identifier": "Sims3DecalManager_FreeEntrySubtree",
+      "kind": "function",
+      "signature": "void Sims3DecalManager_FreeEntrySubtree(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by Swarm_Sims3DecalManager_Construct and Sims3DecalManager_RBTree_FreeSubtree; recursively frees child nodes, releases the object at +0x14 through vtable +0x8, and calls Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x00524FA0",
+        "steam_167": "0x00526610",
         "ea_169": null,
         "origin_169": null
       }
@@ -191743,6 +193213,34 @@
       "rvas": {
         "retail_167": "0x00533300",
         "steam_167": "0x00534710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25543,
+      "name": "ObjectsFootprintPolygonVector_UninitializedFillN",
+      "cpp_identifier": "ObjectsFootprintPolygonVector_UninitializedFillN",
+      "kind": "function",
+      "signature": "void ObjectsFootprintPolygonVector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x40 elements invoking FootprintPolygon_CopyConstruct, called exclusively by ObjectsFootprintPolygonVector_InsertValues.",
+      "rvas": {
+        "retail_167": "0x00533340",
+        "steam_167": "0x00534750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25544,
+      "name": "ObjectsFootprintPolygonVector_FillRange",
+      "cpp_identifier": "ObjectsFootprintPolygonVector_FillRange",
+      "kind": "function",
+      "signature": "void ObjectsFootprintPolygonVector_FillRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ObjectsFootprintPolygonVector_InsertValues to fill [param_1, param_2) with stride-0x40 copies of *param_3, copying header fields and nested vector via s3al_fn_13898.",
+      "rvas": {
+        "retail_167": "0x00533370",
+        "steam_167": "0x00534780",
         "ea_169": null,
         "origin_169": null
       }
@@ -192854,6 +194352,20 @@
       }
     },
     {
+      "id": 25665,
+      "name": "ObjectCatalog_TryFindByTypedKey",
+      "cpp_identifier": "ObjectCatalog_TryFindByTypedKey",
+      "kind": "function",
+      "signature": "uint32_t ObjectCatalog_TryFindByTypedKey(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Checks global catalog pointer _DAT_011ee034 before delegating to ObjectCatalog_FindByTypedKey.",
+      "rvas": {
+        "retail_167": "0x0053A190",
+        "steam_167": "0x0053B880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25666,
       "name": "ObjectCatalog_TryGetSurfaceCutoutKey",
       "cpp_identifier": "ObjectCatalog_TryGetSurfaceCutoutKey",
@@ -193255,6 +194767,34 @@
       "rvas": {
         "retail_167": "0x0053B930",
         "steam_167": "0x0053CF30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25702,
+      "name": "VisualProxyResKey_CopyConstruct",
+      "cpp_identifier": "VisualProxyResKey_CopyConstruct",
+      "kind": "function",
+      "signature": "void VisualProxyResKey_CopyConstruct(uint8_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by VisualProxyResKeyVector_InsertValues to copy-construct a 0x14-byte VisualProxyResKey element (byte at +0x00 plus EASTL vector of 0x10-byte records copied via s3al_fn_32188 and FourWordRecords_CopyForwardAndWriteEnd).",
+      "rvas": {
+        "retail_167": "0x0053BA90",
+        "steam_167": "0x0053D060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25706,
+      "name": "VisualProxyResKeyVector_CopyBackward",
+      "cpp_identifier": "VisualProxyResKeyVector_CopyBackward",
+      "kind": "function",
+      "signature": "uint8_t * VisualProxyResKeyVector_CopyBackward(int param_1,int param_2,uint8_t *param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by VisualProxyResKeyVector_InsertValues to copy stride-0x14 VisualProxyResKey elements backward from param_2 down to param_1 into param_3 using s3al_fn_16157 for the nested vector at +0x04.",
+      "rvas": {
+        "retail_167": "0x0053BCB0",
+        "steam_167": "0x0053D280",
         "ea_169": null,
         "origin_169": null
       }
@@ -198412,6 +199952,20 @@
       }
     },
     {
+      "id": 26440,
+      "name": "TreeComponentVectorMap_DoInsertUnique",
+      "cpp_identifier": "TreeComponentVectorMap_DoInsertUnique",
+      "kind": "function",
+      "signature": "uint32_t * TreeComponentVectorMap_DoInsertUnique(uint32_t *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertUnique searching from root (in_ECX+0x0c) by 2-int key comparison and using EASTL_RBTreeDecrement, called exclusively by TreeComponentVectorMap_InsertHint.",
+      "rvas": {
+        "retail_167": "0x0055D010",
+        "steam_167": "0x0055E650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26441,
       "name": "TreeComponentVectorMap_GetOrInsert",
       "cpp_identifier": "TreeComponentVectorMap_GetOrInsert",
@@ -202290,6 +203844,20 @@
       }
     },
     {
+      "id": 27102,
+      "name": "UInt128HashMap_Find",
+      "cpp_identifier": "UInt128HashMap_Find",
+      "kind": "function",
+      "signature": "void UInt128HashMap_Find(int *param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL hashtable lookup by 128-bit key using UInt128_ToUInt64 and UInt128_Equal, returning a {node, bucket} iterator pair; called by DownloadContent_ContentManager_LoadPackageStringTables.",
+      "rvas": {
+        "retail_167": "0x00584F20",
+        "steam_167": "0x00586600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27104,
       "name": "DownloadContent_DBCacheEntryList_PushBack",
       "cpp_identifier": "DownloadContent_DBCacheEntryList_PushBack",
@@ -202691,6 +204259,20 @@
       "rvas": {
         "retail_167": "0x0058CC40",
         "steam_167": "0x0058E220",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27240,
+      "name": "DownloadContent_InstallTransactionContext_Destruct",
+      "cpp_identifier": "DownloadContent_InstallTransactionContext_Destruct",
+      "kind": "function",
+      "signature": "void DownloadContent_InstallTransactionContext_Destruct(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Destroys the transaction context fields (0x00..0x8c) via Memory_FreeIfNonNull and container cleanup helpers, positioned right after DownloadContent_InstallTransactionContext_Construct and called by DownloadContent_InstallArchive and Downloa",
+      "rvas": {
+        "retail_167": "0x0058CD20",
+        "steam_167": "0x0058E300",
         "ea_169": null,
         "origin_169": null
       }
@@ -203550,6 +205132,20 @@
       }
     },
     {
+      "id": 27412,
+      "name": "DownloadContent_ManifestEntry_CopyConstruct",
+      "cpp_identifier": "DownloadContent_ManifestEntry_CopyConstruct",
+      "kind": "function",
+      "signature": "void DownloadContent_ManifestEntry_CopyConstruct(uint8_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by DownloadContent_CopyPackageContents and DownloadContent_Manifest_EntryVector_Insert; copy-constructs a 0x34-byte entry holding a leading byte, a 16-byte record at +0x04, and two 16-byte-element vectors at +0x14 and +0x24 via FourW",
+      "rvas": {
+        "retail_167": "0x0059BD30",
+        "steam_167": "0x0059D510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27414,
       "name": "eastl_fixed_string8_ConstructCStr",
       "cpp_identifier": "eastl_fixed_string8_ConstructCStr",
@@ -203657,6 +205253,20 @@
       "rvas": {
         "retail_167": "0x0059D570",
         "steam_167": "0x0059ED50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27431,
+      "name": "eastl_FixedString256Vector_Insert",
+      "cpp_identifier": "eastl_FixedString256Vector_Insert",
+      "kind": "function",
+      "signature": "void eastl_FixedString256Vector_Insert(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by eastl_String_Split to insert a 0x110-byte fixed_string<char, 256> (buffer at +0x10, capacity at +0x10f) into an EASTL vector with 2x growth reallocation.",
+      "rvas": {
+        "retail_167": "0x0059D6D0",
+        "steam_167": "0x0059EEB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -204595,6 +206205,20 @@
       "rvas": {
         "retail_167": "0x005A6660",
         "steam_167": "0x005A8000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27586,
+      "name": "DownloadContent_ManifestEntryVector_DestroyRange",
+      "cpp_identifier": "DownloadContent_ManifestEntryVector_DestroyRange",
+      "kind": "function",
+      "signature": "void DownloadContent_ManifestEntryVector_DestroyRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by DownloadContent_Manifest_EntryVector_Insert, DownloadContent_Manifest_Destruct, and DownloadContent_Manifest_MetaData_ParseXmlStream; frees the +0x24 and +0x14 vector buffers across a range of 0x34-byte manifest entries via Memory",
+      "rvas": {
+        "retail_167": "0x005A6700",
+        "steam_167": "0x005A80A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -206504,6 +208128,20 @@
       }
     },
     {
+      "id": 27848,
+      "name": "UInt128_ToHexEastlString16",
+      "cpp_identifier": "UInt128_ToHexEastlString16",
+      "kind": "function",
+      "signature": "void UInt128_ToHexEastlString16(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Calls UInt128_ToHexStringW into a 260-byte stack buffer, computes its wide-string length, and assigns it to an eastl::string16; called by DownloadContent_ResetTempDirectory beside DownloadContent_ExportCatalogObject.",
+      "rvas": {
+        "retail_167": "0x005BF940",
+        "steam_167": "0x005C1180",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27854,
       "name": "PatternListUtils_RemapKeys",
       "cpp_identifier": "PatternListUtils_RemapKeys",
@@ -207190,6 +208828,20 @@
       }
     },
     {
+      "id": 27955,
+      "name": "Sims3Pack_PackagedFileVector_AddEntry",
+      "cpp_identifier": "Sims3Pack_PackagedFileVector_AddEntry",
+      "kind": "function",
+      "signature": "void Sims3Pack_PackagedFileVector_AddEntry(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by DownloadContent_CreateSims3PackFromPackage; appends a packaged file entry, computes its CRC64 via DownloadContent_ComputeFileCRC64, and writes param_2 and (byte)param_1 to the trailing entry fields.",
+      "rvas": {
+        "retail_167": "0x005C7450",
+        "steam_167": "0x005C8C80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27956,
       "name": "Sims3Pack_ParseManifestXml",
       "cpp_identifier": "Sims3Pack_ParseManifestXml",
@@ -207722,6 +209374,34 @@
       }
     },
     {
+      "id": 28017,
+      "name": "DownloadContent_RegisterSimContentHandlers",
+      "cpp_identifier": "DownloadContent_RegisterSimContentHandlers",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_RegisterSimContentHandlers(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by DownloadContent_RegisterContentHandlers; hashes the 'Sim' string via Hash_FNV1_32StringNullSafe and registers content handlers for Sim resource type IDs (0x34aeecb, 0x33a1435, 0x341acc9, 0x25ed6f4, 0x4f51033, 0xdea2951",
+      "rvas": {
+        "retail_167": "0x005CBC40",
+        "steam_167": "0x005CD740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28018,
+      "name": "DownloadContent_UnregisterSimContentHandlers",
+      "cpp_identifier": "DownloadContent_UnregisterSimContentHandlers",
+      "kind": "function",
+      "signature": "void DownloadContent_UnregisterSimContentHandlers(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by DownloadContent_UnregisterContentHandlers; hashes the 'Sim' string via Hash_FNV1_32StringNullSafe and unregisters the same Sim resource type IDs (plus 0x4f88964) registered by 0x005CBC40, adjacent to SimExportCallbackH",
+      "rvas": {
+        "retail_167": "0x005CBD80",
+        "steam_167": "0x005CD880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28020,
       "name": "SimExportCallbackHandler_Release",
       "cpp_identifier": "SimExportCallbackHandler_Release",
@@ -207857,6 +209537,20 @@
       "rvas": {
         "retail_167": "0x005D0130",
         "steam_167": "0x005D1B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28075,
+      "name": "String8HashMap_Find",
+      "cpp_identifier": "String8HashMap_Find",
+      "kind": "function",
+      "signature": "void String8HashMap_Find(int *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL hashtable lookup computing FNV-1a 32-bit hash (0x811c9dc5, 0x1000193) and comparing via eastl_string_Equals; called by StoreItemsManager_UpdatePurchasedItems.",
+      "rvas": {
+        "retail_167": "0x005D0D40",
+        "steam_167": "0x005D2790",
         "ea_169": null,
         "origin_169": null
       }
@@ -209220,6 +210914,20 @@
       }
     },
     {
+      "id": 28415,
+      "name": "EASTL_basic_string16_append_sprintf",
+      "cpp_identifier": "EASTL_basic_string16_append_sprintf",
+      "kind": "function",
+      "signature": "uint32_t EASTL_basic_string16_append_sprintf(uint32_t param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by DebugStats_RenderOverlay; varargs wrapper forwarding param_2 and &param_3 directly to EASTL_basic_string16_append_sprintf_va_list.",
+      "rvas": {
+        "retail_167": "0x005E1AB0",
+        "steam_167": "0x005E32E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28417,
       "name": "VideoRecordingService_SetFileName",
       "cpp_identifier": "VideoRecordingService_SetFileName",
@@ -209304,6 +211012,20 @@
       }
     },
     {
+      "id": 28440,
+      "name": "RADSDK_RadCellsVector_DestroyRange",
+      "cpp_identifier": "RADSDK_RadCellsVector_DestroyRange",
+      "kind": "function",
+      "signature": "void RADSDK_RadCellsVector_DestroyRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Frees member pointer at +0x14 via GeneralAllocator_Free across stride-0x4b8 elements; called by RADSDK_RadCellsVector_Reserve.",
+      "rvas": {
+        "retail_167": "0x005E2E50",
+        "steam_167": "0x005E4600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28443,
       "name": "RADSDK_AdGeometry_ClipVerts",
       "cpp_identifier": "RADSDK_AdGeometry_ClipVerts",
@@ -209369,6 +211091,20 @@
       "rvas": {
         "retail_167": "0x005E3820",
         "steam_167": "0x005E4FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28457,
+      "name": "RADSDK_RadCellsVector_Resize",
+      "cpp_identifier": "RADSDK_RadCellsVector_Resize",
+      "kind": "function",
+      "signature": "void RADSDK_RadCellsVector_Resize(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL vector resize for stride-0x4b8 RadCell elements, growing with default-constructed elements or erasing the tail; called by InGameAdService_RequestCellContent.",
+      "rvas": {
+        "retail_167": "0x005E38A0",
+        "steam_167": "0x005E5050",
         "ea_169": null,
         "origin_169": null
       }
@@ -211278,6 +213014,20 @@
       }
     },
     {
+      "id": 28807,
+      "name": "ProtoHttpManager_ReceiveHeaderCallback",
+      "cpp_identifier": "ProtoHttpManager_ReceiveHeaderCallback",
+      "kind": "function",
+      "signature": "uint32_t ProtoHttpManager_ReceiveHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Registered as the 4-parameter callback (3rd argument) to DirtySDK_HttpManagerCallback in ProtoHttpManager_CreateAndConfigure; forwards to s3al_fn_28805, which handles 'Content-Length', '%d', and 'Location'.",
+      "rvas": {
+        "retail_167": "0x005F2090",
+        "steam_167": "0x005F38B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28808,
       "name": "SIGS_BuildNetworkErrorMessage",
       "cpp_identifier": "SIGS_BuildNetworkErrorMessage",
@@ -211287,6 +213037,20 @@
       "rvas": {
         "retail_167": "0x005F20C0",
         "steam_167": "0x005F38E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28815,
+      "name": "ProtoHttpManager_CustomHeaderCallback",
+      "cpp_identifier": "ProtoHttpManager_CustomHeaderCallback",
+      "kind": "function",
+      "signature": "void ProtoHttpManager_CustomHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Registered as the 6-parameter callback (2nd argument) to DirtySDK_HttpManagerCallback in ProtoHttpManager_CreateAndConfigure; forwards to s3al_fn_28814, which handles 'host', 'http', and 'transfer-encoding'.",
+      "rvas": {
+        "retail_167": "0x005F2FD0",
+        "steam_167": "0x005F47F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -211609,6 +213373,20 @@
       "rvas": {
         "retail_167": "0x005F4B50",
         "steam_167": "0x005F63A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28864,
+      "name": "StoreService_UploadDownloadProxy_Construct",
+      "cpp_identifier": "StoreService_UploadDownloadProxy_Construct",
+      "kind": "function",
+      "signature": "void StoreService_UploadDownloadProxy_Construct(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Initializes vtables and refcount and calls Sims3UploadDownloadServiceProxy_Construct; called by StoreService_Alloc and paired with StoreService_UploadDownloadProxy_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x005F5340",
+        "steam_167": "0x005F6B70",
         "ea_169": null,
         "origin_169": null
       }
@@ -214092,6 +215870,20 @@
       }
     },
     {
+      "id": 29453,
+      "name": "gSOAP_soap_append_lab",
+      "cpp_identifier": "gSOAP_soap_append_lab",
+      "kind": "function",
+      "signature": "uint32_t gSOAP_soap_append_lab(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_append_lab: doubles look-ahead buffer capacity (+0x30b4) from 0x100, reallocates via malloc/j_memcpy/free, and sets error 0x14 on OOM; called by gsoap_peek_element.",
+      "rvas": {
+        "retail_167": "0x0060D560",
+        "steam_167": "0x0060EC50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29454,
       "name": "gsoap_revert",
       "cpp_identifier": "gsoap_revert",
@@ -214428,6 +216220,20 @@
       }
     },
     {
+      "id": 29484,
+      "name": "gSOAP_soap_strdup",
+      "cpp_identifier": "gSOAP_soap_strdup",
+      "kind": "function",
+      "signature": "int gSOAP_soap_strdup(uint32_t param_1,char *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_strdup: allocates strlen(s)+1 via gSOAP_soap_malloc and copies the C-string; called by gSOAP_instring.",
+      "rvas": {
+        "retail_167": "0x0060F330",
+        "steam_167": "0x00610A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29487,
       "name": "gSOAP_soap_match_tag",
       "cpp_identifier": "gSOAP_soap_match_tag",
@@ -214638,6 +216444,20 @@
       }
     },
     {
+      "id": 29508,
+      "name": "gSOAP_soap_flush",
+      "cpp_identifier": "gSOAP_soap_flush",
+      "kind": "function",
+      "signature": "uint32_t gSOAP_soap_flush(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_flush: resets bufidx (+0x3094) and calls gSOAP_soap_flush_raw on soap buffer (+0x30bc); called by gsoap_connect_command.",
+      "rvas": {
+        "retail_167": "0x00611890",
+        "steam_167": "0x00612F80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29510,
       "name": "gsoap_get",
       "cpp_identifier": "gsoap_get",
@@ -214731,6 +216551,20 @@
       "rvas": {
         "retail_167": "0x00613C20",
         "steam_167": "0x00615310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29520,
+      "name": "gSOAP_soap_get_header_attribute",
+      "cpp_identifier": "gSOAP_soap_get_header_attribute",
+      "kind": "function",
+      "signature": "uint8_t * gSOAP_soap_get_header_attribute(int param_1,char *param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Matches upstream gSOAP stdsoap2.c soap_get_header_attribute: decodes attribute keys/values with delimiters \"=,;\" and \",;\", compares keys via gSOAP_soap_tag_cmp, returns soap+0x134bc (0x400-byte tmpbuf) on match, and is called 7 times by gSO",
+      "rvas": {
+        "retail_167": "0x00614170",
+        "steam_167": "0x00615860",
         "ea_169": null,
         "origin_169": null
       }
@@ -215179,6 +217013,20 @@
       "rvas": {
         "retail_167": "0x00617DB0",
         "steam_167": "0x006194A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29564,
+      "name": "gSOAP_soap_element_begin_out",
+      "cpp_identifier": "gSOAP_soap_element_begin_out",
+      "kind": "function",
+      "signature": "uint32_t gSOAP_soap_element_begin_out(int param_1,char *param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_element_begin_out: skips tags starting with '-', calls gsoap_element, and finalizes opening tag with s3al_fn_29557 (xmlns:%s, =\", />); called by gsoap_out_bool.",
+      "rvas": {
+        "retail_167": "0x00618150",
+        "steam_167": "0x00619840",
         "ea_169": null,
         "origin_169": null
       }
@@ -223187,6 +225035,20 @@
       "rvas": {
         "retail_167": "0x00647CB0",
         "steam_167": "0x00649570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30520,
+      "name": "VisualProxyResKeyVector_DestroyRange",
+      "cpp_identifier": "VisualProxyResKeyVector_DestroyRange",
+      "kind": "function",
+      "signature": "void VisualProxyResKeyVector_DestroyRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Frees member pointer at +4 via Memory_FreeIfNonNull across stride-0x14 elements; called by VisualProxyResKeyVector_InsertValues.",
+      "rvas": {
+        "retail_167": "0x0053BA60",
+        "steam_167": "0x006498E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -231928,6 +233790,34 @@
       }
     },
     {
+      "id": 32357,
+      "name": "LotLevels_TrimEmptyBasementLevels",
+      "cpp_identifier": "LotLevels_TrimEmptyBasementLevels",
+      "kind": "function",
+      "signature": "void LotLevels_TrimEmptyBasementLevels(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Increments minLevel (+0x17c) toward 0 while s3al_fn_32199 reports the basement level empty and updates via LotLevels_ApplyRangeAndNotify; called by BasementTool_ReleaseRegion.",
+      "rvas": {
+        "retail_167": "0x006CE1B0",
+        "steam_167": "0x006CF040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32358,
+      "name": "LotLevels_TrimEmptyLevels",
+      "cpp_identifier": "LotLevels_TrimEmptyLevels",
+      "kind": "function",
+      "signature": "void LotLevels_TrimEmptyLevels(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Calls LotLevels_TrimEmptyBasementLevels then decrements maxLevel (+0x180) toward 0 while s3al_fn_32199 succeeds, updating via LotLevels_ApplyRangeAndNotify; called by Lot_FinishLoad.",
+      "rvas": {
+        "retail_167": "0x006CE1F0",
+        "steam_167": "0x006CF080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32365,
       "name": "Lot_HasBasementAtLocation",
       "cpp_identifier": "Lot_HasBasementAtLocation",
@@ -232922,6 +234812,20 @@
       }
     },
     {
+      "id": 32493,
+      "name": "BuildEditErrorRecord_InitializeAtSegment",
+      "cpp_identifier": "BuildEditErrorRecord_InitializeAtSegment",
+      "kind": "function",
+      "signature": "void BuildEditErrorRecord_InitializeAtSegment(uint32_t param_1,int param_2,char *param_3,char param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called twice by MiscLotUtils_GetLinearAdjacentWallSections with error codes 0x8f and 0x8e; populates BuildEditErrorRecord fields, averages the 5-byte segment endpoints at level param_3[2] + (param_4 != 0), and resolves the position via LotP",
+      "rvas": {
+        "retail_167": "0x006D68B0",
+        "steam_167": "0x006D7730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32507,
       "name": "LotEditErrorList_FindError",
       "cpp_identifier": "LotEditErrorList_FindError",
@@ -233337,6 +235241,34 @@
       "rvas": {
         "retail_167": "0x006DDAB0",
         "steam_167": "0x006DE990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32648,
+      "name": "LotLODCreator_MakeHeap",
+      "cpp_identifier": "LotLODCreator_MakeHeap",
+      "kind": "function",
+      "signature": "int LotLODCreator_MakeHeap(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by LotLODCreator_PartialSort to build a heap over stride-0x1c elements by invoking adjust_heap (s3al_fn_32644) from ((n - 2) >> 1) + 1 down to 0.",
+      "rvas": {
+        "retail_167": "0x006DDBB0",
+        "steam_167": "0x006DEA90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32649,
+      "name": "LotLODCreator_SortHeap",
+      "cpp_identifier": "LotLODCreator_SortHeap",
+      "kind": "function",
+      "signature": "void LotLODCreator_SortHeap(uint32_t *param_1,int param_2,uint32_t param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by LotLODCreator_PartialSort to sort a heap of stride-0x1c elements by repeatedly moving the root to the tail and calling adjust_heap (s3al_fn_32644).",
+      "rvas": {
+        "retail_167": "0x006DDC30",
+        "steam_167": "0x006DEB10",
         "ea_169": null,
         "origin_169": null
       }
@@ -233972,6 +235904,20 @@
       }
     },
     {
+      "id": 32819,
+      "name": "LotWater_IsVertexBelowSeaLevel",
+      "cpp_identifier": "LotWater_IsVertexBelowSeaLevel",
+      "kind": "function",
+      "signature": "uint32_t LotWater_IsVertexBelowSeaLevel(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Samples the lot height grid via field +8 and returns true if below Lot_GetLocalSeaLevel; called by UserToolDebug_ShowFloorInfo.",
+      "rvas": {
+        "retail_167": "0x006EA630",
+        "steam_167": "0x006EC260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32821,
       "name": "LotTerrain_HasAnyPaintAtSample",
       "cpp_identifier": "LotTerrain_HasAnyPaintAtSample",
@@ -234037,6 +235983,20 @@
       "rvas": {
         "retail_167": "0x006EB350",
         "steam_167": "0x006ECFE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32835,
+      "name": "LotTerrain_Clear",
+      "cpp_identifier": "LotTerrain_Clear",
+      "kind": "function",
+      "signature": "void LotTerrain_Clear(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Clears initialized LotTerrain state (*in_ECX flag) and deletes owned sub-objects at +0xc8/+0xcc/+0xd0/+0xe4, called by LotTerrain_Import and Lot_DestroySubManagers.",
+      "rvas": {
+        "retail_167": "0x006EB490",
+        "steam_167": "0x006ED0E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -234616,6 +236576,20 @@
       }
     },
     {
+      "id": 32941,
+      "name": "QuadGenerationData_Subdivide",
+      "cpp_identifier": "QuadGenerationData_Subdivide",
+      "kind": "function",
+      "signature": "void QuadGenerationData_Subdivide(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by QuadGenerationData_Prepare; tests error threshold 0.2f (0x3e4ccccd) via s3al_fn_32925 and s3al_fn_32935, splits the quad rectangle via s3al_fn_32936, and updates the 4 child pointers at +0x18..+0x24.",
+      "rvas": {
+        "retail_167": "0x006F3A70",
+        "steam_167": "0x006F54A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32942,
       "name": "QuadGenerationData_DeletingDtor",
       "cpp_identifier": "QuadGenerationData_DeletingDtor",
@@ -234765,6 +236739,48 @@
       "rvas": {
         "retail_167": "0x006F5A90",
         "steam_167": "0x006F7450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32972,
+      "name": "TerrainLotDrawRecord_AdjustHeap",
+      "cpp_identifier": "TerrainLotDrawRecord_AdjustHeap",
+      "kind": "function",
+      "signature": "void TerrainLotDrawRecord_AdjustHeap(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Heap sift-down (adjust_heap) over stride-0x24 records using TerrainLotDrawRecord_CopyAssign and TerrainLotDrawRecord_PushHeap; called by TerrainLotDrawRecord_PartialSort.",
+      "rvas": {
+        "retail_167": "0x006F5B10",
+        "steam_167": "0x006F74D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32974,
+      "name": "TerrainLotDrawRecord_MakeHeap",
+      "cpp_identifier": "TerrainLotDrawRecord_MakeHeap",
+      "kind": "function",
+      "signature": "int TerrainLotDrawRecord_MakeHeap(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by TerrainLotDrawRecord_PartialSort to build a heap over stride-0x24 records using TerrainLotDrawRecord_CopyConstruct and adjust_heap (s3al_fn_32972).",
+      "rvas": {
+        "retail_167": "0x006F5BF0",
+        "steam_167": "0x006F75B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32975,
+      "name": "TerrainLotDrawRecord_SortHeap",
+      "cpp_identifier": "TerrainLotDrawRecord_SortHeap",
+      "kind": "function",
+      "signature": "int TerrainLotDrawRecord_SortHeap(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by TerrainLotDrawRecord_PartialSort to sort a heap of stride-0x24 records using TerrainLotDrawRecord_CopyConstruct, TerrainLotDrawRecord_CopyAssign, and adjust_heap (s3al_fn_32972).",
+      "rvas": {
+        "retail_167": "0x006F5C70",
+        "steam_167": "0x006F7630",
         "ea_169": null,
         "origin_169": null
       }
@@ -235596,6 +237612,20 @@
       }
     },
     {
+      "id": 33122,
+      "name": "FloorKey_Hash",
+      "cpp_identifier": "FloorKey_Hash",
+      "kind": "function",
+      "signature": "void FloorKey_Hash(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Computes 32-bit FNV-1 hash over a 0x40-byte floor key via Hash_FNV1_32(param_1, 0x40, 0x811c9dc5); called by FloorKeyMap_Find.",
+      "rvas": {
+        "retail_167": "0x006FBB80",
+        "steam_167": "0x006FD540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33129,
       "name": "Placement_QuantizeYawToOctant",
       "cpp_identifier": "Placement_QuantizeYawToOctant",
@@ -236291,6 +238321,20 @@
       "rvas": {
         "retail_167": "0x00701D70",
         "steam_167": "0x007036E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33294,
+      "name": "Object_GetRootOwner",
+      "cpp_identifier": "Object_GetRootOwner",
+      "kind": "function",
+      "signature": "int Object_GetRootOwner(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Walks TransformComponent owner links (+0x30) via Object_GetComponentByMask until null and returns the root owner object; called by UserToolWorldLotOperations_DeleteWorldObjectsInLot.",
+      "rvas": {
+        "retail_167": "0x00701F90",
+        "steam_167": "0x00703900",
         "ea_169": null,
         "origin_169": null
       }
@@ -239413,6 +241457,20 @@
       "rvas": {
         "retail_167": "0x007459B0",
         "steam_167": "0x007470C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33949,
+      "name": "WallGraph_HasVertexForCompactLocation",
+      "cpp_identifier": "WallGraph_HasVertexForCompactLocation",
+      "kind": "function",
+      "signature": "bool WallGraph_HasVertexForCompactLocation(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Returns whether WallGraph_FindVertexForCompactLocation(param_1) is non-null; called by MiscLotUtils_GetWallsMoveInfo.",
+      "rvas": {
+        "retail_167": "0x00746F20",
+        "steam_167": "0x00748630",
         "ea_169": null,
         "origin_169": null
       }
@@ -242918,6 +244976,20 @@
       }
     },
     {
+      "id": 34665,
+      "name": "RoutingPathPlanFootprintPolyVector_EraseRange",
+      "cpp_identifier": "RoutingPathPlanFootprintPolyVector_EraseRange",
+      "kind": "function",
+      "signature": "void RoutingPathPlanFootprintPolyVector_EraseRange(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by RoutingPathPlanFootprintPolyVector_Resize; shifts trailing 16-byte elements down via s3al_fn_13919, frees removed buffer pointers at +0x00, and shrinks the vector end pointer.",
+      "rvas": {
+        "retail_167": "0x0027DD90",
+        "steam_167": "0x0077E750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34668,
       "name": "RoadNetwork_DrawQuadClippedMeshTriangles",
       "cpp_identifier": "RoadNetwork_DrawQuadClippedMeshTriangles",
@@ -245550,6 +247622,20 @@
       }
     },
     {
+      "id": 35514,
+      "name": "TilePartCollectionMap_GetOrInsert",
+      "cpp_identifier": "TilePartCollectionMap_GetOrInsert",
+      "kind": "function",
+      "signature": "uint16_t * TilePartCollectionMap_GetOrInsert(uint16_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Looks up uint16_t key in hash map, inserts a default TilePartCollection_Construct entry when missing, and returns pointer to the mapped value; called by RoomManager_RebuildRoomLocations.",
+      "rvas": {
+        "retail_167": "0x008075C0",
+        "steam_167": "0x00808C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35516,
       "name": "RoomManager_InsertLevelLayers",
       "cpp_identifier": "RoomManager_InsertLevelLayers",
@@ -245937,6 +248023,20 @@
       "rvas": {
         "retail_167": "0x00809EE0",
         "steam_167": "0x0080B4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35560,
+      "name": "Sea_ReleaseResources",
+      "cpp_identifier": "Sea_ReleaseResources",
+      "kind": "function",
+      "signature": "void Sea_ReleaseResources(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Clears initialized flag (+8), releases each entry in vector (+0x2c8..+0x2cc) via Renderer_Sea_ReleaseResources, and zeroes +0x10; called by Sea_Destruct.",
+      "rvas": {
+        "retail_167": "0x00809F30",
+        "steam_167": "0x0080B510",
         "ea_169": null,
         "origin_169": null
       }
@@ -246889,6 +248989,20 @@
       "rvas": {
         "retail_167": "0x0019D7C0",
         "steam_167": "0x0081C390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35799,
+      "name": "StiltedFoundationManager_Entry_CopyConstruct",
+      "cpp_identifier": "StiltedFoundationManager_Entry_CopyConstruct",
+      "kind": "function",
+      "signature": "void StiltedFoundationManager_Entry_CopyConstruct(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a 0x70-byte StiltedFoundationManager hash-node payload using s3al_fn_35771, called by StiltedFoundationManager_AllocHashNode and FindOrCreate.",
+      "rvas": {
+        "retail_167": "0x0081B110",
+        "steam_167": "0x0081C7E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -249512,6 +251626,34 @@
       }
     },
     {
+      "id": 36399,
+      "name": "WallGraph_FindOrCreateVertex",
+      "cpp_identifier": "WallGraph_FindOrCreateVertex",
+      "kind": "function",
+      "signature": "int * WallGraph_FindOrCreateVertex(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Binary-searches sorted compact WallVertex vector (+0x0c/+0x10) by 3-byte location from WallVertex_InitializeCompactLocation and allocates/inserts a new 0x10-byte vertex if missing, called by WallGraph_CreateEdge.",
+      "rvas": {
+        "retail_167": "0x00843130",
+        "steam_167": "0x008444A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36411,
+      "name": "WallGraph_ResizeGrid",
+      "cpp_identifier": "WallGraph_ResizeGrid",
+      "kind": "function",
+      "signature": "void WallGraph_ResizeGrid(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by WallGraph_Reset and WallGraph_ReadResource; stores grid dimensions and ((dim+3)>>2) chunk counts, resizes the uint16 vector at +0x48 via UInt16Vector_ResizeZeroed, and initializes newly added entries to 0x8000.",
+      "rvas": {
+        "retail_167": "0x00843BE0",
+        "steam_167": "0x00844F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36413,
       "name": "WallGraph_LinkEdge",
       "cpp_identifier": "WallGraph_LinkEdge",
@@ -250394,6 +252536,20 @@
       }
     },
     {
+      "id": 36838,
+      "name": "WallVertex_AddIncidentEdge",
+      "cpp_identifier": "WallVertex_AddIncidentEdge",
+      "kind": "function",
+      "signature": "void WallVertex_AddIncidentEdge(uint32_t param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Tracks the minimum-angle incident edge at WallVertex+0x08 (using atan2 helper s3al_fn_36208) and increments incident edge count at +0x0c, called by WallGraph_LinkEdge.",
+      "rvas": {
+        "retail_167": "0x0085D4A0",
+        "steam_167": "0x0085D970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36841,
       "name": "WallVertex_InitializeCompactLocation",
       "cpp_identifier": "WallVertex_InitializeCompactLocation",
@@ -250403,6 +252559,20 @@
       "rvas": {
         "retail_167": "0x0085D530",
         "steam_167": "0x0085DA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36842,
+      "name": "WallVertex_FindInsertionEdgeByAngle",
+      "cpp_identifier": "WallVertex_FindInsertionEdgeByAngle",
+      "kind": "function",
+      "signature": "uint32_t WallVertex_FindInsertionEdgeByAngle(float param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Walks a WallVertex's circular incident edge list comparing edge angles via s3al_fn_36208 and returns QuadEdge_Oprev for insertion, called by WallGraph_LinkEdge.",
+      "rvas": {
+        "retail_167": "0x0085D580",
+        "steam_167": "0x0085DA50",
         "ea_169": null,
         "origin_169": null
       }
@@ -251621,6 +253791,20 @@
       "rvas": {
         "retail_167": "0x0086E170",
         "steam_167": "0x0086E320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37049,
+      "name": "ObjectManager_ClusterTrees",
+      "cpp_identifier": "ObjectManager_ClusterTrees",
+      "kind": "function",
+      "signature": "void ObjectManager_ClusterTrees(uint32_t param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): ObjectManager member (field +0x0C, near ObjectManager_NotifyExistingMembersInserted, called by UserToolWorldTreeClusterHelper_Retire) that delegates to Lot_ClusterTrees when *(int *)(*(int *)(this + 0x0C) + 0x54) != 0.",
+      "rvas": {
+        "retail_167": "0x0086E200",
+        "steam_167": "0x0086E3B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -253539,6 +255723,20 @@
       "rvas": {
         "retail_167": "0x0088DE30",
         "steam_167": "0x0088DED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37527,
+      "name": "CTCatalog_IntroSortElem16",
+      "cpp_identifier": "CTCatalog_IntroSortElem16",
+      "kind": "function",
+      "signature": "void CTCatalog_IntroSortElem16(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL introsort entry point for 16-byte elements (depth limit 2*log2(n), insertion-sort threshold 0x1c), called by CTCatalog_GetFeaturedMainMenuItemsFiltered and GetFeaturedItemsWithThumbnailFiltered.",
+      "rvas": {
+        "retail_167": "0x0088DF90",
+        "steam_167": "0x0088E030",
         "ea_169": null,
         "origin_169": null
       }
@@ -257604,6 +259802,34 @@
       }
     },
     {
+      "id": 38222,
+      "name": "SlotCandidates_InsertionSort",
+      "cpp_identifier": "SlotCandidates_InsertionSort",
+      "kind": "function",
+      "signature": "void SlotCandidates_InsertionSort(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): EASTL insertion_sort for stride 0x28 SlotCandidates elements, called exclusively by SlotCandidates_IntroSort (0x460-byte = 28-element threshold).",
+      "rvas": {
+        "retail_167": "0x008C8D00",
+        "steam_167": "0x008C8E50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38223,
+      "name": "SlotCandidates_UnguardedInsertionSort",
+      "cpp_identifier": "SlotCandidates_UnguardedInsertionSort",
+      "kind": "function",
+      "signature": "void SlotCandidates_UnguardedInsertionSort(int *param_1,int *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SlotCandidates_IntroSort at begin + 0x460 (28 * 0x28); performs an unguarded backward insertion sort over stride-0x28 elements comparing three ints and a float.",
+      "rvas": {
+        "retail_167": "0x008C8E40",
+        "steam_167": "0x008C8F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38228,
       "name": "Math_ShortestAngleDistance",
       "cpp_identifier": "Math_ShortestAngleDistance",
@@ -257627,6 +259853,20 @@
       "rvas": {
         "retail_167": "0x008C9870",
         "steam_167": "0x008C99C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38248,
+      "name": "SlotCandidates_IntroSortLoop",
+      "cpp_identifier": "SlotCandidates_IntroSortLoop",
+      "kind": "function",
+      "signature": "int SlotCandidates_IntroSortLoop(int param_1,int param_2,int param_3)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SlotCandidates_IntroSort; implements the recursive introsort loop over stride-0x28 elements (threshold 0x1c) using median (s3al_fn_38224), partition (s3al_fn_38245), and fallback s3al_fn_38246 at depth limit 0.",
+      "rvas": {
+        "retail_167": "0x008CA1E0",
+        "steam_167": "0x008CA200",
         "ea_169": null,
         "origin_169": null
       }
@@ -266522,6 +268762,20 @@
       }
     },
     {
+      "id": 39741,
+      "name": "UndoStack_NotifyStateChanged",
+      "cpp_identifier": "UndoStack_NotifyStateChanged",
+      "kind": "function",
+      "signature": "void UndoStack_NotifyStateChanged(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by UndoStack_Undo, UndoStack_Redo, and IC_UserToolUtils_UserToolGenericImpl; dispatches message 0x1140e909 via MessageDispatch_GetCurrent and forwards undo/redo vector counts.",
+      "rvas": {
+        "retail_167": "0x009397B0",
+        "steam_167": "0x00939550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39742,
       "name": "UserToolUndoManager_Construct",
       "cpp_identifier": "UserToolUndoManager_Construct",
@@ -266531,6 +268785,20 @@
       "rvas": {
         "retail_167": "0x00939800",
         "steam_167": "0x009395A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39745,
+      "name": "UserToolUndoManager_Clear",
+      "cpp_identifier": "UserToolUndoManager_Clear",
+      "kind": "function",
+      "signature": "void UserToolUndoManager_Clear(void)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): UserToolUndoManager method (near UserToolUndoManager_Construct, called by World_Save) that clears both command vectors by calling 0x00939830 on this+0x00 and releasing elements via vslot +0x8 and FootprintRefVec_ReleaseRange on this+0x10.",
+      "rvas": {
+        "retail_167": "0x009398B0",
+        "steam_167": "0x00939650",
         "ea_169": null,
         "origin_169": null
       }
@@ -269882,6 +272150,20 @@
       }
     },
     {
+      "id": 40342,
+      "name": "Weather_PrecipitationManager_EraseCells",
+      "cpp_identifier": "Weather_PrecipitationManager_EraseCells",
+      "kind": "function",
+      "signature": "int Weather_PrecipitationManager_EraseCells(int param_1,int param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Weather_PrecipitationManager_ResizeCells; shifts stride-0x14 cell elements [param_2, end) down to param_1 via s3al_fn_40334, releases trailing cells via Weather_PrecipitationManager_ReleaseCells, and updates the end po",
+      "rvas": {
+        "retail_167": "0x009666D0",
+        "steam_167": "0x009665D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40344,
       "name": "Weather_PrecipitationManager_Construct",
       "cpp_identifier": "Weather_PrecipitationManager_Construct",
@@ -269989,6 +272271,34 @@
       "rvas": {
         "retail_167": "0x00967A20",
         "steam_167": "0x00967920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40355,
+      "name": "Seasons_SnapPositionToTerrain",
+      "cpp_identifier": "Seasons_SnapPositionToTerrain",
+      "kind": "function",
+      "signature": "uint32_t Seasons_SnapPositionToTerrain(uint32_t *param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Seasons helper (near Seasons_IsGroundSplashExpired, called by Seasons_WrapAndFilterGroundSplashes) that guards on _DAT_011edbc4, calls Terrain_GetHeight, writes the returned Y height to param_1[1], and returns 1.",
+      "rvas": {
+        "retail_167": "0x00967AF0",
+        "steam_167": "0x009679F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40360,
+      "name": "Seasons_SampleGroundSplashPosition",
+      "cpp_identifier": "Seasons_SampleGroundSplashPosition",
+      "kind": "function",
+      "signature": "uint32_t Seasons_SampleGroundSplashPosition(float *param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by Seasons_SpawnMissingGroundSplashes, tries up to 3 times to draw uniform X/Z coordinates in a 20x20 area at (this+0x1C, this+0x24) via TreeVariation_DrawUniform, snaps Y via 0x00967AF0, and validates via 0x00967BF0.",
+      "rvas": {
+        "retail_167": "0x00967DB0",
+        "steam_167": "0x00967CB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -271590,6 +273900,20 @@
       }
     },
     {
+      "id": 40662,
+      "name": "Int64FieldPairs_InsertWithHint",
+      "cpp_identifier": "Int64FieldPairs_InsertWithHint",
+      "kind": "function",
+      "signature": "uint32_t * Int64FieldPairs_InsertWithHint(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Int64FieldPairs_GetValueSlot; signed int64 counterpart of nearby UInt64FieldPairs_InsertWithHint (0x00978920), validating hint position on stride-0x10 pairs before inserting in place or falling back to s3al_fn_40641.",
+      "rvas": {
+        "retail_167": "0x00978980",
+        "steam_167": "0x00978700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40665,
       "name": "UInt8FieldPairs_GetValueSlot",
       "cpp_identifier": "UInt8FieldPairs_GetValueSlot",
@@ -272710,6 +275034,34 @@
       }
     },
     {
+      "id": 41122,
+      "name": "mono_get_internal_call_addr",
+      "cpp_identifier": "mono_get_internal_call_addr",
+      "kind": "function",
+      "signature": "uint32_t mono_get_internal_call_addr(int param_1)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called by MonoScriptHost_BindDefaultEqualsMethods, lazily resolves and caches the result of mono_lookup_internal_call(param_1) into *(param_1 + 0x20) and returns it.",
+      "rvas": {
+        "retail_167": "0x0098A330",
+        "steam_167": "0x00989F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41149,
+      "name": "MonoScriptHost_AotMethodMap_Insert",
+      "cpp_identifier": "MonoScriptHost_AotMethodMap_Insert",
+      "kind": "function",
+      "signature": "void MonoScriptHost_AotMethodMap_Insert(uint8_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Called exclusively by MonoScriptHost_RegisterAotMethods (12 calls) to insert a 3-pointer AOT method record into the map via s3al_fn_41140 keyed by param_1.",
+      "rvas": {
+        "retail_167": "0x0099AC00",
+        "steam_167": "0x0099A860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 41150,
       "name": "mono_interp_resolve_runtime_method",
       "cpp_identifier": "mono_interp_resolve_runtime_method",
@@ -272873,6 +275225,20 @@
       "rvas": {
         "retail_167": "0x009A4850",
         "steam_167": "0x009A4610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41343,
+      "name": "System_String_LastIndexOfUnchecked_Char_Interp",
+      "cpp_identifier": "System_String_LastIndexOfUnchecked_Char_Interp",
+      "kind": "function",
+      "signature": "void System_String_LastIndexOfUnchecked_Char_Interp(int param_1,uint32_t param_2)",
+      "comment": "Round 70 (unseen Tier-4 & tight .obj): Registered in MonoScriptHost_RegisterAotMethods as the interpreter wrapper callback for token 0x1ffd5097, unpacking thunk arguments and forwarding directly to System_String_LastIndexOfUnchecked_Char.",
+      "rvas": {
+        "retail_167": "0x009A4A10",
+        "steam_167": "0x009A47D0",
         "ea_169": null,
         "origin_169": null
       }

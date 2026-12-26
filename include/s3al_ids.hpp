@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 76u;
+inline constexpr uint32_t kDatabaseRevision = 77u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16158,6 +16158,11 @@ inline constexpr uint32_t eastl_String8_ConstructCStrWithAlloc = 3335u;
 // RVAs: retail_167=0x00005F80, steam_167=0x00005FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_Vector_Elem4_Insert = 3339u;
 
+// [function] EASTL_String8Vector_PushBack | int * EASTL_String8Vector_PushBack(int *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL vector<string8>::push_back appending a stride-16 string8 via placement copy or reallocation helper s3al_fn_3340, called by DownloadContent_Manifest_MetaData_ParseXmlStream.
+// RVAs: retail_167=0x000061C0, steam_167=0x000061F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String8Vector_PushBack = 3341u;
+
 // [function] ArgScriptCommand_Destruct | void ArgScriptCommand_Destruct(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Base destructor restoring vtable &UNK_00fba038; called by ArgScript_SetE_DeletingDtor, ArgScriptCmd_If_DeletingDtor, and ArgScript_Define_DeletingDtor next to ArgScriptCommand_Construct.
 // RVAs: retail_167=0x000061F0, steam_167=0x00006220, ea_169=unmapped, origin_169=unmapped
@@ -16833,6 +16838,11 @@ inline constexpr uint32_t ArgScriptCmd_Trace_GetDescription = 3526u;
 // RVAs: retail_167=0x0000B3E0, steam_167=0x0000B4E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_SetE_DeletingDtor = 3527u;
 
+// [function] eastl_String8_CompareCString | uint32_t eastl_String8_CompareCString(char *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by ArgScriptParser_ProcessLine adjacent to eastl_String8_FindCString (0x001B7B90); computes the length of param_1, compares the prefix via EASTL_CharTraits_Compare, and returns -1, 0, or 1 based on length on tie.
+// RVAs: retail_167=0x001B7B20, steam_167=0x0000B640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String8_CompareCString = 3530u;
+
 // [function] eastl_String16_AssignCStr | void eastl_String16_AssignCStr(short *param_1)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by OnlineInformationManager_NormalizeUrl, BrowserWin_SetURI, and ArgScriptParser_ProcessStream (near EASTL_String16_FindSubstr); computes UTF-16 length, allocates len+1 via s3al_fn_3404, copies, and null-terminates.
 // RVAs: retail_167=0x0000B590, steam_167=0x0000B700, ea_169=unmapped, origin_169=unmapped
@@ -16852,6 +16862,11 @@ inline constexpr uint32_t ArgScriptCmd_Help_ParseLine = 3536u;
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by UiHost_ProcessWindowEvent, ResourceCfg_ParseGameDataPaths, and IC_UIManager_GetStringPropertyImpl; zeros basic_string pointers, copies allocator from *param_2, and delegates to s3al_fn_3532.
 // RVAs: retail_167=0x0000B880, steam_167=0x0000BAD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t eastl_String16_ConstructCStrWithAlloc = 3537u;
+
+// [function] eastl_String8_PushBack | void eastl_String8_PushBack(uint8_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL basic_string<char>::push_back appending a single byte with capacity doubling (min 8) and null termination, called by ArgScript_cParser_ExpandParameters and EAText_StyleReader_ReadNextToken with EASTL allocator sub-callee s3al_fn_3443.
+// RVAs: retail_167=0x0000B920, steam_167=0x0000BB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_String8_PushBack = 3538u;
 
 // [function] ArgScriptCmd_Include_ParseLine | void __thiscall ArgScriptCmd_Include_ParseLine(void *this, void *line)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ArgScript 'include' command handler
@@ -31118,6 +31133,11 @@ inline constexpr uint32_t UiImageDrawable_DrawClipped = 7959u;
 // RVAs: retail_167=0x0010FB10, steam_167=0x0010F720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiImageDrawable_DrawTiled = 7960u;
 
+// [function] UiImageDrawable_DrawTiledScaledOffset | void UiImageDrawable_DrawTiledScaledOffset(uint32_t param_1,float *param_2,float *param_3,int param_4,float param_5,float param_6,float param_7,float param_8)
+// Round 70 (unseen Tier-4 & tight .obj): Called by UiStdDrawable_Draw and DialogDrawable_Draw adjacent to UiImageDrawable_DrawTiled (0x0010FB10); scales tile dimensions by param_5/param_6 and wraps offsets param_7/param_8 using j_floor and ceil.
+// RVAs: retail_167=0x0010FCF0, steam_167=0x0010F900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiImageDrawable_DrawTiledScaledOffset = 7961u;
+
 // [function] UiDrawable_DrawBorderSlices | undefined __cdecl UiDrawable_DrawBorderSlices(int * param_1, float * param_2, undefined4 param_3, undefined4 * * * param_4, float * param_5, float param_6, float param_7, int param_8)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00110A70, steam_167=0x00110680, ea_169=unmapped, origin_169=unmapped
@@ -36638,6 +36658,11 @@ inline constexpr uint32_t Sequence_GetRemainingLifetime = 10064u;
 // RVAs: retail_167=0x0016D240, steam_167=0x0016CE20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sequence_Save = 10066u;
 
+// [function] eastl_VectorResourcePtr_CopyRange | uint32_t * eastl_VectorResourcePtr_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by eastl_VectorResourcePtr_Resize; copy-assigns a range of tagged refcounted resource pointers with AddRef/Release and ResourceCallback_InvokeVirtual04 hooks.
+// RVAs: retail_167=0x001AFF20, steam_167=0x0016D050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_VectorResourcePtr_CopyRange = 10069u;
+
 // [function] Sequence_Create | void Sequence_Create(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Animation/RandomClipController/Sequence'
 // RVAs: retail_167=0x0016D8A0, steam_167=0x0016D560, ea_169=unmapped, origin_169=unmapped
@@ -37253,6 +37278,11 @@ inline constexpr uint32_t Skeleton_BoneHashTable_Find = 10364u;
 // RVAs: retail_167=0x00175900, steam_167=0x00175800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Skeleton_BoneHashTable_Insert = 10365u;
 
+// [function] Skeleton_Joint_CopyConstruct | void Skeleton_Joint_CopyConstruct(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a Skeleton Joint record copying transform fields and calling eastl_String8_CopyConstruct at +0x40, called exclusively by Skeleton_JointVector_DoInsertValues.
+// RVAs: retail_167=0x00175970, steam_167=0x00175870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Skeleton_Joint_CopyConstruct = 10366u;
+
 // [function] RigResource_MirrorBoneName | uint32_t * RigResource_MirrorBoneName(uint32_t *param_1,int param_2,int param_3)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Computes a mirrored skeleton bone name under 'Animation/RigResource' by rewriting leading 'l_'/'L_'/'left'/'Left' prefixes to 'r_'/'R_'/'right'/'Right' (strings 'right', 'Right', 'left', 'Left').
 // RVAs: retail_167=0x00175CC0, steam_167=0x00175B40, ea_169=unmapped, origin_169=unmapped
@@ -37538,6 +37568,11 @@ inline constexpr uint32_t RigResourceFactory_DeletingDtor = 10508u;
 // RVAs: retail_167=0x0017BAE0, steam_167=0x0017B7B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Animation_JointIndexCollection_Construct = 10515u;
 
+// [function] Skeleton_JointIndexCollectionVector_DestroyRange | void Skeleton_JointIndexCollectionVector_DestroyRange(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Frees heap buffers owned by each stride 0x4c (0x13 dwords) element via Memory_FreeIfNonNull, called exclusively by Skeleton_JointIndexCollectionVector_DoInsertValues.
+// RVAs: retail_167=0x0017BB30, steam_167=0x0017B800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Skeleton_JointIndexCollectionVector_DestroyRange = 10516u;
+
 // [function] RigResource_Construct | void RigResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs RigResource (IResource refcount init -> RigResource subobject vtables)
 // RVAs: retail_167=0x0017BBA0, steam_167=0x0017B870, ea_169=unmapped, origin_169=unmapped
@@ -37567,6 +37602,16 @@ inline constexpr uint32_t RigResourceFactory_CreateResource = 10523u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for RigResource
 // RVAs: retail_167=0x0017BF40, steam_167=0x0017BC10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RigResource_VSlot2 = 10524u;
+
+// [function] Skeleton_JointIndexCollectionVector_UninitializedCopy | int * Skeleton_JointIndexCollectionVector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x4c elements invoking copy-constructor s3al_fn_10525, called exclusively by Skeleton_JointIndexCollectionVector_DoInsertValues.
+// RVAs: retail_167=0x0017BFD0, steam_167=0x0017BCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Skeleton_JointIndexCollectionVector_UninitializedCopy = 10526u;
+
+// [function] Skeleton_JointIndexCollectionVector_UninitializedFillN | void Skeleton_JointIndexCollectionVector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x4c elements invoking copy-constructor s3al_fn_10525, called exclusively by Skeleton_JointIndexCollectionVector_DoInsertValues.
+// RVAs: retail_167=0x0017C090, steam_167=0x0017BD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Skeleton_JointIndexCollectionVector_UninitializedFillN = 10528u;
 
 // [function] Skeleton_JointIndexCollectionVector_CopyRange | int Skeleton_JointIndexCollectionVector_CopyRange(int param_1,int param_2,int param_3)
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Copies a range of 0x4c-byte joint-index records forward calling DwordVector_CopyAssign_5D3680 per element; called by Skeleton_JointIndexCollectionVector_Erase.
@@ -37798,6 +37843,11 @@ inline constexpr uint32_t LookAtTaskList_Clear = 10647u;
 // RVAs: retail_167=0x00181420, steam_167=0x00181110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LookAt_FlushLookAtQueue = 10648u;
 
+// [function] LookAt_Update | void LookAt_Update(float param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by RigPose_Update near LookAt_FlushLookAtQueue; accumulates elapsed time at +0x30 (wrapping at 3600.0f), clears count when empty, otherwise allocates via LookAtTaskPtr_Alloc and updates flagged nodes.
+// RVAs: retail_167=0x001816D0, steam_167=0x001813C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_Update = 10651u;
+
 // [function] SceneEntity_RequestPropOwnership | bool __thiscall SceneEntity_RequestPropOwnership(void * this, char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00181820, steam_167=0x00181510, ea_169=unmapped, origin_169=unmapped
@@ -37822,6 +37872,11 @@ inline constexpr uint32_t SceneEntity_ReleaseOwnedProp = 10670u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Destructs EventQueue event object (vftables 0x00fcc854/0x00fcc844), releasing owned prop and freeing in_ECX[6]; called directly by EventQueue_Event_ScalarDeletingDestructor and DeletingDestructorThunk.
 // RVAs: retail_167=0x00182230, steam_167=0x00181F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EventQueue_Event_Destruct = 10673u;
+
+// [function] SceneEntity_SetOwnedPropId | void SceneEntity_SetOwnedPropId(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by SacsWalker_ReadSavedState adjacent to SceneEntity_SetOwnedProp (0x001822A0); releases the previous prop via SceneEntity_ReleaseOwnedProp when the 64-bit id at +0x10/+0x14 changes and stores the new id.
+// RVAs: retail_167=0x00182270, steam_167=0x00181F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneEntity_SetOwnedPropId = 10674u;
 
 // [function] SceneEntity_SetOwnedProp | void SceneEntity_SetOwnedProp(int param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Calls SceneEntity_ReleaseOwnedProp before clearing or replacing the 64-bit prop identifier at this+0x10..0x14 from param_1+0x8..0xc.
@@ -38668,6 +38723,11 @@ inline constexpr uint32_t DeviceConfig_LogOptions = 10968u;
 // RVAs: retail_167=0x00192130, steam_167=0x001918B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DeviceConfigParser_HandleOptionCommand = 10969u;
 
+// [function] DeviceConfigManager_OptionVector_Erase | int DeviceConfigManager_OptionVector_Erase(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by DeviceConfigManager_OptionVector_Resize; copies [last, mEnd) over first, destroys trailing 0x3c-byte entries via s3al_fn_10939, and adjusts mEnd at +0x04.
+// RVAs: retail_167=0x00192630, steam_167=0x00191DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfigManager_OptionVector_Erase = 10971u;
+
 // [function] DeviceConfigManager_StringVector_Resize | void DeviceConfigManager_StringVector_Resize(uint32_t param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Resizes a vector of 0x10-byte strings using allocator tag 'Debug/DeviceConfigManager' and empty string default &DAT_011c8e54.
 // RVAs: retail_167=0x00192690, steam_167=0x00191E10, ea_169=unmapped, origin_169=unmapped
@@ -39098,6 +39158,11 @@ inline constexpr uint32_t JobThread_Alloc = 11116u;
 // RVAs: retail_167=0x0019A7C0, steam_167=0x00199E00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t JobManager_FindWorkerByMask = 11117u;
 
+// [function] JobManager_RepositionJobByPriority | uint32_t JobManager_RepositionJobByPriority(int *param_1,int *param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by JobManager_UpdateEffectivePriority; checks job priority at +0x48 against neighbors in doubly linked list and relinks node via s3al_fn_11114.
+// RVAs: retail_167=0x0019AD40, steam_167=0x0019A380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t JobManager_RepositionJobByPriority = 11118u;
+
 // [function] JobManager_RunJobs | uint8_t JobManager_RunJobs(uint32_t param_1,uint32_t param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Acquires g_jobManagerLock and invokes JobManager_RunJobsLocked in vt_JobManager slot 9.
 // RVAs: retail_167=0x0019ADF0, steam_167=0x0019A430, ea_169=unmapped, origin_169=unmapped
@@ -39413,6 +39478,21 @@ inline constexpr uint32_t Service_Release = 11204u;
 // RVAs: retail_167=0x0019F370, steam_167=0x0019EB80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServiceManager_SetInstance = 11205u;
 
+// [function] EASTL_InsertionSortUInt32 | void EASTL_InsertionSortUInt32(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL insertion_sort for 32-bit unsigned integers, called exclusively by EASTL_IntroSortUInt32 with 0x70-byte (28-element) threshold.
+// RVAs: retail_167=0x0019F380, steam_167=0x0019EB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_InsertionSortUInt32 = 11206u;
+
+// [function] EASTL_UnguardedInsertionSortUInt32 | void EASTL_UnguardedInsertionSortUInt32(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by EASTL_IntroSortUInt32; implements textbook EASTL unguarded_insertion_sort shifting uint32 elements backward without lower-bounds checks.
+// RVAs: retail_167=0x0019F3C0, steam_167=0x0019EBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_UnguardedInsertionSortUInt32 = 11207u;
+
+// [function] EASTL_AdjustHeapUInt32 | void EASTL_AdjustHeapUInt32(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL adjust_heap for 32-bit unsigned integers (sift-down followed by push_heap s3al_fn_11208), called by ServiceList_MakeHeap, ServiceList_SortHeap, and EASTL_PartialSortUInt32.
+// RVAs: retail_167=0x0019F460, steam_167=0x0019EC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_AdjustHeapUInt32 = 11209u;
+
 // [function] ServiceList_PreShutdown | void __thiscall ServiceList_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Invokes IService::PreShutdown (slot 5) across active services in reverse order
 // RVAs: retail_167=0x0019F4E0, steam_167=0x0019ECE0, ea_169=unmapped, origin_169=unmapped
@@ -39622,6 +39702,11 @@ inline constexpr uint32_t DebugVarMan_Construct = 11270u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Services/VariableRegistry and invokes constructor
 // RVAs: retail_167=0x001A1A80, steam_167=0x001A1170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesVariableRegistry_Create = 11279u;
+
+// [function] VariableRegistry_Map_InsertWithHint | uint32_t * VariableRegistry_Map_InsertWithHint(uint32_t *param_1,int *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by VariableRegistry_Map_FindOrInsert; performs hinted red-black tree insert using EASTL_RBTreeIncrement and string comparison s3al_fn_4386 before falling back to s3al_fn_11269.
+// RVAs: retail_167=0x001A1B10, steam_167=0x001A1220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VariableRegistry_Map_InsertWithHint = 11281u;
 
 // [function] VariableRegistry_Map_FindOrInsert | int VariableRegistry_Map_FindOrInsert(uint32_t *param_1)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by Variable_Alloc, VariableRegistryCommand_Alloc, and CustomDebugVar_Alloc next to ServicesVariableRegistry_Create to lower_bound (s3al_fn_4392) and insert string16 keys (s3al_fn_11281), returning node+0x20.
@@ -40218,6 +40303,11 @@ inline constexpr uint32_t CASPartResourceFactory_Register = 11514u;
 // RVAs: retail_167=0x001B4560, steam_167=0x001B3A30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPartResource_VSlot3 = 11515u;
 
+// [function] CASPartResource_LODInfoVector_CopyConstruct | void CASPartResource_LODInfoVector_CopyConstruct(int *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by CASPartResource_LODInfoVector_DoInsertValues; allocates 0x1c-byte elements using the source allocator at param_1+3, copies range via s3al_fn_11516, and updates mEnd.
+// RVAs: retail_167=0x001B4990, steam_167=0x001B3F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPartResource_LODInfoVector_CopyConstruct = 11525u;
+
 // [function] CASPartResource_LODInfoVector_DestroyRange | void CASPartResource_LODInfoVector_DestroyRange(uint32_t param_1,uint32_t param_2)
 // Wave 106: parallel second-order harvest of newly-unlocked slots & sandwiched leaves: Destroys range of 0x18-byte LODInfo entries freeing nested 0x1c-byte SSO string elements and inner vector buffers; called by CASPartResource_LODInfoVector_Erase.
 // RVAs: retail_167=0x001B49F0, steam_167=0x001B3FE0, ea_169=unmapped, origin_169=unmapped
@@ -40257,6 +40347,11 @@ inline constexpr uint32_t CASPartResource_VSlot6 = 11535u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Destruct for CASPartResource (primary vtable vt_CASPartResource at 0x00BE2DAC)
 // RVAs: retail_167=0x001B5110, steam_167=0x001B4700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPartResource_Destruct = 11536u;
+
+// [function] CASPartResource_LODInfoVector_Fill | void CASPartResource_LODInfoVector_Fill(uint8_t *param_1,uint8_t *param_2,uint8_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL fill loop for stride 0x18 elements performing copy-assignment via s3al_fn_11529, called exclusively by CASPartResource_LODInfoVector_DoInsertValues.
+// RVAs: retail_167=0x001B5180, steam_167=0x001B4770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASPartResource_LODInfoVector_Fill = 11537u;
 
 // [function] CASPartResourceFactory_VSlot13
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for CASPartResourceFactory
@@ -40363,10 +40458,25 @@ inline constexpr uint32_t ColorInfoResource_WriteKeyIndex = 11573u;
 // RVAs: retail_167=0x001B6650, steam_167=0x001B5B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ColorInfoResource_Save = 11574u;
 
+// [function] CASFabricInfo_Vector_UninitializedCopy | int * CASFabricInfo_Vector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x30 elements invoking copy-constructor s3al_fn_11575, called exclusively by CASFabricInfo_Vector_InsertFill.
+// RVAs: retail_167=0x001B6A50, steam_167=0x001B5F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASFabricInfo_Vector_UninitializedCopy = 11576u;
+
+// [function] CASFabricInfo_Vector_Fill | void CASFabricInfo_Vector_Fill(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by CASFabricInfo_Vector_InsertFill; fills [first, last) of 0x30-byte entries from *param_3 using s3al_fn_11567 and DwordVector_CopyAssign_5D3680.
+// RVAs: retail_167=0x001B6A90, steam_167=0x001B5F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASFabricInfo_Vector_Fill = 11577u;
+
 // [function] CASFabricInfo_Vector_CopyRange | uint32_t * CASFabricInfo_Vector_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by CASFabricInfo_Vector_Erase; copies a range of 0x30-byte CASFabricInfo records from [param_1, param_2) to param_3 using s3al_fn_11567 and DwordVector_CopyAssign_5D3680.
 // RVAs: retail_167=0x001B6AE0, steam_167=0x001B5FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASFabricInfo_Vector_CopyRange = 11578u;
+
+// [function] CASFabricInfo_Vector_CopyBackward | uint32_t * CASFabricInfo_Vector_CopyBackward(int param_1,int param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by CASFabricInfo_Vector_InsertFill; copy-assigns [first, last) backward to result with 0x30-byte stride using s3al_fn_11567 and DwordVector_CopyAssign_5D3680.
+// RVAs: retail_167=0x001B6B40, steam_167=0x001B6010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASFabricInfo_Vector_CopyBackward = 11579u;
 
 // [function] ColorInfoResourceFactory_VSlot10
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[10] method for ColorInfoResourceFactory
@@ -40387,6 +40497,11 @@ inline constexpr uint32_t CASColorInfoResourceFactory_VSlot10 = 11582u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[10] method for ObjectColorInfoResourceFactory
 // RVAs: retail_167=0x001B6C90, steam_167=0x001B6160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectColorInfoResourceFactory_VSlot10 = 11583u;
+
+// [function] CASFabricInfo_Vector_UninitializedFillN | void CASFabricInfo_Vector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x30 elements invoking copy-constructor s3al_fn_11575, called exclusively by CASFabricInfo_Vector_InsertFill.
+// RVAs: retail_167=0x001B6CE0, steam_167=0x001B61B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASFabricInfo_Vector_UninitializedFillN = 11584u;
 
 // [function] CASFabricInfo_Vector_Erase | int CASFabricInfo_Vector_Erase(int param_1,int param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: EASTL vector erase for 0x30-byte CASFabricInfo elements (moves left via s3al_fn_11578, destroys tail via s3al_fn_11555, divides byte span by 0x30); called solely by CASFabricInfo_ResizeVector.
@@ -40568,6 +40683,11 @@ inline constexpr uint32_t CAS_ComplateDetails_CopyAssign = 11655u;
 // RVAs: retail_167=0x001B8FA0, steam_167=0x001B86E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ComplateDetailsHash_FreeBuckets = 11656u;
 
+// [function] ComplateDetailsVector_UninitializedCopy | int * ComplateDetailsVector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by ComplateDetailsVector_Insert; copy-constructs a range of 0x1c-byte elements via CAS_ComplateDetails_CopyConstruct, sets vtable &UNK_00fe34a0, and copies the field at +0x18.
+// RVAs: retail_167=0x001B9000, steam_167=0x001B8740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ComplateDetailsVector_UninitializedCopy = 11657u;
+
 // [function] ComplateDetailsVector_CopyBackward | int ComplateDetailsVector_CopyBackward(int param_1,int param_2,int param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Backward-copies 0x1c-byte ComplateDetails elements via s3al_fn_11655; sole caller is ComplateDetailsVector_Insert.
 // RVAs: retail_167=0x001B9050, steam_167=0x001B8790, ea_169=unmapped, origin_169=unmapped
@@ -40723,6 +40843,11 @@ inline constexpr uint32_t TCDependencyResourceFactory_CreateResource = 11744u;
 // RVAs: retail_167=0x001BDA00, steam_167=0x001BD160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TCDependencyResource_VSlot2 = 11745u;
 
+// [function] CAS_CacheData_TextureKeys_Fill | void CAS_CacheData_TextureKeys_Fill(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL fill loop for stride 0x1c elements performing copy-assignment via s3al_fn_16157 and copying fields +0x10..+0x18, called exclusively by CAS_CacheData_TextureKeys_InsertFill.
+// RVAs: retail_167=0x001BDBD0, steam_167=0x001BD330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_CacheData_TextureKeys_Fill = 11748u;
+
 // [function] CAS_CacheData_CopyTextureKeyRange | int CAS_CacheData_CopyTextureKeyRange(int param_1,int param_2,int param_3)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by CAS_CacheData_EraseTextureKeys; copies a range of 0x1c-byte texture key entries from [param_1, param_2) to param_3 using s3al_fn_16157 and three trailing dwords.
 // RVAs: retail_167=0x001BDC10, steam_167=0x001BD370, ea_169=unmapped, origin_169=unmapped
@@ -40862,6 +40987,11 @@ inline constexpr uint32_t DesignModePresetResource_UpdateCacheSize = 11794u;
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Interns key via CAS_DesignModePresetResource_StringPool (s3al_fn_12796) and writes property via s3al_fn_11894; called by InjectTattooOpacity, ReplaceHairColorsImpl, and InjectEyebrowColorImpl.
 // RVAs: retail_167=0x001BF290, steam_167=0x001BE9F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignModePresetResource_SetProperty = 11795u;
+
+// [function] DesignModePresetResource_SetPropertyByName | uint32_t DesignModePresetResource_SetPropertyByName(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by CASUtils_InjectTattooLayerDimensions; interns the property name with CAS_DesignModePresetResource_InternString, calls s3al_fn_11897, and releases the interned string via CAS_DesignModePresetResource_StringPool_Release on fai
+// RVAs: retail_167=0x001BF3B0, steam_167=0x001BEB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DesignModePresetResource_SetPropertyByName = 11798u;
 
 // [function] PresetProperty_ReadWordByName | bool PresetProperty_ReadWordByName(void * this, char * name, uint * typeOut, uint * wordOut)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41008,6 +41138,11 @@ inline constexpr uint32_t DesignModePresetResource_ValueCache_Find = 11874u;
 // RVAs: retail_167=0x001C18D0, steam_167=0x001C1130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignModePresetResource_ValueCache_Release = 11875u;
 
+// [function] eastl_FixedVectorDword_Reserve | void eastl_FixedVectorDword_Reserve(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by DesignModePresetResource_SaveValuesAndPatterns; grows a fixed-buffer dword vector via EASTL_VectorDword_AllocateAndCopy and frees the old buffer via Memory_FreeIfNonNull only when it is not the inline buffer at in_ECX[4].
+// RVAs: retail_167=0x001C1D60, steam_167=0x001C15C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_FixedVectorDword_Reserve = 11881u;
+
 // [function] PresetProperty_ReadWordByKey | bool PresetProperty_ReadWordByKey(void * this, uint keyWord, uint * typeOut, uint * wordOut)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001C1DC0, steam_167=0x001C1620, ea_169=unmapped, origin_169=unmapped
@@ -41033,10 +41168,20 @@ inline constexpr uint32_t DesignModePresetResource_SaveValuesAndPatterns = 11891
 // RVAs: retail_167=0x001C3A70, steam_167=0x001C32D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocator_MallocCallback = 11905u;
 
+// [function] ValueAllocator_GetInstance | void * ValueAllocator_GetInstance(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called by ValueAllocator_Alloc (0x001C4230); lazily initializes the singleton state at 0x11cf548 with CRITICAL_SECTION 0x11cf588, registers cleanup via crt_atexit, and returns &DAT_011cf548.
+// RVAs: retail_167=0x001C41A0, steam_167=0x001C3A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ValueAllocator_GetInstance = 11914u;
+
 // [function] ValueAllocator_Alloc | uint32_t * ValueAllocator_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/DesignModePresetResource/ValueAllocator'
 // RVAs: retail_167=0x001C4230, steam_167=0x001C3A90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ValueAllocator_Alloc = 11915u;
+
+// [function] ValueAllocator_DestroyAndFree | void ValueAllocator_DestroyAndFree(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Invokes non-deleting virtual destructor slot 0(0) on a non-null pooled object and returns it to ValueAllocator via critical-section-guarded s3al_fn_11916 (neighbor ValueAllocator_Alloc).
+// RVAs: retail_167=0x001C4380, steam_167=0x001C3BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ValueAllocator_DestroyAndFree = 11917u;
 
 // [function] FacialBlendResourceFactory_VSlot11
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[11] method for FacialBlendResourceFactory
@@ -41242,6 +41387,16 @@ inline constexpr uint32_t HairToneResourceFactory_VSlot15 = 12033u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Called by DDS_DropTopMips on width and height ratios; converts the unsigned integer to float and extracts its IEEE-754 exponent via ((uint)f >> 0x17) - 0x7f.
 // RVAs: retail_167=0x001C8DB0, steam_167=0x001C8360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Math_Log2Floor = 12034u;
+
+// [function] SimBuilder_SetHighlightIndex | void SimBuilder_SetHighlightIndex(int param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by CASUtils_SimBuilderSetHighlightIndex; iterates over drawables in *(param_1 + 0x40) up to GetNativeDescriptorTypeName_Field44() calling s3al_fn_12036, which references the string "HighlightIndex".
+// RVAs: retail_167=0x001C9150, steam_167=0x001C8700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimBuilder_SetHighlightIndex = 12044u;
+
+// [function] SimBuilder_SetSelectionIndex | void SimBuilder_SetSelectionIndex(int param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by CASUtils_SimBuilderSetSelectionIndex; iterates over drawables in *(param_1 + 0x40) up to GetNativeDescriptorTypeName_Field44() calling s3al_fn_12037, which references the string "SelectionIndex".
+// RVAs: retail_167=0x001C91A0, steam_167=0x001C8750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimBuilder_SetSelectionIndex = 12045u;
 
 // [function] SimBuilder_ApplyHairHaloColors | void SimBuilder_ApplyHairHaloColors(void)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by SimBuilder_BuildModel; iterates model meshes/submeshes via s3al_fn_4330/s3al_fn_16088 and applies colors at +0x1f0, +0x200, and +0x210 via s3al_fn_12035 ('diffuse', 'HaloLowColor', 'HaloHighColor').
@@ -41453,6 +41608,11 @@ inline constexpr uint32_t CasModelBuilder_BuildMissingMaterials = 12232u;
 // RVAs: retail_167=0x001D33B0, steam_167=0x001D2A30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t eastl_Vector_Int16_Assign = 12236u;
 
+// [function] CAS_ModelBuilder_ResourceKeyRBTree_InsertNode | void CAS_ModelBuilder_ResourceKeyRBTree_InsertNode(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by CAS_ModelBuilder_ResourceKeyRBTree_InsertWithHint; compares 4-word ResourceKey fields [0,1,3,2], allocates a node, inserts it via EASTL_RBTreeInsert, and increments the count at +0x14.
+// RVAs: retail_167=0x001D3F00, steam_167=0x001D3560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ModelBuilder_ResourceKeyRBTree_InsertNode = 12249u;
+
 // [function] CasModelBuilder_FillDrawable | bool CasModelBuilder_FillDrawable(void * this, byte * workRecord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001D4100, steam_167=0x001D3760, ea_169=unmapped, origin_169=unmapped
@@ -41467,6 +41627,16 @@ inline constexpr uint32_t CasModelBuilder_GetTCRemapVF = 12255u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Appends compositor texture-builder steps in CasModelBuilder (tag 'CAS/ModelBuidler/AppendCompositorSteps/TextureBuilder'; neighbor CasModelBuilder_FillDrawable).
 // RVAs: retail_167=0x001D4460, steam_167=0x001D3AC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CasModelBuilder_AppendCompositorSteps = 12256u;
+
+// [function] CAS_ModelBuilder_ResourceKeyRBTree_DoInsertValue | void CAS_ModelBuilder_ResourceKeyRBTree_DoInsertValue(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertValue allocating a 0x40-byte node via s3al_fn_12251, comparing 128-bit ResourceKey fields ([0],[1],[3],[2]), and calling EASTL_RBTreeInsert for CAS_ModelBuilder_ResourceKeyRBTree.
+// RVAs: retail_167=0x001D53E0, steam_167=0x001D4A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ModelBuilder_ResourceKeyRBTree_DoInsertValue = 12270u;
+
+// [function] CAS_ModelBuilder_ResourceKeyRBTree_DoInsertUnique | uint32_t * CAS_ModelBuilder_ResourceKeyRBTree_DoInsertUnique(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertUnique searching from root (in_ECX+0x0c) by 128-bit ResourceKey comparison and using EASTL_RBTreeDecrement, called exclusively by CAS_ModelBuilder_ResourceKeyRBTree_InsertWithHint.
+// RVAs: retail_167=0x001D5460, steam_167=0x001D4AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_ModelBuilder_ResourceKeyRBTree_DoInsertUnique = 12271u;
 
 // [function] CAS_LoadVertexAnimBlendWeights | void CAS_LoadVertexAnimBlendWeights(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'CAS/LoadVertexAnimBlendWeights/ExpressionKeyList'
@@ -41878,6 +42048,11 @@ inline constexpr uint32_t SimBuilder_SetPartCompositor = 12446u;
 // RVAs: retail_167=0x001E3490, steam_167=0x001E2D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_SimBuilderGetPatternKey = 12447u;
 
+// [function] SimBuilder_PartCache_DoInsertValue | void SimBuilder_PartCache_DoInsertValue(uint32_t param_1,int param_2,uint32_t *param_3,char param_4)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertValue allocating a 0x40-byte node via s3al_fn_12445, comparing 128-bit ResourceKey fields ([0],[1],[3],[2]), and calling EASTL_RBTreeInsert for SimBuilder_PartCache.
+// RVAs: retail_167=0x001E34F0, steam_167=0x001E2DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimBuilder_PartCache_DoInsertValue = 12448u;
+
 // [function] CAS_SimBuilder_Construct | void CAS_SimBuilder_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_SimBuilder.
 // RVAs: retail_167=0x001E3570, steam_167=0x001E2E40, ea_169=unmapped, origin_169=unmapped
@@ -42263,6 +42438,11 @@ inline constexpr uint32_t SimService_CreateBuildState = 12653u;
 // RVAs: retail_167=0x001EECC0, steam_167=0x001EE910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_RequestSim = 12655u;
 
+// [function] SimService_ClearOutfitCache | void SimService_ClearOutfitCache(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SimService_Clear; invokes CASUtils_SimOutfitUncache for every entry in the +0xd8 hash table, clears buckets via s3al_fn_12629, and zeroes count +0xe0.
+// RVAs: retail_167=0x001EEEB0, steam_167=0x001EEB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimService_ClearOutfitCache = 12658u;
+
 // [function] CASUtils_BuildSimForTCC | void CASUtils_BuildSimForTCC(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_BuildSimForTCCImpl (callers=1)
 // RVAs: retail_167=0x001EEF20, steam_167=0x001EEB70, ea_169=unmapped, origin_169=unmapped
@@ -42582,6 +42762,11 @@ inline constexpr uint32_t SpeciesDefinitionResource_Map_Insert = 12758u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for SpeciesDefinitionResource
 // RVAs: retail_167=0x001F4000, steam_167=0x001F3BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeciesDefinitionResource_VSlot6 = 12759u;
+
+// [function] SpeciesDefinitionResource_FindDefinition | int SpeciesDefinitionResource_FindDefinition(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Normalizes CAS age/gender/species flags (& 0xcf7f, defaulting 0x100 and 0x20), queries SpeciesDefinitionResource_Map_Find using map fields +0x2c/+0x30 with a | 0x7f fallback, and is called by CAS_SimService_LoadDefaultRigs beside SpeciesDef
+// RVAs: retail_167=0x001F4010, steam_167=0x001F3BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeciesDefinitionResource_FindDefinition = 12760u;
 
 // [function] SpeciesDefinition_GetRigKey | uint32_t SpeciesDefinition_GetRigKey(uint32_t *param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Looks up a species definition via s3al_fn_12760 and copies its 16-byte rig ResourceKey out; sole caller is CASUtils_GetRigKey beside SpeciesDefinitionResource_VSlot6.
@@ -43348,6 +43533,11 @@ inline constexpr uint32_t TextureCompositor_WriteEnvelopeWithKeyList = 13104u;
 // RVAs: retail_167=0x00204C70, steam_167=0x002046D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureCompositor_DispatchPropertyOperation = 13107u;
 
+// [function] CompositorProperties_FindOrRegisterProperty | uint8_t * CompositorProperties_FindOrRegisterProperty(uint8_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): All 4 callers are CompositorProperties_Set{Bool,ResourceKey,UInt32,Float}; looks up the key via UInt32PairMap_Find, checks the property type tag byte, and registers a new 8-byte slot in the table at _DAT_01158ed4 (max 0xff) or returns senti
+// RVAs: retail_167=0x00205BA0, steam_167=0x00205600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorProperties_FindOrRegisterProperty = 13113u;
+
 // [function] TextureCompositorResourceFactory_Write | uint32_t TextureCompositorResourceFactory_Write(int *param_1,int *param_2,uint32_t param_3,int param_4)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Writes resource types 0x33a1435 or 0x341acc9 by querying the resource interface, opening stream (+0x18), calling TextureCompositor_WriteEnvelopeWithKeyList, and closing (+0x20).
 // RVAs: retail_167=0x00205CB0, steam_167=0x00205710, ea_169=unmapped, origin_169=unmapped
@@ -43617,6 +43807,11 @@ inline constexpr uint32_t ProductPresetCollection_GetRowByOrdinal = 13203u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[10] method for UserPresetListResourceFactory
 // RVAs: retail_167=0x0020A340, steam_167=0x00209CF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserPresetListResourceFactory_VSlot10 = 13204u;
+
+// [function] UserPresetListResource_PresetVector_DestroyRange | void UserPresetListResource_PresetVector_DestroyRange(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by UserPresetListResource_PresetVector_Erase; iterates [param_1, param_2) at stride 0x1c freeing heap-allocated UTF-16 string buffers checked via (param_1[2] - param_1[0]) & 0xfffffffe > 2.
+// RVAs: retail_167=0x0020A3A0, steam_167=0x00209D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserPresetListResource_PresetVector_DestroyRange = 13205u;
 
 // [function] UserPresetListResource_PresetVector_CopyRange | uint32_t * UserPresetListResource_PresetVector_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Copies a range of 0x1c-byte preset records calling eastl_string16_AssignRange per element; called by UserPresetListResource_PresetVector_EraseElement and UserPresetListResource_PresetVector_Erase.
@@ -44228,6 +44423,11 @@ inline constexpr uint32_t Adapter_InsertionSortDisplayModes = 13397u;
 // RVAs: retail_167=0x00212AD0, steam_167=0x002122E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Adapter_InsertionSortModes = 13398u;
 
+// [function] Adapter_DisplayModes_MedianOfThree | uint32_t * Adapter_DisplayModes_MedianOfThree(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Adapter_SortDisplayModes_IntroSortLoop; selects median of three 0x10-byte display mode entries comparing primary uint and packed (param[1]<<16)|param[2] via s3al_fn_13394.
+// RVAs: retail_167=0x00212B90, steam_167=0x002123A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Adapter_DisplayModes_MedianOfThree = 13399u;
+
 // [function] DxDiag_ReadDisplayDevices | uint32_t DxDiag_ReadDisplayDevices(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'DxDiag_DisplayDevices', 'szDeviceIdentifier'
 // RVAs: retail_167=0x00212E10, steam_167=0x00212640, ea_169=unmapped, origin_169=unmapped
@@ -44237,6 +44437,11 @@ inline constexpr uint32_t DxDiag_ReadDisplayDevices = 13404u;
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 16-byte display mode records comparing dword 0 then packed (dword 1 << 16 | dword 2); called by Adapter_SortDisplayModes_IntroSortLoop.
 // RVAs: retail_167=0x002133B0, steam_167=0x00212BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Adapter_DisplayModes_Partition = 13409u;
+
+// [function] Adapter_DisplayModes_PartialSort | void Adapter_DisplayModes_PartialSort(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Adapter_SortDisplayModes_IntroSortLoop; executes partial_sort via make_heap (s3al_fn_13406), adjust_heap loop (s3al_fn_13403), and sort_heap (s3al_fn_13407) on 0x10-byte modes.
+// RVAs: retail_167=0x00213470, steam_167=0x00212CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Adapter_DisplayModes_PartialSort = 13410u;
 
 // [function] DeviceCaps_GetMonitorAspectRatio | void DeviceCaps_GetMonitorAspectRatio(float *param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Queries GetMonitorInfoA, CreateDCA, and GetDeviceCaps(4/6) to write physical monitor aspect ratio HORZSIZE/VERTSIZE; sole caller is DeviceCaps_Probe.
@@ -44373,6 +44578,11 @@ inline constexpr uint32_t SurfaceTagMap_FindIterator = 13479u;
 // RVAs: retail_167=0x00217B30, steam_167=0x002173E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Services_RTPool_Construct = 13481u;
 
+// [function] SurfaceTagMap_EraseByTag | void SurfaceTagMap_EraseByTag(uint8_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by SurfaceRegistry_SetValueByTag; calls SurfaceTagMap_FindIterator, releases the entry interface at +0x04 via vslot +0x08, and removes the bucket node via s3al_fn_13475.
+// RVAs: retail_167=0x00217BF0, steam_167=0x002174A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SurfaceTagMap_EraseByTag = 13483u;
+
 // [function] SurfaceRegistry_FindValueByTag | void * SurfaceRegistry_FindValueByTag(void * this, uint tag)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00217C90, steam_167=0x00217540, ea_169=unmapped, origin_169=unmapped
@@ -44427,6 +44637,11 @@ inline constexpr uint32_t TextureFormat_AlignedSurfaceBytes = 13497u;
 // Wave 106: parallel second-order harvest of newly-unlocked slots & sandwiched leaves: Computes floor(log2(max(width, height))) + 1 mipmap level count; called by PackedNormalMap_Alloc and ThumbnailManager_WriteThumbnailDds.
 // RVAs: retail_167=0x00218050, steam_167=0x00217900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureFormat_CalcMipLevelCount = 13498u;
+
+// [function] Surface_ReleaseResources | void Surface_ReleaseResources(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called by Surface_Destruct and Surface_Adj8_DeletingDtor; releases graphics state via s3al_fn_13420, logs frees via MemoryBudgetTracker_LogFree, and releases the object at +0x24 through vtable +0x8.
+// RVAs: retail_167=0x002180B0, steam_167=0x00217960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Surface_ReleaseResources = 13499u;
 
 // [function] RenderTarget_Create | uint8_t RenderTarget_Create(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Stores dimensions, format, and flags (adding 0x10 for formats matched by s3al_fn_13493), invokes backend vtable[4], and notifies device via s3al_fn_13419; called by RenderTarget_Alloc.
@@ -44738,6 +44953,11 @@ inline constexpr uint32_t PathPlan_Maps_Construct = 13638u;
 // RVAs: retail_167=0x00208C10, steam_167=0x0021F070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t eastl_Vector_UInt8_Assign = 13641u;
 
+// [function] ByteMapVector_CopyConstruct | void ByteMapVector_CopyConstruct(int *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ByteMapVector_InsertFill; allocates byte buffer using source allocator at param_1+3 via s3al_fn_13636, memmoves source bytes, and updates mEnd.
+// RVAs: retail_167=0x0021F880, steam_167=0x0021F120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ByteMapVector_CopyConstruct = 13642u;
+
 // [function] ByteMapVector_CopyBackward | int ByteMapVector_CopyBackward(int param_1,int param_2,int param_3)
 // Wave 109: parallel .obj translation-unit class clusters A: Enclosed in ByteMapVector, backward loop with stride 0x10 copying [param_1, param_2) down to param_3 via s3al_fn_13641.
 // RVAs: retail_167=0x0021FA20, steam_167=0x0021F2C0, ea_169=unmapped, origin_169=unmapped
@@ -44982,6 +45202,11 @@ inline constexpr uint32_t PortalGraphSearch_GetNodePosition = 13837u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053AD70, steam_167=0x00226610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PickCandidateMap_Begin = 13838u;
+
+// [function] AStarOpen_UnlinkNode | void AStarOpen_UnlinkNode(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by AStarOpen_UpdateNode; unlinks node from its 0xc-byte bucket via s3al_fn_13752 and updates max/min bucket indices via s3al_fn_13751 and AStarOpen_AdvanceMin when empty.
+// RVAs: retail_167=0x002272E0, steam_167=0x00226A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AStarOpen_UnlinkNode = 13846u;
 
 // [function] PolygonProcessor_Construct | void PolygonProcessor_Construct(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Initializes two vector headers with the 'Physics/PolygonProcessor' allocator tag; called from Routing_PhysicsRayVertical.
@@ -45303,6 +45528,11 @@ inline constexpr uint32_t LotRouteGraph_PlanThroughPortals = 14051u;
 // RVAs: retail_167=0x002418D0, steam_167=0x002410B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouteGraph_PlanWithAlternateRooms = 14052u;
 
+// [function] Route_AreLotLevelsEquivalent | bool Route_AreLotLevelsEquivalent(int param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called by Route_SmoothenSubPathConnections; compares two (lot, level) pairs for equality while matching (0, 0) against a diving lot level returned by Lot_IsCommercialDivingLot.
+// RVAs: retail_167=0x00241BB0, steam_167=0x002413A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_AreLotLevelsEquivalent = 14056u;
+
 // [function] RoutingPathImp_GetNumSegments | int RoutingPathImp_GetNumSegments(void)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_RoutingPathImp slot 18/92 returns the element count (end - begin) / 0x30 of the 0x30-byte segment vector at this+0x98..+0x9c.
 // RVAs: retail_167=0x00242080, steam_167=0x00241870, ea_169=unmapped, origin_169=unmapped
@@ -45498,15 +45728,35 @@ inline constexpr uint32_t LotEdgePortals_UnguardedInsertionSort = 14174u;
 // RVAs: retail_167=0x00252030, steam_167=0x002517C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PathPlannerWorld_IsNotPoolWall = 14186u;
 
+// [function] ClosestWaypoints_MakeHeap | void ClosestWaypoints_MakeHeap(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ClosestWaypoints_PartialSort; builds a binary heap over 0x20-byte waypoint entries using sift-down helper s3al_fn_14180.
+// RVAs: retail_167=0x00252AB0, steam_167=0x00252140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ClosestWaypoints_MakeHeap = 14194u;
+
+// [function] ClosestWaypoints_SortHeap | void ClosestWaypoints_SortHeap(uint32_t *param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ClosestWaypoints_PartialSort; repeatedly pops heap top to end of 0x20-byte range using adjust_heap helper s3al_fn_14180.
+// RVAs: retail_167=0x00252B20, steam_167=0x002521B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ClosestWaypoints_SortHeap = 14195u;
+
 // [function] FootprintRefVec_Destruct | void FootprintRefVec_Destruct(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Calls FootprintRefVec_ReleaseRange(*in_ECX, in_ECX[1]) and frees the backing buffer via Memory_FreeIfNonNull if non-null.
 // RVAs: retail_167=0x00252DE0, steam_167=0x00252470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintRefVec_Destruct = 14201u;
 
+// [function] ByteMapVector_DestroyRange | void ByteMapVector_DestroyRange(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by ByteMapVector_InsertFill; iterates [param_1, param_2) at stride 0x10 freeing each non-null buffer pointer at +0x00 via Memory_FreeIfNonNull.
+// RVAs: retail_167=0x00228A40, steam_167=0x00252500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ByteMapVector_DestroyRange = 14203u;
+
 // [function] GoalOrder_Partition | uint32_t *GoalOrder_Partition(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,void *param_4)
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 8-byte elements using function pointer comparator param_4; called by GoalOrder_IntroSortLoop.
 // RVAs: retail_167=0x002530C0, steam_167=0x00252780, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GoalOrder_Partition = 14206u;
+
+// [function] GoalOrder_PartialSort | void GoalOrder_PartialSort(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,void *param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by GoalOrder_IntroSortLoop; executes partial_sort on 8-byte elements with comparator param_4 via s3al_fn_14192 (make_heap), s3al_fn_14178 (adjust_heap), and s3al_fn_14193 (sort_heap).
+// RVAs: retail_167=0x00253150, steam_167=0x00252810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GoalOrder_PartialSort = 14207u;
 
 // [function] ClosestWaypoints_Partition | void ClosestWaypoints_Partition(float *param_1,float *param_2,float *param_3)
 // Wave 91: parallel sandwiched (100% named callers & callees): Hoare partition step over 32-byte (8-float) waypoint records comparing field [2] against pivot *param_3; called by ClosestWaypoints_IntroLoop.
@@ -45542,6 +45792,11 @@ inline constexpr uint32_t GoalOrder_IntroSortLoop = 14220u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EASTL tag 'Routing/FindClosestParams'
 // RVAs: retail_167=0x002546E0, steam_167=0x00254110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_FindClosestParams_Init = 14228u;
+
+// [function] EASTL_Vector_Elem32_PushBack | void EASTL_Vector_Elem32_PushBack(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Fast-path pushes a 32-byte (8-dword) element when end < capacity and otherwise falls back to EASTL_Vector_Elem32_Insert.
+// RVAs: retail_167=0x00254870, steam_167=0x00254240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_Elem32_PushBack = 14230u;
 
 // [function] LotRouteGoals_AppendWeightedLotEdgeDestinations | uint __thiscall LotRouteGoals_AppendWeightedLotEdgeDestinations(int param_1, void * param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -46998,6 +47253,11 @@ inline constexpr uint32_t PackedColor_WriteScaledTruncatedBytes = 15128u;
 // RVAs: retail_167=0x002A46F0, steam_167=0x002A4700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lighting_InitShaderParameters = 15153u;
 
+// [function] LightingSolver_ComputeAtlasUvScale | void LightingSolver_ComputeAtlasUvScale(float *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by CeilingRenderer_EmitRoomModel; divides the atlas table value from s3al_fn_15232 by the rounded power-of-two dimensions from s3al_fn_15236 and stores LightingSolver_ReadIndexedAtlasTableByte() as 1.0f/0.0f in the third compon
+// RVAs: retail_167=0x002A4E10, steam_167=0x002A4E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightingSolver_ComputeAtlasUvScale = 15163u;
+
 // [function] LightingSolver_HasAdjacentSplitBase | undefined4 __thiscall LightingSolver_HasAdjacentSplitBase(int param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002A4FA0, steam_167=0x002A4FA0, ea_169=unmapped, origin_169=unmapped
@@ -47112,6 +47372,11 @@ inline constexpr uint32_t LightingTile_AssignPartitionAtlasOrigins = 15299u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002AABA0, steam_167=0x002AA9D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingTile_CollectRoomAtlasOriginGroups = 15308u;
+
+// [function] Lighting_WallTexelPool_Destruct | void Lighting_WallTexelPool_Destruct(void)
+// Round 70 (unseen Tier-4 & tight .obj): Frees the heap buffers at +0x20 and +0x00 without nulling, matching Lighting_WallTexelPool_Construct (+0x04/+0x08/+0x0C/+0x20) at neighboring 0x002AC6F0.
+// RVAs: retail_167=0x002AC500, steam_167=0x002AC300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lighting_WallTexelPool_Destruct = 15333u;
 
 // [function] Lighting_WallTexelPool_Construct | void Lighting_WallTexelPool_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_WallTexelPool.
@@ -47418,6 +47683,11 @@ inline constexpr uint32_t EASTL_VectorDword_AllocateAndCopy = 15537u;
 // RVAs: retail_167=0x002B67B0, steam_167=0x002B6640, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NeighborhoodLightGrid_UpdateObjectCell = 15557u;
 
+// [function] NeighborhoodLightGrid_CopyCells | int NeighborhoodLightGrid_CopyCells(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by NeighborhoodLightGrid_ResizeCells; forward-copies 0x10-byte cell structs from [param_1, param_2) to param_3 via s3al_fn_15560.
+// RVAs: retail_167=0x002B6A90, steam_167=0x002B6920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NeighborhoodLightGrid_CopyCells = 15561u;
+
 // [function] Lighting_LightCellInfo_Construct | void Lighting_LightCellInfo_Construct(uint32_t param_1)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_LightCellInfo.
 // RVAs: retail_167=0x002B6D90, steam_167=0x002B6C20, ea_169=unmapped, origin_169=unmapped
@@ -47537,6 +47807,16 @@ inline constexpr uint32_t LightInterest_SetBoxAndMatrix = 15622u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002BA4B0, steam_167=0x002BA340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Rig_SelectCandidateBanks = 15623u;
+
+// [function] RigCandidates_MakeHeap | int RigCandidates_MakeHeap(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by RigCandidates_PartialSort; constructs a binary heap over 0x30-byte candidate entries using EASTL_AdjustHeap.
+// RVAs: retail_167=0x002BA8C0, steam_167=0x002BA750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RigCandidates_MakeHeap = 15626u;
+
+// [function] RigCandidates_SortHeap | int RigCandidates_SortHeap(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by RigCandidates_PartialSort; repeatedly calls EASTL_PopHeap across 0x30-byte candidate entries to sort the heap range.
+// RVAs: retail_167=0x002BA960, steam_167=0x002BA7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RigCandidates_SortHeap = 15627u;
 
 // [function] RigCandidates_Partition | void RigCandidates_Partition(uint32_t *param_1,uint32_t *param_2,int param_3)
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Hoare partition step on 48-byte elements descending by float key at offset +0x28; called by RigCandidates_IntroSortLoop.
@@ -47823,6 +48103,11 @@ inline constexpr uint32_t MaterialShaderBinding_PublishTextureEntry = 15920u;
 // RVAs: retail_167=0x002C9C20, steam_167=0x002C9970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Material_TextureEntry_Init = 15924u;
 
+// [function] MaterialShaderBinding_ClearTextureEntries | void MaterialShaderBinding_ClearTextureEntries(void)
+// Round 70 (unseen Tier-4 & tight .obj): Unlinks and releases all texture entries in the MaterialShaderBinding list at +0x4c/+0x50 using MaterialTextureCompositor_GetInstance and ResourceCallback_InvokeVirtual04, called by Material_Clear and MaterialShaderBinding_CopyMaterialPaylo
+// RVAs: retail_167=0x002C9CE0, steam_167=0x002C9A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialShaderBinding_ClearTextureEntries = 15926u;
+
 // [function] MaterialShaderBinding_FindTextureEntryByName | int * MaterialShaderBinding_FindTextureEntryByName(uint32_t param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Immediately before MaterialShaderBinding_RequestKeyTextureEntry (0x002C9E50); hashes param_1 via HashLowercasedCStringFNV1 and scans 0x20-byte entries in +0x64..+0x68.
 // RVAs: retail_167=0x002C9E10, steam_167=0x002C9B60, ea_169=unmapped, origin_169=unmapped
@@ -47893,6 +48178,16 @@ inline constexpr uint32_t Material_CollectShaderOptions = 15941u;
 // RVAs: retail_167=0x002CAEA0, steam_167=0x002CAC10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialDef_GetPaintingGateByte = 15946u;
 
+// [function] Material_ReleaseShaderSet | void Material_ReleaseShaderSet(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Material_Clear; calls ShaderSet_Release and nulls the shader set pointer at +0x38 if non-null.
+// RVAs: retail_167=0x002CAF40, steam_167=0x002CACB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Material_ReleaseShaderSet = 15948u;
+
+// [function] SubstitutedMaterialDefResource_ReleaseMaterialParams | void SubstitutedMaterialDefResource_ReleaseMaterialParams(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called by SubstitutedMaterialDefResource_Destruct; iterates MaterialParams entries at this+0x30 via MaterialParams_GetEntry and releases entries of type 5 (dereferenced) and type 6 via vslot +0x08.
+// RVAs: retail_167=0x002CAFE0, steam_167=0x002CAD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SubstitutedMaterialDefResource_ReleaseMaterialParams = 15951u;
+
 // [function] SubstitutedMaterialDefResource_Destruct | void SubstitutedMaterialDefResource_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys SubstitutedMaterialDefResource (derived vtable -> root vtable)
 // RVAs: retail_167=0x002CB1B0, steam_167=0x002CAF20, ea_169=unmapped, origin_169=unmapped
@@ -47912,6 +48207,11 @@ inline constexpr uint32_t SubstitutedMaterialDefResource_VSlot2 = 15957u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Constructs the ref-counted MaterialShaderBinding (called by MaterialShaderBinding_Create) with vtable 0x00ff6b88 and 'Renderer/BindingEnvVars' vector at offset +0x40, then calls s3al_fn_19095.
 // RVAs: retail_167=0x002CB940, steam_167=0x002CB6B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialShaderBinding_Construct = 15962u;
+
+// [function] MaterialShaderBindingCache_FindInBucket | int * MaterialShaderBindingCache_FindInBucket(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by MaterialShaderBindingCache_FindNode; walks a singly linked bucket chain matching keys at +0x38, +0x3c, and array equality helpers s3al_fn_15968 and s3al_fn_19096.
+// RVAs: retail_167=0x002CBC00, steam_167=0x002CB970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialShaderBindingCache_FindInBucket = 15970u;
 
 // [function] MaterialShaderBindingCache_FindNode | void MaterialShaderBindingCache_FindNode(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Hashes *param_2 modulo bucket count, searches bucket via s3al_fn_15970, and writes node/bucket iterator pair; called by MaterialShaderBindingCache_Find.
@@ -49093,6 +49393,11 @@ inline constexpr uint32_t RenderSystem_AppendGlobalShaderOptions = 16510u;
 // RVAs: retail_167=0x002E37A0, steam_167=0x002E3B80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderSystem_AddGlobalShaderOption = 16511u;
 
+// [function] RenderSystem_QueueDeferredRelease | uint32_t RenderSystem_QueueDeferredRelease(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by ModelVBFactory_DestroyVertexBuffer; when GetCurrentThreadId differs from GetMainThreadId, calls AddAtomicReference and appends the resource to the deferred-release vector at this+0x22c/+0x230.
+// RVAs: retail_167=0x002E3810, steam_167=0x002E3BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RenderSystem_QueueDeferredRelease = 16512u;
+
 // [function] RenderSystemService_GetDependencies | const uint32_t * __thiscall RenderSystemService_GetDependencies(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::GetDependencies (slot 11) in vt_RenderSystemService
 // RVAs: retail_167=0x002E3870, steam_167=0x002E3C50, ea_169=unmapped, origin_169=unmapped
@@ -49387,6 +49692,16 @@ inline constexpr uint32_t TS3W_RenderPrecipitationShadow = 16678u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Called by Renderer_Init to set up 'Renderer/SceneManager/PerFrameMaterial' with shader parameters including 'TimeData', 'GameTimeData', 'TerrainCenterPos', 'TerrainGeomorphDistances', and 'LightingTweaks'.
 // RVAs: retail_167=0x002ED140, steam_167=0x002ED2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneManager_InitPerFrameMaterial = 16681u;
+
+// [function] EASTL_MakeHeapPair8 | void EASTL_MakeHeapPair8(int param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL make_heap for 8-byte pair elements invoking WaterJps_HeapPop, called by PathPlan_OpenListContainer_Construct and RenderSet_PartialSortPairs.
+// RVAs: retail_167=0x002ED960, steam_167=0x002EDAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_MakeHeapPair8 = 16685u;
+
+// [function] RenderSet_SortHeapPairs | void RenderSet_SortHeapPairs(uint32_t *param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by RenderSet_PartialSortPairs; implements sort_heap on 8-byte pair elements using WaterJps_HeapPop.
+// RVAs: retail_167=0x002ED9C0, steam_167=0x002EDB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RenderSet_SortHeapPairs = 16686u;
 
 // [function] SceneManager_HasPendingSubtreeFlags | undefined4 __thiscall SceneManager_HasPendingSubtreeFlags(void * this, int param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -50073,6 +50388,11 @@ inline constexpr uint32_t ShadowMap_AppendShaderOptions = 17124u;
 // RVAs: retail_167=0x0030CC00, steam_167=0x0030CCA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Cubemap_FaceUVToDirection = 17132u;
 
+// [function] SphericalHarmonics_EvaluateBasis | void SphericalHarmonics_EvaluateBasis(float *param_1,int param_2,float *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called by Lighting_LightProbes_BuildVertexBuffer; evaluates spherical harmonic basis functions into param_3[l*(l+1)+m] using 4*pi (12.566370614359172), acos/atan2, factorials (s3al_fn_17125), and associated Legendre polynomials (s3al_fn_171
+// RVAs: retail_167=0x0030CDF0, steam_167=0x0030CE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SphericalHarmonics_EvaluateBasis = 17133u;
+
 // [function] SkinBindPoseResource_VSlot5 | uint32_t SkinBindPoseResource_VSlot5(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[5] method for SkinBindPoseResource
 // RVAs: retail_167=0x0030CF20, steam_167=0x0030CFC0, ea_169=unmapped, origin_169=unmapped
@@ -50608,6 +50928,11 @@ inline constexpr uint32_t Renderer_cResourceManager_FreeBuckets = 17388u;
 // RVAs: retail_167=0x0031E820, steam_167=0x0031E820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SwarmRenderer_PartitionDrawEntries = 17389u;
 
+// [function] SwarmRenderer_PartialSortDrawEntries | void SwarmRenderer_PartialSortDrawEntries(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SwarmRenderer_IntroSortDrawEntries; implements partial_sort on 0xc-byte draw entries via s3al_fn_17383 (make_heap), s3al_fn_17361 (adjust_heap), and s3al_fn_17384 (sort_heap).
+// RVAs: retail_167=0x0031E890, steam_167=0x0031E890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmRenderer_PartialSortDrawEntries = 17390u;
+
 // [function] Renderer_cResourceManager_AcquireMaterial | uint32_t Renderer_cResourceManager_AcquireMaterial(int *param_1)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_cResourceManager slot 3/7 looks up an entry via DwordPairMapNext24_Find, lazily creates it with Material_Create, increments the count at entry+0x10, calls vtable slot 0 (AddRef), and outputs the pointer.
 // RVAs: retail_167=0x0031E930, steam_167=0x0031E930, ea_169=unmapped, origin_169=unmapped
@@ -51103,6 +51428,11 @@ inline constexpr uint32_t AsyncLoader_ReadToMemoryStream = 17583u;
 // RVAs: retail_167=0x00327590, steam_167=0x003276C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AsyncLoader_RequestMap_Remove = 17586u;
 
+// [function] EASTL_DequeIterator_AddOffset | uint32_t * EASTL_DequeIterator_AddOffset(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by EASTL_Deque_Erase; calls EASTL_DequeIterator_Advance with the 4-dword iterator stored at *this and returns the resulting 4-dword iterator copy.
+// RVAs: retail_167=0x002AD870, steam_167=0x00327780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_DequeIterator_AddOffset = 17587u;
+
 // [function] AsyncLoader_RequestMap_FindInBucket | int * AsyncLoader_RequestMap_FindInBucket(int *param_1,int *param_2)
 // Wave 106: parallel second-order harvest of newly-unlocked slots & sandwiched leaves: Walks a singly-linked hash bucket comparing a 4-dword key at node offsets 2..5; called by AsyncLoader_RequestMap_Find.
 // RVAs: retail_167=0x00327690, steam_167=0x00327810, ea_169=unmapped, origin_169=unmapped
@@ -51437,6 +51767,11 @@ inline constexpr uint32_t PackedStream_SetPath = 17707u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: CountByKey slot (s14 on vt_PackedStream, s18 on vt_PackedStream_Adj4) locking via DualModeLock_AcquireUntilTick and counting matching 128-bit keys in the RB-tree at +0x78.
 // RVAs: retail_167=0x0032CD80, steam_167=0x0032CD90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedStream_CountByKey = 17708u;
+
+// [function] PackedStream_ReadAt | bool PackedStream_ReadAt(int param_1,uint32_t param_2,uint32_t param_3,char param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by PackedStream_FindRecord; selects normal (+0x2c) or throttled (+0x30 via s3al_fn_17709) file handle and runs a synchronous RWFS_ReadRequest_Init read returning true when status is 1.
+// RVAs: retail_167=0x0032CF80, steam_167=0x0032CF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PackedStream_ReadAt = 17710u;
 
 // [function] ByteVector_ConstructZeroed | void ByteVector_ConstructZeroed(int param_1,uint32_t param_2)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Allocates param_1 bytes via s3al_fn_13636 (EASTL/allocator.h) with allocator *param_2, zeroes memory with j_memset, and sets end = begin + param_1.
@@ -52223,6 +52558,11 @@ inline constexpr uint32_t TimedDebugLineSet_DeletingDtor = 18097u;
 // RVAs: retail_167=0x00340690, steam_167=0x00340570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TimedDebugLineSet_CopyConstruct = 18098u;
 
+// [function] TimedDebugLineSet_CopyRange | uint32_t * TimedDebugLineSet_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL copy loop for stride 0x28 TimedDebugLineSet elements invoking s3al_fn_16157, called by DebugDraw_RemoveTimedDebugDraw and DebugDrawHostService_UpdateTimedDebugDraws.
+// RVAs: retail_167=0x003407D0, steam_167=0x003406B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TimedDebugLineSet_CopyRange = 18100u;
+
 // [function] DebugDrawHostService_UpdateTimedDebugDraws | void DebugDrawHostService_UpdateTimedDebugDraws(uint32_t param_1,float param_2)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by DebugDrawHostService_SimUpdate; decrements the lifetime float at entry+8 by param_2 across 0x28-byte entries at this+0x68..0x6c, removing expired entries and rebuilding remaining line sets.
 // RVAs: retail_167=0x00340A40, steam_167=0x00340920, ea_169=unmapped, origin_169=unmapped
@@ -52702,6 +53042,11 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_Queries = 18270u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates a 4-byte Queries script host tagged 'Scripting/ScriptFunctions' (adjacent to GetNativeDescriptorTypeName_Queries) and registers it via param_1 vtable +0x48 from RegisterNativeScriptClasses.
 // RVAs: retail_167=0x00349830, steam_167=0x003496A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Scripting_RegisterQueriesHost = 18272u;
+
+// [function] FootprintPolygonVector_DestroyRange | void FootprintPolygonVector_DestroyRange(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by FootprintPolygonVector_Insert and ObjectsFootprintPolygonVector_InsertValues adjacent to FootprintPolygonVector_Destroy (0x003499E0); frees the buffer at +0x30 across a range of 0x40-byte elements via Memory_FreeIfNonNull.
+// RVAs: retail_167=0x003499B0, steam_167=0x00349820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FootprintPolygonVector_DestroyRange = 18273u;
 
 // [function] FootprintPolygonVector_Destroy | undefined FootprintPolygonVector_Destroy(uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -53327,6 +53672,11 @@ inline constexpr uint32_t RouteHost_PlanFromExplicitStart = 18502u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_SubstitutePathsFromRoute (callers=1)
 // RVAs: retail_167=0x003644B0, steam_167=0x00364420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Route_SubstitutePathsFromRoute = 18503u;
+
+// [function] Locomotion_AnimationStyleDefinitionVector_Erase | int Locomotion_AnimationStyleDefinitionVector_Erase(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Locomotion_AnimationStyleDefinitionVector_Resize; copies tail 0x7c-byte elements via s3al_fn_21858, destroys trailing entries via s3al_fn_18425, and adjusts mEnd at +0x04.
+// RVAs: retail_167=0x00364F80, steam_167=0x00364EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Locomotion_AnimationStyleDefinitionVector_Erase = 18505u;
 
 // [function] IC_Route_Plan | void * __cdecl IC_Route_Plan(void *outPlanResult, uint32_t routeHandle)
 // [verified: script binding table] ScriptCore.Route::Route_Plan
@@ -54228,6 +54578,11 @@ inline constexpr uint32_t Scripting_NewHotInstallGameDataMsg_Construct = 18812u;
 // RVAs: retail_167=0x0037F950, steam_167=0x0037F620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Scripting_NewHotInstallGameDataMsg = 18814u;
 
+// [function] EASTL_Vector_CopyRange_Stride144 | uint32_t * EASTL_Vector_CopyRange_Stride144(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL copy loop for stride 0x90 (144-byte) elements invoking eastl_string16_AssignRange and copying 0x20 dwords, called exclusively by EASTL_Vector_Assign_Stride144.
+// RVAs: retail_167=0x0037FAE0, steam_167=0x0037F7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_Vector_CopyRange_Stride144 = 18817u;
+
 // [function] UiHost_ProcessWindowEvent | bool __thiscall UiHost_ProcessWindowEvent(void * this, void * windowInterface, void * eventMessage)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00380510, steam_167=0x003801E0, ea_169=unmapped, origin_169=unmapped
@@ -54513,6 +54868,11 @@ inline constexpr uint32_t World_AddObjectToObjectManager = 18957u;
 // RVAs: retail_167=0x00398D90, steam_167=0x00398A20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectPlacement_AdmitCreatedOwner = 18958u;
 
+// [function] MaterialParams_FindEntryIndex | uint32_t MaterialParams_FindEntryIndex(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by RenderComponent_BuildDrawPacket adjacent to MaterialParams_GetEntry (0x003991E0); resolves parameter hashes via ShaderParameterRegistry_FindHashRowIndex when magic is 'MTRR' (0x5252544d), then linearly scans 0x10-byte entrie
+// RVAs: retail_167=0x00399160, steam_167=0x00398DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialParams_FindEntryIndex = 18960u;
+
 // [function] MaterialParams_GetEntry | void MaterialParams_GetEntry(int param_1,int *param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Reads a 16-byte entry descriptor from an MTRR (0x5252544d) or relative-offset MTRL (0x4c52544d) material parameter table into param_2.
 // RVAs: retail_167=0x003991E0, steam_167=0x00398E60, ea_169=unmapped, origin_169=unmapped
@@ -54532,6 +54892,11 @@ inline constexpr uint32_t MaterialParams_FindNextTextureEntry = 18964u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Copies the 4-dword payload referenced by the MTRL entry offset at param_1*0x10+0x1c into param_2.
 // RVAs: retail_167=0x003992F0, steam_167=0x00398F70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialParams_ReadEntryFourWords = 18965u;
+
+// [function] MaterialParams_SerializeMTRL | void MaterialParams_SerializeMTRL(int param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by CasModelBuilder_BuildMaterial; invokes s3al_fn_18972 to write the 'MTRL' (0x4c52544d) header and entry table sized from this+0x10..0x14, then appends payload bytes via j_memcpy.
+// RVAs: retail_167=0x00399520, steam_167=0x003991A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialParams_SerializeMTRL = 18973u;
 
 // [function] MTNF_ResolveResourceKeys | void MTNF_ResolveResourceKeys(int *param_1)
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Rewrites material block magic 0x464e544d ('MTNF') to 0x4c52544d ('MTRL') and resolves type-4 TGI index fields in place via RcolContext_ResolveKeyIndex; called by CASGeometryResource_ReadMaterialData and MATD_DecodeChunk.
@@ -54808,6 +55173,11 @@ inline constexpr uint32_t Shader_ShaderSetList_Destruct = 19062u;
 // RVAs: retail_167=0x0039C0B0, steam_167=0x0039BCD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderSystem_AllocateDatabases = 19063u;
 
+// [function] ShaderSet_CopyEntries | uint32_t * ShaderSet_CopyEntries(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called by ShaderSet_ResizeEntries; copies 32-byte entries over [param_1, param_2) using dword +0x00, eastl_String8_AssignRange at +0x04, and dwords +0x14..+0x1f.
+// RVAs: retail_167=0x0039C360, steam_167=0x0039BF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderSet_CopyEntries = 19067u;
+
 // [function] ShaderPackage_ReadSBLKDefinitions | undefined ShaderPackage_ReadSBLKDefinitions(void * this, void * param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0039C4E0, steam_167=0x0039C100, ea_169=unmapped, origin_169=unmapped
@@ -54897,6 +55267,11 @@ inline constexpr uint32_t ShaderSet_DeletingDtor = 19108u;
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_ShaderSet slot 9 queries interface IDs 0x3212e84 and -0x11c0ae92 and returns this or null.
 // RVAs: retail_167=0x003A0260, steam_167=0x0039FD20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderSet_AsInterface = 19110u;
+
+// [function] ShaderSet_DestroyVariantParamRange | void ShaderSet_DestroyVariantParamRange(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by ShaderSet_ReadVariantParametersAndBytecode; iterates [param_1, param_2) at stride 0x3c freeing heap-allocated UTF-16 string buffers at +0x28 (cap +0x30) and +0x18 (cap +0x20).
+// RVAs: retail_167=0x003A03C0, steam_167=0x0039FE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderSet_DestroyVariantParamRange = 19116u;
 
 // [function] Shader_ShaderFactory_ParamData_Construct | void Shader_ShaderFactory_ParamData_Construct(void)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_ShaderFactory_ParamData.
@@ -55528,6 +55903,11 @@ inline constexpr uint32_t TreeEngine_ComputeWithPreparedRandom = 19532u;
 // RVAs: retail_167=0x003BF590, steam_167=0x003BF350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SptTree_ReadLeafMeshSection = 19534u;
 
+// [function] Seasons_ParseFloat | uint32_t Seasons_ParseFloat(char *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Calls sscanf with "%f" after rejecting null/empty/newline strings and stores the result in *param_2; called twice by Seasons_ParseTreeUserDataFields and sits beside Seasons_ParseRGBColor and Seasons_ParseFloat3.
+// RVAs: retail_167=0x003BFDD0, steam_167=0x003BFB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Seasons_ParseFloat = 19539u;
+
 // [function] Seasons_ParseTreeUserDataFlags | uint32_t Seasons_ParseTreeUserDataFlags(char *param_1,int param_2)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Called by Seasons_ParseTreeUserDataFields to tokenize and parse the flags 'inside', 'outside', 'terrain', 'slope', 'floor', and 'pool' (body truncated after token length calc).
 // RVAs: retail_167=0x003BFE20, steam_167=0x003BFBE0, ea_169=unmapped, origin_169=unmapped
@@ -56083,6 +56463,11 @@ inline constexpr uint32_t DataClassResourceFactory_VSlot15 = 19764u;
 // RVAs: retail_167=0x003CD0A0, steam_167=0x003CCEA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolAllocator_LinkBlock = 19767u;
 
+// [function] EAIO_EnsureTrailingSeparatorW | void EAIO_EnsureTrailingSeparatorW(int *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by EAIO_NormalizeDirectoryPath; strips trailing '\\' (0x5c) and '/' (0x2f) UTF-16 characters and appends a single '\\' via eastl_String16_PushBack(0x5c).
+// RVAs: retail_167=0x003CD180, steam_167=0x003CCF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_EnsureTrailingSeparatorW = 19769u;
+
 // [function] EAIO_MakeAbsolutePathW | void EAIO_MakeAbsolutePathW(int *param_1,uint32_t param_2)
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ResourceConfig_LoadResourceCfg and EAIO_NormalizeDirectoryPath; resolves a non-empty relative wide path against param_2 via EAIO_GetFullPathW and assigns the result back using eastl_string16_AssignCStr.
 // RVAs: retail_167=0x003CD1C0, steam_167=0x003CCFC0, ea_169=unmapped, origin_169=unmapped
@@ -56172,6 +56557,11 @@ inline constexpr uint32_t Geometry_PolygonsIntersectWithBounds = 19795u;
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Resets LAN adapter (NCB command 0x32) and queries adapter status (NCB command 0x33, callname '*') via j_Netbios, writing the 6-byte MAC address into param_2.
 // RVAs: retail_167=0x003CED20, steam_167=0x003CEB20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Netbios_GetAdapterMacAddress = 19796u;
+
+// [function] GUID_GetNodeId | uint16_t GUID_GetNodeId(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by GUID_NextTimestamp; caches a 16-bit machine node ID derived from Hash_CRC16 of the 6-byte MAC address from s3al_fn_19797, falling back to RandomMersenneTwister_NextUInt32Uniform(0xffff).
+// RVAs: retail_167=0x003CEE60, steam_167=0x003CEC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GUID_GetNodeId = 19798u;
 
 // [function] CameraManager_GetActiveCamera | uint32_t CameraManager_GetActiveCamera(void)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Fetches CameraManager_Get(), checks field +0x14 (s3al_fn_47401), calls CameraGlue_GetActiveController(), and returns controller+0xc.
@@ -57458,6 +57848,16 @@ inline constexpr uint32_t UI_Collections_InstallDeveloperCollections = 20251u;
 // RVAs: retail_167=0x003E07F0, steam_167=0x003E03D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CollectionsManager_SetCollectionOrder = 20252u;
 
+// [function] UserToolUtils_CollectionMap_Insert | uint32_t * UserToolUtils_CollectionMap_Insert(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by CollectionsManager_LoadCollection; queries UserToolUtils_LowerBoundCollection by 64-bit key and inserts via s3al_fn_20256 if absent, returning {iterator, inserted}.
+// RVAs: retail_167=0x003E0C50, steam_167=0x003E0830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_CollectionMap_Insert = 20257u;
+
+// [function] UI_CollectionsManager_CollectionMap_InsertWithHint | uint32_t * UI_CollectionsManager_CollectionMap_InsertWithHint(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by UI_CollectionsManager_CollectionMap_GetOrInsert; performs hinted ordered-vector insert for 0x90-byte uint64-keyed collection entries using s3al_fn_20257/s3al_fn_20254/s3al_fn_20221.
+// RVAs: retail_167=0x003E0D30, steam_167=0x003E0910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UI_CollectionsManager_CollectionMap_InsertWithHint = 20259u;
+
 // [function] UserToolUtils_CreateNewCollection | uint64_t UserToolUtils_CreateNewCollection(uint32_t *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_CreateNewCollectionImpl (callers=2)
 // RVAs: retail_167=0x003E0DA0, steam_167=0x003E0980, ea_169=unmapped, origin_169=unmapped
@@ -58548,6 +58948,16 @@ inline constexpr uint32_t SerializationService_Shutdown = 20588u;
 // RVAs: retail_167=0x003ECE00, steam_167=0x003ECB10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SerializationService_Init = 20589u;
 
+// [function] UISoundManager_SoundGroupsMap_FreeSubtree | void UISoundManager_SoundGroupsMap_FreeSubtree(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Recursively frees UISoundManager_SoundGroupsMap RBTree nodes and embedded string buffers via Memory_FreeIfNonNull, called by UISoundManager_SoundGroupsMap_FreeNodes and GetOrInsert.
+// RVAs: retail_167=0x003ED0D0, steam_167=0x003ECDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UISoundManager_SoundGroupsMap_FreeSubtree = 20594u;
+
+// [function] UISoundManager_SoundGroupsMap_CopyConstruct | void UISoundManager_SoundGroupsMap_CopyConstruct(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a UISoundManager_SoundGroupsMap RBTree header and clones nodes recursively via s3al_fn_20596, adjacent to SoundGroupsMap_FreeNodes and DoInsertValue.
+// RVAs: retail_167=0x003ED3A0, steam_167=0x003ED0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UISoundManager_SoundGroupsMap_CopyConstruct = 20598u;
+
 // [function] UISoundManager_SoundGroupsMap_FreeNodes | void UISoundManager_SoundGroupsMap_FreeNodes(uint32_t *param_1)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Called by UISoundManager_SoundGroupsMap_Destruct; recursively destroys red-black tree nodes and their inner maps at node[8] via s3al_fn_20594.
 // RVAs: retail_167=0x003ED420, steam_167=0x003ED130, ea_169=unmapped, origin_169=unmapped
@@ -58697,6 +59107,11 @@ inline constexpr uint32_t UiTriggerHooks_AllocateUniqueHandle = 20673u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Releases entry objects via vtable +4 and frees or recycles nodes across param_2 hash buckets at param_1; called by TriggerService_Dtor.
 // RVAs: retail_167=0x003F1010, steam_167=0x003F0C10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TriggerHookTable_ClearBuckets = 20674u;
+
+// [function] TriggerHookTable_EraseNode | int * TriggerHookTable_EraseNode(int *param_1,uint32_t *param_2,int *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called by UiTriggerHooks_RemoveByHandle near TriggerHookTable_ClearBuckets; advances the bucket iterator, unlinks the node from *param_3, releases param_2[8] via vslot +0x04, and recycles in-pool nodes ([+0x24, +0x28)) to freelist +0x1c.
+// RVAs: retail_167=0x003F11B0, steam_167=0x003F0DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TriggerHookTable_EraseNode = 20676u;
 
 // [function] UiTriggerHooks_RegisterWindowHook | uint UiTriggerHooks_RegisterWindowHook(void * this, uint param_1, undefined4 param_2, int * param_3, int param_4, undefined4 param_5, byte param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -59033,6 +59448,11 @@ inline constexpr uint32_t SacsDecisionGraph_FlushAnimationGroups = 20791u;
 // RVAs: retail_167=0x003F4660, steam_167=0x003F44F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsDecisionGraph_Read = 20793u;
 
+// [function] WordKeyMapNext36_InsertRange | void WordKeyMapNext36_InsertRange(int param_1,int param_2,int param_3,uint32_t param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by NestedMapChainsNext36_CopyAssign; reserves prime bucket capacity via HashGrowth_SelectPrimeCapacity and WordKeyMapNext36_Rehash before inserting 0x24-byte source nodes via s3al_fn_20798.
+// RVAs: retail_167=0x003F4A30, steam_167=0x003F52E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WordKeyMapNext36_InsertRange = 20799u;
+
 // [function] SACS_LogString | void SACS_LogString(uint32_t param_1,int param_2,uint8_t param_3)
 // Wave 77-79: Globally-unique slash tag 'SACS/LogString'.
 // RVAs: retail_167=0x003F4AD0, steam_167=0x003F5380, ea_169=unmapped, origin_169=unmapped
@@ -59187,6 +59607,16 @@ inline constexpr uint32_t SacsResourceCache_GetOrLoadClip = 20860u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F7D40, steam_167=0x003F8480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WordSetRecords36_FreeStorage = 20864u;
+
+// [function] SacsDecisionMakerSetCustomVector_UninitializedCopy | int * SacsDecisionMakerSetCustomVector_UninitializedCopy(int *param_1,uint32_t *param_2,uint32_t *param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x24 elements copying a dword and calling WordSet_CopyConstruct, called exclusively by SacsDecisionMakerSetCustomVector_InsertValues.
+// RVAs: retail_167=0x003F7DA0, steam_167=0x003F84E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsDecisionMakerSetCustomVector_UninitializedCopy = 20865u;
+
+// [function] SacsDecisionMakerSetCustomVector_UninitializedFillN | void SacsDecisionMakerSetCustomVector_UninitializedFillN(uint32_t *param_1,int param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x24 elements copying a dword and calling WordSet_CopyConstruct, called exclusively by SacsDecisionMakerSetCustomVector_InsertValues.
+// RVAs: retail_167=0x003F7DF0, steam_167=0x003F8530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsDecisionMakerSetCustomVector_UninitializedFillN = 20866u;
 
 // [function] SACS_DecisionGraph_Preload | void SACS_DecisionGraph_Preload(uint32_t *param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Looks up a resource key in ResourceKeyMap and queues an async preload request (type 0xeb54b802) with a handle tagged 'SACS/DecisionGraph/Preload' if missing.
@@ -60433,6 +60863,11 @@ inline constexpr uint32_t ObjectFootprint_Construct = 21248u;
 // RVAs: retail_167=0x0040D4C0, steam_167=0x0040D840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotPlacement_MatchesProductFlags = 21258u;
 
+// [function] Object_GetSkeletonBoneIndex | uint32_t Object_GetSkeletonBoneIndex(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called 3 times by Swarm_SetTargetObjectAndSlotOrBone; retrieves the _g_CompBit_Animation component via Object_GetComponentByMask, fetches its skeleton through vtable +0x20, looks up the bone in Skeleton_BoneHashTable_Find, and returns the i
+// RVAs: retail_167=0x0040D610, steam_167=0x0040D990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetSkeletonBoneIndex = 21261u;
+
 // [function] TransformComponent_SetParent | void TransformComponent_SetParent(int param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Assigns parent pointer at in_ECX+0x1c and toggles bit 0x8 at +0x2c on Object_GetComponentByMask(_g_CompBit_Animation) (called by TransformComponent_DetachParentSlotLink and TransformComponent_AttachToSlotPoint).
 // RVAs: retail_167=0x0040D740, steam_167=0x0040DAC0, ea_169=unmapped, origin_169=unmapped
@@ -61043,6 +61478,16 @@ inline constexpr uint32_t FootprintPolygon_CopyConstruct = 21629u;
 // RVAs: retail_167=0x0042B820, steam_167=0x0042BEE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintPolygon_CopyAssign = 21631u;
 
+// [function] FootprintPolygon_UninitializedCopy | int * FootprintPolygon_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Implements EASTL uninitialized_copy over 0x40-byte FootprintPolygon elements via FootprintPolygon_CopyConstruct; sits beside FootprintPolygon_CopyConstruct/CopyAssign and is called by FootprintPolygonVector_Insert and ObjectsFootprintPolygo
+// RVAs: retail_167=0x0042B890, steam_167=0x0042BF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FootprintPolygon_UninitializedCopy = 21632u;
+
+// [function] FootprintPolygonVector_CopyBackward | int FootprintPolygonVector_CopyBackward(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL copy_backward loop for stride 0x40 FootprintPolygon elements invoking s3al_fn_13898, called by FootprintPolygonVector_Insert and ObjectsFootprintPolygonVector_InsertValues.
+// RVAs: retail_167=0x0042B8D0, steam_167=0x0042BF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FootprintPolygonVector_CopyBackward = 21633u;
+
 // [function] PersistentLotRoutingData_Alloc | uint32_t * PersistentLotRoutingData_Alloc(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/PersistentLotRoutingData'
 // RVAs: retail_167=0x0042BDD0, steam_167=0x0042C490, ea_169=unmapped, origin_169=unmapped
@@ -61232,6 +61677,26 @@ inline constexpr uint32_t Footprint_WritePayload = 21700u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: Footprint base slot 40 (shared by ObjectFootprint) calling RoutingPolygonFootprint_ReadPayload then reading byte into +0x40 via Stream_ReadByte.
 // RVAs: retail_167=0x00435F00, steam_167=0x004363C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Footprint_ReadPayload = 21701u;
+
+// [function] Routing_UnnamedFootprintPolygonVector_UninitializedCopy | int * Routing_UnnamedFootprintPolygonVector_UninitializedCopy(int *param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_copy loop for stride 0x24 elements invoking copy-constructor s3al_fn_21704, called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues.
+// RVAs: retail_167=0x004360E0, steam_167=0x00436540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UnnamedFootprintPolygonVector_UninitializedCopy = 21705u;
+
+// [function] Routing_UnnamedFootprintPolygonVector_UninitializedFillN | void Routing_UnnamedFootprintPolygonVector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x24 elements invoking copy-constructor s3al_fn_21704, called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues.
+// RVAs: retail_167=0x00436120, steam_167=0x00436580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UnnamedFootprintPolygonVector_UninitializedFillN = 21706u;
+
+// [function] Routing_UnnamedFootprintPolygonVector_CopyBackward | int Routing_UnnamedFootprintPolygonVector_CopyBackward(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues; copy-assigns 0x24-byte polygon entries backward using s3al_fn_21233.
+// RVAs: retail_167=0x004361B0, steam_167=0x00436610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UnnamedFootprintPolygonVector_CopyBackward = 21708u;
+
+// [function] Routing_UnnamedFootprintPolygonVector_Fill | void Routing_UnnamedFootprintPolygonVector_Fill(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Routing_UnnamedFootprintPolygonVector_DoInsertValues; fills [first, last) of 0x24-byte polygon entries from param_3 using s3al_fn_21233.
+// RVAs: retail_167=0x00436210, steam_167=0x00436670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_UnnamedFootprintPolygonVector_Fill = 21709u;
 
 // [function] Routing_UnnamedFootprintPolygonVector_Erase | int Routing_UnnamedFootprintPolygonVector_Erase(int param_1,int param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called only by Routing_UnnamedFootprintPolygonVector_Resize; erases a range of 0x24-byte elements via move helper s3al_fn_21707 and destructor helper s3al_fn_21647 (magic -0x38e38e39, >> 3 divides by 0x24).
@@ -62503,6 +62968,11 @@ inline constexpr uint32_t HttpError_InitMessages = 22638u;
 // RVAs: retail_167=0x004750C0, steam_167=0x00475D00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentManagerHost_DecryptData = 22639u;
 
+// [function] SimpleDownloadManifest_DestroyEntryRange | void SimpleDownloadManifest_DestroyEntryRange(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by SimpleDownloadManifest_Destruct; iterates [param_1, param_2) at stride 0x28 freeing heap-allocated 8-bit string buffers at +0x10 (cap +0x18) and +0x00 (cap +0x08).
+// RVAs: retail_167=0x00475EE0, steam_167=0x00476AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimpleDownloadManifest_DestroyEntryRange = 22653u;
+
 // [function] SIGS_MediaItemProxy_Construct | void SIGS_MediaItemProxy_Construct(uint32_t param_1)
 // Wave 107: parallel split packed .rdata vtables & deep-slot string vtables: Constructor installing vtable 0x0102BC9C (vt_SIGS_MediaItemProxy) after ThreadJobManager_InitCancelObject.
 // RVAs: retail_167=0x00475F30, steam_167=0x00476B20, ea_169=unmapped, origin_169=unmapped
@@ -62617,6 +63087,11 @@ inline constexpr uint32_t TSLHost_ParseDownloadManifestResponse = 22703u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'SIGS/TSLHost/AuthorizedManifestResponse/*'
 // RVAs: retail_167=0x0047A9D0, steam_167=0x0047B450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TSLHost_ParseAuthorizedManifestResponse = 22704u;
+
+// [function] Utf16_CompareLowByteCaseFolded | uint32_t Utf16_CompareLowByteCaseFolded(int param_1,int param_2,int param_3,int param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called 3 times by BrowserWin_AddToHistory; compares two UTF-16 ranges over the shorter length using Utf16_CompareLowByteCaseFoldedPrefix and breaks ties by length returning -1, 0, or 1.
+// RVAs: retail_167=0x005F0A90, steam_167=0x0047BA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Utf16_CompareLowByteCaseFolded = 22706u;
 
 // [function] DownloadStateInfo_MakeUniqueFileName | uint32_t DownloadStateInfo_MakeUniqueFileName(uint32_t param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Generates a unique filename by iterating suffixes 1..1000 under tag 'SIGS/DownloadStateInfo/uniqueFileName' until the uniqueness check passes.
@@ -62977,6 +63452,11 @@ inline constexpr uint32_t SIGSUploadData_Construct = 22932u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocator tag explicitly identifies the function as 'SIGS/Utility/LoadThumbnailFromSims3PackFile/pOutputStream'.
 // RVAs: retail_167=0x00482D30, steam_167=0x00483830, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_Utility_LoadThumbnailFromSims3PackFile = 22936u;
+
+// [function] EASTL_String8_Compare | uint32_t EASTL_String8_Compare(int *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Compares two 8-bit string begin/end ranges via EASTL_CharTraits_Compare over the shorter length and returns -1, 0, or 1 on prefix match.
+// RVAs: retail_167=0x00482FA0, steam_167=0x00483AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String8_Compare = 22939u;
 
 // [function] OnlineInformationManager_Shutdown | void OnlineInformationManager_Shutdown(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Logs 'Shutdown' and 'LauncherCookie_Logout', clears cookie state, and releases the active session handle at +0x118, called from OnlineInformationService_Shutdown.
@@ -63753,6 +64233,11 @@ inline constexpr uint32_t AVIParser_SkipChunkPadByte = 23289u;
 // RVAs: retail_167=0x0049AA00, steam_167=0x0049B510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MsImaAdcPCM_Alloc = 23295u;
 
+// [function] AVIParser_OpenFileStream | uint32_t AVIParser_OpenFileStream(int param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by AVIParser_OpenFile; closes any existing stream via s3al_fn_23283, checks EAIO_FileExistsW, sets path and opens the stream interface at +0xec, storing open state at +0x327.
+// RVAs: retail_167=0x0049AA60, steam_167=0x0049B570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AVIParser_OpenFileStream = 23296u;
+
 // [function] AVIParser_ParseRiffChunks | uint32_t AVIParser_ParseRiffChunks(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Reads and parses AVI RIFF chunk headers ('RIFFAVI AVIXLISThdrlavihstrlstrhstrfJUNKmovividsaudstxtsidx1db') from member stream; neighbor of AVIParser_AllocChunkBuffer.
 // RVAs: retail_167=0x0049AAD0, steam_167=0x0049B5E0, ea_169=unmapped, origin_169=unmapped
@@ -63872,6 +64357,11 @@ inline constexpr uint32_t VideoFrameResamplerARGB32_DeletingDtor = 23335u;
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_SIGS_VideoFrameResamplerYV12.
 // RVAs: retail_167=0x0049D540, steam_167=0x0049E200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_VideoFrameResamplerYV12_DeletingDtor = 23336u;
+
+// [function] SIGS_VideoFrameResampler_FilterList_Reserve | void SIGS_VideoFrameResampler_FilterList_Reserve(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SIGS_VideoFrameResampler_BuildFilterList; grows 0x10-byte vector capacity by allocating via s3al_fn_13691, destroying old elements via s3al_fn_14203, and freeing the old buffer.
+// RVAs: retail_167=0x0049D560, steam_167=0x0049E220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_VideoFrameResampler_FilterList_Reserve = 23337u;
 
 // [function] VideoFrameResamplerARGB32_Init | uint8_t VideoFrameResamplerARGB32_Init(uint32_t param_1)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_VideoFrameResamplerARGB32 slot 1/5 calls SIGS_VideoFrameResampler_Init and allocates the output ARGB32 byte buffer at width*height*4 via ByteVector_ResizeZeroed.
@@ -64207,6 +64697,16 @@ inline constexpr uint32_t AudioConfigurationResource_GetString16 = 23613u;
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_AudioConfigurationResource_Adj40 slot 17/27 validates property lookup (+0x20) and EA Property type 0x12 (String8) in param_3._2_2_, returning inline or dereferenced pointer via (param_3 & 0x30).
 // RVAs: retail_167=0x004A71C0, steam_167=0x004A7D00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioConfigurationResource_GetString8 = 23614u;
+
+// [function] Stream_ReadString8 | bool Stream_ReadString8(int *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Reads a uint32 length via Stream_ReadUInt32, resizes the output eastl::string8 via s3al_fn_3446, and reads length bytes from stream vtable +0x30.
+// RVAs: retail_167=0x004A7200, steam_167=0x004A7D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_ReadString8 = 23615u;
+
+// [function] Stream_ReadString16 | bool Stream_ReadString16(int *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Reads a uint32 length via Stream_ReadUInt32, resizes the output eastl::string16 via s3al_fn_3540, and reads length*2 bytes from stream vtable +0x30.
+// RVAs: retail_167=0x004A7270, steam_167=0x004A7DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Stream_ReadString16 = 23616u;
 
 // [function] Audio_ResourceConfiguration_Construct | void Audio_ResourceConfiguration_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for Audio_ResourceConfiguration (vtable 0x00C3B764, EASTL tag 'Audio/ResourceConfiguration')
@@ -65068,6 +65568,11 @@ inline constexpr uint32_t ArgScript_CameraEffect_EndBlock = 24158u;
 // RVAs: retail_167=0x004C6700, steam_167=0x004C7BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_RegisterCameraEffect = 24159u;
 
+// [function] Swarm_CameraEffect_WriteCallback | void Swarm_CameraEffect_WriteCallback(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Registered as a function pointer in Swarm_RegisterEffectFactories adjacent to Swarm_RegisterCameraEffect and ArgScript_CameraEffect_*; forwards (param_2, param_1) to stream writer s3al_fn_24160.
+// RVAs: retail_167=0x004C6880, steam_167=0x004C7D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_CameraEffect_WriteCallback = 24161u;
+
 // [function] ArgScript_CameraEffect_DeletingDtor | void ArgScript_CameraEffect_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[0] (DeletingDtor) for Services/ArgScript/CameraEffect
 // RVAs: retail_167=0x004C68A0, steam_167=0x004C7D50, ea_169=unmapped, origin_169=unmapped
@@ -65852,6 +66357,11 @@ inline constexpr uint32_t FastParticlesEffect_Update = 24392u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs Services/ArgScript/GroupGame (vt_ServicesGroupGame)
 // RVAs: retail_167=0x004DBA30, steam_167=0x004DCD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesGroupGame_Create = 24393u;
+
+// [function] Swarm_cGameDescription_WriteCallback | void Swarm_cGameDescription_WriteCallback(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Registered as a function pointer in Swarm_RegisterEffectFactories directly before Swarm_cGameDescription_ReadFromStream; forwards (param_2, param_1) to stream writer s3al_fn_24394.
+// RVAs: retail_167=0x004DBB30, steam_167=0x004DCE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_cGameDescription_WriteCallback = 24395u;
 
 // [function] Swarm_cGameDescription_ReadFromStream | void Swarm_cGameDescription_ReadFromStream(uint32_t param_1,uint32_t param_2,int param_3)
 // Wave 91: parallel sandwiched (100% named callers & callees): Called by Swarm_cGameDescription_Create; reads cGameDescription uint32 fields (+0x8..+0x1c, +0x30) and zero-terminated byte string at +0x20 from the stream.
@@ -67233,6 +67743,11 @@ inline constexpr uint32_t ScreenEffect_SetTransform = 24859u;
 // RVAs: retail_167=0x0050DBB0, steam_167=0x0050F1B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScript_GroupSequence_ParseLine = 24860u;
 
+// [function] SwarmSequenceDescriptionEffectVector_CopyRange | uint32_t * SwarmSequenceDescriptionEffectVector_CopyRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Copies stride-0x18 elements assigning the eastl::string8 at +8 via eastl_String8_AssignRange; called by SwarmSequenceDescriptionEffectVector_Erase.
+// RVAs: retail_167=0x0050DDC0, steam_167=0x0050F380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmSequenceDescriptionEffectVector_CopyRange = 24864u;
+
 // [function] Swarm_SequenceEffectCommand_Construct | void Swarm_SequenceEffectCommand_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for Swarm_SequenceEffectCommand (vtable 0x00C416E4, EASTL tag 'Swarm/cSequenceEffectCommand/mDescName')
 // RVAs: retail_167=0x0050E000, steam_167=0x0050F5C0, ea_169=unmapped, origin_169=unmapped
@@ -67868,6 +68383,11 @@ inline constexpr uint32_t Swarm_MapsDescription_Init = 25216u;
 // RVAs: retail_167=0x0051E760, steam_167=0x0051FE40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MapsDesc_Alloc = 25217u;
 
+// [function] Swarm_MapsDescription_WriteCallback | void Swarm_MapsDescription_WriteCallback(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Registered as a function pointer in Swarm_RegisterEffectFactories adjacent to Swarm_MapsDescription_Init and MapsDesc_Alloc; forwards (param_2, param_1) to stream writer s3al_fn_25218.
+// RVAs: retail_167=0x0051E890, steam_167=0x0051FF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_MapsDescription_WriteCallback = 25219u;
+
 // [function] ArgScript_EffectMap_ParseLine | void ArgScript_EffectMap_ParseLine(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IArgScriptCommand[1] (ParseLine) for Services/ArgScript/EffectMap
 // RVAs: retail_167=0x0051E8B0, steam_167=0x0051FF90, ea_169=unmapped, origin_169=unmapped
@@ -68102,6 +68622,11 @@ inline constexpr uint32_t Swarm_Sims3DecalManager_RBTree_CloneNode = 25323u;
 // Wave 114: parallel re-awakened exclusive named-vtable slots with field maps: vt_Swarm_Sims3DecalManager slot 5/9 looks up the decal record via s3al_fn_25320 and sets its dirty byte at +0x20 to 1.
 // RVAs: retail_167=0x00524E30, steam_167=0x005264A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Swarm_Sims3DecalManager_MarkDirty = 25324u;
+
+// [function] Sims3DecalManager_FreeEntrySubtree | void Sims3DecalManager_FreeEntrySubtree(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by Swarm_Sims3DecalManager_Construct and Sims3DecalManager_RBTree_FreeSubtree; recursively frees child nodes, releases the object at +0x14 through vtable +0x8, and calls Memory_FreeIfNonNull.
+// RVAs: retail_167=0x00524FA0, steam_167=0x00526610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3DecalManager_FreeEntrySubtree = 25327u;
 
 // [function] TerrainLotDrawRecordVector_Insert | void TerrainLotDrawRecordVector_Insert(uint32_t param_1,uint32_t param_2)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: EASTL vector insert for 0x24-byte TerrainLotDrawRecord elements, invoking TerrainLotDrawRecord_CopyConstruct and called by Terrain_AppendLotDrawRecords.
@@ -68487,6 +69012,16 @@ inline constexpr uint32_t FootprintResourceFactory_VSlot13 = 25541u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for FootprintResource
 // RVAs: retail_167=0x00533300, steam_167=0x00534710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintResource_VSlot2 = 25542u;
+
+// [function] ObjectsFootprintPolygonVector_UninitializedFillN | void ObjectsFootprintPolygonVector_UninitializedFillN(int param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL uninitialized_fill_n loop for stride 0x40 elements invoking FootprintPolygon_CopyConstruct, called exclusively by ObjectsFootprintPolygonVector_InsertValues.
+// RVAs: retail_167=0x00533340, steam_167=0x00534750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectsFootprintPolygonVector_UninitializedFillN = 25543u;
+
+// [function] ObjectsFootprintPolygonVector_FillRange | void ObjectsFootprintPolygonVector_FillRange(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by ObjectsFootprintPolygonVector_InsertValues to fill [param_1, param_2) with stride-0x40 copies of *param_3, copying header fields and nested vector via s3al_fn_13898.
+// RVAs: retail_167=0x00533370, steam_167=0x00534780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectsFootprintPolygonVector_FillRange = 25544u;
 
 // [function] ObjectsFootprintPolygonVector_EraseRange | int ObjectsFootprintPolygonVector_EraseRange(int param_1,int param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Erases a range of 0x40-byte elements from ObjectsFootprintPolygonVector by shifting trailing elements, freeing +0x30 buffers, and updating end pointer (only caller: ObjectsFootprintPolygonVector_Resize).
@@ -68883,6 +69418,11 @@ inline constexpr uint32_t ParameterBuilder_AppendResourceKey16 = 25663u;
 // RVAs: retail_167=0x0053A0F0, steam_167=0x0053B7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ParameterBuilder_AppendResolvedWordType4 = 25664u;
 
+// [function] ObjectCatalog_TryFindByTypedKey | uint32_t ObjectCatalog_TryFindByTypedKey(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Checks global catalog pointer _DAT_011ee034 before delegating to ObjectCatalog_FindByTypedKey.
+// RVAs: retail_167=0x0053A190, steam_167=0x0053B880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectCatalog_TryFindByTypedKey = 25665u;
+
 // [function] ObjectCatalog_TryGetSurfaceCutoutKey | uint __cdecl ObjectCatalog_TryGetSurfaceCutoutKey(uint * param_1, int * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053A1B0, steam_167=0x0053B8A0, ea_169=unmapped, origin_169=unmapped
@@ -69027,6 +69567,16 @@ inline constexpr uint32_t VisualProxy_ReadAlignedBounds = 25700u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053B930, steam_167=0x0053CF30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelBounds_QueryAuthoredProxy = 25701u;
+
+// [function] VisualProxyResKey_CopyConstruct | void VisualProxyResKey_CopyConstruct(uint8_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by VisualProxyResKeyVector_InsertValues to copy-construct a 0x14-byte VisualProxyResKey element (byte at +0x00 plus EASTL vector of 0x10-byte records copied via s3al_fn_32188 and FourWordRecords_CopyForwardAndWriteEnd).
+// RVAs: retail_167=0x0053BA90, steam_167=0x0053D060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VisualProxyResKey_CopyConstruct = 25702u;
+
+// [function] VisualProxyResKeyVector_CopyBackward | uint8_t * VisualProxyResKeyVector_CopyBackward(int param_1,int param_2,uint8_t *param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by VisualProxyResKeyVector_InsertValues to copy stride-0x14 VisualProxyResKey elements backward from param_2 down to param_1 into param_3 using s3al_fn_16157 for the nested vector at +0x04.
+// RVAs: retail_167=0x0053BCB0, steam_167=0x0053D280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VisualProxyResKeyVector_CopyBackward = 25706u;
 
 // [function] VisualProxyResource_Construct | void VisualProxyResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs VisualProxyResource (IResource refcount init -> derived subobject vtables)
@@ -70868,6 +71418,11 @@ inline constexpr uint32_t Object_ApplyTreeTransform = 26432u;
 // RVAs: retail_167=0x0055CEC0, steam_167=0x0055E500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeComponent_RegisterEvents = 26437u;
 
+// [function] TreeComponentVectorMap_DoInsertUnique | uint32_t * TreeComponentVectorMap_DoInsertUnique(uint32_t *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL rbtree::DoInsertUnique searching from root (in_ECX+0x0c) by 2-int key comparison and using EASTL_RBTreeDecrement, called exclusively by TreeComponentVectorMap_InsertHint.
+// RVAs: retail_167=0x0055D010, steam_167=0x0055E650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TreeComponentVectorMap_DoInsertUnique = 26440u;
+
 // [function] TreeComponentVectorMap_GetOrInsert | int TreeComponentVectorMap_GetOrInsert(int param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Finds or default-inserts a vector tagged 'Objects/TreeComponent/TreeComponentVector' in a hash map via DbpfIndex_FindIterator.
 // RVAs: retail_167=0x0055D0E0, steam_167=0x0055E720, ea_169=unmapped, origin_169=unmapped
@@ -72253,6 +72808,11 @@ inline constexpr uint32_t DownloadContentManagerService_DeletingDtor = 27095u;
 // RVAs: retail_167=0x00584C40, steam_167=0x005862C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContentManagerService_Create = 27096u;
 
+// [function] UInt128HashMap_Find | void UInt128HashMap_Find(int *param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL hashtable lookup by 128-bit key using UInt128_ToUInt64 and UInt128_Equal, returning a {node, bucket} iterator pair; called by DownloadContent_ContentManager_LoadPackageStringTables.
+// RVAs: retail_167=0x00584F20, steam_167=0x00586600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UInt128HashMap_Find = 27102u;
+
 // [function] DownloadContent_DBCacheEntryList_PushBack | void DownloadContent_DBCacheEntryList_PushBack(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Allocates a 0x20-byte intrusive list node tagged 'ResourceSystem/DownloadContent/DBCacheEntry' and appends it to the list (called by ContentManager_OpenPackageStream and ContentManager_OpenDBCache).
 // RVAs: retail_167=0x00585040, steam_167=0x00586720, ea_169=unmapped, origin_169=unmapped
@@ -72397,6 +72957,11 @@ inline constexpr uint32_t ContentManager_InstallWorld_StringTables = 27234u;
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Initializes the container members and allocator tags for 'ResourceSystem/DownloadContent/InstallTransactionContext' (mSimDataKeyList, mExportBinPackageNames, mFileInfos, mPackageUpgradeList, mPackagesInstalled, mInstalledWorldNames).
 // RVAs: retail_167=0x0058CC40, steam_167=0x0058E220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_InstallTransactionContext_Construct = 27239u;
+
+// [function] DownloadContent_InstallTransactionContext_Destruct | void DownloadContent_InstallTransactionContext_Destruct(void)
+// Round 70 (unseen Tier-4 & tight .obj): Destroys the transaction context fields (0x00..0x8c) via Memory_FreeIfNonNull and container cleanup helpers, positioned right after DownloadContent_InstallTransactionContext_Construct and called by DownloadContent_InstallArchive and Downloa
+// RVAs: retail_167=0x0058CD20, steam_167=0x0058E300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_InstallTransactionContext_Destruct = 27240u;
 
 // [function] ContentManager_OpenAllDBCaches | void ContentManager_OpenAllDBCaches(int param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Loops with path buffer tagged 'Scratch/DownloadContent/ContentManager/path' calling ContentManager_OpenDBCache until it returns false.
@@ -72703,6 +73268,11 @@ inline constexpr uint32_t DownloadContent_LoadThumbnailImage = 27393u;
 // RVAs: retail_167=0x0059B560, steam_167=0x0059CD40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3Pack_ResolveContentResourceType = 27409u;
 
+// [function] DownloadContent_ManifestEntry_CopyConstruct | void DownloadContent_ManifestEntry_CopyConstruct(uint8_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by DownloadContent_CopyPackageContents and DownloadContent_Manifest_EntryVector_Insert; copy-constructs a 0x34-byte entry holding a leading byte, a 16-byte record at +0x04, and two 16-byte-element vectors at +0x14 and +0x24 via FourW
+// RVAs: retail_167=0x0059BD30, steam_167=0x0059D510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ManifestEntry_CopyConstruct = 27412u;
+
 // [function] eastl_fixed_string8_ConstructCStr | void eastl_fixed_string8_ConstructCStr(char *param_1)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Initializes inline fixed_string buffer (+0x10..+0x10F), NUL-terminates, scans param_1 length, and assigns via s3al_fn_27397.
 // RVAs: retail_167=0x0059BE40, steam_167=0x0059D620, ea_169=unmapped, origin_169=unmapped
@@ -72742,6 +73312,11 @@ inline constexpr uint32_t DownloadContent_DoesPkgContainPaidContentEx = 27429u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0059D570, steam_167=0x0059ED50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ReferenceTable_ReadResourceKeys = 27430u;
+
+// [function] eastl_FixedString256Vector_Insert | void eastl_FixedString256Vector_Insert(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by eastl_String_Split to insert a 0x110-byte fixed_string<char, 256> (buffer at +0x10, capacity at +0x10f) into an EASTL vector with 2x growth reallocation.
+// RVAs: retail_167=0x0059D6D0, steam_167=0x0059EEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_FixedString256Vector_Insert = 27431u;
 
 // [function] eastl_String_Split | int eastl_String_Split(int *param_1,uint32_t param_2,char *param_3)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Splits EASTL string param_1 by delimiter C string param_3 into output vector param_2 using s3al_fn_4759, s3al_fn_3323, and s3al_fn_27397; called by ResourceKey_ParseFromString and GameVersion_ParseFourComponents.
@@ -73077,6 +73652,11 @@ inline constexpr uint32_t BaseExportResource_Create = 27584u;
 // Wave 77-79: Globally-unique slash tag 'ResourceSystem/ExportResourceFactory/CreateResource'.
 // RVAs: retail_167=0x005A6660, steam_167=0x005A8000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExportResourceFactory_CreateResource = 27585u;
+
+// [function] DownloadContent_ManifestEntryVector_DestroyRange | void DownloadContent_ManifestEntryVector_DestroyRange(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by DownloadContent_Manifest_EntryVector_Insert, DownloadContent_Manifest_Destruct, and DownloadContent_Manifest_MetaData_ParseXmlStream; frees the +0x24 and +0x14 vector buffers across a range of 0x34-byte manifest entries via Memory
+// RVAs: retail_167=0x005A6700, steam_167=0x005A80A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ManifestEntryVector_DestroyRange = 27586u;
 
 // [function] eastl_string8_AssignCStr | void eastl_string8_AssignCStr(char *param_1)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Scans NUL-terminated char* length and forwards (begin, end) to range-assign helper s3al_fn_3325 (memmove).
@@ -73758,6 +74338,11 @@ inline constexpr uint32_t RemapStream_Alloc = 27833u;
 // RVAs: retail_167=0x005BF8C0, steam_167=0x005C1100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_ExportCatalogObject = 27847u;
 
+// [function] UInt128_ToHexEastlString16 | void UInt128_ToHexEastlString16(void)
+// Round 70 (unseen Tier-4 & tight .obj): Calls UInt128_ToHexStringW into a 260-byte stack buffer, computes its wide-string length, and assigns it to an eastl::string16; called by DownloadContent_ResetTempDirectory beside DownloadContent_ExportCatalogObject.
+// RVAs: retail_167=0x005BF940, steam_167=0x005C1180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UInt128_ToHexEastlString16 = 27848u;
+
 // [function] PatternListUtils_RemapKeys | uint32_t PatternListUtils_RemapKeys(uint32_t *param_1,int *param_2,int param_3)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Reads a memory stream into a buffer and remaps pattern list keys, anchored by allocator tag 'Scratch/PatternListUtils/RemapKeys/pMemStream'.
 // RVAs: retail_167=0x005C0090, steam_167=0x005C18D0, ea_169=unmapped, origin_169=unmapped
@@ -74003,6 +74588,11 @@ inline constexpr uint32_t DownloadContent_Sims3PackFile_Save = 27946u;
 // RVAs: retail_167=0x005C6C30, steam_167=0x005C8460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_ManifestMetaData_ScalarDeletingDtor = 27949u;
 
+// [function] Sims3Pack_PackagedFileVector_AddEntry | void Sims3Pack_PackagedFileVector_AddEntry(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by DownloadContent_CreateSims3PackFromPackage; appends a packaged file entry, computes its CRC64 via DownloadContent_ComputeFileCRC64, and writes param_2 and (byte)param_1 to the trailing entry fields.
+// RVAs: retail_167=0x005C7450, steam_167=0x005C8C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3Pack_PackagedFileVector_AddEntry = 27955u;
+
 // [function] Sims3Pack_ParseManifestXml | undefined1 Sims3Pack_ParseManifestXml(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005C7490, steam_167=0x005C8CC0, ea_169=unmapped, origin_169=unmapped
@@ -74193,6 +74783,16 @@ inline constexpr uint32_t SimStorageManager_OpenDBPFByPath = 28012u;
 // RVAs: retail_167=0x005CBBB0, steam_167=0x005CD6B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DownloadContent_SimStorageManager_DispatchOpenDBPFByPath = 28013u;
 
+// [function] DownloadContent_RegisterSimContentHandlers | uint8_t DownloadContent_RegisterSimContentHandlers(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by DownloadContent_RegisterContentHandlers; hashes the 'Sim' string via Hash_FNV1_32StringNullSafe and registers content handlers for Sim resource type IDs (0x34aeecb, 0x33a1435, 0x341acc9, 0x25ed6f4, 0x4f51033, 0xdea2951
+// RVAs: retail_167=0x005CBC40, steam_167=0x005CD740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_RegisterSimContentHandlers = 28017u;
+
+// [function] DownloadContent_UnregisterSimContentHandlers | void DownloadContent_UnregisterSimContentHandlers(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by DownloadContent_UnregisterContentHandlers; hashes the 'Sim' string via Hash_FNV1_32StringNullSafe and unregisters the same Sim resource type IDs (plus 0x4f88964) registered by 0x005CBC40, adjacent to SimExportCallbackH
+// RVAs: retail_167=0x005CBD80, steam_167=0x005CD880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_UnregisterSimContentHandlers = 28018u;
+
 // [function] SimExportCallbackHandler_Release | int SimExportCallbackHandler_Release(void)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Atomic Release on refcount at +0x04, invoking vslot 0 with 1 when zero for vt_SimExportCallbackHandler_Adj4[s2/4].
 // RVAs: retail_167=0x005CBEC0, steam_167=0x005CD990, ea_169=unmapped, origin_169=unmapped
@@ -74242,6 +74842,11 @@ inline constexpr uint32_t SIGS_IgsPurchaseJob_Submit = 28062u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Checks for '<![CDATA[' prefix and matching closing delimiter on a wide string and strips the wrapper via WideString_Erase.
 // RVAs: retail_167=0x005D0130, steam_167=0x005D1B80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Xml_StripCData = 28067u;
+
+// [function] String8HashMap_Find | void String8HashMap_Find(int *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL hashtable lookup computing FNV-1a 32-bit hash (0x811c9dc5, 0x1000193) and comparing via eastl_string_Equals; called by StoreItemsManager_UpdatePurchasedItems.
+// RVAs: retail_167=0x005D0D40, steam_167=0x005D2790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t String8HashMap_Find = 28075u;
 
 // [function] StoreItemsManagerService_Init | bool __thiscall StoreItemsManagerService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_StoreItemsManagerService
@@ -74728,6 +75333,11 @@ inline constexpr uint32_t VideoRecordingService_Init = 28413u;
 // RVAs: retail_167=0x005E19A0, steam_167=0x005E31D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VideoRecording_SanitizeFileName = 28414u;
 
+// [function] EASTL_basic_string16_append_sprintf | uint32_t EASTL_basic_string16_append_sprintf(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by DebugStats_RenderOverlay; varargs wrapper forwarding param_2 and &param_3 directly to EASTL_basic_string16_append_sprintf_va_list.
+// RVAs: retail_167=0x005E1AB0, steam_167=0x005E32E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string16_append_sprintf = 28415u;
+
 // [function] VideoRecordingService_SetFileName | void VideoRecordingService_SetFileName(short *param_1)
 // Wave 106: parallel second-order harvest of newly-unlocked slots & sandwiched leaves: Exclusive slot 12/44 on vt_VideoRecordingCommandHandler that copies a UTF-16 string into +0x68 and calls VideoRecording_SanitizeFileName on it.
 // RVAs: retail_167=0x005E1F80, steam_167=0x005E37B0, ea_169=unmapped, origin_169=unmapped
@@ -74758,6 +75368,11 @@ inline constexpr uint32_t VideoRecordingCommandHandler_HandleCommand = 28424u;
 // RVAs: retail_167=0x005E2D70, steam_167=0x005E4520, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InGameAdService_FlushTrackedCells = 28439u;
 
+// [function] RADSDK_RadCellsVector_DestroyRange | void RADSDK_RadCellsVector_DestroyRange(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Frees member pointer at +0x14 via GeneralAllocator_Free across stride-0x4b8 elements; called by RADSDK_RadCellsVector_Reserve.
+// RVAs: retail_167=0x005E2E50, steam_167=0x005E4600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RADSDK_RadCellsVector_DestroyRange = 28440u;
+
 // [function] RADSDK_AdGeometry_ClipVerts | void RADSDK_AdGeometry_ClipVerts(void)
 // Wave 77-79: Globally-unique slash tag 'Services/RADSDK/AdGeometry/ClipVerts'.
 // RVAs: retail_167=0x005E2F90, steam_167=0x005E4740, ea_169=unmapped, origin_169=unmapped
@@ -74782,6 +75397,11 @@ inline constexpr uint32_t RADSDK_RadCellsVector_PushBack = 28455u;
 // Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for RADSDK_RadCellsVector.
 // RVAs: retail_167=0x005E3820, steam_167=0x005E4FD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RADSDK_RadCellsVector_Construct = 28456u;
+
+// [function] RADSDK_RadCellsVector_Resize | void RADSDK_RadCellsVector_Resize(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL vector resize for stride-0x4b8 RadCell elements, growing with default-constructed elements or erasing the tail; called by InGameAdService_RequestCellContent.
+// RVAs: retail_167=0x005E38A0, steam_167=0x005E5050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RADSDK_RadCellsVector_Resize = 28457u;
 
 // [function] InGameAdService_RequestCellContent | uint32_t InGameAdService_RequestCellContent(int param_1,uint32_t *param_2)
 // Wave 112: parallel 3+-named-callee orchestrator functions: Adjacent to RADSDK_RadCellsVector_Construct and InGameAdService_Construct; checks InGameAdService_Get()+0x4c0, looks up or inserts a stride-0x4b8 cell entry at in_ECX+0xb0, and calls rad_select_content and rad_load_content.
@@ -75463,10 +76083,20 @@ inline constexpr uint32_t EAWebKit_EastlString16_PushBack = 28793u;
 // RVAs: retail_167=0x005F15D0, steam_167=0x005F2DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAWebKit_EastlString8_AppendFill = 28794u;
 
+// [function] ProtoHttpManager_ReceiveHeaderCallback | uint32_t ProtoHttpManager_ReceiveHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Registered as the 4-parameter callback (3rd argument) to DirtySDK_HttpManagerCallback in ProtoHttpManager_CreateAndConfigure; forwards to s3al_fn_28805, which handles 'Content-Length', '%d', and 'Location'.
+// RVAs: retail_167=0x005F2090, steam_167=0x005F38B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ProtoHttpManager_ReceiveHeaderCallback = 28807u;
+
 // [function] SIGS_BuildNetworkErrorMessage | bool SIGS_BuildNetworkErrorMessage(int param_1,uint8_t *param_2)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Formats DirtySDK/HTTPS timeout, SSL, and unknown network error messages into 'SIGS/errorMessage' (strings 'Timeout on %s', 'SSL processing error on %s, DirtySDK error code is %d', 'Unknown network error on %s').
 // RVAs: retail_167=0x005F20C0, steam_167=0x005F38E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_BuildNetworkErrorMessage = 28808u;
+
+// [function] ProtoHttpManager_CustomHeaderCallback | void ProtoHttpManager_CustomHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Round 70 (unseen Tier-4 & tight .obj): Registered as the 6-parameter callback (2nd argument) to DirtySDK_HttpManagerCallback in ProtoHttpManager_CreateAndConfigure; forwards to s3al_fn_28814, which handles 'host', 'http', and 'transfer-encoding'.
+// RVAs: retail_167=0x005F2FD0, steam_167=0x005F47F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ProtoHttpManager_CustomHeaderCallback = 28815u;
 
 // [function] ProtoHttpManager_CreateAndConfigure | uint32_t ProtoHttpManager_CreateAndConfigure(uint32_t *param_1,char param_2)
 // Wave 112: parallel 3+-named-callee orchestrator functions: Creates a DirtySDK ProtoHttpManager via DirtySDK_ProtoHttpManager_Create using config selected by param_2, installs callbacks via s3al_fn_48820, and configures 'pipe' (0x70697065), 'rmax' (0x726d6178=10), 'time' (0x74696d65), and 'ciph' (0x
@@ -75582,6 +76212,11 @@ inline constexpr uint32_t HttpClient_SendRequest = 28851u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Called 5 times by SimpleFileDownload_OpenStream; resets flags +8/+9 and buffer pos +0x1080, releases stream at +0x105c, and closes WinINet handles +0x10/+0xc via InternetCloseHandle.
 // RVAs: retail_167=0x005F4B50, steam_167=0x005F63A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimpleFileDownload_Close = 28854u;
+
+// [function] StoreService_UploadDownloadProxy_Construct | void StoreService_UploadDownloadProxy_Construct(void)
+// Round 70 (unseen Tier-4 & tight .obj): Initializes vtables and refcount and calls Sims3UploadDownloadServiceProxy_Construct; called by StoreService_Alloc and paired with StoreService_UploadDownloadProxy_DeletingDtor.
+// RVAs: retail_167=0x005F5340, steam_167=0x005F6B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StoreService_UploadDownloadProxy_Construct = 28864u;
 
 // [function] StoreService_UploadDownloadProxy_DeletingDtor | uint32_t * StoreService_UploadDownloadProxy_DeletingDtor(uint8_t param_1)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Adjustor(-8) scalar deleting destructor thunk slot 0 of mini vtable 0x00C56BF8 (referenced by StoreService_Alloc) calling Sims3UploadDownloadServiceProxy_Destruct, decrementing iRam011cece8, and freeing (this - 8) if param_1 & 1.
@@ -76468,6 +77103,11 @@ inline constexpr uint32_t gsoap_id_enter = 29443u;
 // RVAs: retail_167=0x0060CD60, steam_167=0x0060E450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t gSOAP_InitLocalNamespaces = 29446u;
 
+// [function] gSOAP_soap_append_lab | uint32_t gSOAP_soap_append_lab(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_append_lab: doubles look-ahead buffer capacity (+0x30b4) from 0x100, reallocates via malloc/j_memcpy/free, and sets error 0x14 on OOM; called by gsoap_peek_element.
+// RVAs: retail_167=0x0060D560, steam_167=0x0060EC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t gSOAP_soap_append_lab = 29453u;
+
 // [function] gsoap_revert | void gsoap_revert(int param_1)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Upstream gSOAP soap_revert: sets peeked (+0x15514) to 1 and decrements level (+0x30a4) when body (+0x30a2) is nonzero (called by gsoap_in_PointerTo* routines).
 // RVAs: retail_167=0x0060D640, steam_167=0x0060ED30, ea_169=unmapped, origin_169=unmapped
@@ -76588,6 +77228,11 @@ inline constexpr uint32_t gSOAP_DecodeXmlEntity = 29482u;
 // RVAs: retail_167=0x0060F200, steam_167=0x006108F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t gsoap_getpi = 29483u;
 
+// [function] gSOAP_soap_strdup | int gSOAP_soap_strdup(uint32_t param_1,char *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_strdup: allocates strlen(s)+1 via gSOAP_soap_malloc and copies the C-string; called by gSOAP_instring.
+// RVAs: retail_167=0x0060F330, steam_167=0x00610A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t gSOAP_soap_strdup = 29484u;
+
 // [function] gSOAP_soap_match_tag | uint32_t gSOAP_soap_match_tag(int param_1,char *param_2,uint8_t *param_3)
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Upstream gSOAP soap_match_tag called by gsoap_peek_element using callee gSOAP_soap_tag_cmp; scans the namespace table at param_1 + 0x5c matching tag prefix against piVar10[1].
 // RVAs: retail_167=0x0060F6D0, steam_167=0x00610DC0, ea_169=unmapped, origin_169=unmapped
@@ -76663,6 +77308,11 @@ inline constexpr uint32_t std_ostream_sentry_Construct = 29506u;
 // RVAs: retail_167=0x006116B0, steam_167=0x00612DA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t std_ostream_WriteCString = 29507u;
 
+// [function] gSOAP_soap_flush | uint32_t gSOAP_soap_flush(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_flush: resets bufidx (+0x3094) and calls gSOAP_soap_flush_raw on soap buffer (+0x30bc); called by gsoap_connect_command.
+// RVAs: retail_167=0x00611890, steam_167=0x00612F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t gSOAP_soap_flush = 29508u;
+
 // [function] gsoap_get | uint32_t gsoap_get(int param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Exact upstream gSOAP UTF-8 character reader (soap_get in stdsoap2.c): checks soap->ahead at +0x309c, reads raw bytes via s3al_fn_29509/s3al_fn_29399, decodes multi-byte UTF-8 unless mode flag 0x20 is set; called by gsoap_peek_element and gs
 // RVAs: retail_167=0x00611D10, steam_167=0x00613400, ea_169=unmapped, origin_169=unmapped
@@ -76697,6 +77347,11 @@ inline constexpr uint32_t gsoap_value = 29517u;
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: DirtySDK ProtoHttp header parser operating on the same ProtoHttpRefT struct layout (offset 0x16160) and matching 'HTTP/', 'POST ', 'GET ', 'PUT ', 'DELETE ', and 'HEAD '.
 // RVAs: retail_167=0x00613C20, steam_167=0x00615310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttpParseHeader = 29519u;
+
+// [function] gSOAP_soap_get_header_attribute | uint8_t * gSOAP_soap_get_header_attribute(int param_1,char *param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Matches upstream gSOAP stdsoap2.c soap_get_header_attribute: decodes attribute keys/values with delimiters "=,;" and ",;", compares keys via gSOAP_soap_tag_cmp, returns soap+0x134bc (0x400-byte tmpbuf) on match, and is called 7 times by gSO
+// RVAs: retail_167=0x00614170, steam_167=0x00615860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t gSOAP_soap_get_header_attribute = 29520u;
 
 // [function] gsoap_envelope_end_out | void gsoap_envelope_end_out(int param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Anchored by 'SOAP-ENV:Envelope' and soap->part (+0x15510 = 8) matching gSOAP soap_envelope_end_out.
@@ -76857,6 +77512,11 @@ inline constexpr uint32_t gSOAP_soap_Destruct = 29562u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Matches gSOAP stdsoap2.c soap_element: increments soap->level, emits the XML prolog and capped indentation when SOAP_XML_INDENT (0x2000) is set, and writes element attributes including 'xmlns:%s', 'xsi:type', 'SOAP-ENC:position', 'SOAP-ENV:
 // RVAs: retail_167=0x00617DB0, steam_167=0x006194A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t gsoap_element = 29563u;
+
+// [function] gSOAP_soap_element_begin_out | uint32_t gSOAP_soap_element_begin_out(int param_1,char *param_2,uint32_t param_3,uint32_t param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Upstream gSOAP soap_element_begin_out: skips tags starting with '-', calls gsoap_element, and finalizes opening tag with s3al_fn_29557 (xmlns:%s, =", />); called by gsoap_out_bool.
+// RVAs: retail_167=0x00618150, steam_167=0x00619840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t gSOAP_soap_element_begin_out = 29564u;
 
 // [function] soap_element_null | uint32_t soap_element_null(int param_1,uint32_t param_2,int param_3,uint32_t param_4)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Matches gSOAP stdsoap2.c soap_element_null emitting 'xsi:nil="true"' when element cannot be omitted.
@@ -79717,6 +80377,11 @@ inline constexpr uint32_t Lot_BulldozeLot = 30502u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Finds a signed 16-bit key in a chained hash table (buckets at +4, count at +8, next pointer at +8) and outputs the node/bucket iterator pair.
 // RVAs: retail_167=0x00647CB0, steam_167=0x00649570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Int16HashMap_Find = 30515u;
+
+// [function] VisualProxyResKeyVector_DestroyRange | void VisualProxyResKeyVector_DestroyRange(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Frees member pointer at +4 via Memory_FreeIfNonNull across stride-0x14 elements; called by VisualProxyResKeyVector_InsertValues.
+// RVAs: retail_167=0x0053BA60, steam_167=0x006498E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VisualProxyResKeyVector_DestroyRange = 30520u;
 
 // [function] CeilingManager_BindOwnerAndRegisterRequest | undefined __thiscall CeilingManager_BindOwnerAndRegisterRequest(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -82838,6 +83503,16 @@ inline constexpr uint32_t LotLevels_ApplyRange = 32355u;
 // RVAs: retail_167=0x006CE0E0, steam_167=0x006CEF70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLevels_ApplyRangeAndNotify = 32356u;
 
+// [function] LotLevels_TrimEmptyBasementLevels | void LotLevels_TrimEmptyBasementLevels(void)
+// Round 70 (unseen Tier-4 & tight .obj): Increments minLevel (+0x17c) toward 0 while s3al_fn_32199 reports the basement level empty and updates via LotLevels_ApplyRangeAndNotify; called by BasementTool_ReleaseRegion.
+// RVAs: retail_167=0x006CE1B0, steam_167=0x006CF040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotLevels_TrimEmptyBasementLevels = 32357u;
+
+// [function] LotLevels_TrimEmptyLevels | void LotLevels_TrimEmptyLevels(void)
+// Round 70 (unseen Tier-4 & tight .obj): Calls LotLevels_TrimEmptyBasementLevels then decrements maxLevel (+0x180) toward 0 while s3al_fn_32199 succeeds, updating via LotLevels_ApplyRangeAndNotify; called by Lot_FinishLoad.
+// RVAs: retail_167=0x006CE1F0, steam_167=0x006CF080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotLevels_TrimEmptyLevels = 32358u;
+
 // [function] Lot_HasBasementAtLocation | uint32_t Lot_HasBasementAtLocation(int param_1,uint32_t param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Returns true only when the location level byte (+2) is negative and LotBasement_TestAnyRequestedPart succeeds for the non-null lot argument.
 // RVAs: retail_167=0x006CEC00, steam_167=0x006CFA90, ea_169=unmapped, origin_169=unmapped
@@ -83193,6 +83868,11 @@ inline constexpr uint32_t BuildEditErrorRecord_Initialize = 32488u;
 // RVAs: retail_167=0x006D6720, steam_167=0x006D75A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BuildEditErrorRecord_InitializeAtLotPoint = 32489u;
 
+// [function] BuildEditErrorRecord_InitializeAtSegment | void BuildEditErrorRecord_InitializeAtSegment(uint32_t param_1,int param_2,char *param_3,char param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called twice by MiscLotUtils_GetLinearAdjacentWallSections with error codes 0x8f and 0x8e; populates BuildEditErrorRecord fields, averages the 5-byte segment endpoints at level param_3[2] + (param_4 != 0), and resolves the position via LotP
+// RVAs: retail_167=0x006D68B0, steam_167=0x006D7730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BuildEditErrorRecord_InitializeAtSegment = 32493u;
+
 // [function] LotEditErrorList_FindError | uint32_t LotEditErrorList_FindError(int param_1,uint32_t *param_2,uint32_t *param_3)
 // Wave 106: parallel second-order harvest of newly-unlocked slots & sandwiched leaves: Searches the LotEditErrorList RB-tree (this+4) for error code param_1 at node+0x10; adjacent to LotEditErrorList_Init and called by UserToolElevatorIndicator_Alloc and UserToolFireplace_TryPlaceObject.
 // RVAs: retail_167=0x006D7020, steam_167=0x006D7F50, ea_169=unmapped, origin_169=unmapped
@@ -83342,6 +84022,16 @@ inline constexpr uint32_t LODCreationManager_BuildHolidayLightsImposter = 32642u
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Initializes three vectors tagged Lot/LODCreationManager and member fields; called from LotLODCreator_Render.
 // RVAs: retail_167=0x006DDAB0, steam_167=0x006DE990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLODCreationManager_Construct = 32645u;
+
+// [function] LotLODCreator_MakeHeap | int LotLODCreator_MakeHeap(int param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by LotLODCreator_PartialSort to build a heap over stride-0x1c elements by invoking adjust_heap (s3al_fn_32644) from ((n - 2) >> 1) + 1 down to 0.
+// RVAs: retail_167=0x006DDBB0, steam_167=0x006DEA90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotLODCreator_MakeHeap = 32648u;
+
+// [function] LotLODCreator_SortHeap | void LotLODCreator_SortHeap(uint32_t *param_1,int param_2,uint32_t param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by LotLODCreator_PartialSort to sort a heap of stride-0x1c elements by repeatedly moving the root to the tail and calling adjust_heap (s3al_fn_32644).
+// RVAs: retail_167=0x006DDC30, steam_167=0x006DEB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotLODCreator_SortHeap = 32649u;
 
 // [function] LotLODCreator_TryPackAtlas | uint32_t LotLODCreator_TryPackAtlas(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by LotLODCreator_PackAtlas; constructs a Services_PageSpaceAllocator_Page_Construct instance sized to param_2/param_3 and attempts to pack all 0x1c-byte rect entries, freeing temporary buffers on both success and failure.
@@ -83568,6 +84258,11 @@ inline constexpr uint32_t LotTerrainHeight_SampleLocalXZ = 32817u;
 // RVAs: retail_167=0x006EA5D0, steam_167=0x006EC200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWater_IsVertexUnderWater = 32818u;
 
+// [function] LotWater_IsVertexBelowSeaLevel | uint32_t LotWater_IsVertexBelowSeaLevel(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Samples the lot height grid via field +8 and returns true if below Lot_GetLocalSeaLevel; called by UserToolDebug_ShowFloorInfo.
+// RVAs: retail_167=0x006EA630, steam_167=0x006EC260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotWater_IsVertexBelowSeaLevel = 32819u;
+
 // [function] LotTerrain_HasAnyPaintAtSample | bool __thiscall LotTerrain_HasAnyPaintAtSample(uint x, uint z)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006EA6F0, steam_167=0x006EC320, ea_169=unmapped, origin_169=unmapped
@@ -83592,6 +84287,11 @@ inline constexpr uint32_t LotTerrain_SetWaterElevation = 32828u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Fills all uint16 block indices (+0x30..+0x34) with uniform sentinel 0x8000, memsets the uniform byte array (+0x10..+0x14) to *param_1, resets pool cursor +0x24 = +0x20, and clears +0x40.
 // RVAs: retail_167=0x006EB350, steam_167=0x006ECFE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ByteBlockGrid_Fill = 32833u;
+
+// [function] LotTerrain_Clear | void LotTerrain_Clear(void)
+// Round 70 (unseen Tier-4 & tight .obj): Clears initialized LotTerrain state (*in_ECX flag) and deletes owned sub-objects at +0xc8/+0xcc/+0xd0/+0xe4, called by LotTerrain_Import and Lot_DestroySubManagers.
+// RVAs: retail_167=0x006EB490, steam_167=0x006ED0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotTerrain_Clear = 32835u;
 
 // [function] LotTerrain_Construct | undefined1 * __fastcall LotTerrain_Construct(undefined1 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -83798,6 +84498,11 @@ inline constexpr uint32_t QuadGenerationData_DestroyChildren = 32924u;
 // RVAs: retail_167=0x006F2A40, steam_167=0x006F4470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotTerrainLODRegion_Create = 32928u;
 
+// [function] QuadGenerationData_Subdivide | void QuadGenerationData_Subdivide(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by QuadGenerationData_Prepare; tests error threshold 0.2f (0x3e4ccccd) via s3al_fn_32925 and s3al_fn_32935, splits the quad rectangle via s3al_fn_32936, and updates the 4 child pointers at +0x18..+0x24.
+// RVAs: retail_167=0x006F3A70, steam_167=0x006F54A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadGenerationData_Subdivide = 32941u;
+
 // [function] QuadGenerationData_DeletingDtor | void QuadGenerationData_DeletingDtor(uint8_t param_1)
 // Wave 72: Scalar deleting destructor writing vt_QuadGenerationData (0x00C6AB0C).
 // RVAs: retail_167=0x006F3B50, steam_167=0x006F5580, ea_169=unmapped, origin_169=unmapped
@@ -83852,6 +84557,21 @@ inline constexpr uint32_t TerrainLotDrawRecord_InsertionSort = 32970u;
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Unguarded insertion sort loop over 0x24-byte records using TerrainLotDrawRecord_CopyConstruct and TerrainLotDrawRecord_CopyAssign; called by TerrainLotDrawRecord_QuickSort on param_1+0x3f0..param_2.
 // RVAs: retail_167=0x006F5A90, steam_167=0x006F7450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TerrainLotDrawRecord_UnguardedInsertionSort = 32971u;
+
+// [function] TerrainLotDrawRecord_AdjustHeap | void TerrainLotDrawRecord_AdjustHeap(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6)
+// Round 70 (unseen Tier-4 & tight .obj): Heap sift-down (adjust_heap) over stride-0x24 records using TerrainLotDrawRecord_CopyAssign and TerrainLotDrawRecord_PushHeap; called by TerrainLotDrawRecord_PartialSort.
+// RVAs: retail_167=0x006F5B10, steam_167=0x006F74D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainLotDrawRecord_AdjustHeap = 32972u;
+
+// [function] TerrainLotDrawRecord_MakeHeap | int TerrainLotDrawRecord_MakeHeap(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by TerrainLotDrawRecord_PartialSort to build a heap over stride-0x24 records using TerrainLotDrawRecord_CopyConstruct and adjust_heap (s3al_fn_32972).
+// RVAs: retail_167=0x006F5BF0, steam_167=0x006F75B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainLotDrawRecord_MakeHeap = 32974u;
+
+// [function] TerrainLotDrawRecord_SortHeap | int TerrainLotDrawRecord_SortHeap(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by TerrainLotDrawRecord_PartialSort to sort a heap of stride-0x24 records using TerrainLotDrawRecord_CopyConstruct, TerrainLotDrawRecord_CopyAssign, and adjust_heap (s3al_fn_32972).
+// RVAs: retail_167=0x006F5C70, steam_167=0x006F7630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainLotDrawRecord_SortHeap = 32975u;
 
 // [function] LotTerrainManager_Construct | void LotTerrainManager_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for LotTerrainManager (vtable 0x00C6ACF8, EASTL tag 'Lot/LotTerrainManager/{LotTerrainPasses,LotTerrainParts}')
@@ -84148,6 +84868,11 @@ inline constexpr uint32_t LotWaterRenderer_Initialize = 33117u;
 // RVAs: retail_167=0x006FB980, steam_167=0x006FD340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWaterRenderer_Update = 33118u;
 
+// [function] FloorKey_Hash | void FloorKey_Hash(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Computes 32-bit FNV-1 hash over a 0x40-byte floor key via Hash_FNV1_32(param_1, 0x40, 0x811c9dc5); called by FloorKeyMap_Find.
+// RVAs: retail_167=0x006FBB80, steam_167=0x006FD540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorKey_Hash = 33122u;
+
 // [function] Placement_QuantizeYawToOctant | uint Placement_QuantizeYawToOctant(float yaw)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006FBD00, steam_167=0x006FD6C0, ea_169=unmapped, origin_169=unmapped
@@ -84397,6 +85122,11 @@ inline constexpr uint32_t Lot_IsEmpty = 33290u;
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called by Lot_ComputeLotWorth and Lot_AddObjectToLotTile; returns catalog price float at +0x58 via ObjectCatalog_FindByTypedKey or script value via s3al_fn_18909 when _g_CompBit_Script is set, scaled by TreeComponent_GetEntryCount for tree
 // RVAs: retail_167=0x00701D70, steam_167=0x007036E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Object_GetValue = 33291u;
+
+// [function] Object_GetRootOwner | int Object_GetRootOwner(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Walks TransformComponent owner links (+0x30) via Object_GetComponentByMask until null and returns the root owner object; called by UserToolWorldLotOperations_DeleteWorldObjectsInLot.
+// RVAs: retail_167=0x00701F90, steam_167=0x00703900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Object_GetRootOwner = 33294u;
 
 // [function] Roof_ClampSlopeAngleDegrees | double Roof_ClampSlopeAngleDegrees(float param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Branchlessly clamps roof slope angle in degrees to [15.0, 75.0] (0x41700000/0x42960000); called by IC_World_GetRoofSlopeAngleImpl and IC_World_SetRoofSlopeAngleImpl.
@@ -85512,6 +86242,11 @@ inline constexpr uint32_t FglCandidate_RefreshYawAndTestPlacement = 33939u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007459B0, steam_167=0x007470C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotFgl_SearchCandidates = 33940u;
+
+// [function] WallGraph_HasVertexForCompactLocation | bool WallGraph_HasVertexForCompactLocation(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Returns whether WallGraph_FindVertexForCompactLocation(param_1) is non-null; called by MiscLotUtils_GetWallsMoveInfo.
+// RVAs: retail_167=0x00746F20, steam_167=0x00748630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_HasVertexForCompactLocation = 33949u;
 
 // [function] WallGraph_HasWallForPackedLocator | bool WallGraph_HasWallForPackedLocator(uint32_t param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Direct boolean wrapper returning WallGraph_FindWallForPackedLocator(param_1) != 0.
@@ -86763,6 +87498,11 @@ inline constexpr uint32_t RoadNetwork_Construct = 34639u;
 // RVAs: retail_167=0x0077CCF0, steam_167=0x0077E2D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_ClipPolygonToQuad = 34662u;
 
+// [function] RoutingPathPlanFootprintPolyVector_EraseRange | void RoutingPathPlanFootprintPolyVector_EraseRange(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by RoutingPathPlanFootprintPolyVector_Resize; shifts trailing 16-byte elements down via s3al_fn_13919, frees removed buffer pointers at +0x00, and shrinks the vector end pointer.
+// RVAs: retail_167=0x0027DD90, steam_167=0x0077E750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoutingPathPlanFootprintPolyVector_EraseRange = 34665u;
+
 // [function] RoadNetwork_DrawQuadClippedMeshTriangles | undefined __thiscall RoadNetwork_DrawQuadClippedMeshTriangles(void * this, void * param_1, char param_2, int param_3, undefined1[16] * param_4, float * param_5, float * param_6, undefined1[16] * param_7, undefined1[16] * param_8, undefined1[16] * param_9, undefined1[16] * param_10, char param_11, char param_12, float * param_13)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0077D200, steam_167=0x0077E9F0, ea_169=unmapped, origin_169=unmapped
@@ -87703,6 +88443,11 @@ inline constexpr uint32_t LotRoomSeeds_FlushChangedRooms = 35501u;
 // RVAs: retail_167=0x00807010, steam_167=0x00808680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRoomSeeds_CollectUniqueNonzeroRooms = 35505u;
 
+// [function] TilePartCollectionMap_GetOrInsert | uint16_t * TilePartCollectionMap_GetOrInsert(uint16_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Looks up uint16_t key in hash map, inserts a default TilePartCollection_Construct entry when missing, and returns pointer to the mapped value; called by RoomManager_RebuildRoomLocations.
+// RVAs: retail_167=0x008075C0, steam_167=0x00808C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TilePartCollectionMap_GetOrInsert = 35514u;
+
 // [function] RoomManager_InsertLevelLayers | void __thiscall RoomManager_InsertLevelLayers(int count, uint modeBits)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008076B0, steam_167=0x00808D20, ea_169=unmapped, origin_169=unmapped
@@ -87842,6 +88587,11 @@ inline constexpr uint32_t Sea_InitShaderParameters = 35557u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Called from WorldManager_ReadStreamingConfig to propagate s3al_fn_35579 across child elements and read Config 'CullUndergroundBuildBuyStructures' into this+0x81.
 // RVAs: retail_167=0x00809EE0, steam_167=0x0080B4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldManager_ReadCullUndergroundConfig = 35559u;
+
+// [function] Sea_ReleaseResources | void Sea_ReleaseResources(void)
+// Round 70 (unseen Tier-4 & tight .obj): Clears initialized flag (+8), releases each entry in vector (+0x2c8..+0x2cc) via Renderer_Sea_ReleaseResources, and zeroes +0x10; called by Sea_Destruct.
+// RVAs: retail_167=0x00809F30, steam_167=0x0080B510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sea_ReleaseResources = 35560u;
 
 // [function] Sea_ReadConfigFloat | void Sea_ReadConfigFloat(int *param_1,uint32_t param_2)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Uses tag Misc/Sea to query a string property via vtable +0x2c and parse it as a float via wcstod with a default fallback.
@@ -88182,6 +88932,11 @@ inline constexpr uint32_t Lot_StiltedFoundationChanges_DeletingDtor = 35783u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by NameGuidMapsService_DeletingDtor
 // RVAs: retail_167=0x0019D7C0, steam_167=0x0081C390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NameGuidMapsService_Dtor = 35791u;
+
+// [function] StiltedFoundationManager_Entry_CopyConstruct | void StiltedFoundationManager_Entry_CopyConstruct(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Copy-constructs a 0x70-byte StiltedFoundationManager hash-node payload using s3al_fn_35771, called by StiltedFoundationManager_AllocHashNode and FindOrCreate.
+// RVAs: retail_167=0x0081B110, steam_167=0x0081C7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StiltedFoundationManager_Entry_CopyConstruct = 35799u;
 
 // [function] StiltedFoundationManager_ClearHashTable | void StiltedFoundationManager_ClearHashTable(int param_1,uint32_t param_2)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Frees hash buckets [0..param_2) chained at +0x78, clearing each node's nested table (+0x50/+0x54) via s3al_fn_10028; called by StiltedFoundationManager_ReadSavedResources and StiltedFoundationManager_ImportResources on +0x20/+0x24.
@@ -89118,6 +89873,16 @@ inline constexpr uint32_t LotRoomGraph_MergeRoomsAcrossEdge = 36397u;
 // RVAs: retail_167=0x00843020, steam_167=0x00844390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRoomGraph_CreateRoomAndQueueAdded = 36398u;
 
+// [function] WallGraph_FindOrCreateVertex | int * WallGraph_FindOrCreateVertex(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Binary-searches sorted compact WallVertex vector (+0x0c/+0x10) by 3-byte location from WallVertex_InitializeCompactLocation and allocates/inserts a new 0x10-byte vertex if missing, called by WallGraph_CreateEdge.
+// RVAs: retail_167=0x00843130, steam_167=0x008444A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_FindOrCreateVertex = 36399u;
+
+// [function] WallGraph_ResizeGrid | void WallGraph_ResizeGrid(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called by WallGraph_Reset and WallGraph_ReadResource; stores grid dimensions and ((dim+3)>>2) chunk counts, resizes the uint16 vector at +0x48 via UInt16Vector_ResizeZeroed, and initializes newly added entries to 0x8000.
+// RVAs: retail_167=0x00843BE0, steam_167=0x00844F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_ResizeGrid = 36411u;
+
 // [function] WallGraph_LinkEdge | void WallGraph_LinkEdge(int param_1)
 // Wave 112: parallel 3+-named-callee orchestrator functions: Called by WallGraph_CreateEdge and WallGraph_ReadResource; uses WallHalfEdge_ReadOppositeVertex, QuadEdge_Rot, and QuadEdge_Sym to splice a quad-edge into both endpoint vertex rings.
 // RVAs: retail_167=0x00843D50, steam_167=0x008450C0, ea_169=unmapped, origin_169=unmapped
@@ -89433,10 +90198,20 @@ inline constexpr uint32_t WallHeight_ResolveVerticalSpan = 36829u;
 // RVAs: retail_167=0x0085CB40, steam_167=0x0085D010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BasementRegion_EnumeratePerimeterLocators = 36835u;
 
+// [function] WallVertex_AddIncidentEdge | void WallVertex_AddIncidentEdge(uint32_t param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Tracks the minimum-angle incident edge at WallVertex+0x08 (using atan2 helper s3al_fn_36208) and increments incident edge count at +0x0c, called by WallGraph_LinkEdge.
+// RVAs: retail_167=0x0085D4A0, steam_167=0x0085D970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallVertex_AddIncidentEdge = 36838u;
+
 // [function] WallVertex_InitializeCompactLocation | undefined __thiscall WallVertex_InitializeCompactLocation(float * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0085D530, steam_167=0x0085DA00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallVertex_InitializeCompactLocation = 36841u;
+
+// [function] WallVertex_FindInsertionEdgeByAngle | uint32_t WallVertex_FindInsertionEdgeByAngle(float param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Walks a WallVertex's circular incident edge list comparing edge angles via s3al_fn_36208 and returns QuadEdge_Oprev for insertion, called by WallGraph_LinkEdge.
+// RVAs: retail_167=0x0085D580, steam_167=0x0085DA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallVertex_FindInsertionEdgeByAngle = 36842u;
 
 // [function] LODCreator_Init | uint32_t LODCreator_Init(uint32_t param_1,uint32_t param_2)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Shared by 5 *LODCreator vtables (slot 1/7); stores param_1 at +0x04 and param_2 at +0x08 and returns 1.
@@ -89872,6 +90647,11 @@ inline constexpr uint32_t ObjectManager_GetAt = 37046u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0086E170, steam_167=0x0086E320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectManager_NotifyExistingMembersInserted = 37047u;
+
+// [function] ObjectManager_ClusterTrees | void ObjectManager_ClusterTrees(uint32_t param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): ObjectManager member (field +0x0C, near ObjectManager_NotifyExistingMembersInserted, called by UserToolWorldTreeClusterHelper_Retire) that delegates to Lot_ClusterTrees when *(int *)(*(int *)(this + 0x0C) + 0x54) != 0.
+// RVAs: retail_167=0x0086E200, steam_167=0x0086E3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectManager_ClusterTrees = 37049u;
 
 // [function] World_ObjectSaveInfo_CreateObjectGroup | uint32_t World_ObjectSaveInfo_CreateObjectGroup(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Calls 'StaticCreateObjectGroup' on ScriptHost_GetWorld() using the uint64 ID at this+0x48 and marks this+0x75 (vt_World_ObjectSaveInfo slot 4/30).
@@ -90557,6 +91337,11 @@ inline constexpr uint32_t ProductCatalogKeyArray_FindExact = 37519u;
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Calls s3al_fn_37505 six times, releases and clears five 0x18-byte element vectors at +0x30 (vslot +4 on +0x10), and zeroes counts at +0x94..+0xa8; called by ProductCatalog_Destruct and ProductCatalog_OnNewContentInstalled.
 // RVAs: retail_167=0x0088DE30, steam_167=0x0088DED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProductCatalog_Clear = 37524u;
+
+// [function] CTCatalog_IntroSortElem16 | void CTCatalog_IntroSortElem16(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL introsort entry point for 16-byte elements (depth limit 2*log2(n), insertion-sort threshold 0x1c), called by CTCatalog_GetFeaturedMainMenuItemsFiltered and GetFeaturedItemsWithThumbnailFiltered.
+// RVAs: retail_167=0x0088DF90, steam_167=0x0088E030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CTCatalog_IntroSortElem16 = 37527u;
 
 // [function] CTCatalog_Construct | void CTCatalog_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for CTCatalog.
@@ -92008,6 +92793,16 @@ inline constexpr uint32_t RoofManager_AutoRoofData_Construct = 38217u;
 // RVAs: retail_167=0x008C7AB0, steam_167=0x008C7C00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_DoAutoRoof = 38219u;
 
+// [function] SlotCandidates_InsertionSort | void SlotCandidates_InsertionSort(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): EASTL insertion_sort for stride 0x28 SlotCandidates elements, called exclusively by SlotCandidates_IntroSort (0x460-byte = 28-element threshold).
+// RVAs: retail_167=0x008C8D00, steam_167=0x008C8E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SlotCandidates_InsertionSort = 38222u;
+
+// [function] SlotCandidates_UnguardedInsertionSort | void SlotCandidates_UnguardedInsertionSort(int *param_1,int *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SlotCandidates_IntroSort at begin + 0x460 (28 * 0x28); performs an unguarded backward insertion sort over stride-0x28 elements comparing three ints and a float.
+// RVAs: retail_167=0x008C8E40, steam_167=0x008C8F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SlotCandidates_UnguardedInsertionSort = 38223u;
+
 // [function] Math_ShortestAngleDistance | double Math_ShortestAngleDistance(float param_1,float param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Called by SlotCandidates_SelectFirstValidated with unused ECX; uses 0.15915494 (1/2pi), 6.2831855 (2pi), and 3.1415927 (pi) to compute shortest unsigned angular distance in radians.
 // RVAs: retail_167=0x008C92E0, steam_167=0x008C9430, ea_169=unmapped, origin_169=unmapped
@@ -92017,6 +92812,11 @@ inline constexpr uint32_t Math_ShortestAngleDistance = 38228u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008C9870, steam_167=0x008C99C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotValidationCache_TryGetCandidate = 38238u;
+
+// [function] SlotCandidates_IntroSortLoop | int SlotCandidates_IntroSortLoop(int param_1,int param_2,int param_3)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by SlotCandidates_IntroSort; implements the recursive introsort loop over stride-0x28 elements (threshold 0x1c) using median (s3al_fn_38224), partition (s3al_fn_38245), and fallback s3al_fn_38246 at depth limit 0.
+// RVAs: retail_167=0x008CA1E0, steam_167=0x008CA200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SlotCandidates_IntroSortLoop = 38248u;
 
 // [function] SlotCandidates_PushBack | void SlotCandidates_PushBack(uint32_t *param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Sole caller and neighbor SlotCandidates_AppendWithAngularDistance; inline EASTL vector push_back copying 9 dwords of a 0x28-byte slot candidate element and growing via s3al_fn_38247.
@@ -95193,10 +95993,20 @@ inline constexpr uint32_t ToolWorld_CanCharge = 39736u;
 // RVAs: retail_167=0x00939600, steam_167=0x009393A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UndoHistory_ReplaceObjectReferences = 39737u;
 
+// [function] UndoStack_NotifyStateChanged | void UndoStack_NotifyStateChanged(void)
+// Round 70 (unseen Tier-4 & tight .obj): Called by UndoStack_Undo, UndoStack_Redo, and IC_UserToolUtils_UserToolGenericImpl; dispatches message 0x1140e909 via MessageDispatch_GetCurrent and forwards undo/redo vector counts.
+// RVAs: retail_167=0x009397B0, steam_167=0x00939550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UndoStack_NotifyStateChanged = 39741u;
+
 // [function] UserToolUndoManager_Construct | void UserToolUndoManager_Construct(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Called by UndoManager_Alloc and IC_UserToolUtils_InitUserToolManagerImpl; initializes the UndoList vector tagged 'World/UserToolUndoManager/UndoList'.
 // RVAs: retail_167=0x00939800, steam_167=0x009395A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUndoManager_Construct = 39742u;
+
+// [function] UserToolUndoManager_Clear | void UserToolUndoManager_Clear(void)
+// Round 70 (unseen Tier-4 & tight .obj): UserToolUndoManager method (near UserToolUndoManager_Construct, called by World_Save) that clears both command vectors by calling 0x00939830 on this+0x00 and releasing elements via vslot +0x8 and FootprintRefVec_ReleaseRange on this+0x10.
+// RVAs: retail_167=0x009398B0, steam_167=0x00939650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUndoManager_Clear = 39745u;
 
 // [function] UndoStack_Undo | void UndoStack_Undo(void)
 // Wave 111: parallel 100%-named & multi-named-caller frontier functions: Notifies UndoManager_GetInstance()->+0x2c vslot +0x38, pops commands from in_ECX[0..2], invokes vslot +0x18 (undo), and pushes to in_ECX[4..6]; symmetric with 0x00939B90.
@@ -96393,6 +97203,11 @@ inline constexpr uint32_t Weather_PrecipitationManager_ReleaseCells = 40340u;
 // RVAs: retail_167=0x009664E0, steam_167=0x009663E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_CreatePrecipitationCellModels = 40341u;
 
+// [function] Weather_PrecipitationManager_EraseCells | int Weather_PrecipitationManager_EraseCells(int param_1,int param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Weather_PrecipitationManager_ResizeCells; shifts stride-0x14 cell elements [param_2, end) down to param_1 via s3al_fn_40334, releases trailing cells via Weather_PrecipitationManager_ReleaseCells, and updates the end po
+// RVAs: retail_167=0x009666D0, steam_167=0x009665D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Weather_PrecipitationManager_EraseCells = 40342u;
+
 // [function] Weather_PrecipitationManager_Construct | void Weather_PrecipitationManager_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Weather_PrecipitationManager.
 // RVAs: retail_167=0x00966940, steam_167=0x00966840, ea_169=unmapped, origin_169=unmapped
@@ -96432,6 +97247,16 @@ inline constexpr uint32_t Weather_SplashManager_HandleMessage = 40351u;
 // Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Callback passed by Seasons_CleanupGroundSplashes: returns 0 only while the splash object exists with _g_CompBit_Effect and Swarm_HasEffectStarted is true, otherwise 1 (expired/removable).
 // RVAs: retail_167=0x00967A20, steam_167=0x00967920, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_IsGroundSplashExpired = 40353u;
+
+// [function] Seasons_SnapPositionToTerrain | uint32_t Seasons_SnapPositionToTerrain(uint32_t *param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Seasons helper (near Seasons_IsGroundSplashExpired, called by Seasons_WrapAndFilterGroundSplashes) that guards on _DAT_011edbc4, calls Terrain_GetHeight, writes the returned Y height to param_1[1], and returns 1.
+// RVAs: retail_167=0x00967AF0, steam_167=0x009679F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Seasons_SnapPositionToTerrain = 40355u;
+
+// [function] Seasons_SampleGroundSplashPosition | uint32_t Seasons_SampleGroundSplashPosition(float *param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called by Seasons_SpawnMissingGroundSplashes, tries up to 3 times to draw uniform X/Z coordinates in a 20x20 area at (this+0x1C, this+0x24) via TreeVariation_DrawUniform, snaps Y via 0x00967AF0, and validates via 0x00967BF0.
+// RVAs: retail_167=0x00967DB0, steam_167=0x00967CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Seasons_SampleGroundSplashPosition = 40360u;
 
 // [function] SplashManager_CreateEffect | uint32_t SplashManager_CreateEffect(char param_1)
 // Wave 101: parallel .CRT static initializers & shared global singleton peers: Creates a hail (DAT_01192D10) or rain-ground-splash (DAT_01192D20) effect object via ObjectService_CreateObject with Effect and Transform components.
@@ -97003,6 +97828,11 @@ inline constexpr uint32_t Scripting_XmlStringCache_Construct = 40645u;
 // RVAs: retail_167=0x00978920, steam_167=0x009786A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UInt64FieldPairs_InsertWithHint = 40661u;
 
+// [function] Int64FieldPairs_InsertWithHint | uint32_t * Int64FieldPairs_InsertWithHint(uint32_t *param_1,uint32_t *param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by Int64FieldPairs_GetValueSlot; signed int64 counterpart of nearby UInt64FieldPairs_InsertWithHint (0x00978920), validating hint position on stride-0x10 pairs before inserting in place or falling back to s3al_fn_40641.
+// RVAs: retail_167=0x00978980, steam_167=0x00978700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Int64FieldPairs_InsertWithHint = 40662u;
+
 // [function] UInt8FieldPairs_GetValueSlot
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00978F80, steam_167=0x00978C20, ea_169=unmapped, origin_169=unmapped
@@ -97403,6 +98233,16 @@ inline constexpr uint32_t j_GetOrCreateMethodBodyHeader = 41120u;
 // RVAs: retail_167=0x0098A2E0, steam_167=0x00989EB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_interp_resolve_field_at_offset = 41121u;
 
+// [function] mono_get_internal_call_addr | uint32_t mono_get_internal_call_addr(int param_1)
+// Round 70 (unseen Tier-4 & tight .obj): Called by MonoScriptHost_BindDefaultEqualsMethods, lazily resolves and caches the result of mono_lookup_internal_call(param_1) into *(param_1 + 0x20) and returns it.
+// RVAs: retail_167=0x0098A330, steam_167=0x00989F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_internal_call_addr = 41122u;
+
+// [function] MonoScriptHost_AotMethodMap_Insert | void MonoScriptHost_AotMethodMap_Insert(uint8_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Round 70 (unseen Tier-4 & tight .obj): Called exclusively by MonoScriptHost_RegisterAotMethods (12 calls) to insert a 3-pointer AOT method record into the map via s3al_fn_41140 keyed by param_1.
+// RVAs: retail_167=0x0099AC00, steam_167=0x0099A860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MonoScriptHost_AotMethodMap_Insert = 41149u;
+
 // [function] mono_interp_resolve_runtime_method | int mono_interp_resolve_runtime_method(uint32_t param_1,int param_2,int param_3,uint32_t param_4)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a method token at code+offset via mono_method_header_get_code, resolves it with mono_get_method_full or mono_method_get_wrapper_data, initializes the class/vtable, and returns mono_interp_get_runtime_method.
 // RVAs: retail_167=0x0099AC30, steam_167=0x0099A890, ea_169=unmapped, origin_169=unmapped
@@ -97462,6 +98302,11 @@ inline constexpr uint32_t System_String_Equals_Thunk = 41337u;
 // Wave 117: parallel final cascade harvest of newly-unlocked slots & sandwiched leaves: Mono AOT-compiled System.String.LastIndexOfUnchecked(char, int, int): checks param_5 for null via mono_get_exception_null_reference and runs an 8x-unrolled backward UTF-16 char scan starting at param_5+8+param_7*2 (called by System_String_L
 // RVAs: retail_167=0x009A4850, steam_167=0x009A4610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t System_String_LastIndexOfUnchecked_Char = 41342u;
+
+// [function] System_String_LastIndexOfUnchecked_Char_Interp | void System_String_LastIndexOfUnchecked_Char_Interp(int param_1,uint32_t param_2)
+// Round 70 (unseen Tier-4 & tight .obj): Registered in MonoScriptHost_RegisterAotMethods as the interpreter wrapper callback for token 0x1ffd5097, unpacking thunk arguments and forwarding directly to System_String_LastIndexOfUnchecked_Char.
+// RVAs: retail_167=0x009A4A10, steam_167=0x009A47D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_String_LastIndexOfUnchecked_Char_Interp = 41343u;
 
 // [function] MonoScriptHost_BindDefaultEqualsMethods | void MonoScriptHost_BindDefaultEqualsMethods(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Caches g_defaultEqualsInternalEqualsMethod, g_defaultEqualsInternalEqualsFn, g_defaultEqualsPairEqualsMethod
