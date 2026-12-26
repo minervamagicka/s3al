@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 41u;
+inline constexpr uint32_t kDatabaseRevision = 42u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -20433,6 +20433,11 @@ inline constexpr uint32_t UiLayout_ShutdownBaseState = 9525u;
 // RVAs: retail_167=0x00149EE0, steam_167=0x00149BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFWin_SerCollection_Construct = 9528u;
 
+// [function] UTFWin_SerCollection_DeletingDtor | void UTFWin_SerCollection_DeletingDtor(uint8_t param_1)
+// Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 1 deleting destructor of vt_UTFWin_SerCollection.
+// RVAs: retail_167=0x00149FA0, steam_167=0x00149CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFWin_SerCollection_DeletingDtor = 9529u;
+
 // [function] UTFWin_SerializationService_Construct | void UTFWin_SerializationService_Construct(void)
 // Wave 72: Constructor initializing vt_UTFWin_SerializationService (0x00BC1E28).
 // RVAs: retail_167=0x0014A350, steam_167=0x0014A060, ea_169=unmapped, origin_169=unmapped
@@ -22312,6 +22317,11 @@ inline constexpr uint32_t VarMan_Destruct = 11253u;
 // Wave 73: Scalar deleting destructor for vt_VarMan.
 // RVAs: retail_167=0x001A0A60, steam_167=0x001A03D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VarMan_DeletingDtor = 11257u;
+
+// [function] DebugCustomDebugVar_DeletingDtor | void DebugCustomDebugVar_DeletingDtor(uint8_t param_1)
+// Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 3 deleting destructor of vt_DebugCustomDebugVar.
+// RVAs: retail_167=0x001A0D50, steam_167=0x001A0430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugCustomDebugVar_DeletingDtor = 11258u;
 
 // [function] DebugVarMan_Construct | void DebugVarMan_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for DebugVarMan (vtable 0x00BDF100, EASTL tag 'Debug/DebugVarMan/VarMap')
@@ -28753,6 +28763,11 @@ inline constexpr uint32_t Route_GetSegmentEndDirection = 18421u;
 // RVAs: retail_167=0x00353920, steam_167=0x00353750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_RouteGoal_Construct = 18422u;
 
+// [function] Routing_RouteGoal_DeletingDtor | void Routing_RouteGoal_DeletingDtor(uint8_t param_1)
+// Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 0 deleting destructor of vt_Routing_RouteGoal.
+// RVAs: retail_167=0x00353A70, steam_167=0x003538A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_RouteGoal_DeletingDtor = 18423u;
+
 // [function] Route_UpdateRouteAnimationSpecMult | void Route_UpdateRouteAnimationSpecMult(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_UpdateRouteAnimationSpecMult (callers=1)
 // RVAs: retail_167=0x00353E20, steam_167=0x00353C50, ea_169=unmapped, origin_169=unmapped
@@ -30392,6 +30407,11 @@ inline constexpr uint32_t NativeObjectTable_ReadNativeHandleReference = 19897u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033EBE0, steam_167=0x003D3AF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MapChainsNext8_FreeNodes = 19898u;
+
+// [function] ReflectedType_DeletingDtor | void ReflectedType_DeletingDtor(uint8_t param_1)
+// Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 0 deleting destructor of vt_ReflectedType.
+// RVAs: retail_167=0x003D3F60, steam_167=0x003D3BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ReflectedType_DeletingDtor = 19900u;
 
 // [function] NativeObjectTable_Construct | undefined __fastcall NativeObjectTable_Construct(undefined4 * objectTableStorage)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41583,6 +41603,11 @@ inline constexpr uint32_t FloorFeatureMaskLayer_Alloc = 31332u;
 // RVAs: retail_167=0x006816A0, steam_167=0x00683400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorFeatureRenderManager_Construct = 31336u;
 
+// [function] UInt16WorldGrid_DeletingDtor | void UInt16WorldGrid_DeletingDtor(uint8_t param_1)
+// Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 3 deleting destructor of vt_UInt16WorldGrid.
+// RVAs: retail_167=0x006816F0, steam_167=0x00683450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UInt16WorldGrid_DeletingDtor = 31337u;
+
 // [function] LotFloorFeatureRenderer_CreateLevels | undefined4 __thiscall LotFloorFeatureRenderer_CreateLevels(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00681720, steam_167=0x00683480, ea_169=unmapped, origin_169=unmapped
@@ -46562,6 +46587,11 @@ inline constexpr uint32_t ObjectManager_AdmitAndNotify = 37084u;
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for World_ObjectSaveInfo.
 // RVAs: retail_167=0x008717A0, steam_167=0x00871980, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_ObjectSaveInfo_Construct = 37089u;
+
+// [function] World_ObjectSaveInfo_DeletingDtor | void World_ObjectSaveInfo_DeletingDtor(uint8_t param_1)
+// Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 2 deleting destructor of vt_World_ObjectSaveInfo.
+// RVAs: retail_167=0x00871E30, steam_167=0x00872010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSaveInfo_DeletingDtor = 37095u;
 
 // [function] World_SetGameObjTuningData | uint32_t World_SetGameObjTuningData(uint32_t *param_1,int param_2,int *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetGameObjTuningDataImpl (callers=1)
@@ -58543,10 +58573,20 @@ inline constexpr uint32_t StaticInit_XInputLoadLibrary = 49186u;
 // RVAs: retail_167=0x00B80A30, steam_167=0x00B80050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_ElapsedClock_InitializeCalibrationScales = 49207u;
 
+// [function] StaticInit_UTFFoundation_EASharedLibrary | void StaticInit_UTFFoundation_EASharedLibrary(void)
+// Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing UTFFoundation_EASharedLibrary and registering atexit teardown.
+// RVAs: retail_167=0x00B81240, steam_167=0x00B80860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_UTFFoundation_EASharedLibrary = 49275u;
+
 // [function] Seasons_InitializeTreeSnowFallback | void Seasons_InitializeTreeSnowFallback(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B83730, steam_167=0x00B82D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_InitializeTreeSnowFallback = 49494u;
+
+// [function] StaticInit_SpeedTree_WindFloatVector | void StaticInit_SpeedTree_WindFloatVector(void)
+// Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing SpeedTree_WindFloatVector and registering atexit teardown.
+// RVAs: retail_167=0x00B83780, steam_167=0x00B82DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_SpeedTree_WindFloatVector = 49495u;
 
 // [function] UiEventDefaults_InitializeZeroFloat | void __cdecl UiEventDefaults_InitializeZeroFloat(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -58572,6 +58612,11 @@ inline constexpr uint32_t TransformBounds_InitializeMinimum = 50119u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B8AB20, steam_167=0x00B8A140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformBounds_InitializeMaximum = 50120u;
+
+// [function] StaticInit_SimExportCallbackHandler | void StaticInit_SimExportCallbackHandler(void)
+// Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing SimExportCallbackHandler and registering atexit teardown.
+// RVAs: retail_167=0x00B8BAD0, steam_167=0x00B8B0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_SimExportCallbackHandler = 50210u;
 
 // [function] BasementProducts_InitializeFloorKey | void __cdecl BasementProducts_InitializeFloorKey(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]

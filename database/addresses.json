@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 41,
+  "db_revision": 42,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -57194,6 +57194,20 @@
       }
     },
     {
+      "id": 9529,
+      "name": "UTFWin_SerCollection_DeletingDtor",
+      "cpp_identifier": "UTFWin_SerCollection_DeletingDtor",
+      "kind": "function",
+      "signature": "void UTFWin_SerCollection_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 1 deleting destructor of vt_UTFWin_SerCollection.",
+      "rvas": {
+        "retail_167": "0x00149FA0",
+        "steam_167": "0x00149CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9539,
       "name": "UTFWin_SerializationService_Construct",
       "cpp_identifier": "UTFWin_SerializationService_Construct",
@@ -62453,6 +62467,20 @@
       "rvas": {
         "retail_167": "0x001A0A60",
         "steam_167": "0x001A03D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11258,
+      "name": "DebugCustomDebugVar_DeletingDtor",
+      "cpp_identifier": "DebugCustomDebugVar_DeletingDtor",
+      "kind": "function",
+      "signature": "void DebugCustomDebugVar_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 3 deleting destructor of vt_DebugCustomDebugVar.",
+      "rvas": {
+        "retail_167": "0x001A0D50",
+        "steam_167": "0x001A0430",
         "ea_169": null,
         "origin_169": null
       }
@@ -80490,6 +80518,20 @@
       }
     },
     {
+      "id": 18423,
+      "name": "Routing_RouteGoal_DeletingDtor",
+      "cpp_identifier": "Routing_RouteGoal_DeletingDtor",
+      "kind": "function",
+      "signature": "void Routing_RouteGoal_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 0 deleting destructor of vt_Routing_RouteGoal.",
+      "rvas": {
+        "retail_167": "0x00353A70",
+        "steam_167": "0x003538A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18424,
       "name": "Route_UpdateRouteAnimationSpecMult",
       "cpp_identifier": "Route_UpdateRouteAnimationSpecMult",
@@ -85077,6 +85119,20 @@
       "rvas": {
         "retail_167": "0x0033EBE0",
         "steam_167": "0x003D3AF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19900,
+      "name": "ReflectedType_DeletingDtor",
+      "cpp_identifier": "ReflectedType_DeletingDtor",
+      "kind": "function",
+      "signature": "void ReflectedType_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 0 deleting destructor of vt_ReflectedType.",
+      "rvas": {
+        "retail_167": "0x003D3F60",
+        "steam_167": "0x003D3BF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -116414,6 +116470,20 @@
       }
     },
     {
+      "id": 31337,
+      "name": "UInt16WorldGrid_DeletingDtor",
+      "cpp_identifier": "UInt16WorldGrid_DeletingDtor",
+      "kind": "function",
+      "signature": "void UInt16WorldGrid_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 3 deleting destructor of vt_UInt16WorldGrid.",
+      "rvas": {
+        "retail_167": "0x006816F0",
+        "steam_167": "0x00683450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31338,
       "name": "LotFloorFeatureRenderer_CreateLevels",
       "cpp_identifier": "LotFloorFeatureRenderer_CreateLevels",
@@ -130353,6 +130423,20 @@
       "rvas": {
         "retail_167": "0x008717A0",
         "steam_167": "0x00871980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37095,
+      "name": "World_ObjectSaveInfo_DeletingDtor",
+      "cpp_identifier": "World_ObjectSaveInfo_DeletingDtor",
+      "kind": "function",
+      "signature": "void World_ObjectSaveInfo_DeletingDtor(uint8_t param_1)",
+      "comment": "Round 35a: newly unlocked exclusive DeletingDtors: Exclusive slot 2 deleting destructor of vt_World_ObjectSaveInfo.",
+      "rvas": {
+        "retail_167": "0x00871E30",
+        "steam_167": "0x00872010",
         "ea_169": null,
         "origin_169": null
       }
@@ -163902,6 +163986,20 @@
       }
     },
     {
+      "id": 49275,
+      "name": "StaticInit_UTFFoundation_EASharedLibrary",
+      "cpp_identifier": "StaticInit_UTFFoundation_EASharedLibrary",
+      "kind": "function",
+      "signature": "void StaticInit_UTFFoundation_EASharedLibrary(void)",
+      "comment": "Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing UTFFoundation_EASharedLibrary and registering atexit teardown.",
+      "rvas": {
+        "retail_167": "0x00B81240",
+        "steam_167": "0x00B80860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49494,
       "name": "Seasons_InitializeTreeSnowFallback",
       "cpp_identifier": "Seasons_InitializeTreeSnowFallback",
@@ -163911,6 +164009,20 @@
       "rvas": {
         "retail_167": "0x00B83730",
         "steam_167": "0x00B82D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49495,
+      "name": "StaticInit_SpeedTree_WindFloatVector",
+      "cpp_identifier": "StaticInit_SpeedTree_WindFloatVector",
+      "kind": "function",
+      "signature": "void StaticInit_SpeedTree_WindFloatVector(void)",
+      "comment": "Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing SpeedTree_WindFloatVector and registering atexit teardown.",
+      "rvas": {
+        "retail_167": "0x00B83780",
+        "steam_167": "0x00B82DA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -163981,6 +164093,20 @@
       "rvas": {
         "retail_167": "0x00B8AB20",
         "steam_167": "0x00B8A140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50210,
+      "name": "StaticInit_SimExportCallbackHandler",
+      "cpp_identifier": "StaticInit_SimExportCallbackHandler",
+      "kind": "function",
+      "signature": "void StaticInit_SimExportCallbackHandler(void)",
+      "comment": "Round 35b: StaticInit/StaticTerm 1-to-1 pairs: Static initializer constructing SimExportCallbackHandler and registering atexit teardown.",
+      "rvas": {
+        "retail_167": "0x00B8BAD0",
+        "steam_167": "0x00B8B0F0",
         "ea_169": null,
         "origin_169": null
       }
