@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 44u;
+inline constexpr uint32_t kDatabaseRevision = 45u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16493,6 +16493,26 @@ inline constexpr uint32_t Canvas_SetWindowText = 3669u;
 // RVAs: retail_167=0x00013740, steam_167=0x00013760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IMEMsgData_Alloc = 3706u;
 
+// [function] DXT_DecodeColorBlock | void DXT_DecodeColorBlock(uint32_t *param_1,int param_2,uint16_t *param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes a 4x4 DXT RGB565 color block with optional big-endian swap (param_5) and sets opaque alpha (0xff), called 4x by 0x00019A70.
+// RVAs: retail_167=0x00019090, steam_167=0x000190B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DXT_DecodeColorBlock = 3773u;
+
+// [function] DXT5_DecodeAlphaBlock | void DXT5_DecodeAlphaBlock(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes a DXT5 interpolated alpha block using 7-step (bVar2 < bVar1) or 5-step ramps, called by 0x00019A70.
+// RVAs: retail_167=0x00019700, steam_167=0x00019720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DXT5_DecodeAlphaBlock = 3774u;
+
+// [function] DXT3_DecodeAlphaBlock | void DXT3_DecodeAlphaBlock(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Expands packed 4-bit DXT3 explicit alpha nibbles (*unaff_ESI & 0xf | << 4) into byte offsets +3/+7/+0xb/+0xf, called by 0x00019A70.
+// RVAs: retail_167=0x00019920, steam_167=0x00019940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DXT3_DecodeAlphaBlock = 3775u;
+
+// [function] DXT_Decode | uint32_t DXT_Decode(int param_1,char *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decompresses EA DXT-packed images identified by magic headers 0x1afb/0x9afb (DXT1), 0x1cfb/0x9cfb (DXT3), and 0x28fb/0xa8fb (DXT5) using the DXT block decoders.
+// RVAs: retail_167=0x00019A70, steam_167=0x00019A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DXT_Decode = 3777u;
+
 // [function] jpeg_CreateCompress | void __cdecl jpeg_CreateCompress(void *cinfo, int version, uint32_t structsize)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: verifies version 61 (0x3d) and initializes compress struct
 // RVAs: retail_167=0x00019CC0, steam_167=0x00019CE0, ea_169=unmapped, origin_169=unmapped
@@ -16522,6 +16542,26 @@ inline constexpr uint32_t jpeg_start_compress = 3782u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: compresses scanlines
 // RVAs: retail_167=0x00019FF0, steam_167=0x0001A010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_write_scanlines = 3783u;
+
+// [function] jpeg_c_coef_compress_data | uint32_t jpeg_c_coef_compress_data(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Single-pass compression loop in libjpeg jccoefct.c (compress_data) iterating iMCU rows and MCUs_per_row (0x100) across comps_in_scan (0xec).
+// RVAs: retail_167=0x0001A0B0, steam_167=0x0001A0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_coef_compress_data = 3784u;
+
+// [function] jpeg_c_coef_compress_output | uint32_t jpeg_c_coef_compress_output(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Multi-pass read-only output stage in libjpeg jccoefct.c (compress_output) calling access_virt_barray (mem+0x20) with writable=0 on whole_image (coef+0x40).
+// RVAs: retail_167=0x0001A340, steam_167=0x0001A360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_coef_compress_output = 3785u;
+
+// [function] jpeg_c_coef_compress_first_pass | uint32_t jpeg_c_coef_compress_first_pass(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): First-pass DCT buffering stage in libjpeg jccoefct.c (compress_first_pass) iterating num_components (0x34) and accessing whole_image virtual barrays.
+// RVAs: retail_167=0x0001A550, steam_167=0x0001A570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_coef_compress_first_pass = 3786u;
+
+// [function] jpeg_c_coef_start_pass | void jpeg_c_coef_start_pass(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Pass setup in libjpeg jccoefct.c (start_pass_coef) checking pass_mode (0/2), validating whole_image allocation (error 4), and assigning s3al_fn_3784.
+// RVAs: retail_167=0x0001A770, steam_167=0x0001A790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_coef_start_pass = 3787u;
 
 // [function] jinit_c_coef_controller | void jinit_c_coef_controller(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes compression coefficient buffer controller
@@ -16588,6 +16628,51 @@ inline constexpr uint32_t jinit_forward_dct = 3799u;
 // RVAs: retail_167=0x0001BEF0, steam_167=0x0001BF10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_make_c_derived_tbl = 3800u;
 
+// [function] jpeg_huff_emit_bits | uint32_t jpeg_huff_emit_bits(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Bit emitter in libjpeg jchuff.c (emit_bits) raising error 0x27 (JERR_HUFF_MISSING_CODE) when size==0 and flushing bytes via empty_output_buffer.
+// RVAs: retail_167=0x0001C000, steam_167=0x0001C020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_emit_bits = 3801u;
+
+// [function] jpeg_huff_encode_one_block | uint32_t jpeg_huff_encode_one_block(short *param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sequential block Huffman encoder in libjpeg jchuff.c (encode_one_block) using zigzag table 0x00f9d23c, ZRL 0xf0, and calling s3al_fn_3801.
+// RVAs: retail_167=0x0001C0F0, steam_167=0x0001C110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_encode_one_block = 3802u;
+
+// [function] jpeg_huff_emit_restart | uint32_t jpeg_huff_emit_restart(char param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Restart marker emitter in libjpeg jchuff.c (emit_restart) flushing 0x7f, writing 0xff and 0xd0+rst (param_1 - 0x30), and zeroing last_dc_val.
+// RVAs: retail_167=0x0001C240, steam_167=0x0001C260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_emit_restart = 3803u;
+
+// [function] jpeg_huff_encode_mcu | uint32_t jpeg_huff_encode_mcu(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sequential MCU Huffman encoder in libjpeg jchuff.c (encode_mcu_huff) saving bit-buffer state, invoking emit_restart (s3al_fn_3803) on restart_interval, and encoding blocks.
+// RVAs: retail_167=0x0001C300, steam_167=0x0001C320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_encode_mcu = 3804u;
+
+// [function] jpeg_huff_finish_pass | void jpeg_huff_finish_pass(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Pass finalizer in libjpeg jchuff.c (finish_pass_huff) flushing bits via s3al_fn_3801(0x7f) and raising error 0x16 (JERR_CANT_SUSPEND) on failure.
+// RVAs: retail_167=0x0001C470, steam_167=0x0001C490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_finish_pass = 3805u;
+
+// [function] jpeg_huff_htest_one_block | int * jpeg_huff_htest_one_block(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frequency-gathering block routine in libjpeg jchuff.c (htest_one_block) counting DC/AC symbols and ZRL (0xf0) along zigzag table 0x00f9d23c.
+// RVAs: retail_167=0x0001C540, steam_167=0x0001C560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_htest_one_block = 3806u;
+
+// [function] jpeg_huff_encode_mcu_gather | uint32_t jpeg_huff_encode_mcu_gather(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Gather-mode MCU encoder in libjpeg jchuff.c (encode_mcu_gather) handling restart_interval DC resets and calling htest_one_block (s3al_fn_3806).
+// RVAs: retail_167=0x0001C5F0, steam_167=0x0001C610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_encode_mcu_gather = 3807u;
+
+// [function] jpeg_gen_optimal_table | void jpeg_gen_optimal_table(int *param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jchuff.c jpeg_gen_optimal_table building Huffman bit-length counts using codesize[257], others[257] (-1 init), pseudo-symbol freq[256]=1, and sentinel 1000000000.
+// RVAs: retail_167=0x0001C6C0, steam_167=0x0001C6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_gen_optimal_table = 3808u;
+
+// [function] jpeg_huff_finish_pass_gather | void jpeg_huff_finish_pass_gather(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Gather-pass finalizer in libjpeg jchuff.c (finish_pass_gather) allocating missing tables via s3al_fn_3842 and calling jpeg_gen_optimal_table (s3al_fn_3808).
+// RVAs: retail_167=0x0001C920, steam_167=0x0001C940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_finish_pass_gather = 3809u;
+
 // [function] jpeg_huff_encode_start_pass | void jpeg_huff_encode_start_pass(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jchuff.c: start_pass_huff_encoder
 // RVAs: retail_167=0x0001CA20, steam_167=0x0001CA40, ea_169=unmapped, origin_169=unmapped
@@ -16603,10 +16688,60 @@ inline constexpr uint32_t jinit_huff_encoder = 3811u;
 // RVAs: retail_167=0x0001CC20, steam_167=0x0001CC40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_compress_master = 3812u;
 
+// [function] jpeg_c_main_process_data_simple | void jpeg_c_main_process_data_simple(int param_1,uint32_t param_2,int *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Main compression data pump in libjpeg jcmainct.c (process_data_simple_main) calling prep->pre_process_data (0x14c+4) and coef->compress_data (0x150+4) for DCTSIZE=8 rowgroups.
+// RVAs: retail_167=0x0001CCE0, steam_167=0x0001CD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_main_process_data_simple = 3813u;
+
+// [function] jpeg_c_main_start_pass | void jpeg_c_main_start_pass(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Main compression pass starter in libjpeg jcmainct.c (start_pass_main) checking pass_mode!=0 (error 4) and setting process_data to s3al_fn_3813.
+// RVAs: retail_167=0x0001CD90, steam_167=0x0001CDB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_main_start_pass = 3814u;
+
 // [function] jinit_c_main_controller | void jinit_c_main_controller(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes compression main buffer controller
 // RVAs: retail_167=0x0001CDE0, steam_167=0x0001CE00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_c_main_controller = 3815u;
+
+// [function] jpeg_emit_marker | void jpeg_emit_marker(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Marker byte emitter in libjpeg jcmarker.c (emit_marker) writing 0xff followed by param_1 with error 0x16 (JERR_CANT_SUSPEND) on full buffer.
+// RVAs: retail_167=0x0001CE70, steam_167=0x0001CE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_marker = 3816u;
+
+// [function] jpeg_emit_2bytes | void jpeg_emit_2bytes(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Big-endian 16-bit writer in libjpeg jcmarker.c (emit_2bytes) outputting (value>>8) then value with error 0x16 on flush failure.
+// RVAs: retail_167=0x0001CEE0, steam_167=0x0001CF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_2bytes = 3817u;
+
+// [function] jpeg_emit_dqt | char jpeg_emit_dqt(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DQT marker writer in libjpeg jcmarker.c (emit_dqt) emitting 0xdb, checking quant_tbl_ptrs (error 0x33), and setting precision flag when entries exceed 0xff.
+// RVAs: retail_167=0x0001CF50, steam_167=0x0001CF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_dqt = 3818u;
+
+// [function] jpeg_emit_dht | void jpeg_emit_dht(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DHT marker writer in libjpeg jcmarker.c (emit_dht) emitting 0xc4, checking dc/ac_huff_tbl_ptrs (error 0x31), and summing bits[1..16].
+// RVAs: retail_167=0x0001D0E0, steam_167=0x0001D100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_dht = 3819u;
+
+// [function] jpeg_emit_sof | void jpeg_emit_sof(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): SOF marker writer in libjpeg jcmarker.c (emit_sof) validating dimensions <= 0xffff (error 0x28) and emitting precision, height, width, and num_components.
+// RVAs: retail_167=0x0001D240, steam_167=0x0001D260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_sof = 3820u;
+
+// [function] jpeg_emit_sos | void jpeg_emit_sos(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): SOS marker writer in libjpeg jcmarker.c (emit_sos) emitting 0xda, comps_in_scan (0x3b), and component selector/table bytes.
+// RVAs: retail_167=0x0001D3C0, steam_167=0x0001D3E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_sos = 3821u;
+
+// [function] jpeg_emit_jfif_app0 | void jpeg_emit_jfif_app0(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): APP0 JFIF marker writer in libjpeg jcmarker.c (emit_jfif_app0) emitting 0xe0 followed by ASCII 'J' (0x4a), 'F' (0x46), 'I' (0x49).
+// RVAs: retail_167=0x0001D590, steam_167=0x0001D5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_jfif_app0 = 3822u;
+
+// [function] jpeg_emit_adobe_app14 | void jpeg_emit_adobe_app14(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): APP14 Adobe marker writer in libjpeg jcmarker.c (emit_adobe_app14) emitting 0xee followed by ASCII 'A' (0x41), 'd' (100), 'o' (0x6f).
+// RVAs: retail_167=0x0001D790, steam_167=0x0001D7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_emit_adobe_app14 = 3823u;
 
 // [function] jpeg_write_file_header | void jpeg_write_file_header(int *param_1,uint32_t param_2,uint8_t *param_3,uint32_t param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcmarker.c: pub->write_file_header (+0x00)
@@ -16643,15 +16778,75 @@ inline constexpr uint32_t jpeg_write_marker_header = 3829u;
 // RVAs: retail_167=0x0001DC70, steam_167=0x0001DC90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_marker_writer = 3830u;
 
+// [function] jpeg_c_master_initial_setup | void jpeg_c_master_initial_setup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initial compression parameter check in libjpeg jcmaster.c (initial_setup) called by jinit_c_master_control, checking errors 0x1f/0x28 (0xffdc)/0xd (8-bit)/0x18 (max 10 comps).
+// RVAs: retail_167=0x0001DCE0, steam_167=0x0001DD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_initial_setup = 3831u;
+
+// [function] jpeg_c_master_validate_script | void jpeg_c_master_validate_script(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scan script validator in libjpeg jcmaster.c (validate_script) called by jinit_c_master_control, checking num_scans (error 0x11) and progressive Ss=0/Se=0x3f.
+// RVAs: retail_167=0x0001DEC0, steam_167=0x0001DEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_validate_script = 3832u;
+
+// [function] jpeg_c_master_select_scan_parameters | void jpeg_c_master_select_scan_parameters(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scan parameter selector in libjpeg jcmaster.c (select_scan_parameters) copying scan_info entries (stride 0x24) or checking MAX_COMPS_IN_SCAN=4 (error 0x18).
+// RVAs: retail_167=0x0001E280, steam_167=0x0001E2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_select_scan_parameters = 3833u;
+
+// [function] jpeg_c_master_per_scan_setup | uint32_t jpeg_c_master_per_scan_setup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Per-scan geometry setup in libjpeg jcmaster.c (per_scan_setup) computing MCU dimensions and last_row_height, raising error 0x18 if comps_in_scan out of 1..4.
+// RVAs: retail_167=0x0001E370, steam_167=0x0001E390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_per_scan_setup = 3834u;
+
+// [function] jpeg_c_master_prepare_for_pass | void jpeg_c_master_prepare_for_pass(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Pass dispatcher in libjpeg jcmaster.c (prepare_for_pass) calling select_scan_parameters (s3al_fn_3833), per_scan_setup (s3al_fn_3834), and module start_pass callbacks.
+// RVAs: retail_167=0x0001E540, steam_167=0x0001E560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_prepare_for_pass = 3835u;
+
+// [function] jpeg_c_master_pass_startup | void jpeg_c_master_pass_startup(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Pass startup hook in libjpeg jcmaster.c (pass_startup) clearing call_pass_startup and invoking marker->write_frame_header and write_scan_header.
+// RVAs: retail_167=0x0001E6F0, steam_167=0x0001E710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_pass_startup = 3836u;
+
+// [function] jpeg_c_master_finish_pass | void jpeg_c_master_finish_pass(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Pass completion state transition in libjpeg jcmaster.c (finish_pass_master) calling entropy->finish_pass and cycling pass_type 0/1/2 per optimize_coding (0xb0).
+// RVAs: retail_167=0x0001E720, steam_167=0x0001E740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_master_finish_pass = 3837u;
+
 // [function] jinit_c_master_control | void jinit_c_master_control(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes compression master controller
 // RVAs: retail_167=0x0001E790, steam_167=0x0001E7B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_c_master_control = 3838u;
 
+// [function] jpeg_abort | void jpeg_abort(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jcomapi.c jpeg_abort freeing JPOOL_IMAGE (mem+0x24, 1) and resetting global_state to 100 or 200 based on is_decompressor.
+// RVAs: retail_167=0x0001E850, steam_167=0x0001E870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_abort = 3839u;
+
+// [function] jpeg_alloc_quant_table | void jpeg_alloc_quant_table(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jcomapi.c jpeg_alloc_quant_table allocating 0x84 bytes in JPOOL_PERMANENT and clearing sent_table (+0x80).
+// RVAs: retail_167=0x0001E8B0, steam_167=0x0001E8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_alloc_quant_table = 3841u;
+
+// [function] jpeg_alloc_huff_table | void jpeg_alloc_huff_table(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jcomapi.c jpeg_alloc_huff_table allocating 0x118 bytes in JPOOL_PERMANENT and clearing sent_table (+0x114).
+// RVAs: retail_167=0x0001E8E0, steam_167=0x0001E900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_alloc_huff_table = 3842u;
+
+// [function] jpeg_add_quant_table | void jpeg_add_quant_table(int *param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jcparam.c jpeg_add_quant_table checking CSTATE_START (100), allocating via s3al_fn_3841, scaling by (v*scale+50)/100, and clamping to 0x7fff/0xff.
+// RVAs: retail_167=0x0001E910, steam_167=0x0001E930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_add_quant_table = 3843u;
+
 // [function] jpeg_set_quality | void __cdecl jpeg_set_quality(void *cinfo, int quality, int force_baseline)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: scales quantization tables (5000/q or 200-2*q)
 // RVAs: retail_167=0x0001EAC0, steam_167=0x0001EAE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_set_quality = 3844u;
+
+// [function] jpeg_std_huff_tables | void jpeg_std_huff_tables(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Standard Huffman table initializer in libjpeg jcparam.c (std_huff_tables) called by jpeg_set_defaults using s3al_fn_3842 and table 0x00f9b9dc.
+// RVAs: retail_167=0x0001EB30, steam_167=0x0001EB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_std_huff_tables = 3845u;
 
 // [function] jpeg_set_colorspace | void __cdecl jpeg_set_colorspace(void *cinfo, int colorspace)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: configures output JPEG colorspace
@@ -16668,6 +16863,61 @@ inline constexpr uint32_t jpeg_default_colorspace = 3847u;
 // RVAs: retail_167=0x0001F250, steam_167=0x0001F270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_set_defaults = 3848u;
 
+// [function] jpeg_phuff_dump_buffer | void jpeg_phuff_dump_buffer(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Buffer flusher in libjpeg jcphuff.c (dump_buffer) invoking empty_output_buffer (puVar1[3]) and raising error 0x16 on failure.
+// RVAs: retail_167=0x0001F350, steam_167=0x0001F370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_dump_buffer = 3849u;
+
+// [function] jpeg_phuff_emit_bits | void jpeg_phuff_emit_bits(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive bit emitter in libjpeg jcphuff.c (emit_bits) raising error 0x27 when size==0 and writing bytes when !gather_statistics (+0xc).
+// RVAs: retail_167=0x0001F390, steam_167=0x0001F3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_emit_bits = 3850u;
+
+// [function] jpeg_phuff_emit_buffered_bits | void jpeg_phuff_emit_buffered_bits(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Buffered refinement-bit emitter in libjpeg jcphuff.c (emit_buffered_bits) sending single bits via s3al_fn_3850 when !gather_statistics.
+// RVAs: retail_167=0x0001F4D0, steam_167=0x0001F4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_emit_buffered_bits = 3851u;
+
+// [function] jpeg_phuff_emit_eobrun | void jpeg_phuff_emit_eobrun(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): EOB-run emitter in libjpeg jcphuff.c (emit_eobrun) encoding EOBRUN (+0x38), calling s3al_fn_3851 (emit_buffered_bits), and clearing BE (+0x3c).
+// RVAs: retail_167=0x0001F500, steam_167=0x0001F520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_emit_eobrun = 3852u;
+
+// [function] jpeg_phuff_emit_restart | void jpeg_phuff_emit_restart(char param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive restart emitter in libjpeg jcphuff.c (emit_restart) calling s3al_fn_3852, flushing 0x7f, writing 0xff/0xd0+rst, and zeroing last_dc_val when Ss==0.
+// RVAs: retail_167=0x0001F580, steam_167=0x0001F5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_emit_restart = 3853u;
+
+// [function] jpeg_phuff_encode_mcu_DC_first | uint32_t jpeg_phuff_encode_mcu_DC_first(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive DC initial scan encoder in libjpeg jcphuff.c (encode_mcu_DC_first) shifting DC coefficients by Al (0x140) and subtracting last_dc_val.
+// RVAs: retail_167=0x0001F620, steam_167=0x0001F640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_encode_mcu_DC_first = 3854u;
+
+// [function] jpeg_phuff_encode_mcu_AC_first | uint32_t jpeg_phuff_encode_mcu_AC_first(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive AC initial scan encoder in libjpeg jcphuff.c (encode_mcu_AC_first) scanning Ss..Se (0x134..0x138) via zigzag table 0x00f9d238 with shift Al (0x140).
+// RVAs: retail_167=0x0001F780, steam_167=0x0001F7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_encode_mcu_AC_first = 3855u;
+
+// [function] jpeg_phuff_encode_mcu_DC_refine | uint32_t jpeg_phuff_encode_mcu_DC_refine(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive DC refinement encoder in libjpeg jcphuff.c (encode_mcu_DC_refine) emitting 1 bit per block shifted by Al (0x140) via s3al_fn_3850.
+// RVAs: retail_167=0x0001F960, steam_167=0x0001F980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_encode_mcu_DC_refine = 3856u;
+
+// [function] jpeg_phuff_encode_mcu_AC_refine | uint32_t jpeg_phuff_encode_mcu_AC_refine(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive AC refinement encoder in libjpeg jcphuff.c (encode_mcu_AC_refine) collecting absvalues[64] across Ss..Se (0x134..0x138) via table 0x00f9d238.
+// RVAs: retail_167=0x0001FA20, steam_167=0x0001FA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_encode_mcu_AC_refine = 3857u;
+
+// [function] jpeg_phuff_finish_pass | void jpeg_phuff_finish_pass(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive pass finalizer in libjpeg jcphuff.c (finish_pass_phuff) calling s3al_fn_3852 (emit_eobrun) and flushing 0x7f via s3al_fn_3850.
+// RVAs: retail_167=0x0001FCB0, steam_167=0x0001FCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_finish_pass = 3858u;
+
+// [function] jpeg_phuff_finish_pass_gather | void jpeg_phuff_finish_pass_gather(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive gather-pass finalizer in libjpeg jcphuff.c (finish_pass_gather_phuff) calling emit_eobrun, allocating via s3al_fn_3842, and calling jpeg_gen_optimal_table.
+// RVAs: retail_167=0x0001FD00, steam_167=0x0001FD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_finish_pass_gather = 3859u;
+
 // [function] jinit_phuff_start_pass | void jinit_phuff_start_pass(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: start_pass_phuff progressive Huffman encoder setup
 // RVAs: retail_167=0x0001FDE0, steam_167=0x0001FE00, ea_169=unmapped, origin_169=unmapped
@@ -16678,10 +16928,35 @@ inline constexpr uint32_t jinit_phuff_start_pass = 3860u;
 // RVAs: retail_167=0x0001FFB0, steam_167=0x0001FFD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_phuff_encoder = 3861u;
 
+// [function] jpeg_c_prep_start_pass | void jpeg_c_prep_start_pass(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Preprocessing pass starter in libjpeg jcprepct.c (start_pass_prep) rejecting pass_mode!=0 (error 4) and setting rows_to_go=image_height.
+// RVAs: retail_167=0x0001FFF0, steam_167=0x00020010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_prep_start_pass = 3862u;
+
+// [function] jpeg_c_prep_pre_process_data | void jpeg_c_prep_pre_process_data(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,int param_5,uint32_t *param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Simple preprocessing routine in libjpeg jcprepct.c (pre_process_data) invoking cconvert->color_convert (0x158+4) and decrementing rows_to_go.
+// RVAs: retail_167=0x00020040, steam_167=0x00020060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_prep_pre_process_data = 3863u;
+
+// [function] jpeg_c_prep_pre_process_context | void jpeg_c_prep_pre_process_context(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5,uint32_t *param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Context-row preprocessing routine in libjpeg jcprepct.c (pre_process_context) using 3*max_v_samp_factor rows and color_convert (0x158+4).
+// RVAs: retail_167=0x00020250, steam_167=0x00020270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_prep_pre_process_context = 3866u;
+
+// [function] jpeg_c_prep_create_context_buffer | void jpeg_c_prep_create_context_buffer(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Context buffer allocator in libjpeg jcprepct.c (create_context_buffer) called by jinit_c_prep_controller to build wrapped row-pointer arrays.
+// RVAs: retail_167=0x00020450, steam_167=0x00020470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_c_prep_create_context_buffer = 3867u;
+
 // [function] jinit_c_prep_controller | void jinit_c_prep_controller(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes cinfo->prep (+0x14C)
 // RVAs: retail_167=0x00020570, steam_167=0x00020590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_c_prep_controller = 3868u;
+
+// [function] jpeg_expand_right_edge | void jpeg_expand_right_edge(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Right-edge pixel replicator in libjpeg jcsample.c (expand_right_edge) called by downsample functions using memset with the last pixel byte.
+// RVAs: retail_167=0x00020620, steam_167=0x00020640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_expand_right_edge = 3869u;
 
 // [function] jpeg_sep_downsample | void jpeg_sep_downsample(int param_1,int *param_2,int param_3,int param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jcsample.c: sep_downsample
@@ -16738,6 +17013,16 @@ inline constexpr uint32_t jpeg_destroy = 3879u;
 // RVAs: retail_167=0x00021090, steam_167=0x000210B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_save_markers = 3880u;
 
+// [function] jpeg_default_decompress_parms | void jpeg_default_decompress_parms(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Default output parameter selector in libjpeg jdapimin.c (default_decompress_parms) inspecting component IDs (1/2/3 or 'R'/'G'/'B' = 0x52/0x47/0x42).
+// RVAs: retail_167=0x000210F0, steam_167=0x00021110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_default_decompress_parms = 3881u;
+
+// [function] jpeg_consume_input | int jpeg_consume_input(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jdapimin.c jpeg_consume_input called by jpeg_read_header, switching on global_state 200/0xc9/0xca and invoking s3al_fn_3881 on JPEG_REACHED_SOS.
+// RVAs: retail_167=0x000212C0, steam_167=0x000212E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_consume_input = 3882u;
+
 // [function] jpeg_finish_decompress | int __cdecl jpeg_finish_decompress(void *cinfo)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: completes decompression pass (DSTATE_SCANNING/RAW_OK)
 // RVAs: retail_167=0x00021390, steam_167=0x000213B0, ea_169=unmapped, origin_169=unmapped
@@ -16768,15 +17053,40 @@ inline constexpr uint32_t jpeg_start_decompress = 3887u;
 // RVAs: retail_167=0x00021740, steam_167=0x00021760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_init_destination = 3888u;
 
+// [function] jpeg_empty_output_buffer | uint32_t jpeg_empty_output_buffer(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg destination flush callback writing 0x1000-byte buffer via s3al_fn_4366 and raising error 0x24 (JERR_FILE_WRITE) on short write.
+// RVAs: retail_167=0x00021770, steam_167=0x00021790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_empty_output_buffer = 3889u;
+
 // [function] jpeg_term_destination | void jpeg_term_destination(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdatadst term_destination flush 0x1000
 // RVAs: retail_167=0x000217C0, steam_167=0x000217E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_term_destination = 3890u;
 
+// [function] EAGimex_JpegSetDest | void EAGimex_JpegSetDest(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Destination manager setup called by EAGimex_JpegEncode/EAGimex_JpegEncodeEx wiring jpeg_init_destination, s3al_fn_3889, and jpeg_term_destination.
+// RVAs: retail_167=0x00021800, steam_167=0x00021820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegSetDest = 3891u;
+
+// [function] jpeg_init_source | void jpeg_init_source(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg source init callback setting start_of_file flag at src+0x24 to 1.
+// RVAs: retail_167=0x00021840, steam_167=0x00021860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_init_source = 3892u;
+
+// [function] jpeg_fill_input_buffer | uint32_t jpeg_fill_input_buffer(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg source refill callback reading 0x1000 bytes via s3al_fn_4365, checking error 0x29 (JERR_INPUT_EMPTY), warning 0x74, and inserting fake EOI 0xff 0xd9.
+// RVAs: retail_167=0x00021850, steam_167=0x00021870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fill_input_buffer = 3893u;
+
 // [function] jpeg_skip_input_data | void jpeg_skip_input_data(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdatasrc skip_input_data
 // RVAs: retail_167=0x000218D0, steam_167=0x000218F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_skip_input_data = 3894u;
+
+// [function] EAGimex_JpegSetSrc | void EAGimex_JpegSetSrc(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Source manager setup called by EAGimex_JpegDecode/EAGimex_JpegDecodeInfo allocating 0x28+0x1000 bytes and wiring source callbacks.
+// RVAs: retail_167=0x00021910, steam_167=0x00021930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegSetSrc = 3895u;
 
 // [function] jpeg_start_input_pass | void jpeg_start_input_pass(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c start_input_pass
@@ -16787,6 +17097,26 @@ inline constexpr uint32_t jpeg_start_input_pass = 3896u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c per_scan_setup
 // RVAs: retail_167=0x000219E0, steam_167=0x00021A00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_per_scan_setup = 3897u;
+
+// [function] jpeg_d_coef_consume_data | uint32_t jpeg_d_coef_consume_data(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Multi-pass coefficient consumer in libjpeg jdcoefct.c (consume_data) accessing whole_image virtual barrays with writable=1.
+// RVAs: retail_167=0x00021C60, steam_167=0x00021C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_coef_consume_data = 3898u;
+
+// [function] jpeg_d_coef_decompress_data | int jpeg_d_coef_decompress_data(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Multi-pass coefficient decompressor in libjpeg jdcoefct.c (decompress_data) calling inputctl->consume_input (0x1b0) until input_iMCU_row advances.
+// RVAs: retail_167=0x00021E90, steam_167=0x00021EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_coef_decompress_data = 3899u;
+
+// [function] jpeg_d_coef_smoothing_ok | uint32_t jpeg_d_coef_smoothing_ok(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Block-smoothing readiness check in libjpeg jdcoefct.c (smoothing_ok) allocating coef_bits_latch (+0x70) and checking quantval entries.
+// RVAs: retail_167=0x00022030, steam_167=0x00022050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_coef_smoothing_ok = 3900u;
+
+// [function] jpeg_d_coef_decompress_smooth_data | int jpeg_d_coef_decompress_smooth_data(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Block-smoothing coefficient decompressor in libjpeg jdcoefct.c (decompress_smooth_data) immediately following smoothing_ok before jinit_d_coef_controller.
+// RVAs: retail_167=0x00022190, steam_167=0x000221B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_coef_decompress_smooth_data = 3901u;
 
 // [function] jpeg_finish_input_pass | void jpeg_finish_input_pass(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c finish_input_pass
@@ -16853,6 +17183,11 @@ inline constexpr uint32_t jpeg_fill_bit_buffer = 3913u;
 // RVAs: retail_167=0x00023590, steam_167=0x000235B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_huff_decode = 3914u;
 
+// [function] jpeg_huff_process_restart | uint32_t jpeg_huff_process_restart(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Restart handler in libjpeg jdhuff.c (process_restart) called by jpeg_huff_decode_mcu, clearing bits_left, calling read_restart_marker, and resetting last_dc_val.
+// RVAs: retail_167=0x00023680, steam_167=0x000236A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_process_restart = 3915u;
+
 // [function] jpeg_huff_decode_mcu | uint32_t jpeg_huff_decode_mcu(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c: decode_mcu
 // RVAs: retail_167=0x00023700, steam_167=0x00023720, ea_169=unmapped, origin_169=unmapped
@@ -16868,10 +17203,175 @@ inline constexpr uint32_t jpeg_huff_decode_start_pass = 3917u;
 // RVAs: retail_167=0x00023C80, steam_167=0x00023CA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_huff_decoder = 3918u;
 
+// [function] jpeg_d_input_initial_setup | void jpeg_d_input_initial_setup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decompress initial setup in libjpeg jdinput.c (initial_setup) checking max dimension 0xffdc (error 0x28), precision 8 (0xd), max 10 comps (0x18), and samp factors 1..4.
+// RVAs: retail_167=0x00023CD0, steam_167=0x00023CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_initial_setup = 3919u;
+
+// [function] jpeg_d_input_per_scan_setup | uint32_t jpeg_d_input_per_scan_setup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decompress per-scan setup in libjpeg jdinput.c (per_scan_setup) computing MCU geometry and checking comps_in_scan in 1..4 (error 0x18).
+// RVAs: retail_167=0x00023ED0, steam_167=0x00023EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_per_scan_setup = 3920u;
+
+// [function] jpeg_d_input_latch_quant_tables | void jpeg_d_input_latch_quant_tables(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Quantization table latch in libjpeg jdinput.c (latch_quant_tables) copying 0x21 dwords (0x84 bytes) from quant_tbl_ptrs or raising error 0x33.
+// RVAs: retail_167=0x00024080, steam_167=0x000240A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_latch_quant_tables = 3921u;
+
+// [function] jpeg_d_input_start_pass | void jpeg_d_input_start_pass(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Input pass starter in libjpeg jdinput.c (start_input_pass) calling s3al_fn_3920, s3al_fn_3921, entropy/coef start_input_pass, and switching consume_input.
+// RVAs: retail_167=0x00024120, steam_167=0x00024140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_start_pass = 3922u;
+
+// [function] jpeg_d_input_consume_markers | int jpeg_d_input_consume_markers(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Marker consumer in libjpeg jdinput.c (consume_markers) calling read_markers (0x6d+4), invoking s3al_fn_3919 on first SOS, and handling EOI/errors 0x22/0x3a.
+// RVAs: retail_167=0x00024160, steam_167=0x00024180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_consume_markers = 3923u;
+
+// [function] jpeg_d_input_reset | void jpeg_d_input_reset(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Input controller reset in libjpeg jdinput.c (reset_input_controller) setting consume_input=s3al_fn_3923, inheaders=1, and resetting error/marker modules.
+// RVAs: retail_167=0x00024230, steam_167=0x00024250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_reset = 3924u;
+
+// [function] jpeg_d_input_finish_pass | void jpeg_d_input_finish_pass(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Input pass finalizer in libjpeg jdinput.c (finish_input_pass) restoring consume_input to s3al_fn_3923 (consume_markers).
+// RVAs: retail_167=0x00024280, steam_167=0x000242A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_input_finish_pass = 3925u;
+
+// [function] jinit_input_controller | void jinit_input_controller(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libjpeg jdinput.c jinit_input_controller called by jpeg_CreateDecompress allocating 0x1c bytes and wiring all four input controller methods.
+// RVAs: retail_167=0x000242A0, steam_167=0x000242C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_input_controller = 3926u;
+
+// [function] jpeg_d_main_alloc_funny_pointers | void jpeg_d_main_alloc_funny_pointers(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraparound row-pointer allocator in libjpeg jdmainct.c (alloc_funny_pointers) called by jinit_d_main_controller allocating xbuffer[0..1] (+0x38/+0x3c).
+// RVAs: retail_167=0x000242F0, steam_167=0x00024310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_alloc_funny_pointers = 3927u;
+
+// [function] jpeg_d_main_make_funny_pointers | void jpeg_d_main_make_funny_pointers(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraparound row-pointer builder in libjpeg jdmainct.c (make_funny_pointers) called by s3al_fn_3934 populating xbuffer[0..1] for (M+2)*rgroup rows.
+// RVAs: retail_167=0x000243A0, steam_167=0x000243C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_make_funny_pointers = 3928u;
+
+// [function] jpeg_d_main_set_wraparound_pointers | void jpeg_d_main_set_wraparound_pointers(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Context wraparound updater in libjpeg jdmainct.c (set_wraparound_pointers) called by s3al_fn_3932 copying (M+1)*rgroup pointers to -rgroup.
+// RVAs: retail_167=0x000244F0, steam_167=0x00024510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_set_wraparound_pointers = 3929u;
+
+// [function] jpeg_d_main_set_bottom_pointers | void jpeg_d_main_set_bottom_pointers(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Bottom row-pointer replicator in libjpeg jdmainct.c (set_bottom_pointers) called by s3al_fn_3932 duplicating the final row pointer 2*rgroup times.
+// RVAs: retail_167=0x000245D0, steam_167=0x000245F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_set_bottom_pointers = 3930u;
+
+// [function] jpeg_d_main_process_data_simple | void jpeg_d_main_process_data_simple(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Simple main decompress pump in libjpeg jdmainct.c (process_data_simple_main) invoking coef->decompress_data (0x1a8+0xc) and post->post_process_data (0x1ac+4).
+// RVAs: retail_167=0x00024670, steam_167=0x00024690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_process_data_simple = 3931u;
+
+// [function] jpeg_d_main_process_data_context | void jpeg_d_main_process_data_context(int param_1,uint32_t param_2,uint32_t *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Context-row main decompress pump in libjpeg jdmainct.c (process_data_context_main) stepping context_state 0/1/2 across xbuffer[whichptr].
+// RVAs: retail_167=0x000246F0, steam_167=0x00024710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_process_data_context = 3932u;
+
+// [function] jpeg_d_main_process_data_crank_post | void jpeg_d_main_process_data_crank_post(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Post-processor pass-through in libjpeg jdmainct.c (process_data_crank_post) forwarding directly to post->post_process_data with null input buffer.
+// RVAs: retail_167=0x00024830, steam_167=0x00024850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_process_data_crank_post = 3933u;
+
+// [function] jpeg_d_main_start_pass | void jpeg_d_main_start_pass(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Main decompress pass starter in libjpeg jdmainct.c (start_pass_main) selecting simple/context/crank_post handlers or raising error 4.
+// RVAs: retail_167=0x00024860, steam_167=0x00024880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_d_main_start_pass = 3934u;
+
 // [function] jinit_d_main_controller | void jinit_d_main_controller(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression main buffer controller
 // RVAs: retail_167=0x000248E0, steam_167=0x00024900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_d_main_controller = 3935u;
+
+// [function] jpeg_get_soi | uint32_t jpeg_get_soi(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): SOI marker parser in libjpeg jdmarker.c (get_soi) tracing 0x65, checking duplicate SOI (error 0x3c), and initializing arith_dc_L/U/K arrays (0/1/5).
+// RVAs: retail_167=0x000249C0, steam_167=0x000249E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_soi = 3936u;
+
+// [function] jpeg_get_sof | uint32_t jpeg_get_sof(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): SOF marker parser in libjpeg jdmarker.c (get_sof) storing progressive_mode (in_EAX) and arith_code (in_ECX) before reading frame header bytes.
+// RVAs: retail_167=0x00024A70, steam_167=0x00024A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_sof = 3937u;
+
+// [function] jpeg_get_sos | uint32_t jpeg_get_sos(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): SOS marker parser in libjpeg jdmarker.c (get_sos) called by read_markers (0x00025FA0), checking saw_SOF (error 0x3d) before reading scan header.
+// RVAs: retail_167=0x00024DA0, steam_167=0x00024DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_sos = 3938u;
+
+// [function] jpeg_get_app0 | uint32_t jpeg_get_app0(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): APP0 JFIF marker parser in libjpeg jdmarker.c reading 2-byte length and checking JFIF minimum length 14 (0xe).
+// RVAs: retail_167=0x000250C0, steam_167=0x000250E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_app0 = 3939u;
+
+// [function] jpeg_get_app14 | uint32_t jpeg_get_app14(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): APP14 Adobe marker parser in libjpeg jdmarker.c reading 2-byte length and 12-byte Adobe header fields into stack struct.
+// RVAs: retail_167=0x00025360, steam_167=0x00025380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_app14 = 3940u;
+
+// [function] jpeg_get_dac | uint32_t jpeg_get_dac(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DAC marker parser in libjpeg jdmarker.c (get_dac) called by 0x00025FA0, reading 2-byte length and consuming 2-byte conditioning entries (length -= 2).
+// RVAs: retail_167=0x00025520, steam_167=0x00025540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_dac = 3941u;
+
+// [function] jpeg_get_dht | uint32_t jpeg_get_dht(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DHT marker parser in libjpeg jdmarker.c (get_dht) called by 0x00025FA0, reading Huffman table counts and huffval[256] (abStack_100).
+// RVAs: retail_167=0x000256A0, steam_167=0x000256C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_dht = 3942u;
+
+// [function] jpeg_get_dqt | uint32_t jpeg_get_dqt(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DQT marker parser in libjpeg jdmarker.c (get_dqt) called by 0x00025FA0, allocating quant table via s3al_fn_3841 and reading ushort entries.
+// RVAs: retail_167=0x000259A0, steam_167=0x000259C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_dqt = 3943u;
+
+// [function] jpeg_get_dri | uint32_t jpeg_get_dri(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads the 2-byte DRI length expecting 4 (error code 9 = JERR_BAD_LENGTH) in libjpeg jdmarker.c.
+// RVAs: retail_167=0x00025C00, steam_167=0x00025C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_dri = 3944u;
+
+// [function] jpeg_skip_variable | uint32_t jpeg_skip_variable(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads a 2-byte marker length, traces JTRC_MISC_MARKER (0x5a), and calls src->skip_input_data; installed as default APP/COM handler by jinit_marker_reader.
+// RVAs: retail_167=0x00025D10, steam_167=0x00025D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_skip_variable = 3945u;
+
+// [function] jpeg_next_marker | uint32_t jpeg_next_marker(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scans input for the next 0xff marker prefix while incrementing marker->discarded_bytes (+0x5c) in libjpeg jdmarker.c.
+// RVAs: retail_167=0x00025DC0, steam_167=0x00025DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_next_marker = 3946u;
+
+// [function] jpeg_first_marker | uint32_t jpeg_first_marker(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads the initial two bytes asserting SOI (0xff 0xd8), failing with JERR_NO_SOI (0x34), in libjpeg jdmarker.c.
+// RVAs: retail_167=0x00025EF0, steam_167=0x00025F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_first_marker = 3947u;
+
+// [function] jpeg_read_markers | uint32_t jpeg_read_markers(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Marker reader loop calling first_marker/next_marker and dispatching on marker codes (RST/TEM 0x5b, SOF0/1/2, default JERR_UNKNOWN_MARKER 0x43).
+// RVAs: retail_167=0x00025FA0, steam_167=0x00025FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_read_markers = 3948u;
+
+// [function] jpeg_read_restart_marker | uint32_t jpeg_read_restart_marker(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads expected RSTm marker (0xd0 + next_restart_num), traces JTRC_RST (0x61), or delegates to src->resync_to_restart in libjpeg jdmarker.c.
+// RVAs: retail_167=0x00026350, steam_167=0x00026370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_read_restart_marker = 3950u;
+
+// [function] jpeg_resync_to_restart | uint32_t jpeg_resync_to_restart(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Traces JWRN_MUST_RESYNC (0x75) and JTRC_RECOVERY_ACTION (0x60) and computes resync action 1/2/3 against the desired restart marker.
+// RVAs: retail_167=0x000263E0, steam_167=0x00026400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_resync_to_restart = 3951u;
+
+// [function] jpeg_reset_marker_reader | void jpeg_reset_marker_reader(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resets saw_SOI, saw_SOS, discarded_bytes, and marker reader fields in libjpeg jdmarker.c; installed at marker+0 by jinit_marker_reader.
+// RVAs: retail_167=0x000264F0, steam_167=0x00026510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_reset_marker_reader = 3952u;
+
+// [function] jinit_marker_reader | void jinit_marker_reader(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 0x60-byte marker reader state and installs reset_marker_reader, read_markers, read_restart_marker, and skip_variable handlers; called by jpeg_CreateDecompress.
+// RVAs: retail_167=0x00026530, steam_167=0x00026550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_marker_reader = 3953u;
 
 // [function] jpeg_consume_input_start_pass | uint32_t jpeg_consume_input_start_pass(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c start_input_pass helper
@@ -16908,10 +17408,70 @@ inline constexpr uint32_t jpeg_finish_output_pass = 3959u;
 // RVAs: retail_167=0x00026C90, steam_167=0x00026CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_master_decompress = 3960u;
 
+// [function] jpeg_jdmerge_build_ycc_rgb_table | void jpeg_jdmerge_build_ycc_rgb_table(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and populates Cr_r_tab/Cb_b_tab/Cr_g_tab/Cb_g_tab at upsample+0x10..0x1c using libjpeg fixed-point YCbCr constants (-0xb2f480, -0xe25100, 0x2c8d00) in jdmerge.c.
+// RVAs: retail_167=0x00026CD0, steam_167=0x00026CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_jdmerge_build_ycc_rgb_table = 3961u;
+
+// [function] jpeg_start_pass_merged_upsample | void jpeg_start_pass_merged_upsample(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes spare_full=0 and rows_to_go=output_height in upsample struct (+0x1c0) in libjpeg jdmerge.c.
+// RVAs: retail_167=0x00026DA0, steam_167=0x00026DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_pass_merged_upsample = 3962u;
+
+// [function] jpeg_merged_2v_upsample | void jpeg_merged_2v_upsample(int param_1,uint32_t param_2,int *param_3,uint32_t param_4,int param_5,int *param_6,int param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Merged 2:1 vertical upsampling controller buffering spare_row (+0x20) and copying via jcopy_sample_rows in libjpeg jdmerge.c.
+// RVAs: retail_167=0x00026DC0, steam_167=0x00026DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_merged_2v_upsample = 3963u;
+
+// [function] jpeg_merged_1v_upsample | void jpeg_merged_1v_upsample(int param_1,uint32_t param_2,int *param_3,uint32_t param_4,int param_5,int *param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Merged 1:1 vertical upsampling wrapper calling upsample->upmethod (+0xc) and incrementing row counters in libjpeg jdmerge.c.
+// RVAs: retail_167=0x00026E90, steam_167=0x00026EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_merged_1v_upsample = 3964u;
+
+// [function] jpeg_h2v1_merged_upsample | void jpeg_h2v1_merged_upsample(int param_1,int *param_2,int param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Horizontal 2:1 merged YCbCr-to-RGB upsampler using tables at upsample+0x10..0x1c over output_width>>1 pairs in libjpeg jdmerge.c.
+// RVAs: retail_167=0x00026ED0, steam_167=0x00026EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_h2v1_merged_upsample = 3965u;
+
+// [function] jpeg_h2v2_merged_upsample | void jpeg_h2v2_merged_upsample(int param_1,int *param_2,uint8_t *param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Horizontal 2:1 vertical 2:1 merged YCbCr-to-RGB upsampler reading two Y rows and writing two output rows per chroma row in libjpeg jdmerge.c.
+// RVAs: retail_167=0x00027020, steam_167=0x00027040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_h2v2_merged_upsample = 3966u;
+
 // [function] jinit_merged_upsampler | void jinit_merged_upsampler(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes merged upsampler/color-converter
 // RVAs: retail_167=0x00027240, steam_167=0x00027260, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_merged_upsampler = 3967u;
+
+// [function] jpeg_phuff_process_restart | uint32_t jpeg_phuff_process_restart(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Progressive Huffman restart handler flushing bits_left to discarded_bytes, calling read_restart_marker, and zeroing last_dc_val/EOBRUN in libjpeg jdphuff.c.
+// RVAs: retail_167=0x000272C0, steam_167=0x000272E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_phuff_process_restart = 3968u;
+
+// [function] jpeg_decode_mcu_DC_first | uint32_t jpeg_decode_mcu_DC_first(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): First-scan progressive DC MCU decoder in libjpeg jdphuff.c calling phuff_process_restart and tracking last_dc_val[4].
+// RVAs: retail_167=0x00027350, steam_167=0x00027370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_decode_mcu_DC_first = 3969u;
+
+// [function] jpeg_decode_mcu_AC_first | uint32_t jpeg_decode_mcu_AC_first(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): First-scan progressive AC MCU decoder handling EOBRUN decrement and Ss/Se (+0x18c/0x190) in libjpeg jdphuff.c.
+// RVAs: retail_167=0x000275B0, steam_167=0x000275D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_decode_mcu_AC_first = 3970u;
+
+// [function] jpeg_decode_mcu_DC_refine | uint32_t jpeg_decode_mcu_DC_refine(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Refinement-scan progressive DC MCU decoder shifting 1 bit per block across blocks_in_MCU (+0x160) in libjpeg jdphuff.c.
+// RVAs: retail_167=0x00027810, steam_167=0x00027830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_decode_mcu_DC_refine = 3971u;
+
+// [function] jpeg_decode_mcu_AC_refine | uint32_t jpeg_decode_mcu_AC_refine(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Refinement-scan progressive AC MCU decoder using p1=1<<Al, m1=-1<<Al, and Se (param_1[100]) in libjpeg jdphuff.c.
+// RVAs: retail_167=0x00027920, steam_167=0x00027940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_decode_mcu_AC_refine = 3972u;
+
+// [function] jpeg_start_pass_phuff_decoder | void jpeg_start_pass_phuff_decoder(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Validates Ss/Se/Ah/Al progression parameters (error 0x0e = JERR_BAD_PROGRESSION) in libjpeg jdphuff.c before jinit_phuff_decoder.
+// RVAs: retail_167=0x00027D40, steam_167=0x00027D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_pass_phuff_decoder = 3973u;
 
 // [function] jinit_phuff_decoder | void jinit_phuff_decoder(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes progressive Huffman decoder
@@ -16922,6 +17482,21 @@ inline constexpr uint32_t jinit_phuff_decoder = 3974u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdpostct.c post_process_data / consume
 // RVAs: retail_167=0x000280A0, steam_167=0x000280C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_consume_data_dummy = 3975u;
+
+// [function] jpeg_post_process_prepass | void jpeg_post_process_prepass(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int *param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decompression post-controller prepass calling upsample->upsample and cquantize->color_quantize into a virtual sarray in libjpeg jdpostct.c.
+// RVAs: retail_167=0x00028120, steam_167=0x00028140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_post_process_prepass = 3976u;
+
+// [function] jpeg_post_process_2pass | void jpeg_post_process_2pass(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Two-pass decompression post-controller reading virtual sarray and passing rows to cquantize->color_quantize in libjpeg jdpostct.c.
+// RVAs: retail_167=0x000281D0, steam_167=0x000281F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_post_process_2pass = 3977u;
+
+// [function] jpeg_start_pass_dpost | void jpeg_start_pass_dpost(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decompression post-controller start_pass switching on pass_mode (0/2, error 4 = JERR_BAD_BUFFER_MODE) and binding post_process_data in libjpeg jdpostct.c.
+// RVAs: retail_167=0x00028270, steam_167=0x00028290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_pass_dpost = 3978u;
 
 // [function] jinit_d_post_controller | void jinit_d_post_controller(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression post-processing controller
@@ -17048,6 +17623,16 @@ inline constexpr uint32_t jpeg_idct_1x1 = 4002u;
 // RVAs: retail_167=0x0002C810, steam_167=0x0002C830, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_get_small = 4003u;
 
+// [function] jpeg_free_small | void jpeg_free_small(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees small pool block via crt free; called by jpeg_mem_free_pool and jpeg_mem_self_destruct in libjpeg jmemansi.c.
+// RVAs: retail_167=0x0002C820, steam_167=0x0002C840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_free_small = 4004u;
+
+// [function] jpeg_mem_available | int jpeg_mem_available(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns max_memory_to_use minus already_allocated; called by jpeg_mem_realize_virt_arrays in libjpeg jmemansi.c.
+// RVAs: retail_167=0x0002C830, steam_167=0x0002C850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_available = 4005u;
+
 // [function] jpeg_read_backing_store | void jpeg_read_backing_store(int *param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jmemansi.c read_backing_store (fseek+fread)
 // RVAs: retail_167=0x0002C840, steam_167=0x0002C860, ea_169=unmapped, origin_169=unmapped
@@ -17057,6 +17642,16 @@ inline constexpr uint32_t jpeg_read_backing_store = 4006u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jmemansi.c write_backing_store (fseek+fwrite)
 // RVAs: retail_167=0x0002C8B0, steam_167=0x0002C8D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_write_backing_store = 4007u;
+
+// [function] jpeg_close_backing_store | void jpeg_close_backing_store(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Closes backing store FILE* at info+0x0c via fclose in libjpeg jmemansi.c.
+// RVAs: retail_167=0x0002C920, steam_167=0x0002C940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_close_backing_store = 4008u;
+
+// [function] jpeg_open_backing_store | void jpeg_open_backing_store(int *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Opens temp backing store via tmpfile() (error 0x3e = JERR_TFILE_CREATE) and installs read/write/close callbacks in libjpeg jmemansi.c.
+// RVAs: retail_167=0x0002C930, steam_167=0x0002C950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_open_backing_store = 4009u;
 
 // [function] jpeg_mem_init | void * jpeg_mem_init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemnobs.c returns DEFAULT_MAX_MEM (10,000,000)
@@ -17098,6 +17693,16 @@ inline constexpr uint32_t jpeg_mem_request_virt_barray = 4016u;
 // RVAs: retail_167=0x0002CDF0, steam_167=0x0002CE10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_mem_realize_virt_arrays = 4017u;
 
+// [function] jpeg_do_sarray_io | void jpeg_do_sarray_io(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads/writes virtual sample array rows against backing store callbacks; called by jpeg_mem_access_virt_sarray in libjpeg jmemmgr.c.
+// RVAs: retail_167=0x0002CF90, steam_167=0x0002CFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_do_sarray_io = 4018u;
+
+// [function] jpeg_do_barray_io | void jpeg_do_barray_io(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads/writes virtual DCT block array rows (row stride * 0x80 bytes) against backing store callbacks; called by jpeg_mem_access_virt_barray in libjpeg jmemmgr.c.
+// RVAs: retail_167=0x0002D030, steam_167=0x0002D050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_do_barray_io = 4019u;
+
 // [function] jpeg_mem_access_virt_sarray | int jpeg_mem_access_virt_sarray(int *param_1,int *param_2,uint32_t param_3,uint32_t param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c access_virt_sarray callback (pub+0x1C)
 // RVAs: retail_167=0x0002D0D0, steam_167=0x0002D0F0, ea_169=unmapped, origin_169=unmapped
@@ -17123,6 +17728,36 @@ inline constexpr uint32_t jpeg_mem_self_destruct = 4023u;
 // RVAs: retail_167=0x0002D4A0, steam_167=0x0002D4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_memory_mgr = 4024u;
 
+// [function] EAGimex_JpegCmykPixelToRgb | void EAGimex_JpegCmykPixelToRgb(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts a 4-byte CMYK pixel to clamped 3-byte RGB for EA Gimex JPEG decoding; called by EAGimex_JpegCopyScanline.
+// RVAs: retail_167=0x0002D5C0, steam_167=0x0002D5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegCmykPixelToRgb = 4025u;
+
+// [function] EAGimex_JpegCopyScanline | void EAGimex_JpegCopyScanline(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies/converts decoded grayscale, RGB, or CMYK scanline into 32-bit ARGB output; called by EAGimex_JpegDecodeInfo.
+// RVAs: retail_167=0x0002D6E0, steam_167=0x0002D700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegCopyScanline = 4026u;
+
+// [function] EAGimex_JpegGimexArgbMarkerHandler | uint32_t EAGimex_JpegGimexArgbMarkerHandler(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads a JPEG APP marker payload checking for the 'GIMEXARGB' signature string in EA Gimex JPEG decoder.
+// RVAs: retail_167=0x0002D7C0, steam_167=0x0002D7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegGimexArgbMarkerHandler = 4027u;
+
+// [function] EAGimex_JpegAbout | uint32_t * EAGimex_JpegAbout(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 0x100-byte GABOUT struct for 'JPEG' (.jpg/.jpeg/.jfif, v1.12, Frank Barchard) in EA Gimex.
+// RVAs: retail_167=0x0002D8E0, steam_167=0x0002D900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegAbout = 4028u;
+
+// [function] EAGimex_JpegIs | uint32_t EAGimex_JpegIs(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Seeks to offset 0 and matches big-endian SOI+APP signatures 0xffd8ffe0/ffe1/ffed, returning 99 on match in EA Gimex.
+// RVAs: retail_167=0x0002DA10, steam_167=0x0002DA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegIs = 4029u;
+
+// [function] EAGimex_JpegOpen | uint32_t EAGimex_JpegOpen(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 0x18-byte GINSTANCE struct with signature 'JPEG' and frames=1 for reading in EA Gimex.
+// RVAs: retail_167=0x0002DA80, steam_167=0x0002DAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegOpen = 4030u;
+
 // [function] EAGimex_JpegDecode | uint32_t * EAGimex_JpegDecode(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG decoder calling jpeg_std_error/jpeg_CreateDecompress
 // RVAs: retail_167=0x0002DAD0, steam_167=0x0002DAF0, ea_169=unmapped, origin_169=unmapped
@@ -17132,6 +17767,16 @@ inline constexpr uint32_t EAGimex_JpegDecode = 4031u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG header/decode helper calling jpeg_std_error/jpeg_CreateDecompress
 // RVAs: retail_167=0x0002DD80, steam_167=0x0002DDA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_JpegDecodeInfo = 4032u;
+
+// [function] EAGimex_JpegEncodeScanline | void EAGimex_JpegEncodeScanline(uint8_t *param_1,uint8_t *param_2,int param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts 32-bit ARGB or 8-bit palettized scanlines into input buffer rows for EAGimex_JpegEncode and EAGimex_JpegEncodeEx.
+// RVAs: retail_167=0x0002DF30, steam_167=0x0002DF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegEncodeScanline = 4033u;
+
+// [function] EAGimex_JpegWopen | uint32_t EAGimex_JpegWopen(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and zero-initializes 0x18-byte GINSTANCE write handle storing gstream at +0x10 in EA Gimex.
+// RVAs: retail_167=0x0002E0D0, steam_167=0x0002E0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_JpegWopen = 4034u;
 
 // [function] EAGimex_JpegEncode | uint32_t EAGimex_JpegEncode(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EAGimex JPEG encoder calling jpeg_std_error/jpeg_CreateCompress
@@ -17143,10 +17788,145 @@ inline constexpr uint32_t EAGimex_JpegEncode = 4035u;
 // RVAs: retail_167=0x0002E130, steam_167=0x0002E150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_JpegEncodeEx = 4036u;
 
+// [function] jpeg_select_ncolors | int jpeg_select_ncolors(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Selects per-component quantization counts whose product fits desired_number_of_colors (error 0x37 = JERR_QUANT_FEW_COLORS) in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E370, steam_167=0x0002E390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_select_ncolors = 4037u;
+
+// [function] jpeg_create_colormap | void jpeg_create_colormap(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls select_ncolors, traces JTRC_QUANT_3_NCOLORS (0x5d) or JTRC_QUANT_NCOLORS (0x5e), and builds 1-pass colormap in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E460, steam_167=0x0002E480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_create_colormap = 4038u;
+
+// [function] jpeg_create_colorindex | void jpeg_create_colorindex(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 1-pass colorindex lookup table (with 0x1fe FS padding when dither_mode==1) in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E5D0, steam_167=0x0002E5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_create_colorindex = 4039u;
+
+// [function] jpeg_make_odither_array | int * jpeg_make_odither_array(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and scales 16x16 ordered dither matrix from 256-byte base table at 0xf9d128 in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E740, steam_167=0x0002E760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_make_odither_array = 4040u;
+
+// [function] jpeg_create_odither_tables | void jpeg_create_odither_tables(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates or reuses per-component ordered dither tables in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E7C0, steam_167=0x0002E7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_create_odither_tables = 4041u;
+
+// [function] jpeg_color_quantize_1pass | void jpeg_color_quantize_1pass(int param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): General N-component non-dithered 1-pass color quantizer summing colorindex entries in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E810, steam_167=0x0002E830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_color_quantize_1pass = 4042u;
+
+// [function] jpeg_color_quantize3_1pass | void jpeg_color_quantize3_1pass(int param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Fast 3-component non-dithered 1-pass color quantizer in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E8C0, steam_167=0x0002E8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_color_quantize3_1pass = 4043u;
+
+// [function] jpeg_quantize_ord_dither | void jpeg_quantize_ord_dither(int param_1,int param_2,uint32_t *param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): General N-component ordered-dithering 1-pass color quantizer using odither tables at +0x34 in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002E980, steam_167=0x0002E9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_quantize_ord_dither = 4044u;
+
+// [function] jpeg_quantize3_ord_dither | void jpeg_quantize3_ord_dither(int param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Fast 3-component ordered-dithering 1-pass color quantizer using odither tables at +0x34/0x38/0x3c in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002EAA0, steam_167=0x0002EAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_quantize3_ord_dither = 4045u;
+
+// [function] jpeg_quantize_fs_dither | void jpeg_quantize_fs_dither(int param_1,int param_2,uint32_t *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Floyd-Steinberg error-diffusion 1-pass color quantizer using fserrors (+0x44) and on_odd_row (+0x54) in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002EBD0, steam_167=0x0002EBF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_quantize_fs_dither = 4046u;
+
+// [function] jpeg_alloc_fs_workspace | void jpeg_alloc_fs_workspace(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates per-component Floyd-Steinberg error workspace pointers at cquantize+0x44 in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002ED80, steam_167=0x0002EDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_alloc_fs_workspace = 4047u;
+
+// [function] jpeg_start_pass_1_quant | void jpeg_start_pass_1_quant(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Selects 1-pass quantizer color_quantize function by dither_mode (0/1/2) and out_color_components in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002EDC0, steam_167=0x0002EDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_pass_1_quant = 4048u;
+
+// [function] jpeg_new_color_map_1_quant | void jpeg_new_color_map_1_quant(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reports error 0x2d (JERR_MODE_CHANGE) on colormap change request in libjpeg jquant1.c.
+// RVAs: retail_167=0x0002EEB0, steam_167=0x0002EED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_new_color_map_1_quant = 4049u;
+
 // [function] jinit_1pass_quantizer | void jinit_1pass_quantizer(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes 1-pass color quantizer
 // RVAs: retail_167=0x0002EED0, steam_167=0x0002EEF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_1pass_quantizer = 4050u;
+
+// [function] jpeg_prescan_quantize | void jpeg_prescan_quantize(int param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates 32x64x32 saturating 3D RGB histogram during 2-pass quantization prescan in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002EF70, steam_167=0x0002EF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_prescan_quantize = 4051u;
+
+// [function] jpeg_update_box | void jpeg_update_box(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Shrinks a 3D color box bounding nonzero histogram counts in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002EFF0, steam_167=0x0002F010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_update_box = 4052u;
+
+// [function] jpeg_median_cut | void jpeg_median_cut(uint32_t param_1,int param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Splits 3D color boxes by population/volume calling update_box in libjpeg jquant2.c median_cut.
+// RVAs: retail_167=0x0002F3F0, steam_167=0x0002F410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_median_cut = 4053u;
+
+// [function] jpeg_compute_color | void jpeg_compute_color(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes weighted representative RGB color for a 3D histogram box in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002F570, steam_167=0x0002F590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_compute_color = 4054u;
+
+// [function] jpeg_select_colors | void jpeg_select_colors(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes box [0..31, 0..63, 0..31], runs update_box/median_cut/compute_color, and traces JTRC_QUANT_SELECTED (0x5f) in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002F6F0, steam_167=0x0002F710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_select_colors = 4055u;
+
+// [function] jpeg_find_nearby_colors | void jpeg_find_nearby_colors(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Finds colormap entries within minmaxdist of a histogram cell using weighted RGB distance (2R, 3G, 1B) in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002F780, steam_167=0x0002F7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_find_nearby_colors = 4056u;
+
+// [function] jpeg_find_best_colors | void jpeg_find_best_colors(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,uint8_t *param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes closest colormap entry across all 128 cells of an inverse colormap box in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002F960, steam_167=0x0002F980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_find_best_colors = 4057u;
+
+// [function] jpeg_fill_inverse_cmap | void jpeg_fill_inverse_cmap(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls find_nearby_colors and find_best_colors and populates a 4x8x4 inverse colormap sub-box with bestcolor+1 in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002FAE0, steam_167=0x0002FB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fill_inverse_cmap = 4058u;
+
+// [function] jpeg_pass2_no_dither | void jpeg_pass2_no_dither(int param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Non-dithered 2-pass pixel mapper calling fill_inverse_cmap on uncached histogram entries in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002FC00, steam_167=0x0002FC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_pass2_no_dither = 4059u;
+
+// [function] jpeg_pass2_fs_dither | void jpeg_pass2_fs_dither(int param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Floyd-Steinberg dithered 2-pass pixel mapper using error_limiter (+0x28) and fill_inverse_cmap in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002FCD0, steam_167=0x0002FCF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_pass2_fs_dither = 4060u;
+
+// [function] jpeg_init_error_limit | void jpeg_init_error_limit(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and builds the symmetric error_limiter lookup table centered at +0x3fc in libjpeg jquant2.c.
+// RVAs: retail_167=0x0002FFA0, steam_167=0x0002FFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_init_error_limit = 4061u;
+
+// [function] jpeg_finish_pass1_2quant | void jpeg_finish_pass1_2quant(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Installs sv_colormap, calls select_colors, and sets needs_zeroed=1 at end of 2-pass prescan in libjpeg jquant2.c.
+// RVAs: retail_167=0x00030050, steam_167=0x00030070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_finish_pass1_2quant = 4067u;
+
+// [function] jpeg_start_pass_2_quant | void jpeg_start_pass_2_quant(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Configures pass2_fs_dither or pass2_no_dither and validates actual_number_of_colors in [1,256] (errors 0x37/0x38) in libjpeg jquant2.c.
+// RVAs: retail_167=0x00030080, steam_167=0x000300A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_pass_2_quant = 4071u;
+
+// [function] jpeg_new_color_map_2_quant | void jpeg_new_color_map_2_quant(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets cquantize->needs_zeroed (+0x1c) to 1 to force inverse colormap reset in libjpeg jquant2.c.
+// RVAs: retail_167=0x000301B0, steam_167=0x000301D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_new_color_map_2_quant = 4072u;
 
 // [function] jinit_2pass_quantizer | void jinit_2pass_quantizer(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes 2-pass color quantizer
@@ -17157,6 +17937,16 @@ inline constexpr uint32_t jinit_2pass_quantizer = 4073u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jutils.c jdiv_round_up
 // RVAs: retail_167=0x00030320, steam_167=0x00030340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_jdiv_round_up = 4074u;
+
+// [function] jpeg_jround_up | int jpeg_jround_up(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Rounds param_1 up to a multiple of param_2 adjacent to jpeg_jdiv_round_up in libjpeg jutils.c.
+// RVAs: retail_167=0x00030330, steam_167=0x00030350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_jround_up = 4075u;
+
+// [function] jpeg_jcopy_sample_rows | void jpeg_jcopy_sample_rows(int param_1,int param_2,int param_3,int param_4,int param_5,uint32_t param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies param_5 sample rows of param_6 bytes via memcpy; adjacent to jround_up and jcopy_block_row in libjpeg jutils.c.
+// RVAs: retail_167=0x00030350, steam_167=0x00030370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_jcopy_sample_rows = 4076u;
 
 // [function] jpeg_jcopy_block_row | void jpeg_jcopy_block_row(uint32_t param_1,uint32_t param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jutils.c jcopy_block_row (memcpy count*128)
@@ -17177,6 +17967,11 @@ inline constexpr uint32_t zlib_adler32 = 4079u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: crc32() (called with 0,0,0 by png_reset_crc)
 // RVAs: retail_167=0x00030520, steam_167=0x00030540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_crc32 = 4080u;
+
+// [function] zlib_putShortMSB | void zlib_putShortMSB(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Appends a 16-bit big-endian integer (MSB then LSB) to pending_buf[pending++] in zlib deflate.c.
+// RVAs: retail_167=0x00030660, steam_167=0x00030680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_putShortMSB = 4081u;
 
 // [function] zlib_flush_pending | void zlib_flush_pending(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c flush_pending
@@ -17318,6 +18113,21 @@ inline constexpr uint32_t zlib_inflate_flush = 4109u;
 // RVAs: retail_167=0x00033DA0, steam_167=0x00033DC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_sig_cmp = 4110u;
 
+// [function] png_check_sig | bool png_check_sig(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps png_sig_cmp(sig, 0, num) == 0 in libpng png.c.
+// RVAs: retail_167=0x00033E70, steam_167=0x00033E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_check_sig = 4111u;
+
+// [function] png_zalloc | int png_zalloc(uint32_t param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Zlib allocator callback for libpng calling png_malloc and zero-initializing in <=0x8000-byte chunks; called by png_handle_PLTE.
+// RVAs: retail_167=0x00033E90, steam_167=0x00033EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_zalloc = 4112u;
+
+// [function] png_zfree | void png_zfree(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Zlib free callback for libpng calling png_ptr->free_fn (+0x21c) or crt free in libpng png.c.
+// RVAs: retail_167=0x00033EF0, steam_167=0x00033F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_zfree = 4113u;
+
 // [function] png_reset_crc | void png_reset_crc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: resets png_ptr->crc (+0x110) via zlib_crc32(0,0,0)
 // RVAs: retail_167=0x00033F00, steam_167=0x00033F20, ea_169=unmapped, origin_169=unmapped
@@ -17333,6 +18143,11 @@ inline constexpr uint32_t png_calculate_crc = 4115u;
 // RVAs: retail_167=0x00033F70, steam_167=0x00033F90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_free_data_all = 4116u;
 
+// [function] png_get_io_ptr | uint32_t png_get_io_ptr(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns png_ptr->io_ptr at offset +0x54 in libpng png.c.
+// RVAs: retail_167=0x00034040, steam_167=0x00034060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_get_io_ptr = 4117u;
+
 // [function] png_create_info_struct | int png_create_info_struct(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng png.c png_create_info_struct (allocates 0xB8-byte png_info)
 // RVAs: retail_167=0x00034050, steam_167=0x00034070, ea_169=unmapped, origin_169=unmapped
@@ -17343,6 +18158,11 @@ inline constexpr uint32_t png_create_info_struct = 4118u;
 // RVAs: retail_167=0x00034090, steam_167=0x000340B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_format_chunk_error = 4119u;
 
+// [function] png_set_error_fn | void png_set_error_fn(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets error_ptr (+0x48), error_fn (+0x40), and warning_fn (+0x44); called by png_create_read_struct_2 and png_create_write_struct_2.
+// RVAs: retail_167=0x00034130, steam_167=0x00034150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_error_fn = 4120u;
+
 // [function] png_error | void png_error(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: invokes error_fn (+0x40), prints to stderr, longjmp(png_ptr,1)
 // RVAs: retail_167=0x00034150, steam_167=0x00034170, ea_169=unmapped, origin_169=unmapped
@@ -17352,6 +18172,11 @@ inline constexpr uint32_t png_error = 4121u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: invokes warning_fn (+0x44) or prints to stderr
 // RVAs: retail_167=0x00034190, steam_167=0x000341B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_warning = 4122u;
+
+// [function] png_chunk_warning | void png_chunk_warning(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Formats chunk warning via png_format_chunk_error and invokes warning_fn (+0x44) or fprintf(stderr) in libpng pngerror.c.
+// RVAs: retail_167=0x000341F0, steam_167=0x00034210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_chunk_warning = 4123u;
 
 // [function] png_get_x_pixels_per_meter | uint32_t png_get_x_pixels_per_meter(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngget.c png_get_x_pixels_per_meter (checks PNG_INFO_pHYs 0x80 & unit==1)
@@ -17413,6 +18238,16 @@ inline constexpr uint32_t png_write_info = 4134u;
 // RVAs: retail_167=0x00035B50, steam_167=0x00035B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_write_end = 4135u;
 
+// [function] png_write_row | void png_write_row(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes one image row handling Adam7 interlace pass checks on row_number&7 in libpng pngwrite.c.
+// RVAs: retail_167=0x00035C20, steam_167=0x00035C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_row = 4136u;
+
+// [function] png_write_flush | void png_write_flush(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls deflate with Z_SYNC_FLUSH (2) while row_number < num_rows, writing IDAT chunks and raising 'zlib error' on failure in libpng pngwrite.c.
+// RVAs: retail_167=0x00035E20, steam_167=0x00035E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_flush = 4137u;
+
 // [function] png_set_filter_heuristics | void png_set_filter_heuristics(int param_1,int param_2,int param_3,int param_4,double *param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00036020, steam_167=0x00036040, ea_169=unmapped, origin_169=unmapped
@@ -17422,6 +18257,16 @@ inline constexpr uint32_t png_set_filter_heuristics = 4139u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00036330, steam_167=0x00036350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_create_write_struct_2 = 4140u;
+
+// [function] png_write_image | void png_write_image(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls png_set_interlace_handling and double-loops num_pass x height calling png_write_row in libpng pngwrite.c.
+// RVAs: retail_167=0x00036410, steam_167=0x00036430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_image = 4141u;
+
+// [function] png_destroy_write_struct | void png_destroy_write_struct(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees info_ptr buffers and invokes png_write_destroy and png_destroy_struct_2 in libpng pngwrite.c.
+// RVAs: retail_167=0x00036470, steam_167=0x00036490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_destroy_write_struct = 4142u;
 
 // [function] png_create_struct_2 | int png_create_struct_2(int param_1,void *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_create_struct_2
@@ -17448,6 +18293,16 @@ inline constexpr uint32_t png_memcpy_check = 4146u;
 // RVAs: retail_167=0x00036630, steam_167=0x00036650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_memset_check = 4147u;
 
+// [function] png_set_mem_fn | void png_set_mem_fn(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets mem_ptr (+0x214), malloc_fn (+0x218), and free_fn (+0x21c); called by png_create_read_struct_2 and png_create_write_struct_2.
+// RVAs: retail_167=0x00036650, steam_167=0x00036670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_mem_fn = 4148u;
+
+// [function] png_destroy_struct | void png_destroy_struct(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees a non-NULL png_struct or png_info via crt free; called by png_create_read_struct_2 and png_create_write_struct_2.
+// RVAs: retail_167=0x00036680, steam_167=0x000366A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_destroy_struct = 4149u;
+
 // [function] png_malloc | int png_malloc(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_malloc
 // RVAs: retail_167=0x000366A0, steam_167=0x000366C0, ea_169=unmapped, origin_169=unmapped
@@ -17472,6 +18327,21 @@ inline constexpr uint32_t png_default_read_data = 4153u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00036770, steam_167=0x00036790, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_read_fn = 4154u;
+
+// [function] png_set_strip_16 | void png_set_strip_16(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets PNG_16_TO_8 transformation flag (0x400) on png_ptr+0x70 in libpng pngrtran.c.
+// RVAs: retail_167=0x000367D0, steam_167=0x000367F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_strip_16 = 4155u;
+
+// [function] png_set_strip_alpha | void png_set_strip_alpha(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets PNG_STRIP_ALPHA transformation flag (0x40000) on png_ptr+0x70 in libpng pngrtran.c.
+// RVAs: retail_167=0x000367E0, steam_167=0x00036800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_strip_alpha = 4156u;
+
+// [function] png_set_gray_to_rgb | void png_set_gray_to_rgb(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets PNG_GRAY_TO_RGB transformation flag (0x4000) on png_ptr+0x70 in libpng pngrtran.c.
+// RVAs: retail_167=0x000367F0, steam_167=0x00036810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_gray_to_rgb = 4157u;
 
 // [function] png_set_rgb_to_gray | void png_set_rgb_to_gray(int param_1,int param_2,double param_3,double param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17548,6 +18418,11 @@ inline constexpr uint32_t png_do_expand = 4171u;
 // RVAs: retail_167=0x00039650, steam_167=0x00039670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_do_dither = 4172u;
 
+// [function] png_build_gamma_table | void png_build_gamma_table(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 0x100-byte gamma lookup table (+0x164) computed with pow() in libpng pngrtran.c.
+// RVAs: retail_167=0x000397A0, steam_167=0x000397C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_build_gamma_table = 4173u;
+
 // [function] png_do_read_transformations | void png_do_read_transformations(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003A9E0, steam_167=0x0003AA00, ea_169=unmapped, origin_169=unmapped
@@ -17562,6 +18437,26 @@ inline constexpr uint32_t png_get_uint_32 = 4176u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: calls png_read_data then png_calculate_crc
 // RVAs: retail_167=0x0003AE90, steam_167=0x0003AEB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_crc_read = 4177u;
+
+// [function] png_crc_error | bool png_crc_error(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads 4-byte chunk CRC via png_read_data and compares big-endian value against png_ptr->crc (+0x110); called by png_crc_finish.
+// RVAs: retail_167=0x0003AEC0, steam_167=0x0003AEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_crc_error = 4178u;
+
+// [function] png_check_chunk_name | void png_check_chunk_name(uint32_t param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Validates 4-byte PNG chunk name characters and calls png_format_chunk_error/png_error if invalid; called by png_handle_unknown.
+// RVAs: retail_167=0x0003AF40, steam_167=0x0003AF60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_check_chunk_name = 4179u;
+
+// [function] png_combine_row | void png_combine_row(int param_1,uint8_t *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Combines decoded row pixels into output row using bitmask (fast memcpy when mask==0xff) honoring PNG_PACKSWAP (0x10000) in libpng pngrutil.c.
+// RVAs: retail_167=0x0003AFA0, steam_167=0x0003AFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_combine_row = 4180u;
+
+// [function] png_do_read_interlace | void png_do_read_interlace(uint32_t *param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Expands an interlaced row in-place by png_pass_inc[pass] table (0x01148394) honoring PNG_PACKSWAP (0x10000) in libpng pngrutil.c.
+// RVAs: retail_167=0x0003B280, steam_167=0x0003B2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_read_interlace = 4181u;
 
 // [function] png_read_filter_row | void png_read_filter_row(uint32_t param_1,int param_2,uint8_t *param_3,uint8_t *param_4,uint8_t *param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17673,6 +18568,11 @@ inline constexpr uint32_t png_read_finish_row = 4202u;
 // RVAs: retail_167=0x0003DDE0, steam_167=0x0003DE00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_cHRM_fixed_or_double = 4204u;
 
+// [function] png_set_gAMA | void png_set_gAMA(int param_1,int param_2,double param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngset.c png_set_gAMA: sets PNG_INFO_gAMA (0x1) and stores float gamma at info+0x28; called by png_handle_gAMA.
+// RVAs: retail_167=0x0003DE50, steam_167=0x0003DE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_gAMA = 4205u;
+
 // [function] png_read_start_row | void png_read_start_row(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,char param_5,uint8_t param_6,uint8_t param_7,uint8_t param_8,uint8_t param_9)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003DE90, steam_167=0x0003DEB0, ea_169=unmapped, origin_169=unmapped
@@ -17682,6 +18582,31 @@ inline constexpr uint32_t png_read_start_row = 4207u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngset.c sets flag 0x80 at info+8 (pHYs)
 // RVAs: retail_167=0x0003E0A0, steam_167=0x0003E0C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_pHYs_or_oFFs = 4210u;
+
+// [function] png_set_sRGB_gAMA_and_cHRM | void png_set_sRGB_gAMA_and_cHRM(int param_1,int param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngset.c png_set_sRGB_gAMA_and_cHRM: sets PNG_INFO_sRGB|PNG_INFO_gAMA (0x801), gamma 0.45455f (0x3ee8bac7), and calls png_set_cHRM_fixed_or_double with sRGB primaries; called by png_handle_sRGB.
+// RVAs: retail_167=0x0003E130, steam_167=0x0003E150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_sRGB_gAMA_and_cHRM = 4213u;
+
+// [function] png_set_text | void png_set_text(int param_1,int param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngset.c png_set_text: grows info_ptr->text array (0x10-byte entries, +8 slack) via png_malloc/png_free and copies text chunks; called by png_handle_tEXt and png_handle_zTXt.
+// RVAs: retail_167=0x0003E1C0, steam_167=0x0003E1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_text = 4214u;
+
+// [function] png_set_swap | void png_set_swap(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngtrans.c png_set_swap: sets PNG_SWAP_BYTES (0x10) transformation flag when bit_depth == 16.
+// RVAs: retail_167=0x0003E340, steam_167=0x0003E360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_swap = 4217u;
+
+// [function] png_set_packing | void png_set_packing(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngtrans.c png_set_packing: sets PNG_PACK (0x04) transformation flag and usr_bit_depth = 8 when bit_depth < 8.
+// RVAs: retail_167=0x0003E360, steam_167=0x0003E380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_packing = 4218u;
+
+// [function] png_set_interlace_handling | uint32_t png_set_interlace_handling(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngtrans.c png_set_interlace_handling: sets PNG_INTERLACE (0x02) and returns 7 if interlaced, else returns 1; called by png_write_rows.
+// RVAs: retail_167=0x0003E380, steam_167=0x0003E3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_interlace_handling = 4219u;
 
 // [function] png_do_invert | void png_do_invert(int param_1,uint8_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngrtran.c: PNG_INVERT_MONO (0x20) called by png_do_read_transformations
@@ -17718,15 +18643,55 @@ inline constexpr uint32_t png_flush = 4225u;
 // RVAs: retail_167=0x0003E800, steam_167=0x0003E820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_default_write_data = 4226u;
 
+// [function] png_default_flush | void png_default_flush(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwio.c png_default_flush: calls fflush on png_ptr->io_ptr (+0x54) if non-null.
+// RVAs: retail_167=0x0003E860, steam_167=0x0003E880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_default_flush = 4228u;
+
 // [function] png_set_write_fn | void png_set_write_fn(int param_1,uint32_t param_2,int param_3,int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003E880, steam_167=0x0003E8A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_write_fn = 4229u;
 
+// [function] png_do_pack | void png_do_pack(int *param_1,uint8_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwtran.c png_do_pack: packs 8-bit 1-channel row pixels into 1/2/4-bit output when PNG_PACK (0x04) is active; called by png_do_write_transformations.
+// RVAs: retail_167=0x0003E8F0, steam_167=0x0003E910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_pack = 4230u;
+
+// [function] png_do_shift | void png_do_shift(int *param_1,uint8_t *param_2,uint8_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwtran.c png_do_shift: right-shifts pixel channel samples using shift struct at png_ptr+0x181 when PNG_SHIFT (0x08) is active; called by png_do_write_transformations.
+// RVAs: retail_167=0x0003EA20, steam_167=0x0003EA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_shift = 4231u;
+
+// [function] png_do_write_swap_alpha | void png_do_write_swap_alpha(int *param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwtran.c png_do_write_swap_alpha: swaps ARGB to RGBA for 8-bit and 16-bit color_type 6 rows; called by png_do_write_transformations.
+// RVAs: retail_167=0x0003ECB0, steam_167=0x0003ECD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_write_swap_alpha = 4232u;
+
+// [function] png_do_write_invert_alpha | void png_do_write_invert_alpha(int *param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwtran.c png_do_write_invert_alpha: inverts alpha bytes (0xff - a) for 8-bit and 16-bit color_type 6 rows; called by png_do_write_transformations.
+// RVAs: retail_167=0x0003EE20, steam_167=0x0003EE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_write_invert_alpha = 4233u;
+
+// [function] png_do_write_transformations | void png_do_write_transformations(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwtran.c png_do_write_transformations: dispatches user transform, strip_filler, packswap, pack, swap, and shift according to png_ptr->transformations (+0x70).
+// RVAs: retail_167=0x0003EF80, steam_167=0x0003EFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_write_transformations = 4234u;
+
+// [function] png_save_uint_32 | void png_save_uint_32(uint8_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_save_uint_32: writes a 32-bit integer in big-endian byte order; called by cHRM writer.
+// RVAs: retail_167=0x0003F0F0, steam_167=0x0003F110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_save_uint_32 = 4235u;
+
 // [function] png_write_chunk_start | void png_write_chunk_start(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: writes chunk length/type header and initializes CRC
 // RVAs: retail_167=0x0003F120, steam_167=0x0003F140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_write_chunk_start = 4236u;
+
+// [function] png_write_chunk_data | void png_write_chunk_data(uint32_t param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_write_chunk_data: updates CRC via png_calculate_crc and writes chunk payload bytes; called by png_write_tEXt and png_write_zTXt.
+// RVAs: retail_167=0x0003F180, steam_167=0x0003F1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_chunk_data = 4237u;
 
 // [function] png_write_sig | void png_write_sig(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwutil.c png_write_sig (writes 8-byte PNG signature)
@@ -17762,6 +18727,21 @@ inline constexpr uint32_t png_write_zTXt = 4244u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003FA00, steam_167=0x0003FA20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_pCAL = 4245u;
+
+// [function] png_write_start_row | void png_write_start_row(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_write_start_row: allocates row_buf (+0xec) and per-filter buffers (sub_row +0xf0, prev_row +0xe8, up_row +0xf4) according to do_filter (+0x125).
+// RVAs: retail_167=0x0003FC80, steam_167=0x0003FCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_start_row = 4246u;
+
+// [function] png_do_write_interlace | void png_do_write_interlace(uint32_t *param_1,uint8_t *param_2,uint8_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_do_write_interlace: extracts Adam7 pass pixels (< 6) using png_pass_start (DAT_01148378) and png_pass_inc (DAT_01148394).
+// RVAs: retail_167=0x0003FE20, steam_167=0x0003FE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_do_write_interlace = 4247u;
+
+// [function] png_write_chunk | void png_write_chunk(int param_1,uint32_t param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_write_chunk: wraps png_write_chunk_start, CRC+write of payload, and big-endian CRC footer write.
+// RVAs: retail_167=0x00040050, steam_167=0x00040070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_chunk = 4251u;
 
 // [function] png_set_IHDR | void png_set_IHDR(int param_1,int param_2,uint32_t param_3,int param_4,uint32_t param_5,int param_6,int param_7,int param_8)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17823,15 +18803,130 @@ inline constexpr uint32_t png_set_pHYs = 4264u;
 // RVAs: retail_167=0x00040EE0, steam_167=0x00040F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_tIME = 4265u;
 
+// [function] png_write_finish_row | void png_write_finish_row(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_write_finish_row: increments row_number (+0xe4), advances Adam7 pass (+0x124) with pass tables, and reports 'zlib error' on failure.
+// RVAs: retail_167=0x00040F80, steam_167=0x00040FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_finish_row = 4266u;
+
+// [function] png_write_filtered_row | void png_write_filtered_row(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_write_filtered_row: feeds filtered row to deflate stream at png_ptr+0x74, raises 'zlib error' on failure, and emits IDAT chunks via png_write_chunk.
+// RVAs: retail_167=0x00041150, steam_167=0x00041170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_filtered_row = 4267u;
+
+// [function] png_write_find_filter | void png_write_find_filter(uint8_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): libpng pngwutil.c png_write_find_filter: evaluates enabled PNG row filters (+0x125) selecting minimum sum of absolute differences before writing the filtered row.
+// RVAs: retail_167=0x00041230, steam_167=0x00041250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_find_filter = 4268u;
+
+// [function] zlib_init_block | void zlib_init_block(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c init_block: zeroes dyn_ltree (0x11e), dyn_dtree (0x1e), bl_tree (0x13), and length counters, and sets dyn_ltree[END_BLOCK].Freq = 1 (+0x48c).
+// RVAs: retail_167=0x00041E00, steam_167=0x00041E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_init_block = 4269u;
+
+// [function] zlib_pqdownheap | void zlib_pqdownheap(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c pqdownheap: restores min-heap property on heap (+0xb54, len +0x1448) using node frequencies and depth (+0x1450); called by build_tree.
+// RVAs: retail_167=0x00041E70, steam_167=0x00041E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_pqdownheap = 4270u;
+
+// [function] zlib_gen_bitlen | void zlib_gen_bitlen(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c gen_bitlen: zeroes bl_count[0..15] (+0xb34..+0xb50) and computes optimal Huffman bit lengths for tree_desc; called by build_tree.
+// RVAs: retail_167=0x00041F40, steam_167=0x00041F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_gen_bitlen = 4271u;
+
+// [function] zlib_scan_tree | void zlib_scan_tree(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c scan_tree: scans literal/distance tree code lengths and updates bl_tree repeat frequencies (+0xa74); called by build_bl_tree.
+// RVAs: retail_167=0x00042160, steam_167=0x00042180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_scan_tree = 4272u;
+
+// [function] zlib_send_tree | void zlib_send_tree(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c send_tree: encodes literal/distance tree code lengths using bl_tree (+0xa76) into bi_buf/bi_valid (+0x16b0/+0x16b4); called by send_all_trees.
+// RVAs: retail_167=0x00042250, steam_167=0x00042270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_send_tree = 4273u;
+
+// [function] zlib_send_all_trees | void zlib_send_all_trees(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c send_all_trees: emits lcodes-257 (5 bits), dcodes-1, blcodes-4, bl_order lengths, and calls send_tree for ltree and dtree.
+// RVAs: retail_167=0x00042760, steam_167=0x00042780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_send_all_trees = 4274u;
+
+// [function] zlib_compress_block | void zlib_compress_block(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c compress_block: emits pending last_lit (+0x1698) literals and length/distance pairs from l_buf/d_buf using ltree and dtree.
+// RVAs: retail_167=0x000429C0, steam_167=0x000429E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_compress_block = 4275u;
+
+// [function] zlib_set_data_type | void zlib_set_data_type(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c set_data_type: compares binary symbol frequencies (0..6, 128..255) against ASCII (7..127) >> 2 to set deflate_state.data_type (+0x1c).
+// RVAs: retail_167=0x00042DD0, steam_167=0x00042DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_set_data_type = 4276u;
+
+// [function] zlib_bi_flush | void zlib_bi_flush(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c bi_flush: flushes 1 or 2 bytes from bi_buf (+0x16b0) to pending_buf when bi_valid (+0x16b4) is 16 or >= 8.
+// RVAs: retail_167=0x00042E60, steam_167=0x00042E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_bi_flush = 4277u;
+
+// [function] zlib_bi_windup | void zlib_bi_windup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c bi_windup: flushes remaining bits in bi_buf (+0x16b0) to pending_buf and zeroes bi_buf/bi_valid; called by copy_block.
+// RVAs: retail_167=0x00042EE0, steam_167=0x00042F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_bi_windup = 4278u;
+
+// [function] zlib_copy_block | void zlib_copy_block(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c copy_block: winds up bit buffer, sets last_eob_len = 8 (+0x16ac), optionally writes len/~len header, and copies raw bytes to pending_buf.
+// RVAs: retail_167=0x00042F60, steam_167=0x00042F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_copy_block = 4279u;
+
 // [function] zlib_tr_init | void zlib_tr_init(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 trees.c _tr_init
 // RVAs: retail_167=0x00042FF0, steam_167=0x00043010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_tr_init = 4280u;
 
+// [function] zlib_gen_codes | void zlib_gen_codes(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c gen_codes: derives Huffman codes from bl_count and stores bit-reversed codes into tree[n].Code; called by build_tree.
+// RVAs: retail_167=0x00043060, steam_167=0x00043080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_gen_codes = 4281u;
+
+// [function] zlib_build_tree | void zlib_build_tree(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c build_tree: builds Huffman tree from tree_desc using min-heap at +0xb54, gen_bitlen, and gen_codes.
+// RVAs: retail_167=0x000430E0, steam_167=0x00043100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_build_tree = 4282u;
+
+// [function] zlib_build_bl_tree | void zlib_build_bl_tree(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c build_bl_tree: calls scan_tree on l_desc/d_desc, builds bl_tree (+0xb28), and scans bl_order (0x00f9f05c) to update opt_len (+0x16a0).
+// RVAs: retail_167=0x000432E0, steam_167=0x00043300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_build_bl_tree = 4283u;
+
+// [function] zlib_tr_stored_block | void zlib_tr_stored_block(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c _tr_stored_block: emits 3-bit stored block header and delegates to copy_block(buf, stored_len, 1).
+// RVAs: retail_167=0x000433B0, steam_167=0x000433D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_tr_stored_block = 4284u;
+
+// [function] zlib_tr_align | void zlib_tr_align(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib trees.c _tr_align: emits 3-bit static tree header (2) and empty block alignment via bi_flush.
+// RVAs: retail_167=0x00043450, steam_167=0x00043470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_tr_align = 4285u;
+
 // [function] zlib_tr_flush_block | void zlib_tr_flush_block(int param_1,int param_2,int param_3,int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 trees.c _tr_flush_block
 // RVAs: retail_167=0x00043640, steam_167=0x00043660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_tr_flush_block = 4286u;
+
+// [function] zlib_zcalloc | void zlib_zcalloc(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): zlib zutil.c zcalloc: forwards (items, size) allocation directly to calloc.
+// RVAs: retail_167=0x00043830, steam_167=0x00043850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_zcalloc = 4287u;
+
+// [function] ImageDecoder_GetExtensionFromStream | uint32_t ImageDecoder_GetExtensionFromStream(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Queries stream type 0x34722300 and path via vtable slots 0x0c/0x48, extracting extension after '.'; called by ImageDecoder_BeginReadByType and BeginWriteByType.
+// RVAs: retail_167=0x00043850, steam_167=0x00043870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_GetExtensionFromStream = 4288u;
+
+// [function] ImageDecoder_FindReaderByExtension | int * ImageDecoder_FindReaderByExtension(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Walks registered reader linked list (_DAT_011b12ac), matching up to 8 extension strings at info+0x3c via CString_CompareFoldedTableBytes.
+// RVAs: retail_167=0x000438E0, steam_167=0x00043900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_FindReaderByExtension = 4289u;
+
+// [function] ImageDecoder_FindWriterByExtension | uint32_t * ImageDecoder_FindWriterByExtension(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Walks registered writer linked list (_DAT_011b12a8), matching up to 8 extension strings at info+0x3c via CString_CompareFoldedTableBytes.
+// RVAs: retail_167=0x00043950, steam_167=0x00043970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_FindWriterByExtension = 4290u;
 
 // [function] ImageDecoder_Construct | void ImageDecoder_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs ImageDecoder (vtable 0x00B9FA90), zeroing stream/state fields.
@@ -17863,10 +18958,20 @@ inline constexpr uint32_t ImageDecoder_FreeImage = 4295u;
 // RVAs: retail_167=0x00043AA0, steam_167=0x00043AC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ImageDecoder_ConvertFrameToPixels = 4296u;
 
+// [function] ImageEncoder_Construct | void ImageEncoder_Construct(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructor for vtable 0x00f9fab0 paired with ImageEncoder_Destruct; zeroes stream, codec, context, and active flag.
+// RVAs: retail_167=0x00043AF0, steam_167=0x00043B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageEncoder_Construct = 4297u;
+
 // [function] ImageDecoder_SetWriteStream | uint8_t ImageDecoder_SetWriteStream(int *param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Closes any active encode via slot 5, verifies stream writability bit ((flags >> 1) & 1), AddRefs it, and stores it at +0x4.
 // RVAs: retail_167=0x00043B10, steam_167=0x00043B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ImageDecoder_SetWriteStream = 4298u;
+
+// [function] ImageEncoder_BeginWrite | uint32_t ImageEncoder_BeginWrite(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Starts image write via codec vtable slot 0x0c and records active write flag at +0x10; called by ImageDecoder_BeginWriteByExtension.
+// RVAs: retail_167=0x00043B70, steam_167=0x00043B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageEncoder_BeginWrite = 4299u;
 
 // [function] ImageDecoder_EndWrite | bool ImageDecoder_EndWrite(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Closes active write codec context at +0xc via codec vtable +0x14 and clears +0x8/+0xc/+0x10 state.
@@ -17892,6 +18997,11 @@ inline constexpr uint32_t ImageDecoder_BeginReadByType = 4304u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: Encodes UTF-16 file extension via CodeUnits16_EncodeBoundedBytes (stripping leading '.'), looks up read codec via s3al_fn_4289, and opens decode context.
 // RVAs: retail_167=0x00043D60, steam_167=0x00043D80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ImageDecoder_BeginReadByExtension = 4305u;
+
+// [function] ImageEncoder_Destruct | void ImageEncoder_Destruct(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Destructor for vtable 0x00f9fab0: invokes ImageDecoder_EndWrite when active (+0x10) and releases stream at +0x04 via vtable slot 0x08.
+// RVAs: retail_167=0x00043DF0, steam_167=0x00043E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageEncoder_Destruct = 4306u;
 
 // [function] ImageDecoder_BeginWriteByType | uint32_t ImageDecoder_BeginWriteByType(int param_1,uint32_t param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Selects write codec from _DAT_011b12a8 by format type or header sniff (types 0x32..0x34 via s3al_fn_4288/s3al_fn_4290) in slot 11.
@@ -17922,6 +19032,166 @@ inline constexpr uint32_t ImageSurface_BitsPerPixelForFormat = 4311u;
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): EAGimex: EAAllocator_AllocTagged wrapper with tag 'UI/EAGimex/BufferNew'.
 // RVAs: retail_167=0x00044060, steam_167=0x00044080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_BufferNew = 4312u;
+
+// [function] ImageSurface_Create | uint32_t ImageSurface_Create(uint32_t param_1,uint32_t param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes ImageSurface width/height/format/bpp fields (+0x08..+0x1c), invokes vtable slot 0x44, and marks created flag at +0x04.
+// RVAs: retail_167=0x00044080, steam_167=0x000440A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageSurface_Create = 4313u;
+
+// [function] ImageSurface_Destroy | uint32_t ImageSurface_Destroy(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes ImageSurface teardown vtable slot 0x4c and clears created flag at +0x04.
+// RVAs: retail_167=0x000440E0, steam_167=0x00044100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageSurface_Destroy = 4314u;
+
+// [function] ImageSurface_UnpackRGB | uint32_t ImageSurface_UnpackRGB(uint32_t param_1,uint8_t *param_2,uint8_t *param_3,uint8_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Unpacks packed pixel to (R,G,B) using surface format enum (+0x08: 5/7=555, 6=565, 8=4444, 9/10=8888); called by ColorPickerSwatches_ReadResource.
+// RVAs: retail_167=0x00044160, steam_167=0x00044180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageSurface_UnpackRGB = 4317u;
+
+// [function] ImageSurface_UnpackRGBA | uint32_t ImageSurface_UnpackRGBA(uint32_t param_1,uint8_t *param_2,uint8_t *param_3,uint8_t *param_4,char *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Unpacks packed pixel to (R,G,B,A) using surface format enum (+0x08: 5/7=1555, 6=565, 8=4444, 9/10=8888).
+// RVAs: retail_167=0x00044280, steam_167=0x000442A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageSurface_UnpackRGBA = 4318u;
+
+// [function] ImageSurface_ClipBlitRects | uint32_t ImageSurface_ClipBlitRects(int param_1,int *param_2,int *param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Clips destination/source blit rectangles against surface dimensions (+0x18, +0x1c) and optional clip rect.
+// RVAs: retail_167=0x00044410, steam_167=0x00044430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageSurface_ClipBlitRects = 4319u;
+
+// [function] EAGimex_Buffer_GetDataSize | int EAGimex_Buffer_GetDataSize(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes 4-byte-aligned backing buffer byte size from width (+0x18), bpp (+0x0c), and height (+0x1c) when mpData (+0x28) is non-null.
+// RVAs: retail_167=0x00044510, steam_167=0x00044530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_GetDataSize = 4320u;
+
+// [function] EAGimex_Buffer_Allocate | uint32_t EAGimex_Buffer_Allocate(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 4-byte-aligned pixel buffer via EAAllocator_AllocTagged with tag 'UI/EAGimex/Buffer' and stores stride (+0x2c), data (+0x28), and bytes-per-pixel (+0x26).
+// RVAs: retail_167=0x00044560, steam_167=0x00044580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_Allocate = 4322u;
+
+// [function] EAGimex_Buffer_Free | uint32_t EAGimex_Buffer_Free(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees pixel buffer at +0x28 via Memory_FreeIfNonNull and zeroes the pointer.
+// RVAs: retail_167=0x000445B0, steam_167=0x000445D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_Free = 4323u;
+
+// [function] EAGimex_Buffer_Lock | void EAGimex_Buffer_Lock(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Increments lock count (+0x24) when buffer (+0x28) is allocated and writes data pointer and stride (+0x2c) to output struct.
+// RVAs: retail_167=0x000445F0, steam_167=0x00044610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_Lock = 4325u;
+
+// [function] EAGimex_Buffer_Unlock | uint8_t EAGimex_Buffer_Unlock(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decrements buffer lock count at +0x24 and returns 1.
+// RVAs: retail_167=0x00044610, steam_167=0x00044630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_Unlock = 4326u;
+
+// [function] EAGimex_Buffer_GetPixel | uint32_t EAGimex_Buffer_GetPixel(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads 1/2/3/4-byte pixel at (x, y) using mpData (+0x28), stride (+0x2c), and bytes-per-pixel (+0x26).
+// RVAs: retail_167=0x00044630, steam_167=0x00044650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_GetPixel = 4328u;
+
+// [function] EAGimex_Buffer_SetPixel | void EAGimex_Buffer_SetPixel(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Writes 1/2/3/4-byte pixel at (x, y) using mpData (+0x28), stride (+0x2c), and bytes-per-pixel (+0x26).
+// RVAs: retail_167=0x00044690, steam_167=0x000446B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_SetPixel = 4329u;
+
+// [function] EAGimex_Buffer_Construct | void EAGimex_Buffer_Construct(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructor for EAGimex Buffer (vtable 0x00f9faf8): initializes format=4, bpp=16, and zeroes dimension, lock, and buffer fields.
+// RVAs: retail_167=0x000446F0, steam_167=0x00044720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_Construct = 4331u;
+
+// [function] EAGimex_Buffer_IsLocked | bool EAGimex_Buffer_IsLocked(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns true when buffer lock count (+0x24) is non-zero.
+// RVAs: retail_167=0x00044730, steam_167=0x00044760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_IsLocked = 4332u;
+
+// [function] EAGimex_Buffer_Destruct | void EAGimex_Buffer_Destruct(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Destructor for EAGimex Buffer (vtable 0x00f9faf8): frees buffer data and clears initialized flag (+0x04).
+// RVAs: retail_167=0x00044740, steam_167=0x00044770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_Destruct = 4333u;
+
+// [function] EAGimex_Buffer_ScalarDeletingDtor | void EAGimex_Buffer_ScalarDeletingDtor(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scalar deleting destructor for EAGimex Buffer (vtable 0x00f9faf8): frees pixel data and frees this when flags & 1.
+// RVAs: retail_167=0x00044900, steam_167=0x00044930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Buffer_ScalarDeletingDtor = 4335u;
+
+// [function] EAGimex_ConvertRow_ARGB8888ToXRGB1555 | void EAGimex_ConvertRow_ARGB8888ToXRGB1555(uint32_t *param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 32-bit ARGB pixels to 16-bit 1555 pixels with opaque alpha bit (| 0x8000).
+// RVAs: retail_167=0x00044930, steam_167=0x00044960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_ARGB8888ToXRGB1555 = 4336u;
+
+// [function] EAGimex_ConvertRow_ARGB8888ToRGB565 | void EAGimex_ConvertRow_ARGB8888ToRGB565(uint32_t *param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 32-bit ARGB pixels to 16-bit RGB565-shifted pixels (masks 0xf800/0x3e0/0x1f).
+// RVAs: retail_167=0x00044980, steam_167=0x000449B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_ARGB8888ToRGB565 = 4337u;
+
+// [function] EAGimex_ConvertRow_ARGB8888ToARGB1555 | void EAGimex_ConvertRow_ARGB8888ToARGB1555(uint32_t *param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 32-bit ARGB pixels to 16-bit ARGB1555 pixels preserving 1-bit alpha (0x8000).
+// RVAs: retail_167=0x000449D0, steam_167=0x00044A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_ARGB8888ToARGB1555 = 4338u;
+
+// [function] EAGimex_ConvertRow_ARGB8888ToARGB4444 | void EAGimex_ConvertRow_ARGB8888ToARGB4444(uint32_t *param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 32-bit ARGB pixels to 16-bit ARGB4444 pixels (4 bits per channel).
+// RVAs: retail_167=0x00044A30, steam_167=0x00044A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_ARGB8888ToARGB4444 = 4339u;
+
+// [function] EAGimex_ConvertRow_RGBA16ToRGB555 | void EAGimex_ConvertRow_RGBA16ToRGB555(int param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit-per-channel RGBA pixels (stride 8) to 16-bit RGB555 pixels.
+// RVAs: retail_167=0x00044A90, steam_167=0x00044AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_RGBA16ToRGB555 = 4340u;
+
+// [function] EAGimex_ConvertRow_RGBA16ToRGB565 | void EAGimex_ConvertRow_RGBA16ToRGB565(int param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit-per-channel RGBA pixels (stride 8) to 16-bit RGB565 pixels.
+// RVAs: retail_167=0x00044AF0, steam_167=0x00044B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_RGBA16ToRGB565 = 4341u;
+
+// [function] EAGimex_ConvertRow_RGBA16ToARGB1555 | void EAGimex_ConvertRow_RGBA16ToARGB1555(int param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit-per-channel RGBA pixels (stride 8) to 16-bit ARGB1555 pixels.
+// RVAs: retail_167=0x00044B50, steam_167=0x00044B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_RGBA16ToARGB1555 = 4342u;
+
+// [function] EAGimex_ConvertRow_RGBA16ToARGB4444 | void EAGimex_ConvertRow_RGBA16ToARGB4444(int param_1,uint16_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit-per-channel RGBA pixels (stride 8) to 16-bit ARGB4444 pixels.
+// RVAs: retail_167=0x00044BC0, steam_167=0x00044BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_RGBA16ToARGB4444 = 4343u;
+
+// [function] EAGimex_ConvertRow_RGBA16ToARGB8888 | void EAGimex_ConvertRow_RGBA16ToARGB8888(int param_1,uint8_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit-per-channel RGBA pixels (stride 8) to 32-bit BGRA/ARGB8888 bytes.
+// RVAs: retail_167=0x00044C30, steam_167=0x00044C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_RGBA16ToARGB8888 = 4344u;
+
+// [function] EAGimex_CopyRowDwords | void EAGimex_CopyRowDwords(uint32_t *param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies a row of count 32-bit pixel dwords from src to dst.
+// RVAs: retail_167=0x00044CC0, steam_167=0x00044CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_CopyRowDwords = 4346u;
+
+// [function] EAGimex_ConvertRow_ARGB1555ToARGB8888 | void EAGimex_ConvertRow_ARGB1555ToARGB8888(uint16_t *param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit ARGB1555 pixels to 32-bit ARGB8888 pixels with *0xff/0x1f rounding.
+// RVAs: retail_167=0x00044CF0, steam_167=0x00044D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_ARGB1555ToARGB8888 = 4347u;
+
+// [function] EAGimex_ConvertRow_XRGB1555ToARGB8888 | void EAGimex_ConvertRow_XRGB1555ToARGB8888(uint16_t *param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit XRGB1555 pixels to 32-bit ARGB8888 pixels with opaque alpha (0xff).
+// RVAs: retail_167=0x00044DA0, steam_167=0x00044DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_XRGB1555ToARGB8888 = 4348u;
+
+// [function] EAGimex_ConvertRow_RGB565ToARGB8888 | void EAGimex_ConvertRow_RGB565ToARGB8888(uint16_t *param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts row of 16-bit RGB565 pixels to 32-bit ARGB8888 pixels with *0xff/0x1f and *0xff/0x3f rounding.
+// RVAs: retail_167=0x00044E40, steam_167=0x00044E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_ConvertRow_RGB565ToARGB8888 = 4349u;
+
+// [function] EAGimex_Blit8BitToSurface | uint32_t EAGimex_Blit8BitToSurface(int param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies 8-bit image scanlines (width +0x10, height +0x14) into surface via stride/data vtable slots 0x40/0x3c.
+// RVAs: retail_167=0x00044EE0, steam_167=0x00044F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_Blit8BitToSurface = 4350u;
+
+// [function] EAGimex_BlitIndexedToSurface32 | uint32_t EAGimex_BlitIndexedToSurface32(int param_1,uint8_t *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Expands 8-bit paletted image (palette at +0x28) into 32-bit surface scanlines via vtable slots 0x40/0x3c.
+// RVAs: retail_167=0x00044F40, steam_167=0x00044F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_BlitIndexedToSurface32 = 4351u;
+
+// [function] EAGimex_BlitIndexedToSurface16 | uint32_t EAGimex_BlitIndexedToSurface16(int param_1,uint8_t *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Expands 8-bit paletted image bottom-up into 16-bit surface scanlines using a 256-entry format-converted palette cache.
+// RVAs: retail_167=0x00044FE0, steam_167=0x00045010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAGimex_BlitIndexedToSurface16 = 4352u;
 
 // [function] EAGimex_Factory_Construct | void EAGimex_Factory_Construct(void)
 // Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAGimex_Factory.
@@ -55848,6 +57118,11 @@ inline constexpr uint32_t g_array_append_vals = 44063u;
 // RVAs: retail_167=0x00A45540, steam_167=0x00A45250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_array_insert_vals = 44064u;
 
+// [function] g_error_new | uint32_t *g_error_new(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gerror.c GError variadic constructor; allocates 0xc-byte GError and formats message with fallback string 'internal: invalid format string %s'.
+// RVAs: retail_167=0x00A455D0, steam_167=0x00A452E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_error_new = 44065u;
+
 // [function] g_error_free | void __cdecl g_error_free(void *error)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A45620, steam_167=0x00A45330, ea_169=unmapped, origin_169=unmapped
@@ -55858,6 +57133,11 @@ inline constexpr uint32_t g_error_free = 44066u;
 // RVAs: retail_167=0x00A45660, steam_167=0x00A45370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_set_error = 44067u;
 
+// [function] g_file_error_from_errno | uint32_t g_file_error_from_errno(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gfile.c switch mapping POSIX errno values (ENOENT, EACCES, EINVAL, etc.) to GFileError enum codes, called by g_file_get_contents.
+// RVAs: retail_167=0x00A45690, steam_167=0x00A453A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_file_error_from_errno = 44068u;
+
 // [function] mono_g_file_get_contents_impl | uint32_t mono_g_file_get_contents_impl(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gfile.c: reads file contents asserting filename != NULL
 // RVAs: retail_167=0x00A457A0, steam_167=0x00A454B0, ea_169=unmapped, origin_169=unmapped
@@ -55867,6 +57147,36 @@ inline constexpr uint32_t mono_g_file_get_contents_impl = 44069u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A457C0, steam_167=0x00A454D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_file_get_contents = 44070u;
+
+// [function] g_file_test | uint32_t g_file_test(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gfile-win32.c file test predicate calling _stat64i32 and checking _S_IFREG (0x8000) for flag 1 and _S_IFDIR (0x4000) for flag 4.
+// RVAs: retail_167=0x00A45960, steam_167=0x00A45670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_file_test = 44071u;
+
+// [function] eglib_hash_table_alloc_slot | void eglib_hash_table_alloc_slot(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib ghashtable.c slab slot allocator allocating 0x80-byte chunks into 12-byte free-slot list, called by InsertOrUpdateHashTableEntry.
+// RVAs: retail_167=0x00A459F0, steam_167=0x00A45700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_hash_table_alloc_slot = 44072u;
+
+// [function] eglib_calc_prime | uint32_t eglib_calc_prime(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib ghashtable.c prime search helper using sqrt trial division, called by g_hash_table_new and prime lookup fallback.
+// RVAs: retail_167=0x00A45A40, steam_167=0x00A45750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_calc_prime = 44073u;
+
+// [function] g_spaced_primes_closest | uint32_t g_spaced_primes_closest(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib ghashtable.c prime table lookup scanning 0x22 entries at 0x0108dbc8 and falling back to eglib_calc_prime.
+// RVAs: retail_167=0x00A45AB0, steam_167=0x00A457C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_spaced_primes_closest = 44074u;
+
+// [function] eglib_hash_table_rehash | void eglib_hash_table_rehash(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib ghashtable.c hash table rehash allocating new bucket array sized via prime table and reinserting all chained slots.
+// RVAs: retail_167=0x00A45AE0, steam_167=0x00A457F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_hash_table_rehash = 44075u;
+
+// [function] eglib_hash_table_maybe_rehash | void eglib_hash_table_maybe_rehash(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib ghashtable.c resize threshold check comparing abs(last_rehash - in_use) * 0.75 against table_size * 2 before calling rehash.
+// RVAs: retail_167=0x00A45B80, steam_167=0x00A45890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_hash_table_maybe_rehash = 44076u;
 
 // [function] InsertOrUpdateHashTableEntry | undefined __fastcall InsertNativeRegistrationBinding(undefined4 param_1, int param_2, undefined4 * param_3, undefined4 param_4, undefined4 param_5, int param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -55958,10 +57268,30 @@ inline constexpr uint32_t g_list_append = 44095u;
 // RVAs: retail_167=0x00A46360, steam_167=0x00A46070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_list_remove = 44096u;
 
+// [function] mono_g_markup_parse_context_new | void mono_g_markup_parse_context_new(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gmarkup.c constructor allocating 0x28-byte GMarkupParseContext, copying 5 GMarkupParser callbacks, user_data, and dnotify.
+// RVAs: retail_167=0x00A463B0, steam_167=0x00A460C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_markup_parse_context_new = 44097u;
+
 // [function] mono_g_markup_parse_context_free | void mono_g_markup_parse_context_free(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: frees GMarkupParseContext
 // RVAs: retail_167=0x00A463F0, steam_167=0x00A46100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_markup_parse_context_free = 44098u;
+
+// [function] eglib_markup_parse_attr_value | char * eglib_markup_parse_attr_value(char *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gmarkup.c attribute value parser referencing 'Expected the attribute value to start with a quote'.
+// RVAs: retail_167=0x00A46470, steam_167=0x00A46180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_markup_parse_attr_value = 44099u;
+
+// [function] eglib_markup_parse_attr_name | char * eglib_markup_parse_attr_name(char *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gmarkup.c attribute name scanner reading isalnum characters into a g_malloc buffer, called by attribute list parser.
+// RVAs: retail_167=0x00A46500, steam_167=0x00A46210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_markup_parse_attr_name = 44100u;
+
+// [function] eglib_markup_parse_attributes | char * eglib_markup_parse_attributes(int *param_1,int *param_2,uint32_t *param_3,uint32_t *param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gmarkup.c XML start-tag attribute list parser referencing "Expected an = after the attribute name `%s'".
+// RVAs: retail_167=0x00A46570, steam_167=0x00A46280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_markup_parse_attributes = 44101u;
 
 // [function] mono_g_markup_parse_context_parse | uint32_t mono_g_markup_parse_context_parse(int *param_1,uint8_t *param_2,int param_3,int *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: parses XML chunk into GMarkupParseContext
@@ -56023,6 +57353,11 @@ inline constexpr uint32_t mono_g_build_path = 44112u;
 // RVAs: retail_167=0x00A47070, steam_167=0x00A46D80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_build_pathv = 44113u;
 
+// [function] mono_g_build_filename | void mono_g_build_filename(uint32_t param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gpath.c wrapper delegating directly to mono_g_build_path with the platform directory separator constant.
+// RVAs: retail_167=0x00A470C0, steam_167=0x00A46DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_build_filename = 44114u;
+
 // [function] mono_g_path_get_dirname | int mono_g_path_get_dirname(char *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpath.c: asserts filename != NULL, extracts directory component
 // RVAs: retail_167=0x00A470E0, steam_167=0x00A46DF0, ea_169=unmapped, origin_169=unmapped
@@ -56038,6 +57373,11 @@ inline constexpr uint32_t mono_g_path_get_basename = 44116u;
 // RVAs: retail_167=0x00A47230, steam_167=0x00A46F40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_path_is_absolute = 44117u;
 
+// [function] g_get_current_dir | int g_get_current_dir(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gpath.c working directory getter doubling buffer from 0x20 bytes calling _getcwd until errno is not ERANGE (0x22).
+// RVAs: retail_167=0x00A47270, steam_167=0x00A46F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_get_current_dir = 44118u;
+
 // [function] g_get_home_dir | const char * __cdecl g_get_home_dir(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A472C0, steam_167=0x00A46FD0, ea_169=unmapped, origin_169=unmapped
@@ -56048,10 +57388,25 @@ inline constexpr uint32_t g_get_home_dir = 44119u;
 // RVAs: retail_167=0x00A472D0, steam_167=0x00A46FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_get_user_name = 44120u;
 
+// [function] mono_g_pattern_compile | uint32_t mono_g_pattern_compile(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gpattern.c wildcard pattern compiler handling '*' and '?' into a GSList of pattern nodes, called by mono_g_pattern_spec_new.
+// RVAs: retail_167=0x00A47320, steam_167=0x00A47030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_pattern_compile = 44123u;
+
 // [function] mono_g_pattern_spec_new | uint32_t * mono_g_pattern_spec_new(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: asserts pattern != NULL, compiles GPatternSpec
 // RVAs: retail_167=0x00A474A0, steam_167=0x00A471B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_pattern_spec_new = 44124u;
+
+// [function] mono_g_pattern_node_free | void mono_g_pattern_node_free(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gpattern.c compiled pattern node destructor passed to g_slist_foreach by mono_g_pattern_spec_free.
+// RVAs: retail_167=0x00A474F0, steam_167=0x00A47200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_pattern_node_free = 44125u;
+
+// [function] mono_g_pattern_spec_free | void mono_g_pattern_spec_free(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gpattern.c GPatternSpec destructor freeing compiled node list via g_slist_foreach/g_slist_free and freeing spec.
+// RVAs: retail_167=0x00A47510, steam_167=0x00A47220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_pattern_spec_free = 44126u;
 
 // [function] mono_g_pattern_match_impl | uint32_t mono_g_pattern_match_impl(int *param_1,int param_2,int param_3,int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: recursive wildcard pattern matcher
@@ -56062,6 +57417,11 @@ inline constexpr uint32_t mono_g_pattern_match_impl = 44127u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gpattern.c: asserts pspec != NULL && string != NULL
 // RVAs: retail_167=0x00A47640, steam_167=0x00A47350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_pattern_match_string = 44128u;
+
+// [function] g_ptr_array_grow | void g_ptr_array_grow(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gptrarray.c capacity growth helper rounding up to powers of two (min 0x10), called by g_ptr_array_set_size and g_ptr_array_add.
+// RVAs: retail_167=0x00A476C0, steam_167=0x00A473D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_grow = 44129u;
 
 // [function] g_ptr_array_free | void ** __cdecl g_ptr_array_free(void *array, int free_seg)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -56087,6 +57447,11 @@ inline constexpr uint32_t g_ptr_array_contains = 44133u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A47850, steam_167=0x00A47560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_ptr_array_sort = 44134u;
+
+// [function] g_ptr_array_new | void g_ptr_array_new(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gptrarray.c constructor allocating a zeroed 0xc-byte GPtrArray struct, neighboring g_ptr_array_sort.
+// RVAs: retail_167=0x00A47890, steam_167=0x00A475A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_new = 44135u;
 
 // [function] g_queue_pop_head | uint32_t g_queue_pop_head(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gqueue.c: g_queue_pop_head()
@@ -56133,10 +57498,25 @@ inline constexpr uint32_t g_slist_find = 44143u;
 // RVAs: retail_167=0x00A479E0, steam_167=0x00A476F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_slist_remove = 44144u;
 
+// [function] g_slist_insert_sorted | uint32_t * g_slist_insert_sorted(uint32_t *param_1,uint32_t param_2,void *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gslist.c sorted insertion allocating an 8-byte GSList node at the first position where comparator returns > 0.
+// RVAs: retail_167=0x00A47A40, steam_167=0x00A47750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_slist_insert_sorted = 44145u;
+
 // [function] g_slist_append | uint32_t * g_slist_append(uint32_t *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c g_slist_append
 // RVAs: retail_167=0x00A47AD0, steam_167=0x00A477E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_slist_append = 44146u;
+
+// [function] g_strndup | int g_strndup(char *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gstr.c bounded string duplication allocating n+1 bytes with strncpy when strlen > n, otherwise duplicating full string.
+// RVAs: retail_167=0x00A47B10, steam_167=0x00A47820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strndup = 44147u;
+
+// [function] g_strfreev | void g_strfreev(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gstr.c null-terminated string vector deallocator freeing each element with g_free then freeing the vector.
+// RVAs: retail_167=0x00A47B20, steam_167=0x00A47830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strfreev = 44148u;
 
 // [function] g_strdup_vprintf | uint32_t g_strdup_vprintf(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: g_strdup_vprintf()
@@ -56203,6 +57583,11 @@ inline constexpr uint32_t g_strdown = 44160u;
 // RVAs: retail_167=0x00A481D0, steam_167=0x00A47EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_ascii_strdown = 44161u;
 
+// [function] g_strlcpy | char * g_strlcpy(char *param_1,char *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gstr.c bounded string copy with 'src != NULL' and 'dest != NULL' assertions returning full length of src.
+// RVAs: retail_167=0x00A482F0, steam_167=0x00A48000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strlcpy = 44163u;
+
 // [function] g_strdup | uint32_t g_strdup(char *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: duplicates C string using GeneralAllocator_Malloc
 // RVAs: retail_167=0x00A48380, steam_167=0x00A48090, ea_169=unmapped, origin_169=unmapped
@@ -56213,10 +57598,20 @@ inline constexpr uint32_t g_strdup = 44164u;
 // RVAs: retail_167=0x00A483A0, steam_167=0x00A480B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_ascii_xdigit_value = 44165u;
 
+// [function] g_strsplit | uint32_t * g_strsplit(char *param_1,char *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gstr.c string splitter with 'string != NULL', 'delimiter != NULL', and 'delimiter[0] != 0' assertions.
+// RVAs: retail_167=0x00A483E0, steam_167=0x00A480F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_strsplit = 44166u;
+
 // [function] g_string_new | int * g_string_new(char *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstring.c g_string_new
 // RVAs: retail_167=0x00A485F0, steam_167=0x00A48300, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_string_new = 44167u;
+
+// [function] g_string_sized_new | uint32_t * g_string_sized_new(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gstring.c sized GString constructor allocating 0xc-byte struct and initial buffer of requested capacity, called by mono_g_build_path.
+// RVAs: retail_167=0x00A48650, steam_167=0x00A48360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_string_sized_new = 44168u;
 
 // [function] g_string_free | char * __cdecl g_string_free(void *string, int free_segment)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -56253,6 +57648,16 @@ inline constexpr uint32_t mono_g_string_printf = 44174u;
 // RVAs: retail_167=0x00A48940, steam_167=0x00A48650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_unichar_isspace = 44175u;
 
+// [function] g_get_charset | uint32_t g_get_charset(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gunicode.c charset getter caching encoding name, comparing against 'UTF-8', and returning whether it is UTF-8.
+// RVAs: retail_167=0x00A48990, steam_167=0x00A486A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_get_charset = 44177u;
+
+// [function] eglib_utf8_to_utf16_len | int eglib_utf8_to_utf16_len(int param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gunicode.c UTF-8 decoder counting output UTF-16 code units and consumed bytes, called by g_utf8_to_utf16.
+// RVAs: retail_167=0x00A489E0, steam_167=0x00A486F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_utf8_to_utf16_len = 44178u;
+
 // [function] mono_g_utf16_to_utf8 | int mono_g_utf16_to_utf8(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gunicode.c: converts UTF-16 checking surrogate pairs
 // RVAs: retail_167=0x00A48C50, steam_167=0x00A48960, ea_169=unmapped, origin_169=unmapped
@@ -56262,6 +57667,21 @@ inline constexpr uint32_t mono_g_utf16_to_utf8 = 44179u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gutf8.c g_utf8_to_utf16
 // RVAs: retail_167=0x00A48DA0, steam_167=0x00A48AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_utf8_to_utf16 = 44180u;
+
+// [function] g_utf16_to_utf8 | int g_utf16_to_utf8(int param_1,int param_2,uint32_t param_3,int *param_4,int *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): eglib gunicode.c UTF-16 to UTF-8 converter calling length pass, allocating buffer via g_malloc, and encoding UTF-8 bytes.
+// RVAs: retail_167=0x00A48F90, steam_167=0x00A48CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_utf16_to_utf8 = 44181u;
+
+// [function] GC_print_hblkfreelist | void GC_print_hblkfreelist(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC allchblk.c diagnostic printer iterating GC_hblkfreelist and reporting block sizes and dirty page status.
+// RVAs: retail_167=0x00A49170, steam_167=0x00A48E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_print_hblkfreelist = 44182u;
+
+// [function] GC_setup_header | uint32_t GC_setup_header(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC allchblk.c block header initializer installing obj_map entry, size, kind, descr, flags, and clearing mark bits.
+// RVAs: retail_167=0x00A492A0, steam_167=0x00A48FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_setup_header = 44183u;
 
 // [function] GC_remove_from_fl | void GC_remove_from_fl(uint32_t *param_1,uint32_t param_2)
 // Wave 69: Boehm GC allchblk.c GC_remove_from_fl — unlinks hblk header from size-indexed free list.
@@ -56283,10 +57703,20 @@ inline constexpr uint32_t GC_add_to_fl = 44186u;
 // RVAs: retail_167=0x00A49500, steam_167=0x00A49210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_split_block = 44187u;
 
+// [function] GC_allochblk_nth | int GC_allochblk_nth(int param_1,uint32_t param_2,uint8_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC allchblk.c heap block allocator searching GC_hblkfreelist[n] for a suitable block and triggering collection check.
+// RVAs: retail_167=0x00A49610, steam_167=0x00A49320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_allochblk_nth = 44189u;
+
 // [function] GC_freehblk | void GC_freehblk(uint32_t param_1)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC allchblk.c: checks 'Duplicate large block deallocation' and returns hblk to free list.
 // RVAs: retail_167=0x00A49A20, steam_167=0x00A49730, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_freehblk = 44190u;
+
+// [function] GC_allochblk | int GC_allochblk(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC allchblk.c top-level heap block allocator mapping size to free-list bucket index and calling GC_allochblk_nth.
+// RVAs: retail_167=0x00A49B40, steam_167=0x00A49850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_allochblk = 44191u;
 
 // [function] GC_adj_bytes_allocd | uint32_t GC_adj_bytes_allocd(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: computes adjusted bytes allocated using GC_non_gc_bytes
@@ -56388,6 +57818,26 @@ inline constexpr uint32_t GC_read_dirty = 44211u;
 // RVAs: retail_167=0x00A4AB60, steam_167=0x00A4A870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_add_roots_excluding = 44212u;
 
+// [function] GC_register_dynamic_libraries | void GC_register_dynamic_libraries(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC dyn_load.c Win32 dynamic library data root scanner using VirtualQuery ('Weird VirtualQuery result') and MEM_IMAGE check.
+// RVAs: retail_167=0x00A4ABD0, steam_167=0x00A4A8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_register_dynamic_libraries = 44213u;
+
+// [function] GC_push_finalizer_structures | void GC_push_finalizer_structures(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC finalize.c root pusher calling GC_push_all on disappearing-link, finalizable-object, and finalize-now structures.
+// RVAs: retail_167=0x00A4AC90, steam_167=0x00A4A9A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_finalizer_structures = 44214u;
+
+// [function] GC_grow_table | void GC_grow_table(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC finalize.c hash table grower ('Insufficient space for initial table allocation') doubling size and rehashing inverted pointers.
+// RVAs: retail_167=0x00A4ACD0, steam_167=0x00A4A9E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_grow_table = 44215u;
+
+// [function] GC_unregister_disappearing_link | uint32_t GC_unregister_disappearing_link(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC finalize.c disappearing link removal unlinking ~param_1 from GC_dl_hashtbl and decrementing entry count.
+// RVAs: retail_167=0x00A4AED0, steam_167=0x00A4ABE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_unregister_disappearing_link = 44216u;
+
 // [function] GC_print_finalization_stats | void GC_print_finalization_stats(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: counts GC_finalize_now list and emits finalization stats
 // RVAs: retail_167=0x00A4B7B0, steam_167=0x00A4B4C0, ea_169=unmapped, origin_169=unmapped
@@ -56458,6 +57908,16 @@ inline constexpr uint32_t GC_alloc_large_and_clear = 44229u;
 // RVAs: retail_167=0x00A4BEA0, steam_167=0x00A4BBB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_generic_malloc_inner = 44230u;
 
+// [function] GC_generic_malloc_inner_ignore_off_page | uint32_t * GC_generic_malloc_inner_ignore_off_page(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mallocx.c inner allocator passing ignore_off_page=1 to GC_alloc_large_and_clear for blocks > 0x1000, called by GC_grow_table.
+// RVAs: retail_167=0x00A4BF90, steam_167=0x00A4BCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_generic_malloc_inner_ignore_off_page = 44231u;
+
+// [function] GC_noop1 | void GC_noop1(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC misc.c sink function storing argument to global to prevent optimizing away stack clearing in GC_clear_stack_inner.
+// RVAs: retail_167=0x00A4C340, steam_167=0x00A4C050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_noop1 = 44232u;
+
 // [function] GC_mark_in_progress | bool GC_mark_in_progress(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c checks GC_mark_state != MS_NONE
 // RVAs: retail_167=0x00A4C350, steam_167=0x00A4C060, ea_169=unmapped, origin_169=unmapped
@@ -56473,10 +57933,25 @@ inline constexpr uint32_t GC_clear_hdr_marks = 44234u;
 // RVAs: retail_167=0x00A4C380, steam_167=0x00A4C090, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_clear_hdr_free_list_marks = 44235u;
 
+// [function] GC_set_hdr_marks | void GC_set_hdr_marks(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c helper setting mark bits in hhdr->hb_marks for every object slot in a heap block, called by GC_new_hblk.
+// RVAs: retail_167=0x00A4C3A0, steam_167=0x00A4C0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_set_hdr_marks = 44236u;
+
 // [function] GC_clear_mark_bit_for_block | void GC_clear_mark_bit_for_block(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c clears mark bit for block
 // RVAs: retail_167=0x00A4C3E0, steam_167=0x00A4C0F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_clear_mark_bit_for_block = 44237u;
+
+// [function] GC_set_mark_bit | void GC_set_mark_bit(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c helper setting a single object's mark bit in hhdr->hb_marks (+0x1c), called by GC_finalize.
+// RVAs: retail_167=0x00A4C430, steam_167=0x00A4C140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_set_mark_bit = 44238u;
+
+// [function] GC_clear_mark_bit | void GC_clear_mark_bit(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c helper clearing a single object's mark bit in hhdr->hb_marks (+0x1c), called by GC_finalize.
+// RVAs: retail_167=0x00A4C480, steam_167=0x00A4C190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_mark_bit = 44239u;
 
 // [function] GC_get_hdr_mark_bits | uint32_t GC_get_hdr_mark_bits(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c reads hdr mark word at +0x1c
@@ -56488,25 +57963,125 @@ inline constexpr uint32_t GC_get_hdr_mark_bits = 44240u;
 // RVAs: retail_167=0x00A4C560, steam_167=0x00A4C270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_clear_marks = 44241u;
 
+// [function] GC_mark_stack_empty | bool GC_mark_stack_empty(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c inline predicate returning GC_mark_stack_top < GC_mark_stack.
+// RVAs: retail_167=0x00A4C5E0, steam_167=0x00A4C2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_mark_stack_empty = 44243u;
+
+// [function] GC_find_start | uint32_t GC_find_start(uint32_t param_1,int *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c interior pointer resolver following forwarding offsets to locate the owning heap block header and object base.
+// RVAs: retail_167=0x00A4C5F0, steam_167=0x00A4C300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_find_start = 44244u;
+
+// [function] GC_invalidate_mark_state | void GC_invalidate_mark_state(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c helper setting GC_mark_state to MS_INVALID (5) and resetting GC_mark_stack_top below stack base.
+// RVAs: retail_167=0x00A4C660, steam_167=0x00A4C370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_invalidate_mark_state = 44245u;
+
 // [function] GC_initiate_gc | int GC_initiate_gc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c GC_initiate_gc
 // RVAs: retail_167=0x00A4C680, steam_167=0x00A4C390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_initiate_gc = 44246u;
+
+// [function] GC_mark_from | void GC_mark_from(uint32_t *param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c core iterative marker popping mark stack entries and dispatching on GC_DS_TAGS descriptor bits.
+// RVAs: retail_167=0x00A4C6D0, steam_167=0x00A4C3E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_mark_from = 44247u;
+
+// [function] GC_alloc_mark_stack | void GC_alloc_mark_stack(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c mark stack allocator calling GC_scratch_alloc and donating old stack space to heap via GC_add_to_heap.
+// RVAs: retail_167=0x00A4CC40, steam_167=0x00A4C950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_alloc_mark_stack = 44248u;
+
+// [function] GC_push_all | void GC_push_all(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c range pusher appending (bottom, size) to GC_mark_stack_top with 'unexpected mark stack overflow' check.
+// RVAs: retail_167=0x00A4CD90, steam_167=0x00A4CAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_all = 44250u;
+
+// [function] GC_push_selected | void GC_push_selected(int param_1,uint32_t param_2,void *param_3,void *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c dirty-page range pusher iterating page by page via callback predicate and pushing ranges on overflow threshold.
+// RVAs: retail_167=0x00A4CDE0, steam_167=0x00A4CAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_selected = 44251u;
+
+// [function] GC_push_conditional | void GC_push_conditional(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c conditional range pusher dispatching to GC_push_selected with dirty tables or GC_push_all.
+// RVAs: retail_167=0x00A4CEF0, steam_167=0x00A4CC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_conditional = 44252u;
 
 // [function] GC_push_one_checked | int * GC_push_one_checked(uint32_t *param_1,int *param_2,int *param_3)
 // Wave 69: Boehm GC mark.c — validates heap pointer via page map / GC_find_header_for_ptr and pushes unmarked object onto mark stack.
 // RVAs: retail_167=0x00A4CF50, steam_167=0x00A4CC60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_push_one_checked = 44253u;
 
+// [function] GC_push_all_eager | void GC_push_all_eager(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c eager range scanner checking plausibility bounds and pushing each candidate pointer word.
+// RVAs: retail_167=0x00A4D180, steam_167=0x00A4CE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_all_eager = 44255u;
+
+// [function] GC_push_marked1 | void GC_push_marked1(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c marked-block scanner for 1-word objects checking hb_marks (+0x1c) and auxiliary bitmap (+0x9c).
+// RVAs: retail_167=0x00A4D1F0, steam_167=0x00A4CF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_marked1 = 44256u;
+
+// [function] GC_push_marked | void GC_push_marked(uint32_t param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c marked-block scanner dispatching to GC_push_marked1 for size 1 or pushing marked object descriptors.
+// RVAs: retail_167=0x00A4D2B0, steam_167=0x00A4CFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_marked = 44257u;
+
+// [function] GC_push_next_marked | int GC_push_next_marked(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c incremental helper advancing via GC_next_used_block and calling GC_push_marked.
+// RVAs: retail_167=0x00A4D3C0, steam_167=0x00A4D0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_next_marked = 44258u;
+
+// [function] GC_push_next_marked_dirty | int GC_push_next_marked_dirty(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c dirty-block scanner asserting 'dirty bits not set up' and calling GC_push_marked on dirty pages.
+// RVAs: retail_167=0x00A4D410, steam_167=0x00A4D120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_next_marked_dirty = 44259u;
+
+// [function] GC_push_next_marked_uncollectable | int GC_push_next_marked_uncollectable(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark.c scanner pushing only blocks with hb_obj_kind == UNCOLLECTABLE (2).
+// RVAs: retail_167=0x00A4D4E0, steam_167=0x00A4D1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_next_marked_uncollectable = 44260u;
+
 // [function] GC_mark_some | uint32_t GC_mark_some(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: 'GC_mark_some: bad state'
 // RVAs: retail_167=0x00A4D560, steam_167=0x00A4D270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_mark_some = 44261u;
 
+// [function] GC_print_static_roots | void GC_print_static_roots(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark_rts.c diagnostic printer outputting static roots ('From 0x%lx to 0x%lx ') and total root size.
+// RVAs: retail_167=0x00A4D830, steam_167=0x00A4D540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_print_static_roots = 44265u;
+
+// [function] GC_remove_tmp_roots | void GC_remove_tmp_roots(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark_rts.c helper compacting GC_static_roots to remove temporary root entries and update total root size.
+// RVAs: retail_167=0x00A4DA10, steam_167=0x00A4D720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_remove_tmp_roots = 44266u;
+
+// [function] GC_approx_sp | uint8_t * GC_approx_sp(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC misc.c helper returning address of a local stack variable as the approximate stack pointer.
+// RVAs: retail_167=0x00A4DA80, steam_167=0x00A4D790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_approx_sp = 44267u;
+
+// [function] GC_next_exclusion | int GC_next_exclusion(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark_rts.c binary search locating the first exclusion table entry whose end exceeds param_1.
+// RVAs: retail_167=0x00A4DA90, steam_167=0x00A4D7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_next_exclusion = 44268u;
+
 // [function] GC_exclude_static_roots_inner | void GC_exclude_static_roots_inner(uint32_t param_1,uint32_t param_2)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC mark_rts.c: checks 'exclusion ranges overlap' / 'Too many exclusions'.
 // RVAs: retail_167=0x00A4DAD0, steam_167=0x00A4D7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_exclude_static_roots_inner = 44269u;
+
+// [function] GC_push_conditional_with_exclusions | void GC_push_conditional_with_exclusions(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC mark_rts.c range pusher splitting [bottom, top) around exclusion table entries and calling GC_push_conditional.
+// RVAs: retail_167=0x00A4DB80, steam_167=0x00A4D890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_conditional_with_exclusions = 44270u;
+
+// [function] GC_init_size_map | void GC_init_size_map(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC misc.c initializer populating GC_size_map byte-to-granule lookup table up to 0x200 bytes.
+// RVAs: retail_167=0x00A4DD00, steam_167=0x00A4DA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_init_size_map = 44271u;
 
 // [function] GC_extend_size_map | void GC_extend_size_map(int param_1)
 // Wave 69: Boehm GC misc.c GC_extend_size_map — populates GC_size_map rounded word-size entries.
@@ -56517,6 +58092,11 @@ inline constexpr uint32_t GC_extend_size_map = 44272u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC misc.c GC_clear_stack_inner
 // RVAs: retail_167=0x00A4DE70, steam_167=0x00A4DB80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_clear_stack_inner = 44273u;
+
+// [function] GC_clear_stack | void GC_clear_stack(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC misc.c stack scrubber periodically invoking GC_clear_stack_inner every 13 calls using GC_approx_sp.
+// RVAs: retail_167=0x00A4DED0, steam_167=0x00A4DBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_stack = 44274u;
 
 // [function] GC_find_header_for_ptr | uint32_t GC_find_header_for_ptr(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_find_header
@@ -56548,6 +58128,11 @@ inline constexpr uint32_t GC_err_printf = 44279u;
 // RVAs: retail_167=0x00A4E250, steam_167=0x00A4DF60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_write = 44280u;
 
+// [function] GC_default_warn_proc | void GC_default_warn_proc(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC misc.c default warning procedure forwarding message and argument to GC_err_printf.
+// RVAs: retail_167=0x00A4E290, steam_167=0x00A4DFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_default_warn_proc = 44281u;
+
 // [function] GC_new_free_list | int GC_new_free_list(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: allocates 0x804-byte freelist table for a new GC object kind.
 // RVAs: retail_167=0x00A4E2E0, steam_167=0x00A4DFF0, ea_169=unmapped, origin_169=unmapped
@@ -56563,6 +58148,11 @@ inline constexpr uint32_t GC_new_kind = 44283u;
 // RVAs: retail_167=0x00A4E380, steam_167=0x00A4E090, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_new_proc = 44284u;
 
+// [function] GC_dump | void GC_dump(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC misc.c diagnostic dump printing static roots, heap sections, free blocks, block list, and finalizer queue stats.
+// RVAs: retail_167=0x00A4E3C0, steam_167=0x00A4E0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_dump = 44285u;
+
 // [function] GC_init_inner | void GC_init_inner(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC misc.c: reads GC_PRINT_STATS/GC_DUMP_REGULARLY/GC_FIND_LEAK env vars and initializes collector.
 // RVAs: retail_167=0x00A4E450, steam_167=0x00A4E160, ea_169=unmapped, origin_169=unmapped
@@ -56573,25 +58163,100 @@ inline constexpr uint32_t GC_init_inner = 44286u;
 // RVAs: retail_167=0x00A4E7B0, steam_167=0x00A4E4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_init_win32 = 44287u;
 
+// [function] GC_build_fl1 | int * GC_build_fl1(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c free-list builder specialized for 1-word objects, called by GC_build_fl case 1.
+// RVAs: retail_167=0x00A4E800, steam_167=0x00A4E510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl1 = 44288u;
+
+// [function] GC_build_fl_clear2 | int * GC_build_fl_clear2(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c clearing free-list builder specialized for 2-word objects, called by GC_build_fl case 2.
+// RVAs: retail_167=0x00A4E850, steam_167=0x00A4E560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl_clear2 = 44289u;
+
+// [function] GC_build_fl_clear3 | int * GC_build_fl_clear3(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c clearing free-list builder specialized for 3-word objects, called by GC_build_fl case 3.
+// RVAs: retail_167=0x00A4E890, steam_167=0x00A4E5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl_clear3 = 44290u;
+
+// [function] GC_build_fl_clear4 | int * GC_build_fl_clear4(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c clearing free-list builder specialized for 4-word objects, called by GC_build_fl case 4.
+// RVAs: retail_167=0x00A4E8D0, steam_167=0x00A4E5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl_clear4 = 44291u;
+
+// [function] GC_build_fl2 | int * GC_build_fl2(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c uncleared free-list builder specialized for 2-word objects, called by GC_build_fl case 2.
+// RVAs: retail_167=0x00A4E910, steam_167=0x00A4E620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl2 = 44292u;
+
+// [function] GC_build_fl4 | int * GC_build_fl4(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c uncleared free-list builder specialized for 4-word objects, called by GC_build_fl case 4.
+// RVAs: retail_167=0x00A4E950, steam_167=0x00A4E660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl4 = 44293u;
+
+// [function] GC_build_fl | uint32_t * GC_build_fl(uint32_t *param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC new_hblk.c free-list builder dispatcher selecting specialized builders for object sizes 1..4 words or generic loop.
+// RVAs: retail_167=0x00A4E990, steam_167=0x00A4E6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_build_fl = 44294u;
+
 // [function] Pool_BuildAndPublishClassHead
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A4EA90, steam_167=0x00A4E7A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Pool_BuildAndPublishClassHead = 44295u;
+
+// [function] GC_invalidate_map | void GC_invalidate_map(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC obj_map.c helper lazily allocating a 0x1000-byte 0xff invalid map and assigning it to hhdr->hb_map.
+// RVAs: retail_167=0x00A4EB80, steam_167=0x00A4E890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_invalidate_map = 44296u;
 
 // [function] GC_register_displacement | void GC_register_displacement(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: 'Bad argument to GC_register_displacement'
 // RVAs: retail_167=0x00A4EBF0, steam_167=0x00A4E900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_register_displacement = 44297u;
 
+// [function] GC_add_map_entry | uint32_t GC_add_map_entry(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC obj_map.c helper allocating and populating a 0x1000-byte interior-pointer displacement map for a given object size.
+// RVAs: retail_167=0x00A4ECB0, steam_167=0x00A4E9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_add_map_entry = 44298u;
+
 // [function] GC_get_page_size | void GC_get_page_size(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c GetSystemInfo page size
 // RVAs: retail_167=0x00A4EDC0, steam_167=0x00A4EAD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_get_page_size = 44299u;
 
+// [function] GC_get_stack_base | uint32_t GC_get_stack_base(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Boehm GC os_dep.c Win32 stack base query using VirtualQuery ('Weird VirtualQuery result') on aligned local stack address.
+// RVAs: retail_167=0x00A4EDE0, steam_167=0x00A4EAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_get_stack_base = 44300u;
+
+// [function] GC_is_malloc_heap_base | uint32_t GC_is_malloc_heap_base(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC os_dep.c: searches GC_malloc_heap_l linked list (_DAT_011f50e8) for a matching allocation base pointer; called by GC_add_current_malloc_heap.
+// RVAs: retail_167=0x00A4EF00, steam_167=0x00A4EC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_is_malloc_heap_base = 44303u;
+
+// [function] GC_add_current_malloc_heap | void GC_add_current_malloc_heap(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC os_dep.c: probes CRT malloc heap via VirtualQuery with doubling sizes from 10000 and aborts with 'Weird VirtualQuery result' on failure.
+// RVAs: retail_167=0x00A4EF30, steam_167=0x00A4EC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_add_current_malloc_heap = 44304u;
+
+// [function] GC_is_heap_base | uint32_t GC_is_heap_base(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC os_dep.c: refreshes malloc heap list when GC_gc_no advances and checks both GC_malloc_heap_l and the GC_heap_bases array at 0x122ff14.
+// RVAs: retail_167=0x00A4F090, steam_167=0x00A4EDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_is_heap_base = 44305u;
+
+// [function] GC_register_root_section | void GC_register_root_section(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC os_dep.c: when GC_no_win32_dlls flag is set, walks VirtualQuery regions skipping GC_is_heap_base and calls GC_add_roots_inner on committed writable pages.
+// RVAs: retail_167=0x00A4F100, steam_167=0x00A4EE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_register_root_section = 44306u;
+
 // [function] GC_expand_hp_add_section | uint32_t GC_expand_hp_add_section(uint32_t param_1,uint32_t param_2)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC os_dep.c/alloc.c: checks page alignment and adds heap section.
 // RVAs: retail_167=0x00A4F1E0, steam_167=0x00A4EEF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_expand_hp_add_section = 44308u;
+
+// [function] GC_win32_free_heap | void GC_win32_free_heap(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC os_dep.c: iterates GC_n_heap_bases (_DAT_011f50ec) down to zero freeing each entry in GC_heap_bases (0x122ff14) and clearing the slot.
+// RVAs: retail_167=0x00A4F240, steam_167=0x00A4EF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_win32_free_heap = 44309u;
 
 // [function] GC_set_gww_dirty | void GC_set_gww_dirty(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c enables GWW dirty flag
@@ -56623,20 +58288,85 @@ inline constexpr uint32_t GC_is_valid_displacement_check = 44315u;
 // RVAs: retail_167=0x00A4F560, steam_167=0x00A4F270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_is_visible_check = 44316u;
 
+// [function] GC_add_leaked | void GC_add_leaked(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: records up to 40 (0x28) leaked large objects in 0x1223480, sets GC_need_full_gc (_DAT_011f5104), and sets the object's mark bit.
+// RVAs: retail_167=0x00A4F590, steam_167=0x00A4F2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_add_leaked = 44317u;
+
 // [function] GC_print_smashed_obj | void GC_print_smashed_obj(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Boehm GC dbg_mlc.c: reports 'Leaked atomic/composite object at '.
 // RVAs: retail_167=0x00A4F5D0, steam_167=0x00A4F2E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_print_smashed_obj = 44318u;
+
+// [function] GC_reclaim_clear | uint32_t * GC_reclaim_clear(uint32_t *param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: generic clearing reclaim loop iterating by word size param_3, linking free slots onto param_4 and zeroing payload words.
+// RVAs: retail_167=0x00A4F6C0, steam_167=0x00A4F3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_clear = 44320u;
+
+// [function] GC_reclaim_clear2 | int * GC_reclaim_clear2(int *param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: specialized 2-word clearing reclaim loop dispatched from GC_reclaim_generic when init != 0 and sz == 2.
+// RVAs: retail_167=0x00A4F790, steam_167=0x00A4F4A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_clear2 = 44321u;
+
+// [function] GC_reclaim_clear4 | uint32_t * GC_reclaim_clear4(uint32_t param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: specialized 4-word clearing reclaim loop dispatched from GC_reclaim_generic when init != 0 and sz == 4.
+// RVAs: retail_167=0x00A4F910, steam_167=0x00A4F620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_clear4 = 44322u;
+
+// [function] GC_reclaim_uninit | int GC_reclaim_uninit(int *param_1,int param_2,int param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: generic non-clearing reclaim loop dispatched from GC_reclaim_generic when init == 0, stepping by word size param_3.
+// RVAs: retail_167=0x00A4FBD0, steam_167=0x00A4F8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_uninit = 44323u;
+
+// [function] GC_reclaim_uninit2 | int * GC_reclaim_uninit2(int *param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: specialized 2-word non-clearing reclaim loop dispatched from GC_reclaim_generic when init == 0 and sz == 2.
+// RVAs: retail_167=0x00A4FC60, steam_167=0x00A4F970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_uninit2 = 44324u;
+
+// [function] GC_reclaim_uninit4 | int * GC_reclaim_uninit4(uint32_t param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: specialized 4-word non-clearing reclaim loop dispatched from GC_reclaim_generic when init == 0 and sz == 4.
+// RVAs: retail_167=0x00A4FDD0, steam_167=0x00A4FAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_uninit4 = 44325u;
+
+// [function] GC_reclaim_generic | uint32_t GC_reclaim_generic(uint32_t param_1,int param_2,int param_3,int param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: dispatches reclaim on init flag (param_4) and object word size (1, 2, 4, or default) to GC_reclaim_clear* or GC_reclaim_uninit* helpers.
+// RVAs: retail_167=0x00A50280, steam_167=0x00A4FF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_generic = 44329u;
+
+// [function] GC_reclaim_block | void GC_reclaim_block(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: queues small blocks (sz <= 0x200) on GC_reclaim_list and frees or reports leaked large blocks; callback for GC_start_reclaim.
+// RVAs: retail_167=0x00A50450, steam_167=0x00A50160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_reclaim_block = 44331u;
+
+// [function] GC_n_set_marks | int GC_n_set_marks(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: counts set mark bits across the 32 uint words starting at hhdr + 0x1c; called by GC_print_block_descr.
+// RVAs: retail_167=0x00A504E0, steam_167=0x00A501F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_n_set_marks = 44332u;
+
+// [function] GC_print_block_descr | void GC_print_block_descr(uint32_t param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: prints block kind, byte size, and GC_n_set_marks count using format string '(%lu:%lu,%lu)'.
+// RVAs: retail_167=0x00A50520, steam_167=0x00A50230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_print_block_descr = 44333u;
 
 // [function] GC_print_block_list | void GC_print_block_list(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC reclaim.c prints block stats via GC_apply_to_all_blocks
 // RVAs: retail_167=0x00A50580, steam_167=0x00A50290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_print_block_list = 44334u;
 
+// [function] GC_start_reclaim | void GC_start_reclaim(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC reclaim.c: calls GC_apply_to_all_blocks(GC_reclaim_block, param_1); called from GC_finish_collection.
+// RVAs: retail_167=0x00A505E0, steam_167=0x00A502F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_start_reclaim = 44335u;
+
 // [function] Pool_RefillClassFromSecondaryList
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A50600, steam_167=0x00A50310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Pool_RefillClassFromSecondaryList = 44336u;
+
+// [function] GC_add_ext_descriptor | int GC_add_ext_descriptor(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC typd_mlc.c: grows GC_ext_descriptors (_DAT_01223470) via GC_malloc_atomic and appends extended bitmap descriptor words; called by GC_make_descriptor.
+// RVAs: retail_167=0x00A50750, steam_167=0x00A50460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_add_ext_descriptor = 44337u;
 
 // [function] GC_push_bitmap | int * GC_push_bitmap(int param_1,int param_2,int *param_3,int *param_4,int param_5,uint32_t *param_6)
 // Wave 69: Boehm GC mark.c — scans words selected by bitmask descriptor and pushes heap pointers onto mark stack.
@@ -56658,10 +58388,40 @@ inline constexpr uint32_t GC_push_all_eager_to_mark_stack = 44340u;
 // RVAs: retail_167=0x00A50D20, steam_167=0x00A50A30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_push_dirty_block = 44341u;
 
+// [function] GC_descr_obj_size | int GC_descr_obj_size(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC typd_mlc.c: recursively computes size for leaf/array/sequence complex descriptors and aborts with 'Bad complex descriptor' on invalid tag.
+// RVAs: retail_167=0x00A50EE0, steam_167=0x00A50BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_descr_obj_size = 44342u;
+
+// [function] GC_push_complex_descriptor | int * GC_push_complex_descriptor(int param_1,int *param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC typd_mlc.c: recursively pushes mark stack entries for leaf/array/sequence complex descriptors with error string 'Bad complex descriptor'.
+// RVAs: retail_167=0x00A50F40, steam_167=0x00A50C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_push_complex_descriptor = 44343u;
+
+// [function] GC_complex_mark_proc | uint32_t * GC_complex_mark_proc(uint32_t param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC typd_mlc.c: invokes GC_push_complex_descriptor for an object's trailing descriptor pointer and sets overflow flag on failure.
+// RVAs: retail_167=0x00A51040, steam_167=0x00A50D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_complex_mark_proc = 44344u;
+
+// [function] GC_array_mark_proc | uint32_t * GC_array_mark_proc(int param_1,uint32_t *param_2,uint32_t *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC typd_mlc.c: marks object pointers guided by an extended bitmap entry in GC_ext_descriptors (_DAT_01223470).
+// RVAs: retail_167=0x00A511A0, steam_167=0x00A50EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_array_mark_proc = 44345u;
+
 // [function] GC_init_explicit_typing | void GC_init_explicit_typing(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: initializes GC_eobjfreelist, GC_explicit_kind, and descriptor mark tables
 // RVAs: retail_167=0x00A511B0, steam_167=0x00A50EC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_init_explicit_typing = 44346u;
+
+// [function] GC_make_descriptor | uint32_t GC_make_descriptor(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC typd_mlc.c: calls GC_init_explicit_typing and encodes short bitmaps inline or delegates to GC_add_ext_descriptor; called by mono_class_compute_gc_descriptor.
+// RVAs: retail_167=0x00A51280, steam_167=0x00A50F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_make_descriptor = 44347u;
+
+// [function] GC_get_stack_min | int GC_get_stack_min(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): BoehmGC os_dep.c: walks stack memory pages downward via VirtualQuery stopping when PAGE_READWRITE (0x4) is clear or PAGE_GUARD (0x100) is set; called by GC_get_next_stack.
+// RVAs: retail_167=0x00A51600, steam_167=0x00A51310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_get_stack_min = 44348u;
 
 // [function] j_ScriptHost_GC_push_other_roots | void j_ScriptHost_GC_push_other_roots(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ScriptHost_GC_push_other_roots (0x009719E0)
@@ -56672,6 +58432,31 @@ inline constexpr uint32_t j_ScriptHost_GC_push_other_roots = 44349u;
 // Wave 69: Boehm GC win32_threads.c GC_get_next_stack — locates next live thread stack range in GC_thread_table.
 // RVAs: retail_167=0x00A51650, steam_167=0x00A51360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_get_next_stack = 44350u;
+
+// [function] mono_arch_create_trampoline | int mono_arch_create_trampoline(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono arch/x86/tramp.c: creates or looks up method trampoline thunk in _tramp_thunk_hash with strings 'Tramp thunk was not found...' and \"Can't trampoline 0x%x\".
+// RVAs: retail_167=0x00A516F0, steam_167=0x00A51400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_arch_create_trampoline = 44351u;
+
+// [function] mono_interp_get_runtime_method | int mono_interp_get_runtime_method(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: lazily allocates and populates 0x48-byte RuntimeMethod via mono_method_signature and caches it at method + 0x14.
+// RVAs: retail_167=0x00A52210, steam_167=0x00A51F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_get_runtime_method = 44357u;
+
+// [function] mono_interp_stackval_from_data | void mono_interp_stackval_from_data(int *param_1,double *param_2,double *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: converts typed memory value into interpreter stackval; anchors 'got type 0x%02x' and 'interp.c'.
+// RVAs: retail_167=0x00A52490, steam_167=0x00A521A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_stackval_from_data = 44362u;
+
+// [function] mono_interp_stackval_to_data | void mono_interp_stackval_to_data(int *param_1,double *param_2,double *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: converts interpreter stackval into typed memory value; anchors 'got type %x' and 'interp.c'.
+// RVAs: retail_167=0x00A52640, steam_167=0x00A52350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_stackval_to_data = 44363u;
+
+// [function] mono_interp_walk_stack | void mono_interp_walk_stack(void *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: walks TLS interpreter frame linked list computing IL offsets via GetOrCreateMethodBodyHeader and invoking callback.
+// RVAs: retail_167=0x00A52830, steam_167=0x00A52540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_walk_stack = 44365u;
 
 // [function] mono_interp_sigsegv_handler | void mono_interp_sigsegv_handler(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: throws NullReferenceException ('Null Reference (SIGSEGV)').
@@ -56713,6 +58498,21 @@ inline constexpr uint32_t mono_runtime_install_handlers = 44385u;
 // RVAs: retail_167=0x00A53A30, steam_167=0x00A53740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_interp_print_exception = 44392u;
 
+// [function] mono_interp_ves_array_set | void mono_interp_ves_array_set(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: bounds-checks array index with assert 'ac->rank >= 1' and stores element via stackval_to_data; throws IndexOutOfRangeException with trace.
+// RVAs: retail_167=0x00A53C40, steam_167=0x00A53950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_ves_array_set = 44395u;
+
+// [function] mono_interp_ves_array_get | void mono_interp_ves_array_get(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: bounds-checks array index with assert 'ac->rank >= 1' and loads element via stackval_from_data; throws IndexOutOfRangeException with trace.
+// RVAs: retail_167=0x00A53D80, steam_167=0x00A53A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_ves_array_get = 44396u;
+
+// [function] mono_interp_ves_array_element_address | void mono_interp_ves_array_element_address(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/interp.c: bounds-checks array index with assert 'ac->rank >= 1' immediately following ves_array_get, throwing IndexOutOfRangeException with trace on failure.
+// RVAs: retail_167=0x00A53EF0, steam_167=0x00A53C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_ves_array_element_address = 44397u;
+
 // [function] mono_interp_exec_runtime_method | void mono_interp_exec_runtime_method(int param_1)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono interp.c: dispatches runtime method or errors 'Don't know how to exec runtime method'.
 // RVAs: retail_167=0x00A54040, steam_167=0x00A53D50, ea_169=unmapped, origin_169=unmapped
@@ -56723,10 +58523,100 @@ inline constexpr uint32_t mono_interp_exec_runtime_method = 44398u;
 // RVAs: retail_167=0x00A5AAB0, steam_167=0x00A5A7C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_interp_disasm_op = 44402u;
 
+// [function] mono_interp_grow_code | void mono_interp_grow_code(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: doubles TransformData output code buffer and rebases pointers; asserts 'old_ip_offset <= td->max_code_size'.
+// RVAs: retail_167=0x00A5AD90, steam_167=0x00A5AAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_grow_code = 44403u;
+
+// [function] mono_interp_handle_branch | void mono_interp_handle_branch(uint16_t param_1,uint16_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: validates branch target bounds and snapshots evaluation stack state via g_memdup for forward branches.
+// RVAs: retail_167=0x00A5AE00, steam_167=0x00A5AB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_handle_branch = 44404u;
+
+// [function] mono_interp_one_arg_branch | void mono_interp_one_arg_branch(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: pops one operand (warning 'not enough values') and dispatches typed short/long branch opcodes to handle_branch.
+// RVAs: retail_167=0x00A5AF60, steam_167=0x00A5AC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_one_arg_branch = 44405u;
+
+// [function] mono_interp_two_arg_branch | void mono_interp_two_arg_branch(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: validates two branch operands against 'branch type mismatch %d %d' and emits conversion/branch opcodes.
+// RVAs: retail_167=0x00A5AFD0, steam_167=0x00A5ACE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_two_arg_branch = 44406u;
+
+// [function] mono_interp_binary_arith_op | void mono_interp_binary_arith_op(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: validates matching operand types ('arith type mismatch %s %d %d') and emits binary arithmetic opcode.
+// RVAs: retail_167=0x00A5B1B0, steam_167=0x00A5AEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_binary_arith_op = 44408u;
+
+// [function] mono_interp_binary_int_op | void mono_interp_binary_int_op(short param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: validates matching integer operand types ('int type mismatch') and emits binary integer opcode.
+// RVAs: retail_167=0x00A5B2B0, steam_167=0x00A5AFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_binary_int_op = 44409u;
+
+// [function] mono_interp_shift_op | void mono_interp_shift_op(short param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: validates shift count type ('shift type mismatch %d') and emits shift opcode.
+// RVAs: retail_167=0x00A5B390, steam_167=0x00A5B0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_shift_op = 44410u;
+
+// [function] mono_interp_mint_type | uint32_t mono_interp_mint_type(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: maps MonoType enum value to interpreter MINT_TYPE code; logs 'got type 0x%02x' on unexpected types.
+// RVAs: retail_167=0x00A5B470, steam_167=0x00A5B180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_mint_type = 44411u;
+
+// [function] mono_interp_load_arg | void mono_interp_load_arg(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: emits load-this (0x24) for instance arg 0 or typed load-arg opcode using mint_type.
+// RVAs: retail_167=0x00A5B5A0, steam_167=0x00A5B2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_load_arg = 44412u;
+
+// [function] mono_interp_store_arg | void mono_interp_store_arg(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: checks stack depth, emits store-this (0x30) for instance arg 0 or typed store-arg opcode using mint_type.
+// RVAs: retail_167=0x00A5B810, steam_167=0x00A5B520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_store_arg = 44413u;
+
+// [function] mono_interp_load_local | void mono_interp_load_local(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: resolves local variable type via mint_type and updates valuetype stack space accounting.
+// RVAs: retail_167=0x00A5BBA0, steam_167=0x00A5B8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_load_local = 44415u;
+
+// [function] mono_interp_store_local | void mono_interp_store_local(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: checks stack top against local type ('Store local stack type mismatch %d %d') and emits store-local opcode.
+// RVAs: retail_167=0x00A5BDE0, steam_167=0x00A5BAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_store_local = 44416u;
+
+// [function] mono_interp_get_data_item_index | int mono_interp_get_data_item_index(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono interpreter/transform.c: looks up or appends pointer in TransformData data item array and hash table returning its integer index.
+// RVAs: retail_167=0x00A5BFC0, steam_167=0x00A5BCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_get_data_item_index = 44417u;
+
 // [function] mono_interp_ensure_code_space | void mono_interp_ensure_code_space(uint32_t param_1,int param_2)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono transform.c: ensures interpreter code buffer capacity ('transform.c: out of memory').
 // RVAs: retail_167=0x00A5C810, steam_167=0x00A5C520, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_interp_ensure_code_space = 44420u;
+
+// [function] mono_interp_transform_init | void mono_interp_transform_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes interp_transform_section critical section; called by mono_interp_init.
+// RVAs: retail_167=0x00A64690, steam_167=0x00A643A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_transform_init = 44426u;
+
+// [function] mono_interp_transform_method | uint32_t mono_interp_transform_method(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Transforms CIL method body into interpreter code with transform.c assertions on param_count, max_stack, and offset.
+// RVAs: retail_167=0x00A646A0, steam_167=0x00A643B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_interp_transform_method = 44427u;
+
+// [function] mono_runtime_cleanup | void mono_runtime_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets runtime shutdown flag, calls j_WSACleanup, mono_marshal_cleanup, and mono_domain_ldstr_cleanup, and frees the cleanup list.
+// RVAs: retail_167=0x00A64E40, steam_167=0x00A64B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_cleanup = 44428u;
+
+// [function] mono_runtime_set_shutting_down | void mono_runtime_set_shutting_down(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets the global runtime shutting-down flag read by mono_runtime_is_shutting_down.
+// RVAs: retail_167=0x00A64EA0, steam_167=0x00A64BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_set_shutting_down = 44431u;
+
+// [function] mono_runtime_is_shutting_down | uint32_t mono_runtime_is_shutting_down(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the runtime shutting-down flag; called by ves_icall_System_Environment_get_HasShutdownStarted.
+// RVAs: retail_167=0x00A64EB0, steam_167=0x00A64BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_is_shutting_down = 44432u;
 
 // [function] mono_domain_lookup_type_resolve | bool mono_domain_lookup_type_resolve(int param_1)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: looks up 'TypeResolve' field on AppDomain.
@@ -56737,6 +58627,11 @@ inline constexpr uint32_t mono_domain_lookup_type_resolve = 44433u;
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: invokes 'DoTypeResolve' on AppDomain.
 // RVAs: retail_167=0x00A64F30, steam_167=0x00A64C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_try_type_resolve = 44434u;
+
+// [function] mono_domain_set | uint32_t mono_domain_set(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Switches the active AppDomain unless domain state is unloaded (2) and force is zero.
+// RVAs: retail_167=0x00A65000, steam_167=0x00A64D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_set = 44435u;
 
 // [function] ves_icall_System_AppDomain_GetData | uint32_t ves_icall_System_AppDomain_GetData(int param_1,int param_2)
 // [verified: script binding table] Mono corlib internal call: System.AppDomain::GetData
@@ -56778,6 +58673,11 @@ inline constexpr uint32_t ves_icall_System_AppDomain_GetAssemblies = 44442u;
 // RVAs: retail_167=0x00A65420, steam_167=0x00A65130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_try_assembly_resolve = 44443u;
 
+// [function] mono_domain_assembly_postload_search | uint32_t mono_domain_assembly_postload_search(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Formats the assembly name and invokes mono_try_assembly_resolve; registered as the postload search hook in mono_runtime_init.
+// RVAs: retail_167=0x00A654D0, steam_167=0x00A651E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_assembly_postload_search = 44444u;
+
 // [function] mono_domain_fire_assembly_load | void mono_domain_fire_assembly_load(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: fires 'AssemblyLoad' event on AppDomain.
 // RVAs: retail_167=0x00A65640, steam_167=0x00A65350, ea_169=unmapped, origin_169=unmapped
@@ -56787,6 +58687,16 @@ inline constexpr uint32_t mono_domain_fire_assembly_load = 44446u;
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: shadow-copies assembly using 'shadow-XXXXXX' / CopyFile.
 // RVAs: retail_167=0x00A65A20, steam_167=0x00A65730, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_assembly_shadow_copy = 44448u;
+
+// [function] mono_domain_assembly_preload | int mono_domain_assembly_preload(uint32_t *param_1,int *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Configures domain search paths and probes private directories; registered as the preload hook in mono_runtime_init.
+// RVAs: retail_167=0x00A65D60, steam_167=0x00A65A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_assembly_preload = 44451u;
+
+// [function] mono_domain_assembly_search | int mono_domain_assembly_search(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Locks the domain assemblies list and searches for a matching non-dynamic loaded assembly.
+// RVAs: retail_167=0x00A65DD0, steam_167=0x00A65AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_assembly_search = 44452u;
 
 // [function] ves_icall_System_Reflection_Assembly_LoadFrom | void ves_icall_System_Reflection_Assembly_LoadFrom(int param_1,uint8_t param_2)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::LoadFrom
@@ -56848,10 +58758,25 @@ inline constexpr uint32_t ves_icall_System_AppDomain_InternalSetContext = 44463u
 // RVAs: retail_167=0x00A66210, steam_167=0x00A65F20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_AppDomain_InternalGetProcessGuid = 44464u;
 
+// [function] mono_domain_is_unloading | uint32_t mono_domain_is_unloading(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns true when domain state (+0x54) is unloading (1) or unloaded (2); called by object_register_finalizer and GC_SuppressFinalize.
+// RVAs: retail_167=0x00A66280, steam_167=0x00A65F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_is_unloading = 44465u;
+
 // [function] mono_domain_finalize | uint32_t mono_domain_finalize(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Mono appdomain.c: aborts threads and finalizes AppDomain with 10s timeout.
 // RVAs: retail_167=0x00A662D0, steam_167=0x00A65FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_domain_finalize = 44467u;
+
+// [function] mono_domain_unload | void mono_domain_unload(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Unloads an AppDomain with appdomain.c strings 'Appdomain is already being unloaded.', 'Appdomain is already unloaded.', and 'DoDomainUnload'.
+// RVAs: retail_167=0x00A66390, steam_167=0x00A660A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_unload = 44468u;
+
+// [function] mono_runtime_init | void mono_runtime_init(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes runtime metadata, GC, marshaling, assembly hooks, and root System.AppDomain/AppDomainSetup objects.
+// RVAs: retail_167=0x00A66530, steam_167=0x00A66240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_init = 44469u;
 
 // [function] ves_icall_System_AppDomain_createDomain | int ves_icall_System_AppDomain_createDomain(uint32_t param_1,int param_2)
 // [verified: script binding table] Mono corlib internal call: System.AppDomain::createDomain
@@ -56868,25 +58793,195 @@ inline constexpr uint32_t ves_icall_System_AppDomain_InternalUnload = 44471u;
 // RVAs: retail_167=0x00A66810, steam_167=0x00A66520, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_AppDomain_InternalIsFinalizingForUnload = 44472u;
 
+// [function] mono_assembly_names_equal | bool mono_assembly_names_equal(uint32_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares name and culture fields of two MonoAssemblyName structs; called by mono_domain_assembly_search.
+// RVAs: retail_167=0x00A66C80, steam_167=0x00A66990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_names_equal = 44480u;
+
 // [function] mono_assembly_getrootdir | const char * __cdecl mono_assembly_getrootdir(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A66DC0, steam_167=0x00A66AD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_assembly_getrootdir = 44481u;
+
+// [function] mono_set_dirs | void mono_set_dirs(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Stores the duplicated assembly root directory and sets the config directory; adjacent to mono_assembly_getrootdir and mono_set_dirs_from_exe.
+// RVAs: retail_167=0x00A66DD0, steam_167=0x00A66AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_set_dirs = 44482u;
 
 // [function] mono_set_dirs_from_exe | void mono_set_dirs_from_exe(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: derives 'lib'/'..'/'etc' paths via GetModuleFileNameW
 // RVAs: retail_167=0x00A66DF0, steam_167=0x00A66B00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_set_dirs_from_exe = 44483u;
 
+// [function] mono_assemblies_init | void mono_assemblies_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes MONO_PATH, MONO_GAC_PREFIX, assemblies mutex, and loaded assembly hash tables after optional mono_set_dirs_from_exe.
+// RVAs: retail_167=0x00A66EB0, steam_167=0x00A66BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assemblies_init = 44484u;
+
+// [function] mono_assembly_fill_assembly_name | uint32_t mono_assembly_fill_assembly_name(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates a MonoAssemblyName from the Assembly metadata table (+0x1e4, 9 columns); called by InternalGetAssemblyName.
+// RVAs: retail_167=0x00A66F00, steam_167=0x00A66C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_fill_assembly_name = 44485u;
+
+// [function] mono_stringify_assembly_name | void mono_stringify_assembly_name(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Formats a MonoAssemblyName using '%s, Version=%d.%d.%d.%d, Culture=%s%s%s' with ', PublicKeyToken=' and 'neutral'.
+// RVAs: retail_167=0x00A67040, steam_167=0x00A66D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_stringify_assembly_name = 44486u;
+
 // [function] ves_icall_System_Threading_Interlocked_Increment_intRef | void ves_icall_System_Threading_Interlocked_Increment_intRef(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Increment(int&)
 // RVAs: retail_167=0x00ABA490, steam_167=0x00A66E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Increment_intRef = 44488u;
 
+// [function] mono_assembly_remap_version | int * mono_assembly_remap_version(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Remaps assembly version via binary search over 0x2f version-set entries with assembly.c assertion on current_runtime->version_sets.
+// RVAs: retail_167=0x00A67100, steam_167=0x00A66E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_remap_version = 44489u;
+
+// [function] mono_assembly_get_assemblyref | void mono_assembly_get_assemblyref(int param_1,uint32_t param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates a MonoAssemblyName from the AssemblyRef metadata table (+0x208, 9 columns).
+// RVAs: retail_167=0x00A67290, steam_167=0x00A66FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_get_assemblyref = 44490u;
+
+// [function] mono_assembly_invoke_load_hook | void mono_assembly_invoke_load_hook(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes all registered assembly load hooks in _DAT_011f5234; called by mono_assembly_open_full and AssemblyBuilder_basic_init.
+// RVAs: retail_167=0x00A673F0, steam_167=0x00A67110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_invoke_load_hook = 44492u;
+
+// [function] mono_install_assembly_load_hook | void mono_install_assembly_load_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Prepends a non-null callback to the assembly load hook list (_DAT_011f5234) with assembly.c line 0x3d9 check.
+// RVAs: retail_167=0x00A67420, steam_167=0x00A67140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_load_hook = 44493u;
+
+// [function] mono_assembly_invoke_search_hook_internal | int mono_assembly_invoke_search_hook_internal(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes assembly search hooks in _DAT_011f5238 matching the requested refonly and postload flags.
+// RVAs: retail_167=0x00A67470, steam_167=0x00A67190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_invoke_search_hook_internal = 44494u;
+
+// [function] mono_install_assembly_search_hook | void mono_install_assembly_search_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers an assembly search hook with refonly=0, postload=0 in _DAT_011f5238 (assembly.c line 0x413).
+// RVAs: retail_167=0x00A674B0, steam_167=0x00A671D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_search_hook = 44495u;
+
+// [function] mono_install_assembly_refonly_search_hook | void mono_install_assembly_refonly_search_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers an assembly search hook with refonly=1, postload=0 in _DAT_011f5238 (assembly.c line 0x413).
+// RVAs: retail_167=0x00A67510, steam_167=0x00A67230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_refonly_search_hook = 44496u;
+
+// [function] mono_install_assembly_postload_search_hook | void mono_install_assembly_postload_search_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers an assembly search hook with refonly=0, postload=1 in _DAT_011f5238 (assembly.c line 0x413).
+// RVAs: retail_167=0x00A67570, steam_167=0x00A67290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_postload_search_hook = 44497u;
+
+// [function] mono_install_assembly_postload_refonly_search_hook | void mono_install_assembly_postload_refonly_search_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers an assembly search hook with refonly=1, postload=1 in _DAT_011f5238 (assembly.c line 0x413).
+// RVAs: retail_167=0x00A675D0, steam_167=0x00A672F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_postload_refonly_search_hook = 44498u;
+
+// [function] mono_assembly_invoke_preload_hook | int mono_assembly_invoke_preload_hook(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes registered assembly preload hooks in _DAT_011f523c until one returns non-zero.
+// RVAs: retail_167=0x00A67630, steam_167=0x00A67350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_invoke_preload_hook = 44499u;
+
+// [function] mono_install_assembly_preload_hook | void mono_install_assembly_preload_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers a non-null assembly preload hook in _DAT_011f523c (assembly.c line 0x46e).
+// RVAs: retail_167=0x00A67660, steam_167=0x00A67380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_preload_hook = 44500u;
+
+// [function] mono_install_assembly_refonly_preload_hook | void mono_install_assembly_refonly_preload_hook(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers a non-null reflection-only assembly preload hook in _DAT_011f5240 (assembly.c line 0x47c).
+// RVAs: retail_167=0x00A676B0, steam_167=0x00A673D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_assembly_refonly_preload_hook = 44501u;
+
+// [function] mono_assembly_open_from_bundle | int mono_assembly_open_from_bundle(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Searches the bundled assemblies array (_DAT_01221fd4) by basename under the assemblies mutex; called by mono_assembly_open_full.
+// RVAs: retail_167=0x00A67840, steam_167=0x00A67560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_open_from_bundle = 44503u;
+
+// [function] mono_assembly_name_free | void mono_assembly_name_free(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees the name, culture, and public_key buffers owned by a MonoAssemblyName struct.
+// RVAs: retail_167=0x00A67900, steam_167=0x00A67620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_name_free = 44504u;
+
+// [function] mono_assembly_name_parse_full | uint32_t mono_assembly_name_parse_full(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses 'Version=', 'Culture=', 'PublicKeyToken=', and 'PublicKey=' components into a MonoAssemblyName and sets is_version_defined.
+// RVAs: retail_167=0x00A67CA0, steam_167=0x00A679C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_name_parse_full = 44507u;
+
+// [function] mono_assembly_name_parse | void mono_assembly_name_parse(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wrapper forwarding to mono_assembly_name_parse_full with save_public_key=0 and is_version_defined=0.
+// RVAs: retail_167=0x00A67E40, steam_167=0x00A67B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_name_parse = 44508u;
+
+// [function] mono_assembly_apply_binding | uint32_t * mono_assembly_apply_binding(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Applies publisher policy binding redirects and caches AssemblyBindingInfo entries under mono_loader_lock.
+// RVAs: retail_167=0x00A68080, steam_167=0x00A67DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_apply_binding = 44512u;
+
+// [function] mono_assembly_close | void mono_assembly_close(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decrements assembly refcount and unloads it with assembly.c string 'Unloading assembly %s [%p].', closing its image and freeing friend names.
+// RVAs: retail_167=0x00A681D0, steam_167=0x00A67EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_close = 44513u;
+
+// [function] mono_assembly_load_module | int mono_assembly_load_module(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads a module image by index from an assembly and initializes its reference slots; called by Assembly_GetTypes.
+// RVAs: retail_167=0x00A682E0, steam_167=0x00A68000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_module = 44514u;
+
+// [function] mono_assemblies_cleanup | void mono_assemblies_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Deletes the assemblies mutex, destroys loaded assembly hash tables, and frees binding and hook lists.
+// RVAs: retail_167=0x00A68310, steam_167=0x00A68030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assemblies_cleanup = 44515u;
+
+// [function] mono_assembly_get_image | uint32_t mono_assembly_get_image(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Accessor returning the MonoImage pointer stored at assembly + 0x44.
+// RVAs: retail_167=0x00A68420, steam_167=0x00A68140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_get_image = 44516u;
+
+// [function] mono_assembly_load_friends | void mono_assembly_load_friends(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads InternalsVisibleTo custom attributes from an assembly and prepends parsed friend names to assembly + 0x48.
+// RVAs: retail_167=0x00A684A0, steam_167=0x00A681C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_friends = 44518u;
+
+// [function] mono_assembly_load_from_full | int mono_assembly_load_from_full(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a MonoAssembly from a MonoImage with assembly.c assertion 'image->assembly == NULL', filling name and basedir.
+// RVAs: retail_167=0x00A68570, steam_167=0x00A68290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_from_full = 44519u;
+
+// [function] mono_assembly_open | void mono_assembly_open(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wrapper forwarding to mono_assembly_open_full with refonly=0.
+// RVAs: retail_167=0x00A68A60, steam_167=0x00A68780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_open = 44522u;
+
 // [function] mono_assembly_load_with_partial_name_internal | int mono_assembly_load_with_partial_name_internal(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/assembly.c: called by Assembly.load_with_partial_name
 // RVAs: retail_167=0x00A68D00, steam_167=0x00A68A20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_assembly_load_with_partial_name_internal = 44524u;
+
+// [function] mono_assembly_load_from_gac | int mono_assembly_load_from_gac(char *param_1,uint32_t param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Formats '%d.%d.%d.%d_%s_%s' and loads a '.dll' assembly from the 'lib/mono/gac' directory layout.
+// RVAs: retail_167=0x00A68ED0, steam_167=0x00A68BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_from_gac = 44525u;
+
+// [function] mono_assembly_load_corlib | int mono_assembly_load_corlib(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads and caches 'mscorlib.dll' from MONO_PATH, runtime version subdirectory, or default assembly directory.
+// RVAs: retail_167=0x00A690F0, steam_167=0x00A68E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_corlib = 44527u;
+
+// [function] mono_assembly_load_full | int mono_assembly_load_full(uint32_t *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Remaps version, applies binding when not refonly, checks loaded/hooked assemblies, and probes GAC and '.dll'/'.exe' paths.
+// RVAs: retail_167=0x00A691A0, steam_167=0x00A68EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_full = 44528u;
+
+// [function] mono_assembly_load | void mono_assembly_load(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wrapper forwarding to mono_assembly_load_full with refonly=0.
+// RVAs: retail_167=0x00A69460, steam_167=0x00A69180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load = 44529u;
+
+// [function] mono_assembly_load_reference | void mono_assembly_load_reference(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resolves and loads a referenced assembly from an image's AssemblyRef table, caching it in image->references.
+// RVAs: retail_167=0x00A69480, steam_167=0x00A691A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_assembly_load_reference = 44530u;
 
 // [function] mono_gc_base_init | void mono_gc_base_init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: initializes Boehm GC base runtime (GC_set_warn_proc, GC_finalize_on_demand=1, mono_raise_out_of_memory)
@@ -56913,20 +59008,120 @@ inline constexpr uint32_t j_GC_disable = 44540u;
 // RVAs: retail_167=0x00A69990, steam_167=0x00A696B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_GC_enable = 44541u;
 
+// [function] mono_gc_weak_link_add | uint32_t mono_gc_weak_link_add(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers a hidden weak link in _DAT_011f4030 with inline assertion string 'Bad arg to GC_general_register_disappearing_link'.
+// RVAs: retail_167=0x00A699A0, steam_167=0x00A696C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_weak_link_add = 44542u;
+
+// [function] mono_gc_weak_link_remove | void mono_gc_weak_link_remove(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Unregisters a disappearing link via s3al_fn_44216 and clears the link slot to zero.
+// RVAs: retail_167=0x00A699C0, steam_167=0x00A696E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_weak_link_remove = 44543u;
+
+// [function] mono_gc_weak_link_get | uint32_t mono_gc_weak_link_get(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reveals the bitwise-negated pointer stored in a weak link slot, returning zero if null.
+// RVAs: retail_167=0x00A699E0, steam_167=0x00A69700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_weak_link_get = 44544u;
+
+// [function] mono_gc_make_descr_from_bitmap | uint32_t mono_gc_make_descr_from_bitmap(uint32_t param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies a GC pointer bitmap into descriptor array _DAT_011f5248 and returns its tagged GC_DS_PROC descriptor.
+// RVAs: retail_167=0x00A69A00, steam_167=0x00A69720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_make_descr_from_bitmap = 44545u;
+
+// [function] mono_gc_make_descr_for_array | uint32_t mono_gc_make_descr_for_array(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the tagged array GC_DS_PROC descriptor for valuetypes carrying a GC descriptor; called by mono_class_compute_gc_descriptor.
+// RVAs: retail_167=0x00A69A80, steam_167=0x00A697A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_make_descr_for_array = 44546u;
+
 // [function] mono_gc_pending_finalizers | bool __cdecl mono_gc_pending_finalizers(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A69AF0, steam_167=0x00A69810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_gc_pending_finalizers = 44548u;
+
+// [function] mono_type_get_underlying_type | int * mono_type_get_underlying_type(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Unwraps non-byref enum VALUETYPE or GENERICINST types (flags & 0x10) to their element class byval_arg.
+// RVAs: retail_167=0x00A69C30, steam_167=0x00A69950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_get_underlying_type = 44554u;
+
+// [function] mono_class_is_open_constructed_type | uint32_t mono_class_is_open_constructed_type(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Recursively inspects PTR, ARRAY, and GENERICINST types for unresolved VAR (0x13) or MVAR (0x1e) type parameters.
+// RVAs: retail_167=0x00A69C70, steam_167=0x00A69990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_is_open_constructed_type = 44555u;
+
+// [function] mono_class_inflate_generic_class | int * mono_class_inflate_generic_class(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Inflates a MonoGenericClass under mono_loader_lock with class.c assertion 'ngclass == NULL'.
+// RVAs: retail_167=0x00A69D40, steam_167=0x00A69A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_inflate_generic_class = 44556u;
+
+// [function] mono_generic_class_get_context | int * mono_generic_class_get_context(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lazily allocates and CAS-caches MonoGenericContext for a MonoGenericClass with class.c assertions 'context->class_inst == gclass->inst' and '!context->gmethod'.
+// RVAs: retail_167=0x00A69E40, steam_167=0x00A69B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_class_get_context = 44557u;
 
 // [function] mono_class_inflate_generic_type_lookup | int * mono_class_inflate_generic_type_lookup(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono class.c: asserts 'context->class_inst == gclass->inst'
 // RVAs: retail_167=0x00A69ED0, steam_167=0x00A69BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_inflate_generic_type_lookup = 44558u;
 
+// [function] mono_method_get_generic_container | uint32_t mono_method_get_generic_container(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the generic container at method + 0x28 when the is_generic bit (0x400) at method + 0x1c is set.
+// RVAs: retail_167=0x00A69EF0, steam_167=0x00A69C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_generic_container = 44559u;
+
+// [function] mono_class_setup_methods | void mono_class_setup_methods(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_methods: under mono_loader_lock allocates klass->methods array (count at +0x70) and loads methoddef tokens (0x06000000).
+// RVAs: retail_167=0x00A6A250, steam_167=0x00A69F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_methods = 44565u;
+
+// [function] mono_class_setup_properties | void mono_class_setup_properties(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_properties: under mono_loader_lock loads property range, calls mono_class_setup_methods, and reads table 0x17 into klass->properties (+0x8c).
+// RVAs: retail_167=0x00A6A310, steam_167=0x00A6A030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_properties = 44566u;
+
+// [function] mono_class_get_implemented_interfaces | uint32_t mono_class_get_implemented_interfaces(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_implemented_interfaces: collects parent interfaces into a temp GPtrArray and returns a GPtrArray of newly implemented interfaces on klass.
+// RVAs: retail_167=0x00A6A6F0, steam_167=0x00A6A410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_implemented_interfaces = 44570u;
+
+// [function] mono_class_setup_mono_type | void mono_class_setup_mono_type(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_mono_type: initializes this_arg (+0x98) and byval_arg (+0xa0) to MONO_TYPE_CLASS (0x12) and checks System.ValueType.
+// RVAs: retail_167=0x00A6A980, steam_167=0x00A6A6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_mono_type = 44573u;
+
+// [function] mono_class_is_nullable | uint32_t mono_class_is_nullable(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_is_nullable: checks generic_class (+0xa8) container matches System.Nullable`1; asserted via string 'mono_class_is_nullable (klass)' in caller 0x00A6B020.
+// RVAs: retail_167=0x00A6AFF0, steam_167=0x00A6AD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_is_nullable = 44576u;
+
+// [function] mono_class_get_nullable_param | int * mono_class_get_nullable_param(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_nullable_param: asserts 'mono_class_is_nullable (klass)' in class.c and resolves the first generic type argument.
+// RVAs: retail_167=0x00A6B020, steam_167=0x00A6AD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_nullable_param = 44577u;
+
 // [function] mono_ptr_class_get | int * mono_ptr_class_get(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: creates pointer type ('%s*'), called by Type.MakePointerType
 // RVAs: retail_167=0x00A6B070, steam_167=0x00A6AD90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_ptr_class_get = 44578u;
+
+// [function] mono_fnptr_class_get | uint32_t * mono_fnptr_class_get(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_fnptr_class_get: creates/caches the synthetic 'System'.'MonoFNPtrFakeClass' MonoClass with MONO_TYPE_FNPTR (0x1b).
+// RVAs: retail_167=0x00A6B190, steam_167=0x00A6AEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_fnptr_class_get = 44579u;
+
+// [function] mono_class_get_event_token | uint32_t mono_class_get_event_token(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_event_token: walks parent chain searching klass->events (+0x90) and returns event.first+1+i | 0x14000000 (MONO_TOKEN_EVENT).
+// RVAs: retail_167=0x00A6B260, steam_167=0x00A6AF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_event_token = 44580u;
+
+// [function] mono_image_init_name_cache | void mono_image_init_name_cache(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_image_init_name_cache: under mono_loader_lock builds nested GHashTables at image+0x2b0 mapping namespace and class name from TypeDef table.
+// RVAs: retail_167=0x00A6B500, steam_167=0x00A6B220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_init_name_cache = 44583u;
+
+// [function] mono_image_add_to_name_cache | void mono_image_add_to_name_cache(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_image_add_to_name_cache: ensures name_cache at image+0x2b0 is initialized and inserts namespace/name entry; called by TypeBuilder_setup_internal_class.
+// RVAs: retail_167=0x00A6B710, steam_167=0x00A6B430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_to_name_cache = 44584u;
 
 // [function] mono_class_is_subclass_of | bool mono_class_is_subclass_of(int param_1,int param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: checks idepth/supertypes, called by Type.type_is_subtype_of
@@ -56938,55 +59133,355 @@ inline constexpr uint32_t mono_class_is_subclass_of = 44587u;
 // RVAs: retail_167=0x00A6B970, steam_167=0x00A6B690, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_array_element_size = 44588u;
 
+// [function] mono_class_is_valuetype | uint32_t mono_class_is_valuetype(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_is_valuetype: returns valuetype bitfield (*(uint*)(klass+0x14) >> 3 & 1).
+// RVAs: retail_167=0x00A6B9D0, steam_167=0x00A6B6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_is_valuetype = 44591u;
+
+// [function] mono_class_is_enum | uint32_t mono_class_is_enum(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_is_enum: returns enumtype bitfield (*(uint*)(klass+0x14) >> 4 & 1), matching assert 'class->enumtype' in 0x00A6C010.
+// RVAs: retail_167=0x00A6B9E0, steam_167=0x00A6B700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_is_enum = 44592u;
+
+// [function] mono_class_get_parent | uint32_t mono_class_get_parent(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_parent: returns klass->parent (+0x24).
+// RVAs: retail_167=0x00A6B9F0, steam_167=0x00A6B710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_parent = 44593u;
+
+// [function] mono_class_get_name | uint32_t mono_class_get_name(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_name: returns klass->name (+0x34).
+// RVAs: retail_167=0x00A6BA10, steam_167=0x00A6B720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_name = 44594u;
+
+// [function] mono_class_get_namespace | uint32_t mono_class_get_namespace(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_namespace: returns klass->name_space (+0x38).
+// RVAs: retail_167=0x00A6BA20, steam_167=0x00A6B730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_namespace = 44595u;
+
+// [function] mono_class_num_fields | uint32_t mono_class_num_fields(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_num_fields: returns klass->field.count (+0x68).
+// RVAs: retail_167=0x00A6BA40, steam_167=0x00A6B750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_num_fields = 44597u;
+
+// [function] mono_class_num_methods | uint32_t mono_class_num_methods(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_num_methods: returns klass->method.count (+0x70).
+// RVAs: retail_167=0x00A6BA50, steam_167=0x00A6B760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_num_methods = 44598u;
+
+// [function] mono_classes_cleanup | void mono_classes_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_classes_cleanup: frees interface id bitset, linked list, and generic array helper table allocated in class.c.
+// RVAs: retail_167=0x00A6BA60, steam_167=0x00A6B770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_classes_cleanup = 44599u;
+
+// [function] mono_class_inflate_generic_type | int mono_class_inflate_generic_type(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_inflate_generic_type: wraps inflate_generic_type (0x00A6BB80), returning original type when unchanged and incrementing inflated count.
+// RVAs: retail_167=0x00A6BDA0, steam_167=0x00A6BAB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_inflate_generic_type = 44602u;
+
+// [function] mono_class_inflate_generic_method_full | uint32_t * mono_class_inflate_generic_method_full(uint32_t *param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_inflate_generic_method_full: inflates a MonoMethod and its generic container/context; wrapped by mono_class_inflate_generic_method (0x00A6E8D0).
+// RVAs: retail_167=0x00A6BDD0, steam_167=0x00A6BAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_inflate_generic_method_full = 44603u;
+
+// [function] mono_class_layout_fields | void mono_class_layout_fields(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_layout_fields: computes instance/static field layout and alignment, asserting '!((offset + vt_offset) & (align - 1))' and 'offset + size <= mask_size'.
+// RVAs: retail_167=0x00A6C180, steam_167=0x00A6BE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_layout_fields = 44605u;
+
+// [function] mono_class_setup_events | void mono_class_setup_events(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_events: under mono_loader_lock loads event range, calls mono_class_setup_methods, and allocates klass->events (+0x90).
+// RVAs: retail_167=0x00A6CC20, steam_167=0x00A6C930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_events = 44607u;
+
+// [function] mono_class_setup_vtable_general | void mono_class_setup_vtable_general(int *param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_vtable_general: builds class vtable and interface offset map, asserting 'decl->slot != -1' and 'ic->interface_id <= k->max_interface_id'.
+// RVAs: retail_167=0x00A6CFC0, steam_167=0x00A6CCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_vtable_general = 44608u;
+
+// [function] mono_class_from_typeref | int mono_class_from_typeref(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_from_typeref: resolves MONO_TOKEN_TYPE_REF (0x01000000) via image->references, asserting 'references == image->references' and 'null ResolutionScope not yet handled'.
+// RVAs: retail_167=0x00A6E5C0, steam_167=0x00A6E2D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_from_typeref = 44611u;
+
+// [function] mono_class_inflate_generic_method | void mono_class_inflate_generic_method(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_inflate_generic_method: 2-arg wrapper forwarding (method, NULL, context) to mono_class_inflate_generic_method_full (0x00A6BDD0).
+// RVAs: retail_167=0x00A6E8D0, steam_167=0x00A6E5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_inflate_generic_method = 44612u;
+
+// [function] mono_class_setup_fields | void mono_class_setup_fields(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_fields: loads and initializes klass->fields, asserting '(packing_size & 0xfffffff0) == 0' and '*sig == 0x06' in class.c.
+// RVAs: retail_167=0x00A6E8F0, steam_167=0x00A6E600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_fields = 44613u;
+
+// [function] mono_class_setup_vtable | void mono_class_setup_vtable(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_setup_vtable: checks klass->vtable (+0xbc), calls mono_class_setup_methods, locks loader, loads overrides and builds vtable.
+// RVAs: retail_167=0x00A6EE90, steam_167=0x00A6EBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_setup_vtable = 44614u;
+
+// [function] mono_class_instance_size | uint32_t mono_class_instance_size(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_instance_size: ensures size_inited bit (0x14 & 4) via mono_class_init and returns klass->instance_size (+0x54).
+// RVAs: retail_167=0x00A6F870, steam_167=0x00A6F580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_instance_size = 44617u;
+
 // [function] mono_class_enum_basetype | void * __cdecl mono_class_enum_basetype(void *klass)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A6F890, steam_167=0x00A6F5A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_enum_basetype = 44618u;
+
+// [function] mono_class_data_size | uint32_t mono_class_data_size(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_data_size: ensures inited bit (0x14 & 1) via mono_class_init and returns klass->sizes.class_size (+0x5c) when rank (+0x10) is 0.
+// RVAs: retail_167=0x00A6F8C0, steam_167=0x00A6F5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_data_size = 44619u;
+
+// [function] mono_class_get_field | void mono_class_get_field(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_field: asserts 'mono_metadata_token_code (field_token) == MONO_TOKEN_FIELD_DEF' (0x04000000) and calls index lookup 0x00A6F8F0.
+// RVAs: retail_167=0x00A6F9C0, steam_167=0x00A6F6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_field = 44621u;
+
+// [function] mono_class_get_field_from_name | int mono_class_get_field_from_name(int param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_field_from_name: calls mono_class_setup_fields and searches klass and parent chain comparing field->name (+0xc).
+// RVAs: retail_167=0x00A6FA10, steam_167=0x00A6F720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_field_from_name = 44622u;
+
+// [function] mono_class_get_field_token | uint32_t mono_class_get_field_token(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_field_token: calls mono_class_setup_fields and returns field token | 0x04000000 (MONO_TOKEN_FIELD_DEF) from class.c line 0x101f.
+// RVAs: retail_167=0x00A6FAA0, steam_167=0x00A6F7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_field_token = 44623u;
+
+// [function] mono_class_get_full | int mono_class_get_full(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_full: dispatches TypeRef/TypeDef/TypeSpec tokens and logs 'unknown token type %x' on invalid tokens.
+// RVAs: retail_167=0x00A6FB30, steam_167=0x00A6F840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_full = 44624u;
+
+// [function] mono_class_get | void mono_class_get(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get: 2-arg wrapper forwarding (image, type_token, NULL) to mono_class_get_full (0x00A6FB30).
+// RVAs: retail_167=0x00A6FC00, steam_167=0x00A6F910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get = 44625u;
+
+// [function] mono_class_from_name_case | uint32_t mono_class_from_name_case(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_from_name_case: scans TypeDef table matching namespace and name case-insensitively with _stricmp and resolves via mono_class_get_full.
+// RVAs: retail_167=0x00A6FC20, steam_167=0x00A6F930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_from_name_case = 44626u;
 
 // [function] mono_class_is_assignable_from | int __cdecl mono_class_is_assignable_from(void *klass, void *oklass)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A6FFF0, steam_167=0x00A6FD00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_is_assignable_from = 44627u;
 
+// [function] mono_class_get_finalizer | uint32_t mono_class_get_finalizer(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_finalizer: checks has_finalize flag (0x14 & 0x20000) and returns vtable entry at finalize_slot (_DAT_011969bc).
+// RVAs: retail_167=0x00A70110, steam_167=0x00A6FE20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_finalizer = 44628u;
+
 // [function] mono_class_array_element_size | int mono_class_array_element_size(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: 'unknown type 0x%02x in mono_class_array_element_size'
 // RVAs: retail_167=0x00A70190, steam_167=0x00A6FEA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_array_element_size = 44629u;
+
+// [function] mono_ldtoken | int mono_ldtoken(char *param_1,uint32_t param_2,uint32_t *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_ldtoken: resolves ldtoken metadata tokens in class.c, asserting 'tmp_handle_class' and 'Unknown token 0x%08x in ldtoken'.
+// RVAs: retail_167=0x00A70270, steam_167=0x00A6FF80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_ldtoken = 44630u;
+
+// [function] mono_class_get_fields | uint32_t mono_class_get_fields(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_fields: iterator over klass->fields (+0x88, count +0x68, stride 0x1c) calling mono_class_setup_fields.
+// RVAs: retail_167=0x00A70470, steam_167=0x00A70180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_fields = 44631u;
+
+// [function] mono_class_get_methods | uint32_t mono_class_get_methods(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_methods: iterator over klass->methods (+0x94, count +0x70, stride 4) calling mono_class_init and mono_class_setup_methods.
+// RVAs: retail_167=0x00A704E0, steam_167=0x00A701F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_methods = 44632u;
+
+// [function] mono_class_get_properties | uint32_t mono_class_get_properties(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_properties: iterator over klass->properties (+0x8c, count +0x78, stride 0x14) calling mono_class_init and mono_class_setup_properties.
+// RVAs: retail_167=0x00A70550, steam_167=0x00A70260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_properties = 44633u;
+
+// [function] mono_class_get_events | uint32_t mono_class_get_events(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_events: iterator over klass->events (+0x90, count +0x80, stride 0x1c) calling mono_class_init and mono_class_setup_events.
+// RVAs: retail_167=0x00A705B0, steam_167=0x00A702C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_events = 44634u;
+
+// [function] mono_class_from_generic_parameter | int * mono_class_from_generic_parameter(int *param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_from_generic_parameter: creates/caches MonoClass for a generic parameter using fallback names '!%d'/'!!%d' and base class System.ValueType.
+// RVAs: retail_167=0x00A707A0, steam_167=0x00A704B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_from_generic_parameter = 44635u;
 
 // [function] mono_array_class_get | void mono_array_class_get(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: forwards to mono_bounded_array_class_get(eclass, rank, 0)
 // RVAs: retail_167=0x00A70E40, steam_167=0x00A70B50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_array_class_get = 44636u;
 
+// [function] mono_class_get_property_from_name | uint32_t mono_class_get_property_from_name(int param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_property_from_name: iterates klass properties (+0x8c, count +0x78) comparing property->name (+4) against target name.
+// RVAs: retail_167=0x00A70E60, steam_167=0x00A70B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_property_from_name = 44637u;
+
+// [function] mono_class_get_property_token | uint32_t mono_class_get_property_token(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_property_token: searches klass properties (+0x8c) and returns property.first+1+i | 0x17000000 (MONO_TOKEN_PROPERTY) from class.c line 0x1055.
+// RVAs: retail_167=0x00A70F10, steam_167=0x00A70C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_property_token = 44638u;
+
+// [function] mono_class_get_cctor | uint32_t mono_class_get_cctor(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_cctor: checks has_cctor flag (0x14 & 0x400000) and retrieves '.cctor' via mono_class_get_method_from_name_flags.
+// RVAs: retail_167=0x00A70FC0, steam_167=0x00A70CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_cctor = 44639u;
+
+// [function] mono_class_get_method_from_name | void mono_class_get_method_from_name(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_method_from_name: 3-arg wrapper forwarding (klass, name, param_count, 0) to mono_class_get_method_from_name_flags.
+// RVAs: retail_167=0x00A71020, steam_167=0x00A70D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_method_from_name = 44640u;
+
 // [function] RuntimeTypeDescriptor_ResolveClass
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A71040, steam_167=0x00A70D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RuntimeTypeDescriptor_ResolveClass = 44641u;
+
+// [function] mono_type_get_name_recurse | void mono_type_get_name_recurse(int *param_1,uint32_t param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_type_get_name_recurse: recursively appends MonoType name to GString, asserting 'type->data.generic_param->name'; called by mono_type_full_name.
+// RVAs: retail_167=0x00A71280, steam_167=0x00A70F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_get_name_recurse = 44642u;
 
 // [function] mono_type_full_name | void mono_type_full_name(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/class.c: formats full type name, called by MonoType.getFullName
 // RVAs: retail_167=0x00A716A0, steam_167=0x00A713B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_type_full_name = 44643u;
 
+// [function] mono_class_get_exception_for_failure | uint32_t mono_class_get_exception_for_failure(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_exception_for_failure: builds managed exception object via mono_runtime_invoke for failed class loading/initialization.
+// RVAs: retail_167=0x00A71740, steam_167=0x00A71450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_exception_for_failure = 44645u;
+
 // [function] ves_icall_System_ConsoleDriver_Isatty | bool ves_icall_System_ConsoleDriver_Isatty(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.ConsoleDriver::Isatty
 // RVAs: retail_167=0x00A71870, steam_167=0x00A71580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_ConsoleDriver_Isatty = 44646u;
+
+// [function] mono_type_get_desc | void mono_type_get_desc(uint32_t param_1,int *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_type_get_desc: appends primitive/pointer type names ('void', 'bool', 'char', 'sbyte', 'byte', etc.) to a GString.
+// RVAs: retail_167=0x00A71910, steam_167=0x00A71620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_get_desc = 44648u;
+
+// [function] mono_signature_get_desc | uint32_t mono_signature_get_desc(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_signature_get_desc: formats comma-separated parameter type list of a MonoMethodSignature using mono_type_get_desc (0x00A71910).
+// RVAs: retail_167=0x00A71B60, steam_167=0x00A71870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_signature_get_desc = 44650u;
+
+// [function] mono_method_desc_new | uint32_t * mono_method_desc_new(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_desc_new: parses method descriptor string 'ns.class:method(args)' into a newly allocated MonoMethodDesc (0x18 bytes).
+// RVAs: retail_167=0x00A71BD0, steam_167=0x00A718E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_desc_new = 44651u;
+
+// [function] mono_method_desc_free | void mono_method_desc_free(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_desc_free: frees MonoMethodDesc name/namespace string and descriptor struct.
+// RVAs: retail_167=0x00A71CD0, steam_167=0x00A719E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_desc_free = 44652u;
+
+// [function] mono_method_desc_match | uint32_t mono_method_desc_match(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_desc_match: compares MonoMethodDesc method name and optional signature param count/args against a MonoMethod.
+// RVAs: retail_167=0x00A71D00, steam_167=0x00A71A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_desc_match = 44653u;
+
+// [function] mono_method_desc_full_match | uint32_t mono_method_desc_full_match(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_desc_full_match: compares MonoMethodDesc class/namespace against method->klass and calls mono_method_desc_match (0x00A71D00).
+// RVAs: retail_167=0x00A71DC0, steam_167=0x00A71AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_desc_full_match = 44654u;
+
+// [function] mono_method_desc_search_in_class | int mono_method_desc_search_in_class(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_desc_search_in_class: iterates mono_class_get_methods calling mono_method_desc_match (0x00A71D00).
+// RVAs: retail_167=0x00A71E50, steam_167=0x00A71B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_desc_search_in_class = 44655u;
+
+// [function] mono_method_desc_search_in_image | uint32_t mono_method_desc_search_in_image(int *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_desc_search_in_image: looks up class via mono_class_from_name and searches methods, or scans MethodDef table (0x06).
+// RVAs: retail_167=0x00A71EB0, steam_167=0x00A71BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_desc_search_in_image = 44656u;
+
+// [function] mono_disasm_code_one | int * mono_disasm_code_one(int *param_1,uint32_t param_2,int *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_disasm_code_one: disassembles one CIL instruction using MonoDisHelper callbacks in debug-helpers.c.
+// RVAs: retail_167=0x00A71FA0, steam_167=0x00A71CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_disasm_code_one = 44657u;
+
+// [function] mono_disasm_code | uint32_t mono_disasm_code(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_disasm_code: loops mono_disasm_code_one (0x00A71FA0) from ip to end into a GString and returns the string buffer.
+// RVAs: retail_167=0x00A722A0, steam_167=0x00A71FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_disasm_code = 44658u;
+
+// [function] mono_method_full_name | uint32_t mono_method_full_name(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-helpers.c mono_method_full_name: formats method name using '%02d %s%s%s:%s', '(wrapper %s) ', and '%s%s%s%s:%s (%s)', asserting 'wrapper_type < MONO_WRAPPER_NUM'.
+// RVAs: retail_167=0x00A72300, steam_167=0x00A72010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_full_name = 44659u;
 
 // [function] mono_debugger_cleanup_domain | void mono_debugger_cleanup_domain(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono mono-debug-debugger.c: frees domain debug tables under mono_debugger_lock
 // RVAs: retail_167=0x00A725B0, steam_167=0x00A722C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_debugger_cleanup_domain = 44662u;
 
+// [function] mono_debug_open_mono_symbols | uint32_t * mono_debug_open_mono_symbols(int param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono debug-mono-symfile.c mono_debug_open_mono_symbols: opens and stats '%s.mdb' (logging 'stat of %s failed: %s' / 'LoadedFromMemory') and maps the symbol file under mono_debugger_lock.
+// RVAs: retail_167=0x00A72600, steam_167=0x00A72310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_debug_open_mono_symbols = 44663u;
+
 // [function] mono_decimal_incr | void mono_decimal_incr(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,int param_8,int *param_9,int *param_10)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalIncr
 // RVAs: retail_167=0x00A72790, steam_167=0x00A724A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_decimal_incr = 44665u;
 
+// [function] mono_decimal_mult_128x32 | uint32_t mono_decimal_mult_128x32(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Multiplies a 128-bit unsigned decimal mantissa by a 32-bit factor using crt_allmul/crt_aullshr and returns 2 on overflow, called by mono_decimal_set_exponent and scaling helpers.
+// RVAs: retail_167=0x00A72B40, steam_167=0x00A72850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_mult_128x32 = 44669u;
+
+// [function] mono_decimal_scale_up_pow10 | int mono_decimal_scale_up_pow10(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scales a decimal mantissa up by 10^n in chunks of up to 9 digits via the pow10 table at 0x01093ad0 and 0x00A72B40, called by ves_icall_System_Decimal_double2decimal.
+// RVAs: retail_167=0x00A72C00, steam_167=0x00A72910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_scale_up_pow10 = 44670u;
+
 // [function] mono_decimal_floor_and_trunc | uint32_t mono_decimal_floor_and_trunc(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalFloorAndTrunc
 // RVAs: retail_167=0x00A72C40, steam_167=0x00A72950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_decimal_floor_and_trunc = 44671u;
+
+// [function] mono_decimal_div_step | uint32_t mono_decimal_div_step(uint32_t *param_1,uint32_t param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Performs one trial-quotient step of multi-word decimal division using crt_aulldvrm and crt_allmul, called three times by 0x00A73080.
+// RVAs: retail_167=0x00A72EE0, steam_167=0x00A72BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_div_step = 44673u;
+
+// [function] mono_decimal_div_192by96 | void mono_decimal_div_192by96(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5,uint32_t param_6,uint32_t *param_7,uint32_t *param_8)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Divides a 192-bit decimal dividend by a 96-bit divisor via three calls to 0x00A72EE0, called by 0x00A74460.
+// RVAs: retail_167=0x00A73080, steam_167=0x00A72D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_div_192by96 = 44674u;
+
+// [function] mono_decimal_lshift128 | void mono_decimal_lshift128(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Shifts a 128-bit (two uint64) decimal mantissa left by 1 bit with carry propagation, called by ves_icall_System_Decimal_double2decimal.
+// RVAs: retail_167=0x00A732A0, steam_167=0x00A72FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_lshift128 = 44676u;
+
+// [function] mono_decimal_bit_length_32 | int mono_decimal_bit_length_32(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the 1-based bit length (floor(log2)+1) of a 32-bit uint, or -1000 for 0, via binary shifts; called by mono_decimal_compare.
+// RVAs: retail_167=0x00A732E0, steam_167=0x00A72FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_bit_length_32 = 44677u;
+
+// [function] mono_decimal_bit_length_64 | int mono_decimal_bit_length_64(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the 1-based bit length (floor(log2)+1) of a 64-bit uint, or -1000 for 0, via binary shifts; called by mono_decimal_to_string and 0x00A733E0.
+// RVAs: retail_167=0x00A73330, steam_167=0x00A73040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_bit_length_64 = 44678u;
+
+// [function] mono_decimal_scaled_bit_length | int mono_decimal_scaled_bit_length(uint32_t param_1,uint32_t param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes bit length of a 128-bit decimal via 0x00A73330 minus (scale * 33219) / 10000 (log2(10) approximation), called by ves_icall_System_Decimal_decimalIncr.
+// RVAs: retail_167=0x00A733E0, steam_167=0x00A730F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_scaled_bit_length = 44679u;
+
+// [function] mono_decimal_pack | uint32_t mono_decimal_pack(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Packs 96-bit mantissa, sign bit, and scale (must be < 29 with zero overflow word) into a MonoDecimal struct, returning 2 on overflow.
+// RVAs: retail_167=0x00A73440, steam_167=0x00A73150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_pack = 44680u;
+
+// [function] mono_decimal_scale_by_pow10 | int mono_decimal_scale_by_pow10(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scales a decimal by signed exponent in [-28, 28] via mono_decimal_floor_and_trunc or 0x00A72B40 with pow10 table 0x01093ad0, returning 3 if out of range.
+// RVAs: retail_167=0x00A73490, steam_167=0x00A731A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_scale_by_pow10 = 44681u;
 
 // [function] mono_decimal_set_exponent | void mono_decimal_set_exponent(int *param_1,uint32_t param_2,int param_3,int param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/decimal.c: called by Decimal.decimalSetExponent
@@ -57043,6 +59538,11 @@ inline constexpr uint32_t ves_icall_System_Decimal_decimalRound = 44692u;
 // RVAs: retail_167=0x00A74320, steam_167=0x00A74030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Decimal_decimalMult = 44693u;
 
+// [function] mono_decimal_div_core | uint32_t mono_decimal_div_core(uint32_t *param_1,uint32_t *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Core decimal division returning 5 on zero divisor and 1 on zero dividend, called by ves_icall_System_Decimal_decimalDiv and ves_icall_System_Decimal_decimalIntDiv.
+// RVAs: retail_167=0x00A74460, steam_167=0x00A74170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_decimal_div_core = 44694u;
+
 // [function] ves_icall_System_Decimal_decimalDiv | int ves_icall_System_Decimal_decimalDiv(uint32_t param_1,int param_2,int param_3)
 // [verified: script binding table] Mono corlib internal call: System.Decimal::decimalDiv
 // RVAs: retail_167=0x00A74700, steam_167=0x00A74410, ea_169=unmapped, origin_169=unmapped
@@ -57078,20 +59578,200 @@ inline constexpr uint32_t ves_icall_System_Decimal_decimalSetExponent = 44700u;
 // RVAs: retail_167=0x00A74CB0, steam_167=0x00A749C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Decimal_decimal2string = 44701u;
 
+// [function] mono_jit_info_table_index | int mono_jit_info_table_index(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary searches a domain's MonoJitInfo array by code address (start at +4, size at +0xc) to find the insertion/lookup index for 0x00A74FE0.
+// RVAs: retail_167=0x00A74FA0, steam_167=0x00A74CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_jit_info_table_index = 44702u;
+
+// [function] mono_jit_info_table_add | void mono_jit_info_table_add(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Locks a MonoDomain, locates the insertion index via 0x00A74FA0, and inserts into domain->jit_info_array (+0x78) via g_array_insert_vals; called by mono_create_method_pointer.
+// RVAs: retail_167=0x00A74FE0, steam_167=0x00A74CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_jit_info_table_add = 44703u;
+
+// [function] mono_jit_info_find_dynamic | uint32_t mono_jit_info_find_dynamic(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Locks appdomains_mutex (0x11f5290) and binary searches the global dynamic JitInfo table (_DAT_011f52c0) for a code address, called by 0x00A75E30.
+// RVAs: retail_167=0x00A75020, steam_167=0x00A74D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_jit_info_find_dynamic = 44704u;
+
+// [function] mono_string_equal | bool mono_string_equal(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares two MonoString objects for equality using length (+4) and UTF-16 chars (+8), passed as key-equal callback to hash table creation in 0x00A75370.
+// RVAs: retail_167=0x00A75090, steam_167=0x00A74DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_equal = 44705u;
+
+// [function] mono_string_hash | int mono_string_hash(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hashes a MonoString's UTF-16 chars (+8, length +4) with multiplier 0x1f; called by ves_icall_System_ValueType_InternalGetHashCode and 0x00A75370.
+// RVAs: retail_167=0x00A75150, steam_167=0x00A74E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_hash = 44706u;
+
+// [function] mono_domain_assign_id | uint32_t mono_domain_assign_id(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Assigns a domain slot ID in the global appdomain table (_DAT_011f52b0), anchored by mono/metadata/domain.c string and called by 0x00A75370.
+// RVAs: retail_167=0x00A75250, steam_167=0x00A74F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_assign_id = 44709u;
+
+// [function] mono_domain_create | int mono_domain_create(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and initializes a MonoDomain (size 0xbc) with GC bitmap descriptor and hash tables; called by ves_icall_System_AppDomain_createDomain and mono_defaults_init_core.
+// RVAs: retail_167=0x00A75370, steam_167=0x00A75080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_create = 44710u;
+
+// [function] mono_cleanup | void mono_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Runs Mono metadata/subsystem cleanup (including 0x00A83120 images cleanup and 0x00A79010 gchandles cleanup), frees domain TLS (_DAT_011969dc), and deletes appdomains_mutex.
+// RVAs: retail_167=0x00A75500, steam_167=0x00A75210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_cleanup = 44711u;
+
 // [function] mono_get_root_domain | void * __cdecl mono_get_root_domain(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A75540, steam_167=0x00A75250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_get_root_domain = 44712u;
+
+// [function] mono_domain_set_internal | void mono_domain_set_internal(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets the current thread's MonoDomain TLS slot (_DAT_011969dc) via TlsSetValue; called by ves_icall_System_AppDomain_InternalSetDomain and InternalSetDomainByID.
+// RVAs: retail_167=0x00A75560, steam_167=0x00A75270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_set_internal = 44713u;
+
+// [function] mono_domain_foreach | void mono_domain_foreach(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Snapshots the global appdomain array (_DAT_011f52b0) under appdomains_mutex and invokes a callback for each active MonoDomain; called by mono_string_is_interned.
+// RVAs: retail_167=0x00A75580, steam_167=0x00A75290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_foreach = 44714u;
+
+// [function] mono_domain_free | void mono_domain_free(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees a MonoDomain and removes it from the domain list, warning 'cant unload root domain' if called on root_domain (_DAT_011f52b4) without force.
+// RVAs: retail_167=0x00A75620, steam_167=0x00A75340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_free = 44716u;
 
 // [function] mono_domain_get_by_id | void * __cdecl mono_domain_get_by_id(int domain_id)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A75890, steam_167=0x00A755B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_domain_get_by_id = 44717u;
 
+// [function] mono_get_corlib | uint32_t mono_get_corlib(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.corlib (_DAT_01221e40), verified by mono_class_from_name callers and base64/socket icalls.
+// RVAs: retail_167=0x00A75970, steam_167=0x00A75690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_corlib = 44719u;
+
+// [function] mono_get_object_class | uint32_t mono_get_object_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.object_class (_DAT_01221e44 = +0x04), called by ScriptHost_InvokeDelegate and IC_TaskControl_GetTaskContext.
+// RVAs: retail_167=0x00A75980, steam_167=0x00A756A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_object_class = 44720u;
+
+// [function] mono_get_byte_class | uint32_t mono_get_byte_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.byte_class (_DAT_01221e48 = +0x08), called by mono_socket_create_sockaddr_object and assign_sortkey.
+// RVAs: retail_167=0x00A75990, steam_167=0x00A756B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_byte_class = 44721u;
+
+// [function] mono_get_boolean_class | uint32_t mono_get_boolean_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.boolean_class (_DAT_01221e50 = +0x10), called by ScriptHost_InvokeDelegate and MonoScriptHost_VariantToMonoObject.
+// RVAs: retail_167=0x00A759A0, steam_167=0x00A756C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_boolean_class = 44722u;
+
+// [function] mono_get_sbyte_class | uint32_t mono_get_sbyte_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.sbyte_class (_DAT_01221e54 = +0x14) in the sequential MonoDefaults getter block starting at 0x01221e40.
+// RVAs: retail_167=0x00A759B0, steam_167=0x00A756D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_sbyte_class = 44723u;
+
+// [function] mono_get_int16_class | uint32_t mono_get_int16_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.int16_class (_DAT_01221e58 = +0x18) in the sequential MonoDefaults getter block starting at 0x01221e40.
+// RVAs: retail_167=0x00A759C0, steam_167=0x00A756E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_int16_class = 44724u;
+
+// [function] mono_get_uint16_class | uint32_t mono_get_uint16_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.uint16_class (_DAT_01221e5c = +0x1c) in the sequential MonoDefaults getter block starting at 0x01221e40.
+// RVAs: retail_167=0x00A759D0, steam_167=0x00A756F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_uint16_class = 44725u;
+
+// [function] mono_get_int32_class | uint32_t mono_get_int32_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.int32_class (_DAT_01221e60 = +0x20), called by CultureInfo_construct_number_format and TaskContext icalls.
+// RVAs: retail_167=0x00A759E0, steam_167=0x00A75700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_int32_class = 44726u;
+
+// [function] mono_get_uint32_class | uint32_t mono_get_uint32_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.uint32_class (_DAT_01221e64 = +0x24), called by ScriptHost_InvokeDelegate and MonoScriptHost_VariantToMonoObject.
+// RVAs: retail_167=0x00A759F0, steam_167=0x00A75710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_uint32_class = 44727u;
+
+// [function] mono_get_intptr_class | uint32_t mono_get_intptr_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.int_class / System.IntPtr (_DAT_01221e68 = +0x28) in the sequential MonoDefaults getter block starting at 0x01221e40.
+// RVAs: retail_167=0x00A75A00, steam_167=0x00A75720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_intptr_class = 44728u;
+
+// [function] mono_get_int64_class | uint32_t mono_get_int64_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.int64_class (_DAT_01221e70 = +0x30), called by ScriptHost_InvokeDelegate and MonoScriptHost_VariantToMonoObject.
+// RVAs: retail_167=0x00A75A10, steam_167=0x00A75730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_int64_class = 44729u;
+
+// [function] mono_get_uint64_class | uint32_t mono_get_uint64_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.uint64_class (_DAT_01221e74 = +0x34), called by StoreUInt64ArrayResultIfClassPresent.
+// RVAs: retail_167=0x00A75A20, steam_167=0x00A75740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_uint64_class = 44730u;
+
+// [function] mono_get_single_class | uint32_t mono_get_single_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.single_class (_DAT_01221e78 = +0x38), called by MonoScriptHost_VariantToMonoObject.
+// RVAs: retail_167=0x00A75A30, steam_167=0x00A75750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_single_class = 44731u;
+
+// [function] mono_get_double_class | uint32_t mono_get_double_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.double_class (_DAT_01221e7c = +0x3c), called by ScriptHost_InvokeDelegate.
+// RVAs: retail_167=0x00A75A40, steam_167=0x00A75760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_double_class = 44732u;
+
+// [function] mono_get_string_class | uint32_t mono_get_string_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns mono_defaults.string_class (_DAT_01221e84 = +0x44), called by WindowsIdentity_GetRoles and String_InternalSplit.
+// RVAs: retail_167=0x00A75A50, steam_167=0x00A75770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_string_class = 44733u;
+
+// [function] mono_markup_get_attribute_value | uint32_t mono_markup_get_attribute_value(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up an attribute value by name in GMarkup attribute name/value arrays, called twice by 0x00A75AD0.
+// RVAs: retail_167=0x00A75A70, steam_167=0x00A75790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_markup_get_attribute_value = 44735u;
+
+// [function] mono_runtime_config_start_element | void mono_runtime_config_start_element(uint32_t param_1,char *param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): GMarkup start_element handler for runtime config XML checking 'configuration', 'startup', and 'requiredRuntime' tags.
+// RVAs: retail_167=0x00A75AD0, steam_167=0x00A757F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_config_start_element = 44736u;
+
+// [function] mono_runtime_config_end_element | void mono_runtime_config_end_element(uint32_t param_1,char *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): GMarkup end_element handler for runtime config XML decrementing depth for 'configuration' and 'startup' tags.
+// RVAs: retail_167=0x00A75B90, steam_167=0x00A758B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_config_end_element = 44737u;
+
+// [function] mono_domain_parse_runtime_config | uint32_t mono_domain_parse_runtime_config(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads and parses executable or embedded runtime config XML via mono_g_markup_parse_context_parse using parser table 0x01093d48.
+// RVAs: retail_167=0x00A75BD0, steam_167=0x00A758F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_parse_runtime_config = 44738u;
+
+// [function] mono_domain_free_runtime_config | void mono_domain_free_runtime_config(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees the parsed runtime config struct (supported runtimes GSList, required runtime string, and container), called by 0x00A75D60.
+// RVAs: retail_167=0x00A75CC0, steam_167=0x00A759E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_free_runtime_config = 44739u;
+
+// [function] mono_get_runtime_by_version | void * mono_get_runtime_by_version(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Searches the MonoRuntimeInfo table at 0x01093cc8 (containing 'v1.0.3705', stride 0x20) by version string.
+// RVAs: retail_167=0x00A75D00, steam_167=0x00A75A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_runtime_by_version = 44740u;
+
+// [function] mono_domain_get_supported_runtimes | void mono_domain_get_supported_runtimes(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resolves supported and required runtime entries from config XML via 0x00A75BD0 and 0x00A75D00, called by mono_defaults_init_core.
+// RVAs: retail_167=0x00A75D60, steam_167=0x00A75A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_domain_get_supported_runtimes = 44741u;
+
+// [function] mono_get_runtime_info | uint32_t mono_get_runtime_info(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the active MonoRuntimeInfo pointer (_DAT_011f52b8), called by DefaultConfig_get_machine_config_path and Dns_GetHostByAddr_internal.
+// RVAs: retail_167=0x00A75E20, steam_167=0x00A75B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_runtime_info = 44742u;
+
+// [function] mono_jit_info_table_find | int mono_jit_info_table_find(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary searches domain->jit_info_array (+0x78) under lock, falls back to root_domain (_DAT_011f52b4) and dynamic table lookup 0x00A75020.
+// RVAs: retail_167=0x00A75E30, steam_167=0x00A75B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_jit_info_table_find = 44743u;
+
 // [function] mono_defaults_init_core | int mono_defaults_init_core(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/domain.c: initializes mono_defaults.* mscorlib types
 // RVAs: retail_167=0x00A75ED0, steam_167=0x00A75BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_defaults_init_core = 44744u;
+
+// [function] mono_init | void mono_init(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Thin public wrapper calling mono_defaults_init_core (mono_init_internal), called by mono_interp_init.
+// RVAs: retail_167=0x00A76BF0, steam_167=0x00A76910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_init = 44745u;
 
 // [function] ves_icall_System_Environment_get_ExitCode | uint32_t ves_icall_System_Environment_get_ExitCode(void)
 // [verified: script binding table] Mono corlib internal call: System.Environment::get_ExitCode
@@ -57112,6 +59792,11 @@ inline constexpr uint32_t ves_icall_System_Environment_GetOSVersionString = 4474
 // [verified: script binding table] Mono corlib internal call: System.Environment::get_ProcessorCount
 // RVAs: retail_167=0x00A76C90, steam_167=0x00A769B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Environment_get_ProcessorCount = 44749u;
+
+// [function] mono_exception_from_name_domain | int mono_exception_from_name_domain(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates and initializes a MonoException in the specified domain via mono_class_from_name, mono_object_new, and 'o != NULL' assertion in mono/metadata/exception.c.
+// RVAs: retail_167=0x00A76CB0, steam_167=0x00A769D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_exception_from_name_domain = 44750u;
 
 // [function] mono_get_exception_type_load | void mono_get_exception_type_load(uint32_t param_1,void *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/exception.c: System.TypeLoadException
@@ -57268,6 +59953,11 @@ inline constexpr uint32_t mono_get_exception_bad_image_format = 44781u;
 // RVAs: retail_167=0x00A77AC0, steam_167=0x00A777E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_get_exception_stack_overflow = 44782u;
 
+// [function] mono_io_convert_mode | uint32_t mono_io_convert_mode(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Maps System.IO.FileMode enum values to Win32 creation dispositions, warning 'System.IO.FileMode has unknown value 0x%x'; called by MonoIO_Open.
+// RVAs: retail_167=0x00A77B20, steam_167=0x00A77840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_io_convert_mode = 44783u;
+
 // [function] mono_io_get_file_stat | void mono_io_get_file_stat(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/file-io.c: called by MonoIO.GetFileStat
 // RVAs: retail_167=0x00A77B80, steam_167=0x00A778A0, ea_169=unmapped, origin_169=unmapped
@@ -57282,6 +59972,16 @@ inline constexpr uint32_t ves_icall_System_IO_MonoIO_CreateDirectory = 44785u;
 // [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::RemoveDirectory(string,System.IO.MonoIOError&)
 // RVAs: retail_167=0x00A77C50, steam_167=0x00A77970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_IO_MonoIO_RemoveDirectory = 44786u;
+
+// [function] mono_io_file_error_to_win32 | uint32_t mono_io_file_error_to_win32(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Maps GFileError enum values to Win32 error codes (ERROR_ACCESS_DENIED=5, ERROR_FILE_NOT_FOUND=2, etc.), called by 0x00A77D60.
+// RVAs: retail_167=0x00A77C80, steam_167=0x00A779A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_io_file_error_to_win32 = 44787u;
+
+// [function] mono_io_find_directory_entries | int mono_io_find_directory_entries(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Enumerates directory entries matching a glob spec via mono_g_pattern_spec_new and mono_g_pattern_match_string, called by MonoIO_GetFileSystemEntries.
+// RVAs: retail_167=0x00A77D60, steam_167=0x00A77A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_io_find_directory_entries = 44789u;
 
 // [function] ves_icall_System_IO_MonoIO_GetFileSystemEntries | int ves_icall_System_IO_MonoIO_GetFileSystemEntries(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5)
 // [verified: script binding table] Mono corlib internal call: System.IO.MonoIO::GetFileSystemEntries
@@ -57458,15 +60158,60 @@ inline constexpr uint32_t ves_icall_System_GC_GetTotalMemory = 44823u;
 // RVAs: retail_167=0x00A789E0, steam_167=0x00A786F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_GC_SuppressFinalize = 44824u;
 
+// [function] mono_gchandle_alloc_slot | uint32_t mono_gchandle_alloc_slot(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and grows a HandleData bitmap/entries table slot (size 0x20 initial) for weak or strong GC handles in mono/metadata/gc.c.
+// RVAs: retail_167=0x00A78A70, steam_167=0x00A78780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gchandle_alloc_slot = 44825u;
+
 // [function] mono_gchandle_get_target_internal | uint32_t mono_gchandle_get_target_internal(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/gc.c: unwraps pinned GCHandle slot
 // RVAs: retail_167=0x00A78D60, steam_167=0x00A78A70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_gchandle_get_target_internal = 44826u;
 
+// [function] mono_gchandle_set_target | void mono_gchandle_set_target(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Updates the target object of an existing GCHandle in gc_handles, managing disappearing links for weak handles; called by GCHandle_GetTargetHandle.
+// RVAs: retail_167=0x00A78DD0, steam_167=0x00A78AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gchandle_set_target = 44827u;
+
 // [function] mono_gchandle_is_in_domain | bool __cdecl mono_gchandle_is_in_domain(uint32_t gchandle, void *domain)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A78E50, steam_167=0x00A78B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_gchandle_is_in_domain = 44828u;
+
+// [function] mono_gchandle_free | void mono_gchandle_free(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees a GCHandle slot in gc_handles, unregistering disappearing links for weak handles or clearing strong entry and bitmap bit.
+// RVAs: retail_167=0x00A78EE0, steam_167=0x00A78BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gchandle_free = 44829u;
+
+// [function] mono_gchandle_free_domain | void mono_gchandle_free_domain(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Releases all weak and strong GCHandles belonging to a given MonoDomain across gc_handles; called by mono_domain_finalize.
+// RVAs: retail_167=0x00A78F70, steam_167=0x00A78C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gchandle_free_domain = 44830u;
+
+// [function] mono_gchandles_cleanup | void mono_gchandles_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees all HandleData bitmaps, entries, and domain_ids arrays in gc_handles (0x11969e0..0x1196a2c); called by mono_cleanup (0x00A75500).
+// RVAs: retail_167=0x00A79010, steam_167=0x00A78D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gchandles_cleanup = 44831u;
+
+// [function] mono_gc_init | void mono_gc_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes the three GC/finalizer critical sections and registers strong gc_handles roots with GC_add_roots.
+// RVAs: retail_167=0x00A79090, steam_167=0x00A78DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_init = 44833u;
+
+// [function] mono_gc_cleanup | void mono_gc_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Shuts down GC finalizer helper and deletes the three GC/finalizer critical sections initialized in 0x00A79090.
+// RVAs: retail_167=0x00A790D0, steam_167=0x00A78DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_cleanup = 44834u;
+
+// [function] mono_gc_is_finalizer_thread | bool mono_gc_is_finalizer_thread(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks whether the given thread equals the stored finalizer thread handle (_DAT_011f5310).
+// RVAs: retail_167=0x00A79100, steam_167=0x00A78E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_is_finalizer_thread = 44835u;
+
+// [function] mono_gc_finalize_object | void mono_gc_finalize_object(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Finalizes a tracked object, asserting 'GC_base (obj) == (char*)obj - offset' in mono/metadata/gc.c and unregistering via GC_register_finalizer.
+// RVAs: retail_167=0x00A79110, steam_167=0x00A78E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_finalize_object = 44836u;
 
 // [function] ves_icall_System_GC_ReRegisterForFinalize | void ves_icall_System_GC_ReRegisterForFinalize(void)
 // [verified: script binding table] Mono corlib internal call: System.GC::ReRegisterForFinalize
@@ -57497,6 +60242,16 @@ inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_Free
 // [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.GCHandle::GetAddrOfPinnedObject
 // RVAs: retail_167=0x00A79390, steam_167=0x00A790A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_GCHandle_GetAddrOfPinnedObject = 44842u;
+
+// [function] mono_gc_finalize_domain_objects | void mono_gc_finalize_domain_objects(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Drains domain->finalizable_objects_hash (+0xa0) by invoking 0x00A79110 on each entry, runs mono_gc_invoke_finalizers, and signals the completion event.
+// RVAs: retail_167=0x00A793D0, steam_167=0x00A790E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_finalize_domain_objects = 44843u;
+
+// [function] mono_gc_finalize_domain | uint32_t mono_gc_finalize_domain(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Runs GC collection via thunk_GC_gcollect and invokes 0x00A793D0 to finalize objects in a domain; called by mono_domain_finalize.
+// RVAs: retail_167=0x00A79470, steam_167=0x00A79180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_finalize_domain = 44844u;
 
 // [function] ves_icall_System_Double_ParseImpl | uint32_t ves_icall_System_Double_ParseImpl(char *param_1,double *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Double::ParseImpl
@@ -57617,6 +60372,16 @@ inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_WriteTo
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::build_metadata
 // RVAs: retail_167=0x00A7AC80, steam_167=0x00A7A980, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_build_metadata = 44868u;
+
+// [function] mono_icall_get_caller_frame | uint32_t mono_icall_get_caller_frame(int param_1,uint32_t param_2,uint32_t param_3,int param_4,int *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Stack-walk callback used by 0x00A7ACC0 to capture the immediate caller frame after skipping the frame in *param_5.
+// RVAs: retail_167=0x00A7AC90, steam_167=0x00A7A990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_get_caller_frame = 44869u;
+
+// [function] mono_icall_type_from_name | uint32_t mono_icall_type_from_name(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a type name and resolves its assembly from either the parsed name or caller stack frame (anchored by mono/metadata/icall.c:1066); called by Type_internal_from_name.
+// RVAs: retail_167=0x00A7ACC0, steam_167=0x00A7A9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_type_from_name = 44870u;
 
 // [function] ves_icall_System_Type_internal_from_name | int ves_icall_System_Type_internal_from_name(uint32_t param_1,char param_2)
 // [verified: script binding table] Mono corlib internal call: System.Type::internal_from_name
@@ -57948,6 +60713,16 @@ inline constexpr uint32_t ves_icall_System_Reflection_MonoCMethod_InternalInvoke
 // RVAs: retail_167=0x00A7D2B0, steam_167=0x00A7CFE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Runtime_Remoting_RemotingServices_InternalExecute = 44937u;
 
+// [function] mono_enum_read_value | uint64_t mono_enum_read_value(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads and sign/zero-extends an enum's underlying integer value by MonoTypeEnum (4..11) in mono/metadata/icall.c; called by System_Enum_ToObject.
+// RVAs: retail_167=0x00A7D630, steam_167=0x00A7D360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_enum_read_value = 44938u;
+
+// [function] mono_enum_write_value | void mono_enum_write_value(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Writes a 1-, 2-, 4-, or 8-byte enum underlying value by MonoTypeEnum (4..11) in mono/metadata/icall.c; called by System_Enum_ToObject.
+// RVAs: retail_167=0x00A7D6A0, steam_167=0x00A7D3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_enum_write_value = 44939u;
+
 // [function] ves_icall_System_Enum_ToObject | uint32_t ves_icall_System_Enum_ToObject(int *param_1,uint32_t *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Enum::ToObject
 // RVAs: retail_167=0x00A7D710, steam_167=0x00A7D440, ea_169=unmapped, origin_169=unmapped
@@ -58058,15 +60833,30 @@ inline constexpr uint32_t ves_icall_System_Reflection_Assembly_get_ManifestModul
 // RVAs: retail_167=0x00A7F240, steam_167=0x00A7EF70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceNames = 44961u;
 
+// [function] mono_icall_create_version | uint32_t mono_icall_create_version(uint32_t param_1,uint8_t param_2,uint8_t param_3,uint8_t param_4,uint8_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Caches System.Version class and .ctor(int,int,int,int) method and constructs a Version object; called by Assembly_GetReferencedAssemblies.
+// RVAs: retail_167=0x00A7F2E0, steam_167=0x00A7F010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_create_version = 44962u;
+
 // [function] ves_icall_System_Reflection_Assembly_GetReferencedAssemblies | int ves_icall_System_Reflection_Assembly_GetReferencedAssemblies(int *param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetReferencedAssemblies
 // RVAs: retail_167=0x00A7F3D0, steam_167=0x00A7F100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetReferencedAssemblies = 44963u;
 
+// [function] mono_icall_add_namespace_string | void mono_icall_add_namespace_string(uint32_t param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hash-table foreach callback inserting a MonoString for each namespace key into the output array for Assembly_GetNamespaces.
+// RVAs: retail_167=0x00A7F600, steam_167=0x00A7F330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_add_namespace_string = 44964u;
+
 // [function] ves_icall_System_Reflection_Assembly_GetNamespaces | uint32_t ves_icall_System_Reflection_Assembly_GetNamespaces(int *param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetNamespaces
 // RVAs: retail_167=0x00A7F640, steam_167=0x00A7F370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetNamespaces = 44965u;
+
+// [function] mono_icall_build_filename | uint32_t mono_icall_build_filename(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Joins directory and file strings with a backslash separator, checking 'dir != NULL' and 'file != NULL' in mono/metadata/icall.c; called by Assembly_GetFilesInternal.
+// RVAs: retail_167=0x00A7F6B0, steam_167=0x00A7F3E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_build_filename = 44966u;
 
 // [function] ves_icall_System_Reflection_Assembly_GetManifestResourceInternal | uint32_t ves_icall_System_Reflection_Assembly_GetManifestResourceInternal(int param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::GetManifestResourceInternal
@@ -58123,6 +60913,11 @@ inline constexpr uint32_t ves_icall_System_Reflection_Assembly_GetCallingAssembl
 // RVAs: retail_167=0x00A7FEF0, steam_167=0x00A7FC20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_MonoType_getFullName = 44977u;
 
+// [function] mono_icall_fill_assembly_name | void mono_icall_fill_assembly_name(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates a System.Reflection.AssemblyName object including Version (0x00A7F2E0), codebase URI, and CultureInfo:CreateSpecificCulture(string).
+// RVAs: retail_167=0x00A7FF60, steam_167=0x00A7FC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_fill_assembly_name = 44978u;
+
 // [function] ves_icall_System_Reflection_Assembly_FillName | void ves_icall_System_Reflection_Assembly_FillName(int param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Assembly::FillName
 // RVAs: retail_167=0x00A80110, steam_167=0x00A7FE40, ea_169=unmapped, origin_169=unmapped
@@ -58177,6 +60972,11 @@ inline constexpr uint32_t ves_icall_System_Reflection_Module_get_MDStreamVersion
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Module::InternalGetTypes
 // RVAs: retail_167=0x00A80A40, steam_167=0x00A80770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Module_InternalGetTypes = 44989u;
+
+// [function] mono_memberref_is_method | bool mono_memberref_is_method(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes a MemberRef metadata signature blob and returns true if calling convention is not FIELD (0x06); called by Module_ResolveMethodToken/FieldToken/MemberToken.
+// RVAs: retail_167=0x00A80A80, steam_167=0x00A807B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_memberref_is_method = 44990u;
 
 // [function] ves_icall_System_Reflection_Module_ResolveTypeToken | int ves_icall_System_Reflection_Module_ResolveTypeToken(int param_1,uint32_t param_2,uint32_t *param_3)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Module::ResolveTypeToken
@@ -58238,10 +61038,20 @@ inline constexpr uint32_t ves_icall_System_Delegate_CreateDelegate_internal_2 = 
 // RVAs: retail_167=0x00A810C0, steam_167=0x00A80DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_DateTime_GetNow = 45002u;
 
+// [function] mono_icall_timezone_calc_transition_day | void mono_icall_timezone_calc_transition_day(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes the day-of-month for a SYSTEMTIME DST transition rule with leap-year handling; called by CurrentSystemTimeZone_GetTimeZoneData.
+// RVAs: retail_167=0x00A81100, steam_167=0x00A80E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_timezone_calc_transition_day = 45003u;
+
 // [function] ves_icall_System_CurrentSystemTimeZone_GetTimeZoneData | uint32_t ves_icall_System_CurrentSystemTimeZone_GetTimeZoneData(int *param_1,int *param_2)
 // [verified: script binding table] Mono corlib internal call: System.CurrentSystemTimeZone::GetTimeZoneData
 // RVAs: retail_167=0x00A81200, steam_167=0x00A80F30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_CurrentSystemTimeZone_GetTimeZoneData = 45004u;
+
+// [function] mono_buffer_array_byte_length | int mono_buffer_array_byte_length(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes total byte length of a primitive MonoArray from bounds/length and element type code; called by Buffer_BlockCopyInternal.
+// RVAs: retail_167=0x00A81480, steam_167=0x00A811B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_buffer_array_byte_length = 45005u;
 
 // [function] ves_icall_System_Buffer_ByteLengthInternal | int ves_icall_System_Buffer_ByteLengthInternal(uint32_t *param_1)
 // [verified: script binding table] Mono corlib internal call: System.Buffer::ByteLengthInternal
@@ -58428,6 +61238,11 @@ inline constexpr uint32_t ves_icall_System_Char_GetDataTablePointers = 45041u;
 // RVAs: retail_167=0x00A82210, steam_167=0x00A81F40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Assembly_MonoDebugger_GetMethodToken = 45042u;
 
+// [function] mono_icall_get_type_modifiers | int mono_icall_get_type_modifiers(uint32_t param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and populates a System.Type[] (_DAT_01221eac) of optional or required custom modifiers; called by ParameterInfo/MonoPropertyInfo_GetTypeModifiers.
+// RVAs: retail_167=0x00A82220, steam_167=0x00A81F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_get_type_modifiers = 45043u;
+
 // [function] ves_icall_System_Reflection_ParameterInfo_GetTypeModifiers | void ves_icall_System_Reflection_ParameterInfo_GetTypeModifiers(int param_1,uint8_t param_2)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.ParameterInfo::GetTypeModifiers
 // RVAs: retail_167=0x00A822E0, steam_167=0x00A82010, ea_169=unmapped, origin_169=unmapped
@@ -58488,6 +61303,11 @@ inline constexpr uint32_t find_method_icall = 45054u;
 // RVAs: retail_167=0x00A82890, steam_167=0x00A825C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t icall_desc_compare = 45055u;
 
+// [function] mono_icall_format_class_name | int mono_icall_format_class_name(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Formats 'namespace.name' from MonoClass fields (+0x38, +0x34) into a caller buffer; called by mono_lookup_internal_call.
+// RVAs: retail_167=0x00A828D0, steam_167=0x00A82600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_icall_format_class_name = 45056u;
+
 // [function] mono_icall_sig_type_to_mono_type | int mono_icall_sig_type_to_mono_type(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A82BF0, steam_167=0x00A82920, ea_169=unmapped, origin_169=unmapped
@@ -58503,10 +61323,150 @@ inline constexpr uint32_t mono_create_icall_signature = 45058u;
 // RVAs: retail_167=0x00A82EF0, steam_167=0x00A82C20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_find_jit_icall_by_name = 45059u;
 
+// [function] mono_cli_rva_image_map | int mono_cli_rva_image_map(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Maps a PE RVA to its raw image file offset using section headers at iinfo+0xfc (count +0xf8, stride 0x28); called by 0x00A83260 and 0x00A832B0.
+// RVAs: retail_167=0x00A83050, steam_167=0x00A82D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_cli_rva_image_map = 45060u;
+
+// [function] mono_images_init | void mono_images_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes images_mutex (0x11f5380), creates the four loaded-image hash tables, and reads MONO_DEBUG_ASSEMBLY_UNLOAD env var.
+// RVAs: retail_167=0x00A830A0, steam_167=0x00A82DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_images_init = 45061u;
+
+// [function] mono_images_cleanup | void mono_images_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Deletes images_mutex (0x11f5380) and frees the four loaded-image hash tables initialized in 0x00A830A0; called by mono_cleanup.
+// RVAs: retail_167=0x00A83120, steam_167=0x00A82E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_images_cleanup = 45062u;
+
+// [function] mono_image_ensure_section_idx | uint32_t mono_image_ensure_section_idx(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Ensures a PE section table pointer is mapped, asserting 'section < iinfo->cli_section_count' in mono/metadata/image.c.
+// RVAs: retail_167=0x00A83160, steam_167=0x00A82E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_ensure_section_idx = 45063u;
+
+// [function] mono_image_load_section_tables | uint32_t mono_image_load_section_tables(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and loads PE section headers (0x28 bytes each) and mapped section table pointers from image raw data.
+// RVAs: retail_167=0x00A831D0, steam_167=0x00A82F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_load_section_tables = 45064u;
+
+// [function] mono_image_load_cli_header | uint32_t mono_image_load_cli_header(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Maps and copies the CLI header into iinfo+0x104 using mono_cli_rva_image_map (0x00A83050).
+// RVAs: retail_167=0x00A83260, steam_167=0x00A82F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_load_cli_header = 45065u;
+
+// [function] mono_image_load_metadata | uint32_t mono_image_load_metadata(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Maps the 'BSJB' CLI metadata root and parses version info and '#~', '#Strings', '#US', '#Blob' stream headers.
+// RVAs: retail_167=0x00A832B0, steam_167=0x00A82FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_load_metadata = 45066u;
+
+// [function] mono_image_load_tables | uint32_t mono_image_load_tables(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c load_tables: parses metadata table valid bitmask and heap flags with assert strings 'bits in valid must be zero above 0x2d (II - 23.1.6)' and '(const void *) image->tables_base == (const void *) rows'.
+// RVAs: retail_167=0x00A83510, steam_167=0x00A83240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_load_tables = 45067u;
+
+// [function] mono_image_init | void mono_image_init(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_init: initializes image mempool (+0x30) and metadata lookup hash tables (+0x294..+0x2cc), called by do_mono_image_load.
+// RVAs: retail_167=0x00A83760, steam_167=0x00A83490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_init = 45070u;
+
+// [function] mono_image_loaded | uint32_t mono_image_loaded(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_loaded: locks images mutex (0x011f5380) and looks up image by name in loaded_images_hash (0x011f5378).
+// RVAs: retail_167=0x00A83960, steam_167=0x00A83690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_loaded = 45071u;
+
+// [function] mono_image_close | void mono_image_close(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_close: decrements image refcount and removes from loaded image hashes when logging 'Unloading image %s [%p].' / '%s - UNLOADED'.
+// RVAs: retail_167=0x00A83A20, steam_167=0x00A83740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_close = 45073u;
+
+// [function] mono_image_get_entry_point | uint32_t mono_image_get_entry_point(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_get_entry_point: returns entry point token from image_info (+0x2c) at offset +0x118, called by Assembly_get_EntryPoint and ExecuteAssembly.
+// RVAs: retail_167=0x00A841F0, steam_167=0x00A83F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_entry_point = 45074u;
+
+// [function] mono_image_get_public_key | uint32_t mono_image_get_public_key(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_get_public_key: reads column 6 (public key blob) of row 0 in MONO_TABLE_ASSEMBLY (+0x1e4) and returns blob pointer and decoded size.
+// RVAs: retail_167=0x00A84200, steam_167=0x00A83F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_public_key = 45075u;
+
 // [function] mono_image_get_filename | const char * __cdecl mono_image_get_filename(void *image)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A84270, steam_167=0x00A83F80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_image_get_filename = 45076u;
+
+// [function] mono_image_get_table_info | int mono_image_get_table_info(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_get_table_info: bounds-checks table_id < 0x2d and returns &image->tables[table_id] (stride 0xc at +0x64).
+// RVAs: retail_167=0x00A84280, steam_167=0x00A83F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_table_info = 45077u;
+
+// [function] mono_table_info_get_rows | uint32_t mono_table_info_get_rows(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_table_info_get_rows: returns table->rows masked with 0xffffff from MonoTableInfo (+0x4).
+// RVAs: retail_167=0x00A842A0, steam_167=0x00A83FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_table_info_get_rows = 45078u;
+
+// [function] mono_image_get_assembly | uint32_t mono_image_get_assembly(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_get_assembly: returns MonoImage::assembly (+0x290), called by MonoScriptHost_LoadAssemblies.
+// RVAs: retail_167=0x00A842B0, steam_167=0x00A83FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_assembly = 45079u;
+
+// [function] mono_image_is_dynamic | uint8_t mono_image_is_dynamic(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_is_dynamic: returns bit 1 (dynamic flag) of MonoImage flags byte at +0x10.
+// RVAs: retail_167=0x00A842C0, steam_167=0x00A83FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_is_dynamic = 45080u;
+
+// [function] mono_image_has_authenticode_entry | uint32_t mono_image_has_authenticode_entry(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_has_authenticode_entry: checks PE security data directory (image_info +0x98/+0x9c) is present with size >= 9.
+// RVAs: retail_167=0x00A842D0, steam_167=0x00A83FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_has_authenticode_entry = 45081u;
+
+// [function] mono_image_rva_map | int mono_image_rva_map(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_rva_map: maps an RVA across PE sections in image_info (+0xf8/+0xfc/+0x100), loading the section on demand.
+// RVAs: retail_167=0x00A842F0, steam_167=0x00A84000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_rva_map = 45082u;
+
+// [function] mono_image_register | int mono_image_register(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c register_image: registers a MonoImage by name, module_name, and guid in loaded_images_hash / refonly hashes under images mutex, closing duplicate on collision.
+// RVAs: retail_167=0x00A84370, steam_167=0x00A84080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_register = 45083u;
+
+// [function] mono_image_open_full | int mono_image_open_full(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_open_full: validates 'fname != NULL', canonicalizes path, checks loaded image cache for refonly/normal tables, opens and registers image.
+// RVAs: retail_167=0x00A84430, steam_167=0x00A84140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_open_full = 45084u;
+
+// [function] mono_image_open | void mono_image_open(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_open: wrapper forwarding to mono_image_open_full with refonly=0.
+// RVAs: retail_167=0x00A84500, steam_167=0x00A84210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_open = 45085u;
+
+// [function] mono_image_get_resource | uint32_t * mono_image_get_resource(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_get_resource: maps cli_header resources directory (image_info +0x11c/+0x120) via mono_image_rva_map and returns resource length and data pointer.
+// RVAs: retail_167=0x00A84520, steam_167=0x00A84230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_resource = 45086u;
+
+// [function] mono_image_load_file_for_image | int mono_image_load_file_for_image(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_load_file_for_image: resolves MONO_TABLE_FILE (+0x22c) entry relative to image dirname, caches opened MonoImage in image->files (+0x28c).
+// RVAs: retail_167=0x00A84570, steam_167=0x00A84280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_load_file_for_image = 45087u;
+
+// [function] mono_image_load_modules | void mono_image_load_modules(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c load_modules: iterates MONO_TABLE_FILE (+0x22c) entries excluding CONTAINS_NO_METADATA to populate image->modules (+0x284).
+// RVAs: retail_167=0x00A84710, steam_167=0x00A84420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_load_modules = 45088u;
+
+// [function] do_mono_image_load | int do_mono_image_load(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c do_mono_image_load: calls mono_image_init, validates MZ/PE headers, and copies PE header into image_info; called by mono_image_open_from_data_full.
+// RVAs: retail_167=0x00A848F0, steam_167=0x00A84600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t do_mono_image_load = 45089u;
+
+// [function] mono_image_open_from_data | void mono_image_open_from_data(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_open_from_data: wrapper forwarding to mono_image_open_from_data_full with refonly=0.
+// RVAs: retail_167=0x00A84B50, steam_167=0x00A84860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_open_from_data = 45090u;
+
+// [function] mono_loader_cleanup | void mono_loader_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_loader_cleanup: frees TLS index _g_loaderErrorTlsIndex, paired with neighbor mono_loader_init.
+// RVAs: retail_167=0x00A84B90, steam_167=0x00A848A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_loader_cleanup = 45091u;
 
 // [function] mono_loader_get_last_error | void mono_loader_get_last_error(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: reads thread-local loader error record from g_loaderErrorTlsIndex
@@ -58518,15 +61478,80 @@ inline constexpr uint32_t mono_loader_get_last_error = 45092u;
 // RVAs: retail_167=0x00A84BB0, steam_167=0x00A848C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_loader_clear_error = 45093u;
 
+// [function] mono_loader_error_prepare_exception | uint32_t mono_loader_error_prepare_exception(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_loader_error_prepare_exception: switches on loader error type to construct TypeLoad/MissingMethod/MissingField/FileNotFound exceptions and clears TLS error.
+// RVAs: retail_167=0x00A84BF0, steam_167=0x00A84900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_loader_error_prepare_exception = 45094u;
+
+// [function] mono_inflate_generic_signature | uint32_t * mono_inflate_generic_signature(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c inflate_generic_signature: allocates duplicate MonoMethodSignature and inflates return and parameter types via generic type inflater, called by mono_method_signature.
+// RVAs: retail_167=0x00A84DF0, steam_167=0x00A84B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_inflate_generic_signature = 45096u;
+
+// [function] mono_inflate_generic_header | uint32_t * mono_inflate_generic_header(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c inflate_generic_header: allocates duplicate method header in image mempool and inflates local variable types, called by GetOrCreateMethodBodyHeader.
+// RVAs: retail_167=0x00A84F00, steam_167=0x00A84C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_inflate_generic_header = 45097u;
+
+// [function] mono_lookup_pinvoke_call | void mono_lookup_pinvoke_call(uint16_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_lookup_pinvoke_call: asserts 'method->flags & METHOD_ATTRIBUTE_PINVOKE_IMPL', resolves ImplMap entry point, and reports 'EntryPointNotFoundException' on failure.
+// RVAs: retail_167=0x00A85050, steam_167=0x00A84D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_lookup_pinvoke_call = 45098u;
+
+// [function] mono_free_method | void mono_free_method(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_free_method: checks method->dynamic (0x200) and frees name, signature/header, wrapper_data, and MonoMethod struct.
+// RVAs: retail_167=0x00A85150, steam_167=0x00A84E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_free_method = 45100u;
+
+// [function] mono_method_get_wrapper_data | uint32_t mono_method_get_wrapper_data(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_method_get_wrapper_data: asserts 'method->wrapper_type != MONO_WRAPPER_NONE' and 'id <= GPOINTER_TO_UINT (*data)', returning method_data[id].
+// RVAs: retail_167=0x00A851D0, steam_167=0x00A84EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_wrapper_data = 45101u;
+
+// [function] mono_stack_walk | void mono_stack_walk(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_stack_walk: invokes installed stack walk callback with include_il=1, called by mono_thread_interruption_checkpoint.
+// RVAs: retail_167=0x00A85280, steam_167=0x00A84F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_stack_walk = 45103u;
+
+// [function] mono_stack_walk_no_il | void mono_stack_walk_no_il(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_stack_walk_no_il: invokes installed stack walk callback with include_il=0, called by Assembly_GetCallingAssembly.
+// RVAs: retail_167=0x00A852A0, steam_167=0x00A84FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_stack_walk_no_il = 45104u;
+
+// [function] mono_install_stack_walk | void mono_install_stack_walk(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_install_stack_walk: sets global stack walk function pointer (0x01196b34), called by mono_interp_init.
+// RVAs: retail_167=0x00A852C0, steam_167=0x00A84FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_stack_walk = 45105u;
+
 // [function] mono_stack_walk_get_caller | uint32_t mono_stack_walk_get_caller(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/icall.c: called by MethodBase.GetCurrentMethod / GetExecutingAssembly
 // RVAs: retail_167=0x00A852E0, steam_167=0x00A84FF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_stack_walk_get_caller = 45107u;
 
+// [function] mono_image_get_name | uint32_t mono_image_get_name(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/image.c mono_image_get_name: returns MonoImage::module_name (+0x18), positioned immediately before mono_image_get_filename.
+// RVAs: retail_167=0x00A84260, steam_167=0x00A85370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_name = 45108u;
+
+// [function] mono_method_get_class | uint32_t mono_method_get_class(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_method_get_class: returns MonoMethod::klass (+0x8).
+// RVAs: retail_167=0x00A85660, steam_167=0x00A85380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_class = 45109u;
+
 // [function] GetOrCreateMethodBodyHeader
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A85670, steam_167=0x00A85390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetOrCreateMethodBodyHeader = 45110u;
+
+// [function] mono_method_get_index | uint32_t mono_method_get_index(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_method_get_index: returns 1-based MethodDef table row index (token & 0xffffff) for a MonoMethod, resolving it from klass->methods if needed.
+// RVAs: retail_167=0x00A857C0, steam_167=0x00A854E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_index = 45111u;
+
+// [function] mono_loader_set_error_assembly_load | void mono_loader_set_error_assembly_load(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_loader_set_error_assembly_load: stores error type 3 in _g_loaderErrorTlsIndex and logs "Could not load file or assembly '%s' or one of its dependencies.".
+// RVAs: retail_167=0x00A85830, steam_167=0x00A85550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_loader_set_error_assembly_load = 45112u;
 
 // [function] mono_loader_set_error_message | void mono_loader_set_error_message(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: stores kind=1 loader error message into g_loaderErrorTlsIndex
@@ -58537,6 +61562,71 @@ inline constexpr uint32_t mono_loader_set_error_message = 45114u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: stores kind=2 type-load error into g_loaderErrorTlsIndex
 // RVAs: retail_167=0x00A85950, steam_167=0x00A85670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_loader_set_error_type_load = 45115u;
+
+// [function] mono_field_from_memberref | int mono_field_from_memberref(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c field_from_memberref: resolves MemberRef field token with warnings 'Missing field %s in class %s (typeref index %d)' and 'field load from %x'.
+// RVAs: retail_167=0x00A85990, steam_167=0x00A856B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_field_from_memberref = 45116u;
+
+// [function] mono_field_from_token | int mono_field_from_token(int *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_field_from_token: checks field_cache (+0x29c) under mono_loader_mutex and dispatches MemberRef (0x0a000000) to field_from_memberref, called by ResolveFieldToken.
+// RVAs: retail_167=0x00A85AF0, steam_167=0x00A85810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_field_from_token = 45117u;
+
+// [function] mono_find_method_in_class | uint32_t mono_find_method_in_class(uint8_t *param_1,uint8_t *param_2,uint8_t *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c find_method_in_class: searches class methods matching name/signature with assert 'from_class->method.count == in_class->method.count'.
+// RVAs: retail_167=0x00A85C10, steam_167=0x00A85930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_find_method_in_class = 45118u;
+
+// [function] mono_find_method | int mono_find_method(int param_1,char *param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c find_method: walks class hierarchy/interfaces for explicit or normal method matches with asserts 'from_class->interface_count == in_class->interface_count'.
+// RVAs: retail_167=0x00A85D60, steam_167=0x00A85A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_find_method = 45119u;
+
+// [function] mono_dllmap_insert | void mono_dllmap_insert(uint32_t param_1,int param_2,uint8_t *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_dllmap_insert: inserts dll/target mapping entry into global (0x011f53a4) or image (+0x310) dllmap hash table under mono_loader_mutex.
+// RVAs: retail_167=0x00A85F90, steam_167=0x00A85CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_dllmap_insert = 45120u;
+
+// [function] mono_get_method_full | int mono_get_method_full(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_get_method_full: looks up token in image->method_cache (+0x294) under mono_loader_mutex and calls mono_get_method_from_token on miss.
+// RVAs: retail_167=0x00A860D0, steam_167=0x00A85DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_method_full = 45121u;
+
+// [function] mono_method_get_param_names | void mono_method_get_param_names(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_method_get_param_names: initializes names array to empty strings and populates parameter names from MONO_TABLE_PARAM via MethodDef paramList.
+// RVAs: retail_167=0x00A86150, steam_167=0x00A85E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_param_names = 45122u;
+
+// [function] mono_method_get_param_token | uint32_t mono_method_get_param_token(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_method_get_param_token: computes MONO_TOKEN_PARAM_DEF (0x08000000 | row) for a method parameter, called by MemberInfo_get_MetadataToken.
+// RVAs: retail_167=0x00A862F0, steam_167=0x00A86010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_param_token = 45123u;
+
+// [function] mono_method_get_marshal_info | void mono_method_get_marshal_info(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_method_get_marshal_info: initializes param_count+1 marshal spec slots and populates them from method parameter metadata, called by get_retval_marshal.
+// RVAs: retail_167=0x00A86380, steam_167=0x00A860A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_get_marshal_info = 45124u;
+
+// [function] mono_get_method | void mono_get_method(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_get_method: wrapper forwarding to mono_get_method_full with generic context NULL, called by ResolveMethodToken and get_EntryPoint.
+// RVAs: retail_167=0x00A86570, steam_167=0x00A86290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_method = 45125u;
+
+// [function] mono_method_from_memberref | uint16_t * mono_method_from_memberref(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c method_from_memberref: resolves MemberRef method token with diagnostics 'Memberref parent unknown: class: %d, index %d' and 'Missing method %s in assembly %s, type %s'.
+// RVAs: retail_167=0x00A86590, steam_167=0x00A862B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_from_memberref = 45126u;
+
+// [function] mono_method_from_methodspec | int mono_method_from_methodspec(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c method_from_methodspec: reads MONO_TABLE_METHODSPEC (+0x268) and resolves/inflates generic method with assert 'method->is_inflated'.
+// RVAs: retail_167=0x00A86A50, steam_167=0x00A86770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_from_methodspec = 45127u;
+
+// [function] mono_get_method_from_token | uint16_t * mono_get_method_from_token(int param_1,uint32_t *param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/loader.c mono_get_method_from_token: dispatches token table 0x06 (MethodDef), 0x2b (MethodSpec), and 0x0a (MemberRef) with assert 'table == MONO_TABLE_MEMBERREF'.
+// RVAs: retail_167=0x00A86CD0, steam_167=0x00A869F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_method_from_token = 45128u;
 
 // [function] mono_culture_construct_datetime_format | int mono_culture_construct_datetime_format(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/locales.c: called by CultureInfo.construct_datetime_format
@@ -58653,6 +61743,16 @@ inline constexpr uint32_t ves_icall_System_Globalization_CompareInfo_internal_in
 // RVAs: retail_167=0x00A882C0, steam_167=0x00A87FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_String_InternalReplace_string_string_CompareInfo = 45157u;
 
+// [function] mono_signature_no_pinvoke | uint32_t * mono_signature_no_pinvoke(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c signature_no_pinvoke: if sig->pinvoke (bit 0x100) is set, duplicates MonoMethodSignature into image mempool and clears pinvoke flag.
+// RVAs: retail_167=0x00A88360, steam_167=0x00A88080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_signature_no_pinvoke = 45160u;
+
+// [function] cominterop_method_signature | uint32_t * cominterop_method_signature(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c cominterop_method_signature: duplicates signature for COM interop prepending IntPtr 'this' argument and adjusting slot count for non-void return.
+// RVAs: retail_167=0x00A883C0, steam_167=0x00A880E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cominterop_method_signature = 45161u;
+
 // [function] cominterop_get_function_pointer
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("cominterop_get_function_pointer")
 // RVAs: retail_167=0x00A884B0, steam_167=0x00A881D0, ea_169=unmapped, origin_169=unmapped
@@ -58677,6 +61777,11 @@ inline constexpr uint32_t cominterop_get_method_interface = 45165u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: frees marshal cache table, g_loadTypeInfoTlsIndex, and marshal critical section
 // RVAs: retail_167=0x00A88720, steam_167=0x00A88440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_marshal_cleanup = 45166u;
+
+// [function] mono_delegate_free_ftnptr | void mono_delegate_free_ftnptr(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_delegate_free_ftnptr: removes delegate ftnptr from marshal hash table (0x011f53d8), clears it via InterlockedExchange, and asserts 'ji' in marshal.c.
+// RVAs: retail_167=0x00A888D0, steam_167=0x00A885F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_delegate_free_ftnptr = 45169u;
 
 // [function] mono_array_to_savearray | uint32_t mono_array_to_savearray(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_array_to_savearray")
@@ -58743,10 +61848,125 @@ inline constexpr uint32_t mono_string_to_byvalstr = 45181u;
 // RVAs: retail_167=0x00A88EC0, steam_167=0x00A88BF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_string_to_byvalwstr = 45182u;
 
+// [function] mono_mb_free | void mono_mb_free(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_free: frees MonoMethodBuilder locals GSList, and if not finalized frees method, name, code buffer, and builder struct.
+// RVAs: retail_167=0x00A88F60, steam_167=0x00A88C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_free = 45183u;
+
+// [function] mono_mb_new | int * mono_mb_new(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_new: asserts 'klass != NULL' and 'name != NULL', allocates MonoMethodBuilder (0x20), MonoMethod (0x28), and initial 40-byte IL buffer.
+// RVAs: retail_167=0x00A88FA0, steam_167=0x00A88CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_new = 45184u;
+
+// [function] mono_mb_create_method | uint32_t * mono_mb_create_method(int *param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_create_method: asserts 'mb != NULL', copies MonoMethod, name, IL code, and locals into klass->image->mempool under mono_loader_lock.
+// RVAs: retail_167=0x00A890C0, steam_167=0x00A88DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_create_method = 45186u;
+
+// [function] mono_mb_emit_byte | void mono_mb_emit_byte(int param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_byte: grows IL buffer by 1.5x when needed and appends 1 byte to mb->code (+0x1c).
+// RVAs: retail_167=0x00A89290, steam_167=0x00A88FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_byte = 45188u;
+
+// [function] mono_mb_emit_i4 | void mono_mb_emit_i4(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_i4: grows IL buffer by 1.5x when needed and appends a little-endian 32-bit integer.
+// RVAs: retail_167=0x00A892D0, steam_167=0x00A89000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_i4 = 45189u;
+
+// [function] mono_mb_emit_i2 | void mono_mb_emit_i2(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_i2: grows IL buffer by 1.5x when needed and appends a little-endian 16-bit integer.
+// RVAs: retail_167=0x00A89340, steam_167=0x00A89070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_i2 = 45190u;
+
+// [function] mono_mb_emit_ldstr | void mono_mb_emit_ldstr(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_ldstr: emits CIL opcode 0x72 (CEE_LDSTR) followed by stored string data index.
+// RVAs: retail_167=0x00A893F0, steam_167=0x00A89120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_ldstr = 45192u;
+
+// [function] mono_mb_emit_ldarg | void mono_mb_emit_ldarg(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_ldarg: emits CEE_LDARG_0..3 (0x02..0x05) for index < 4, CEE_LDARG_S for index < 0x100, or wide ldarg.
+// RVAs: retail_167=0x00A89410, steam_167=0x00A89140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_ldarg = 45193u;
+
+// [function] mono_mb_emit_ldarg_addr | void mono_mb_emit_ldarg_addr(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_ldarg_addr: emits CIL opcode 0x0f (CEE_LDARGA_S) for index < 0x100 or wide ldarga.
+// RVAs: retail_167=0x00A89500, steam_167=0x00A89230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_ldarg_addr = 45194u;
+
+// [function] mono_mb_emit_ldloc_addr | void mono_mb_emit_ldloc_addr(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_ldloc_addr: emits CIL opcode 0x12 (CEE_LDLOCA_S) for index < 0x100 or wide ldloca.
+// RVAs: retail_167=0x00A895E0, steam_167=0x00A89310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_ldloc_addr = 45195u;
+
+// [function] mono_mb_emit_ldloc | void mono_mb_emit_ldloc(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_ldloc: emits CEE_LDLOC_0..3 (0x06..0x09) for index < 4 or short/wide ldloc.
+// RVAs: retail_167=0x00A896C0, steam_167=0x00A893F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_ldloc = 45196u;
+
+// [function] mono_mb_emit_stloc | void mono_mb_emit_stloc(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_stloc: emits CEE_STLOC_0..3 (0x0a..0x0d) for index < 4 or short/wide stloc.
+// RVAs: retail_167=0x00A897B0, steam_167=0x00A894E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_stloc = 45197u;
+
+// [function] mono_mb_emit_icon | void mono_mb_emit_icon(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_icon: emits CEE_LDC_I4_M1..7 (0x16..0x1e), CEE_LDC_I4_S (0x1f), or CEE_LDC_I4 (0x20) + int32.
+// RVAs: retail_167=0x00A898A0, steam_167=0x00A895D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_icon = 45198u;
+
+// [function] mono_mb_emit_branch | uint32_t mono_mb_emit_branch(int param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_branch: emits branch opcode, records patch offset, and writes 4-byte 0 placeholder.
+// RVAs: retail_167=0x00A89930, steam_167=0x00A89660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_branch = 45199u;
+
+// [function] mono_mb_emit_short_branch | uint32_t mono_mb_emit_short_branch(int param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_short_branch: emits branch opcode, records patch offset, and writes 1-byte placeholder.
+// RVAs: retail_167=0x00A89980, steam_167=0x00A896B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_short_branch = 45200u;
+
+// [function] mono_mb_patch_branch | void mono_mb_patch_branch(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_patch_branch: patches 4-byte little-endian relative branch displacement (pos - target - 4) into mb->code.
+// RVAs: retail_167=0x00A899F0, steam_167=0x00A89720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_patch_branch = 45201u;
+
+// [function] mono_mb_emit_ptr | void mono_mb_emit_ptr(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_ptr: emits Mono custom prefix 0xf0 followed by CEE_MONO_LDPTR (0x02) and pointer data index.
+// RVAs: retail_167=0x00A89A30, steam_167=0x00A89760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_ptr = 45202u;
+
+// [function] mono_mb_emit_icall | void mono_mb_emit_icall(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c mono_mb_emit_icall: emits Mono custom prefix 0xf0 followed by CEE_MONO_ICALL (0x00) and icall data index.
+// RVAs: retail_167=0x00A89BA0, steam_167=0x00A898D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_emit_icall = 45204u;
+
+// [function] mono_type_to_ldind | uint32_t mono_type_to_ldind(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c type_to_ldind: maps MonoTypeEnum to CIL ldind_* opcode, with string 'unknown type 0x%02x in type_to_ldind'.
+// RVAs: retail_167=0x00A89DF0, steam_167=0x00A89B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_to_ldind = 45207u;
+
+// [function] mono_type_to_stind | uint32_t mono_type_to_stind(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata/marshal.c type_to_stind: maps MonoTypeEnum to CIL stind_* opcode, with string 'unknown type 0x%02x in type_to_stind'.
+// RVAs: retail_167=0x00A89F00, steam_167=0x00A89C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_to_stind = 45208u;
+
+// [function] mono_mb_create_and_cache | int mono_mb_create_and_cache(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c helper that acquires loader/marshal locks, checks the cache hash table, creates the method via s3al_fn_45186 on miss, and registers it in both the cache and wrapper-target map (_DAT_011f5418).
+// RVAs: retail_167=0x00A8A6E0, steam_167=0x00A8A410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mb_create_and_cache = 45219u;
+
+// [function] mono_marshal_method_from_wrapper | int mono_marshal_method_from_wrapper(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c lookup that checks the wrapper_type bits (offset 0x1c & 0x7c) and resolves the wrapped method from _DAT_011f5418 under the marshal critical section (0x11f53e4).
+// RVAs: retail_167=0x00A8A8D0, steam_167=0x00A8A600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_method_from_wrapper = 45222u;
+
 // [function] mono_delegate_end_invoke | uint32_t mono_delegate_end_invoke(uint32_t *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_delegate_end_invoke")
 // RVAs: retail_167=0x00A8A910, steam_167=0x00A8A640, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_delegate_end_invoke = 45223u;
+
+// [function] mono_marshal_get_delegate_end_invoke | int mono_marshal_get_delegate_end_invoke(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by the assertion string 'method && method->klass->parent == mono_defaults.multicastdelegate_class && !strcmp (method->name, "EndInvoke")'.
+// RVAs: retail_167=0x00A8AC30, steam_167=0x00A8A960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_delegate_end_invoke = 45225u;
 
 // [function] mono_remoting_wrapper | uint32_t mono_remoting_wrapper(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_remoting_wrapper")
@@ -58773,10 +61993,45 @@ inline constexpr uint32_t mono_marshal_set_domain_by_id = 45232u;
 // RVAs: retail_167=0x00A8B480, steam_167=0x00A8B1B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_marshal_check_domain_image = 45234u;
 
+// [function] mono_marshal_get_xappdomain_dispatch | int mono_marshal_get_xappdomain_dispatch(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder that caches and returns slot 3 (MONO_WRAPPER_XDOMAIN_DISPATCH) of image->remoting_invoke_cache (offset 0x2d4), called by mono_marshal_get_xappdomain_invoke (0x00A97780).
+// RVAs: retail_167=0x00A8B4D0, steam_167=0x00A8B200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_xappdomain_dispatch = 45235u;
+
+// [function] emit_marshal_boolean | uint32_t emit_marshal_boolean(uint32_t param_1,int *param_2,uint32_t param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410) for MONO_TYPE_BOOLEAN (2), anchored by 'marshalling bool as native type %x is currently not supported'.
+// RVAs: retail_167=0x00A8C870, steam_167=0x00A8C5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_boolean = 45236u;
+
+// [function] emit_marshal_scalar | void emit_marshal_scalar(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410) for scalar MonoTypeEnum cases (3..0xd, 0x18, 0x19, 0x1b), handling action 1 (ldarg) and action 3 (ldind).
+// RVAs: retail_167=0x00A8CA10, steam_167=0x00A8C740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_scalar = 45237u;
+
+// [function] mono_marshal_emit_managed_wrapper | void mono_marshal_emit_managed_wrapper(int param_1,int *param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c emitter anchored by 'return type 0x%02x unknown' and 'mono_thread_interruption_checkpoint', calling emit_marshal (0x00A95410) four times for mono_marshal_get_managed_wrapper (0x00A8D0B0).
+// RVAs: retail_167=0x00A8CA70, steam_167=0x00A8C7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_emit_managed_wrapper = 45238u;
+
+// [function] mono_marshal_get_managed_wrapper | int mono_marshal_get_managed_wrapper(int param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by '!mono_method_signature (method)->pinvoke' and 'method != NULL', called by mono_delegate_to_ftnptr.
+// RVAs: retail_167=0x00A8D0B0, steam_167=0x00A8CDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_managed_wrapper = 45239u;
+
 // [function] mono_upgrade_remote_class_wrapper
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_upgrade_remote_class_wrapper")
 // RVAs: retail_167=0x00A8D560, steam_167=0x00A8D260, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_upgrade_remote_class_wrapper = 45240u;
+
+// [function] mono_marshal_get_synchronized_wrapper | uint8_t * mono_marshal_get_synchronized_wrapper(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by 'Monitor:Enter' and 'Monitor:Exit', checking wrapper type 0x10 and caching in image offset 0x2d8.
+// RVAs: retail_167=0x00A8D590, steam_167=0x00A8D290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_synchronized_wrapper = 45241u;
+
+// [function] mono_marshal_get_unbox_wrapper | int mono_marshal_get_unbox_wrapper(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by 'sig->hasthis', creating wrapper type 0x16 (MONO_WRAPPER_UNBOX) and caching in image offset 0x2dc.
+// RVAs: retail_167=0x00A8DA60, steam_167=0x00A8D760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_unbox_wrapper = 45242u;
 
 // [function] mono_marshal_free | void mono_marshal_free(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_marshal_free")
@@ -58978,6 +62233,11 @@ inline constexpr uint32_t ves_icall_System_ComObject_SetIUnknown = 45282u;
 // RVAs: retail_167=0x00A8E480, steam_167=0x00A8E170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_class_get_marshal_info = 45283u;
 
+// [function] mono_type_native_stack_size | uint32_t mono_type_native_stack_size(int *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c function at line 0x2925 anchored by 't != NULL' and 'type 0x%02x unknown', computing native stack size and alignment for a MonoType.
+// RVAs: retail_167=0x00A8E4E0, steam_167=0x00A8E1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_native_stack_size = 45284u;
+
 // [function] mono_delegate_to_ftnptr | int mono_delegate_to_ftnptr(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_delegate_to_ftnptr")
 // RVAs: retail_167=0x00A8E9F0, steam_167=0x00A8E6E0, ea_169=unmapped, origin_169=unmapped
@@ -58993,10 +62253,45 @@ inline constexpr uint32_t mono_string_builder_to_utf8 = 45289u;
 // RVAs: retail_167=0x00A8F690, steam_167=0x00A8F380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_delegate_begin_invoke = 45294u;
 
+// [function] mono_marshal_get_delegate_begin_invoke | int mono_marshal_get_delegate_begin_invoke(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by the assertion string 'method && method->klass->parent == mono_defaults.multicastdelegate_class && !strcmp (method->name, "BeginInvoke")'.
+// RVAs: retail_167=0x00A8F820, steam_167=0x00A8F510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_delegate_begin_invoke = 45295u;
+
+// [function] emit_marshal_custom | uint32_t emit_marshal_custom(uint32_t param_1,int param_2,int param_3,uint32_t param_4,int *param_5,int param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410) for MONO_NATIVE_CUSTOM (0x2c), anchored by 'ICustomMarshaler' and 'CleanUpNativeData'.
+// RVAs: retail_167=0x00A90BF0, steam_167=0x00A908E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_custom = 45297u;
+
+// [function] emit_marshal_string | uint32_t emit_marshal_string(uint32_t param_1,int param_2,uint32_t param_3,int *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410) for MONO_TYPE_STRING (0xe), anchored by 'string marshalling conversion %d not implemented'.
+// RVAs: retail_167=0x00A91420, steam_167=0x00A91110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_string = 45298u;
+
+// [function] emit_marshal_com_interface | uint32_t emit_marshal_com_interface(int *param_1,int *param_2,uint32_t param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410), anchored by 'ComInteropProxy', 'GetTransparentProxy', and 'Marshalling of COM Objects is not yet implemented.'.
+// RVAs: retail_167=0x00A91BA0, steam_167=0x00A91890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_com_interface = 45300u;
+
+// [function] emit_marshal_variant | uint32_t emit_marshal_variant(uint32_t param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410), anchored by 'GetObjectForNativeVariant' and 'GetNativeVariantForObject'.
+// RVAs: retail_167=0x00A91FC0, steam_167=0x00A91CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_variant = 45301u;
+
+// [function] emit_marshal_ptr | void emit_marshal_ptr(int *param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410), anchored by 'Can not marshal \'parameter #%d\': Pointers can not reference marshaled structures. Use byref instead.'.
+// RVAs: retail_167=0x00A922E0, steam_167=0x00A91FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_ptr = 45302u;
+
 // [function] ves_icall_System_Runtime_InteropServices_Marshal_SizeOf | uint32_t ves_icall_System_Runtime_InteropServices_Marshal_SizeOf(int param_1)
 // [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::SizeOf
 // RVAs: retail_167=0x00A923C0, steam_167=0x00A920B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_SizeOf = 45303u;
+
+// [function] mono_marshal_get_struct_to_ptr | int mono_marshal_get_struct_to_ptr(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by 'StructureToPtr' and 'stoptr', caching at marshal_info offset 0xc and called by ves_icall_System_Runtime_InteropServices_Marshal_StructureToPtr.
+// RVAs: retail_167=0x00A92870, steam_167=0x00A92560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_struct_to_ptr = 45304u;
 
 // [function] ves_icall_System_Runtime_InteropServices_Marshal_StructureToPtr | void ves_icall_System_Runtime_InteropServices_Marshal_StructureToPtr(uint32_t *param_1,int param_2,uint8_t param_3)
 // [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::StructureToPtr
@@ -59023,15 +62318,80 @@ inline constexpr uint32_t ves_icall_System_Runtime_InteropServices_Marshal_Destr
 // RVAs: retail_167=0x00A92F20, steam_167=0x00A92C10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_marshal_asany = 45309u;
 
+// [function] emit_marshal_asany | uint32_t emit_marshal_asany(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410) for MONO_NATIVE_ASANY (0x28), anchored by 't->type == MONO_TYPE_OBJECT' and calling mono_marshal_asany.
+// RVAs: retail_167=0x00A93110, steam_167=0x00A92E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_asany = 45311u;
+
+// [function] emit_marshal_vtype | uint32_t emit_marshal_vtype(int *param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410) for value types, anchored by '!t->byref' and 'm->retobj_var'.
+// RVAs: retail_167=0x00A93290, steam_167=0x00A92F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_vtype = 45312u;
+
+// [function] emit_marshal_object | uint32_t emit_marshal_object(uint32_t *param_1,int param_2,int *param_3,uint32_t param_4,uint32_t param_5,int *param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410), anchored by 'Marshalling of type object is not implemented' and 'stringbuilder marshalling conversion %d not implemented'.
+// RVAs: retail_167=0x00A93800, steam_167=0x00A934F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_object = 45313u;
+
+// [function] emit_marshal_array | uint32_t emit_marshal_array(int *param_1,uint32_t param_2,int param_3,int *param_4,uint32_t param_5,int *param_6,int param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c handler called by emit_marshal (0x00A95410), anchored by 'Byref array marshalling to managed code is not implemented.' and '[MarshalAs] attribute required to marshal arrays to managed code.'.
+// RVAs: retail_167=0x00A942A0, steam_167=0x00A93F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal_array = 45314u;
+
+// [function] emit_marshal | uint32_t emit_marshal(uint32_t param_1,uint32_t param_2,uint32_t *param_3,int *param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c dispatcher that loads type marshal info and routes by spec->native (0x2c, 0x28) and MonoTypeEnum to emit_marshal_* handlers.
+// RVAs: retail_167=0x00A95410, steam_167=0x00A95100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_marshal = 45315u;
+
+// [function] mono_marshal_emit_native_wrapper | void mono_marshal_emit_native_wrapper(uint32_t param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c emitter anchored by 'return type 0x%02x unknown' that clones the signature with the pinvoke flag (0x100) and is called by mono_marshal_get_native_wrapper and mono_marshal_get_native_func_wrapper.
+// RVAs: retail_167=0x00A95690, steam_167=0x00A95380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_emit_native_wrapper = 45317u;
+
+// [function] mono_marshal_get_native_func_wrapper | int mono_marshal_get_native_func_wrapper(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by 'wrapper_native_%p', caching at image offset 0x2d0 and called by mono_ftnptr_to_delegate.
+// RVAs: retail_167=0x00A95C70, steam_167=0x00A95960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_native_func_wrapper = 45318u;
+
 // [function] mono_ftnptr_to_delegate
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_ftnptr_to_delegate")
 // RVAs: retail_167=0x00A95D90, steam_167=0x00A95A80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_ftnptr_to_delegate = 45319u;
 
+// [function] emit_struct_conv | void emit_struct_conv(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c recursive struct field marshalling emitter anchored by 'msize == info->native_size' and 'Type %s which is passed to unmanaged code must have a StructLayout attribute'.
+// RVAs: retail_167=0x00A966B0, steam_167=0x00A963A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t emit_struct_conv = 45321u;
+
+// [function] mono_cominterop_get_native_wrapper | int mono_cominterop_get_native_wrapper(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder anchored by 'GetInterface' and 'ThrowExceptionForHR', creating wrapper type 0x1b and caching at image offset 0x2e4.
+// RVAs: retail_167=0x00A96F90, steam_167=0x00A96C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_cominterop_get_native_wrapper = 45324u;
+
+// [function] mono_marshal_get_remoting_invoke | uint8_t * mono_marshal_get_remoting_invoke(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper selector at line 0xd48 anchored by 'ComInteropProxy', skipping wrapper types 8/10 and called by ves_icall_System_Delegate_CreateDelegate_internal.
+// RVAs: retail_167=0x00A97650, steam_167=0x00A97340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_remoting_invoke = 45326u;
+
+// [function] mono_marshal_get_xappdomain_invoke | int mono_marshal_get_xappdomain_invoke(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder at line 0xf66 called by mono_cominterop_get_proxy, invoking mono_marshal_get_xappdomain_dispatch (0x00A8B4D0) and mono_marshal_get_remoting_invoke (0x00A97650).
+// RVAs: retail_167=0x00A97780, steam_167=0x00A97470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_xappdomain_invoke = 45327u;
+
 // [function] mono_cominterop_get_proxy | uint8_t * mono_cominterop_get_proxy(uint8_t *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: invokes Mono.Interop.ComInteropProxy::CacheProxy
 // RVAs: retail_167=0x00A99480, steam_167=0x00A99170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_cominterop_get_proxy = 45328u;
+
+// [function] mono_marshal_get_native_wrapper | int mono_marshal_get_native_wrapper(uint16_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder at line 0x2000 anchored by 'mono_method_signature (method)->pinvoke' and '!pinvoke', called by ves_exec_method_with_context.
+// RVAs: retail_167=0x00A994C0, steam_167=0x00A991B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_native_wrapper = 45329u;
+
+// [function] mono_marshal_get_ptr_to_struct | int mono_marshal_get_ptr_to_struct(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono marshal.c wrapper builder at line 0x2315 anchored by 'PtrToStructure', caching at marshal_info offset 8 and called by ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure.
+// RVAs: retail_167=0x00A99A80, steam_167=0x00A99770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_marshal_get_ptr_to_struct = 45330u;
 
 // [function] ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure | void ves_icall_System_Runtime_InteropServices_Marshal_PtrToStructure(int param_1,uint32_t *param_2)
 // [verified: script binding table] Mono corlib internal call: System.Runtime.InteropServices.Marshal::PtrToStructure(intptr,object)
@@ -59053,50 +62413,520 @@ inline constexpr uint32_t mono_marshal_free_asany = 45333u;
 // RVAs: retail_167=0x00A99FC0, steam_167=0x00A99CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_marshal_init = 45334u;
 
+// [function] mono_mempool_new | void mono_mempool_new(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono mempool.c constructor allocating a default 0x2000-byte chunk via g_malloc and initializing pos/end/size/allocated header fields.
+// RVAs: retail_167=0x00A9A580, steam_167=0x00A9A270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mempool_new = 45335u;
+
+// [function] mono_mempool_destroy | void mono_mempool_destroy(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono mempool.c destructor iterating linked chunks and calling g_free when (flags & 2) == 0.
+// RVAs: retail_167=0x00A9A600, steam_167=0x00A9A2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mempool_destroy = 45337u;
+
+// [function] mono_mempool_invalidate | void mono_mempool_invalidate(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono mempool.c debug helper filling each chunk in the linked pool with 0x2a ('*') via memset.
+// RVAs: retail_167=0x00A9A630, steam_167=0x00A9A320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mempool_invalidate = 45338u;
+
+// [function] mono_mempool_alloc | uint32_t * mono_mempool_alloc(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono mempool.c 8-byte-aligned bump allocator growing with 0x2000-byte or oversized (size + 0x20) chunks via g_malloc.
+// RVAs: retail_167=0x00A9A660, steam_167=0x00A9A350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mempool_alloc = 45339u;
+
+// [function] mono_mempool_alloc0 | int mono_mempool_alloc0(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono mempool.c zero-initializing allocator that reserves 8-byte-aligned space (falling back to mono_mempool_alloc) and clears it with memset.
+// RVAs: retail_167=0x00A9A700, steam_167=0x00A9A3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mempool_alloc0 = 45340u;
+
+// [function] mono_mempool_strdup | uint32_t mono_mempool_strdup(uint32_t param_1,char *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono mempool.c string duplicator measuring strlen+1, allocating via mono_mempool_alloc, and copying with memcpy.
+// RVAs: retail_167=0x00A9A740, steam_167=0x00A9A430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_mempool_strdup = 45341u;
+
+// [function] mono_metadata_compute_size | int mono_metadata_compute_size(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c function computing the byte row size and packed column-size bitfield for a given metadata table index.
+// RVAs: retail_167=0x00A9A780, steam_167=0x00A9A470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_compute_size = 45342u;
+
+// [function] mono_metadata_compute_table_bases | void mono_metadata_compute_table_bases(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c routine iterating all 0x2d metadata tables and calling mono_metadata_compute_size (0x00A9A780) to populate base offsets and row sizes.
+// RVAs: retail_167=0x00A9B320, steam_167=0x00A9B010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_compute_table_bases = 45343u;
+
+// [function] mono_metadata_string_heap | void * mono_metadata_string_heap(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c accessor anchored by 'index < meta->heap_strings.size'.
+// RVAs: retail_167=0x00A9B370, steam_167=0x00A9B060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_string_heap = 45344u;
+
+// [function] mono_metadata_user_string | void * mono_metadata_user_string(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c accessor anchored by 'index < meta->heap_us.size'.
+// RVAs: retail_167=0x00A9B3B0, steam_167=0x00A9B0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_user_string = 45345u;
+
+// [function] mono_metadata_blob_heap | void * mono_metadata_blob_heap(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c accessor anchored by 'index < meta->heap_blob.size'.
+// RVAs: retail_167=0x00A9B3F0, steam_167=0x00A9B0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_blob_heap = 45346u;
+
+// [function] mono_metadata_decode_row | void mono_metadata_decode_row(int *param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c decoder anchored by 'res_size == count' that unpacks all columns of a metadata table row into a uint32 array.
+// RVAs: retail_167=0x00A9B430, steam_167=0x00A9B120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_decode_row = 45347u;
+
+// [function] mono_metadata_decode_row_col | uint32_t mono_metadata_decode_row_col(int *param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c decoder anchored by 'col < mono_metadata_table_count (bitfield)' that extracts a single column value from a metadata table row.
+// RVAs: retail_167=0x00A9B500, steam_167=0x00A9B1F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_decode_row_col = 45348u;
+
+// [function] mono_metadata_decode_blob_size | uint32_t mono_metadata_decode_blob_size(uint8_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c ECMA-335 compressed unsigned length decoder called by mono_method_signature, get_enum_info, and GetReferencedAssemblies.
+// RVAs: retail_167=0x00A9B5B0, steam_167=0x00A9B2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_decode_blob_size = 45349u;
+
+// [function] mono_metadata_decode_value | uint32_t mono_metadata_decode_value(uint8_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c ECMA-335 compressed unsigned integer decoder called by mono_metadata_decode_signed_value (0x00A9B650).
+// RVAs: retail_167=0x00A9B600, steam_167=0x00A9B2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_decode_value = 45350u;
+
+// [function] mono_metadata_decode_signed_value | uint32_t mono_metadata_decode_signed_value(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c decoder anchored by 'ival < 0x20000000' and 'compressed signed value appears to use 29 bits for compressed representation: %x (raw: %8x)'.
+// RVAs: retail_167=0x00A9B650, steam_167=0x00A9B340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_decode_signed_value = 45351u;
+
+// [function] mono_metadata_decode_table_row | void mono_metadata_decode_table_row(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c wrapper translating the row index via mono_metadata_translate_token_index (0x00A9B6E0) for uncompressed metadata before calling mono_metadata_decode_row.
+// RVAs: retail_167=0x00A9B800, steam_167=0x00A9B4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_decode_table_row = 45354u;
+
+// [function] mono_metadata_cleanup | void mono_metadata_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c shutdown routine destroying the four metadata hash tables (_DAT_011f54d8.._DAT_011f54e4).
+// RVAs: retail_167=0x00A9B8C0, steam_167=0x00A9B5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_cleanup = 45357u;
+
+// [function] mono_metadata_signature_alloc | int mono_metadata_signature_alloc(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c allocator taking image and param_count, allocating from image->mempool (offset 0x30) under loader lock and initializing sentinelpos to -1.
+// RVAs: retail_167=0x00A9BA10, steam_167=0x00A9B700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_signature_alloc = 45360u;
+
+// [function] mono_metadata_signature_dup | void mono_metadata_signature_dup(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono metadata.c helper duplicating a MonoMethodSignature via g_memdup(sig, sig->param_count * 4 + 0x10).
+// RVAs: retail_167=0x00A9BA50, steam_167=0x00A9B740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_signature_dup = 45361u;
+
+// [function] mono_metadata_parse_generic_param | int mono_metadata_parse_generic_param(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Asserts 'is_var || type == MONO_TYPE_MVAR' and 'index < generic_container->type_argc' in metadata.c while decoding a generic parameter from do_mono_metadata_parse_type.
+// RVAs: retail_167=0x00A9BC10, steam_167=0x00A9B900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_generic_param = 45372u;
+
 // [function] mono_metadata_compute_field_size | void mono_metadata_compute_field_size(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono metadata: asserts MONO_TABLE_METHOD / MONO_TABLE_TYPEDEF row-size formula
 // RVAs: retail_167=0x00A9BD60, steam_167=0x00A9BA50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_metadata_compute_field_size = 45373u;
+
+// [function] mono_metadata_parse_eh_sections | void mono_metadata_parse_eh_sections(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses aligned CorILMethod_Sect_EHTable exception-handling sections (0xc small / 0x18 fat clause sizes) and stores clause count in MonoMethodHeader+0xc.
+// RVAs: retail_167=0x00A9BDD0, steam_167=0x00A9BAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_eh_sections = 45374u;
+
+// [function] mono_method_header_get_code | uint32_t mono_method_header_get_code(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns header->code (+4) and optionally writes header->code_size (+0) and header->max_stack (+8) from a MonoMethodHeader.
+// RVAs: retail_167=0x00A9BF60, steam_167=0x00A9BC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_header_get_code = 45375u;
+
+// [function] mono_metadata_token_from_dor | uint32_t mono_metadata_token_from_dor(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes a TypeDefOrRef coded index (0->0x02000000, 1->0x01000000, 2->0x1b000000) and aborts on invalid tag in metadata.c line 0xb23.
+// RVAs: retail_167=0x00A9BF90, steam_167=0x00A9BC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_token_from_dor = 45376u;
+
+// [function] mono_metadata_typedef_from_field | int mono_metadata_typedef_from_field(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_TYPEDEF (+0x7c) column 4 (FieldList) to return the 1-based TypeDef row owning a field index.
+// RVAs: retail_167=0x00A9C0E0, steam_167=0x00A9BDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_typedef_from_field = 45380u;
+
+// [function] mono_metadata_typedef_from_method | int mono_metadata_typedef_from_method(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_TYPEDEF (+0x7c) column 5 (MethodList) to return the 1-based TypeDef row owning a method index.
+// RVAs: retail_167=0x00A9C180, steam_167=0x00A9BE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_typedef_from_method = 45381u;
+
+// [function] mono_metadata_interfaces_from_typedef_full | uint32_t mono_metadata_interfaces_from_typedef_full(int param_1,uint32_t param_2,uint32_t *param_3,int *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_INTERFACEIMPL (+0xd0) to collect implemented interface tokens for a TypeDef; called by mono_class_create_from_typedef.
+// RVAs: retail_167=0x00A9C210, steam_167=0x00A9BF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_interfaces_from_typedef_full = 45382u;
+
+// [function] mono_metadata_nested_in_typedef | uint32_t mono_metadata_nested_in_typedef(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_NESTEDCLASS (+0x250) column 0 and returns enclosing TypeDef token (column 1 | 0x02000000).
+// RVAs: retail_167=0x00A9C3E0, steam_167=0x00A9C0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_nested_in_typedef = 45383u;
+
+// [function] mono_metadata_nesting_typedef | uint32_t mono_metadata_nesting_typedef(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scans MONO_TABLE_NESTEDCLASS (+0x250) column 1 starting at param_3 to iterate nested types; called by mono_class_init.
+// RVAs: retail_167=0x00A9C460, steam_167=0x00A9C150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_nesting_typedef = 45384u;
 
 // [function] mono_metadata_packing_from_typedef | int mono_metadata_packing_from_typedef(int param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A9C4D0, steam_167=0x00A9C1C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_metadata_packing_from_typedef = 45385u;
 
+// [function] mono_metadata_custom_attrs_from_index | int mono_metadata_custom_attrs_from_index(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_CUSTOMATTRIBUTE (+0xf4) column 0 and rewinds to the first matching row, returning a 1-based index.
+// RVAs: retail_167=0x00A9C570, steam_167=0x00A9C260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_custom_attrs_from_index = 45386u;
+
+// [function] mono_metadata_declsec_from_index | int mono_metadata_declsec_from_index(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_DECLSECURITY (+0x10c) column 1 and rewinds to the first matching row, returning a 0-based index or -1.
+// RVAs: retail_167=0x00A9C610, steam_167=0x00A9C300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_declsec_from_index = 45387u;
+
 // [function] mono_type_size | int mono_type_size(int *param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/metadata.c: 'mono_type_size: type 0x%02x unknown'
 // RVAs: retail_167=0x00A9C6B0, steam_167=0x00A9C3A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_type_size = 45388u;
+
+// [function] mono_type_stack_size | uint32_t mono_type_stack_size(int *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes aligned stack slot size for a MonoType with metadata.c assertions 't != NULL', 'type 0x%02x unknown', and '!gclass->inst->is_open'.
+// RVAs: retail_167=0x00A9C850, steam_167=0x00A9C540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_stack_size = 45389u;
+
+// [function] mono_type_generic_inst_is_valuetype | uint32_t mono_type_generic_inst_is_valuetype(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Asserts 'type->type == MONO_TYPE_GENERICINST' in metadata.c and returns bit 3 (valuetype) of container_class flags at +0x14.
+// RVAs: retail_167=0x00A9C9D0, steam_167=0x00A9C6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_generic_inst_is_valuetype = 45390u;
+
+// [function] mono_metadata_generic_class_is_valuetype | uint32_t mono_metadata_generic_class_is_valuetype(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns bit 3 (valuetype) of gclass->container_class flags at +0x14.
+// RVAs: retail_167=0x00A9CA10, steam_167=0x00A9C700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_generic_class_is_valuetype = 45391u;
+
+// [function] mono_object_get_class | uint32_t mono_object_get_class(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns obj->vtable->klass (*(undefined4 *)*param_1).
+// RVAs: retail_167=0x00AA1930, steam_167=0x00A9C7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_get_class = 45393u;
+
+// [function] mono_metadata_type_hash_full | uint32_t mono_metadata_type_hash_full(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Recursively hashes a MonoType handling PTR, VALUETYPE/CLASS/SZARRAY (g_str_hash of name), ARRAY, and GENERICINST.
+// RVAs: retail_167=0x00A9CB20, steam_167=0x00A9C820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_type_hash_full = 45396u;
+
+// [function] mono_metadata_generic_param_equal | uint32_t mono_metadata_generic_param_equal(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares two MonoGenericParam structs on param number (+0xe) and owner (+0x0), honoring ignore_owner flag.
+// RVAs: retail_167=0x00A9CBE0, steam_167=0x00A9C8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_generic_param_equal = 45397u;
+
+// [function] mono_metadata_type_dup | uint32_t * mono_metadata_type_dup(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and copies an 8-byte MonoType from the image mempool under mono_loader_lock, asserting against PTR/ARRAY/FNPTR in metadata.c.
+// RVAs: retail_167=0x00A9CCC0, steam_167=0x00A9C9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_type_dup = 45399u;
+
+// [function] mono_metadata_encode_value | void mono_metadata_encode_value(uint32_t param_1,uint8_t *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes an unsigned integer into the 1-, 2-, or 4-byte ECMA-335 compressed integer format and advances the end pointer.
+// RVAs: retail_167=0x00A9CD20, steam_167=0x00A9CA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_encode_value = 45400u;
+
+// [function] mono_metadata_get_constant_index | uint32_t mono_metadata_get_constant_index(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Queries MONO_TABLE_CONSTANT (+0xe8) by HasConstant coded index and warns 'Not a valid token for the constant table: 0x%08x'.
+// RVAs: retail_167=0x00A9CD80, steam_167=0x00A9CA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_get_constant_index = 45401u;
+
+// [function] mono_metadata_events_from_typedef | int mono_metadata_events_from_typedef(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_EVENTMAP (+0x13c) to return the 0-based event range for a TypeDef, using MONO_TABLE_EVENT row count at +0x158 for the last entry.
+// RVAs: retail_167=0x00A9CE60, steam_167=0x00A9CB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_events_from_typedef = 45402u;
+
+// [function] mono_metadata_methods_from_event | int mono_metadata_methods_from_event(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_METHODSEMANTICS (+0x184) with Event tag (param_2*2+2) to locate event accessor methods.
+// RVAs: retail_167=0x00A9CF30, steam_167=0x00A9CC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_methods_from_event = 45403u;
+
+// [function] mono_metadata_properties_from_typedef | int mono_metadata_properties_from_typedef(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_PROPERTYMAP (+0x160) to return the 0-based property range for a TypeDef, using MONO_TABLE_PROPERTY row count at +0x17c for the last entry.
+// RVAs: retail_167=0x00A9D030, steam_167=0x00A9CD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_properties_from_typedef = 45404u;
+
+// [function] mono_metadata_methods_from_property | int mono_metadata_methods_from_property(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_METHODSEMANTICS (+0x184) with Property tag (param_2*2+2|1) to locate property accessor methods.
+// RVAs: retail_167=0x00A9D100, steam_167=0x00A9CE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_methods_from_property = 45405u;
+
+// [function] mono_metadata_implmap_from_method | int mono_metadata_implmap_from_method(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_IMPLMAP (+0x1b4) column 1 with MethodDef tag (param_2*2+2|1), returning a 1-based row index.
+// RVAs: retail_167=0x00A9D200, steam_167=0x00A9CF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_implmap_from_method = 45406u;
+
+// [function] mono_metadata_parse_marshal_spec | int * mono_metadata_parse_marshal_spec(int param_1,uint8_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a 0x10-byte MonoMarshalSpec (via g_malloc0 or image mempool) and decodes its compressed length and MonoMarshalNative byte.
+// RVAs: retail_167=0x00A9D270, steam_167=0x00A9CF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_marshal_spec = 45407u;
+
+// [function] mono_metadata_free_marshal_spec | void mono_metadata_free_marshal_spec(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees custom marshaler name/cookie strings when native type is 0x2c (MONO_NATIVE_CUSTOM) and frees the MonoMarshalSpec.
+// RVAs: retail_167=0x00A9D470, steam_167=0x00A9D170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_free_marshal_spec = 45408u;
+
+// [function] mono_type_to_unmanaged | int mono_type_to_unmanaged(int *param_1,int *param_2,uint32_t param_3,int param_4,int *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Maps a managed MonoType and MonoMarshalSpec to a native type, emitting 'cant marshal bool/object/array' and 'type 0x%02x not handled in marshal' errors.
+// RVAs: retail_167=0x00A9D4A0, steam_167=0x00A9D1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_to_unmanaged = 45409u;
+
+// [function] mono_metadata_get_marshal_info | void * mono_metadata_get_marshal_info(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Binary-searches MONO_TABLE_FIELDMARSHAL (+0x100) by HasFieldMarshal coded index and returns the blob heap entry after checking 'index < meta->heap_blob.size'.
+// RVAs: retail_167=0x00A9D8D0, steam_167=0x00A9D5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_get_marshal_info = 45410u;
+
+// [function] mono_metadata_get_generic_param_row | int mono_metadata_get_generic_param_row(int param_1,uint32_t param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scans MONO_TABLE_GENERICPARAM (+0x25c) for a TypeDef/MethodDef owner token and aborts with 'wrong token %x to get_generic_param_row'.
+// RVAs: retail_167=0x00A9DD40, steam_167=0x00A9DA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_get_generic_param_row = 45413u;
+
+// [function] mono_metadata_load_generic_param_constraints | void mono_metadata_load_generic_param_constraints(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls mono_metadata_get_generic_param_row and loads generic parameter constraints for each type_argc entry in the container.
+// RVAs: retail_167=0x00A9DE10, steam_167=0x00A9DB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_load_generic_param_constraints = 45414u;
+
+// [function] mono_metadata_load_generic_params | int mono_metadata_load_generic_params(int param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads MONO_TABLE_GENERICPARAM (+0x25c) to allocate a MonoGenericContainer and MonoGenericParam array, asserting 'container->parent == NULL || container->is_method'.
+// RVAs: retail_167=0x00A9DE80, steam_167=0x00A9DB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_load_generic_params = 45415u;
+
+// [function] mono_type_is_byref | uint32_t mono_type_is_byref(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the byref flag (bit 30 of MonoType+4); called by IC_Reflection_GetTypeClassification.
+// RVAs: retail_167=0x00A9E020, steam_167=0x00A9DD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_is_byref = 45416u;
 
 // [function] ves_icall_System_Threading_Thread_VolatileRead_intRef | uint32_t ves_icall_System_Threading_Thread_VolatileRead_intRef(uint32_t *param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::VolatileRead(int&), System.Threading.Thread::VolatileRead(intptr&), System.Threading.Thread::VolatileRead(object&) (+2 more)
 // RVAs: retail_167=0x00ABAA00, steam_167=0x00A9DD30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileRead_intRef = 45417u;
 
+// [function] mono_signature_get_return_type | uint32_t mono_signature_get_return_type(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns MonoMethodSignature->ret at offset +0xc.
+// RVAs: retail_167=0x00A9E030, steam_167=0x00A9DD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_signature_get_return_type = 45418u;
+
+// [function] mono_signature_get_params | uint32_t mono_signature_get_params(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Iterates MonoMethodSignature->params starting at +0x10 up to param_count at +0x4 using caller-held cursor.
+// RVAs: retail_167=0x00A9E040, steam_167=0x00A9DD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_signature_get_params = 45419u;
+
+// [function] mono_signature_get_param_count | uint16_t mono_signature_get_param_count(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns uint16 MonoMethodSignature->param_count at offset +0x4; called by IC_TaskControl_GetTaskContext.
+// RVAs: retail_167=0x00A9E080, steam_167=0x00A9DD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_signature_get_param_count = 45420u;
+
+// [function] mono_metadata_parse_typedef_or_ref | uint32_t mono_metadata_parse_typedef_or_ref(uint32_t param_1,uint8_t *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes a compressed uint and maps TypeDefOrRef tag 0/1/2 to token table, aborting on invalid tag at metadata.c line 0xb23.
+// RVAs: retail_167=0x00A9E0D0, steam_167=0x00A9DDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_typedef_or_ref = 45423u;
+
+// [function] mono_generic_inst_hash | uint32_t mono_generic_inst_hash(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hashes a MonoGenericInst over type_argv[0..type_argc-1] and is_open bit; registered for generic_inst_cache in mono_metadata_init.
+// RVAs: retail_167=0x00A9E170, steam_167=0x00A9DE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_inst_hash = 45424u;
+
+// [function] mono_generic_class_hash | int mono_generic_class_hash(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hashes a MonoGenericClass by combining container_class->byval_arg hash with mono_generic_inst_hash; registered in mono_metadata_init.
+// RVAs: retail_167=0x00A9E1C0, steam_167=0x00A9DED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_class_hash = 45425u;
+
+// [function] mono_generic_class_equal | void mono_generic_class_equal(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hash-table equality callback for MonoGenericClass registered for generic_class_cache in mono_metadata_init.
+// RVAs: retail_167=0x00A9E1F0, steam_167=0x00A9DF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_class_equal = 45426u;
+
+// [function] mono_metadata_parse_type_full | int * mono_metadata_parse_type_full(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint16_t param_4,char *param_5,uint32_t *param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses BYREF (0x10), PINNED (0x45), and custom modifiers under mono_loader_lock, asserting 'count<(1<<6)' in metadata.c.
+// RVAs: retail_167=0x00A9E210, steam_167=0x00A9DF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_type_full = 45427u;
+
+// [function] mono_metadata_parse_method_signature_full | uint32_t * mono_metadata_parse_method_signature_full(uint32_t param_1,uint32_t param_2,int param_3,uint8_t *param_4,uint32_t *param_5,uint32_t param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a method signature blob handling generic arity and vararg sentinel errors ('found sentinel for methoddef or no vararg method').
+// RVAs: retail_167=0x00A9E510, steam_167=0x00A9E220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_method_signature_full = 45429u;
+
+// [function] mono_metadata_parse_method_signature | void mono_metadata_parse_method_signature(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Forwards directly to mono_metadata_parse_method_signature_full with generic_container set to NULL.
+// RVAs: retail_167=0x00A9E800, steam_167=0x00A9E510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_method_signature = 45430u;
+
+// [function] mono_metadata_inflate_generic_inst | int mono_metadata_inflate_generic_inst(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns inst if closed (bit 22 clear) or inflates and interns a MonoGenericInst in _DAT_011f54dc (generic_inst_cache).
+// RVAs: retail_167=0x00A9E930, steam_167=0x00A9E640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_inflate_generic_inst = 45432u;
+
+// [function] mono_metadata_parse_generic_inst | int mono_metadata_parse_generic_inst(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a MonoGenericInst and interns it in _DAT_011f54dc (generic_inst_cache); called by generic class parsing.
+// RVAs: retail_167=0x00A9EB10, steam_167=0x00A9E820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_generic_inst = 45434u;
+
+// [function] do_mono_metadata_parse_generic_class | uint32_t do_mono_metadata_parse_generic_class(int *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses and interns a MonoGenericClass in _DAT_011f54e0 (generic_class_cache); called by do_mono_metadata_parse_type.
+// RVAs: retail_167=0x00A9ECB0, steam_167=0x00A9E9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t do_mono_metadata_parse_generic_class = 45436u;
+
+// [function] mono_metadata_parse_mh_full | uint32_t * mono_metadata_parse_mh_full(int param_1,uint32_t param_2,uint16_t *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a method body header and locals blob from MONO_TABLE_STANDALONESIG (+0x130), warning 'wrong signature for locals blob'.
+// RVAs: retail_167=0x00A9EDA0, steam_167=0x00A9EAB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_mh_full = 45437u;
+
 // [function] mono_metadata_type_equal_full | uint32_t mono_metadata_type_equal_full(int *param_1,int *param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A9F080, steam_167=0x00A9ED90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_metadata_type_equal_full = 45439u;
+
+// [function] mono_metadata_type_equal | void mono_metadata_type_equal(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Forwards directly to mono_metadata_type_equal_full with signature_only=0.
+// RVAs: retail_167=0x00A9F1C0, steam_167=0x00A9EED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_type_equal = 45440u;
+
+// [function] mono_metadata_signature_equal | bool mono_metadata_signature_equal(uint32_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares two MonoMethodSignature structs on hasthis, param_count, params, and return type using mono_metadata_type_equal_full(..., 1).
+// RVAs: retail_167=0x00A9F1E0, steam_167=0x00A9EEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_signature_equal = 45441u;
+
+// [function] mono_metadata_field_info | void mono_metadata_field_info(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up field layout offset in MONO_TABLE_FIELDLAYOUT (+0x124), RVA in MONO_TABLE_FIELDRVA (+0x1c0), and marshal info for a field.
+// RVAs: retail_167=0x00A9F260, steam_167=0x00A9EF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_field_info = 45442u;
+
+// [function] mono_metadata_parse_array | uint32_t *mono_metadata_parse_array(uint32_t param_1,uint32_t param_2,uint8_t *param_3,uint32_t *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a 0x10-byte MonoArrayType and parses element type, rank, and sizes; called by do_mono_metadata_parse_type.
+// RVAs: retail_167=0x00A9F390, steam_167=0x00A9F0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_array = 45443u;
+
+// [function] mono_metadata_type_hash | uint32_t mono_metadata_type_hash(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hash callback for MonoType registered for type_cache (_DAT_011f54d8) in mono_metadata_init.
+// RVAs: retail_167=0x00A9F520, steam_167=0x00A9F230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_type_hash = 45444u;
+
+// [function] mono_generic_inst_equal | uint32_t mono_generic_inst_equal(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Equality callback for MonoGenericInst comparing is_open, type_argc, and type_argv; registered for generic_inst_cache in mono_metadata_init.
+// RVAs: retail_167=0x00A9F570, steam_167=0x00A9F280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_inst_equal = 45445u;
+
+// [function] mono_metadata_init | void mono_metadata_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes the four metadata hash tables (type, generic_inst, generic_class caches) and inserts 0x22 builtin types; called by mono_defaults_init_core.
+// RVAs: retail_167=0x00A9F5F0, steam_167=0x00A9F300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_init = 45446u;
+
+// [function] mono_metadata_parse_signature_full | void mono_metadata_parse_signature_full(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Asserts 'mono_metadata_token_table(token) == MONO_TABLE_STANDALONESIG', reads MONO_TABLE_STANDALONESIG (+0x130), and calls mono_metadata_parse_method_signature_full.
+// RVAs: retail_167=0x00A9F670, steam_167=0x00A9F380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_signature_full = 45447u;
+
+// [function] mono_metadata_parse_signature | void mono_metadata_parse_signature(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Forwards directly to mono_metadata_parse_signature_full with generic_container set to NULL.
+// RVAs: retail_167=0x00A9F730, steam_167=0x00A9F440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_parse_signature = 45448u;
 
 // [function] do_mono_metadata_parse_type | uint32_t do_mono_metadata_parse_type(int *param_1,uint32_t param_2,uint32_t param_3,uint8_t *param_4,uint32_t *param_5,uint32_t param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/metadata.c: 'type 0x%02x not handled in do_mono_metadata_parse_type'
 // RVAs: retail_167=0x00A9F750, steam_167=0x00A9F460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t do_mono_metadata_parse_type = 45449u;
 
+// [function] mono_metadata_signature_hash | uint32_t mono_metadata_signature_hash(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hashes a MonoMethodSignature from return type and parameter MonoType entries with multiplier 0x1f.
+// RVAs: retail_167=0x00A9F940, steam_167=0x00A9F650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_metadata_signature_hash = 45450u;
+
+// [function] mono_type_create_from_typespec | uint32_t * mono_type_create_from_typespec(char *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Caches and parses a MONO_TABLE_TYPESPEC (+0x1a8) blob into a MonoType via do_mono_metadata_parse_type under mono_loader_lock.
+// RVAs: retail_167=0x00A9F9E0, steam_167=0x00A9F6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_create_from_typespec = 45451u;
+
 // [function] ves_icall_System_Object_InternalGetHashCode | int ves_icall_System_Object_InternalGetHashCode(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Object::InternalGetHashCode
 // RVAs: retail_167=0x00A9FB40, steam_167=0x00A9F850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Object_InternalGetHashCode = 45454u;
+
+// [function] mono_config_start_element | void mono_config_start_element(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): GMarkup start_element callback in mono-config.c that looks up element handlers in _DAT_011f550c and calls init/start.
+// RVAs: retail_167=0x00A9FB50, steam_167=0x00A9F860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_start_element = 45455u;
+
+// [function] mono_config_end_element | void mono_config_end_element(uint32_t param_1,uint8_t *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): GMarkup end_element callback in mono-config.c that invokes handler->end (+0x10) and handler->finish (+0x14).
+// RVAs: retail_167=0x00A9FBB0, steam_167=0x00A9F8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_end_element = 45456u;
+
+// [function] mono_config_text | void mono_config_text(uint32_t param_1,uint32_t param_2,uint32_t param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): GMarkup text callback in mono-config.c that invokes handler->text (+0x0c).
+// RVAs: retail_167=0x00A9FC30, steam_167=0x00A9F940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_text = 45457u;
+
+// [function] mono_config_dllmap_init | void mono_config_dllmap_init(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a 0x10-byte dllmap handler state storing the target assembly at +0xc.
+// RVAs: retail_167=0x00A9FD00, steam_167=0x00A9FA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_dllmap_init = 45459u;
+
+// [function] mono_config_dllmap_start | void mono_config_dllmap_start(int *param_1,char *param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses 'dllmap' XML elements checking 'windows' and 'x86' filters in mono-config.c.
+// RVAs: retail_167=0x00A9FD20, steam_167=0x00A9FA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_dllmap_start = 45460u;
+
+// [function] mono_config_dllmap_finish | void mono_config_dllmap_finish(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees the dllmap source/target strings and state structure.
+// RVAs: retail_167=0x00AA0000, steam_167=0x00A9FD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_dllmap_finish = 45461u;
+
+// [function] mono_config_parse_xml_with_context | void mono_config_parse_xml_with_context(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Registers the 'dllmap' handler in _DAT_011f550c and parses an XML buffer with mono_g_markup_parse_context_parse.
+// RVAs: retail_167=0x00AA0030, steam_167=0x00A9FD40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_parse_xml_with_context = 45462u;
+
+// [function] mono_config_parse_file_with_context | uint32_t mono_config_parse_file_with_context(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Logs "Config attempting to parse: '%s'.", loads the file with g_file_get_contents, and passes it to mono_config_parse_xml_with_context.
+// RVAs: retail_167=0x00AA00C0, steam_167=0x00A9FDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_parse_file_with_context = 45463u;
+
+// [function] mono_config_string_for_assembly_file | uint32_t mono_config_string_for_assembly_file(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Searches the bundled config list (_DAT_011f5514) by assembly filename and returns its associated config XML string.
+// RVAs: retail_167=0x00AA0120, steam_167=0x00A9FE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_string_for_assembly_file = 45464u;
+
+// [function] mono_set_config_dir | void mono_set_config_dir(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets the config directory from getenv('MONO_CFG_DIR') or duplicates the provided fallback directory.
+// RVAs: retail_167=0x00AA0180, steam_167=0x00A9FE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_set_config_dir = 45465u;
+
+// [function] mono_get_config_dir | int mono_get_config_dir(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lazily initializes and returns the config directory (_DAT_011f551c); called by DefaultConfig_get_machine_config_path.
+// RVAs: retail_167=0x00AA01B0, steam_167=0x00A9FEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_config_dir = 45466u;
 
 // [function] mono_get_machine_config | const char * __cdecl mono_get_machine_config(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA01F0, steam_167=0x00A9FF00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_get_machine_config = 45468u;
 
+// [function] mono_config_for_assembly | void mono_config_for_assembly(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads bundled, '%s.config', and 'mono'/'assemblies' config files for an assembly; called by mono_assembly_open_full.
+// RVAs: retail_167=0x00AA0680, steam_167=0x00AA0390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_config_for_assembly = 45471u;
+
+// [function] mono_debugger_cleanup | void mono_debugger_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In mono-debug-debugger.c between mono_debugger_lock and mono_debugger_unlock; invokes event callback with finalization event 0x12 and clears it to NULL.
+// RVAs: retail_167=0x00AA0840, steam_167=0x00AA0550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_debugger_cleanup = 45472u;
+
+// [function] mono_debug_cleanup | void mono_debug_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls mono_debugger_cleanup (0x00AA0840) and destroys and clears the debug handles hash table (_DAT_011f5568); called from runtime cleanup (0x00A53760).
+// RVAs: retail_167=0x00AA0970, steam_167=0x00AA0680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_debug_cleanup = 45474u;
+
+// [function] mono_debug_open_image_from_memory | void mono_debug_open_image_from_memory(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Three-argument wrapper forwarding raw assembly buffer/size to 0x00AA0A00; called directly by ves_icall_System_AppDomain_LoadAssemblyRaw.
+// RVAs: retail_167=0x00AA0A90, steam_167=0x00AA07A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_debug_open_image_from_memory = 45477u;
+
 // [function] mono_domain_ldstr_cleanup | void mono_domain_ldstr_cleanup(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: deletes ldstr_section critical section and destroys interned string tables
 // RVAs: retail_167=0x00AA0B00, steam_167=0x00AA0810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_domain_ldstr_cleanup = 45479u;
+
+// [function] mono_get_type_init_exception | int mono_get_type_init_exception(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0xe0); asserts vtable->init_failed, looks up cached exception under domain lock, or builds one with "%s.%s" via mono_get_exception_type_initialization.
+// RVAs: retail_167=0x00AA0B30, steam_167=0x00AA0840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_type_init_exception = 45480u;
 
 // [function] mono_domain_remove_type_init_entries | void mono_domain_remove_type_init_entries(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: removes domain entries from type_initialization_section hash table
@@ -59108,6 +62938,11 @@ inline constexpr uint32_t mono_domain_remove_type_init_entries = 45482u;
 // RVAs: retail_167=0x00AA1F20, steam_167=0x00AA0970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Object_obj_address = 45483u;
 
+// [function] mono_install_remoting_trampoline | void mono_install_remoting_trampoline(void *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c; installs _DAT_01196b58 callback with fallback to 0x00AA0C60 ("remoting not installed") alongside runtime_invoke/compile_method installers.
+// RVAs: retail_167=0x00AA0CB0, steam_167=0x00AA09D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_install_remoting_trampoline = 45487u;
+
 // [function] RuntimeCompileMethod_SetDispatchCallback
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA0CD0, steam_167=0x00AA09F0, ea_169=unmapped, origin_169=unmapped
@@ -59118,10 +62953,30 @@ inline constexpr uint32_t RuntimeCompileMethod_SetDispatchCallback = 45488u;
 // RVAs: retail_167=0x00AA0CE0, steam_167=0x00AA0A00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RuntimeCompileMethod_DispatchThroughSlot = 45489u;
 
+// [function] mono_compute_class_bitmap | int mono_compute_class_bitmap(int *param_1,int *param_2,uint32_t param_3,int param_4,uint32_t *param_5,int param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c; asserts "(field->offset % sizeof(gpointer)) == 0" and builds reference-field bitmap for instance or static fields; called by mono_class_compute_gc_descriptor and mono_class_create_runtime_vtable.
+// RVAs: retail_167=0x00AA0D30, steam_167=0x00AA0A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_compute_class_bitmap = 45491u;
+
+// [function] mono_field_is_special_static | uint32_t mono_field_is_special_static(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c; inspects custom attributes for "ThreadStaticAttribute" and "ContextStaticAttribute"; called by mono_class_create_runtime_vtable.
+// RVAs: retail_167=0x00AA0F70, steam_167=0x00AA0C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_field_is_special_static = 45492u;
+
 // [function] RuntimeInvoke_ReportUninitialized
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA1360, steam_167=0x00AA1080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RuntimeInvoke_ReportUninitialized = 45495u;
+
+// [function] mono_field_static_set_value | void mono_field_static_set_value(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x726); checks FIELD_ATTRIBUTE_STATIC and !FIELD_ATTRIBUTE_LITERAL and sets static field data; called by ves_icall_System_Reflection_MonoField_SetValueInternal.
+// RVAs: retail_167=0x00AA15C0, steam_167=0x00AA12E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_field_static_set_value = 45497u;
+
+// [function] mono_get_delegate_invoke | int mono_get_delegate_invoke(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x866); resolves "Invoke" method on delegate class via mono_class_get_method_from_name and asserts "im".
+// RVAs: retail_167=0x00AA16A0, steam_167=0x00AA13C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_delegate_invoke = 45499u;
 
 // [function] mono_object_new_fast
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_object_new_fast")
@@ -59138,10 +62993,30 @@ inline constexpr uint32_t mono_object_new_ptrfree = 45501u;
 // RVAs: retail_167=0x00AA17F0, steam_167=0x00AA1510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_object_new_ptrfree_box = 45502u;
 
+// [function] mono_array_full_copy | void mono_array_full_copy(uint32_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0xb4a); asserts matching element class and length then memcpy's full array payload; called by mono_marshal_xdomain_copy_out_value.
+// RVAs: retail_167=0x00AA1810, steam_167=0x00AA1530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_full_copy = 45503u;
+
 // [function] mono_array_fast_copy | void mono_array_fast_copy(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: called by Array.FastCopy
 // RVAs: retail_167=0x00AA1890, steam_167=0x00AA15B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_array_fast_copy = 45504u;
+
+// [function] mono_value_copy_array | void mono_value_copy_array(uint32_t *param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c; computes element size, invokes GC write barrier stub, and memmove's into destination array; called by ves_icall_System_Array_FastCopy.
+// RVAs: retail_167=0x00AA18D0, steam_167=0x00AA15F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_value_copy_array = 45505u;
+
+// [function] mono_object_get_domain | uint32_t mono_object_get_domain(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns obj->vtable->domain (*(int *)*param_1 + 8); called by mono_get_exception_* helpers.
+// RVAs: retail_167=0x00AA1920, steam_167=0x00AA1640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_get_domain = 45506u;
+
+// [function] mono_object_unbox | uint32_t * mono_object_unbox(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0xd5e); asserts "obj->vtable->klass->valuetype" and returns pointer to unboxed payload immediately past the MonoObject header.
+// RVAs: retail_167=0x00AA1940, steam_167=0x00AA1650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_unbox = 45507u;
 
 // [function] mono_string_is_interned | void * __cdecl mono_string_is_interned(void *str)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -59163,10 +63038,100 @@ inline constexpr uint32_t mono_string_intern_utf16 = 45512u;
 // RVAs: retail_167=0x00AA1B40, steam_167=0x00AA1850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_string_to_utf16 = 45513u;
 
+// [function] mono_raise_exception | void mono_raise_exception(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Stores pending/abort exception on current thread if klass matches _DAT_01221eb8 and invokes installed raise callback (_DAT_01196b64); matches inlined throws in object.c.
+// RVAs: retail_167=0x00AA1BE0, steam_167=0x00AA18F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_raise_exception = 45515u;
+
+// [function] mono_wait_handle_get_handle | int mono_wait_handle_get_handle(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x74b); caches "os_handle" and "safe_wait_handle" fields on WaitHandle and reads handle value; called by WaitAll_internal and WaitAny_internal.
+// RVAs: retail_167=0x00AA1C10, steam_167=0x00AA1920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_wait_handle_get_handle = 45516u;
+
+// [function] mono_remoting_invoke | void mono_remoting_invoke(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0xf99); caches and invokes "PrivateInvoke" via runtime_invoke callback (_DAT_01196b60); called by mono_delegate_begin_invoke/end_invoke and mono_remoting_wrapper.
+// RVAs: retail_167=0x00AA1CF0, steam_167=0x00AA1A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_remoting_invoke = 45517u;
+
+// [function] mono_method_return_message_restore | void mono_method_return_message_restore(uint32_t param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c; restores byref output arguments from proxy return array, raising ExecutionEngineException with "The proxy call returned an incorrect number of output arguments" on mismatch.
+// RVAs: retail_167=0x00AA1D80, steam_167=0x00AA1A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_return_message_restore = 45518u;
+
+// [function] mono_runtime_object_init | void mono_runtime_object_init(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x72); looks up parameterless ".ctor", unboxes if valuetype, and invokes via runtime_invoke callback (_DAT_01196b60).
+// RVAs: retail_167=0x00AA1F30, steam_167=0x00AA1C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_object_init = 45519u;
+
+// [function] mono_get_constant_value_from_blob | uint32_t mono_get_constant_value_from_blob(uint32_t param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes constant table blob size and switches on MonoTypeEnum (warning "type 0x%02x should not be in constant table" on invalid type); called by mono_param_get_objects.
+// RVAs: retail_167=0x00AA26B0, steam_167=0x00AA23B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_constant_value_from_blob = 45520u;
+
+// [function] mono_field_static_get_value | void mono_field_static_get_value(int param_1,int *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x7ed); asserts FIELD_ATTRIBUTE_STATIC, dispatches FIELD_ATTRIBUTE_LITERAL to default-value helper (0x00AA27C0) or reads static field via 0x00AA1380.
+// RVAs: retail_167=0x00AA2810, steam_167=0x00AA2510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_field_static_get_value = 45522u;
+
+// [function] mono_nullable_init | void mono_nullable_init(int param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x837); asserts Nullable<T> field layout against param_class and boolean_class, sets has_value, and zeroes or copies unboxed payload.
+// RVAs: retail_167=0x00AA2880, steam_167=0x00AA2580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_nullable_init = 45523u;
+
+// [function] mono_object_new_alloc_specific | uint32_t * mono_object_new_alloc_specific(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates object for vtable via mono_object_new_ptrfree, GC_malloc, or GC_malloc_explicitly_typed, registers finalizer if needed, and notifies profiler allocation hook (0x00AA4F30).
+// RVAs: retail_167=0x00AA2990, steam_167=0x00AA2690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_new_alloc_specific = 45524u;
+
+// [function] mono_object_clone | int mono_object_clone(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates clone via mono_object_new_alloc_specific (0x00AA2990), copies instance bytes past MonoObject header, notifies profiler (0x00AA4F30), and re-registers finalizer.
+// RVAs: retail_167=0x00AA2A10, steam_167=0x00AA2710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_clone = 45525u;
+
+// [function] mono_array_new_specific | uint32_t * mono_array_new_specific(int *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks negative length (throws OverflowException), checks element-size multiplication/header overflow, and allocates GC_malloc_atomic or typed array; called by mono_message_init.
+// RVAs: retail_167=0x00AA2A70, steam_167=0x00AA2770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_new_specific = 45526u;
+
+// [function] mono_ldstr | void mono_ldstr(uint32_t param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Handles non-dynamic user string token lookup with interning and dynamic token lookup with 0x70000000 mask; called by ves_icall_System_Reflection_Module_ResolveStringToken.
+// RVAs: retail_167=0x00AA2B70, steam_167=0x00AA2870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_ldstr = 45527u;
+
 // [function] mono_string_to_utf8
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_to_utf8")
 // RVAs: retail_167=0x00AA2BB0, steam_167=0x00AA28B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_string_to_utf8 = 45528u;
+
+// [function] mono_string_to_utf8_mp | uint32_t mono_string_to_utf8_mp(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts MonoString via mono_string_to_utf8, copies string into MonoMemPool (0x00A9E/s3al_fn_45339), and frees temporary UTF-8 buffer.
+// RVAs: retail_167=0x00AA2C40, steam_167=0x00AA2940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_to_utf8_mp = 45529u;
+
+// [function] mono_delegate_ctor | void mono_delegate_ctor(int param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x1011); asserts this/addr, resolves MonoJitInfo for target address, and initializes delegate; called by ves_icall_System_Delegate_CreateDelegate_internal_2 and mono_ftnptr_to_delegate.
+// RVAs: retail_167=0x00AA2CA0, steam_167=0x00AA29A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_delegate_ctor = 45530u;
+
+// [function] mono_remote_class | uint32_t * mono_remote_class(int param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up or inserts MonoRemoteClass in domain proxy hash table under domain lock; called by ves_icall_System_Runtime_Remoting_Proxies_RealProxy_InternalGetTransparentProxy.
+// RVAs: retail_167=0x00AA2E30, steam_167=0x00AA2B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_remote_class = 45531u;
+
+// [function] mono_upgrade_remote_class | void mono_upgrade_remote_class(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Locks transparent proxy, checks whether target class/interface is already in its MonoRemoteClass, and upgrades it via 0x00AA1130; called by mono_upgrade_remote_class_wrapper.
+// RVAs: retail_167=0x00AA3010, steam_167=0x00AA2D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_upgrade_remote_class = 45533u;
+
+// [function] mono_object_new_specific | void mono_object_new_specific(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0xa99); calls System.Runtime.Remoting.Activation.ActivationServices.CreateProxyForType for remote/contextful classes, falling back to mono_object_new_alloc_specific (0x00AA2990).
+// RVAs: retail_167=0x00AA30A0, steam_167=0x00AA2DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_object_new_specific = 45534u;
+
+// [function] mono_array_new_full | int * mono_array_new_full(int param_1,int param_2,uint32_t *param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes array class, computes element size, handles 1D zero-lower-bound fast path with negative overflow check and multi-dim bounds; called by CreateInstanceImpl and mono_array_clone.
+// RVAs: retail_167=0x00AA3170, steam_167=0x00AA2E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_array_new_full = 45535u;
 
 // [function] mono_array_get_value_impl | int mono_array_get_value_impl(uint32_t param_1,int param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: asserts class->valuetype, called by Array.GetValueImpl
@@ -59183,10 +63148,25 @@ inline constexpr uint32_t mono_array_clone = 45538u;
 // RVAs: retail_167=0x00AA3B00, steam_167=0x00AA3800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Array_Clone = 45539u;
 
+// [function] mono_async_result_new | int mono_async_result_new(int param_1,int param_2,uint32_t param_3,int param_4,uint32_t *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x3c2); allocates AsyncResult via mono_object_new_specific (0x00AA30A0) and populates Handle/state/data fields; called by mono_delegate_begin_invoke.
+// RVAs: retail_167=0x00AA3B80, steam_167=0x00AA3880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_async_result_new = 45540u;
+
 // [function] mono_field_get_value_object | int * mono_field_get_value_object(uint32_t param_1,int *param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/object.c: 'type 0x%x not handled in mono_field_get_value_object'
 // RVAs: retail_167=0x00AA3C90, steam_167=0x00AA3990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_field_get_value_object = 45541u;
+
+// [function] mono_nullable_box | uint32_t * mono_nullable_box(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x84e); asserts Nullable<T> field layout against param_class and boolean_class, returns NULL if has_value is false, else allocates boxed T via mono_object_new_specific.
+// RVAs: retail_167=0x00AA3DC0, steam_167=0x00AA3AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_nullable_box = 45543u;
+
+// [function] mono_runtime_invoke_array | uint32_t * mono_runtime_invoke_array(int param_1,uint32_t *param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c; converts MonoArray arguments via switch emitting "type 0x%x not handled in ves_icall_InternalInvoke"; called by MonoCMethod_InternalInvoke and RemotingServices_InternalExecute.
+// RVAs: retail_167=0x00AA3EC0, steam_167=0x00AA3BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_invoke_array = 45544u;
 
 // [function] mono_string_new_size | void * __cdecl mono_string_new_size(void *domain, int len)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -59197,6 +63177,11 @@ inline constexpr uint32_t mono_string_new_size = 45546u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA42E0, steam_167=0x00AA3FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_string_new_utf16 = 45547u;
+
+// [function] mono_string_new_len | uint32_t mono_string_new_len(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes UTF-8 buffer of explicit length via g_utf8_to_utf16 and constructs MonoString via mono_string_new_utf16; called by Marshal_PtrToStringAnsi_intptr_int.
+// RVAs: retail_167=0x00AA4330, steam_167=0x00AA4030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_string_new_len = 45548u;
 
 // [function] mono_string_new_wrapper
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_string_new_wrapper")
@@ -59213,10 +63198,65 @@ inline constexpr uint32_t mono_string_from_utf16 = 45550u;
 // RVAs: retail_167=0x00AA44A0, steam_167=0x00AA41A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_message_init = 45551u;
 
+// [function] mono_method_call_message_new | int mono_method_call_message_new(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t *param_4,uint32_t *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates MonoMethodMessage via mono_object_new_specific and initializes it with mono_message_init; called by mono_delegate_begin_invoke/end_invoke and mono_remoting_wrapper.
+// RVAs: retail_167=0x00AA4770, steam_167=0x00AA4470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_method_call_message_new = 45552u;
+
+// [function] mono_load_remote_field | int * mono_load_remote_field(uint32_t *param_1,uint32_t param_2,uint32_t *param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x10ce); asserts transparent_proxy_class and non-NULL res, reads local field or invokes "FieldGetter" remotely.
+// RVAs: retail_167=0x00AA48A0, steam_167=0x00AA45A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_load_remote_field = 45553u;
+
+// [function] mono_store_remote_field | void mono_store_remote_field(uint32_t *param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x114c); asserts transparent_proxy_class, writes local field or invokes "FieldSetter" remotely.
+// RVAs: retail_167=0x00AA4AD0, steam_167=0x00AA47D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_store_remote_field = 45554u;
+
 // [function] ves_icall_System_Environment_GetCommandLineArgs | int ves_icall_System_Environment_GetCommandLineArgs(void)
 // [verified: script binding table] Mono corlib internal call: System.Environment::GetCommandLineArgs
 // RVAs: retail_167=0x00AA4CC0, steam_167=0x00AA49C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Environment_GetCommandLineArgs = 45555u;
+
+// [function] mono_runtime_exec_main | uint32_t mono_runtime_exec_main(int param_1,int *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In object.c (line 0x96e); asserts args, initializes domain setup and ".config" path, and executes entry point; called by ves_icall_System_AppDomain_ExecuteAssembly.
+// RVAs: retail_167=0x00AA4D30, steam_167=0x00AA4A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_runtime_exec_main = 45556u;
+
+// [function] mono_opcode_name | uint32_t mono_opcode_name(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In opcodes.c immediately before mono_opcode_value (0x00AA4E50); returns opcode name pointer from table at 0x010ef4d8; same caller 0x00A71FA0.
+// RVAs: retail_167=0x00AA4E40, steam_167=0x00AA4B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_opcode_name = 45557u;
+
+// [function] mono_opcode_value | uint32_t mono_opcode_value(uint32_t *param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In opcodes.c; decodes 1-byte opcodes, 0xFE-prefixed (0x100+), and 0xF0-prefixed (0x125+) Mono internal opcodes.
+// RVAs: retail_167=0x00AA4E50, steam_167=0x00AA4B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_opcode_value = 45558u;
+
+// [function] mono_profiler_get_events | uint32_t mono_profiler_get_events(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In profiler.c; returns the global profiler event flags bitmask (_DAT_01221e2c).
+// RVAs: retail_167=0x00AA4EA0, steam_167=0x00AA4BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_profiler_get_events = 45559u;
+
+// [function] mono_profiler_method_jit | void mono_profiler_method_jit(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In profiler.c; checks MONO_PROFILE_JIT_COMPILATION (0x10) and invokes profiler method-jit callback (_DAT_011f5630).
+// RVAs: retail_167=0x00AA4EB0, steam_167=0x00AA4BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_profiler_method_jit = 45560u;
+
+// [function] mono_profiler_method_end_jit | void mono_profiler_method_end_jit(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In profiler.c; checks MONO_PROFILE_JIT_COMPILATION (0x10) and invokes both jit-end callbacks (_DAT_011f5644 and _DAT_011f5640).
+// RVAs: retail_167=0x00AA4EE0, steam_167=0x00AA4BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_profiler_method_end_jit = 45561u;
+
+// [function] mono_profiler_allocation | void mono_profiler_allocation(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In profiler.c; checks MONO_PROFILE_ALLOCATIONS (0x80) and invokes allocation callback (_DAT_011f55f0); called from mono_object_new_alloc_specific and mono_object_clone.
+// RVAs: retail_167=0x00AA4F30, steam_167=0x00AA4C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_profiler_allocation = 45562u;
+
+// [function] mono_profiler_shutdown | void mono_profiler_shutdown(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In profiler.c; invokes profiler shutdown callback (_DAT_011f5614) if profiler handle is non-NULL; called from runtime cleanup (0x00A53760).
+// RVAs: retail_167=0x00AA4F90, steam_167=0x00AA4C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_profiler_shutdown = 45564u;
 
 // [function] ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngInitialize | int ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngInitialize(void)
 // [verified: script binding table] Mono corlib internal call: System.Security.Cryptography.RNGCryptoServiceProvider::RngInitialize
@@ -59233,6 +63273,181 @@ inline constexpr uint32_t ves_icall_System_Security_Cryptography_RNGCryptoServic
 // RVAs: retail_167=0x00AA50E0, steam_167=0x00AA4DE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Security_Cryptography_RNGCryptoServiceProvider_RngClose = 45567u;
 
+// [function] mono_raw_buffer_init | void mono_raw_buffer_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In rawbuffer.c; initializes critical section (0x11f5698), queries GetSystemInfo allocation granularity (_DAT_011f56b4), and creates mapping hash table (_DAT_011f56b0).
+// RVAs: retail_167=0x00AA50F0, steam_167=0x00AA4DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_raw_buffer_init = 45568u;
+
+// [function] mono_raw_buffer_cleanup | void mono_raw_buffer_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In rawbuffer.c; destroys mapping hash table (_DAT_011f56b0) and deletes critical section (0x11f5698).
+// RVAs: retail_167=0x00AA5130, steam_167=0x00AA4E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_raw_buffer_cleanup = 45569u;
+
+// [function] mono_raw_buffer_load_mmap | int mono_raw_buffer_load_mmap(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In rawbuffer.c; maps file range with _get_osfhandle, CreateFileMappingA, and MapViewOfFile aligned to granularity, storing mapping handle in _DAT_011f56b0.
+// RVAs: retail_167=0x00AA5150, steam_167=0x00AA4E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_raw_buffer_load_mmap = 45570u;
+
+// [function] mono_raw_buffer_load | int mono_raw_buffer_load(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In rawbuffer.c; tries mono_raw_buffer_load_mmap (0x00AA5150) and falls back to g_malloc + _lseek + _read.
+// RVAs: retail_167=0x00AA5210, steam_167=0x00AA4F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_raw_buffer_load = 45571u;
+
+// [function] mono_raw_buffer_free | void mono_raw_buffer_free(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In rawbuffer.c; unmaps view and closes handle if aligned address is in _DAT_011f56b0, else calls g_free; called by mono_debugger_cleanup_domain.
+// RVAs: retail_167=0x00AA5280, steam_167=0x00AA4F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_raw_buffer_free = 45572u;
+
+// [function] mono_custom_attrs_free | void mono_custom_attrs_free(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): In reflection.c; frees MonoCustomAttrInfo if its cached flag at offset +4 is zero; called by ves_icall_System_MonoCustomAttrs_IsDefinedInternal and mono_marshal_get_com_slot_for_method.
+// RVAs: retail_167=0x00AA5D80, steam_167=0x00AA5A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_free = 45591u;
+
+// [function] mono_type_get_qualified_name | void mono_type_get_qualified_name(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls mono_type_full_name with format chosen from assembly dynamic flag (+0x4d) or matching target assembly pointer in reflection.c.
+// RVAs: retail_167=0x00AA6000, steam_167=0x00AA5D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_type_get_qualified_name = 45595u;
+
+// [function] mono_reflection_encode_constant | uint32_t mono_reflection_encode_constant(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a boxed constant value into a blob entry; anchored by strings "we don't encode constant type 0x%02x yet" and "we can't encode valuetypes".
+// RVAs: retail_167=0x00AA6040, steam_167=0x00AA5D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_constant = 45596u;
+
+// [function] mono_reflection_encode_marshal_blob | uint32_t mono_reflection_encode_marshal_blob(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a MarshalSpec (BYVALSTR 0x17, BYVALARRAY 0x1e, LPARRAY 0x2a) into a metadata blob using g_malloc(0x100) and compressed-int encoding.
+// RVAs: retail_167=0x00AA61B0, steam_167=0x00AA5EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_marshal_blob = 45597u;
+
+// [function] mono_image_resolution_scope_from_image | uint32_t mono_image_resolution_scope_from_image(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes or caches the ResolutionScope coded index for a referenced MonoImage in dynamic image table +0x378 (adding MODULEREF or ASSEMBLYREF entries).
+// RVAs: retail_167=0x00AA6500, steam_167=0x00AA6200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_resolution_scope_from_image = 45598u;
+
+// [function] mono_image_get_typespec | uint32_t mono_image_get_typespec(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes compound/generic MonoType into a TypeSpec metadata row; anchored by reflection.c assertion "p-sig < 128".
+// RVAs: retail_167=0x00AA6730, steam_167=0x00AA6430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_typespec = 45599u;
+
+// [function] mono_image_typedef_or_ref | uint32_t mono_image_typedef_or_ref(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns or creates a TypeDefOrRef coded index (hash +0x374) via get_typespec, nested TypeRef recursion, or resolution_scope_from_image.
+// RVAs: retail_167=0x00AA68C0, steam_167=0x00AA65C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_typedef_or_ref = 45600u;
+
+// [function] mono_image_get_memberref_token | uint32_t mono_image_get_memberref_token(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts a TypeDefOrRef token to a MemberRefParent coded index and emits a MemberRef row; anchored by "unknown typeref or def token 0x%08x for %s".
+// RVAs: retail_167=0x00AA6A00, steam_167=0x00AA6700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_memberref_token = 45601u;
+
+// [function] mono_image_add_memberref_row | uint32_t mono_image_add_memberref_row(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Appends a 12-byte MemberRef row (table +0x520/+0x524) with parent coded index, string heap name, and signature blob, returning token 0x0Axxxxxx.
+// RVAs: retail_167=0x00AA6AC0, steam_167=0x00AA67C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_memberref_row = 45602u;
+
+// [function] mono_reflection_collect_type_builders | void mono_reflection_collect_type_builders(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Recursively adds a TypeBuilder and its nested subtypes (+0x3c) into a GPtrArray; called from ModuleBuilder_build_metadata.
+// RVAs: retail_167=0x00AA6B20, steam_167=0x00AA6820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_collect_type_builders = 45603u;
+
+// [function] mono_image_add_file_row | void mono_image_add_file_row(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Appends a 12-byte MONO_TABLE_FILE row (table +0x748/+0x750/+0x754) and formats external module path with "%s%c%s" using backslash separator.
+// RVAs: retail_167=0x00AA6B90, steam_167=0x00AA6890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_file_row = 45605u;
+
+// [function] mono_image_add_module_row | void mono_image_add_module_row(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates a 20-byte Module table row (+0x458/+0x45c) with UTF-8 module name and 16-byte MVID copied into the GUID heap (+0x43c/+0x444).
+// RVAs: retail_167=0x00AA6CE0, steam_167=0x00AA69E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_module_row = 45606u;
+
+// [function] mono_image_add_exported_type | int mono_image_add_exported_type(uint32_t param_1,int param_2,int param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Appends a 20-byte MONO_TABLE_EXPORTEDTYPE row (+0x75c/+0x764/+0x768) for a public MonoClass and recurses into nested classes (+0x2c).
+// RVAs: retail_167=0x00AA6DC0, steam_167=0x00AA6AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_exported_type = 45607u;
+
+// [function] mono_image_add_exported_type_from_tb | void mono_image_add_exported_type_from_tb(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resolves a TypeBuilder's class, records its TypeDef token (0x02xxxxxx), emits its ExportedType row, and recurses on subtypes (+0x3c).
+// RVAs: retail_167=0x00AA6EA0, steam_167=0x00AA6BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_exported_type_from_tb = 45608u;
+
+// [function] mono_image_add_exported_types_for_module | void mono_image_add_exported_types_for_module(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Iterates all TypeDef rows in a module image and calls mono_image_add_exported_type for each public type (flags & 1).
+// RVAs: retail_167=0x00AA6F20, steam_167=0x00AA6C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_exported_types_for_module = 45609u;
+
+// [function] mono_image_add_type_forwarders | void mono_image_add_type_forwarders(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits ExportedType rows for type forwarders (+0x88); anchored by assertion "(scope & MONO_RESOLTION_SCOPE_MASK) == MONO_RESOLTION_SCOPE_ASSEMBLYREF".
+// RVAs: retail_167=0x00AA6F90, steam_167=0x00AA6C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_type_forwarders = 45610u;
+
+// [function] mono_reflection_fixup_il_tokens | void mono_reflection_fixup_il_tokens(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Patches IL metadata token fixups for a dynamic method; anchored by "got unexpected table 0x%02x in fixup" and "TypeBuilder" checks.
+// RVAs: retail_167=0x00AA7150, steam_167=0x00AA6E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_fixup_il_tokens = 45616u;
+
+// [function] mono_image_fixup_cattrs | void mono_image_fixup_cattrs(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Fixes up CustomAttribute constructor tokens in table +0x540/+0x54c; anchored by reflection.c assertion "ctor" and "MonoCMethod" check.
+// RVAs: retail_167=0x00AA74E0, steam_167=0x00AA71F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_fixup_cattrs = 45617u;
+
+// [function] mono_image_add_manifest_resource_row | void mono_image_add_manifest_resource_row(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Appends a 16-byte MONO_TABLE_MANIFESTRESOURCE row (+0x770/+0x778/+0x77c) with offset, flags, string heap name, and implementation index.
+// RVAs: retail_167=0x00AA75C0, steam_167=0x00AA72D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_manifest_resource_row = 45618u;
+
+// [function] mono_image_emit_manifest_resource | void mono_image_emit_manifest_resource(int param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Writes embedded resource data length and bytes into the resources buffer (+0x3ec/+0x3f4) and emits a ManifestResource table row.
+// RVAs: retail_167=0x00AA7630, steam_167=0x00AA7340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_emit_manifest_resource = 45619u;
+
+// [function] mono_reflection_parse_version | void mono_reflection_parse_version(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a 4-component version string ("major.minor.build.revision", allowing '*' or '.' separators) with strtol base 10.
+// RVAs: retail_167=0x00AA7820, steam_167=0x00AA7530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_parse_version = 45620u;
+
+// [function] mono_image_encode_public_key | int mono_image_encode_public_key(uint8_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies and validates a strong-name public key blob into heap +0x414/+0x41c; anchored by "Invalid public key length: %d bits (total: %d)".
+// RVAs: retail_167=0x00AA7890, steam_167=0x00AA75A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_encode_public_key = 45621u;
+
+// [function] mono_image_build_assembly_table | void mono_image_build_assembly_table(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates MONO_TABLE_ASSEMBLY (+0x6dc) with default hash algorithm 0x8004 (CALG_SHA1), name, culture, version, public key, files, exported types, and forwarders.
+// RVAs: retail_167=0x00AA79A0, steam_167=0x00AA76B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_build_assembly_table = 45622u;
+
+// [function] mono_dynamic_image_create | int mono_dynamic_image_create(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and initializes a 2000-byte dynamic MonoImage (flags |= 2, version 1.1, hash tables); called by ModuleBuilder_basic_init and AssemblyBuilder_basic_init.
+// RVAs: retail_167=0x00AA7C80, steam_167=0x00AA7990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_dynamic_image_create = 45623u;
+
+// [function] mono_image_compute_pe_sections | int mono_image_compute_pe_sections(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Aligns dynamic PE section sizes to 4 bytes and sets section characteristics (0x60000020 .text, optional 0x40000040, 0x42000040 .reloc).
+// RVAs: retail_167=0x00AA8020, steam_167=0x00AA7D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_compute_pe_sections = 45624u;
+
+// [function] mono_win32_resource_build_tree | int mono_win32_resource_build_tree(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a sorted Win32 resource directory tree from AssemblyBuilder resources; called only by mono_win32_resource_emit.
+// RVAs: retail_167=0x00AA80D0, steam_167=0x00AA7DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_win32_resource_build_tree = 45625u;
+
+// [function] mono_win32_resource_write_dir | void mono_win32_resource_write_dir(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Recursively serializes an IMAGE_RESOURCE_DIRECTORY header, entries, and leaf data entries into a Win32 .rsrc buffer.
+// RVAs: retail_167=0x00AA81E0, steam_167=0x00AA7EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_win32_resource_write_dir = 45626u;
+
+// [function] mono_win32_resource_emit | void mono_win32_resource_emit(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Builds and serializes Win32 PE resources (+0x6c) into an exact-sized buffer; anchored by reflection.c assertion "p - buf < size".
+// RVAs: retail_167=0x00AA8370, steam_167=0x00AA8070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_win32_resource_emit = 45627u;
+
+// [function] mono_win32_resource_fixup_rvas | void mono_win32_resource_fixup_rvas(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Recursively adds the .rsrc section RVA delta to leaf IMAGE_RESOURCE_DATA_ENTRY offsets; called from ModuleBuilder_WriteToFile.
+// RVAs: retail_167=0x00AA8420, steam_167=0x00AA8120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_win32_resource_fixup_rvas = 45628u;
+
+// [function] mono_reflection_cache_object | int mono_reflection_cache_object(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Thread-safely caches or retrieves a reflection object in domain->refobject_hash (+0x44) under critical section.
+// RVAs: retail_167=0x00AA84A0, steam_167=0x00AA81A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_cache_object = 45630u;
+
 // [function] ves_icall_System_Reflection_Emit_ModuleBuilder_basic_init | void ves_icall_System_Reflection_Emit_ModuleBuilder_basic_init(int param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::basic_init
 // RVAs: retail_167=0x00AA8520, steam_167=0x00AA8220, ea_169=unmapped, origin_169=unmapped
@@ -59247,6 +63462,26 @@ inline constexpr uint32_t mono_assembly_get_object = 45632u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA86C0, steam_167=0x00AA83C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_module_get_object = 45633u;
+
+// [function] mono_module_file_get_object | int mono_module_file_get_object(uint32_t param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates a System.Reflection.Module object for a MONO_TABLE_FILE row; anchored by strings "System.Reflection", "Module", and "table_index < table->rows".
+// RVAs: retail_167=0x00AA88B0, steam_167=0x00AA85B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_module_file_get_object = 45634u;
+
+// [function] mono_reflection_type_equal | bool mono_reflection_type_equal(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares two MonoType pointers including byref bit (0x40000000) and pointer recursion; anchored by "implement type compare for %0x!".
+// RVAs: retail_167=0x00AA8A20, steam_167=0x00AA8720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_type_equal = 45635u;
+
+// [function] mono_reflection_type_hash | uint32_t mono_reflection_type_hash(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes a hash for MonoType (paired with mono_reflection_type_equal) using byref bit 0x40, element type, and g_str_hash of class name.
+// RVAs: retail_167=0x00AA8B80, steam_167=0x00AA8880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_type_hash = 45636u;
+
+// [function] mono_generic_class_get_object | int mono_generic_class_get_object(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates a System.Reflection.MonoGenericClass object; anchored by strings "System.Reflection", "MonoGenericClass", and "System_Reflection_MonoGenericClass".
+// RVAs: retail_167=0x00AA8C60, steam_167=0x00AA8960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_generic_class_get_object = 45637u;
 
 // [function] mono_type_get_object | void * __cdecl mono_type_get_object(void *domain, void *type)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -59263,15 +63498,150 @@ inline constexpr uint32_t mono_method_get_object = 45639u;
 // RVAs: retail_167=0x00AA9120, steam_167=0x00AA8E20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_field_get_object = 45640u;
 
+// [function] mono_property_get_object | int mono_property_get_object(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates or retrieves a cached System.Reflection.MonoProperty object; anchored by strings "System.Reflection" and "MonoProperty".
+// RVAs: retail_167=0x00AA9260, steam_167=0x00AA8F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_property_get_object = 45641u;
+
+// [function] mono_event_get_object | int mono_event_get_object(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates or retrieves a cached System.Reflection.MonoEvent object; anchored by strings "System.Reflection" and "MonoEvent".
+// RVAs: retail_167=0x00AA9370, steam_167=0x00AA9070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_event_get_object = 45642u;
+
 // [function] mono_method_body_get_object | int mono_method_body_get_object(int param_1,uint16_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AA9480, steam_167=0x00AA9180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_method_body_get_object = 45643u;
 
+// [function] mono_reflection_get_dbnull | int mono_reflection_get_dbnull(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns the System.DBNull.Value singleton object for a domain; anchored by strings "System", "DBNull", "Value", and "dbnull_value_field".
+// RVAs: retail_167=0x00AA9830, steam_167=0x00AA9530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_dbnull = 45644u;
+
+// [function] mono_reflection_parse_assembly_name | uint32_t mono_reflection_parse_assembly_name(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses an assembly display name; anchored by strings "Version=", "Culture=", "neutral", "PublicKeyToken=", and "null".
+// RVAs: retail_167=0x00AA9AB0, steam_167=0x00AA97B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_parse_assembly_name = 45646u;
+
+// [function] mono_reflection_parse_type_internal | uint32_t mono_reflection_parse_type_internal(char *param_1,uint32_t *param_2,int param_3,char *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a qualified type name (handling '&', '*', '[', assembly name via mono_reflection_parse_assembly_name) into MonoTypeNameParse.
+// RVAs: retail_167=0x00AA9D50, steam_167=0x00AA9A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_parse_type_internal = 45647u;
+
+// [function] mono_reflection_parse_type | void mono_reflection_parse_type(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Thin public wrapper forwarding (name, 0, 0, info) to mono_reflection_parse_type_internal; called by Assembly_InternalGetType.
+// RVAs: retail_167=0x00AAA1E0, steam_167=0x00AA9EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_parse_type = 45648u;
+
+// [function] mono_reflection_free_type_info | void mono_reflection_free_type_info(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees modifier GSLists (+0x40, +0x48) and recursively frees generic type_arguments GPtrArray (+0x44) inside MonoTypeNameParse.
+// RVAs: retail_167=0x00AAA200, steam_167=0x00AA9F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_free_type_info = 45649u;
+
 // [function] ves_icall_System_Reflection_MemberInfo_get_MetadataToken | uint32_t ves_icall_System_Reflection_MemberInfo_get_MetadataToken(uint32_t *param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.MemberInfo::get_MetadataToken, System.Reflection.Module::get_MetadataToken, System.Reflection.ParameterInfo::get_MetadataToken
 // RVAs: retail_167=0x00AAA260, steam_167=0x00AA9F60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_MemberInfo_get_MetadataToken = 45650u;
+
+// [function] mono_reflection_create_cattr_typed_arg | uint32_t mono_reflection_create_cattr_typed_arg(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a System.Reflection.CustomAttributeTypedArgument by invoking its 2-arg .ctor; anchored by class name string.
+// RVAs: retail_167=0x00AAA510, steam_167=0x00AAA210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_create_cattr_typed_arg = 45651u;
+
+// [function] mono_reflection_create_cattr_named_arg | uint32_t mono_reflection_create_cattr_named_arg(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a System.Reflection.CustomAttributeNamedArgument by invoking its 2-arg .ctor; anchored by class name string.
+// RVAs: retail_167=0x00AAA5B0, steam_167=0x00AAA2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_create_cattr_named_arg = 45652u;
+
+// [function] mono_reflection_free_cattr_values | void mono_reflection_free_cattr_values(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees g_malloc'd primitive/valuetype argument buffers for a custom attribute constructor invocation according to MonoMethodSignature.
+// RVAs: retail_167=0x00AAA640, steam_167=0x00AAA340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_free_cattr_values = 45653u;
+
+// [function] mono_custom_attrs_from_index | int * mono_custom_attrs_from_index(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Collects custom attributes for a HasCustomAttribute coded index; anchored by "Unknown table for custom attr type %08x" and "Can't find custom attr constructor image".
+// RVAs: retail_167=0x00AAA6B0, steam_167=0x00AAA3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_index = 45654u;
+
+// [function] mono_custom_attrs_from_method | void mono_custom_attrs_from_method(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a MonoMethod via MONO_CUSTOMATTR_METHODDEF (tag 0) calling mono_custom_attrs_from_index.
+// RVAs: retail_167=0x00AAA830, steam_167=0x00AAA530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_method = 45655u;
+
+// [function] mono_custom_attrs_from_class | void mono_custom_attrs_from_class(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a MonoClass via MONO_CUSTOMATTR_TYPEDEF (tag 3) calling mono_custom_attrs_from_index.
+// RVAs: retail_167=0x00AAA870, steam_167=0x00AAA570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_class = 45656u;
+
+// [function] mono_custom_attrs_from_assembly | void mono_custom_attrs_from_assembly(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a MonoAssembly via MONO_CUSTOMATTR_ASSEMBLY (0x2e = row 1, tag 14) calling mono_custom_attrs_from_index.
+// RVAs: retail_167=0x00AAA8B0, steam_167=0x00AAA5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_assembly = 45657u;
+
+// [function] mono_custom_attrs_from_property | void mono_custom_attrs_from_property(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a MonoProperty via MONO_CUSTOMATTR_PROPERTY (tag 9) calling mono_custom_attrs_from_index.
+// RVAs: retail_167=0x00AAA8E0, steam_167=0x00AAA5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_property = 45658u;
+
+// [function] mono_custom_attrs_from_event | void mono_custom_attrs_from_event(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a MonoEvent via MONO_CUSTOMATTR_EVENT (tag 10) calling mono_custom_attrs_from_index.
+// RVAs: retail_167=0x00AAA940, steam_167=0x00AAA640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_event = 45659u;
+
+// [function] mono_custom_attrs_from_field | void mono_custom_attrs_from_field(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a MonoClassField via MONO_CUSTOMATTR_FIELD (tag 1) calling mono_custom_attrs_from_index.
+// RVAs: retail_167=0x00AAA9B0, steam_167=0x00AAA6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_field = 45660u;
+
+// [function] mono_custom_attrs_from_param | uint32_t mono_custom_attrs_from_param(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads custom attributes for a method parameter via MONO_CUSTOMATTR_PARAMDEF (tag 4) or dynamic method_params hash (+0x398).
+// RVAs: retail_167=0x00AAAA10, steam_167=0x00AAA710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_from_param = 45661u;
+
+// [function] mono_custom_attrs_has_attr | uint32_t mono_custom_attrs_has_attr(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks whether a MonoCustomAttrInfo contains an attribute matching or subclassing a target MonoClass via idepth (+0x40) and supertypes (+0x3c).
+// RVAs: retail_167=0x00AAAAE0, steam_167=0x00AAA7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_has_attr = 45662u;
+
+// [function] mono_reflection_get_custom_attrs_info | int mono_reflection_get_custom_attrs_info(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Dispatches custom attribute lookup across Type, Assembly, Method, etc.; anchored by "get custom attrs not yet supported for %s".
+// RVAs: retail_167=0x00AAAB40, steam_167=0x00AAA840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_custom_attrs_info = 45663u;
+
+// [function] mono_reflection_get_underlying_system_type | void mono_reflection_get_underlying_system_type(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes virtual get_UnderlyingSystemType method on a reflection Type object; anchored by string "get_UnderlyingSystemType".
+// RVAs: retail_167=0x00AAAE70, steam_167=0x00AAAB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_underlying_system_type = 45664u;
+
+// [function] mono_reflection_parameters_to_signature | int mono_reflection_parameters_to_signature(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Builds a MonoMethodSignature from a MonoArray of parameter Type objects, invoking get_UnderlyingSystemType when needed.
+// RVAs: retail_167=0x00AAAEA0, steam_167=0x00AAABA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_parameters_to_signature = 45665u;
+
+// [function] mono_reflection_method_builder_to_signature | void mono_reflection_method_builder_to_signature(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates a MonoMethodSignature for a MethodBuilder with hasthis flag, return type, and generic_param_count via mono_reflection_parameters_to_signature.
+// RVAs: retail_167=0x00AAAF40, steam_167=0x00AAAC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_method_builder_to_signature = 45666u;
+
+// [function] mono_reflection_get_property_name_and_type | void mono_reflection_get_property_name_and_type(uint32_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Extracts property name and MonoType from either a PropertyBuilder (checked by class name) or a MonoProperty object.
+// RVAs: retail_167=0x00AAAFB0, steam_167=0x00AAACB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_property_name_and_type = 45667u;
+
+// [function] mono_reflection_encode_cattr_value | void mono_reflection_encode_cattr_value(uint32_t param_1,int param_2,uint8_t *param_3,int *param_4,uint32_t *param_5,int *param_6,int *param_7,uint32_t *param_8,uint8_t *param_9)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a custom attribute argument value into a growing byte buffer; anchored by "type 0x%02x not yet supported in custom attr encoder".
+// RVAs: retail_167=0x00AAB050, steam_167=0x00AAAD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_cattr_value = 45668u;
+
+// [function] mono_reflection_encode_cattr_field_type | void mono_reflection_encode_cattr_field_type(int *param_1,uint8_t *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a custom attribute named argument field type tag (0x55 enum with qualified name, 0x51 tagged object).
+// RVAs: retail_167=0x00AAB720, steam_167=0x00AAB420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_cattr_field_type = 45669u;
+
+// [function] mono_reflection_encode_cattr_named_arg | void mono_reflection_encode_cattr_named_arg(int param_1,int param_2,int param_3,int *param_4,int *param_5,int *param_6,char *param_7,uint32_t param_8)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a custom attribute named field/property argument using mono_reflection_encode_cattr_field_type and mono_reflection_encode_cattr_value.
+// RVAs: retail_167=0x00AAB840, steam_167=0x00AAB540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_cattr_named_arg = 45670u;
 
 // [function] ves_icall_System_Reflection_Emit_CustomAttributeBuilder_GetBlob | int ves_icall_System_Reflection_Emit_CustomAttributeBuilder_GetBlob(int param_1,uint32_t *param_2,int param_3,uint32_t param_4,int param_5,int param_6,int param_7)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.CustomAttributeBuilder::GetBlob
@@ -59298,6 +63668,26 @@ inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_ge
 // RVAs: retail_167=0x00AAC090, steam_167=0x00AABD90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_create_internal_class = 45675u;
 
+// [function] mono_reflection_marshal_spec_from_builder | uint32_t * mono_reflection_marshal_spec_from_builder(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts a MarshalAs/reflection marshal builder struct into a MonoMarshalSpec (handling native types 0x17, 0x1e, 0x2a, 0x2c).
+// RVAs: retail_167=0x00AAC160, steam_167=0x00AABE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_marshal_spec_from_builder = 45676u;
+
+// [function] mono_reflection_methodbuilder_to_mono_method | uint16_t * mono_reflection_methodbuilder_to_mono_method(int *param_1,int *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a runtime MonoMethod from a MethodBuilder and signature; anchored by reflection.c assertion "!klass->generic_class".
+// RVAs: retail_167=0x00AAC240, steam_167=0x00AABF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_methodbuilder_to_mono_method = 45677u;
+
+// [function] mono_reflection_create_runtime_method | uint32_t mono_reflection_create_runtime_method(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Builds signature and runtime MonoMethod for a MethodBuilder, storing mhandle (+4) and registering it in the reflection cache hash.
+// RVAs: retail_167=0x00AACA10, steam_167=0x00AAC710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_create_runtime_method = 45678u;
+
+// [function] mono_reflection_fieldbuilder_to_mono_field | int * mono_reflection_fieldbuilder_to_mono_field(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts a FieldBuilder into a 28-byte MonoClassField (UTF-8 name, type with attrs, offset) and registers it in the reflection cache hash.
+// RVAs: retail_167=0x00AACAB0, steam_167=0x00AAC7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_fieldbuilder_to_mono_field = 45679u;
+
 // [function] mono_reflection_make_generic_type | uint32_t mono_reflection_make_generic_type(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: asserts TypeBuilder, called by Type.MakeGenericType
 // RVAs: retail_167=0x00AAD060, steam_167=0x00AACD60, ea_169=unmapped, origin_169=unmapped
@@ -59308,20 +63698,210 @@ inline constexpr uint32_t mono_reflection_make_generic_type = 45681u;
 // RVAs: retail_167=0x00AAD210, steam_167=0x00AACF10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_MethodBuilder_MakeGenericMethod = 45684u;
 
+// [function] mono_reflection_get_dynamic_overrides | void mono_reflection_get_dynamic_overrides(int *param_1,int *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Extracts explicit MethodImpl overrides for a dynamic TypeBuilder; anchored by "mb->override_method->method" and "mb->mhandle".
+// RVAs: retail_167=0x00AAD5B0, steam_167=0x00AAD2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_dynamic_overrides = 45686u;
+
+// [function] mono_reflection_typebuilder_setup_fields | void mono_reflection_typebuilder_setup_fields(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates MonoClass fields (+0x22, stride 0x1c) from TypeBuilder fields; called from TypeBuilder_create_runtime_class.
+// RVAs: retail_167=0x00AAD720, steam_167=0x00AAD420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_typebuilder_setup_fields = 45687u;
+
+// [function] mono_reflection_typebuilder_setup_properties | void mono_reflection_typebuilder_setup_properties(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates MonoClass properties (+0x23, stride 0x14) from TypeBuilder properties; called from TypeBuilder_create_runtime_class.
+// RVAs: retail_167=0x00AAD8B0, steam_167=0x00AAD5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_typebuilder_setup_properties = 45688u;
+
 // [function] ves_icall_System_Reflection_Emit_TypeBuilder_get_event_info | void ves_icall_System_Reflection_Emit_TypeBuilder_get_event_info(int *param_1,int param_2)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.TypeBuilder::get_event_info
 // RVAs: retail_167=0x00AAD9D0, steam_167=0x00AAD6D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_TypeBuilder_get_event_info = 45689u;
+
+// [function] mono_reflection_typebuilder_setup_events | void mono_reflection_typebuilder_setup_events(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates MonoClass events (+0x90, stride 0x1c) from TypeBuilder events; called from TypeBuilder_create_runtime_class.
+// RVAs: retail_167=0x00AADA90, steam_167=0x00AAD790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_typebuilder_setup_events = 45690u;
 
 // [function] ves_icall_System_Reflection_Emit_GenericTypeParameterBuilder_initialize | void ves_icall_System_Reflection_Emit_GenericTypeParameterBuilder_initialize(int param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.GenericTypeParameterBuilder::initialize
 // RVAs: retail_167=0x00AADBD0, steam_167=0x00AAD8D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_GenericTypeParameterBuilder_initialize = 45691u;
 
+// [function] mono_reflection_resolve_object | uint32_t * mono_reflection_resolve_object(uint32_t param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resolves DynamicMethod reference objects ("String", "MonoType", method) to runtime handles; anchored by reflection.c assertion "method->mhandle".
+// RVAs: retail_167=0x00AADCB0, steam_167=0x00AAD9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_resolve_object = 45692u;
+
+// [function] mono_declsec_flags_from_index | uint32_t mono_declsec_flags_from_index(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Scans MONO_TABLE_DECLSECURITY (+0x10c) for a parent coded index and combines security action bitmask flags (actions 1..0x12).
+// RVAs: retail_167=0x00AAE060, steam_167=0x00AADD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_flags_from_index = 45693u;
+
+// [function] mono_declsec_fill_actions | uint8_t mono_declsec_fill_actions(int param_1,int param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Fills a MonoDeclSecurityActions structure from MONO_TABLE_DECLSECURITY matching three specified declarative security action codes.
+// RVAs: retail_167=0x00AAE0F0, steam_167=0x00AADDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_fill_actions = 45694u;
+
+// [function] mono_declsec_get_linkdemand | uint8_t mono_declsec_get_linkdemand(uint16_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads LinkDemand security actions (codes 6, 0xe, 0x10) for a method; called by SecurityManager_GetLinkDemandSecurity.
+// RVAs: retail_167=0x00AAE220, steam_167=0x00AADF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_get_linkdemand = 45695u;
+
+// [function] mono_declsec_get_inheritdemands_class | uint8_t mono_declsec_get_inheritdemands_class(int *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads class InheritanceDemand security actions (codes 7, 0xf, 0x11) after checking security flag 0x40000 and action mask 0x14040.
+// RVAs: retail_167=0x00AAE350, steam_167=0x00AAE050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_get_inheritdemands_class = 45696u;
+
+// [function] mono_declsec_get_inheritdemands_method | uint32_t mono_declsec_get_inheritdemands_method(uint16_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads method InheritanceDemand security actions (codes 7, 0xf, 0x11) when METHOD_ATTRIBUTE_HAS_SECURITY (0x4000) is set.
+// RVAs: retail_167=0x00AAE3F0, steam_167=0x00AAE0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_get_inheritdemands_method = 45697u;
+
+// [function] mono_declsec_get_entry | uint32_t mono_declsec_get_entry(int param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up a single MONO_TABLE_DECLSECURITY entry (+0x10c) by parent index and action code, returning blob pointer and size.
+// RVAs: retail_167=0x00AAE490, steam_167=0x00AAE190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_get_entry = 45698u;
+
+// [function] mono_declsec_get_assembly_action | void mono_declsec_get_assembly_action(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wrapper forwarding assembly->image (+0x44) to mono_declsec_get_entry; called by Assembly_LoadPermissions.
+// RVAs: retail_167=0x00AAE540, steam_167=0x00AAE240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_declsec_get_assembly_action = 45699u;
+
+// [function] mono_reflection_typebuilder_is_assignable_to | uint8_t mono_reflection_typebuilder_is_assignable_to(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes TypeBuilder.IsAssignableTo for dynamic types; anchored by strings "System.Reflection.Emit", "TypeBuilder", and "IsAssignableTo".
+// RVAs: retail_167=0x00AAE570, steam_167=0x00AAE270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_typebuilder_is_assignable_to = 45700u;
+
+// [function] mono_reflection_encode_type | void mono_reflection_encode_type(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a MonoType into a metadata signature buffer; anchored by reflection.c message "need to encode type %x".
+// RVAs: retail_167=0x00AAE6C0, steam_167=0x00AAE3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_type = 45701u;
+
+// [function] mono_reflection_encode_reflection_type | void mono_reflection_encode_reflection_type(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a System.Type reflection object (calling get_UnderlyingSystemType if needed) via mono_reflection_encode_type.
+// RVAs: retail_167=0x00AAE930, steam_167=0x00AAE630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_reflection_type = 45702u;
+
+// [function] mono_reflection_encode_custom_modifiers | void mono_reflection_encode_custom_modifiers(uint32_t param_1,int param_2,uint8_t *param_3,uint32_t *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes optional (0x20) and required (0x1f) custom modifiers into a signature buffer via mono_image_typedef_or_ref.
+// RVAs: retail_167=0x00AAE9B0, steam_167=0x00AAE6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_custom_modifiers = 45703u;
+
+// [function] mono_reflection_encode_method_signature | uint32_t mono_reflection_encode_method_signature(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a MonoMethodSignature into a dynamic image blob heap; anchored by reflection.c assertion "p - buf < size".
+// RVAs: retail_167=0x00AAEA90, steam_167=0x00AAE790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_method_signature = 45704u;
+
+// [function] mono_reflection_encode_method_builder_signature | uint32_t mono_reflection_encode_method_builder_signature(uint32_t param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a MethodBuilder signature (callconv, modifiers, parameters) into a blob heap via mono_reflection_encode_reflection_type.
+// RVAs: retail_167=0x00AAEC10, steam_167=0x00AAE910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_method_builder_signature = 45705u;
+
+// [function] mono_reflection_encode_locals | int mono_reflection_encode_locals(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a LocalVarSig (callconv 0x07) into MONO_TABLE_STANDALONESIG (+0x5a4/+0x5ac/+0x5b0); anchored by assertion "p - buf < size".
+// RVAs: retail_167=0x00AAEED0, steam_167=0x00AAEBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_encode_locals = 45706u;
+
+// [function] mono_reflection_emit_method_body | int mono_reflection_emit_method_body(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits a MethodBuilder's IL body, exception clauses, and local signature; anchored by "Method %s does not have any IL associated".
+// RVAs: retail_167=0x00AAF040, steam_167=0x00AAED40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_emit_method_body = 45707u;
+
+// [function] mono_image_basic_method | void mono_image_basic_method(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits a MethodDef row into assembly table +0x4d0/+0x4d4 (stride 0x18), records it in method_hash (+0x390), and encodes name and signature via s3al_fn_45705 (Mono reflection.c).
+// RVAs: retail_167=0x00AAF490, steam_167=0x00AAF190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_basic_method = 45708u;
+
+// [function] mono_image_get_method_info | void mono_image_get_method_info(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls mono_image_basic_method (0x00AAF490) and emits any ImplMap P/Invoke row at +0x680/+0x68c; called by ModuleBuilder_build_metadata (Mono reflection.c).
+// RVAs: retail_167=0x00AAF7C0, steam_167=0x00AAF4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_method_info = 45710u;
+
+// [function] mono_field_encode_signature | uint32_t mono_field_encode_signature(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a FIELD (0x06) signature blob with 'p-buf < 256' assertion in reflection.c line 0x62c; called by fieldref and field-on-inst token builders.
+// RVAs: retail_167=0x00AAF9D0, steam_167=0x00AAF6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_field_encode_signature = 45711u;
+
+// [function] mono_fieldbuilder_encode_signature | uint32_t mono_fieldbuilder_encode_signature(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a FieldBuilder FIELD (0x06) signature blob with 'p-buf < 256' assertion in reflection.c line 0x642; called by mono_image_get_field_info (0x00AAFB80).
+// RVAs: retail_167=0x00AAFAA0, steam_167=0x00AAF7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_fieldbuilder_encode_signature = 45712u;
+
+// [function] mono_image_get_field_info | void mono_image_get_field_info(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits a FieldDef row into table +0x4a8/+0x4ac (stride 0xc), hashes it into +0x394, and encodes its signature via 0x00AAFAA0 (Mono reflection.c).
+// RVAs: retail_167=0x00AAFB80, steam_167=0x00AAF880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_field_info = 45713u;
+
+// [function] mono_property_encode_signature | uint32_t mono_property_encode_signature(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a PROPERTY (0x08) signature blob from getter/setter parameters with 'p - buf < size' assertion in reflection.c; called by 0x00AAFFA0.
+// RVAs: retail_167=0x00AAFDC0, steam_167=0x00AAFAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_property_encode_signature = 45714u;
+
+// [function] mono_image_get_property_info | void mono_image_get_property_info(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits a Property row into table +0x624/+0x628 (stride 0xc), encodes its signature via 0x00AAFDC0, and reserves MethodSemantics rows at +0x630 (Mono reflection.c).
+// RVAs: retail_167=0x00AAFFA0, steam_167=0x00AAFCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_property_info = 45715u;
+
+// [function] mono_image_get_event_info | void mono_image_get_event_info(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits an Event row into table +0x5e8/+0x5ec (stride 0xc) and reserves MethodSemantics rows at +0x630 for add/remove/raise methods (Mono reflection.c).
+// RVAs: retail_167=0x00AB00B0, steam_167=0x00AAFDB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_event_info = 45716u;
+
+// [function] mono_image_get_methodref_token | int mono_image_get_methodref_token(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up/caches a method MemberRef token in +0x378 after normalizing the method signature calling convention bits and emitting the row via s3al_fn_45601 (Mono reflection.c).
+// RVAs: retail_167=0x00AB02C0, steam_167=0x00AAFFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_methodref_token = 45718u;
+
+// [function] mono_image_get_methodbuilder_token | int mono_image_get_methodbuilder_token(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up/caches a MemberRef token in +0x378 for a MethodBuilder from another module via s3al_fn_45593 and signature encoding s3al_fn_45705 (Mono reflection.c).
+// RVAs: retail_167=0x00AB0340, steam_167=0x00AB0040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_methodbuilder_token = 45719u;
+
+// [function] mono_image_get_ctorbuilder_token | int mono_image_get_ctorbuilder_token(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up/caches a MemberRef token in +0x378 for a ConstructorBuilder via ctor-to-method conversion (0x00AAF710) and signature encoding s3al_fn_45705 (Mono reflection.c).
+// RVAs: retail_167=0x00AB03B0, steam_167=0x00AB00B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_ctorbuilder_token = 45720u;
+
+// [function] mono_image_get_fieldref_token | int mono_image_get_fieldref_token(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Looks up/caches a field MemberRef token in +0x378 with 'f->field->parent' assertion in reflection.c line 0x974 and signature encoding 0x00AAF9D0.
+// RVAs: retail_167=0x00AB0420, steam_167=0x00AB0120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_fieldref_token = 45721u;
+
+// [function] mono_methodspec_encode_signature | uint32_t mono_methodspec_encode_signature(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes a MethodSpec GENERICINST (0x0a) signature blob with type arguments and 'p - buf < size' assertion in reflection.c line 0x996; called by 0x00AB05B0.
+// RVAs: retail_167=0x00AB04A0, steam_167=0x00AB01A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_methodspec_encode_signature = 45722u;
+
+// [function] mono_image_get_methodspec_token | uint32_t mono_image_get_methodspec_token(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits a MethodSpec token for an inflated method with 'method->is_inflated' assertion in reflection.c line 0x9a8, encoding type args via 0x00AB04A0.
+// RVAs: retail_167=0x00AB05B0, steam_167=0x00AB02B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_methodspec_token = 45723u;
+
+// [function] mono_image_get_field_on_inst_token | uint32_t mono_image_get_field_on_inst_token(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits a MemberRef row (+0x520/+0x524) for a field on a generic TypeBuilder instantiation with '(parent & MONO_TYPEDEFORREF_MASK) == MONO_TYPEDEFORREF_TYPESPEC' assertion in reflection.c line 0xa42.
+// RVAs: retail_167=0x00AB0960, steam_167=0x00AB0660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_field_on_inst_token = 45727u;
+
+// [function] mono_image_get_sighelper_token | int mono_image_get_sighelper_token(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Appends a StandAloneSig row (+0x5a4/+0x5ac/+0x5b0) encoded from a SignatureHelper via 0x00AB0A70; called by mono_image_create_token (0x00AB1420) (Mono reflection.c).
+// RVAs: retail_167=0x00AB0C30, steam_167=0x00AB0930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_sighelper_token = 45729u;
+
+// [function] mono_image_get_type_info | void mono_image_get_type_info(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Populates a TypeDef row (+0x484, stride 0x18), checks 'Object' name, and emits member metadata; called by ModuleBuilder_build_metadata and 0x00AB3C70 (Mono reflection.c).
+// RVAs: retail_167=0x00AB0E40, steam_167=0x00AB0B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_get_type_info = 45731u;
+
 // [function] ves_icall_System_Reflection_Emit_ModuleBuilder_getUSIndex | uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_getUSIndex(int param_1,int param_2)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.ModuleBuilder::getUSIndex
 // RVAs: retail_167=0x00AB1320, steam_167=0x00AB1020, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_ModuleBuilder_getUSIndex = 45732u;
+
+// [function] mono_image_create_token | uint32_t mono_image_create_token(int param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Dispatches on reflection object class name ('MethodBuilder', 'ConstructorBuilder', etc.) to return or emit its metadata token; called by ModuleBuilder_getToken (Mono reflection.c).
+// RVAs: retail_167=0x00AB1420, steam_167=0x00AB1120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_create_token = 45733u;
 
 // [function] ves_icall_System_Reflection_Emit_AssemblyBuilder_basic_init | void ves_icall_System_Reflection_Emit_AssemblyBuilder_basic_init(int *param_1)
 // [verified: script binding table] Mono corlib internal call: System.Reflection.Emit.AssemblyBuilder::basic_init
@@ -59368,6 +63948,81 @@ inline constexpr uint32_t ves_icall_System_Reflection_Emit_SignatureHelper_get_s
 // RVAs: retail_167=0x00AB2D40, steam_167=0x00AB2A40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Reflection_Emit_DynamicMethod_create_dynamic_method = 45746u;
 
+// [function] mono_image_add_cattr | void mono_image_add_cattr(int param_1,int param_2,uint32_t param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Emits CustomAttribute rows (+0x540/+0x548/+0x54c, stride 0xc) with HasCustomAttribute coded index and 'got wrong token in custom attr' check (Mono reflection.c).
+// RVAs: retail_167=0x00AB2EB0, steam_167=0x00AB2BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_add_cattr = 45748u;
+
+// [function] mono_build_compressed_metadata | void mono_build_compressed_metadata(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sorts generic params (+0x388) and serializes the '#~', '#Strings', '#US', '#Blob', and '#GUID' metadata streams; called by ModuleBuilder_WriteToFile and 0x00AB42B0 (Mono reflection.c).
+// RVAs: retail_167=0x00AB3470, steam_167=0x00AB3170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_build_compressed_metadata = 45753u;
+
+// [function] mono_image_build_metadata | void mono_image_build_metadata(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Builds dynamic image metadata tables starting with the '<Module>' TypeDef row (+0x480/+0x484); called by ModuleBuilder_WriteToFile and 0x00AB42B0 (Mono reflection.c).
+// RVAs: retail_167=0x00AB3C70, steam_167=0x00AB3970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_build_metadata = 45754u;
+
+// [function] mono_image_create_method_token | uint32_t mono_image_create_method_token(int param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resolves or creates a method token (including vararg opt_param_types) with 'MonoMethod' check and 'opt_param_types && (mono_method_signature (method)->sentinelpos >= 0)' assertion; called by ModuleBuilder_getMethodToken (Mono reflection.c).
+// RVAs: retail_167=0x00AB3FF0, steam_167=0x00AB3CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_create_method_token = 45755u;
+
+// [function] mono_image_create_pefile | void mono_image_create_pefile(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Generates the PE/CLI image file with 'START_TEXT_RVA == assembly->sections [MONO_SECTION_TEXT].rva' assertion, invoking metadata builders 0x00AB3C70 and 0x00AB3470 (Mono reflection.c).
+// RVAs: retail_167=0x00AB42B0, steam_167=0x00AB3FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_image_create_pefile = 45756u;
+
+// [function] mono_reflection_get_type_from_info | void mono_reflection_get_type_from_info(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loads the target assembly if specified and resolves a parsed MonoTypeNameParse info via 0x00AB1FB0, falling back to corlib (Mono reflection.c).
+// RVAs: retail_167=0x00AB4CB0, steam_167=0x00AB49B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_type_from_info = 45757u;
+
+// [function] mono_reflection_type_from_name | uint32_t mono_reflection_type_from_name(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses a type name string with s3al_fn_45647, resolves it via 0x00AB4CB0, and frees the parse info with s3al_fn_45649 (Mono reflection.c).
+// RVAs: retail_167=0x00AB4D40, steam_167=0x00AB4A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_type_from_name = 45758u;
+
+// [function] mono_load_cattr_value | uint32_t * mono_load_cattr_value(uint32_t param_1,int *param_2,uint32_t *param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decodes a single custom attribute blob value by MonoTypeEnum with 'Type 0x%02x not handled in custom attr value decoding' and 'generic valutype %s not handled' messages (Mono reflection.c).
+// RVAs: retail_167=0x00AB4DA0, steam_167=0x00AB4AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_load_cattr_value = 45759u;
+
+// [function] mono_create_custom_attr | uint32_t * mono_create_custom_attr(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Instantiates a custom attribute object by decoding its blob constructor args via 0x00AB4DA0 and invoking the ctor with mono_runtime_invoke (Mono reflection.c).
+// RVAs: retail_167=0x00AB5330, steam_167=0x00AB5030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_create_custom_attr = 45760u;
+
+// [function] mono_create_custom_attr_data | uint32_t mono_create_custom_attr_data(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a System.Reflection.CustomAttributeData object by resolving its 3-arg '.ctor' and decoding attribute arguments (Mono reflection.c).
+// RVAs: retail_167=0x00AB5650, steam_167=0x00AB5350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_create_custom_attr_data = 45761u;
+
+// [function] mono_custom_attrs_construct | int mono_custom_attrs_construct(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a System.Attribute array and populates all entries using mono_create_custom_attr (0x00AB5330); called by GetCustomAttributesInternal (Mono reflection.c).
+// RVAs: retail_167=0x00AB5C20, steam_167=0x00AB5920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_construct = 45762u;
+
+// [function] mono_custom_attrs_construct_by_type | int mono_custom_attrs_construct_by_type(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Filters custom attributes with mono_class_is_assignable_from and constructs a matching System.Attribute array via 0x00AB5330 (Mono reflection.c).
+// RVAs: retail_167=0x00AB5CA0, steam_167=0x00AB59A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_construct_by_type = 45763u;
+
+// [function] mono_custom_attrs_data_construct | int mono_custom_attrs_data_construct(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a System.Reflection.CustomAttributeData array and populates entries via 0x00AB5650; called by GetCustomAttributesDataInternal (Mono reflection.c).
+// RVAs: retail_167=0x00AB5D60, steam_167=0x00AB5A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_data_construct = 45764u;
+
+// [function] mono_custom_attrs_get_attr | uint32_t mono_custom_attrs_get_attr(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Finds the first custom attribute matching or subclassing a class via idepth/supertypes and returns it from mono_custom_attrs_construct (0x00AB5C20) (Mono reflection.c).
+// RVAs: retail_167=0x00AB5DF0, steam_167=0x00AB5AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_custom_attrs_get_attr = 45765u;
+
+// [function] mono_reflection_get_custom_attrs_by_type | uint32_t mono_reflection_get_custom_attrs_by_type(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Fetches custom attribute info via s3al_fn_45663 and returns either an empty System.Attribute array or constructed attributes filtered by type (Mono reflection.c).
+// RVAs: retail_167=0x00AB5E60, steam_167=0x00AB5B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_reflection_get_custom_attrs_by_type = 45766u;
+
 // [function] ves_icall_System_MonoCustomAttrs_GetCustomAttributesDataInternal | uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesDataInternal(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.MonoCustomAttrs::GetCustomAttributesDataInternal
 // RVAs: retail_167=0x00AB5ED0, steam_167=0x00AB5BD0, ea_169=unmapped, origin_169=unmapped
@@ -59377,6 +64032,26 @@ inline constexpr uint32_t ves_icall_System_MonoCustomAttrs_GetCustomAttributesDa
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/reflection.c: builds System.Reflection.Emit.UnmanagedMarshal
 // RVAs: retail_167=0x00AB5F30, steam_167=0x00AB5C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_reflection_get_unmanaged_marshal = 45768u;
+
+// [function] mono_security_manager_get_methods | void * mono_security_manager_get_methods(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lazily caches System.Security.SecurityManager class and methods ('InternalDemand', etc.) with 'secman.securitymanager' assertion in security-manager.c.
+// RVAs: retail_167=0x00AB6050, steam_167=0x00AB5D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_manager_get_methods = 45769u;
+
+// [function] mono_secman_inheritance_check | uint8_t mono_secman_inheritance_check(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Invokes SecurityManager inheritance check method (secman+0x10) via mono_security_manager_get_methods (0x00AB6050) and unboxes the boolean result (Mono security-manager.c).
+// RVAs: retail_167=0x00AB6320, steam_167=0x00AB6020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_secman_inheritance_check = 45770u;
+
+// [function] mono_secman_inheritancedemand_class | void mono_secman_inheritancedemand_class(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks class inheritance security demands via s3al_fn_45696 and 0x00AB6320, recording exception_type=2 on failure; called by mono_class_init (Mono security-manager.c).
+// RVAs: retail_167=0x00AB6380, steam_167=0x00AB6080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_secman_inheritancedemand_class = 45771u;
+
+// [function] mono_secman_inheritancedemand_method | void mono_secman_inheritancedemand_method(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks method inheritance security demands via s3al_fn_45697 and 0x00AB6320, recording exception_type=2 and method data on failure (Mono security-manager.c).
+// RVAs: retail_167=0x00AB63D0, steam_167=0x00AB60D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_secman_inheritancedemand_method = 45772u;
 
 // [function] ves_icall_System_Security_SecurityManager_get_SecurityEnabled | uint32_t ves_icall_System_Security_SecurityManager_get_SecurityEnabled(void)
 // [verified: script binding table] Mono corlib internal call: System.Security.SecurityManager::get_SecurityEnabled
@@ -59463,6 +64138,41 @@ inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsPrincipal_I
 // RVAs: retail_167=0x00AB69F0, steam_167=0x00AB66F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Security_Principal_WindowsPrincipal_IsMemberOfGroupName = 45792u;
 
+// [function] mono_security_get_administrators_sid | uint32_t mono_security_get_administrators_sid(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates the BUILTIN\Administrators SID (S-1-5-32-544) via AllocateAndInitializeSid; called by KeyPairPersistence_ProtectMachine (Mono security.c).
+// RVAs: retail_167=0x00AB6A00, steam_167=0x00AB6700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_get_administrators_sid = 45793u;
+
+// [function] mono_security_get_everyone_sid | uint32_t mono_security_get_everyone_sid(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates the Everyone (World) SID (S-1-1-0) via AllocateAndInitializeSid; called by KeyPairPersistence_IsMachineProtected and IsUserProtected (Mono security.c).
+// RVAs: retail_167=0x00AB6A50, steam_167=0x00AB6750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_get_everyone_sid = 45794u;
+
+// [function] mono_security_get_current_user_sid | uint32_t mono_security_get_current_user_sid(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Queries TokenUser SID from OpenThreadToken/OpenProcessToken via GetTokenInformation; called by KeyPairPersistence_ProtectUser (Mono security.c).
+// RVAs: retail_167=0x00AB6AA0, steam_167=0x00AB67A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_get_current_user_sid = 45795u;
+
+// [function] mono_security_is_machine_protected | bool mono_security_is_machine_protected(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks via GetNamedSecurityInfoW and GetEffectiveRightsFromAclW that Everyone has 0x120089 (FILE_GENERIC_READ) rights on a machine key file (Mono security.c).
+// RVAs: retail_167=0x00AB6B70, steam_167=0x00AB6870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_is_machine_protected = 45796u;
+
+// [function] mono_security_is_user_protected | bool mono_security_is_user_protected(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks via GetNamedSecurityInfoW and GetEffectiveRightsFromAclW that Everyone has zero effective rights on a user key file (Mono security.c).
+// RVAs: retail_167=0x00AB6C10, steam_167=0x00AB6910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_is_user_protected = 45797u;
+
+// [function] mono_security_protect_machine | bool mono_security_protect_machine(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Builds a machine key DACL using Everyone and Administrators SIDs (0x00AB6A00) (Mono security.c).
+// RVAs: retail_167=0x00AB6CA0, steam_167=0x00AB69A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_protect_machine = 45798u;
+
+// [function] mono_security_protect_user | bool mono_security_protect_user(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets a protected DACL granting GENERIC_ALL (0x10000000) to the current user SID (0x00AB6AA0) via SetEntriesInAclW and SetNamedSecurityInfoW (Mono security.c).
+// RVAs: retail_167=0x00AB6DE0, steam_167=0x00AB6AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_security_protect_user = 45799u;
+
 // [function] ves_icall_Mono_Security_Cryptography_KeyPairPersistence_CanSecure | bool ves_icall_Mono_Security_Cryptography_KeyPairPersistence_CanSecure(int param_1)
 // [verified: script binding table] Mono corlib internal call: Mono.Security.Cryptography.KeyPairPersistence::_CanSecure
 // RVAs: retail_167=0x00AB6EB0, steam_167=0x00AB6BB0, ea_169=unmapped, origin_169=unmapped
@@ -59492,6 +64202,31 @@ inline constexpr uint32_t ves_icall_Mono_Security_Cryptography_KeyPairPersistenc
 // [verified: script binding table] Mono corlib internal call: System.Security.Policy.Evidence::IsAuthenticodePresent
 // RVAs: retail_167=0x00AB6F30, steam_167=0x00AB6C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Security_Policy_Evidence_IsAuthenticodePresent = 45805u;
+
+// [function] mono_socket_convert_family | uint32_t mono_socket_convert_family(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Translates System.Net.Sockets.AddressFamily with 'AddressFamily has unknown/unsupported value 0x%x' warnings; called by Socket_internal (Mono socket-io.c).
+// RVAs: retail_167=0x00AB6F60, steam_167=0x00AB6C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_convert_family = 45806u;
+
+// [function] mono_socket_convert_to_mono_family | uint32_t mono_socket_convert_to_mono_family(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Translates native address family values to System.Net.Sockets.AddressFamily with 'unknown address family 0x%x' warning; called by mono_socket_create_sockaddr_object (Mono socket-io.c).
+// RVAs: retail_167=0x00AB7030, steam_167=0x00AB6D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_convert_to_mono_family = 45807u;
+
+// [function] mono_socket_convert_type | uint32_t mono_socket_convert_type(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Translates System.Net.Sockets.SocketType with 'SocketType has unknown/unsupported value 0x%x' warnings; called by Socket_internal (Mono socket-io.c).
+// RVAs: retail_167=0x00AB70F0, steam_167=0x00AB6DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_convert_type = 45808u;
+
+// [function] mono_socket_convert_proto | int mono_socket_convert_proto(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Translates System.Net.Sockets.ProtocolType with 'ProtocolType has unsupported value 0x%x' warning; called by Socket_internal (Mono socket-io.c).
+// RVAs: retail_167=0x00AB7170, steam_167=0x00AB6E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_convert_proto = 45809u;
+
+// [function] mono_socket_convert_sockflags | uint32_t mono_socket_convert_sockflags(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts managed SocketFlags bitmask (OOB, Peek, DontRoute) rejecting Partial/MaxIOVectorLength; called by RecvFrom_internal and SendTo_internal (Mono socket-io.c).
+// RVAs: retail_167=0x00AB7200, steam_167=0x00AB6F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_convert_sockflags = 45810u;
 
 // [function] mono_socket_get_option_arr | uint32_t mono_socket_get_option_arr(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: SocketOptionLevel / SocketOptionName query
@@ -59608,6 +64343,11 @@ inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_GetSocketOption_ob
 // RVAs: retail_167=0x00AB85F0, steam_167=0x00AB82F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Net_Sockets_Socket_GetSocketOption_arr_internal = 45835u;
 
+// [function] mono_socket_get_ip_address | uint32_t mono_socket_get_ip_address(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads the 'm_Address' field from a managed IPAddress object; called by SetSocketOption_internal (Mono socket-io.c).
+// RVAs: retail_167=0x00AB8680, steam_167=0x00AB8380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_socket_get_ip_address = 45836u;
+
 // [function] ves_icall_System_Net_Sockets_Socket_SetSocketOption_internal | void ves_icall_System_Net_Sockets_Socket_SetSocketOption_internal(uint32_t param_1,uint32_t param_2,int param_3,uint32_t *param_4,int param_5,uint16_t param_6,uint32_t *param_7)
 // [verified: script binding table] Mono corlib internal call: System.Net.Sockets.Socket::SetSocketOption_internal(intptr,System.Net.Sockets.SocketOptionLevel,System.Net.Sockets.SocketOptionName,object,byte[],int,int&)
 // RVAs: retail_167=0x00AB86A0, steam_167=0x00AB83A0, ea_169=unmapped, origin_169=unmapped
@@ -59642,6 +64382,11 @@ inline constexpr uint32_t ves_icall_System_Net_Dns_GetHostByAddr_internal = 4584
 // [verified: script binding table] Mono corlib internal call: System.Net.Dns::GetHostName_internal(string&)
 // RVAs: retail_167=0x00AB8BE0, steam_167=0x00AB88E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Net_Dns_GetHostName_internal = 45844u;
+
+// [function] mono_network_init | void mono_network_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls WSAStartup(2, &wsaData) and exits with \": Couldn't initialise networking\" on failure (Mono socket-io.c).
+// RVAs: retail_167=0x00AB8C30, steam_167=0x00AB8930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_network_init = 45845u;
 
 // [function] j_WSACleanup
 // [verified: disassembly] Direct IAT import thunk to ws2_32.dll!WSACleanup
@@ -60148,10 +64893,45 @@ inline constexpr uint32_t wb_generic = 45948u;
 // RVAs: retail_167=0x00ABAA40, steam_167=0x00ABA730, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_VolatileWrite_doubleRef_double = 45949u;
 
+// [function] mono_thread_cleanup | void mono_thread_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees the current-thread TLS slot (_DAT_01196b7c) via TlsFree during runtime cleanup (Mono threads.c).
+// RVAs: retail_167=0x00ABAA70, steam_167=0x00ABA750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_cleanup = 45950u;
+
+// [function] mono_thread_push_appdomain_ref | void mono_thread_push_appdomain_ref(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Prepends an AppDomain reference onto the current thread's domain_ref list (+0x58) under critical section 0x11f5788; called by InternalPushDomainRefByID (Mono threads.c).
+// RVAs: retail_167=0x00ABAAD0, steam_167=0x00ABA7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_push_appdomain_ref = 45952u;
+
+// [function] mono_thread_pop_appdomain_ref | void mono_thread_pop_appdomain_ref(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Pops the head AppDomain reference from the current thread's domain_ref list (+0x58) under critical section 0x11f5788; called by mono_marshal_set_domain_by_id (Mono threads.c).
+// RVAs: retail_167=0x00ABAB10, steam_167=0x00ABA7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_pop_appdomain_ref = 45953u;
+
+// [function] mono_thread_has_appdomain_ref | bool mono_thread_has_appdomain_ref(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks whether the specified domain is present in the thread's domain_ref list (+0x58) under critical section 0x11f5788; called by InternalUnload (Mono threads.c).
+// RVAs: retail_167=0x00ABAB60, steam_167=0x00ABA840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_has_appdomain_ref = 45954u;
+
+// [function] mono_alloc_special_static_data | uint32_t mono_alloc_special_static_data(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a thread- or context-static data offset with 'static_type == SPECIAL_STATIC_CONTEXT' assertion in threads.c line 0xa37; called by mono_class_create_runtime_vtable.
+// RVAs: retail_167=0x00ABADA0, steam_167=0x00ABAA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_alloc_special_static_data = 45960u;
+
+// [function] mono_get_special_static_data | int mono_get_special_static_data(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns pointer to thread-local (TLS +0x40) or context-local (high-bit 0x80000000) special static data slot; called by ves_exec_method_with_context (Mono threads.c).
+// RVAs: retail_167=0x00ABAE50, steam_167=0x00ABAB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_get_special_static_data = 45961u;
+
 // [function] ves_icall_System_Threading_Thread_FreeLocalSlotValues | void ves_icall_System_Threading_Thread_FreeLocalSlotValues(uint32_t param_1,char param_2)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::FreeLocalSlotValues
 // RVAs: retail_167=0x00ABAF10, steam_167=0x00ABABF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_FreeLocalSlotValues = 45963u;
+
+// [function] mono_thread_interruption_requested | uint8_t mono_thread_interruption_requested(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns current thread's interruption_requested flag (+0x5c) when global counter _DAT_011f57dc is nonzero; called by InternalUnload (Mono threads.c).
+// RVAs: retail_167=0x00ABAFE0, steam_167=0x00ABACC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_interruption_requested = 45964u;
 
 // [function] ves_icall_System_Threading_Thread_Sleep_internal | void ves_icall_System_Threading_Thread_Sleep_internal(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Sleep_internal
@@ -60178,10 +64958,30 @@ inline constexpr uint32_t ves_icall_System_Threading_WaitHandle_WaitAny_internal
 // RVAs: retail_167=0x00ABB410, steam_167=0x00ABB0F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_WaitHandle_WaitOne_internal = 45971u;
 
+// [function] mono_thread_init | void mono_thread_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes thread critical sections, background_change_event ('background_change_event != NULL' assert in threads.c line 0x72b), and TlsAlloc slot _DAT_01196b7c.
+// RVAs: retail_167=0x00ABB4A0, steam_167=0x00ABB180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_init = 45972u;
+
+// [function] mono_thread_interruption_checkpoint_request | int mono_thread_interruption_checkpoint_request(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Processes pending thread interruption, abort, stop, and suspend requests, constructing ThreadInterruptedException or ThreadAbortException (Mono threads.c).
+// RVAs: retail_167=0x00ABB5D0, steam_167=0x00ABB2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_interruption_checkpoint_request = 45974u;
+
+// [function] mono_thread_request_interruption | uint32_t mono_thread_request_interruption(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets interruption_requested (+0x5c), increments _DAT_011f57dc, and queues a user APC (or executes 0x00ABB5D0 immediately); called by Thread_Interrupt_internal (Mono threads.c).
+// RVAs: retail_167=0x00ABB6F0, steam_167=0x00ABB3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_request_interruption = 45975u;
+
 // [function] mono_thread_interruption_checkpoint
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Registered via mono_register_jit_icall("mono_thread_interruption_checkpoint")
 // RVAs: retail_167=0x00ABB7A0, steam_167=0x00ABB480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_thread_interruption_checkpoint = 45976u;
+
+// [function] mono_signal_thread_state_change | void mono_signal_thread_state_change(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Checks TlsGetValue against target thread, requests/raises interruption checkpoint if self, and calls QueueUserAPC on thread handle (Mono threads.c signal_thread_state_change).
+// RVAs: retail_167=0x00ABB840, steam_167=0x00ABB520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_signal_thread_state_change = 45979u;
 
 // [function] ves_icall_System_Threading_Thread_Abort_internal | void ves_icall_System_Threading_Thread_Abort_internal(int param_1,uint32_t param_2)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Abort_internal(object)
@@ -60198,35 +64998,165 @@ inline constexpr uint32_t mono_thread_suspend_internal = 45981u;
 // RVAs: retail_167=0x00ABB950, steam_167=0x00ABB630, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_Suspend_internal = 45982u;
 
+// [function] mono_abort_appdomain_thread | void mono_abort_appdomain_thread(int param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Hash-table foreach callback from 0x00ABBBE0 that checks g_slist_find on thread appdomain list, calls OpenThread and Thread_Abort_internal, and appends up to 64 handles/threads.
+// RVAs: retail_167=0x00ABBB50, steam_167=0x00ABB830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_abort_appdomain_thread = 45984u;
+
+// [function] mono_threads_abort_appdomain_threads | uint32_t mono_threads_abort_appdomain_threads(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by mono_domain_finalize; loops over thread hash table via mono_g_hash_table_foreach_eh with abort callback 0x00ABBB50 until timeout expires using GetTickCount.
+// RVAs: retail_167=0x00ABBBE0, steam_167=0x00ABB8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_threads_abort_appdomain_threads = 45985u;
+
 // [function] ves_icall_System_Threading_Thread_Interrupt_internal | void ves_icall_System_Threading_Thread_Interrupt_internal(int param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Interrupt_internal
 // RVAs: retail_167=0x00ABBCA0, steam_167=0x00ABB980, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Thread_Interrupt_internal = 45986u;
+
+// [function] eglib_g_strndup | int eglib_g_strndup(char *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes strlen, allocates n+1 bytes with g_malloc and calls strncpy if length exceeds n, otherwise duplicates via s3al_fn_40457 (exact eglib g_strndup).
+// RVAs: retail_167=0x00ABBD50, steam_167=0x00ABBA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_g_strndup = 45989u;
 
 // [function] Vsnprintf_FormatWithGrowingBuffer
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00ABBDB0, steam_167=0x00ABBA90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Vsnprintf_FormatWithGrowingBuffer = 45990u;
 
+// [function] mono_code_manager_new | uint32_t * mono_code_manager_new(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates and zero-initializes the 12-byte MonoCodeManager struct (current, full, dynamic) via g_malloc(0xc), paired with destroy at 0x00ABBFB0.
+// RVAs: retail_167=0x00ABBF40, steam_167=0x00ABBC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_code_manager_new = 45993u;
+
+// [function] mono_code_manager_free_chunklist | void mono_code_manager_free_chunklist(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Walks linked CodeChunk list at offset +0xc, freeing chunk data via mono_vfree (0x00ABC8A0) when flag byte is 0 or g_free when 1, then frees chunk node.
+// RVAs: retail_167=0x00ABBF60, steam_167=0x00ABBC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_code_manager_free_chunklist = 45994u;
+
+// [function] mono_code_manager_destroy | void mono_code_manager_destroy(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees both chunk lists via 0x00ABBF60 and calls g_free on the MonoCodeManager instance (mono/utils/mono-codeman.c).
+// RVAs: retail_167=0x00ABBFB0, steam_167=0x00ABBC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_code_manager_destroy = 45995u;
+
+// [function] mono_g_hash_table_new | uint32_t * mono_g_hash_table_new(void *param_1,void *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates 0x28-byte MonoGHashTable via GC_malloc, defaults hash/equal callbacks to direct identity functions, and sizes bucket array via prime helper s3al_fn_44074 (mono-hash.c).
+// RVAs: retail_167=0x00ABBFD0, steam_167=0x00ABBCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_new = 45996u;
+
+// [function] mono_g_hash_table_rehash | void mono_g_hash_table_rehash(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a new GC_malloc bucket array sized via s3al_fn_44074(in_use), saves last_rehash, and re-links every MonoGHashTable node using hash_func modulo new table_size.
+// RVAs: retail_167=0x00ABC030, steam_167=0x00ABBD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_rehash = 45997u;
+
+// [function] mono_g_hash_table_do_rehash | void mono_g_hash_table_do_rehash(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by hash insert at 0x00ABC380; triggers rehash at 0x00ABC030 when abs(in_use - last_rehash) * 0.75 exceeds table_size * 2 (mono-hash.c).
+// RVAs: retail_167=0x00ABC0B0, steam_167=0x00ABBD90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_do_rehash = 45998u;
+
 // [function] mono_g_hash_table_foreach_eh | void mono_g_hash_table_foreach_eh(int param_1,void *param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-ehash.c: asserts hash != NULL && func != NULL
 // RVAs: retail_167=0x00ABC190, steam_167=0x00ABBE70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_hash_table_foreach_eh = 45999u;
+
+// [function] mono_g_hash_table_insert | void mono_g_hash_table_insert(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Forwards to MonoGHashTable insert implementation at 0x00ABC380 with replace flag 0 (mono/metadata/mono-hash.c).
+// RVAs: retail_167=0x00ABC460, steam_167=0x00ABC140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_insert = 46000u;
+
+// [function] mono_g_hash_table_new_type | void mono_g_hash_table_new_type(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls mono_g_hash_table_new (0x00ABBFD0) and sets the MonoGHashGCType field at offset +0x24 (mono/metadata/mono-hash.c).
+// RVAs: retail_167=0x00ABC480, steam_167=0x00ABC160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_new_type = 46001u;
+
+// [function] mono_g_hash_table_lookup | uint32_t mono_g_hash_table_lookup(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls extended lookup at 0x00ABC100 with dummy orig_key output and returns the value pointer if found or NULL otherwise (mono-hash.c).
+// RVAs: retail_167=0x00ABC4A0, steam_167=0x00ABC180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_g_hash_table_lookup = 46002u;
+
+// [function] mono_trace_cleanup | void mono_trace_cleanup(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Drains and frees every element in the Mono logger GQueue (_DAT_011f57ec) initialized by 0x00ABC610, frees the queue, and nulls the global (mono-logger.c).
+// RVAs: retail_167=0x00ABC4D0, steam_167=0x00ABC1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_trace_cleanup = 46003u;
+
+// [function] mono_trace_set_level_string | void mono_trace_set_level_string(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses level strings 'error', 'critical', 'warning', 'message', 'info' into bitmask values 0x4..0x80 for Mono logging (mono/utils/mono-logger.c).
+// RVAs: retail_167=0x00ABC530, steam_167=0x00ABC210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_trace_set_level_string = 46004u;
+
+// [function] mono_trace_init | void mono_trace_init(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lazily creates logger GQueue (_DAT_011f57ec), reads MONO_LOG_MASK and MONO_LOG_LEVEL env vars, and passes them to mono_trace_set_mask_string and 0x00ABC530 (mono-logger.c).
+// RVAs: retail_167=0x00ABC610, steam_167=0x00ABC2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_trace_init = 46005u;
+
+// [function] mono_trace | void mono_trace(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Ensures mono_trace_init, checks level/mask globals _DAT_01196f74/_DAT_01196f78, and forwards formatted log message to log handler (mono/utils/mono-logger.c).
+// RVAs: retail_167=0x00ABC650, steam_167=0x00ABC330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_trace = 46006u;
 
 // [function] mono_trace_set_mask_string | void mono_trace_set_mask_string(char *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-logger.c: parses 'asm'/'type'/'dll' trace flags
 // RVAs: retail_167=0x00ABC6C0, steam_167=0x00ABC3A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_trace_set_mask_string = 46007u;
 
+// [function] mono_vfree | bool mono_vfree(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps VirtualFree(addr, size, MEM_RELEASE=0x8000) and returns 0 on success (true when VirtualFree fails), called by code manager chunk cleanup 0x00ABBF60.
+// RVAs: retail_167=0x00ABC8A0, steam_167=0x00ABC580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_vfree = 46008u;
+
 // [function] mono_socket_poll_internal | int mono_socket_poll_internal(int param_1,uint32_t param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/metadata/socket-io.c: called by Socket.Poll_internal
 // RVAs: retail_167=0x00ABC9D0, steam_167=0x00ABC6B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_socket_poll_internal = 46010u;
 
+// [function] mono_sha1_transform | void mono_sha1_transform(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies 16 dwords (64-byte block) into _DAT_011f57f8, loads 4 SHA-1 state words, byte-swaps block words, and runs SHA-1 compression (called by 0x00ABE500).
+// RVAs: retail_167=0x00ABCD40, steam_167=0x00ABCA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_sha1_transform = 46011u;
+
+// [function] mono_sha1_update | void mono_sha1_update(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Updates 64-bit bit count at context +0x14/+0x18, buffers partial bytes at +0x1c, and invokes mono_sha1_transform (0x00ABCD40) per 64-byte block.
+// RVAs: retail_167=0x00ABE500, steam_167=0x00ABE1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_sha1_update = 46012u;
+
+// [function] mono_sha1_final | void mono_sha1_final(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Encodes 64-bit bit length from context[5..6] in big-endian, pads final block via 0x00ABE500, and outputs the 20-byte SHA-1 digest (mono-sha1.c).
+// RVAs: retail_167=0x00ABE5B0, steam_167=0x00ABE290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_sha1_final = 46013u;
+
+// [function] mono_sha1_get_digest | void mono_sha1_get_digest(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes SHA-1 IV constants (0x67452301..0xc3d2e1f0) and computes digest via mono_sha1_update (0x00ABE500) and mono_sha1_final (0x00ABE5B0).
+// RVAs: retail_167=0x00ABE6C0, steam_167=0x00ABE3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_sha1_get_digest = 46014u;
+
+// [function] mono_sha1_get_digest_from_file | void mono_sha1_get_digest_from_file(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes SHA-1 IV constants, opens file path with fopen, streams 0x400-byte fread chunks into mono_sha1_update, checks ferror, closes, and finalizes via 0x00ABE5B0.
+// RVAs: retail_167=0x00ABE720, steam_167=0x00ABE400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_sha1_get_digest_from_file = 46015u;
+
 // [function] mono_sha1_get_digest_from_buffer | void mono_sha1_get_digest_from_buffer(uint8_t *param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/mono-sha1.c: asserts token != NULL
 // RVAs: retail_167=0x00ABE810, steam_167=0x00ABE4F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_sha1_get_digest_from_buffer = 46016u;
+
+// [function] eglib_g_mkstemp | int eglib_g_mkstemp(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by mono_assembly_shadow_copy; retries _mktemp + _open(0x8502, 0x180) up to 27 times while errno is EEXIST (0x11), resetting 'XXXXXX' template suffix.
+// RVAs: retail_167=0x00ABE8A0, steam_167=0x00ABE580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_g_mkstemp = 46017u;
+
+// [function] mono_escape_uri_string | uint32_t mono_escape_uri_string(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Percent-encodes non-unreserved bytes using g_string_append_c and lookup table '0123456789ABCDEF' (Mono mono-uri.c).
+// RVAs: retail_167=0x00ABE950, steam_167=0x00ABE630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_escape_uri_string = 46018u;
+
+// [function] mono_bitset_new | void mono_bitset_new(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates word-aligned MonoBitSet via g_malloc0((bits+31)/32*4 + 8) and stores bit count and flags (mono/utils/mono-bitset.c).
+// RVAs: retail_167=0x00ABEA10, steam_167=0x00ABE6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_new = 46019u;
+
+// [function] mono_bitset_free | void mono_bitset_free(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Frees MonoBitSet buffer unless MONO_BITSET_DONT_FREE bit (flags & 1) is set (mono/utils/mono-bitset.c).
+// RVAs: retail_167=0x00ABEA40, steam_167=0x00ABE720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_free = 46020u;
 
 // [function] mono_bitset_set | void mono_bitset_set(uint32_t *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: asserts pos < set->size
@@ -60243,10 +65173,85 @@ inline constexpr uint32_t mono_bitset_test = 46022u;
 // RVAs: retail_167=0x00ABEB00, steam_167=0x00ABE7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_bitset_find_first = 46023u;
 
+// [function] mono_bitset_clone | int * mono_bitset_clone(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates new MonoBitSet sized to param_2 (or source size if 0), clears DONT_FREE flag, and copies words via memcpy (mono/utils/mono-bitset.c).
+// RVAs: retail_167=0x00ABEBD0, steam_167=0x00ABE8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_bitset_clone = 46024u;
+
 // [function] mono_bitset_copyto | void mono_bitset_copyto(uint32_t *param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] mono/utils/monobitset.c: asserts src->size <= dest->size
 // RVAs: retail_167=0x00ABEC30, steam_167=0x00ABE910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_bitset_copyto = 46025u;
+
+// [function] mono_strtod_Balloc | void mono_strtod_Balloc(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates a Bigint from freelist at 0x11f5840, static private_mem pool at 0x11f5880, or g_malloc (David Gay strtod.c Balloc).
+// RVAs: retail_167=0x00ABEC90, steam_167=0x00ABE970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_Balloc = 46026u;
+
+// [function] mono_strtod_multadd | uint32_t * mono_strtod_multadd(uint32_t *param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Multiplies Bigint limbs by integer multiplier with carry/addend and grows via Balloc (0x00ABEC90) when carry overflows maxwds (David Gay strtod.c multadd).
+// RVAs: retail_167=0x00ABED20, steam_167=0x00ABEA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_multadd = 46027u;
+
+// [function] mono_strtod_s2b | void mono_strtod_s2b(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts decimal digit string to Bigint using base-10^9 sizing and repeated multadd(b, 10, digit) calls (David Gay strtod.c s2b).
+// RVAs: retail_167=0x00ABEDF0, steam_167=0x00ABEAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_s2b = 46028u;
+
+// [function] mono_strtod_hi0bits | int mono_strtod_hi0bits(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Branch-tree leading-zero-bit count for 32-bit unsigned integer returning 0..32 (David Gay strtod.c hi0bits).
+// RVAs: retail_167=0x00ABEE90, steam_167=0x00ABEB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_hi0bits = 46029u;
+
+// [function] mono_strtod_lo0bits | int mono_strtod_lo0bits(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Counts and shifts out trailing zero bits of *y returning 0..32 (David Gay strtod.c lo0bits).
+// RVAs: retail_167=0x00ABEEF0, steam_167=0x00ABEBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_lo0bits = 46030u;
+
+// [function] mono_strtod_mult | int mono_strtod_mult(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Allocates product Bigint via Balloc (0x00ABEC90), zeroes limbs, and multiplies two Bigint operands (David Gay strtod.c mult).
+// RVAs: retail_167=0x00ABEF60, steam_167=0x00ABEC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_mult = 46031u;
+
+// [function] mono_strtod_pow5mult | uint32_t * mono_strtod_pow5mult(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Multiplies Bigint by 5^k using small-power table, cached p5s list (_DAT_011f5838 starting at 625=0x271), multadd, and mult (David Gay strtod.c pow5mult).
+// RVAs: retail_167=0x00ABF080, steam_167=0x00ABED60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_pow5mult = 46032u;
+
+// [function] mono_strtod_lshift | void mono_strtod_lshift(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Left-shifts a Bigint by k bits into a freshly Balloc'd result (David Gay strtod.c lshift).
+// RVAs: retail_167=0x00ABF120, steam_167=0x00ABEE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_lshift = 46033u;
+
+// [function] mono_strtod_cmp | int mono_strtod_cmp(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares two Bigint magnitudes by word count then limb-by-limb from MSB down, returning -1, 0, or 1 (David Gay strtod.c cmp).
+// RVAs: retail_167=0x00ABF1F0, steam_167=0x00ABEED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_cmp = 46034u;
+
+// [function] mono_strtod_diff | void mono_strtod_diff(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Compares operands via cmp (0x00ABF1F0), swaps if needed, sets sign bit, and subtracts Bigint limbs with borrow (David Gay strtod.c diff).
+// RVAs: retail_167=0x00ABF240, steam_167=0x00ABEF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_diff = 46035u;
+
+// [function] mono_strtod_b2d | double mono_strtod_b2d(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts Bigint to IEEE-754 double using hi0bits (0x00ABEE90) and packs 53-bit significand with exponent 0x3ff00000 (David Gay strtod.c b2d).
+// RVAs: retail_167=0x00ABF340, steam_167=0x00ABF020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_b2d = 46036u;
+
+// [function] mono_strtod_d2b | int mono_strtod_d2b(uint32_t param_1,uint32_t param_2,int *param_3,int *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Decomposes IEEE-754 double bits into a normalized Bigint using lo0bits (0x00ABEEF0), handling normal (0x100000) and subnormal cases (David Gay strtod.c d2b).
+// RVAs: retail_167=0x00ABF440, steam_167=0x00ABF120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod_d2b = 46037u;
+
+// [function] mono_strtod | double mono_strtod(char *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by ves_icall_System_Double_ParseImpl; orchestrates David Gay strtod.c Bigint helpers (0x00ABEC90..0x00ABF440) to parse decimal strings to double.
+// RVAs: retail_167=0x00ABF540, steam_167=0x00ABF220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_strtod = 46038u;
+
+// [function] EASTL_basic_string16_resize | void EASTL_basic_string16_resize(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by EAIO_NormalizeUNCPath; resizes a char16_t basic_string, moving the 2-byte null terminator on shrink or appending zeros via s3al_fn_46047 on grow.
+// RVAs: retail_167=0x00AC03E0, steam_167=0x00AC0280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string16_resize = 46048u;
 
 // [function] GetNativeDescriptorTypeName_GameUtils | char * __stdcall GetNativeDescriptorTypeName_GameUtils(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -60653,6 +65658,11 @@ inline constexpr uint32_t j_memcpy_alt = 46964u;
 // RVAs: retail_167=0x00B03150, steam_167=0x00B02460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_ScanForTagOrRiffHeader = 46995u;
 
+// [function] mono_class_get_nesting_type | uint32_t mono_class_get_nesting_type(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Mono class.c mono_class_get_nesting_type: returns klass->nested_in (+0x28), used for '%s+%s' formatting in 0x00A72420.
+// RVAs: retail_167=0x00A6BA00, steam_167=0x00B0D470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_class_get_nesting_type = 47095u;
+
 // [function] HeightMap_GetSamplePayload | void * HeightMap_GetSamplePayload(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001422A0, steam_167=0x00B1D820, ea_169=unmapped, origin_169=unmapped
@@ -60892,6 +65902,11 @@ inline constexpr uint32_t lua_xmove = 47877u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c: sets G(L)->panic and returns previous handler
 // RVAs: retail_167=0x00B4A6F0, steam_167=0x00B49DA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_atpanic = 47878u;
+
+// [function] lua_newthread | void lua_newthread(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Runs luaC_step if totalbytes >= GCthreshold, calls luaE_newthread, and pushes thread value (tag 8) onto Lua stack (exact Lua 5.1.4 lua_newthread).
+// RVAs: retail_167=0x00B4A710, steam_167=0x00B49DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_newthread = 47879u;
 
 // [function] lua_gettop | int __cdecl lua_gettop(void *L)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -61188,6 +66203,11 @@ inline constexpr uint32_t lua_newuserdata = 47937u;
 // RVAs: retail_167=0x00B4B870, steam_167=0x00B4AF20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t script_download = 47939u;
 
+// [function] RAD_HexDecode | void RAD_HexDecode(char *param_1,char *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by RAD_ParseMessageHeader; converts pairs of hex characters to bytes using RAD_HexDigitValue.
+// RVAs: retail_167=0x00B4B980, steam_167=0x00B4B030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HexDecode = 47940u;
+
 // [function] RAD_ComputeDigest | void RAD_ComputeDigest(uint32_t param_1,uint32_t param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: salted MD5/digest formatter ('%02x')
 // RVAs: retail_167=0x00B4B9F0, steam_167=0x00B4B0A0, ea_169=unmapped, origin_169=unmapped
@@ -61198,10 +66218,25 @@ inline constexpr uint32_t RAD_ComputeDigest = 47941u;
 // RVAs: retail_167=0x00B4BA80, steam_167=0x00B4B130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_ParseMessageHeader = 47942u;
 
+// [function] RAD_LuaAlloc | uint32_t RAD_LuaAlloc(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua allocator callback passed to luaL_newstate and lua_setallocf at 0x00B4C110; dispatches to RAD malloc/free hooks (+0x4b4/+0x4b8) or CRT malloc/free.
+// RVAs: retail_167=0x00B4C070, steam_167=0x00B4B720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_LuaAlloc = 47944u;
+
+// [function] RAD_LoadClientScript | uint32_t RAD_LoadClientScript(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Creates Lua state with RAD_LuaAlloc, loads buffer tagged 'clientscript' via luaL_loadbuffer, frees buffer, runs lua_pcall, and logs errors via RAD_LogPrintf.
+// RVAs: retail_167=0x00B4C110, steam_167=0x00B4B7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_LoadClientScript = 47945u;
+
 // [function] RAD_ToSession | uint32_t RAD_ToSession(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK: unwraps 'RADSESSION*' userdata
 // RVAs: retail_167=0x00B4C1E0, steam_167=0x00B4B890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_ToSession = 47946u;
+
+// [function] RAD_LuaPCall | uint32_t RAD_LuaPCall(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps lua_pcall with InterlockedIncrement/Decrement active-call counter (+0xccc) and triggers session cleanup and luaC_fullgc when count returns to 0 in state 4.
+// RVAs: retail_167=0x00B4C2C0, steam_167=0x00B4B970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_LuaPCall = 47947u;
 
 // [function] luaL_where | void __cdecl luaL_where(void *L, int lvl)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
@@ -61303,6 +66338,11 @@ inline constexpr uint32_t luaL_loadbuffer = 47966u;
 // RVAs: retail_167=0x00B4CC00, steam_167=0x00B4C2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaL_default_alloc = 47967u;
 
+// [function] luaL_panic | uint32_t luaL_panic(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Fetches top Lua error string via lua_tolstring and prints it to stderr (__iob_func() + 0x40) via fprintf, adjacent to luaL_newstate (Lua 5.1.4 lauxlib.c panic).
+// RVAs: retail_167=0x00B4CC30, steam_167=0x00B4C2E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaL_panic = 47968u;
+
 // [function] luaL_newstate | int luaL_newstate(void *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lauxlib.c: allocates Lua state using default l_alloc
 // RVAs: retail_167=0x00B4CC60, steam_167=0x00B4C310, ea_169=unmapped, origin_169=unmapped
@@ -61383,10 +66423,65 @@ inline constexpr uint32_t luaL_register = 47983u;
 // RVAs: retail_167=0x00B4D2B0, steam_167=0x00B4C960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_ParseHttpUrl = 47984u;
 
+// [function] RAD_ResolveSockAddr | uint32_t RAD_ResolveSockAddr(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Initializes AF_INET sockaddr_in with htons(port) and resolves host via inet_addr falling back to gethostbyname (called by HTTP routines 0x00B4DC50/0x00B4E060).
+// RVAs: retail_167=0x00B4D350, steam_167=0x00B4CA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ResolveSockAddr = 47985u;
+
 // [function] read_debug_error | void read_debug_error(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B4D3B0, steam_167=0x00B4CA60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t read_debug_error = 47986u;
+
+// [function] RAD_HttpReadLine | int RAD_HttpReadLine(int param_1,int param_2,uint32_t param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads single line from socket one byte at a time via select/recv ignoring '\\r', enforcing _time64 deadline and logging failures with read_debug_error.
+// RVAs: retail_167=0x00B4D5D0, steam_167=0x00B4CC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HttpReadLine = 47988u;
+
+// [function] RAD_HttpReadResponseHeaders | uint32_t RAD_HttpReadResponseHeaders(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Loops RAD_HttpReadLine (0x00B4D5D0), matches leading 'HTTP' status line, parses numeric status code via atoi(line+9) into response+0x400, and dispatches status handling.
+// RVAs: retail_167=0x00B4D770, steam_167=0x00B4CE20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HttpReadResponseHeaders = 47989u;
+
+// [function] RAD_HttpAbort | void RAD_HttpAbort(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by LuaRADHTTP_abort; sets abort flag at session+0xcc0, calls RAD_CloseSocket on session+0xcc4, and resets socket handle to -1.
+// RVAs: retail_167=0x00B4D9A0, steam_167=0x00B4D050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HttpAbort = 47991u;
+
+// [function] RAD_UrlDecode | void RAD_UrlDecode(char *param_1,char *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by rad_start_session; decodes '%XX' percent-escaped characters in-line using RAD_HexDigitValue.
+// RVAs: retail_167=0x00B4D9D0, steam_167=0x00B4D080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_UrlDecode = 47992u;
+
+// [function] RAD_SocketSendAll | uint32_t RAD_SocketSendAll(int param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sends buffer over socket in chunks up to 0x400 bytes via send() while checking abort flag at session+0xcc0.
+// RVAs: retail_167=0x00B4DA30, steam_167=0x00B4D0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_SocketSendAll = 47993u;
+
+// [function] RAD_SocketConnectWithTimeout | uint32_t RAD_SocketConnectWithTimeout(int param_1,uint32_t param_2,uint32_t param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Sets socket non-blocking, initiates connect(), accepts WSAEWOULDBLOCK (0x2733), and waits on select() write set against _time64 deadline and abort flag.
+// RVAs: retail_167=0x00B4DA90, steam_167=0x00B4D140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_SocketConnectWithTimeout = 47994u;
+
+// [function] RAD_HttpGetBuffer | uint32_t RAD_HttpGetBuffer(int param_1,uint32_t param_2,int param_3,int *param_4,int *param_5,int *param_6,uint32_t param_7,int param_8,int param_9)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by script_download and LuaRADHTTP_get_buffer; parses URL, resolves/connects socket, and performs HTTP request reading 'message_id' and 'Content-Length' into memory buffer.
+// RVAs: retail_167=0x00B4DC50, steam_167=0x00B4D300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HttpGetBuffer = 47995u;
+
+// [function] RAD_HttpDownloadToFile | uint32_t RAD_HttpDownloadToFile(int param_1,uint32_t param_2,int param_3,uint32_t param_4,int param_5,int param_6,uint32_t param_7,int param_8,int param_9,int param_10)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Performs HTTP request via RAD_ParseHttpUrl/RAD_ResolveSockAddr, parses 'message_id' and 'Content-Length', and streams response body to file opened with 'wb' or 'ab'.
+// RVAs: retail_167=0x00B4E060, steam_167=0x00B4D710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HttpDownloadToFile = 47996u;
+
+// [function] RAD_HttpSendChunkedFile | uint32_t RAD_HttpSendChunkedFile(int param_1,int *param_2,uint32_t param_3,int param_4,uint32_t *param_5,uint32_t *param_6,uint32_t param_7,uint32_t param_8)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by LuaRADHTTP_send_chunked_file; opens file in 'rb' mode, queries size via RAD_File_GetSize, opens TCP socket, and uploads file in chunked HTTP transfer.
+// RVAs: retail_167=0x00B4E530, steam_167=0x00B4DBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HttpSendChunkedFile = 47997u;
+
+// [function] RAD_ParseKeyValuePairs | int RAD_ParseKeyValuePairs(int *param_1,char param_2,char param_3,char *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses in-place key/value pairs delimited by param_2 and param_3 into count+pointer-pair array param_1 in RAD SDK (between RAD_HeaderLookup and RAD_StrStripChar).
+// RVAs: retail_167=0x00B4EF90, steam_167=0x00B4E620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ParseKeyValuePairs = 48002u;
 
 // [function] RAD_HeaderLookup | int RAD_HeaderLookup(int *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK case-insensitive HTTP header lookup
@@ -61413,6 +66508,11 @@ inline constexpr uint32_t RAD_LogPrintf = 48006u;
 // RVAs: retail_167=0x00B4F150, steam_167=0x00B4E7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_HexDigitValue = 48007u;
 
+// [function] RAD_File_TmpFile | void RAD_File_TmpFile(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Opens a temporary stream via tmpfile() and stores the FILE* at ECX+4, alongside RAD_File_Close and RAD_File_Read.
+// RVAs: retail_167=0x00B4F320, steam_167=0x00B4E9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_TmpFile = 48010u;
+
 // [function] RAD_File_Close | void RAD_File_Close(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE close
 // RVAs: retail_167=0x00B4F330, steam_167=0x00B4E9C0, ea_169=unmapped, origin_169=unmapped
@@ -61422,6 +66522,11 @@ inline constexpr uint32_t RAD_File_Close = 48011u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE read
 // RVAs: retail_167=0x00B4F360, steam_167=0x00B4E9F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_File_Read = 48012u;
+
+// [function] RAD_File_Gets | void RAD_File_Gets(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps fgets() on the FILE* member at ECX+4, adjacent to RAD_File_Read and RAD_File_Write.
+// RVAs: retail_167=0x00B4F3D0, steam_167=0x00B4EA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Gets = 48013u;
 
 // [function] RAD_File_Write | uint32_t RAD_File_Write(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE write
@@ -61433,6 +66538,26 @@ inline constexpr uint32_t RAD_File_Write = 48014u;
 // RVAs: retail_167=0x00B4F4F0, steam_167=0x00B4EB80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaIO_read = 48015u;
 
+// [function] RAD_File_Flush | void RAD_File_Flush(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps fflush() on the FILE* member at ECX+4; called by LuaIO_flush and LuaIOFile_flush.
+// RVAs: retail_167=0x00B4F500, steam_167=0x00B4EB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Flush = 48016u;
+
+// [function] RAD_File_Seek | uint32_t RAD_File_Seek(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls fseek() on FILE* at ECX+4 or updates the in-memory file cursor at *ECX+0x210; called by LuaIOFile_seek.
+// RVAs: retail_167=0x00B4F510, steam_167=0x00B4EBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Seek = 48017u;
+
+// [function] RAD_File_Tell | uint32_t RAD_File_Tell(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls ftell() on FILE* at ECX+4 or returns the in-memory file cursor at *ECX+0x210; called by LuaIOFile_seek.
+// RVAs: retail_167=0x00B4F580, steam_167=0x00B4EC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Tell = 48018u;
+
+// [function] RAD_File_SetVBuf | uint32_t RAD_File_SetVBuf(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps setvbuf() on the FILE* member at ECX+4 (returns 0 if null); called by LuaIOFile_setvbuf.
+// RVAs: retail_167=0x00B4F5A0, steam_167=0x00B4EC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_SetVBuf = 48019u;
+
 // [function] RAD_File_Eof | bool RAD_File_Eof(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE eof
 // RVAs: retail_167=0x00B4F5D0, steam_167=0x00B4EC60, ea_169=unmapped, origin_169=unmapped
@@ -61443,30 +66568,170 @@ inline constexpr uint32_t RAD_File_Eof = 48020u;
 // RVAs: retail_167=0x00B4F620, steam_167=0x00B4ECB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_File_GetSize = 48021u;
 
+// [function] RAD_File_ClearErr | void RAD_File_ClearErr(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls clearerr() on the FILE* member at ECX+4 when non-null, adjacent to RAD_File_GetSize and RAD_File_Error.
+// RVAs: retail_167=0x00B4F670, steam_167=0x00B4ED00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_ClearErr = 48022u;
+
 // [function] RAD_File_Error | uint32_t RAD_File_Error(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE ferror
 // RVAs: retail_167=0x00B4F680, steam_167=0x00B4ED10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_File_Error = 48023u;
+
+// [function] RAD_FS_SetFileAttributes | void RAD_FS_SetFileAttributes(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls SetFileAttributesW when virtual-FS flag DAT_0121db2c is clear; called by LuaRADFS_set_file_attributes.
+// RVAs: retail_167=0x00B4F6B0, steam_167=0x00B4ED40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_SetFileAttributes = 48025u;
+
+// [function] RAD_FS_DirOpen | uint32_t RAD_FS_DirOpen(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Opens a directory iterator via 0x00B4FA40 when virtual-FS flag DAT_0121db2c is clear; called by LuaRADFS_dir_open.
+// RVAs: retail_167=0x00B4F6C0, steam_167=0x00B4ED50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_DirOpen = 48026u;
+
+// [function] RAD_FS_DirClose | uint32_t RAD_FS_DirClose(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Closes the directory FindClose handle at param_1+0x804 when virtual-FS flag DAT_0121db2c is clear; called by LuaRADDir_close.
+// RVAs: retail_167=0x00B4F6F0, steam_167=0x00B4ED80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_DirClose = 48027u;
+
+// [function] RAD_FS_DirNextEntry | uint32_t RAD_FS_DirNextEntry(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Advances directory iteration via 0x00B4FAA0 when virtual-FS flag DAT_0121db2c is clear; called by LuaRADDir_next_entry.
+// RVAs: retail_167=0x00B4F700, steam_167=0x00B4ED90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_DirNextEntry = 48028u;
+
+// [function] RAD_MemFS_FindFile | uint16_t * RAD_MemFS_FindFile(uint16_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Searches the in-memory virtual file linked list _DAT_0121db30 by UTF-16 filename at node+4 and optionally outputs the predecessor node.
+// RVAs: retail_167=0x00B4F730, steam_167=0x00B4EDC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MemFS_FindFile = 48029u;
+
+// [function] RAD_File_Open | void RAD_File_Open(short *param_1,char *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Opens a file via 0x00B4F9F0 (_wfopen) or manages an in-memory file node in _DAT_0121db30 when DAT_0121db2c is set; called by LuaIO_open.
+// RVAs: retail_167=0x00B4F7A0, steam_167=0x00B4EE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Open = 48030u;
+
+// [function] RAD_FS_Rename | uint32_t RAD_FS_Rename(uint32_t param_1,short *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls _wrename or renames an in-memory file node in _DAT_0121db30 when DAT_0121db2c is set.
+// RVAs: retail_167=0x00B4F8C0, steam_167=0x00B4EF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_Rename = 48031u;
+
+// [function] RAD_FS_Remove | uint32_t RAD_FS_Remove(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls 0x00B4FC00 (_wunlink) or unlinks and frees an in-memory file node in _DAT_0121db30; called by LuaOS_remove.
+// RVAs: retail_167=0x00B4F900, steam_167=0x00B4EF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_Remove = 48032u;
+
+// [function] RAD_FS_Stat | bool RAD_FS_Stat(uint32_t param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls RAD_File_StatW or fills file size from an in-memory node in _DAT_0121db30; called by LuaRADFS_file_stat.
+// RVAs: retail_167=0x00B4F980, steam_167=0x00B4F010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_FS_Stat = 48033u;
+
+// [function] RAD_File_OpenW | void RAD_File_OpenW(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Converts the ANSI mode string via mbstowcs and opens the wide-char path with _wfopen.
+// RVAs: retail_167=0x00B4F9F0, steam_167=0x00B4F080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_OpenW = 48034u;
+
+// [function] RAD_Dir_OpenW | void RAD_Dir_OpenW(short *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Copies a UTF-16 search pattern into param_2 and initializes the directory state (first=1 at +0x800, handle=0 at +0x804); called by RAD_FS_DirOpen.
+// RVAs: retail_167=0x00B4FA40, steam_167=0x00B4F0D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Dir_OpenW = 48035u;
+
+// [function] RAD_Dir_CloseW | uint32_t RAD_Dir_CloseW(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Closes the Win32 directory search handle at param_1+0x804 using FindClose.
+// RVAs: retail_167=0x00B4FA80, steam_167=0x00B4F110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Dir_CloseW = 48036u;
+
+// [function] RAD_Dir_NextW | uint32_t RAD_Dir_NextW(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls FindFirstFileW on first iteration or FindNextFileW thereafter and converts the entry name via wcstombs; called by RAD_FS_DirNextEntry.
+// RVAs: retail_167=0x00B4FAA0, steam_167=0x00B4F130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Dir_NextW = 48037u;
 
 // [function] RAD_File_StatW | uint32_t RAD_File_StatW(uint32_t param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK _wstat64i32 wrapper
 // RVAs: retail_167=0x00B4FB30, steam_167=0x00B4F1C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_File_StatW = 48038u;
 
+// [function] RAD_File_MkdirW | bool RAD_File_MkdirW(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps CreateDirectoryW(param_1, 0) returning non-zero success boolean; called by LuaRADFS_mkdir.
+// RVAs: retail_167=0x00B4FB90, steam_167=0x00B4F220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_MkdirW = 48039u;
+
+// [function] RAD_InitSockets | uint32_t RAD_InitSockets(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls WSAStartup(2, &wsaData) and returns 1; called by rad_start_session.
+// RVAs: retail_167=0x00B4FBB0, steam_167=0x00B4F240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_InitSockets = 48040u;
+
 // [function] RAD_CloseSocket | void RAD_CloseSocket(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Closes socket via WS2_32!closesocket and checks WSAGetLastError
 // RVAs: retail_167=0x00B4FBD0, steam_167=0x00B4F260, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_CloseSocket = 48041u;
+
+// [function] RAD_File_UnlinkW | uint32_t RAD_File_UnlinkW(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Wraps _wunlink(param_1); called by RAD_FS_Remove.
+// RVAs: retail_167=0x00B4FC00, steam_167=0x00B4F290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_UnlinkW = 48042u;
 
 // [function] RAD_File_SetAttributesW | void RAD_File_SetAttributesW(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK SetFileAttributesW wrapper
 // RVAs: retail_167=0x00B4FC20, steam_167=0x00B4F2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_File_SetAttributesW = 48043u;
 
+// [function] RAD_Reg_SetValue | bool RAD_Reg_SetValue(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Opens HKCU\\Software\\IGA via RegCreateKeyExA, writes a registry value with RegSetValueExA, and closes the key.
+// RVAs: retail_167=0x00B4FC40, steam_167=0x00B4F2D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_SetValue = 48044u;
+
+// [function] RAD_Reg_GetValue | bool RAD_Reg_GetValue(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Opens HKCU\\Software\\IGA via RegCreateKeyExA and queries a registry value with RegQueryValueExA.
+// RVAs: retail_167=0x00B4FCC0, steam_167=0x00B4F350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_GetValue = 48045u;
+
+// [function] RAD_Reg_GetInt | void RAD_Reg_GetInt(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads a 4-byte REG_DWORD (4) registry value via RAD_Reg_GetValue; called by LuaRADReg_get_int.
+// RVAs: retail_167=0x00B4FDB0, steam_167=0x00B4F440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_GetInt = 48046u;
+
+// [function] RAD_Reg_GetInt64 | void RAD_Reg_GetInt64(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads an 8-byte REG_QWORD (0xb) registry value via RAD_Reg_GetValue; called by LuaRADReg_get_int64.
+// RVAs: retail_167=0x00B4FDD0, steam_167=0x00B4F460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_GetInt64 = 48047u;
+
+// [function] RAD_Reg_GetString | void RAD_Reg_GetString(uint32_t param_1,uint32_t param_2,uint32_t param_3,char *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads a null-terminated REG_SZ (1) registry value via RAD_Reg_GetValue; called by LuaRADReg_get_string.
+// RVAs: retail_167=0x00B4FDF0, steam_167=0x00B4F480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_GetString = 48048u;
+
+// [function] RAD_Reg_SetInt | void RAD_Reg_SetInt(uint32_t param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Writes a 4-byte REG_DWORD (4) registry value via RAD_Reg_SetValue; called by LuaRADReg_set_int.
+// RVAs: retail_167=0x00B4FE30, steam_167=0x00B4F4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_SetInt = 48049u;
+
+// [function] RAD_Reg_SetInt64 | void RAD_Reg_SetInt64(uint32_t param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Writes an 8-byte REG_QWORD (0xb) registry value via RAD_Reg_SetValue; called by LuaRADReg_set_int64.
+// RVAs: retail_167=0x00B4FE50, steam_167=0x00B4F4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_SetInt64 = 48050u;
+
+// [function] RAD_Reg_SetString | void RAD_Reg_SetString(uint32_t param_1,char *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Writes a null-terminated REG_SZ (1) registry value via RAD_Reg_SetValue.
+// RVAs: retail_167=0x00B4FE70, steam_167=0x00B4F500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Reg_SetString = 48051u;
+
+// [function] RAD_SetSocketNonBlocking | uint32_t RAD_SetSocketNonBlocking(uint32_t param_1,uint8_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Calls ioctlsocket(param_1, 0x8004667e (FIONBIO), &param_2) to configure non-blocking socket mode.
+// RVAs: retail_167=0x00B4FEB0, steam_167=0x00B4F540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_SetSocketNonBlocking = 48052u;
+
 // [function] ves_icall_System_Threading_Interlocked_Decrement_intRef | void ves_icall_System_Threading_Interlocked_Decrement_intRef(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Decrement(int&)
 // RVAs: retail_167=0x00B4FED0, steam_167=0x00B4F560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Decrement_intRef = 48053u;
+
+// [function] RAD_Crypt_RSADecrypt | uint32_t RAD_Crypt_RSADecrypt(uint32_t param_1,uint32_t param_2,int *param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Performs RSA decryption using global modulus/exponent bignums at 0x121db38/0x121e144/_DAT_0121e750; called by LuaRADCrypt_rsa_decrypt and RAD_ParseMessageHeader.
+// RVAs: retail_167=0x00B4FF60, steam_167=0x00B4F5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Crypt_RSADecrypt = 48056u;
+
+// [function] luaO_fb2int | uint32_t luaO_fb2int(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lobject.c luaO_fb2int floating-point byte decoding formula ((x&7)+8)<<(((x>>3)&31)-1), adjacent to luaO_log2.
+// RVAs: retail_167=0x00B50030, steam_167=0x00B4F6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_fb2int = 48057u;
 
 // [function] luaO_log2 | int luaO_log2(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lobject.c luaO_log2
@@ -61482,6 +66747,11 @@ inline constexpr uint32_t luaO_rawequalObj = 48059u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lobject.c luaO_str2d (strtod + 0x hex strtoul)
 // RVAs: retail_167=0x00B500E0, steam_167=0x00B4F770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaO_str2d = 48060u;
+
+// [function] luaO_pushstr | void luaO_pushstr(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lobject.c pushstr static helper creating a TString via luaS_newlstr and pushing it onto L->top; called by luaO_pushvfstring.
+// RVAs: retail_167=0x00B50190, steam_167=0x00B4F820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_pushstr = 48061u;
 
 // [function] luaO_pushvfstring | int luaO_pushvfstring(int param_1,int param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lobject.c luaO_pushvfstring()
@@ -61538,6 +66808,11 @@ inline constexpr uint32_t luaD_callhook = 48071u;
 // RVAs: retail_167=0x00B50970, steam_167=0x00B50000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_adjust_varargs = 48072u;
 
+// [function] luaD_tryfuncTM | void luaD_tryfuncTM(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldo.c tryfuncTM resolving TM_CALL via luaT_gettmbyobj, shifting stack arguments up, and inserting the metamethod; called by luaD_precall.
+// RVAs: retail_167=0x00B50AC0, steam_167=0x00B50150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_tryfuncTM = 48073u;
+
 // [function] luaD_callrethooks | int luaD_callrethooks(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c callrethooks
 // RVAs: retail_167=0x00B50B50, steam_167=0x00B501E0, ea_169=unmapped, origin_169=unmapped
@@ -61573,6 +66848,11 @@ inline constexpr uint32_t luaD_reset_callstack = 48079u;
 // RVAs: retail_167=0x00B50E50, steam_167=0x00B504E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_throw = 48080u;
 
+// [function] luaD_growCI | uint32_t luaD_growCI(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldo.c growCI checking LUAI_MAXCALLS (20000), calling luaD_reallocCI, and advancing L->ci; called by luaD_precall.
+// RVAs: retail_167=0x00B50EA0, steam_167=0x00B50530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_growCI = 48081u;
+
 // [function] luaD_precall | uint32_t luaD_precall(int param_1,int *param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_precall
 // RVAs: retail_167=0x00B50EE0, steam_167=0x00B50570, ea_169=unmapped, origin_169=unmapped
@@ -61588,10 +66868,20 @@ inline constexpr uint32_t luaD_call = 48083u;
 // RVAs: retail_167=0x00B51130, steam_167=0x00B507C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_resume = 48084u;
 
+// [function] lua_resume | uint32_t lua_resume(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldo.c lua_resume validating L->status/base_ci, running luaD_rawrunprotected with resume, and handling errors.
+// RVAs: retail_167=0x00B511B0, steam_167=0x00B50840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_resume = 48085u;
+
 // [function] luaD_pcall | int luaD_pcall(int param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_pcall
 // RVAs: retail_167=0x00B51230, steam_167=0x00B508C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_pcall = 48086u;
+
+// [function] luaD_protectedparser | uint32_t luaD_protectedparser(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldo.c luaD_protectedparser invoking luaD_pcall(L, f_parser, &p, ...) and freeing p.buff; called by lua_load.
+// RVAs: retail_167=0x00B51330, steam_167=0x00B509C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_protectedparser = 48087u;
 
 // [function] luaS_stack_init | void luaS_stack_init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstate.c stack_init
@@ -61688,6 +66978,11 @@ inline constexpr uint32_t luaC_checkSizes = 48106u;
 // RVAs: retail_167=0x00B52110, steam_167=0x00B517A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaC_GCTM = 48107u;
 
+// [function] luaC_callGCTM | void luaC_callGCTM(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lgc.c luaC_callGCTM looping while G(L)->tmudata is non-null and calling GCTM.
+// RVAs: retail_167=0x00B521D0, steam_167=0x00B51860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_callGCTM = 48108u;
+
 // [function] luaC_markroot | void luaC_markroot(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c markroot
 // RVAs: retail_167=0x00B521F0, steam_167=0x00B51880, ea_169=unmapped, origin_169=unmapped
@@ -61738,6 +67033,11 @@ inline constexpr uint32_t luaC_link = 48119u;
 // RVAs: retail_167=0x00B52730, steam_167=0x00B51DC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaC_linkupval = 48120u;
 
+// [function] luaG_currentline | uint32_t luaG_currentline(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c currentline computing pcRel and indexing Proto->lineinfo for Lua CallInfo frames; called by luaG_auxgetinfo and addinfo.
+// RVAs: retail_167=0x00B52790, steam_167=0x00B51E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_currentline = 48121u;
+
 // [function] lua_getstack | uint32_t lua_getstack(int param_1,int param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c lua_getstack()
 // RVAs: retail_167=0x00B527E0, steam_167=0x00B51E70, ea_169=unmapped, origin_169=unmapped
@@ -61748,20 +67048,55 @@ inline constexpr uint32_t lua_getstack = 48122u;
 // RVAs: retail_167=0x00B52860, steam_167=0x00B51EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_typeerror_src = 48123u;
 
+// [function] luaG_collectvalidlines | void luaG_collectvalidlines(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c collectvalidlines building a boolean table of Proto->lineinfo entries via luaH_new and luaH_setnum; called by lua_getinfo.
+// RVAs: retail_167=0x00B528E0, steam_167=0x00B51F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_collectvalidlines = 48124u;
+
 // [function] luaG_checkcode_isopen | bool luaG_checkcode_isopen(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c precheck/is_open_op
 // RVAs: retail_167=0x00B52970, steam_167=0x00B52000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_checkcode_isopen = 48125u;
+
+// [function] luaG_checkArgMode | uint32_t luaG_checkArgMode(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c checkArgMode validating OpArgN/OpArgR/OpArgK instruction operands against maxstacksize and sizek; called by luaG_symbexec.
+// RVAs: retail_167=0x00B529A0, steam_167=0x00B52030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_checkArgMode = 48126u;
 
 // [function] luaG_symbexec | uint32_t luaG_symbexec(int param_1,int param_2,uint32_t param_3)
 // Wave 69: Lua 5.1.4 ldebug.c symbexec — symbolic bytecode verifier used by luaG_checkcode.
 // RVAs: retail_167=0x00B529F0, steam_167=0x00B52080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_symbexec = 48127u;
 
+// [function] luaG_checkcode | bool luaG_checkcode(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c luaG_checkcode calling luaG_symbexec(pt, pt->sizecode, 0xff); called by luaU_LoadFunction.
+// RVAs: retail_167=0x00B52E60, steam_167=0x00B524F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_checkcode = 48128u;
+
+// [function] luaG_kname | void * luaG_kname(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c kname returning the string constant name when ISK(c) and ttype==LUA_TSTRING, or '?' fallback.
+// RVAs: retail_167=0x00B52E80, steam_167=0x00B52510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_kname = 48129u;
+
 // [function] luaG_getobjname | void * luaG_getobjname(int param_1,int param_2,int *param_3)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 ldebug.c getobjname: resolves 'local'/'upvalue'/'global'/'field' name.
 // RVAs: retail_167=0x00B52EB0, steam_167=0x00B52540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_getobjname = 48130u;
+
+// [function] luaG_getfuncname | uint32_t luaG_getfuncname(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c getfuncname checking tailcalls and OP_CALL/OP_TAILCALL/OP_TFORLOOP (0x1c/0x1d/0x21) on the caller Lua frame.
+// RVAs: retail_167=0x00B53030, steam_167=0x00B526C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_getfuncname = 48131u;
+
+// [function] luaG_addinfo | void luaG_addinfo(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c addinfo calling currentline, luaO_chunkid(buff, source, 0x3c), and luaO_pushfstring; called by luaG_runerror.
+// RVAs: retail_167=0x00B530D0, steam_167=0x00B52760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_addinfo = 48132u;
+
+// [function] luaG_errormsg | void luaG_errormsg(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldebug.c luaG_errormsg invoking L->errfunc via luaD_call when set and throwing LUA_ERRRUN (2); called by luaG_runerror and lua_error.
+// RVAs: retail_167=0x00B53140, steam_167=0x00B527D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_errormsg = 48133u;
 
 // [function] luaG_runerror | void luaG_runerror(uint32_t param_1,uint32_t param_2,uint8_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c luaG_runerror()
@@ -61818,10 +67153,25 @@ inline constexpr uint32_t luaT_gettmbyobj = 48143u;
 // RVAs: retail_167=0x00B53640, steam_167=0x00B52CD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaV_tonumber = 48144u;
 
+// [function] luaV_tostring | uint32_t luaV_tostring(uint32_t param_1,uint64_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c luaV_tostring formatting a LUA_TNUMBER with '%.14g' and interning it via luaS_newlstr.
+// RVAs: retail_167=0x00B53690, steam_167=0x00B52D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_tostring = 48145u;
+
 // [function] luaG_traceexec | void luaG_traceexec(uint32_t param_1)
 // Wave 69: Lua 5.1.4 ldebug.c traceexec — fires Lua count/line debug hooks during VM execution.
 // RVAs: retail_167=0x00B53700, steam_167=0x00B52D90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_traceexec = 48146u;
+
+// [function] luaV_callTMres | void luaV_callTMres(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c callTMres pushing metamethod plus two operands and calling luaD_call with 1 result; called by luaV_gettable, luaV_concat, and luaV_execute.
+// RVAs: retail_167=0x00B53790, steam_167=0x00B52E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_callTMres = 48147u;
+
+// [function] luaV_callTM | void luaV_callTM(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c callTM pushing metamethod plus three operands (0x40 bytes) before luaD_call; called by luaV_settable.
+// RVAs: retail_167=0x00B53830, steam_167=0x00B52EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_callTM = 48148u;
 
 // [function] luaV_gettable | void luaV_gettable(int param_1,int *param_2,uint32_t param_3,uint32_t *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c: table lookup metamethod loop ('loop in gettable')
@@ -61832,6 +67182,16 @@ inline constexpr uint32_t luaV_gettable = 48149u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c: table assignment metamethod loop ('loop in settable')
 // RVAs: retail_167=0x00B539B0, steam_167=0x00B53040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaV_settable = 48150u;
+
+// [function] luaV_get_compTM | uint32_t luaV_get_compTM(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c get_compTM comparing fasttm lookups on two metatables via luaO_rawequalObj; called by luaV_lessequal.
+// RVAs: retail_167=0x00B53AE0, steam_167=0x00B53170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_get_compTM = 48151u;
+
+// [function] luaV_call_orderTM | uint32_t luaV_call_orderTM(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c call_orderTM checking equal order metamethods with luaO_rawequalObj, calling callTMres, and returning 0/1/-1.
+// RVAs: retail_167=0x00B53B60, steam_167=0x00B531F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_call_orderTM = 48152u;
 
 // [function] luaV_l_strcmp | uint32_t luaV_l_strcmp(void)
 // Wave 69: Lua 5.1.4 lvm.c l_strcmp — locale-aware string comparison handling embedded NUL bytes via strcoll loop.
@@ -61853,15 +67213,55 @@ inline constexpr uint32_t luaV_lessthan = 48155u;
 // RVAs: retail_167=0x00B53D80, steam_167=0x00B53410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaV_lessequal = 48156u;
 
+// [function] luaV_concat | void luaV_concat(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c luaV_concat converting numbers via luaV_tostring/'%.14g' and concatenating stack strings; called by lua_concat and luaV_execute.
+// RVAs: retail_167=0x00B53E60, steam_167=0x00B534F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_concat = 48157u;
+
+// [function] luaV_arith | void luaV_arith(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c Arith converting string operands via luaO_str2d and falling back to metamethod/luaG_aritherror.
+// RVAs: retail_167=0x00B540C0, steam_167=0x00B53750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_arith = 48158u;
+
+// [function] luaV_execute | void luaV_execute(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lvm.c luaV_execute main VM bytecode dispatch loop; called by luaD_call and luaD_resume.
+// RVAs: retail_167=0x00B54280, steam_167=0x00B53910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_execute = 48159u;
+
 // [function] luaH_hashnum | int luaH_hashnum(double param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: hashnum() double-to-node hash
 // RVAs: retail_167=0x00B553B0, steam_167=0x00B54A40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_hashnum = 48160u;
 
+// [function] luaH_mainposition | int luaH_mainposition(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ltable.c mainposition hashing LUA_TBOOLEAN/LUA_TNUMBER/LUA_TSTRING/pointer keys into Table->node.
+// RVAs: retail_167=0x00B553F0, steam_167=0x00B54A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_mainposition = 48161u;
+
 // [function] luaH_next | int luaH_next(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: table iterator ('invalid key to next')
 // RVAs: retail_167=0x00B55480, steam_167=0x00B54B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_next = 48162u;
+
+// [function] luaH_computesizes | int luaH_computesizes(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ltable.c computesizes computing optimal power-of-two array size with >50% occupancy; called by luaH_rehash.
+// RVAs: retail_167=0x00B55620, steam_167=0x00B54CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_computesizes = 48164u;
+
+// [function] luaH_numusearray | int luaH_numusearray(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ltable.c numusearray counting non-nil entries in each power-of-two slice of Table->array; called by luaH_rehash.
+// RVAs: retail_167=0x00B55680, steam_167=0x00B54D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_numusearray = 48165u;
+
+// [function] luaH_numusehash | int luaH_numusehash(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ltable.c numusehash counting hash entries and integer keys up to 0x4000000 using luaO_log2; called by luaH_rehash.
+// RVAs: retail_167=0x00B55700, steam_167=0x00B54D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_numusehash = 48166u;
+
+// [function] luaH_setarrayvector | void luaH_setarrayvector(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ltable.c setarrayvector reallocating Table->array via luaM_realloc_/luaM_toobig and nil-initializing new slots; called by luaH_new and luaH_newkey.
+// RVAs: retail_167=0x00B557D0, steam_167=0x00B54E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_setarrayvector = 48167u;
 
 // [function] luaH_rehash | void luaH_rehash(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: resizes hash/array part ('table overflow')
@@ -61968,6 +67368,11 @@ inline constexpr uint32_t luaF_freeupval = 48191u;
 // RVAs: retail_167=0x00B56630, steam_167=0x00B55CC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaF_close = 48192u;
 
+// [function] luaF_newproto | int luaF_newproto(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lfunc.c luaF_newproto allocating a 0x4c-byte Proto, linking as LUA_TPROTO (9), and zeroing its fields; called by luaU_LoadFunction.
+// RVAs: retail_167=0x00B566D0, steam_167=0x00B55D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaF_newproto = 48193u;
+
 // [function] luaF_freeproto | void luaF_freeproto(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lfunc.c luaF_freeproto
 // RVAs: retail_167=0x00B56730, steam_167=0x00B55DC0, ea_169=unmapped, origin_169=unmapped
@@ -61988,10 +67393,45 @@ inline constexpr uint32_t luaF_getlocalname = 48196u;
 // RVAs: retail_167=0x00B56860, steam_167=0x00B55EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaZ_fill = 48197u;
 
+// [function] luaZ_init | void luaZ_init(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lzio.c luaZ_init initializing ZIO fields L, reader, data, n=0, p=NULL; called by lua_load.
+// RVAs: retail_167=0x00B568C0, steam_167=0x00B55F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaZ_init = 48198u;
+
+// [function] luaZ_read | uint32_t luaZ_read(uint32_t *param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lzio.c luaZ_read reading bytes from ZIO via memcpy and invoking z->reader on buffer refill; called by luaU_LoadBlock/LoadString/LoadHeader.
+// RVAs: retail_167=0x00B568F0, steam_167=0x00B55F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaZ_read = 48199u;
+
 // [function] luaZ_openspace | uint32_t luaZ_openspace(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lzio.c luaZ_openspace
 // RVAs: retail_167=0x00B56990, steam_167=0x00B56020, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaZ_openspace = 48200u;
+
+// [function] luaU_DumpString | void luaU_DumpString(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldump.c DumpString writing a 4-byte length (0 for NULL) and string payload through DumpState->writer.
+// RVAs: retail_167=0x00B569F0, steam_167=0x00B56080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaU_DumpString = 48201u;
+
+// [function] luaU_DumpConstants | void luaU_DumpConstants(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldump.c DumpConstants writing f->sizek (+0x28) and each constant's type tag and value; called by luaU_DumpFunction.
+// RVAs: retail_167=0x00B56A80, steam_167=0x00B56110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaU_DumpConstants = 48202u;
+
+// [function] luaU_DumpDebug | void luaU_DumpDebug(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldump.c DumpDebug writing lineinfo and locvars (or zeros when D->strip is set); called by luaU_DumpFunction.
+// RVAs: retail_167=0x00B56BC0, steam_167=0x00B56250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaU_DumpDebug = 48203u;
+
+// [function] luaU_DumpFunction | void luaU_DumpFunction(int param_1,uint32_t param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldump.c DumpFunction writing Proto source, line range, nups, numparams, and is_vararg via DumpState->writer.
+// RVAs: retail_167=0x00B56D10, steam_167=0x00B563A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaU_DumpFunction = 48204u;
+
+// [function] luaU_dump | int luaU_dump(uint32_t param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 ldump.c luaU_dump writing the 12-byte luaU_header and invoking DumpFunction.
+// RVAs: retail_167=0x00B56E80, steam_167=0x00B56510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaU_dump = 48205u;
 
 // [function] LuaMath_abs | int __cdecl LuaMath_abs(void *L)
 // [verified: script binding table] Lua registration 'abs' in LuaMath table (0x00D3DF70)
@@ -62178,15 +67618,45 @@ inline constexpr uint32_t LuaString_byte = 48241u;
 // RVAs: retail_167=0x00B57AD0, steam_167=0x00B57160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaString_char = 48242u;
 
+// [function] lstrlib_writer | uint32_t lstrlib_writer(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c writer callback forwarding bytes to luaL_addlstring for string.dump.
+// RVAs: retail_167=0x00B57B70, steam_167=0x00B57200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_writer = 48243u;
+
 // [function] LuaString_dump | int __cdecl LuaString_dump(void *L)
 // [verified: script binding table] Lua registration 'dump' in LuaString table (0x00D3E0E8)
 // RVAs: retail_167=0x00B57B90, steam_167=0x00B57220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaString_dump = 48244u;
 
+// [function] lstrlib_classend | char * lstrlib_classend(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c classend matching pattern classes with anchors "malformed pattern (ends with '%%')" and "malformed pattern (missing ']')".
+// RVAs: retail_167=0x00B57C00, steam_167=0x00B57290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_classend = 48245u;
+
+// [function] lstrlib_match_class | uint32_t lstrlib_match_class(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c match_class dispatching %a/%c/%d/%l/%p/%s/%u/%w/%x/%z character class checks and inverting uppercase.
+// RVAs: retail_167=0x00B57C70, steam_167=0x00B57300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_match_class = 48246u;
+
+// [function] lstrlib_matchbracketclass | bool lstrlib_matchbracketclass(uint32_t param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c matchbracketclass evaluating [...] and [^...] sets including %class escapes and a-z ranges.
+// RVAs: retail_167=0x00B57D90, steam_167=0x00B57420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_matchbracketclass = 48247u;
+
 // [function] lua_str_match_end_paren | char * lua_str_match_end_paren(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: matches balanced pattern ('unbalanced pattern')
 // RVAs: retail_167=0x00B57E30, steam_167=0x00B574C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_str_match_end_paren = 48248u;
+
+// [function] lstrlib_max_expand | int lstrlib_max_expand(int param_1,char *param_2,char *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c max_expand matching maximal repetitions for '*'/'-' and backtracking via lua_str_match_frontier.
+// RVAs: retail_167=0x00B57EA0, steam_167=0x00B57530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_max_expand = 48249u;
+
+// [function] lstrlib_min_expand | int lstrlib_min_expand(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c min_expand matching minimal repetitions for '-' via lua_str_match_frontier.
+// RVAs: retail_167=0x00B57F40, steam_167=0x00B575D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_min_expand = 48250u;
 
 // [function] lstrlib_start_capture | void lstrlib_start_capture(uint32_t param_1,uint32_t param_2)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lstrlib.c start_capture: checks 'too many captures' (MAXCAPTURES=32).
@@ -62208,10 +67678,20 @@ inline constexpr uint32_t lstrlib_check_capture = 48253u;
 // RVAs: retail_167=0x00B58150, steam_167=0x00B577E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_str_match_frontier = 48254u;
 
+// [function] lstrlib_lmemfind | uint8_t * lstrlib_lmemfind(uint8_t *param_1,uint8_t *param_2,char *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c lmemfind searching for substring s2 in s1 via memchr and word-wise comparison; called by lua_str_nospecials.
+// RVAs: retail_167=0x00B58420, steam_167=0x00B57AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_lmemfind = 48255u;
+
 // [function] lstrlib_push_onecapture | void lstrlib_push_onecapture(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): Lua 5.1.4 lstrlib.c push_onecapture: checks 'unfinished capture' / 'invalid capture index'.
 // RVAs: retail_167=0x00B58520, steam_167=0x00B57BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lstrlib_push_onecapture = 48256u;
+
+// [function] lstrlib_push_captures | int lstrlib_push_captures(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c push_captures checking stack with 'too many captures' and pushing captures via lstrlib_push_onecapture.
+// RVAs: retail_167=0x00B585A0, steam_167=0x00B57C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_push_captures = 48257u;
 
 // [function] lua_str_nospecials | int lua_str_nospecials(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: checks pattern specials '^$*+?.([%-'
@@ -62228,10 +67708,20 @@ inline constexpr uint32_t LuaString_find = 48259u;
 // RVAs: retail_167=0x00B587C0, steam_167=0x00B57E50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaString_match = 48260u;
 
+// [function] lstrlib_gmatch_aux | int lstrlib_gmatch_aux(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exact Lua 5.1.4 lstrlib.c gmatch_aux iterator reading upvalues, invoking lua_str_match_frontier, updating position, and handling 'too many captures'.
+// RVAs: retail_167=0x00B587E0, steam_167=0x00B57E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lstrlib_gmatch_aux = 48261u;
+
 // [function] LuaString_gmatch | int __cdecl LuaString_gmatch(void *L)
 // [verified: script binding table] Lua registration 'gmatch' in LuaString table (0x00D3E0E8)
 // RVAs: retail_167=0x00B58900, steam_167=0x00B57F90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaString_gmatch = 48262u;
+
+// [function] lua_str_add_s | void lua_str_add_s(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 lstrlib.c add_s: iterates replacement string expanding %0-%9 captures via lstrlib_push_onecapture and luaL_addlstring.
+// RVAs: retail_167=0x00B58960, steam_167=0x00B57FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_str_add_s = 48263u;
 
 // [function] lua_str_add_value | void lua_str_add_value(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: gsub replacement ('invalid replacement value')
@@ -62243,6 +67733,11 @@ inline constexpr uint32_t lua_str_add_value = 48264u;
 // RVAs: retail_167=0x00B58B60, steam_167=0x00B581F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaString_gsub = 48265u;
 
+// [function] lua_str_addquoted | void lua_str_addquoted(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 lstrlib.c addquoted: called by LuaString_format, wraps string in quotes (0x22) and escapes NUL, LF, quote, and backslash.
+// RVAs: retail_167=0x00B58CC0, steam_167=0x00B58350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_str_addquoted = 48266u;
+
 // [function] lua_str_scanformat | char * lua_str_scanformat(uint32_t param_1,uint8_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstrlib.c: parses printf format specifier
 // RVAs: retail_167=0x00B58E20, steam_167=0x00B584B0, ea_169=unmapped, origin_169=unmapped
@@ -62253,10 +67748,20 @@ inline constexpr uint32_t lua_str_scanformat = 48268u;
 // RVAs: retail_167=0x00B58F10, steam_167=0x00B585A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaString_format = 48269u;
 
+// [function] lua_str_createmetatable | void lua_str_createmetatable(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 lstrlib.c createmetatable: called by luaopen_string, creates empty-string metatable with __index pointing to string table.
+// RVAs: retail_167=0x00B59210, steam_167=0x00B588A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_str_createmetatable = 48270u;
+
 // [function] luaopen_string | int __cdecl luaopen_string(void *L)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B59270, steam_167=0x00B58900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaopen_string = 48271u;
+
+// [function] lua_os_pushresult | uint32_t lua_os_pushresult(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 loslib.c os_pushresult: called by LuaOS_remove, pushes true or (nil, strerror(errno), errno).
+// RVAs: retail_167=0x00B592B0, steam_167=0x00B58940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_os_pushresult = 48272u;
 
 // [function] LuaOS_remove | int __cdecl LuaOS_remove(void *L)
 // [verified: script binding table] Lua registration 'remove' in LuaOS table (0x00D3E3D8)
@@ -62298,10 +67803,30 @@ inline constexpr uint32_t LuaOS_difftime = 48279u;
 // RVAs: retail_167=0x00B59A40, steam_167=0x00B590D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaopen_os = 48280u;
 
+// [function] lua_io_fileerror | void lua_io_fileerror(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c fileerror: formats strerror(errno) with lua_pushfstring and raises luaL_argerror.
+// RVAs: retail_167=0x00B59A60, steam_167=0x00B590F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_fileerror = 48281u;
+
 // [function] LuaIO_type | int __cdecl LuaIO_type(void *L)
 // [verified: script binding table] Lua registration 'type' in LuaIO table (0x00D3E580)
 // RVAs: retail_167=0x00B59AA0, steam_167=0x00B59130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaIO_type = 48282u;
+
+// [function] lua_io_pclose | uint32_t lua_io_pclose(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c io_pclose: checks 'FILE*' userdata, calls _pclose, and pushes true or (nil, '%s', errno).
+// RVAs: retail_167=0x00B59B40, steam_167=0x00B591D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_pclose = 48283u;
+
+// [function] lua_io_fclose | uint32_t lua_io_fclose(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c io_fclose: checks 'FILE*' userdata, calls RAD_File_Close, reads _errno, and pushes true.
+// RVAs: retail_167=0x00B59BC0, steam_167=0x00B59250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_fclose = 48284u;
+
+// [function] lua_io_aux_close | void lua_io_aux_close(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c aux_close: called by LuaIOFile_gc and lua_io_tofile, looks up __close C function in fenv and invokes it.
+// RVAs: retail_167=0x00B59C00, steam_167=0x00B59290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_aux_close = 48285u;
 
 // [function] LuaIO_close | int __cdecl LuaIO_close(void *L)
 // [verified: script binding table] Lua registration 'close' in LuaIO table (0x00D3E580)
@@ -62328,6 +67853,11 @@ inline constexpr uint32_t LuaIO_open = 48289u;
 // RVAs: retail_167=0x00B59E80, steam_167=0x00B59510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaIO_popen = 48290u;
 
+// [function] lua_io_g_iofile | uint32_t lua_io_g_iofile(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c g_iofile: called by LuaIO_input and LuaIO_output, gets/sets default IO file userdata via lua_rawgeti/lua_rawseti and path resolution.
+// RVAs: retail_167=0x00B59FD0, steam_167=0x00B59660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_g_iofile = 48291u;
+
 // [function] LuaIO_input | int __cdecl LuaIO_input(void *L)
 // [verified: script binding table] Lua registration 'input' in LuaIO table (0x00D3E580)
 // RVAs: retail_167=0x00B5A0F0, steam_167=0x00B59780, ea_169=unmapped, origin_169=unmapped
@@ -62338,6 +67868,26 @@ inline constexpr uint32_t LuaIO_input = 48292u;
 // RVAs: retail_167=0x00B5A110, steam_167=0x00B597A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaIO_output = 48293u;
 
+// [function] lua_io_read_number | uint32_t lua_io_read_number(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c read_number: scans a double and calls lua_pushnumber returning 1 on success or 0 on failure.
+// RVAs: retail_167=0x00B5A130, steam_167=0x00B597C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_read_number = 48294u;
+
+// [function] lua_io_read_line | bool lua_io_read_line(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c read_line: reads 0x200-byte chunks into a luaL_Buffer until EOF or newline and returns whether non-empty.
+// RVAs: retail_167=0x00B5A170, steam_167=0x00B59800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_read_line = 48295u;
+
+// [function] lua_io_read_chars | uint32_t lua_io_read_chars(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c read_chars: reads requested byte count in 0x200-byte chunks via RAD_File_Read into a luaL_Buffer.
+// RVAs: retail_167=0x00B5A240, steam_167=0x00B598D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_read_chars = 48296u;
+
+// [function] lua_io_g_read | int lua_io_g_read(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c g_read: called by LuaIOFile_read, dispatches number (0 -> RAD_File_Eof, else read_chars) and '*'-prefixed format arguments.
+// RVAs: retail_167=0x00B5A2D0, steam_167=0x00B59960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_g_read = 48297u;
+
 // [function] LuaIOFile_read | int __cdecl LuaIOFile_read(void *L)
 // [verified: script binding table] Lua registration 'read' in LuaIOFile table (0x00D3E5E0)
 // RVAs: retail_167=0x00B5A460, steam_167=0x00B59AF0, ea_169=unmapped, origin_169=unmapped
@@ -62347,6 +67897,11 @@ inline constexpr uint32_t LuaIOFile_read = 48298u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 liolib.c: unwraps FILE* or raises 'file is already closed'
 // RVAs: retail_167=0x00B5A4A0, steam_167=0x00B59B30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_io_tofile = 48299u;
+
+// [function] lua_io_g_write | uint32_t lua_io_g_write(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 liolib.c g_write: called by LuaIOFile_write, writes numbers using '%.14g' and strings via RAD_File_Write, returning result with errno on failure.
+// RVAs: retail_167=0x00B5A550, steam_167=0x00B59BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_io_g_write = 48300u;
 
 // [function] LuaIOFile_write | int __cdecl LuaIOFile_write(void *L)
 // [verified: script binding table] Lua registration 'write' in LuaIOFile table (0x00D3E5E0)
@@ -62468,6 +68023,11 @@ inline constexpr uint32_t LuaBase_getmetatable = 48323u;
 // RVAs: retail_167=0x00B5B7F0, steam_167=0x00B5AE80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaBase_setmetatable = 48324u;
 
+// [function] lua_base_getfunc | void lua_base_getfunc(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 lbaselib.c getfunc: called by LuaBase_getfenv, returns function arg or resolves stack level via lua_getstack/lua_getinfo.
+// RVAs: retail_167=0x00B5B870, steam_167=0x00B5AF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_base_getfunc = 48325u;
+
 // [function] LuaBase_getfenv | int __cdecl LuaBase_getfenv(void *L)
 // [verified: script binding table] Lua registration 'getfenv' in LuaBase table (0x00D3E958)
 // RVAs: retail_167=0x00B5B910, steam_167=0x00B5AFA0, ea_169=unmapped, origin_169=unmapped
@@ -62573,6 +68133,11 @@ inline constexpr uint32_t LuaBase_tostring = 48345u;
 // RVAs: retail_167=0x00B5C180, steam_167=0x00B5B810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_base_newproxy = 48346u;
 
+// [function] lua_coro_auxresume | uint32_t lua_coro_auxresume(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 lbaselib.c auxresume: called by LuaCoroutine_resume and LuaCoroutine_auxwrap, validates stack/status, xmoves args, resumes coroutine, and returns result count or -1.
+// RVAs: retail_167=0x00B5C260, steam_167=0x00B5B8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_coro_auxresume = 48347u;
+
 // [function] LuaCoroutine_resume | int __cdecl LuaCoroutine_resume(void *L)
 // [verified: script binding table] Lua registration 'resume' in LuaCoroutine table (0x00D3EA20)
 // RVAs: retail_167=0x00B5C310, steam_167=0x00B5B9A0, ea_169=unmapped, origin_169=unmapped
@@ -62617,6 +68182,51 @@ inline constexpr uint32_t luaB_base_open = 48355u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B5C690, steam_167=0x00B5BD20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaopen_base = 48356u;
+
+// [function] RAD_MD5_Init | void RAD_MD5_Init(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): MD5 context initialization called by RAD_ComputeDigest and LuaRADCrypt_md5_start; zeroes 64-bit byte count and sets standard IV 0x67452301/0xefcdab89/0x98badcfe/0x10325476.
+// RVAs: retail_167=0x00B5C6C0, steam_167=0x00B5BD50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MD5_Init = 48357u;
+
+// [function] RAD_MD5_Transform | void RAD_MD5_Transform(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): MD5 block compression function called by RAD_MD5_Update on 64-byte blocks; loads 16 words and runs standard MD5 round F.
+// RVAs: retail_167=0x00B5C6F0, steam_167=0x00B5BD80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MD5_Transform = 48358u;
+
+// [function] RAD_MD5_Update | void RAD_MD5_Update(uint32_t *param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): MD5 streaming update called by RAD_ComputeDigest and RAD_MD5_Final; updates 64-bit length and feeds 64-byte blocks to RAD_MD5_Transform.
+// RVAs: retail_167=0x00B5CF80, steam_167=0x00B5C610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MD5_Update = 48359u;
+
+// [function] RAD_MD5_Final | void RAD_MD5_Final(uint32_t *param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): MD5 finalization called by RAD_ComputeDigest and LuaRADMD5_finish; pads to 56 mod 64 bytes, appends 64-bit bit length, and outputs little-endian digest bytes.
+// RVAs: retail_167=0x00B5D030, steam_167=0x00B5C6C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MD5_Final = 48360u;
+
+// [function] RAD_RC4_NextByte | uint8_t RAD_RC4_NextByte(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): RC4 PRGA next-byte generator installed as vfn0 by RAD_RC4_Init; increments i/j, swaps S-box entries, and returns S[(S[i]+S[j])&0xff].
+// RVAs: retail_167=0x00B5D140, steam_167=0x00B5C7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_RC4_NextByte = 48361u;
+
+// [function] RAD_RC4_NextUInt16 | uint32_t RAD_RC4_NextUInt16(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): RC4 big-endian 16-bit reader installed as vfn1 by RAD_RC4_Init; invokes next-byte callback twice and returns (b0<<8)|b1.
+// RVAs: retail_167=0x00B5D1F0, steam_167=0x00B5C880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_RC4_NextUInt16 = 48362u;
+
+// [function] RAD_RC4_Init | void RAD_RC4_Init(uint32_t *param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): RC4 key-scheduling initializer called by RAD_ParseMessageHeader and LuaRADCrypt_rc4_start; populates S-box/key buffer and installs NextByte/NextUInt16 callbacks.
+// RVAs: retail_167=0x00B5D220, steam_167=0x00B5C8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_RC4_Init = 48363u;
+
+// [function] RAD_RC4_Update | void RAD_RC4_Update(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): RC4 stream update called by RAD_ParseMessageHeader and LuaRADRC4_update; runs PRGA over length bytes.
+// RVAs: retail_167=0x00B5D320, steam_167=0x00B5C9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_RC4_Update = 48364u;
+
+// [function] RAD_HeaderLookupUnquoted | char * RAD_HeaderLookupUnquoted(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called 4 times by RAD_ParseMessageHeader; invokes RAD_HeaderLookup and strips surrounding double quotes (0x22) if present.
+// RVAs: retail_167=0x00B5D4D0, steam_167=0x00B5CB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HeaderLookupUnquoted = 48366u;
 
 // [function] LuaRADReg_get_int | int __cdecl LuaRADReg_get_int(void *L)
 // [verified: script binding table] Lua registration 'get_int' in LuaRADReg table (0x00D3EDE8)
@@ -62778,10 +68388,20 @@ inline constexpr uint32_t luaopen_radfs = 48399u;
 // RVAs: retail_167=0x00B5F610, steam_167=0x00B5ECA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_ParseNode = 48400u;
 
+// [function] LuaXML_Register | uint32_t LuaXML_Register(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by RAD_ToSession; registers the 'xml' Lua library table via luaL_register.
+// RVAs: retail_167=0x00B5F760, steam_167=0x00B5EDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_Register = 48401u;
+
 // [function] TiXmlDocument_DeletingDtor | void TiXmlDocument_DeletingDtor(uint8_t param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for TiXmlDocument (vtable 0x0113f3d0), freeing errorDesc at +0x34 if not nullrep 0x121e758 and delegating to TiXmlNode destructor.
 // RVAs: retail_167=0x00B5F790, steam_167=0x00B5EE20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlDocument_DeletingDtor = 48402u;
+
+// [function] LuaXML_ParseString | uint32_t LuaXML_ParseString(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Constructs a TiXmlDocument, parses Lua string arg 1, converts it into a Lua table via LuaXML_ParseNode, and returns it.
+// RVAs: retail_167=0x00B5F7D0, steam_167=0x00B5EE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaXML_ParseString = 48403u;
 
 // [function] LuaRADCrypt_md5_start | int __cdecl LuaRADCrypt_md5_start(void *L)
 // [verified: script binding table] Lua registration 'md5_start' in LuaRADCrypt table (0x00D3F4D0)
@@ -62837,6 +68457,11 @@ inline constexpr uint32_t LuaRADCrypt_b64_decode = 48413u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B5FC10, steam_167=0x00B5F2A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaopen_radcrypt = 48414u;
+
+// [function] LuaRADHTTP_PushResponseTable | uint32_t LuaRADHTTP_PushResponseTable(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by LuaRADHTTP_get_buffer; creates a Lua response table with keys 'retcode', 'message_id', 'buffer', and 'kvl'.
+// RVAs: retail_167=0x00B5FCA0, steam_167=0x00B5F330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADHTTP_PushResponseTable = 48415u;
 
 // [function] LuaRADHTTP_get_buffer | int __cdecl LuaRADHTTP_get_buffer(void *L)
 // [verified: script binding table] Lua registration 'get_buffer' in LuaRADHTTP table (0x00D3F570)
@@ -62943,6 +68568,61 @@ inline constexpr uint32_t LuaBitOp_ibxor = 48435u;
 // RVAs: retail_167=0x00B60910, steam_167=0x00B5FFA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaopen_bit = 48436u;
 
+// [function] RAD_Base64_EncodeBlock | void RAD_Base64_EncodeBlock(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by RAD_Base64_Encode; encodes up to 3 input bytes into 4 Base64 characters using alphabet table at 0x11ae948.
+// RVAs: retail_167=0x00B60930, steam_167=0x00B5FFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Base64_EncodeBlock = 48437u;
+
+// [function] RAD_Base64_DecodeBlock | void RAD_Base64_DecodeBlock(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by RAD_Base64_Decode; decodes up to 4 Base64 characters into up to 3 bytes using reverse table at 0x11ae988 and '=' (0x3d) padding checks.
+// RVAs: retail_167=0x00B609D0, steam_167=0x00B60060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Base64_DecodeBlock = 48438u;
+
+// [function] RAD_Base64_Encode | int RAD_Base64_Encode(uint32_t param_1,int param_2,uint8_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by LuaRADCrypt_b64_encode; encodes input in 3-byte blocks, pads with '=', null-terminates, and returns output length.
+// RVAs: retail_167=0x00B60A70, steam_167=0x00B60100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Base64_Encode = 48439u;
+
+// [function] RAD_Base64_Decode | int RAD_Base64_Decode(char *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by LuaRADCrypt_b64_decode; decodes C string in 4-character Base64 blocks and returns decoded byte length.
+// RVAs: retail_167=0x00B60AE0, steam_167=0x00B60170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_Base64_Decode = 48440u;
+
+// [function] RAD_MP_ReadUnsignedBin | int RAD_MP_ReadUnsignedBin(int *param_1,uint8_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath-style mp_read_unsigned_bin on fixed-buffer mp_int; clears/shifts limbs left by 8 and ORs each input byte.
+// RVAs: retail_167=0x00B60B90, steam_167=0x00B60220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_ReadUnsignedBin = 48442u;
+
+// [function] RAD_MP_InitSize | uint32_t RAD_MP_InitSize(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath-style mp_init_size on fixed-buffer mp_int; rounds capacity, sets used/alloc/sign, and zeroes limb array.
+// RVAs: retail_167=0x00B60C00, steam_167=0x00B60290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_InitSize = 48443u;
+
+// [function] RAD_MP_Clear | void RAD_MP_Clear(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath-style mp_clear on fixed-buffer mp_int; zeroes used limbs and resets used, alloc, and sign to 0.
+// RVAs: retail_167=0x00B60C40, steam_167=0x00B602D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_Clear = 48444u;
+
+// [function] RAD_MP_ClearMulti | void RAD_MP_ClearMulti(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath-style mp_clear_multi; iterates varargs mp_int pointers calling RAD_MP_Clear until NULL.
+// RVAs: retail_167=0x00B60C80, steam_167=0x00B60310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_ClearMulti = 48445u;
+
+// [function] RAD_MP_ToUnsignedBin | int RAD_MP_ToUnsignedBin(uint32_t param_1,uint8_t *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Exports fixed-buffer mp_int to big-endian unsigned byte buffer of specified length by extracting low bytes and reversing.
+// RVAs: retail_167=0x00B60CB0, steam_167=0x00B60340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_ToUnsignedBin = 48446u;
+
+// [function] RAD_MP_ExptMod | int RAD_MP_ExptMod(uint32_t param_1,int param_2,int *param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath-style mp_exptmod on fixed-buffer mp_int; rejects negative exponent (-3), handles negative base, and dispatches modular reduction strategies.
+// RVAs: retail_167=0x00B60D60, steam_167=0x00B603F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_ExptMod = 48447u;
+
+// [function] RAD_MP_Cmp | int RAD_MP_Cmp(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath-style mp_cmp on fixed-buffer mp_int; compares sign, limb count, and limbs from most-significant to least-significant.
+// RVAs: retail_167=0x00B60F20, steam_167=0x00B605B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_MP_Cmp = 48448u;
+
 // [function] luaM_toobig | uint32_t luaM_toobig(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lmem.c: raises 'memory allocation error: block too big'
 // RVAs: retail_167=0x00B60F60, steam_167=0x00B605F0, ea_169=unmapped, origin_169=unmapped
@@ -62998,10 +68678,80 @@ inline constexpr uint32_t luaU_header = 48458u;
 // RVAs: retail_167=0x00B61920, steam_167=0x00B60FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaU_LoadHeader = 48459u;
 
+// [function] luaU_undump | void luaU_undump(uint32_t param_1,uint32_t param_2,uint32_t param_3,char *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Lua 5.1.4 lundump.c luaU_undump: handles '@', '=', and '\x1b' ('binary string') chunk names, verifies header via luaU_LoadHeader, and calls luaU_LoadFunction with '=?'.
+// RVAs: retail_167=0x00B61A50, steam_167=0x00B610E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaU_undump = 48460u;
+
+// [function] RAD_IsSafeRelativePath | bool RAD_IsSafeRelativePath(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by RAD_ResolveSessionPath; rejects paths starting with '.', '/', or '\\' or containing '..', '$', or ':'.
+// RVAs: retail_167=0x00B61AC0, steam_167=0x00B61170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_IsSafeRelativePath = 48462u;
+
+// [function] RAD_ResolveSessionPath | void RAD_ResolveSessionPath(uint32_t param_1,char *param_2,int param_3,uint32_t param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Called by LuaOS_remove, LuaIO_open, lua_io_g_iofile, and LuaIO_lines; validates relative path and combines it with wide-char base directory in 'sess' userdata.
+// RVAs: retail_167=0x00B61B30, steam_167=0x00B611E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_ResolveSessionPath = 48463u;
+
+// [function] TiXmlString_init | void TiXmlString_init(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlString::init: sets rep_ to nullrep_ (0x121e758) when cap==0, else allocates buffer with size/cap header and null-terminates.
+// RVAs: retail_167=0x00B61C00, steam_167=0x00B612B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlString_init = 48464u;
+
+// [function] TiXmlString_reserve | void TiXmlString_reserve(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlString::reserve: allocates larger rep when cap exceeds capacity, copies existing bytes, and frees non-nullrep_ old buffer.
+// RVAs: retail_167=0x00B61C50, steam_167=0x00B61300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlString_reserve = 48465u;
+
+// [function] TiXmlString_assign | void TiXmlString_assign(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlString::assign(const char*, size_type): reuses buffer when within capacity bounds or allocates new rep and copies bytes.
+// RVAs: retail_167=0x00B61CB0, steam_167=0x00B61360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlString_assign = 48466u;
+
+// [function] TiXmlString_append | void TiXmlString_append(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlString::append(const char*, size_type): reserves space if needed, memmoves appended bytes, updates size, and null-terminates.
+// RVAs: retail_167=0x00B61D60, steam_167=0x00B61410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlString_append = 48467u;
+
+// [function] TiXmlString_AppendCStr | void TiXmlString_AppendCStr(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlString append C-string overload: called by TiXmlElement_Parse, computes strlen and delegates to TiXmlString_append.
+// RVAs: retail_167=0x00B61DE0, steam_167=0x00B61490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlString_AppendCStr = 48469u;
+
+// [function] TiXml_Alloc | void TiXml_Alloc(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML custom malloc hook: invokes function pointer at _DAT_0121dad0+0x4b4 if set, otherwise jumps to CRT malloc.
+// RVAs: retail_167=0x00B61E60, steam_167=0x00B614F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXml_Alloc = 48471u;
+
+// [function] TiXml_Free | void TiXml_Free(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML custom free hook: invokes function pointer at _DAT_0121dad0+0x4b8 if set, otherwise jumps to CRT free.
+// RVAs: retail_167=0x00B61E40, steam_167=0x00B61510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXml_Free = 48472u;
+
+// [function] TiXmlNode_GetDocument | uint32_t TiXmlNode_GetDocument(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlNode::GetDocument: walks parent pointers (+0x10) testing virtual ToDocument (+0x10) until found or NULL.
+// RVAs: retail_167=0x00B62170, steam_167=0x00B61530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlNode_GetDocument = 48473u;
+
 // [function] TiXmlElement_Accept | void TiXmlElement_Accept(int *param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Upstream TinyXML TiXmlElement::Accept calling visitor VisitEnter (+0x4), traversing children Accept (+0x40), and calling VisitExit (+0xc).
 // RVAs: retail_167=0x00B61E80, steam_167=0x00B61560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlElement_Accept = 48474u;
+
+// [function] TiXmlDocument_Print | void TiXmlDocument_Print(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlDocument::Print: iterates child nodes (+0x18) calling virtual Print (+4) followed by newline via fprintf.
+// RVAs: retail_167=0x00B61EE0, steam_167=0x00B615C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_Print = 48475u;
+
+// [function] TiXmlDocument_Accept | void TiXmlDocument_Accept(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlDocument::Accept: invokes visitor VisitEnter (+8), traverses children calling Accept (+0x40), then invokes VisitExit (+0x10).
+// RVAs: retail_167=0x00B61F30, steam_167=0x00B61610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_Accept = 48476u;
+
+// [function] TiXmlAttribute_Next | int TiXmlAttribute_Next(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttribute::Next: called by LuaXML_ParseNode, returns next attribute (+0x20) or NULL if it is the empty sentinel.
+// RVAs: retail_167=0x00B61F80, steam_167=0x00B61660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttribute_Next = 48477u;
 
 // [function] LuaXML_WriteComment | void LuaXML_WriteComment(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits indented '<!--%s-->' comment
@@ -63012,6 +68762,36 @@ inline constexpr uint32_t LuaXML_WriteComment = 48478u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits indented '<%s>' tag
 // RVAs: retail_167=0x00B62050, steam_167=0x00B616D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_WriteOpenTag = 48479u;
+
+// [function] TiXmlAttributeSet_Add | void TiXmlAttributeSet_Add(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttributeSet::Add: inserts attribute at tail of doubly-linked circular sentinel list.
+// RVAs: retail_167=0x00B620A0, steam_167=0x00B61720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttributeSet_Add = 48480u;
+
+// [function] TiXmlAttributeSet_Find | int TiXmlAttributeSet_Find(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttributeSet::Find: walks circular attribute list comparing node name string at +0x14+8 against target C string.
+// RVAs: retail_167=0x00B620C0, steam_167=0x00B61740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttributeSet_Find = 48481u;
+
+// [function] TiXml_Snprintf | void TiXml_Snprintf(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML vsnprintf wrapper: called by LuaXML_WriteEscapedChar, forwards arguments to _vsnprintf_s.
+// RVAs: retail_167=0x00B62110, steam_167=0x00B61790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXml_Snprintf = 48482u;
+
+// [function] TiXmlBase_DeletingDtor | void TiXmlBase_DeletingDtor(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase scalar deleting destructor: resets vtable to 0x0113f9e8 and frees via custom allocator hook when flag&1 is set.
+// RVAs: retail_167=0x00B62130, steam_167=0x00B617B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_DeletingDtor = 48483u;
+
+// [function] TiXmlAttribute_Construct | void TiXmlAttribute_Construct(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttribute::TiXmlAttribute(const char*, const char*): sets vtable 0x0113fa08, initializes name/value TiXmlStrings, and assigns both.
+// RVAs: retail_167=0x00B621A0, steam_167=0x00B617F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttribute_Construct = 48484u;
+
+// [function] TiXmlAttribute_Destruct | void TiXmlAttribute_Destruct(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttribute::~TiXmlAttribute: frees value (+0x18) and name (+0x14) reps if non-nullrep_ and restores TiXmlBase vtable 0x0113f9e8.
+// RVAs: retail_167=0x00B62220, steam_167=0x00B61870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttribute_Destruct = 48485u;
 
 // [function] LuaXML_WriteEscapedChar | void LuaXML_WriteEscapedChar(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: escapes control char as '&#x%02X;'
@@ -63028,15 +68808,45 @@ inline constexpr uint32_t TiXmlNode_Construct = 48487u;
 // RVAs: retail_167=0x00B623E0, steam_167=0x00B61A30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlNode_Destruct = 48488u;
 
+// [function] TiXmlNode_LinkEndChild | uint32_t * TiXmlNode_LinkEndChild(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlNode::LinkEndChild: appends non-document child to linked list, or deletes node and records error 0x10 (DOCUMENT_TOP_ONLY).
+// RVAs: retail_167=0x00B62420, steam_167=0x00B61A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlNode_LinkEndChild = 48489u;
+
+// [function] TiXmlElement_ClearThis | void TiXmlElement_ClearThis(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlElement::ClearThis: deletes all child nodes (+0x18) and unlinks/deletes all attributes from attributeSet (+0x2c).
+// RVAs: retail_167=0x00B624B0, steam_167=0x00B61B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlElement_ClearThis = 48490u;
+
+// [function] TiXmlElement_SetAttribute | void TiXmlElement_SetAttribute(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlElement::SetAttribute: updates existing attribute value if found, else allocates 0x24-byte TiXmlAttribute and inserts into attributeSet.
+// RVAs: retail_167=0x00B62540, steam_167=0x00B61B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlElement_SetAttribute = 48491u;
+
 // [function] LuaXML_WriteElement | void LuaXML_WriteElement(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<%s ... />' or '</%s>'
 // RVAs: retail_167=0x00B625F0, steam_167=0x00B61C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_WriteElement = 48492u;
 
+// [function] TiXmlElement_CopyTo | void TiXmlElement_CopyTo(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlElement::CopyTo: copies value, userData, all attributes via SetAttribute, and clones child nodes via LinkEndChild.
+// RVAs: retail_167=0x00B62750, steam_167=0x00B61DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlElement_CopyTo = 48493u;
+
 // [function] TiXmlDocument_Construct | void TiXmlDocument_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlDocument (tinyxml.cpp) by installing vtable 0x0113f3d0, initializing node type 0, tabsize 4 at +0x38, empty TiXmlString nullrep 0x121e758 fields, and clearing error state.
 // RVAs: retail_167=0x00B627F0, steam_167=0x00B61E40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlDocument_Construct = 48494u;
+
+// [function] TiXmlDocument_CopyTo | void TiXmlDocument_CopyTo(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlDocument::CopyTo: copies error state, tabsize, useMicrosoftBOM, and clones all child nodes to target document.
+// RVAs: retail_167=0x00B62860, steam_167=0x00B61EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_CopyTo = 48495u;
+
+// [function] TiXmlDocument_Clone | int TiXmlDocument_Clone(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlDocument::Clone: allocates 0x48 bytes, constructs TiXmlDocument, and invokes TiXmlDocument_CopyTo.
+// RVAs: retail_167=0x00B628F0, steam_167=0x00B61F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_Clone = 48496u;
 
 // [function] LuaXML_WriteAttribute | void LuaXML_WriteAttribute(int param_1,uint32_t param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: formats %s='%s' or %s="%s"
@@ -63057,6 +68867,26 @@ inline constexpr uint32_t TiXmlDeclaration_Print = 48499u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<?xml version="%s" encoding="%s" ...?>'
 // RVAs: retail_167=0x00B62B80, steam_167=0x00B621D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_WriteDeclaration = 48500u;
+
+// [function] TiXmlDeclaration_CopyTo | void TiXmlDeclaration_CopyTo(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlDeclaration::CopyTo: copies value, userData, and version/encoding/standalone TiXmlStrings (+0x2c/+0x30/+0x34).
+// RVAs: retail_167=0x00B62CD0, steam_167=0x00B62320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDeclaration_CopyTo = 48501u;
+
+// [function] TiXmlString_ConstructCStr | void TiXmlString_ConstructCStr(char *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlString::TiXmlString(const char*): allocates rep for strlen bytes or assigns nullrep_ (0x121e758) when empty.
+// RVAs: retail_167=0x00B62D40, steam_167=0x00B62390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlString_ConstructCStr = 48502u;
+
+// [function] TiXmlAttribute_Print | void TiXmlAttribute_Print(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttribute::Print(FILE*, int): forwards to 3-arg Print helper LuaXML_WriteAttribute with str=0.
+// RVAs: retail_167=0x00B62DC0, steam_167=0x00B62410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttribute_Print = 48503u;
+
+// [function] TiXmlAttribute_DeletingDtor | void TiXmlAttribute_DeletingDtor(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlAttribute scalar deleting destructor: frees value/name reps, restores vtable 0x0113f9e8, and frees object if flag&1.
+// RVAs: retail_167=0x00B62DE0, steam_167=0x00B62430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttribute_DeletingDtor = 48504u;
 
 // [function] TiXmlComment_Construct | void TiXmlComment_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlComment (tinyxml.cpp) by setting NodeType 2 (COMMENT) at +0x14 and installing vtable 0x0113fa88.
@@ -63088,6 +68918,11 @@ inline constexpr uint32_t TiXmlDeclaration_Construct = 48509u;
 // RVAs: retail_167=0x00B62FE0, steam_167=0x00B62630, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlDeclaration_DeletingDtor = 48510u;
 
+// [function] TiXmlNode_DeletingDtor | void TiXmlNode_DeletingDtor(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlNode scalar deleting destructor: invokes TiXmlNode_Destruct and frees object via custom hook if flag&1.
+// RVAs: retail_167=0x00B630F0, steam_167=0x00B62750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlNode_DeletingDtor = 48514u;
+
 // [function] TiXmlElement_Construct | void TiXmlElement_Construct(char *param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlElement (tinyxml.cpp) by setting NodeType 1 (ELEMENT) at +0x14, installing vtable 0x0113fc30, and initializing the circular TiXmlAttributeSet sentinel (vtable 0x0113fa08) at +0x2c.
 // RVAs: retail_167=0x00B63130, steam_167=0x00B62790, ea_169=unmapped, origin_169=unmapped
@@ -63103,6 +68938,11 @@ inline constexpr uint32_t TiXmlElement_Clone = 48516u;
 // RVAs: retail_167=0x00B63220, steam_167=0x00B62880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlComment_Clone = 48517u;
 
+// [function] TiXmlText_Clone | int TiXmlText_Clone(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlText::Clone: allocates 0x30 bytes, constructs TiXmlText, and copies value, userData, and cdata flag (+0x2c).
+// RVAs: retail_167=0x00B632C0, steam_167=0x00B62920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlText_Clone = 48518u;
+
 // [function] TiXmlDeclaration_Clone | uint32_t * TiXmlDeclaration_Clone(void)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Upstream TinyXML TiXmlDeclaration::Clone allocating 0x38 bytes with node type 5 (TINYXML_DECLARATION) and three TiXmlString fields.
 // RVAs: retail_167=0x00B63340, steam_167=0x00B629A0, ea_169=unmapped, origin_169=unmapped
@@ -63113,15 +68953,95 @@ inline constexpr uint32_t TiXmlDeclaration_Clone = 48519u;
 // RVAs: retail_167=0x00B63460, steam_167=0x00B62AC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlElement_DeletingDtor = 48521u;
 
+// [function] TiXmlBase_IsWhiteSpace | uint32_t TiXmlBase_IsWhiteSpace(char param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase::IsWhiteSpace: returns 1 if isspace(c), LF, or CR, else 0.
+// RVAs: retail_167=0x00B634E0, steam_167=0x00B62B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_IsWhiteSpace = 48522u;
+
+// [function] TiXmlBase_ConvertUTF32ToUTF8 | void TiXmlBase_ConvertUTF32ToUTF8(uint32_t param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase::ConvertUTF32ToUTF8: encodes Unicode code point into UTF-8 bytes using standard 0xc0/0xe0/0xf0/0xf8/0xfc lead-byte table.
+// RVAs: retail_167=0x00B63510, steam_167=0x00B62B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_ConvertUTF32ToUTF8 = 48523u;
+
+// [function] TiXmlBase_IsAlpha | uint32_t TiXmlBase_IsAlpha(uint8_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase::IsAlpha: returns isalpha(b) for ASCII (<0x7f) and 1 for high bytes.
+// RVAs: retail_167=0x00B63610, steam_167=0x00B62C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_IsAlpha = 48524u;
+
+// [function] TiXmlParsingData_Stamp | void TiXmlParsingData_Stamp(uint8_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlParsingData::Stamp: advances row/col/cursor position handling tabs, newlines, and UTF-8 lead-byte length table at 0x0113fc78.
+// RVAs: retail_167=0x00B63630, steam_167=0x00B62C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlParsingData_Stamp = 48525u;
+
+// [function] TiXmlBase_SkipWhiteSpace | char * TiXmlBase_SkipWhiteSpace(char *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase::SkipWhiteSpace: skips UTF-8 BOM (0xEF 0xBB 0xBF), special 0xEF 0xBF 0xBE/0xBF sequences, and whitespace characters.
+// RVAs: retail_167=0x00B63850, steam_167=0x00B62EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_SkipWhiteSpace = 48527u;
+
+// [function] TiXmlBase_ReadName | uint8_t * TiXmlBase_ReadName(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase::ReadName: reads XML identifier starting with alpha/'_' followed by alnum/'_'/'-'/'.'/':'.
+// RVAs: retail_167=0x00B63920, steam_167=0x00B62F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_ReadName = 48528u;
+
+// [function] TiXmlBase_StringEqual | uint32_t TiXmlBase_StringEqual(char *param_1,char *param_2,char param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlBase::StringEqual: compares prefix against tag string with optional case-insensitive tolower loop.
+// RVAs: retail_167=0x00B639C0, steam_167=0x00B63020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_StringEqual = 48529u;
+
+// [function] TiXmlDocument_SetError | void TiXmlDocument_SetError(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlDocument::SetError: sets error flag/id, copies message from table at 0x11aed60, and stamps error row/col via TiXmlParsingData_Stamp.
+// RVAs: retail_167=0x00B63A70, steam_167=0x00B630D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_SetError = 48530u;
+
 // [function] TiXmlComment_Parse | char * TiXmlComment_Parse(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Upstream TinyXML TiXmlComment::Parse implementation matching the '<!--' comment delimiter at vtable slot 2.
 // RVAs: retail_167=0x00B63BB0, steam_167=0x00B63210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlComment_Parse = 48532u;
 
+// [function] TiXmlText_Blank | uint32_t TiXmlText_Blank(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): TinyXML TiXmlText::Blank: returns 1 if every character in text value (+0x20) is whitespace, LF, or CR.
+// RVAs: retail_167=0x00B63CE0, steam_167=0x00B63340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlText_Blank = 48533u;
+
+// [function] TiXmlBase_GetEntity | char * TiXmlBase_GetEntity(uint8_t *param_1,uint8_t *param_2,uint32_t *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses XML numeric (&#x.../&#...) and named character entities into UTF-8, called by TiXmlBase_GetChar (0x00B642E0).
+// RVAs: retail_167=0x00B63D30, steam_167=0x00B63390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_GetEntity = 48534u;
+
+// [function] TiXmlNode_Identify | int TiXmlNode_Identify(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Identifies XML node type from '<' prefix checking '<?xml' and '<!--', called by TiXmlElement_ReadValue and TiXmlDocument_Parse.
+// RVAs: retail_167=0x00B63F20, steam_167=0x00B63580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlNode_Identify = 48535u;
+
+// [function] TiXmlElement_ReadValue | char * TiXmlElement_ReadValue(char *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads element child nodes/text until '</' closing tag or sets error code 6 on EOF, called by TiXmlElement_Parse.
+// RVAs: retail_167=0x00B64120, steam_167=0x00B63780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlElement_ReadValue = 48536u;
+
+// [function] TiXmlBase_GetChar | uint8_t * TiXmlBase_GetChar(uint8_t *param_1,uint8_t *param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads one UTF-8 character or '&' entity by calling TiXmlBase_GetEntity (0x00B63D30), called by TiXmlBase_ReadText.
+// RVAs: retail_167=0x00B642E0, steam_167=0x00B63940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_GetChar = 48537u;
+
+// [function] TiXmlBase_ReadText | char * TiXmlBase_ReadText(uint32_t param_1,char *param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Reads XML text until endTag using TiXmlBase_GetChar (0x00B642E0), called by TiXmlAttribute_Parse and TiXmlText_Parse.
+// RVAs: retail_167=0x00B64370, steam_167=0x00B639D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlBase_ReadText = 48538u;
+
+// [function] TiXmlDocument_Parse | char * TiXmlDocument_Parse(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Resets TinyXML document error state (code 0xd on empty input) and parses top-level XML nodes via TiXmlNode_Identify.
+// RVAs: retail_167=0x00B64540, steam_167=0x00B63BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_Parse = 48539u;
+
 // [function] TiXmlElement_Parse | char * TiXmlElement_Parse(uint32_t param_1,int param_2,uint32_t param_3)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Upstream TinyXML TiXmlElement::Parse implementation handling closing tags '</' at vtable slot 2.
 // RVAs: retail_167=0x00B647F0, steam_167=0x00B63E50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TiXmlElement_Parse = 48540u;
+
+// [function] TiXmlAttribute_Parse | char * TiXmlAttribute_Parse(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Parses XML attribute name='value' pair (error 7 if '=' missing), called by LuaXML_ParseDeclaration.
+// RVAs: retail_167=0x00B64BB0, steam_167=0x00B64210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlAttribute_Parse = 48541u;
 
 // [function] TiXmlText_Parse | int TiXmlText_Parse(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: Upstream TinyXML TiXmlText::Parse: handles '<![CDATA[' and ']]>' delimiters and stamps parser location via s3al_fn_48525.
@@ -63133,10 +69053,50 @@ inline constexpr uint32_t TiXmlText_Parse = 48542u;
 // RVAs: retail_167=0x00B64EF0, steam_167=0x00B64550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_ParseDeclaration = 48543u;
 
+// [function] LuaRADCrypt_adler32 | uint32_t LuaRADCrypt_adler32(uint8_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Computes Adler-32 checksum with NMAX=0x15ae and mod 0xfff1 folding, called by LuaRADCrypt_adler_crc.
+// RVAs: retail_167=0x00B652B0, steam_167=0x00B64910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaRADCrypt_adler32 = 48544u;
+
 // [function] LuaSocket_open_select | int __cdecl LuaSocket_open_select(void *L)
 // [verified: script binding table] Lua registration 'select' in LuaSocket_open table (0x00D3F5F0)
 // RVAs: retail_167=0x00B65350, steam_167=0x00B649B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_open_select = 48545u;
+
+// [function] LuaSocket_select_getfd | uint32_t LuaSocket_select_getfd(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket select.c helper that invokes an object's 'getfd' method and rounds the returned socket fd, defaulting to -1.
+// RVAs: retail_167=0x00B65370, steam_167=0x00B649D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_getfd = 48546u;
+
+// [function] LuaSocket_select_dirty | uint32_t LuaSocket_select_dirty(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket select.c helper that invokes an object's 'dirty' method and returns its boolean result.
+// RVAs: retail_167=0x00B65400, steam_167=0x00B64A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_dirty = 48547u;
+
+// [function] LuaSocket_select_collect_fd | uint32_t LuaSocket_select_collect_fd(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket select.c collect_fd loop populating Win32 fd_set (cap 0x40) via getfd and updating max_fd.
+// RVAs: retail_167=0x00B65460, steam_167=0x00B64AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_collect_fd = 48548u;
+
+// [function] LuaSocket_select_check_dirty | int LuaSocket_select_check_dirty(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket select.c check_dirty loop testing dirty sockets via getfd/dirty and removing them from fd_set.
+// RVAs: retail_167=0x00B65560, steam_167=0x00B64BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_check_dirty = 48549u;
+
+// [function] LuaSocket_select_return_fd | void LuaSocket_select_return_fd(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket select.c return_fd helper testing sockets with __WSAFDIsSet and copying ready objects to the output table.
+// RVAs: retail_167=0x00B65690, steam_167=0x00B64CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_return_fd = 48550u;
+
+// [function] LuaSocket_select_make_assoc | void LuaSocket_select_make_assoc(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket select.c make_assoc helper building bidirectional object/index association table for socket.select.
+// RVAs: retail_167=0x00B65710, steam_167=0x00B64D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_make_assoc = 48551u;
+
+// [function] LuaSocket_select_global_select | uint32_t LuaSocket_select_global_select(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket socket.select implementation handling optional timeout (arg 3), 'timeout'/'error' status, and fd_set wait.
+// RVAs: retail_167=0x00B657E0, steam_167=0x00B64E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_select_global_select = 48552u;
 
 // [function] LuaSocket_open_udp | int __cdecl LuaSocket_open_udp(void *L)
 // [verified: script binding table] Lua registration 'udp' in LuaSocket_open table (0x00D3F5F0)
@@ -63343,6 +69303,61 @@ inline constexpr uint32_t LuaSocket_udp_create_fd = 48592u;
 // RVAs: retail_167=0x00B66B50, steam_167=0x00B661B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_inet_aton = 48593u;
 
+// [function] LuaSocket_inet_tryconnect | void LuaSocket_inet_tryconnect(uint32_t param_1,char *param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket inet.c inet_tryconnect building AF_INET sockaddr_in, resolving host, and calling socket_connect (0x00B67E60).
+// RVAs: retail_167=0x00B66C20, steam_167=0x00B66280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_inet_tryconnect = 48594u;
+
+// [function] LuaSocket_inet_trybind | void LuaSocket_inet_trybind(uint32_t param_1,char *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket inet.c inet_trybind building AF_INET sockaddr_in ('*' -> INADDR_ANY) and calling socket_bind (0x00B684F0).
+// RVAs: retail_167=0x00B66CD0, steam_167=0x00B66330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_inet_trybind = 48595u;
+
+// [function] LuaSocket_buffer_init | void LuaSocket_buffer_init(double *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c buffer_init zeroing counters, setting io/tm pointers, and recording timeout_gettime_val birthday.
+// RVAs: retail_167=0x00B66D90, steam_167=0x00B663F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_init = 48596u;
+
+// [function] LuaSocket_buffer_meth_getstats | uint32_t LuaSocket_buffer_meth_getstats(uint32_t param_1,double *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c buffer_meth_getstats pushing received, sent, and elapsed age to Lua, called by LuaSocket_tcp_getstats.
+// RVAs: retail_167=0x00B66DC0, steam_167=0x00B66420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_meth_getstats = 48597u;
+
+// [function] LuaSocket_buffer_meth_setstats | uint32_t LuaSocket_buffer_meth_setstats(uint32_t param_1,double *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c buffer_meth_setstats updating received, sent, and birthday from optional Lua args, called by LuaSocket_tcp_setstats.
+// RVAs: retail_167=0x00B66E20, steam_167=0x00B66480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_meth_setstats = 48598u;
+
+// [function] LuaSocket_buffer_isempty | bool LuaSocket_buffer_isempty(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c buffer_isempty returning first >= last, called by LuaSocket_tcp_dirty.
+// RVAs: retail_167=0x00B66F00, steam_167=0x00B66560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_isempty = 48599u;
+
+// [function] LuaSocket_buffer_sendraw | void LuaSocket_buffer_sendraw(int param_1,int param_2,uint32_t *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c sendraw sending data in 0x2000-byte chunks via io->send and updating buf->sent.
+// RVAs: retail_167=0x00B66F10, steam_167=0x00B66570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_sendraw = 48600u;
+
+// [function] LuaSocket_buffer_meth_send | int LuaSocket_buffer_meth_send(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c buffer_meth_send checking string/slice indices, calling timeout_markstart and sendraw, called by LuaSocket_tcp_send.
+// RVAs: retail_167=0x00B66F70, steam_167=0x00B665D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_meth_send = 48601u;
+
+// [function] LuaSocket_buffer_recvraw | int LuaSocket_buffer_recvraw(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c recvraw reading exact byte count via io->recv (0x2000 buffer) into luaL_Buffer, called by LuaSocket_buffer_receive.
+// RVAs: retail_167=0x00B670D0, steam_167=0x00B66730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_recvraw = 48602u;
+
+// [function] LuaSocket_buffer_recvall | int LuaSocket_buffer_recvall(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c recvall draining stream via io->recv (0x2000 buffer) into luaL_Buffer, called by LuaSocket_buffer_receive.
+// RVAs: retail_167=0x00B67170, steam_167=0x00B667D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_recvall = 48603u;
+
+// [function] LuaSocket_buffer_recvline | int LuaSocket_buffer_recvline(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket buffer.c recvline reading until '\n' via io->recv (0x2000 buffer), called by LuaSocket_buffer_receive.
+// RVAs: retail_167=0x00B67210, steam_167=0x00B66870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_buffer_recvline = 48604u;
+
 // [function] LuaSocket_buffer_receive | int LuaSocket_buffer_receive(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 buffer.c: 'invalid receive pattern'
 // RVAs: retail_167=0x00B672F0, steam_167=0x00B66950, ea_169=unmapped, origin_169=unmapped
@@ -63388,6 +69403,11 @@ inline constexpr uint32_t LuaSocket_timeout_get = 48612u;
 // RVAs: retail_167=0x00B676C0, steam_167=0x00B66D20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_timeout_markstart = 48613u;
 
+// [function] LuaSocket_except_finalize | uint32_t LuaSocket_except_finalize(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket except.c finalize closure invoked by newtry that calls finalizer via lua_pcall, wraps error in table, and calls lua_error.
+// RVAs: retail_167=0x00B67720, steam_167=0x00B66D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_except_finalize = 48614u;
+
 // [function] LuaSocket_except_newtry | int __cdecl LuaSocket_except_newtry(void *L)
 // [verified: script binding table] Lua registration 'newtry' in LuaSocket_except table (0x00DAED48)
 // RVAs: retail_167=0x00B677B0, steam_167=0x00B66E10, ea_169=unmapped, origin_169=unmapped
@@ -63418,10 +69438,25 @@ inline constexpr uint32_t LuaSocket_auxiliar_newclass = 48619u;
 // RVAs: retail_167=0x00B67970, steam_167=0x00B66FD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_udp_tostring = 48620u;
 
+// [function] LuaSocket_auxiliar_add2group | void LuaSocket_auxiliar_add2group(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket auxiliar.c auxiliar_add2group marking metatable[groupname]=true in registry, called by LuaSocket_open_udp.
+// RVAs: retail_167=0x00B67A40, steam_167=0x00B670A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_auxiliar_add2group = 48621u;
+
+// [function] LuaSocket_auxiliar_checkboolean | void LuaSocket_auxiliar_checkboolean(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket auxiliar.c auxiliar_checkboolean verifying LUA_TBOOLEAN (type 1) or raising luaL_typerror.
+// RVAs: retail_167=0x00B67A80, steam_167=0x00B670E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_auxiliar_checkboolean = 48622u;
+
 // [function] auxiliar_setclass | void auxiliar_setclass(uint32_t param_1,uint32_t param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket auxiliar.c: sets metatable from LUA_REGISTRYINDEX by classname
 // RVAs: retail_167=0x00B67AC0, steam_167=0x00B67120, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t auxiliar_setclass = 48623u;
+
+// [function] LuaSocket_auxiliar_getgroupudata | uint32_t LuaSocket_auxiliar_getgroupudata(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket auxiliar.c auxiliar_getgroupudata verifying metatable group tag and returning userdata, called by LuaSocket_auxiliar_checkgroup.
+// RVAs: retail_167=0x00B67AF0, steam_167=0x00B67150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_auxiliar_getgroupudata = 48624u;
 
 // [function] LuaSocket_auxiliar_checkclass | int LuaSocket_auxiliar_checkclass(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: checks userdata class ('%.35s expected')
@@ -63433,10 +69468,60 @@ inline constexpr uint32_t LuaSocket_auxiliar_checkclass = 48625u;
 // RVAs: retail_167=0x00B67BA0, steam_167=0x00B67200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_auxiliar_checkgroup = 48626u;
 
+// [function] LuaSocket_socket_open | uint32_t LuaSocket_socket_open(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_open calling WSAStartup(2) and accepting Winsock 2.0 or 1.1, called by LuaSocket_base_open.
+// RVAs: retail_167=0x00B67BF0, steam_167=0x00B67250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_open = 48627u;
+
+// [function] LuaSocket_socket_close | uint32_t LuaSocket_socket_close(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_close calling WSACleanup and returning 1, called by LuaSocket_unload.
+// RVAs: retail_167=0x00B67C40, steam_167=0x00B672A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_close = 48628u;
+
+// [function] LuaSocket_socket_waitfd | uint32_t LuaSocket_socket_waitfd(uint32_t *param_1,uint32_t param_2,double *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_waitfd building read/write/except fd_sets from flags 1/2/6 and waiting with timeout.
+// RVAs: retail_167=0x00B67C50, steam_167=0x00B672B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_waitfd = 48629u;
+
+// [function] LuaSocket_socket_select | uint32_t LuaSocket_socket_select(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_select calling Sleep when n==0 or Winsock select with computed timeout.
+// RVAs: retail_167=0x00B67D90, steam_167=0x00B673F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_select = 48630u;
+
 // [function] LuaSocket_socket_create | uint32_t LuaSocket_socket_create(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c socket_create
 // RVAs: retail_167=0x00B67E30, steam_167=0x00B67490, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_socket_create = 48631u;
+
+// [function] LuaSocket_socket_connect | int LuaSocket_socket_connect(int *param_1,uint32_t param_2,uint32_t param_3,double *param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_connect handling WSAEWOULDBLOCK/WSAEINPROGRESS via socket_waitfd and SO_ERROR (0x1007).
+// RVAs: retail_167=0x00B67E60, steam_167=0x00B674C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_connect = 48632u;
+
+// [function] LuaSocket_socket_accept | int LuaSocket_socket_accept(int *param_1,int *param_2,uint8_t *param_3,uint32_t *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_accept retrying accept on WSAEWOULDBLOCK/WSAECONNABORTED via socket_waitfd, called by LuaSocket_tcp_accept.
+// RVAs: retail_167=0x00B67F10, steam_167=0x00B67570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_accept = 48633u;
+
+// [function] LuaSocket_socket_send | int LuaSocket_socket_send(int *param_1,uint32_t param_2,uint32_t param_3,int *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_send retrying send on WSAEWOULDBLOCK via socket_waitfd, called by LuaSocket_udp_send.
+// RVAs: retail_167=0x00B67FB0, steam_167=0x00B67610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_send = 48634u;
+
+// [function] LuaSocket_socket_sendto | int LuaSocket_socket_sendto(int *param_1,uint32_t param_2,uint32_t param_3,int *param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_sendto retrying sendto on WSAEWOULDBLOCK via socket_waitfd, called by LuaSocket_udp_sendto.
+// RVAs: retail_167=0x00B68030, steam_167=0x00B67690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_sendto = 48635u;
+
+// [function] LuaSocket_socket_recv | int LuaSocket_socket_recv(int *param_1,uint32_t param_2,uint32_t param_3,int *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_recv retrying recv on WSAEWOULDBLOCK via socket_waitfd, called by LuaSocket_udp_receive.
+// RVAs: retail_167=0x00B680C0, steam_167=0x00B67720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_recv = 48636u;
+
+// [function] LuaSocket_socket_recvfrom | int LuaSocket_socket_recvfrom(int *param_1,uint32_t param_2,uint32_t param_3,int *param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_recvfrom retrying recvfrom on WSAEWOULDBLOCK via socket_waitfd, called by LuaSocket_udp_receivefrom.
+// RVAs: retail_167=0x00B68140, steam_167=0x00B677A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_recvfrom = 48637u;
 
 // [function] LuaSocket_socket_setnonblocking | void LuaSocket_socket_setnonblocking(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c socket_setnonblocking (FIONBIO 0x8004667e)
@@ -63448,10 +69533,30 @@ inline constexpr uint32_t LuaSocket_socket_setnonblocking = 48638u;
 // RVAs: retail_167=0x00B681F0, steam_167=0x00B67850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_socket_gethostbyname = 48639u;
 
+// [function] LuaSocket_socket_wstrerror | void * LuaSocket_socket_wstrerror(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c wstrerror mapping Winsock error codes (0x2714..0x2af9) to descriptive strings like 'Host not found'.
+// RVAs: retail_167=0x00B68220, steam_167=0x00B67880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_wstrerror = 48640u;
+
 // [function] socket_destroy | void socket_destroy(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c: sets blocking mode via ioctlsocket(FIONBIO,0) then closesocket
 // RVAs: retail_167=0x00B68460, steam_167=0x00B67AC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t socket_destroy = 48641u;
+
+// [function] LuaSocket_socket_shutdown | void LuaSocket_socket_shutdown(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_shutdown toggling FIONBIO around Winsock shutdown, called by LuaSocket_tcp_shutdown.
+// RVAs: retail_167=0x00B684A0, steam_167=0x00B67B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_shutdown = 48642u;
+
+// [function] LuaSocket_socket_bind | uint32_t LuaSocket_socket_bind(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_bind toggling FIONBIO around Winsock bind and capturing WSAGetLastError.
+// RVAs: retail_167=0x00B684F0, steam_167=0x00B67B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_bind = 48643u;
+
+// [function] LuaSocket_socket_listen | uint32_t LuaSocket_socket_listen(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_listen toggling FIONBIO around Winsock listen, called by LuaSocket_tcp_listen.
+// RVAs: retail_167=0x00B68550, steam_167=0x00B67BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_listen = 48644u;
 
 // [function] LuaSocket_inet_trystrerror | void * LuaSocket_inet_trystrerror(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: DNS error string lookup ('host not found')
@@ -63463,10 +69568,95 @@ inline constexpr uint32_t LuaSocket_inet_trystrerror = 48645u;
 // RVAs: retail_167=0x00B685E0, steam_167=0x00B67C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_socket_strerror = 48646u;
 
+// [function] LuaSocket_socket_ioerror | void LuaSocket_socket_ioerror(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket wsocket.c socket_ioerror forwarding directly to LuaSocket_socket_strerror.
+// RVAs: retail_167=0x00B68690, steam_167=0x00B67CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_ioerror = 48647u;
+
+// [function] LibTomMath_mp_clamp | void LibTomMath_mp_clamp(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_clamp trimming leading zero 28-bit digits and resetting sign to MP_ZPOS when used becomes 0.
+// RVAs: retail_167=0x00B686A0, steam_167=0x00B67D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_clamp = 48648u;
+
+// [function] LibTomMath_mp_mul_2d | int LibTomMath_mp_mul_2d(int *param_1,int param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_mul_2d shifting mp_int left by b bits using mp_lshd (0x1c digit bit width, 0xfffffff mask).
+// RVAs: retail_167=0x00B686D0, steam_167=0x00B67D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_mul_2d = 48649u;
+
+// [function] LibTomMath_mp_zero | void LibTomMath_mp_zero(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_zero clearing used, sign, and all allocated digit slots of mp_int.
+// RVAs: retail_167=0x00B687D0, steam_167=0x00B67E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_zero = 48650u;
+
+// [function] LibTomMath_bn_reverse | void LibTomMath_bn_reverse(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath bn_reverse reversing byte buffer of given length in place.
+// RVAs: retail_167=0x00B68810, steam_167=0x00B67E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_bn_reverse = 48651u;
+
+// [function] LibTomMath_mp_div_2d | int LibTomMath_mp_div_2d(uint32_t param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_div_2d shifting mp_int right by b bits and optionally saving remainder via mp_mod_2d.
+// RVAs: retail_167=0x00B68840, steam_167=0x00B67EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_div_2d = 48652u;
+
+// [function] LibTomMath_mp_init_copy | void LibTomMath_mp_init_copy(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_init_copy initializing mp_int via mp_init (0x00B69750) and copying source via mp_copy (0x00B69DB0).
+// RVAs: retail_167=0x00B689F0, steam_167=0x00B68050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_init_copy = 48653u;
+
+// [function] LibTomMath_mp_exptmod_fast | int LibTomMath_mp_exptmod_fast(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_exptmod_fast performing sliding-window modular exponentiation using exact window thresholds (8/37/141/451/1304/3530) and DR/2k/Montgomery setup.
+// RVAs: retail_167=0x00B68A20, steam_167=0x00B68080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_exptmod_fast = 48654u;
+
+// [function] LibTomMath_mp_reduce_is_2k | uint32_t LibTomMath_mp_reduce_is_2k(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_is_2k checking that all bits above DIGIT_BIT (0x1c) are set to 1.
+// RVAs: retail_167=0x00B69040, steam_167=0x00B686A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_is_2k = 48655u;
+
+// [function] LibTomMath_mp_dr_is_modulus | uint32_t LibTomMath_mp_dr_is_modulus(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_dr_is_modulus checking used >= 2 and all digits above index 0 equal MP_MASK (0xfffffff).
+// RVAs: retail_167=0x00B690A0, steam_167=0x00B68700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_dr_is_modulus = 48656u;
+
+// [function] LibTomMath_s_mp_exptmod | int LibTomMath_s_mp_exptmod(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath s_mp_exptmod performing sliding-window modular exponentiation with Barrett/2k_l reduction (table of 2^winsize mp_ints on stack).
+// RVAs: retail_167=0x00B690E0, steam_167=0x00B68740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_s_mp_exptmod = 48657u;
+
+// [function] LibTomMath_mp_reduce_is_2k_l | bool LibTomMath_mp_reduce_is_2k_l(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_is_2k_l checking whether at least half of mp_int digits equal MP_MASK (0xfffffff).
+// RVAs: retail_167=0x00B69690, steam_167=0x00B68CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_is_2k_l = 48658u;
+
+// [function] LibTomMath_mp_abs | int LibTomMath_mp_abs(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_abs copying mp_int and setting sign to MP_ZPOS (0).
+// RVAs: retail_167=0x00B696E0, steam_167=0x00B68D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_abs = 48659u;
+
+// [function] LibTomMath_mp_invmod | int LibTomMath_mp_invmod(uint32_t param_1,int *param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_invmod computing modular inverse, validating non-negative non-zero modulus and dispatching even/odd paths.
+// RVAs: retail_167=0x00B69710, steam_167=0x00B68D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_invmod = 48660u;
+
+// [function] LibTomMath_mp_init | void LibTomMath_mp_init(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_init zeroing MP_PREC (0x80) digits and setting used=0, alloc=0x80, sign=0.
+// RVAs: retail_167=0x00B69750, steam_167=0x00B68DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_init = 48661u;
+
+// [function] LibTomMath_mp_cmp_mag | uint32_t LibTomMath_mp_cmp_mag(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_cmp_mag comparing magnitudes of two mp_ints from most significant digit downward.
+// RVAs: retail_167=0x00B69770, steam_167=0x00B68DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_cmp_mag = 48662u;
+
 // [function] LuaSocket_opt_setoption | void LuaSocket_opt_setoption(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 options.c: 'unsupported option `%.35s`'
 // RVAs: retail_167=0x00B697D0, steam_167=0x00B68E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_opt_setoption = 48663u;
+
+// [function] LuaSocket_opt_setboolean | uint32_t LuaSocket_opt_setboolean(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket options.c opt_setboolean checking boolean via auxiliar_checkboolean and calling setsockopt.
+// RVAs: retail_167=0x00B69870, steam_167=0x00B68ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_setboolean = 48664u;
 
 // [function] LuaSocket_opt_reuseaddr | int __cdecl LuaSocket_opt_reuseaddr(void *L, void *ps)
 // [verified: script binding table] Lua registration 'reuseaddr' in LuaSocket_opt table (0x00DAEBE8)
@@ -63508,6 +69698,11 @@ inline constexpr uint32_t LuaSocket_opt_linger = 48671u;
 // RVAs: retail_167=0x00B69AD0, steam_167=0x00B69130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_opt_ip_multicast_ttl = 48672u;
 
+// [function] LuaSocket_opt_setmembership | uint32_t LuaSocket_opt_setmembership(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket options.c opt_setmembership parsing multiaddr/interface table for IP multicast membership options.
+// RVAs: retail_167=0x00B69B40, steam_167=0x00B691A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_opt_setmembership = 48673u;
+
 // [function] LuaSocket_opt_ip_add_membership | int __cdecl LuaSocket_opt_ip_add_membership(void *L, void *ps)
 // [verified: script binding table] Lua registration 'ip-add-membership' in LuaSocket_opt table (0x00DAEBE8)
 // RVAs: retail_167=0x00B69CB0, steam_167=0x00B69310, ea_169=unmapped, origin_169=unmapped
@@ -63518,30 +69713,985 @@ inline constexpr uint32_t LuaSocket_opt_ip_add_membership = 48674u;
 // RVAs: retail_167=0x00B69CD0, steam_167=0x00B69330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_opt_ip_drop_membership = 48675u;
 
+// [function] LuaSocket_io_init | void LuaSocket_io_init(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LuaSocket io.c io_init storing send, recv, error function pointers and context pointer into t_io struct.
+// RVAs: retail_167=0x00B69CF0, steam_167=0x00B69350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_io_init = 48676u;
+
 // [function] LuaSocket_io_strerror | void * LuaSocket_io_strerror(int param_1)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): LuaSocket 2.0.2 io.c: maps -2/-1 error codes to 'closed'/'timeout'.
 // RVAs: retail_167=0x00B69D10, steam_167=0x00B69370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_io_strerror = 48677u;
+
+// [function] LibTomMath_mp_lshd | int LibTomMath_mp_lshd(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_lshd shifting mp_int left by b 28-bit digits and zero-filling lower digits.
+// RVAs: retail_167=0x00B69D40, steam_167=0x00B693A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_lshd = 48678u;
+
+// [function] LibTomMath_mp_copy | int LibTomMath_mp_copy(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_copy duplicating used digits, count, and sign from source mp_int to destination.
+// RVAs: retail_167=0x00B69DB0, steam_167=0x00B69410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_copy = 48679u;
+
+// [function] LibTomMath_mp_exch | void LibTomMath_mp_exch(uint32_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_exch swapping two 0x183-dword (0x60c-byte) mp_int structs via stack temporary.
+// RVAs: retail_167=0x00B69E20, steam_167=0x00B69480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_exch = 48680u;
+
+// [function] LibTomMath_mp_rshd | void LibTomMath_mp_rshd(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_rshd shifting mp_int right by b 28-bit digits and zero-filling upper digits.
+// RVAs: retail_167=0x00B69E60, steam_167=0x00B694C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_rshd = 48681u;
+
+// [function] LibTomMath_mp_mod_2d | int LibTomMath_mp_mod_2d(int *param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_mod_2d computing a mod 2^b by clearing digits and masking top digit to b % 0x1c bits.
+// RVAs: retail_167=0x00B69ED0, steam_167=0x00B69530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_mod_2d = 48682u;
+
+// [function] LibTomMath_mp_mul | void LibTomMath_mp_mul(int *param_1,int *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_mul dispatching multiplication across Toom, Karatsuba, fast_s_mp_mul_digs, and s_mp_mul_digs.
+// RVAs: retail_167=0x00B69FB0, steam_167=0x00B69610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_mul = 48683u;
+
+// [function] LibTomMath_mp_sqr | void LibTomMath_mp_sqr(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_sqr dispatching squaring across Toom, Karatsuba, fast_s_mp_sqr, and s_mp_sqr.
+// RVAs: retail_167=0x00B6A080, steam_167=0x00B696E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_sqr = 48684u;
+
+// [function] LibTomMath_mp_mod | int LibTomMath_mp_mod(uint32_t param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_mod computing non-negative remainder a mod b via mp_div and sign adjustment.
+// RVAs: retail_167=0x00B6A110, steam_167=0x00B69770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_mod = 48685u;
+
+// [function] LibTomMath_mp_set | void LibTomMath_mp_set(uint32_t *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_set zeroing mp_int and storing a single 28-bit masked digit.
+// RVAs: retail_167=0x00B6A1B0, steam_167=0x00B69810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_set = 48686u;
+
+// [function] LibTomMath_mp_mulmod | int LibTomMath_mp_mulmod(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_mulmod multiplying two mp_ints and reducing modulo c via mp_mod.
+// RVAs: retail_167=0x00B6A1E0, steam_167=0x00B69840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_mulmod = 48687u;
+
+// [function] LibTomMath_mp_montgomery_calc_normalization | int LibTomMath_mp_montgomery_calc_normalization(uint32_t param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_montgomery_calc_normalization computing R = 2^(k*DIGIT_BIT) mod b for Montgomery reduction.
+// RVAs: retail_167=0x00B6A270, steam_167=0x00B698D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_montgomery_calc_normalization = 48688u;
+
+// [function] LibTomMath_mp_reduce_2k | int LibTomMath_mp_reduce_2k(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_2k reducing x modulo n = 2^p - d using mp_div_2d and mp_mul_d.
+// RVAs: retail_167=0x00B6A310, steam_167=0x00B69970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_2k = 48689u;
+
+// [function] LibTomMath_mp_reduce_2k_setup | int LibTomMath_mp_reduce_2k_setup(uint32_t param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_2k_setup computing scalar d = 2^mp_count_bits(a) - a.
+// RVAs: retail_167=0x00B6A3E0, steam_167=0x00B69A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_2k_setup = 48690u;
+
+// [function] LibTomMath_mp_dr_reduce | int LibTomMath_mp_dr_reduce(int *param_1,int *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_dr_reduce reducing x modulo diminished-radix modulus n with scalar k via 64-bit multiply-accumulate.
+// RVAs: retail_167=0x00B6A480, steam_167=0x00B69AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_dr_reduce = 48691u;
+
+// [function] LibTomMath_mp_dr_setup | void LibTomMath_mp_dr_setup(int param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_dr_setup setting *d = 2^28 - a->dp[0] (0x10000000 - dp[0]).
+// RVAs: retail_167=0x00B6A570, steam_167=0x00B69BD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_dr_setup = 48692u;
+
+// [function] LibTomMath_mp_montgomery_reduce | int LibTomMath_mp_montgomery_reduce(int *param_1,int *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_montgomery_reduce dispatching small inputs to fast_mp_montgomery_reduce (0x00B6A6F0) or running baseline Montgomery reduction.
+// RVAs: retail_167=0x00B6A590, steam_167=0x00B69BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_montgomery_reduce = 48693u;
+
+// [function] LibTomMath_fast_mp_montgomery_reduce | int LibTomMath_fast_mp_montgomery_reduce(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath fast_mp_montgomery_reduce Comba-style stack-buffered Montgomery reduction called by mp_montgomery_reduce (0x00B6A590).
+// RVAs: retail_167=0x00B6A6F0, steam_167=0x00B69D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_fast_mp_montgomery_reduce = 48694u;
+
+// [function] LibTomMath_mp_montgomery_setup | uint32_t LibTomMath_mp_montgomery_setup(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_montgomery_setup computing rho = -1/n[0] mod 2^28 via Hensel lifting (rejecting even moduli with -3).
+// RVAs: retail_167=0x00B6A8E0, steam_167=0x00B69F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_montgomery_setup = 48695u;
+
+// [function] LibTomMath_mp_count_bits | int LibTomMath_mp_count_bits(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_count_bits returning bit length of mp_int using 28-bit (0x1c) digits.
+// RVAs: retail_167=0x00B6A940, steam_167=0x00B69FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_count_bits = 48696u;
+
+// [function] LibTomMath_mp_reduce_2k_l | int LibTomMath_mp_reduce_2k_l(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_2k_l reducing x modulo n = 2^p - d using full mp_int multiply mp_mul.
+// RVAs: retail_167=0x00B6A970, steam_167=0x00B69FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_2k_l = 48697u;
+
+// [function] LibTomMath_mp_reduce_2k_setup_l | int LibTomMath_mp_reduce_2k_setup_l(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_2k_setup_l computing mp_int d = 2^mp_count_bits(a) - a, called by s_mp_exptmod.
+// RVAs: retail_167=0x00B6AA40, steam_167=0x00B6A0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_2k_setup_l = 48698u;
+
+// [function] LibTomMath_mp_reduce | int LibTomMath_mp_reduce(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce performing Barrett reduction using precomputed mu, mp_rshd, mp_mod_2d, and s_mp_mul_digs.
+// RVAs: retail_167=0x00B6AAB0, steam_167=0x00B6A110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce = 48699u;
+
+// [function] LibTomMath_mp_reduce_setup | void LibTomMath_mp_reduce_setup(uint32_t param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_reduce_setup computing Barrett factor floor(2^(2*n->used*28) / n), called by s_mp_exptmod.
+// RVAs: retail_167=0x00B6AC20, steam_167=0x00B6A280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_reduce_setup = 48700u;
+
+// [function] LibTomMath_mp_invmod_slow | int LibTomMath_mp_invmod_slow(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_invmod_slow computing modular inverse via extended Euclidean algorithm using mp_init_multi stack temporaries.
+// RVAs: retail_167=0x00B6AC60, steam_167=0x00B6A2C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_invmod_slow = 48701u;
+
+// [function] LibTomMath_fast_mp_invmod | int LibTomMath_fast_mp_invmod(uint32_t param_1,int param_2,uint8_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath fast_mp_invmod computing modular inverse for odd moduli (returning -3 if b is even) using binary extended GCD.
+// RVAs: retail_167=0x00B6B190, steam_167=0x00B6A7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_fast_mp_invmod = 48702u;
+
+// [function] LibTomMath_mp_karatsuba_mul | uint32_t LibTomMath_mp_karatsuba_mul(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_karatsuba_mul splitting operands in half (min(used)>>1) for Karatsuba multiplication, called by mp_mul.
+// RVAs: retail_167=0x00B6B7B0, steam_167=0x00B6AE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_karatsuba_mul = 48705u;
+
+// [function] LibTomMath_mp_toom_mul | int LibTomMath_mp_toom_mul(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_toom_mul splitting operands into 3 parts via mp_mod_2d/mp_rshd for Toom-Cook 3-way multiplication, called by mp_mul.
+// RVAs: retail_167=0x00B6BB50, steam_167=0x00B6B1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_toom_mul = 48706u;
+
+// [function] LibTomMath_s_mp_sqr | int LibTomMath_s_mp_sqr(int *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath s_mp_sqr performing schoolbook squaring with diagonal self-products, called by mp_sqr.
+// RVAs: retail_167=0x00B6C480, steam_167=0x00B6BAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_s_mp_sqr = 48707u;
+
+// [function] LibTomMath_fast_s_mp_sqr | int LibTomMath_fast_s_mp_sqr(int *param_1,int *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath fast_s_mp_sqr performing Comba squaring with 512-word stack accumulator, called by mp_sqr.
+// RVAs: retail_167=0x00B6C600, steam_167=0x00B6BC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_fast_s_mp_sqr = 48708u;
+
+// [function] LibTomMath_mp_karatsuba_sqr | uint32_t LibTomMath_mp_karatsuba_sqr(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_karatsuba_sqr splitting operand in half (used>>1) for Karatsuba squaring, called by mp_sqr.
+// RVAs: retail_167=0x00B6C790, steam_167=0x00B6BDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_karatsuba_sqr = 48709u;
+
+// [function] LibTomMath_mp_add | void LibTomMath_mp_add(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_add: dispatches same-sign operands to s_mp_add (0x00B6D8D0) and opposite-sign operands to s_mp_sub (0x00B6D710) after magnitude comparison (0x00B6C...).
+// RVAs: retail_167=0x00B6D120, steam_167=0x00B6C780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_add = 48711u;
+
+// [function] LibTomMath_mp_div | int LibTomMath_mp_div(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_div: checks zero divisor returning MP_VAL (-3), compares magnitudes, copies remainder or performs multi-precision division.
+// RVAs: retail_167=0x00B6D190, steam_167=0x00B6C7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_div = 48712u;
+
+// [function] LibTomMath_s_mp_sub | int LibTomMath_s_mp_sub(int *param_1,int *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath s_mp_sub: subtracts 28-bit digit arrays (mask 0xfffffff) with borrow propagation via shift 0x1f.
+// RVAs: retail_167=0x00B6D710, steam_167=0x00B6CD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_s_mp_sub = 48713u;
+
+// [function] LibTomMath_mp_2expt | int LibTomMath_mp_2expt(int *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_2expt: computes 2^b using DIGIT_BIT = 0x1c (28), setting dp[b/28] = 1 << (b % 28).
+// RVAs: retail_167=0x00B6D870, steam_167=0x00B6CED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_2expt = 48715u;
+
+// [function] LibTomMath_s_mp_add | int LibTomMath_s_mp_add(int *param_1,int *param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath s_mp_add: sums 28-bit digit arrays of two mp_int operands with carry propagation.
+// RVAs: retail_167=0x00B6D8D0, steam_167=0x00B6CF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_s_mp_add = 48716u;
+
+// [function] LibTomMath_mp_mul_d | int LibTomMath_mp_mul_d(int *param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_mul_d: multiplies a 28-bit-digit mp_int by a single digit via crt_allmul and carries right by 0x1c.
+// RVAs: retail_167=0x00B6D9D0, steam_167=0x00B6D030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_mul_d = 48717u;
+
+// [function] LibTomMath_mp_cmp_d | int LibTomMath_mp_cmp_d(int *param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_cmp_d: compares an mp_int against a single unsigned digit, returning -1 if negative.
+// RVAs: retail_167=0x00B6DA90, steam_167=0x00B6D0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_cmp_d = 48718u;
+
+// [function] LibTomMath_mp_sub | void LibTomMath_mp_sub(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_sub: dispatches opposite-sign operands to s_mp_add (0x00B6D8D0) and same-sign operands to s_mp_sub (0x00B6D710) after magnitude comparison.
+// RVAs: retail_167=0x00B6DAC0, steam_167=0x00B6D120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_sub = 48719u;
+
+// [function] LibTomMath_mp_init_multi | uint32_t LibTomMath_mp_init_multi(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): LibTomMath mp_init_multi: varargs initializes null-terminated list of mp_int structs, freeing prior entries and returning MP_MEM (-2) on failure.
+// RVAs: retail_167=0x00B6DD30, steam_167=0x00B6D390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LibTomMath_mp_init_multi = 48722u;
+
+// [function] DirtySDK_Socket_XlatError | int DirtySDK_Socket_XlatError(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _XlatError: maps Winsock error codes (0x2733, 0x3e5, 0x2743, 0x2749, 0x274d, 0x2726, 0x2746) to DirtySock negative error codes.
+// RVAs: retail_167=0x00B6E2A0, steam_167=0x00B6D900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Socket_XlatError = 48728u;
+
+// [function] DirtySDK_Socket_CloseInternal | uint32_t DirtySDK_Socket_CloseInternal(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketClose: removes socket from active list, closes WSA event, optionally calls shutdown/closesocket, and queues socket for deferred free.
+// RVAs: retail_167=0x00B6E310, steam_167=0x00B6D970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Socket_CloseInternal = 48729u;
+
+// [function] DirtySDK_Socket_Idle | void DirtySDK_Socket_Idle(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketIdle: invokes expired socket idle callbacks and frees deferred killed sockets tagged 'dsoc' (0x64736f63).
+// RVAs: retail_167=0x00B6E3F0, steam_167=0x00B6DA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Socket_Idle = 48730u;
+
+// [function] DirtySDK_Socket_RecvThread | void DirtySDK_Socket_RecvThread(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketRecvThread: polls up to 0x40 WSA event handles and completes overlapped WSAGetOverlappedResult reads for UDP/RAW sockets.
+// RVAs: retail_167=0x00B6E5F0, steam_167=0x00B6DC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Socket_RecvThread = 48733u;
+
+// [function] DirtySDK_SocketOpen | uint32_t * DirtySDK_SocketOpen(uint32_t param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketOpen: calls socket(), allocates 0x5a0-byte 'dsoc' socket struct, sets FIONBIO, SO_BROADCAST/IP_HDRINCL, and creates WSA event.
+// RVAs: retail_167=0x00B6E770, steam_167=0x00B6DDD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketOpen = 48734u;
+
+// [function] DirtySDK_SocketBind | int DirtySDK_SocketBind(int param_1,uint32_t *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketBind: binds socket substituting configured local address when INADDR_ANY is given and translates Winsock errors.
+// RVAs: retail_167=0x00B6E890, steam_167=0x00B6DEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketBind = 48736u;
+
+// [function] DirtySDK_SocketConnect | int DirtySDK_SocketConnect(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketConnect: binds ephemeral AF_INET address, translates target sockaddr, calls connect(), and signals WSA event for UDP/RAW.
+// RVAs: retail_167=0x00B6E9D0, steam_167=0x00B6E030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketConnect = 48737u;
+
+// [function] DirtySDK_SocketSendto | int DirtySDK_SocketSendto(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int param_5,uint32_t param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketSendto: invokes optional send callback, dispatches send() or sendto(), and maps Winsock error codes.
+// RVAs: retail_167=0x00B6EA90, steam_167=0x00B6E0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketSendto = 48738u;
+
+// [function] DirtySDK_SocketRecvfrom | int DirtySDK_SocketRecvfrom(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t *param_5,uint32_t *param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketRecvfrom: copies buffered UDP/RAW packet and peer sockaddr under socket critical section.
+// RVAs: retail_167=0x00B6EB30, steam_167=0x00B6E190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketRecvfrom = 48739u;
+
+// [function] DirtySDK_SocketInfo | uint32_t DirtySDK_SocketInfo(int param_1,int param_2,uint32_t param_3,int *param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketInfo: handles fourcc queries including 'ladr' (0x6c616472), 'bind' (0x62696e64), and 'bndu' (0x626e6475).
+// RVAs: retail_167=0x00B6ECB0, steam_167=0x00B6E310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketInfo = 48740u;
+
+// [function] DirtySDK_SocketControl | uint32_t DirtySDK_SocketControl(int param_1,int param_2,uint32_t param_3,uint8_t *param_4,uint32_t *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketControl: handles fourcc control selectors 'conn' (0x636f6e6e), 'disc' (0x64697363), 'ladr' (0x6c616472), and 'madr' (0x6d616472).
+// RVAs: retail_167=0x00B6F080, steam_167=0x00B6E6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketControl = 48741u;
+
+// [function] DirtySDK_SocketLookup_Free | void DirtySDK_SocketLookup_Free(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketLookupFree: atomically flags lookup complete via InterlockedExchange and frees 'dsoc' hostent block when released.
+// RVAs: retail_167=0x00B6F9D0, steam_167=0x00B6F030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketLookup_Free = 48742u;
+
+// [function] DirtySDK_SocketLookup_Thread | uint32_t DirtySDK_SocketLookup_Thread(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketLookupThread: runs gethostbyname() on worker thread, stores IPv4 result, and frees 'dsoc' block if caller already released it.
+// RVAs: retail_167=0x00B6FA10, steam_167=0x00B6F070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketLookup_Thread = 48743u;
+
+// [function] DirtySDK_SocketLookup | uint32_t * DirtySDK_SocketLookup(uint8_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketLookup: allocates 0x60-byte 'dsoc' hostent handle and spawns _SocketLookupThread (0x00B6FA10) for non-numeric hostnames.
+// RVAs: retail_167=0x00B6FA90, steam_167=0x00B6F0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketLookup = 48744u;
+
+// [function] DirtySDK_SocketHost | uint32_t DirtySDK_SocketHost(int param_1,int param_2,short *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketHost: determines outbound local AF_INET address for a destination sockaddr via temporary UDP socket.
+// RVAs: retail_167=0x00B6FBC0, steam_167=0x00B6F220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketHost = 48745u;
+
+// [function] DirtySDK_SocketDestroy | uint32_t DirtySDK_SocketDestroy(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketDestroy: removes idle callback, stops recv thread, closes all sockets, frees 'dsoc' state, calls NetLibDestroy and WSACleanup.
+// RVAs: retail_167=0x00B6FDA0, steam_167=0x00B6F400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketDestroy = 48746u;
+
+// [function] DirtySDK_SocketGetLocalAddr | uint32_t DirtySDK_SocketGetLocalAddr(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketGetLocalAddr: queries SocketHost (0x00B6FBC0) against 192.168.1.1:80 (0x0101a8c0, 0x4f00) and returns local IPv4 address.
+// RVAs: retail_167=0x00B6FE80, steam_167=0x00B6F4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketGetLocalAddr = 48747u;
+
+// [function] DirtySDK_SocketCreate | uint32_t DirtySDK_SocketCreate(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c SocketCreate: allocates 0x109c-byte 'dsoc' state, calls NetLibCreate, registers idle callback, and calls WSAStartup(2, ...); references 'recv-event-crit'.
+// RVAs: retail_167=0x00B6FF10, steam_167=0x00B6F570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketCreate = 48748u;
+
+// [function] DirtySDK_NetLib_Thread | void DirtySDK_NetLib_Thread(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c _NetLibThread: periodic idle thread looping every 50 ms (Sleep(0x32)) while active flag is set.
+// RVAs: retail_167=0x00B700C0, steam_167=0x00B6F720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetLib_Thread = 48749u;
+
+// [function] DirtySDK_NetTick_PerfCounter | void DirtySDK_NetTick_PerfCounter(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c _NetTickPerfCounter: computes millisecond tick via QueryPerformanceCounter divided by cached frequency per millisecond.
+// RVAs: retail_167=0x00B700F0, steam_167=0x00B6F750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetTick_PerfCounter = 48750u;
+
+// [function] DirtySDK_NetTick | void DirtySDK_NetTick(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetTick: indirect tail-call through tick provider pointer (either _NetTickPerfCounter or GetTickCount).
+// RVAs: retail_167=0x00B70120, steam_167=0x00B6F780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetTick = 48751u;
+
+// [function] DirtySDK_NetCritInit | void DirtySDK_NetCritInit(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetCritInit: zeroes NetCritT owner/count/lock fields (defaulting to global crit) and calls InitializeCriticalSection.
+// RVAs: retail_167=0x00B70130, steam_167=0x00B6F790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetCritInit = 48752u;
+
+// [function] DirtySDK_NetCritKill | void DirtySDK_NetCritKill(void *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetCritKill: clears NetCritT lock flag and calls DeleteCriticalSection.
+// RVAs: retail_167=0x00B70160, steam_167=0x00B6F7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetCritKill = 48753u;
+
+// [function] DirtySDK_NetCritTry | uint32_t DirtySDK_NetCritTry(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetCritTry: non-blocking recursive critical section acquire using GetCurrentThreadId and InterlockedExchange.
+// RVAs: retail_167=0x00B70180, steam_167=0x00B6F7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetCritTry = 48754u;
+
+// [function] DirtySDK_NetCritEnter | void DirtySDK_NetCritEnter(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetCritEnter: blocking recursive critical section acquire using InterlockedExchange, EnterCriticalSection, and Sleep(1).
+// RVAs: retail_167=0x00B701D0, steam_167=0x00B6F830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetCritEnter = 48755u;
+
+// [function] DirtySDK_NetCritLeave | void DirtySDK_NetCritLeave(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetCritLeave: decrements NetCritT recursion count and calls LeaveCriticalSection on final release.
+// RVAs: retail_167=0x00B70260, steam_167=0x00B6F8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetCritLeave = 48756u;
+
+// [function] DirtySDK_NetLibCreate | void DirtySDK_NetLibCreate(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetLibCreate: initializes global NetCritT objects, spawns _NetLibThread (0x00B700C0), and configures QueryPerformanceCounter tick provider.
+// RVAs: retail_167=0x00B702A0, steam_167=0x00B6F900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetLibCreate = 48757u;
+
+// [function] DirtySDK_NetLibDestroy | void DirtySDK_NetLibDestroy(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c NetLibDestroy: stops _NetLibThread, waits for exit, and deletes both global critical sections.
+// RVAs: retail_167=0x00B703A0, steam_167=0x00B6FA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetLibDestroy = 48758u;
+
+// [function] DirtySDK_ProtoSSL_MatchHostname | void DirtySDK_ProtoSSL_MatchHostname(uint8_t *param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c wildcard hostname matcher: case-insensitively compares hostname against certificate pattern allowing '*' (0x2a) to match non-'.' chars.
+// RVAs: retail_167=0x00B70400, steam_167=0x00B6FA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_MatchHostname = 48759u;
+
+// [function] DirtySDK_ProtoSSL_Random | void DirtySDK_ProtoSSL_Random(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c PRNG generator: seeds entropy from NetTick and outputs random bytes via ARC4 init/apply helpers.
+// RVAs: retail_167=0x00B70480, steam_167=0x00B6FAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_Random = 48760u;
+
+// [function] DirtySDK_ProtoSSL_SetSecureState | uint32_t DirtySDK_ProtoSSL_SetSecureState(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c secure state allocator/freer: allocates or frees 0x9664-byte 'pssl' (0x7073736c) SSL state buffer.
+// RVAs: retail_167=0x00B70550, steam_167=0x00B6FBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SetSecureState = 48762u;
+
+// [function] DirtySDK_ProtoSSL_SendRecord | uint32_t DirtySDK_ProtoSSL_SendRecord(int param_1,char param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c record sender: frames SSLv3 (3,0) record, updates handshake MD5/SHA1 hashes for type 0x16, and computes HMAC with 0x36/0x5c pad string.
+// RVAs: retail_167=0x00B70660, steam_167=0x00B6FCC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SendRecord = 48763u;
+
+// [function] DirtySDK_ProtoSSL_RecvRecord | uint32_t DirtySDK_ProtoSSL_RecvRecord(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c record receiver: validates SSLv3 (3,0) record header, content type 0x14..0x17, length, and HMAC using 0x36/0x5c pad string.
+// RVAs: retail_167=0x00B70970, steam_167=0x00B6FFD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_RecvRecord = 48764u;
+
+// [function] DirtySDK_ProtoSSL_RecvHandshake | int DirtySDK_ProtoSSL_RecvHandshake(char param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c handshake parser: verifies expected message type byte, reads 24-bit big-endian length, and advances parse cursor.
+// RVAs: retail_167=0x00B70E40, steam_167=0x00B704A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_RecvHandshake = 48765u;
+
+// [function] DirtySDK_ProtoSSL_FindPemCert | int DirtySDK_ProtoSSL_FindPemCert(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c PEM certificate locator: finds certificate boundaries including '-----END X509 CERTIFICATE-----' and returns inner base64 length.
+// RVAs: retail_167=0x00B70F10, steam_167=0x00B70570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_FindPemCert = 48767u;
+
+// [function] DirtySDK_ProtoSSL_CompareCertIdent | uint32_t DirtySDK_ProtoSSL_CompareCertIdent(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c X.509 identity comparator: compares two parsed certificate Distinguished Name structs field-by-field.
+// RVAs: retail_167=0x00B70FA0, steam_167=0x00B70600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_CompareCertIdent = 48768u;
+
+// [function] DirtySDK_ProtoSSL_DecodeAsn1 | uint8_t * DirtySDK_ProtoSSL_DecodeAsn1(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ASN.1 DER TLV decoder: extracts tag byte, short/long definite length, and bounds-checked value pointer.
+// RVAs: retail_167=0x00B710E0, steam_167=0x00B70740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_DecodeAsn1 = 48769u;
+
+// [function] DirtySDK_ProtoSSL_LookupOid | uint32_t DirtySDK_ProtoSSL_LookupOid(uint8_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ASN.1 OID lookup: matches OID byte slice against static length-prefixed OID table at 0x01140c54.
+// RVAs: retail_167=0x00B71150, steam_167=0x00B707B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_LookupOid = 48770u;
+
+// [function] DirtySDK_ProtoSSL_ParseCert | uint32_t DirtySDK_ProtoSSL_ParseCert(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c X.509 certificate parser: decodes DER SEQUENCE (0x30), optional version, serial number (<= 0x20 bytes), and fields into 0xa20-byte struct.
+// RVAs: retail_167=0x00B71280, steam_167=0x00B708E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_ParseCert = 48772u;
+
+// [function] DirtySDK_ProtoSSL_VerifyCertSignature | uint32_t DirtySDK_ProtoSSL_VerifyCertSignature(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c signature verifier: runs RSA public operation over certificate signature and compares trailing digest bytes.
+// RVAs: retail_167=0x00B71F10, steam_167=0x00B71570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_VerifyCertSignature = 48773u;
+
+// [function] DirtySDK_ProtoSSL_VerifyCert | int DirtySDK_ProtoSSL_VerifyCert(int param_1,uint32_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c certificate chain verifier: searches CA list at 0x11aedc0, validates signatures recursively, and frees verified temp cert tagged 'pssl'.
+// RVAs: retail_167=0x00B72010, steam_167=0x00B71670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_VerifyCert = 48774u;
+
+// [function] DirtySDK_ProtoSSL_AddCert | void DirtySDK_ProtoSSL_AddCert(uint32_t *param_1,char param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c CA store inserter: appends parsed X.509 certificate node tagged 'pssl' (0x7073736c) to CA linked list at 0x11aedc0.
+// RVAs: retail_167=0x00B72180, steam_167=0x00B717E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_AddCert = 48775u;
+
+// [function] DirtySDK_ProtoSSL_SetCACertInternal | int DirtySDK_ProtoSSL_SetCACertInternal(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c internal SetCACert: strips PEM markers, base64-decodes (max 0x1000 bytes), parses DER cert, verifies, and adds to CA store.
+// RVAs: retail_167=0x00B722E0, steam_167=0x00B71940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SetCACertInternal = 48776u;
+
+// [function] DirtySDK_ProtoSSLCreate | int DirtySDK_ProtoSSLCreate(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLCreate: allocates 0x2f4-byte 'pssl' (0x7073736c) ref struct with default cipher flags 3.
+// RVAs: retail_167=0x00B72540, steam_167=0x00B71BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLCreate = 48777u;
+
+// [function] DirtySDK_ProtoSSLDestroy | void DirtySDK_ProtoSSLDestroy(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLDestroy: closes socket, releases DNS lookup, frees secure state, and frees 'pssl' ref struct.
+// RVAs: retail_167=0x00B725B0, steam_167=0x00B71C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLDestroy = 48778u;
+
+// [function] DirtySDK_ProtoSSLConnect | int DirtySDK_ProtoSSLConnect(int *param_1,uint32_t param_2,char *param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLConnect: resets prior session, allocates secure state, opens TCP socket via SocketOpen, and starts connection setup.
+// RVAs: retail_167=0x00B72620, steam_167=0x00B71C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLConnect = 48779u;
+
+// [function] DirtySDK_ProtoSSLDisconnect | uint32_t DirtySDK_ProtoSSLDisconnect(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLDisconnect: closes socket, releases DNS lookup, resets state to idle (1), and frees secure state without freeing ref struct.
+// RVAs: retail_167=0x00B72820, steam_167=0x00B71E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLDisconnect = 48780u;
+
+// [function] DirtySDK_ProtoSSL_SendClientHello | uint32_t DirtySDK_ProtoSSL_SendClientHello(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ClientHello builder: emits SSLv3 (3,0) ClientHello with 32-byte random and enabled cipher suites (0x0005, 0x0004).
+// RVAs: retail_167=0x00B72880, steam_167=0x00B71EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SendClientHello = 48781u;
+
+// [function] DirtySDK_ProtoSSL_RecvServerHello | uint32_t DirtySDK_ProtoSSL_RecvServerHello(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ServerHello parser: validates SSLv3 (3,0), copies 32-byte server random, and looks up cipher suite in table at 0x01140c18.
+// RVAs: retail_167=0x00B72990, steam_167=0x00B71FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_RecvServerHello = 48782u;
+
+// [function] DirtySDK_ProtoSSL_RecvServerCert | uint32_t DirtySDK_ProtoSSL_RecvServerCert(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ServerCertificate parser: decodes DER cert via 0x00B71280, checks hostname (error 0x1004), and verifies CA chain (error 0x1005).
+// RVAs: retail_167=0x00B72A20, steam_167=0x00B72080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_RecvServerCert = 48783u;
+
+// [function] DirtySDK_ProtoSSL_SendClientKey | uint32_t DirtySDK_ProtoSSL_SendClientKey(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ClientKeyExchange builder: generates 48-byte SSLv3 pre-master secret, RSA-encrypts it, and derives master secret via MD5/SHA1 'A'/'BB'/'CCC'.
+// RVAs: retail_167=0x00B72AF0, steam_167=0x00B72150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SendClientKey = 48784u;
+
+// [function] DirtySDK_ProtoSSL_SendChangeCipher | uint32_t DirtySDK_ProtoSSL_SendChangeCipher(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ChangeCipherSpec sender: initializes client write cipher state, sends record, and resets client sequence number.
+// RVAs: retail_167=0x00B72DD0, steam_167=0x00B72430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SendChangeCipher = 48785u;
+
+// [function] DirtySDK_ProtoSSL_SendClientFinish | uint32_t DirtySDK_ProtoSSL_SendClientFinish(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c Client Finished builder: computes SSLv3 Finished digest using 'CLNT' sender constant and 0x36/0x5c HMAC pads.
+// RVAs: retail_167=0x00B72E60, steam_167=0x00B724C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_SendClientFinish = 48786u;
+
+// [function] DirtySDK_ProtoSSL_RecvChangeCipher | uint32_t DirtySDK_ProtoSSL_RecvChangeCipher(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ChangeCipherSpec receiver: initializes server read cipher state and resets server sequence number.
+// RVAs: retail_167=0x00B73030, steam_167=0x00B72690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_RecvChangeCipher = 48787u;
+
+// [function] DirtySDK_ProtoSSL_RecvServerFinish | uint32_t DirtySDK_ProtoSSL_RecvServerFinish(uint8_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c Server Finished verifier: checks SSLv3 Finished digest using 'SRVR' sender constant and 0x36/0x5c HMAC pads.
+// RVAs: retail_167=0x00B730A0, steam_167=0x00B72700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSL_RecvServerFinish = 48788u;
+
+// [function] DirtySDK_ProtoSSLUpdate | void DirtySDK_ProtoSSLUpdate(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLUpdate: drives DNS resolution, TCP connect, and SSLv3 handshake state machine.
+// RVAs: retail_167=0x00B73350, steam_167=0x00B729B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLUpdate = 48789u;
+
+// [function] DirtySDK_ProtoSSLSend | int DirtySDK_ProtoSSLSend(uint32_t *param_1,char *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLSend: sends up to 16000-byte TLS application data record (0x17) when secure (0x1e) or raw SocketSendto when unsecure (0x1f).
+// RVAs: retail_167=0x00B73770, steam_167=0x00B72DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLSend = 48790u;
+
+// [function] DirtySDK_ProtoSSLRecv | int DirtySDK_ProtoSSLRecv(uint32_t *param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLRecv: calls ProtoSSLUpdate if needed and copies decrypted application data (record type 0x17) into caller buffer.
+// RVAs: retail_167=0x00B73810, steam_167=0x00B72E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLRecv = 48791u;
+
+// [function] DirtySDK_ProtoSSLStat | uint32_t DirtySDK_ProtoSSLStat(int *param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLStat: handles fourcc status queries 'addr' (0x61646472), 'cert' (0x63657274, 0x1c0 bytes), and 'sock' (0x736f636b).
+// RVAs: retail_167=0x00B73900, steam_167=0x00B72F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLStat = 48792u;
+
+// [function] DirtySDK_ProtoSSLControl | uint32_t DirtySDK_ProtoSSLControl(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLControl: handles fourcc selectors 'ciph' (0x63697068), 'ncrt' (0x6e637274), 'secu' (0x73656375), and 'xdns' (0x78646e73).
+// RVAs: retail_167=0x00B73A60, steam_167=0x00B730C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLControl = 48793u;
+
+// [function] DirtySDK_ProtoSSLSetCACert | void DirtySDK_ProtoSSLSetCACert(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLSetCACert: thin public wrapper calling internal SetCACert (0x00B722E0) with third argument 0.
+// RVAs: retail_167=0x00B73AF0, steam_167=0x00B73150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLSetCACert = 48794u;
+
+// [function] DirtySDK_ProtoSSLValidateAllCA | int DirtySDK_ProtoSSLValidateAllCA(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLValidateAllCA: retries verification on all pending untrusted certs in CA list at 0x11aedc0 and frees resolved 'pssl' nodes.
+// RVAs: retail_167=0x00B73B10, steam_167=0x00B73170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLValidateAllCA = 48795u;
+
+// [function] DirtySDK_ProtoSSLClrCACerts | void DirtySDK_ProtoSSLClrCACerts(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ProtoSSLClrCACerts: detaches and frees all dynamically allocated CA entries and pending certs tagged 'pssl' from CA list at 0x11aedc0.
+// RVAs: retail_167=0x00B73B80, steam_167=0x00B731E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoSSLClrCACerts = 48796u;
+
+// [function] DirtySDK_NetConn_LookupLocale | int DirtySDK_NetConn_LookupLocale(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK netconnwin.c locale lookup: maps Windows LANGID table entries at 0x11af760 into lowercase language and uppercase country codes.
+// RVAs: retail_167=0x00B73C20, steam_167=0x00B73280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetConn_LookupLocale = 48797u;
+
+// [function] DirtySDK_NetConn_GetAdapterAddresses | uint32_t DirtySDK_NetConn_GetAdapterAddresses(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK netconnwin.c adapter enumeration: calls GetAdaptersAddresses with 'ncon' (0x6e636f6e) buffer allocation and filters IfType == 6 adapters.
+// RVAs: retail_167=0x00B73CF0, steam_167=0x00B73350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetConn_GetAdapterAddresses = 48798u;
+
+// [function] DirtySDK_NetConnStatus | uint32_t DirtySDK_NetConnStatus(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK netconnwin.c NetConnStatus: handles fourcc selectors 'open', 'vers' (0x080d0000 = DirtySDK 8.13.0), 'addr' (via SocketHost), 'bbnd', 'conn', and fallback 'XX'.
+// RVAs: retail_167=0x00B73E30, steam_167=0x00B73490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetConnStatus = 48799u;
+
+// [function] DirtySDK_NetConnShutdown | uint32_t DirtySDK_NetConnShutdown(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK netconnwin.c NetConnShutdown: frees 'ncon' adapter buffer, destroys Socket module via SocketDestroy(0), and frees global 'ncon' state.
+// RVAs: retail_167=0x00B74070, steam_167=0x00B736D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetConnShutdown = 48800u;
+
+// [function] DirtySDK_HttpManager_CompareUrlOrigin | uint32_t DirtySDK_HttpManager_CompareUrlOrigin(uint32_t param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protohttpmanager.c URL origin comparator: parses two URLs and compares scheme, host (case-insensitive), port, and secure flag.
+// RVAs: retail_167=0x00B74210, steam_167=0x00B73870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_CompareUrlOrigin = 48801u;
+
+// [function] DirtySDK_HttpManager_RecvHeaderCallback | uint32_t DirtySDK_HttpManager_RecvHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protohttpmanager.c HTTP receive-header callback: inspects 'code' (0x636f6465) and 'plst' (0x706c7374) status, handles 2xx/3xx/408 (0x198), and forwards to transaction callback.
+// RVAs: retail_167=0x00B74320, steam_167=0x00B73980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_RecvHeaderCallback = 48804u;
+
+// [function] DirtySDK_HttpManager_ResizeInputBuffer | void DirtySDK_HttpManager_ResizeInputBuffer(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager helper querying 'imax'/'iovr' status and calling 'ires' control to grow the input buffer.
+// RVAs: retail_167=0x00B746E0, steam_167=0x00B73D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_ResizeInputBuffer = 48807u;
+
+// [function] DirtySDK_HttpManager_StartTransaction | int DirtySDK_HttpManager_StartTransaction(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager helper configuring 'keep'/'time', marking connection busy, issuing the request, and retrying on -6 overflow.
+// RVAs: retail_167=0x00B747B0, steam_167=0x00B73E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_StartTransaction = 48809u;
+
+// [function] DirtySDK_HttpManager_FindQueuedTransaction | int DirtySDK_HttpManager_FindQueuedTransaction(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager unrolled linear search returning the index of a transaction handle in a connection's 16-slot pipeline queue.
+// RVAs: retail_167=0x00B748E0, steam_167=0x00B73F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_FindQueuedTransaction = 48811u;
+
+// [function] DirtySDK_HttpManager_RemoveQueuedTransaction | void DirtySDK_HttpManager_RemoveQueuedTransaction(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager helper removing a transaction from a connection's pipeline queue and memmoving remaining entries down.
+// RVAs: retail_167=0x00B74920, steam_167=0x00B73F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_RemoveQueuedTransaction = 48812u;
+
+// [function] DirtySDK_HttpManager_AdvancePipeline | void DirtySDK_HttpManager_AdvancePipeline(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager helper advancing the next queued pipelined transaction via the 'pnxt' control selector or resetting on error.
+// RVAs: retail_167=0x00B74A90, steam_167=0x00B740F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_AdvancePipeline = 48814u;
+
+// [function] DirtySDK_HttpManager_TryPipeline | uint32_t DirtySDK_HttpManager_TryPipeline(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager helper attempting to pipeline a GET/HEAD request after verifying keep-alive via s3al_fn_48864.
+// RVAs: retail_167=0x00B74AF0, steam_167=0x00B74150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_TryPipeline = 48815u;
+
+// [function] DirtySDK_HttpManager_InitTransaction | uint32_t DirtySDK_HttpManager_InitTransaction(uint32_t *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager internal helper initializing a 256-slot transaction entry and duplicating the URL under tag 'hmgr' (0x686d6772).
+// RVAs: retail_167=0x00B74C50, steam_167=0x00B742B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_InitTransaction = 48816u;
+
+// [function] DirtySDK_HttpManager_AllocHttpRef | uint32_t DirtySDK_HttpManager_AllocHttpRef(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager pool helper creating a ProtoHttpRef, setting 'keep'/'pipe'/'spam' controls, and registering callbacks.
+// RVAs: retail_167=0x00B74D40, steam_167=0x00B743A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_AllocHttpRef = 48817u;
+
+// [function] DirtySDK_HttpManager_FreeHttpRef | void DirtySDK_HttpManager_FreeHttpRef(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager pool helper detaching queued transactions, destroying the ProtoHttpRef, and zeroing its 0x4c-byte slot.
+// RVAs: retail_167=0x00B74DD0, steam_167=0x00B74430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_FreeHttpRef = 48818u;
+
+// [function] DirtySDK_HttpManager_ResizePool | uint32_t DirtySDK_HttpManager_ResizePool(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager helper clamping the connection pool size to [1, 64] and allocating or freeing ProtoHttpRef entries.
+// RVAs: retail_167=0x00B74E30, steam_167=0x00B74490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_HttpManager_ResizePool = 48819u;
+
+// [function] DirtySDK_ProtoHttpManager_Free | void DirtySDK_ProtoHttpManager_Free(uint32_t *param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerFree releasing a transaction slot, unqueuing it, advancing the pipeline, and freeing copied URLs with tag 'hmgr'.
+// RVAs: retail_167=0x00B74EE0, steam_167=0x00B74540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Free = 48822u;
+
+// [function] DirtySDK_ProtoHttpManager_Recv | uint32_t DirtySDK_ProtoHttpManager_Recv(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerRecv updating the assigned ProtoHttpRef, calling ProtoHttpRecv, and handling -6 buffer overflow resizes.
+// RVAs: retail_167=0x00B74F90, steam_167=0x00B745F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Recv = 48823u;
+
+// [function] DirtySDK_ProtoHttpManager_Send | uint32_t DirtySDK_ProtoHttpManager_Send(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerSend locating the transaction handle and forwarding payload data to ProtoHttpSend when in state 3.
+// RVAs: retail_167=0x00B75050, steam_167=0x00B746B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Send = 48824u;
+
+// [function] DirtySDK_ProtoHttpManager_Request | void DirtySDK_ProtoHttpManager_Request(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerRequest public wrapper forwarding request submission to 0x00B74C50.
+// RVAs: retail_167=0x00B750C0, steam_167=0x00B74720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Request = 48825u;
+
+// [function] DirtySDK_ProtoHttpManager_Control | uint32_t DirtySDK_ProtoHttpManager_Control(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerControl handling 'copy', 'maxp', 'pipe', and 'pool' selectors.
+// RVAs: retail_167=0x00B750F0, steam_167=0x00B74750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Control = 48826u;
+
+// [function] DirtySDK_ProtoHttpManager_Status | int DirtySDK_ProtoHttpManager_Status(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerStatus handling 'busy' connection counting and per-transaction 'urls' queries.
+// RVAs: retail_167=0x00B75270, steam_167=0x00B748D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Status = 48827u;
+
+// [function] DirtySDK_ProtoHttpManager_Update | void DirtySDK_ProtoHttpManager_Update(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerUpdate assigning queued transactions, dispatching pipelined/single requests, and calling ProtoHttpUpdate.
+// RVAs: retail_167=0x00B75360, steam_167=0x00B749C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Update = 48828u;
+
+// [function] DirtySDK_ProtoHttpManager_IdleCallback | void DirtySDK_ProtoHttpManager_IdleCallback(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager idle callback wrapper forwarding to ProtoHttpManager_Update.
+// RVAs: retail_167=0x00B75410, steam_167=0x00B74A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_IdleCallback = 48829u;
+
+// [function] DirtySDK_ProtoHttpManager_Destroy | void DirtySDK_ProtoHttpManager_Destroy(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerDestroy removing the idle callback, destroying all pool refs, freeing transactions, and releasing the struct tagged 'hmgr'.
+// RVAs: retail_167=0x00B75420, steam_167=0x00B74A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Destroy = 48830u;
+
+// [function] DirtySDK_ProtoHttpManager_Create | uint32_t * DirtySDK_ProtoHttpManager_Create(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK HttpManagerCreate querying memgroup, allocating 0x435c bytes tagged 'hmgr', initializing defaults, resizing pool, and adding idle callback.
+// RVAs: retail_167=0x00B754A0, steam_167=0x00B74B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttpManager_Create = 48831u;
+
+// [function] DirtySDK_ProtoHttp_ParseUrl | uint8_t * DirtySDK_ProtoHttp_ParseUrl(int param_1,int param_2,int param_3,int *param_4,uint32_t *param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK internal ProtoHttpUrlParse extracting the URL scheme up to ':' and delegating comparisons to ds_stricmp.
+// RVAs: retail_167=0x00B75560, steam_167=0x00B74BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_ParseUrl = 48832u;
+
+// [function] DirtySDK_ProtoHttp_ApplyUrlDefaults | uint32_t DirtySDK_ProtoHttp_ApplyUrlDefaults(char *param_1,uint32_t param_2,int *param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper filling default host, port, and secure flag while swapping ports 80 and 443 to match the scheme.
+// RVAs: retail_167=0x00B756C0, steam_167=0x00B74D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_ApplyUrlDefaults = 48833u;
+
+// [function] DirtySDK_ProtoHttp_Close | void DirtySDK_ProtoHttp_Close(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp internal close disconnecting the SSL socket and resetting connection state flags.
+// RVAs: retail_167=0x00B75740, steam_167=0x00B74DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Close = 48834u;
+
+// [function] DirtySDK_ProtoHttp_Reset | void DirtySDK_ProtoHttp_Reset(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper clearing both 0x400-byte header buffers and resetting transaction state with status code -1.
+// RVAs: retail_167=0x00B75770, steam_167=0x00B74DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Reset = 48835u;
+
+// [function] DirtySDK_ProtoHttp_SetAppendHeader | uint32_t DirtySDK_ProtoHttp_SetAppendHeader(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper reallocating the append-header buffer under tag 'phtp' (0x70687470) for the 'apnd' control selector.
+// RVAs: retail_167=0x00B757F0, steam_167=0x00B74E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_SetAppendHeader = 48836u;
 
 // [function] DirtySDK_ProtoHttp_FormatHeader | int DirtySDK_ProtoHttp_FormatHeader(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,int param_6)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protohttp.c: formats HTTP request headers including 'User-Agent:'.
 // RVAs: retail_167=0x00B75880, steam_167=0x00B74EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_FormatHeader = 48837u;
 
+// [function] DirtySDK_ProtoHttp_SetupRequest | int DirtySDK_ProtoHttp_SetupRequest(uint32_t param_1,int param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper resetting state, parsing URL with defaults, and checking host/port/secure match for keep-alive reuse.
+// RVAs: retail_167=0x00B75A80, steam_167=0x00B750E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_SetupRequest = 48838u;
+
+// [function] DirtySDK_ProtoHttp_Connect | void DirtySDK_ProtoHttp_Connect(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper peeking for live keep-alive connections, setting timeout, and initiating SSL connect when needed.
+// RVAs: retail_167=0x00B75C30, steam_167=0x00B75290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Connect = 48839u;
+
+// [function] DirtySDK_ProtoHttp_Reconnect | uint32_t DirtySDK_ProtoHttp_Reconnect(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper disconnecting a reused keep-alive GET/HEAD socket and reconnecting from offset 0.
+// RVAs: retail_167=0x00B75D00, steam_167=0x00B75360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Reconnect = 48840u;
+
+// [function] DirtySDK_ProtoHttp_FindHeaderValue | void DirtySDK_ProtoHttp_FindHeaderValue(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpFindHeaderValue formatting the header name, searching case-insensitively with ds_stristr, and skipping whitespace.
+// RVAs: retail_167=0x00B75D90, steam_167=0x00B753F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_FindHeaderValue = 48841u;
+
+// [function] DirtySDK_ProtoHttp_ExtractHeaderValue | int DirtySDK_ProtoHttp_ExtractHeaderValue(int param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpExtractHeaderValue copying an HTTP header value while unfolding CRLF space/tab continuation lines.
+// RVAs: retail_167=0x00B75DF0, steam_167=0x00B75450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_ExtractHeaderValue = 48842u;
+
 // [function] DirtySDK_ProtoHttp_FormatUrl | int DirtySDK_ProtoHttp_FormatUrl(int param_1,uint32_t param_2)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protohttp.c: formats '%s://%s:%d' HTTP/HTTPS URL.
 // RVAs: retail_167=0x00B75E90, steam_167=0x00B754F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_FormatUrl = 48843u;
+
+// [function] DirtySDK_ProtoHttp_ResizeInputBuffer | uint32_t DirtySDK_ProtoHttp_ResizeInputBuffer(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper reallocating the input buffer under tag 'phtp', preserving unread bytes, and freeing the old buffer.
+// RVAs: retail_167=0x00B75F60, steam_167=0x00B755C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_ResizeInputBuffer = 48844u;
+
+// [function] DirtySDK_ProtoHttp_CompactBuffer | int DirtySDK_ProtoHttp_CompactBuffer(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper memmoving unread input buffer bytes to offset 0 and clearing the buffer-full flag.
+// RVAs: retail_167=0x00B75FE0, steam_167=0x00B75640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_CompactBuffer = 48845u;
+
+// [function] DirtySDK_ProtoHttp_ParseHeaderCode | int DirtySDK_ProtoHttp_ParseHeaderCode(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpParseHeaderCode skipping the HTTP version token and whitespace to parse the decimal response status code.
+// RVAs: retail_167=0x00B76020, steam_167=0x00B75680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_ParseHeaderCode = 48846u;
 
 // [function] DirtySDK_ProtoHttp_ParseResponse | uint32_t DirtySDK_ProtoHttp_ParseResponse(void)
 // Wave 85: COTS string-anchored (GC/Mono/Lua/DirtySDK): DirtySDK protohttp.c: parses HTTP/1.0 response headers ('chunked', 'close').
 // RVAs: retail_167=0x00B76080, steam_167=0x00B756E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_ParseResponse = 48847u;
 
+// [function] DirtySDK_ProtoHttp_ProcessRedirect | void DirtySDK_ProtoHttp_ProcessRedirect(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp redirect handler checking 300/304/307, converting POST to GET, enforcing max redirects, and formatting Location via FormatUrl.
+// RVAs: retail_167=0x00B762F0, steam_167=0x00B75950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_ProcessRedirect = 48848u;
+
+// [function] DirtySDK_ProtoHttp_RecvChunked | int DirtySDK_ProtoHttp_RecvChunked(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper parsing hexadecimal chunked transfer-encoding chunk lengths terminated by CRLF via strtol base 16.
+// RVAs: retail_167=0x00B763B0, steam_167=0x00B75A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_RecvChunked = 48849u;
+
+// [function] DirtySDK_ProtoHttp_SendData | int DirtySDK_ProtoHttp_SendData(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper forwarding request body bytes to ProtoSSLSend, updating timeout tick, and entering error state 7 on failure.
+// RVAs: retail_167=0x00B76470, steam_167=0x00B75AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_SendData = 48850u;
+
+// [function] DirtySDK_ProtoHttp_SendRequestData | int DirtySDK_ProtoHttp_SendRequestData(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper transmitting queued request headers/data via ProtoSSLSend and advancing offset and remaining count.
+// RVAs: retail_167=0x00B764B0, steam_167=0x00B75B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_SendRequestData = 48851u;
+
+// [function] DirtySDK_ProtoHttp_SendChunked | int DirtySDK_ProtoHttp_SendChunked(uint32_t param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper framing upload payloads as HTTP chunked transfer-encoding blocks with hex length header and trailing CRLF.
+// RVAs: retail_167=0x00B76520, steam_167=0x00B75B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_SendChunked = 48852u;
+
+// [function] DirtySDK_ProtoHttp_RecvHeader | int DirtySDK_ProtoHttp_RecvHeader(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper reading response header lines byte-by-byte via ProtoSSLRecv and ignoring 100 Continue status codes.
+// RVAs: retail_167=0x00B765E0, steam_167=0x00B75C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_RecvHeader = 48853u;
+
+// [function] DirtySDK_ProtoHttp_Callback | void DirtySDK_ProtoHttp_Callback(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpCallback storing the custom header, receive, and userdata callback pointers at offsets +4, +8, and +0xc.
+// RVAs: retail_167=0x00B76660, steam_167=0x00B75CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Callback = 48854u;
+
+// [function] DirtySDK_ProtoHttp_Destroy | void DirtySDK_ProtoHttp_Destroy(int *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpDestroy closing the SSL handle and freeing input buffer, append header, and state struct under tag 'phtp'.
+// RVAs: retail_167=0x00B76680, steam_167=0x00B75CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Destroy = 48855u;
+
+// [function] DirtySDK_ProtoHttp_Get | int DirtySDK_ProtoHttp_Get(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpGet resetting redirect count, formatting a GET or HEAD request, and connecting.
+// RVAs: retail_167=0x00B766F0, steam_167=0x00B75D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Get = 48856u;
+
+// [function] DirtySDK_ProtoHttp_Post | int DirtySDK_ProtoHttp_Post(int param_1,uint32_t param_2,char *param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpPost computing body length when <= 0, formatting a POST or PUT request, and connecting.
+// RVAs: retail_167=0x00B76740, steam_167=0x00B75DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Post = 48857u;
+
+// [function] DirtySDK_ProtoHttp_Send | uint32_t DirtySDK_ProtoHttp_Send(int param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpSend clamping send length to buffer size and dispatching to SendChunked or SendData.
+// RVAs: retail_167=0x00B767A0, steam_167=0x00B75E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Send = 48858u;
+
+// [function] DirtySDK_ProtoHttp_Delete | int DirtySDK_ProtoHttp_Delete(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpDelete formatting request type 4 (DELETE) and connecting.
+// RVAs: retail_167=0x00B767F0, steam_167=0x00B75E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Delete = 48859u;
+
+// [function] DirtySDK_ProtoHttp_Options | int DirtySDK_ProtoHttp_Options(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpOptions formatting request type 5 (OPTIONS) and connecting.
+// RVAs: retail_167=0x00B76830, steam_167=0x00B75E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Options = 48860u;
+
+// [function] DirtySDK_ProtoHttp_Request | int DirtySDK_ProtoHttp_Request(int param_1,int param_2,char *param_3,int param_4,int param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpRequest dispatching request types 0/1 (GET/HEAD), 2/3 (POST/PUT), 4 (DELETE), and 5 (OPTIONS).
+// RVAs: retail_167=0x00B76870, steam_167=0x00B75ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Request = 48861u;
+
+// [function] DirtySDK_ProtoHttp_Control | uint32_t DirtySDK_ProtoHttp_Control(uint32_t *param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpControl dispatching 'apnd', 'disc', 'hver', 'ires', 'keep', 'pipe', and 'pnxt' selectors.
+// RVAs: retail_167=0x00B76920, steam_167=0x00B75F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Control = 48862u;
+
+// [function] DirtySDK_ProtoHttp_Status | uint32_t DirtySDK_ProtoHttp_Status(int *param_1,int param_2,int *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpStatus handling HTTP status queries and delegating 'addr'/'cert' to ProtoSSLStat.
+// RVAs: retail_167=0x00B76A60, steam_167=0x00B760C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Status = 48863u;
+
+// [function] DirtySDK_ProtoHttp_CheckKeepAlive | uint32_t DirtySDK_ProtoHttp_CheckKeepAlive(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper verifying an existing connected socket matches the target URL's host, port, and scheme for keep-alive reuse.
+// RVAs: retail_167=0x00B76C40, steam_167=0x00B762A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_CheckKeepAlive = 48864u;
+
+// [function] DirtySDK_ProtoHttp_Update | void DirtySDK_ProtoHttp_Update(uint32_t *param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpUpdate driving ProtoSSLUpdate, request timeouts, and the HTTP request/response state machine.
+// RVAs: retail_167=0x00B76D00, steam_167=0x00B76360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Update = 48865u;
+
+// [function] DirtySDK_ProtoHttp_UrlParse | void DirtySDK_ProtoHttp_UrlParse(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpUrlParse public wrapper forwarding to DirtySDK_ProtoHttp_ParseUrl.
+// RVAs: retail_167=0x00B770A0, steam_167=0x00B76700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_UrlParse = 48866u;
+
+// [function] DirtySDK_ProtoHttp_Create | int * DirtySDK_ProtoHttp_Create(int param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpCreate querying memgroup, allocating 0xaa8 bytes tagged 'phtp', creating the SSL handle and >=4096-byte buffer, and setting 30s timeout.
+// RVAs: retail_167=0x00B770D0, steam_167=0x00B76730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Create = 48867u;
+
+// [function] DirtySDK_ProtoHttp_Recv | int DirtySDK_ProtoHttp_Recv(int param_1,int param_2,int param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpRecv checking state/overflow, compacting the buffer, and reading via RecvChunked or direct buffer copy.
+// RVAs: retail_167=0x00B771B0, steam_167=0x00B76810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_Recv = 48868u;
+
+// [function] DirtySDK_ProtoHttp_RecvAll | int DirtySDK_ProtoHttp_RecvAll(int param_1,int param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpRecvAll looping ProtoHttpRecv until EOF (-1) and null-terminating the received buffer.
+// RVAs: retail_167=0x00B772F0, steam_167=0x00B76950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ProtoHttp_RecvAll = 48869u;
+
+// [function] DirtySDK_Snprintf_WriteString | void DirtySDK_Snprintf_WriteString(int param_1,int param_2,char *param_3,char param_4,char param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf string writer handling sign, padding, width, and '(null)' replacement for null pointers.
+// RVAs: retail_167=0x00B77370, steam_167=0x00B769D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Snprintf_WriteString = 48870u;
+
+// [function] DirtySDK_Snprintf_FormatUInt64 | int DirtySDK_Snprintf_FormatUInt64(int param_1,int param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf helper formatting a 64-bit unsigned integer in an arbitrary base via crt_aulldiv.
+// RVAs: retail_167=0x00B77460, steam_167=0x00B76AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Snprintf_FormatUInt64 = 48871u;
+
+// [function] DirtySDK_Snprintf_FormatAddr | void DirtySDK_Snprintf_FormatAddr(uint32_t param_1)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf helper formatting a 32-bit IPv4 address as a dotted-quad decimal string.
+// RVAs: retail_167=0x00B774E0, steam_167=0x00B76B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Snprintf_FormatAddr = 48872u;
+
+// [function] DirtySDK_Snprintf_FormatTag | void DirtySDK_Snprintf_FormatTag(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf helper formatting a 32-bit FourCC tag as 4 printable characters, replacing non-printable bytes with '*'.
+// RVAs: retail_167=0x00B776F0, steam_167=0x00B76D50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Snprintf_FormatTag = 48873u;
+
+// [function] DirtySDK_ds_stristr | char * DirtySDK_ds_stristr(char *param_1,char *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_stristr performing a case-insensitive substring search using j_tolower.
+// RVAs: retail_167=0x00B77730, steam_167=0x00B76D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_stristr = 48874u;
+
+// [function] DirtySDK_ds_stricmp | void DirtySDK_ds_stricmp(uint8_t *param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_stricmp performing ASCII case-insensitive string comparison via (byte)(c+0xbf)<0x1a and XOR 0x20.
+// RVAs: retail_167=0x00B777D0, steam_167=0x00B76E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_stricmp = 48875u;
+
+// [function] DirtySDK_ds_strnicmp | int DirtySDK_ds_strnicmp(uint8_t *param_1,uint8_t *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_strnicmp performing bounded ASCII case-insensitive string comparison.
+// RVAs: retail_167=0x00B77820, steam_167=0x00B76E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_strnicmp = 48876u;
+
+// [function] DirtySDK_ds_strnzcpy | int DirtySDK_ds_strnzcpy(int param_1,uint32_t param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_strnzcpy wrapping j_strncpy and forcing null-termination at param_1 + param_3 - 1.
+// RVAs: retail_167=0x00B77880, steam_167=0x00B76EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_strnzcpy = 48877u;
+
+// [function] DirtySDK_ds_strsubzcpy | void DirtySDK_ds_strsubzcpy(int param_1,int param_2,char *param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_strsubzcpy copying up to param_4 characters bounded by destination capacity param_2 - 1 with null-termination.
+// RVAs: retail_167=0x00B778B0, steam_167=0x00B76F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_strsubzcpy = 48878u;
+
+// [function] DirtySDK_ds_strnzcat | void DirtySDK_ds_strnzcat(int param_1,char *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_strnzcat appending a C string up to destination capacity param_3 - 1 with forced null-termination.
+// RVAs: retail_167=0x00B77900, steam_167=0x00B76F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_strnzcat = 48879u;
+
+// [function] DirtySDK_Snprintf_DoubleToDigits | int DirtySDK_Snprintf_DoubleToDigits(int param_1,int *param_2,uint32_t param_3,uint32_t param_4,int param_5,int *param_6,uint32_t *param_7)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf helper converting an IEEE-754 double into decimal digits, exponent, and sign.
+// RVAs: retail_167=0x00B77950, steam_167=0x00B76FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Snprintf_DoubleToDigits = 48880u;
+
+// [function] DirtySDK_Snprintf_FormatFloat | int DirtySDK_Snprintf_FormatFloat(int param_1,int param_2,uint64_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf helper formatting a floating-point value with sign, decimal point, and default precision 6.
+// RVAs: retail_167=0x00B77C20, steam_167=0x00B77280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_Snprintf_FormatFloat = 48881u;
+
+// [function] DirtySDK_ds_vsnprintf | int DirtySDK_ds_vsnprintf(uint8_t *param_1,int param_2,char *param_3,int param_4,char param_5)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_vsnprintf core formatter referencing '0123456789abcdef0123456789ABCDEF(BIG)'.
+// RVAs: retail_167=0x00B77D40, steam_167=0x00B773A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_vsnprintf = 48882u;
+
+// [function] DirtySDK_ds_snzprintf | uint32_t DirtySDK_ds_snzprintf(uint32_t param_1,int param_2,uint32_t param_3,uint8_t param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ds_snzprintf varargs wrapper returning 0 for non-positive length and invoking ds_vsnprintf with flag 0.
+// RVAs: retail_167=0x00B783E0, steam_167=0x00B77A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_ds_snzprintf = 48886u;
+
+// [function] DirtySDK_DirtyMemGroupQuery | void DirtySDK_DirtyMemGroupQuery(uint32_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK DirtyMemGroupQuery reading the active memory group ID and userdata pointer from globals.
+// RVAs: retail_167=0x00B78430, steam_167=0x00B77A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_DirtyMemGroupQuery = 48888u;
+
+// [function] DirtySDK_CryptMD5_Transform | void DirtySDK_CryptMD5_Transform(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptMD5 block compression using standard MD5 constants 0xd76aa478 and 0xe8c7b756.
+// RVAs: retail_167=0x00B78460, steam_167=0x00B77AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_CryptMD5_Transform = 48889u;
+
 // [function] DirtySDK_CryptMD5_Init | void DirtySDK_CryptMD5_Init(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] DirtySDK/SHA1-style hash init (0x67452301..0x10325476 at +0x48)
 // RVAs: retail_167=0x00B78B40, steam_167=0x00B781A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptMD5_Init = 48890u;
+
+// [function] DirtySDK_CryptMD5_Update | void DirtySDK_CryptMD5_Update(int param_1,char *param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptMD5Update buffering 64-byte input blocks and invoking CryptMD5_Transform.
+// RVAs: retail_167=0x00B78B70, steam_167=0x00B781D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_CryptMD5_Update = 48891u;
+
+// [function] DirtySDK_SockaddrInSetAddrText | uint32_t DirtySDK_SockaddrInSetAddrText(int param_1,uint8_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK SockaddrInSetAddrText parsing a dotted-quad IPv4 string into sockaddr bytes at offset +4..+7.
+// RVAs: retail_167=0x00B78D30, steam_167=0x00B78390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SockaddrInSetAddrText = 48893u;
+
+// [function] DirtySDK_SockaddrInGetAddrText | char * DirtySDK_SockaddrInGetAddrText(int param_1,char *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK SockaddrInGetAddrText formatting sockaddr IPv4 bytes at offset +4..+7 into a dotted-quad string.
+// RVAs: retail_167=0x00B78DA0, steam_167=0x00B78400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SockaddrInGetAddrText = 48894u;
+
+// [function] DirtySDK_SocketInAddrGetText | void DirtySDK_SocketInAddrGetText(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK SocketInAddrGetText packing a big-endian 32-bit IPv4 address into a stack sockaddr and calling SockaddrInGetAddrText.
+// RVAs: retail_167=0x00B79000, steam_167=0x00B78660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_SocketInAddrGetText = 48895u;
+
+// [function] DirtySDK_NetIdle_Reset | void DirtySDK_NetIdle_Reset(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK NetIdleReset clearing the idle callback count global _DAT_0121e8e8.
+// RVAs: retail_167=0x00B79040, steam_167=0x00B786A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetIdle_Reset = 48896u;
+
+// [function] DirtySDK_NetIdle_Add | void DirtySDK_NetIdle_Add(int param_1,uint32_t param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK NetIdleAdd appending a callback and userdata pair to the idle table at 0x121e7e8.
+// RVAs: retail_167=0x00B79050, steam_167=0x00B786B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetIdle_Add = 48897u;
+
+// [function] DirtySDK_NetIdle_Del | void DirtySDK_NetIdle_Del(int param_1,int param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK NetIdleDel clearing the matching callback and userdata entry in the idle table at 0x121e7e8.
+// RVAs: retail_167=0x00B79080, steam_167=0x00B786E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetIdle_Del = 48898u;
+
+// [function] DirtySDK_NetIdle_Done | void DirtySDK_NetIdle_Done(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK NetIdleDone entering and immediately leaving the _DAT_011aedb4 idle critical section.
+// RVAs: retail_167=0x00B790E0, steam_167=0x00B78740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetIdle_Done = 48899u;
+
+// [function] DirtySDK_NetIdle_Call | void DirtySDK_NetIdle_Call(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK NetIdleCall trylocking _DAT_011aedb4, compacting cleared slots, and invoking registered idle callbacks.
+// RVAs: retail_167=0x00B79100, steam_167=0x00B78760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_NetIdle_Call = 48900u;
+
+// [function] DirtySDK_CryptArc4_Init | void DirtySDK_CryptArc4_Init(int param_1,int param_2,uint32_t param_3,int param_4)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptArc4Init initializing a 256-byte RC4 S-box with a configurable iteration count KSA loop.
+// RVAs: retail_167=0x00B791B0, steam_167=0x00B78810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_CryptArc4_Init = 48901u;
+
+// [function] DirtySDK_CryptArc4_Apply | void DirtySDK_CryptArc4_Apply(int param_1,uint8_t *param_2,int param_3)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptArc4Apply running the RC4 PRGA keystream loop and XORing the buffer in place.
+// RVAs: retail_167=0x00B79250, steam_167=0x00B788B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_CryptArc4_Apply = 48902u;
 
 // [function] DirtySDK_CryptSha1_CopyDigest | void DirtySDK_CryptSha1_CopyDigest(int param_1)
 // Wave 69: DirtySDK cryptsha1.c — serializes up to 20 bytes of SHA-1 state words in big-endian order.
@@ -63567,6 +70717,16 @@ inline constexpr uint32_t DirtySDK_CryptSha1_Update = 48906u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] DirtySDK CryptSha1Final
 // RVAs: retail_167=0x00B79600, steam_167=0x00B78C60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptSha1_Final = 48907u;
+
+// [function] DirtySDK_CryptAes_KeySchedule | void DirtySDK_CryptAes_KeySchedule(uint16_t *param_1,uint32_t *param_2)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptAes key expansion supporting 16-byte (10 rounds) and 32-byte (14 rounds) keys using the Rcon table at 0x01141978.
+// RVAs: retail_167=0x00B796D0, steam_167=0x00B78D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_CryptAes_KeySchedule = 48908u;
+
+// [function] DirtySDK_CryptAes_InvMixColumns | uint32_t DirtySDK_CryptAes_InvMixColumns(void)
+// Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptAes InvMixColumns transforming a 32-bit state column in GF(2^8) with polynomial 0x1b1b1b1b.
+// RVAs: retail_167=0x00B79850, steam_167=0x00B78EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DirtySDK_CryptAes_InvMixColumns = 48909u;
 
 // [function] DirtySDK_CryptArc4_Reset | void DirtySDK_CryptArc4_Reset(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Zeroes 0x34-byte crypto context
