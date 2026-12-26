@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 19u;
+inline constexpr uint32_t kDatabaseRevision = 20u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16303,6 +16303,11 @@ inline constexpr uint32_t WindowCanvas_InitializeFields = 3661u;
 // RVAs: retail_167=0x00019CC0, steam_167=0x00019CE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_CreateCompress = 3778u;
 
+// [function] jpeg_suppress_tables | void jpeg_suppress_tables(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: suppresses/enables quant and Huffman table emission
+// RVAs: retail_167=0x00019D80, steam_167=0x00019DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_suppress_tables = 3779u;
+
 // [function] jpeg_finish_compress | void __cdecl jpeg_finish_compress(void *cinfo)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: completes JPEG compression pass (CSTATE_SCANNING/RAW_OK)
 // RVAs: retail_167=0x00019DF0, steam_167=0x00019E10, ea_169=unmapped, origin_169=unmapped
@@ -16323,6 +16328,66 @@ inline constexpr uint32_t jpeg_start_compress = 3782u;
 // RVAs: retail_167=0x00019FF0, steam_167=0x0001A010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_write_scanlines = 3783u;
 
+// [function] jinit_c_coef_controller | void jinit_c_coef_controller(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes compression coefficient buffer controller
+// RVAs: retail_167=0x0001A860, steam_167=0x0001A880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_c_coef_controller = 3788u;
+
+// [function] jinit_color_converter | void jinit_color_converter(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes cinfo->cconvert (+0x158)
+// RVAs: retail_167=0x0001AE40, steam_167=0x0001AE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_color_converter = 3795u;
+
+// [function] jpeg_fdct_start_pass_noop | void jpeg_fdct_start_pass_noop(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: forward_DCT start_pass method
+// RVAs: retail_167=0x0001B070, steam_167=0x0001B090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fdct_start_pass_noop = 3796u;
+
+// [function] jpeg_forward_DCT | void jpeg_forward_DCT(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: integer forward_DCT block loop
+// RVAs: retail_167=0x0001B350, steam_167=0x0001B370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_forward_DCT = 3797u;
+
+// [function] jpeg_forward_DCT_float | void jpeg_forward_DCT_float(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: float forward_DCT block loop
+// RVAs: retail_167=0x0001B760, steam_167=0x0001B780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_forward_DCT_float = 3798u;
+
+// [function] jinit_forward_dct | void jinit_forward_dct(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes cinfo->fdct (+0x160) for ISLOW/IFAST/FLOAT
+// RVAs: retail_167=0x0001BE50, steam_167=0x0001BE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_forward_dct = 3799u;
+
+// [function] jpeg_make_c_derived_tbl | void jpeg_make_c_derived_tbl(int param_1,int param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: builds derived Huffman encoding table (0x500 bytes)
+// RVAs: retail_167=0x0001BEF0, steam_167=0x0001BF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_make_c_derived_tbl = 3800u;
+
+// [function] jinit_huff_encoder | void jinit_huff_encoder(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes sequential Huffman encoder
+// RVAs: retail_167=0x0001CBC0, steam_167=0x0001CBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_huff_encoder = 3811u;
+
+// [function] jinit_compress_master | void jinit_compress_master(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jcinit.c master compression pipeline initializer
+// RVAs: retail_167=0x0001CC20, steam_167=0x0001CC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_compress_master = 3812u;
+
+// [function] jinit_c_main_controller | void jinit_c_main_controller(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes compression main buffer controller
+// RVAs: retail_167=0x0001CDE0, steam_167=0x0001CE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_c_main_controller = 3815u;
+
+// [function] jinit_marker_writer | void jinit_marker_writer(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes JPEG marker writer module
+// RVAs: retail_167=0x0001DC70, steam_167=0x0001DC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_marker_writer = 3830u;
+
+// [function] jinit_c_master_control | void jinit_c_master_control(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes compression master controller
+// RVAs: retail_167=0x0001E790, steam_167=0x0001E7B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_c_master_control = 3838u;
+
 // [function] jpeg_set_quality | void __cdecl jpeg_set_quality(void *cinfo, int quality, int force_baseline)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: scales quantization tables (5000/q or 200-2*q)
 // RVAs: retail_167=0x0001EAC0, steam_167=0x0001EAE0, ea_169=unmapped, origin_169=unmapped
@@ -16342,6 +16407,26 @@ inline constexpr uint32_t jpeg_default_colorspace = 3847u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: sets default compression parameters (CSTATE_START)
 // RVAs: retail_167=0x0001F250, steam_167=0x0001F270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_set_defaults = 3848u;
+
+// [function] jinit_phuff_start_pass | void jinit_phuff_start_pass(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: start_pass_phuff progressive Huffman encoder setup
+// RVAs: retail_167=0x0001FDE0, steam_167=0x0001FE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_phuff_start_pass = 3860u;
+
+// [function] jinit_phuff_encoder | void jinit_phuff_encoder(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes progressive Huffman encoder
+// RVAs: retail_167=0x0001FFB0, steam_167=0x0001FFD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_phuff_encoder = 3861u;
+
+// [function] jinit_c_prep_controller | void jinit_c_prep_controller(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes cinfo->prep (+0x14C)
+// RVAs: retail_167=0x00020570, steam_167=0x00020590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_c_prep_controller = 3868u;
+
+// [function] jinit_downsampler | void jinit_downsampler(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes cinfo->downsample (+0x15C)
+// RVAs: retail_167=0x00020E10, steam_167=0x00020E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_downsampler = 3877u;
 
 // [function] jpeg_CreateDecompress | void __cdecl jpeg_CreateDecompress(void *cinfo, int version, uint32_t structsize)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: verifies version 61 (0x3d) and initializes decompress struct
@@ -16368,6 +16453,11 @@ inline constexpr uint32_t jpeg_finish_decompress = 3883u;
 // RVAs: retail_167=0x00021460, steam_167=0x00021480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_read_header = 3884u;
 
+// [function] jpeg_output_pass_setup | uint32_t jpeg_output_pass_setup(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: transitions global_state to DSTATE_SCANNING (0xCC)
+// RVAs: retail_167=0x000214E0, steam_167=0x00021500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_output_pass_setup = 3885u;
+
 // [function] jpeg_read_scanlines | uint32_t __cdecl jpeg_read_scanlines(void *cinfo, uint8_t **scanlines, uint32_t max_lines)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: decompresses scanlines (DSTATE_SCANNING)
 // RVAs: retail_167=0x000215C0, steam_167=0x000215E0, ea_169=unmapped, origin_169=unmapped
@@ -16377,6 +16467,76 @@ inline constexpr uint32_t jpeg_read_scanlines = 3886u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: starts decompression output pass (DSTATE_READY)
 // RVAs: retail_167=0x00021660, steam_167=0x00021680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_start_decompress = 3887u;
+
+// [function] jinit_d_coef_controller | void jinit_d_coef_controller(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression coefficient controller
+// RVAs: retail_167=0x00022800, steam_167=0x00022820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_d_coef_controller = 3903u;
+
+// [function] jinit_color_deconverter | void jinit_color_deconverter(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes color deconverter module
+// RVAs: retail_167=0x00022D60, steam_167=0x00022D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_color_deconverter = 3909u;
+
+// [function] jinit_inverse_dct | void jinit_inverse_dct(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes inverse DCT module
+// RVAs: retail_167=0x00023210, steam_167=0x00023230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_inverse_dct = 3911u;
+
+// [function] jinit_huff_decoder | void jinit_huff_decoder(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes sequential Huffman decoder
+// RVAs: retail_167=0x00023C80, steam_167=0x00023CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_huff_decoder = 3918u;
+
+// [function] jinit_d_main_controller | void jinit_d_main_controller(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression main buffer controller
+// RVAs: retail_167=0x000248E0, steam_167=0x00024900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_d_main_controller = 3935u;
+
+// [function] jpeg_use_merged_upsample | void jpeg_use_merged_upsample(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: checks if merged YCbCr->RGB upsampling applies
+// RVAs: retail_167=0x00026660, steam_167=0x00026680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_use_merged_upsample = 3955u;
+
+// [function] jpeg_prepare_range_limit_table | void jpeg_prepare_range_limit_table(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: builds sample range-limit lookup table
+// RVAs: retail_167=0x00026890, steam_167=0x000268B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_prepare_range_limit_table = 3956u;
+
+// [function] jpeg_prepare_for_output_pass | void jpeg_prepare_for_output_pass(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: master_decompress prepare_for_output_pass callback
+// RVAs: retail_167=0x00026B00, steam_167=0x00026B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_prepare_for_output_pass = 3958u;
+
+// [function] jpeg_finish_output_pass | void jpeg_finish_output_pass(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: master_decompress finish_output_pass callback
+// RVAs: retail_167=0x00026C60, steam_167=0x00026C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_finish_output_pass = 3959u;
+
+// [function] jinit_master_decompress | void jinit_master_decompress(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jdmaster.c master decompression pipeline initializer
+// RVAs: retail_167=0x00026C90, steam_167=0x00026CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_master_decompress = 3960u;
+
+// [function] jinit_merged_upsampler | void jinit_merged_upsampler(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes merged upsampler/color-converter
+// RVAs: retail_167=0x00027240, steam_167=0x00027260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_merged_upsampler = 3967u;
+
+// [function] jinit_phuff_decoder | void jinit_phuff_decoder(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes progressive Huffman decoder
+// RVAs: retail_167=0x00028030, steam_167=0x00028050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_phuff_decoder = 3974u;
+
+// [function] jinit_d_post_controller | void jinit_d_post_controller(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression post-processing controller
+// RVAs: retail_167=0x00028370, steam_167=0x00028390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_d_post_controller = 3979u;
+
+// [function] jinit_upsampler | void jinit_upsampler(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression upsampler module
+// RVAs: retail_167=0x000288D0, steam_167=0x000288F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_upsampler = 3988u;
 
 // [function] jpeg_output_message | void __cdecl jpeg_output_message(void *cinfo)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: default output_message callback
@@ -16403,6 +16563,86 @@ inline constexpr uint32_t jpeg_reset_error_mgr = 3992u;
 // RVAs: retail_167=0x00028C20, steam_167=0x00028C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_std_error = 3993u;
 
+// [function] jpeg_fdct_float | void jpeg_fdct_float(float *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: floating-point forward DCT (installed when dct_method==2)
+// RVAs: retail_167=0x00028C70, steam_167=0x00028C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fdct_float = 3994u;
+
+// [function] jpeg_fdct_ifast | void jpeg_fdct_ifast(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: fast integer forward DCT (installed when dct_method==1)
+// RVAs: retail_167=0x0002A4F0, steam_167=0x0002A510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fdct_ifast = 3995u;
+
+// [function] jpeg_fdct_islow | void jpeg_fdct_islow(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: accurate integer forward DCT (installed when dct_method==0)
+// RVAs: retail_167=0x0002ABC0, steam_167=0x0002ABE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fdct_islow = 3996u;
+
+// [function] jpeg_get_small | void jpeg_get_small(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemnobs.c malloc wrapper
+// RVAs: retail_167=0x0002C810, steam_167=0x0002C830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_get_small = 4003u;
+
+// [function] jpeg_mem_init | void * jpeg_mem_init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemnobs.c returns DEFAULT_MAX_MEM (10,000,000)
+// RVAs: retail_167=0x0002C990, steam_167=0x0002C9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_init = 4010u;
+
+// [function] jpeg_mem_alloc_small | int jpeg_mem_alloc_small(int *param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c alloc_small callback (pub+0x00)
+// RVAs: retail_167=0x0002C9A0, steam_167=0x0002C9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_alloc_small = 4011u;
+
+// [function] jpeg_mem_alloc_large | uint32_t * jpeg_mem_alloc_large(int *param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c alloc_large callback (pub+0x04)
+// RVAs: retail_167=0x0002CAF0, steam_167=0x0002CB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_alloc_large = 4012u;
+
+// [function] jpeg_mem_alloc_sarray | int jpeg_mem_alloc_sarray(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c alloc_sarray callback (pub+0x08)
+// RVAs: retail_167=0x0002CBB0, steam_167=0x0002CBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_alloc_sarray = 4013u;
+
+// [function] jpeg_mem_alloc_barray | int jpeg_mem_alloc_barray(int *param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c alloc_barray callback (pub+0x0C)
+// RVAs: retail_167=0x0002CC60, steam_167=0x0002CC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_alloc_barray = 4014u;
+
+// [function] jpeg_mem_request_virt_sarray | void jpeg_mem_request_virt_sarray(int *param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c request_virt_sarray callback (pub+0x10)
+// RVAs: retail_167=0x0002CD10, steam_167=0x0002CD30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_request_virt_sarray = 4015u;
+
+// [function] jpeg_mem_request_virt_barray | void jpeg_mem_request_virt_barray(int *param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c request_virt_barray callback (pub+0x14)
+// RVAs: retail_167=0x0002CD80, steam_167=0x0002CDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_request_virt_barray = 4016u;
+
+// [function] jpeg_mem_realize_virt_arrays | void jpeg_mem_realize_virt_arrays(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c realize_virt_arrays callback (pub+0x18)
+// RVAs: retail_167=0x0002CDF0, steam_167=0x0002CE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_realize_virt_arrays = 4017u;
+
+// [function] jpeg_mem_access_virt_sarray | int jpeg_mem_access_virt_sarray(int *param_1,int *param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c access_virt_sarray callback (pub+0x1C)
+// RVAs: retail_167=0x0002D0D0, steam_167=0x0002D0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_access_virt_sarray = 4020u;
+
+// [function] jpeg_mem_access_virt_barray | int jpeg_mem_access_virt_barray(int *param_1,int *param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c access_virt_barray callback (pub+0x20)
+// RVAs: retail_167=0x0002D220, steam_167=0x0002D240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_access_virt_barray = 4021u;
+
+// [function] jpeg_mem_free_pool | void jpeg_mem_free_pool(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c free_pool callback (pub+0x24)
+// RVAs: retail_167=0x0002D370, steam_167=0x0002D390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_free_pool = 4022u;
+
+// [function] jpeg_mem_self_destruct | void jpeg_mem_self_destruct(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemmgr.c self_destruct callback (pub+0x28)
+// RVAs: retail_167=0x0002D460, steam_167=0x0002D480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_mem_self_destruct = 4023u;
+
 // [function] jinit_memory_mgr | void __cdecl jinit_memory_mgr(void *cinfo)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg 6a/6b: initializes JPEG pool/virtual array memory manager ('JPEGMEM')
 // RVAs: retail_167=0x0002D4A0, steam_167=0x0002D4C0, ea_169=unmapped, origin_169=unmapped
@@ -16428,20 +16668,50 @@ inline constexpr uint32_t EAGimex_JpegEncode = 4035u;
 // RVAs: retail_167=0x0002E130, steam_167=0x0002E150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAGimex_JpegEncodeEx = 4036u;
 
+// [function] jinit_1pass_quantizer | void jinit_1pass_quantizer(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes 1-pass color quantizer
+// RVAs: retail_167=0x0002EED0, steam_167=0x0002EEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_1pass_quantizer = 4050u;
+
+// [function] jinit_2pass_quantizer | void jinit_2pass_quantizer(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes 2-pass color quantizer
+// RVAs: retail_167=0x000301D0, steam_167=0x000301F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jinit_2pass_quantizer = 4073u;
+
 // [function] zlib_adler32 | uint32_t __cdecl zlib_adler32(uint32_t adler, const uint8_t *buf, uint32_t len)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: Adler-32 rolling checksum (BASE = 65521 / 0xFFF1)
 // RVAs: retail_167=0x000303E0, steam_167=0x00030400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_adler32 = 4079u;
+
+// [function] zlib_crc32 | uint32_t zlib_crc32(uint32_t param_1,uint8_t *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: crc32() (called with 0,0,0 by png_reset_crc)
+// RVAs: retail_167=0x00030520, steam_167=0x00030540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_crc32 = 4080u;
+
+// [function] zlib_inflate_blocks_reset | void zlib_inflate_blocks_reset(int *param_1,int param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: inflate_blocks_reset() called by zlib_inflate
+// RVAs: retail_167=0x00031930, steam_167=0x00031950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_inflate_blocks_reset = 4092u;
 
 // [function] zlib_inflate_blocks | void zlib_inflate_blocks(uint32_t *param_1,int *param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00031A60, steam_167=0x00031A80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_inflate_blocks = 4094u;
 
+// [function] zlib_inflate_codes_new | void zlib_inflate_codes_new(uint8_t param_1,uint8_t param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: inflate_codes_new() allocates 0x1C inflate_codes_statef
+// RVAs: retail_167=0x000325B0, steam_167=0x000325D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_inflate_codes_new = 4096u;
+
 // [function] zlib_inflate_codes | void zlib_inflate_codes(uint32_t param_1,int *param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x000325F0, steam_167=0x00032610, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_inflate_codes = 4097u;
+
+// [function] zlib_inflate_codes_free | void zlib_inflate_codes_free(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: inflate_codes_free() frees inflate_codes_statef via zfree
+// RVAs: retail_167=0x00032C90, steam_167=0x00032CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_inflate_codes_free = 4098u;
 
 // [function] zlib_inflate_fast | uint32_t zlib_inflate_fast(int param_1,int param_2,int param_3,int param_4,int param_5,int *param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -16462,6 +16732,36 @@ inline constexpr uint32_t zlib_inflate_trees_bits = 4106u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00033B00, steam_167=0x00033B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_inflate_trees_dynamic = 4107u;
+
+// [function] zlib_inflate_trees_fixed | uint32_t zlib_inflate_trees_fixed(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: inflate_trees_fixed() returns static fixed Huffman tables
+// RVAs: retail_167=0x00033C80, steam_167=0x00033CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_inflate_trees_fixed = 4108u;
+
+// [function] zlib_inflate_flush | int zlib_inflate_flush(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: inflate_flush() copies window output to z_stream next_out
+// RVAs: retail_167=0x00033CB0, steam_167=0x00033CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_inflate_flush = 4109u;
+
+// [function] png_reset_crc | void png_reset_crc(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: resets png_ptr->crc (+0x110) via zlib_crc32(0,0,0)
+// RVAs: retail_167=0x00033F00, steam_167=0x00033F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_reset_crc = 4114u;
+
+// [function] png_calculate_crc | void png_calculate_crc(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: updates png_ptr->crc via zlib_crc32
+// RVAs: retail_167=0x00033F20, steam_167=0x00033F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_calculate_crc = 4115u;
+
+// [function] png_error | void png_error(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: invokes error_fn (+0x40), prints to stderr, longjmp(png_ptr,1)
+// RVAs: retail_167=0x00034150, steam_167=0x00034170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_error = 4121u;
+
+// [function] png_warning | void png_warning(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: invokes warning_fn (+0x44) or prints to stderr
+// RVAs: retail_167=0x00034190, steam_167=0x000341B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_warning = 4122u;
 
 // [function] png_create_read_struct_2 | int png_create_read_struct_2(char *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -16517,6 +16817,16 @@ inline constexpr uint32_t png_set_rgb_to_gray = 4158u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003A9E0, steam_167=0x0003AA00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_do_read_transformations = 4175u;
+
+// [function] png_get_uint_32 | uint32_t png_get_uint_32(uint8_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: reads big-endian uint32 from 4-byte buffer
+// RVAs: retail_167=0x0003AE60, steam_167=0x0003AE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_get_uint_32 = 4176u;
+
+// [function] png_crc_read | void png_crc_read(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: calls png_read_data then png_calculate_crc
+// RVAs: retail_167=0x0003AE90, steam_167=0x0003AEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_crc_read = 4177u;
 
 // [function] png_read_filter_row | void png_read_filter_row(uint32_t param_1,int param_2,uint8_t *param_3,uint8_t *param_4,uint8_t *param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -16638,6 +16948,11 @@ inline constexpr uint32_t png_default_write_data = 4226u;
 // RVAs: retail_167=0x0003E880, steam_167=0x0003E8A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_write_fn = 4229u;
 
+// [function] png_write_chunk_start | void png_write_chunk_start(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: writes chunk length/type header and initializes CRC
+// RVAs: retail_167=0x0003F120, steam_167=0x0003F140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_chunk_start = 4236u;
+
 // [function] png_set_PLTE | void png_set_PLTE(int param_1,int param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003F220, steam_167=0x0003F240, ea_169=unmapped, origin_169=unmapped
@@ -16672,6 +16987,11 @@ inline constexpr uint32_t png_set_pCAL = 4245u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x000400D0, steam_167=0x000400F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_IHDR = 4254u;
+
+// [function] png_write_chunk_end | void png_write_chunk_end(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: writes big-endian png_ptr->crc (+0x110) and clears in-chunk flag
+// RVAs: retail_167=0x000404A0, steam_167=0x000404C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_chunk_end = 4256u;
 
 // [function] png_set_sRGB | void png_set_sRGB(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
