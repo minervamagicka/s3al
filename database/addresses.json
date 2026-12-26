@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 39,
+  "db_revision": 40,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -49508,6 +49508,20 @@
       }
     },
     {
+      "id": 4354,
+      "name": "EAGimex_Factory_Construct",
+      "cpp_identifier": "EAGimex_Factory_Construct",
+      "kind": "function",
+      "signature": "void EAGimex_Factory_Construct(void)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAGimex_Factory.",
+      "rvas": {
+        "retail_167": "0x00045400",
+        "steam_167": "0x00045430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4446,
       "name": "MessageDispatch_GetCurrent",
       "cpp_identifier": "MessageDispatch_GetCurrent",
@@ -49830,6 +49844,34 @@
       }
     },
     {
+      "id": 4858,
+      "name": "EAText_TextStyleReader_Construct",
+      "cpp_identifier": "EAText_TextStyleReader_Construct",
+      "kind": "function",
+      "signature": "void EAText_TextStyleReader_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAText_TextStyleReader.",
+      "rvas": {
+        "retail_167": "0x000623F0",
+        "steam_167": "0x00062140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4932,
+      "name": "EAText_Typesetter_Construct",
+      "cpp_identifier": "EAText_Typesetter_Construct",
+      "kind": "function",
+      "signature": "void EAText_Typesetter_Construct(int param_1)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAText_Typesetter.",
+      "rvas": {
+        "retail_167": "0x00066910",
+        "steam_167": "0x000667E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5066,
       "name": "XmlCursor_GetRawElementName",
       "cpp_identifier": "XmlCursor_GetRawElementName",
@@ -50077,6 +50119,34 @@
       "rvas": {
         "retail_167": "0x000A3970",
         "steam_167": "0x000A3A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5721,
+      "name": "ResourceMan_DDF_DDFS_Construct",
+      "cpp_identifier": "ResourceMan_DDF_DDFS_Construct",
+      "kind": "function",
+      "signature": "void ResourceMan_DDF_DDFS_Construct(void)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for ResourceMan_DDF_DDFS.",
+      "rvas": {
+        "retail_167": "0x000A48E0",
+        "steam_167": "0x000A4740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5724,
+      "name": "ResourceMan_DDF_RecordList_Construct",
+      "cpp_identifier": "ResourceMan_DDF_RecordList_Construct",
+      "kind": "function",
+      "signature": "void ResourceMan_DDF_RecordList_Construct(short *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for ResourceMan_DDF_RecordList.",
+      "rvas": {
+        "retail_167": "0x000A4B90",
+        "steam_167": "0x000A4860",
         "ea_169": null,
         "origin_169": null
       }
@@ -50343,6 +50413,20 @@
       "rvas": {
         "retail_167": "0x000AB1F0",
         "steam_167": "0x000AAF50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5888,
+      "name": "ResourceMan_PackedFile_HoleTable_Construct",
+      "cpp_identifier": "ResourceMan_PackedFile_HoleTable_Construct",
+      "kind": "function",
+      "signature": "void ResourceMan_PackedFile_HoleTable_Construct(void)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for ResourceMan_PackedFile_HoleTable.",
+      "rvas": {
+        "retail_167": "0x000AB850",
+        "steam_167": "0x000AB5C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -50866,6 +50950,34 @@
       }
     },
     {
+      "id": 6563,
+      "name": "EACallstack_AddressRepLookup_Construct",
+      "cpp_identifier": "EACallstack_AddressRepLookup_Construct",
+      "kind": "function",
+      "signature": "void EACallstack_AddressRepLookup_Construct(int param_1)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EACallstack_AddressRepLookup.",
+      "rvas": {
+        "retail_167": "0x000D0D30",
+        "steam_167": "0x000D0C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6564,
+      "name": "EACallstack_RepMap_Construct",
+      "cpp_identifier": "EACallstack_RepMap_Construct",
+      "kind": "function",
+      "signature": "void EACallstack_RepMap_Construct(int param_1)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EACallstack_RepMap.",
+      "rvas": {
+        "retail_167": "0x000D0D90",
+        "steam_167": "0x000D0CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6615,
       "name": "EACallstack_MapFileGCC3_Construct",
       "cpp_identifier": "EACallstack_MapFileGCC3_Construct",
@@ -50959,6 +51071,20 @@
       "rvas": {
         "retail_167": "0x000D56B0",
         "steam_167": "0x000D54C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6668,
+      "name": "EAProfiler_ProfilerTimestamper_Construct",
+      "cpp_identifier": "EAProfiler_ProfilerTimestamper_Construct",
+      "kind": "function",
+      "signature": "void EAProfiler_ProfilerTimestamper_Construct(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EAProfiler_ProfilerTimestamper.",
+      "rvas": {
+        "retail_167": "0x000D5950",
+        "steam_167": "0x000D5760",
         "ea_169": null,
         "origin_169": null
       }
@@ -51659,6 +51785,20 @@
       "rvas": {
         "retail_167": "0x000E3E00",
         "steam_167": "0x000E38C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7080,
+      "name": "EATrace_TempTraceHelperMap_Construct",
+      "cpp_identifier": "EATrace_TempTraceHelperMap_Construct",
+      "kind": "function",
+      "signature": "void EATrace_TempTraceHelperMap_Construct(void)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for EATrace_TempTraceHelperMap.",
+      "rvas": {
+        "retail_167": "0x000E41A0",
+        "steam_167": "0x000E3C50",
         "ea_169": null,
         "origin_169": null
       }
@@ -52751,6 +52891,20 @@
       "rvas": {
         "retail_167": "0x00105DA0",
         "steam_167": "0x00105B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7831,
+      "name": "UTFWin_Renderable2D_Construct",
+      "cpp_identifier": "UTFWin_Renderable2D_Construct",
+      "kind": "function",
+      "signature": "void UTFWin_Renderable2D_Construct(void)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for UTFWin_Renderable2D.",
+      "rvas": {
+        "retail_167": "0x001067D0",
+        "steam_167": "0x00106550",
         "ea_169": null,
         "origin_169": null
       }
@@ -56998,6 +57152,20 @@
       }
     },
     {
+      "id": 9528,
+      "name": "UTFWin_SerCollection_Construct",
+      "cpp_identifier": "UTFWin_SerCollection_Construct",
+      "kind": "function",
+      "signature": "void UTFWin_SerCollection_Construct(void)",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Slash-tagged constructor for UTFWin_SerCollection.",
+      "rvas": {
+        "retail_167": "0x00149EE0",
+        "steam_167": "0x00149BF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9539,
       "name": "UTFWin_SerializationService_Construct",
       "cpp_identifier": "UTFWin_SerializationService_Construct",
@@ -58888,6 +59056,34 @@
       }
     },
     {
+      "id": 10363,
+      "name": "Animation_Skeleton_Joint_Construct",
+      "cpp_identifier": "Animation_Skeleton_Joint_Construct",
+      "kind": "function",
+      "signature": "void Animation_Skeleton_Joint_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_Skeleton_Joint.",
+      "rvas": {
+        "retail_167": "0x00175820",
+        "steam_167": "0x00175720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10378,
+      "name": "Animation_Skeleton_Construct",
+      "cpp_identifier": "Animation_Skeleton_Construct",
+      "kind": "function",
+      "signature": "void Animation_Skeleton_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_Skeleton.",
+      "rvas": {
+        "retail_167": "0x00176220",
+        "steam_167": "0x00175F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10384,
       "name": "Skeleton_ReadBoneTable",
       "cpp_identifier": "Skeleton_ReadBoneTable",
@@ -58911,6 +59107,20 @@
       "rvas": {
         "retail_167": "0x00177BE0",
         "steam_167": "0x001777A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10438,
+      "name": "Animation_ClipIkInfo_Construct",
+      "cpp_identifier": "Animation_ClipIkInfo_Construct",
+      "kind": "function",
+      "signature": "void Animation_ClipIkInfo_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_ClipIkInfo.",
+      "rvas": {
+        "retail_167": "0x00178E70",
+        "steam_167": "0x00178AB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -59149,6 +59359,20 @@
       "rvas": {
         "retail_167": "0x0017B650",
         "steam_167": "0x0017B320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10515,
+      "name": "Animation_JointIndexCollection_Construct",
+      "cpp_identifier": "Animation_JointIndexCollection_Construct",
+      "kind": "function",
+      "signature": "void Animation_JointIndexCollection_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_JointIndexCollection.",
+      "rvas": {
+        "retail_167": "0x0017BAE0",
+        "steam_167": "0x0017B7B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -59723,6 +59947,20 @@
       "rvas": {
         "retail_167": "0x001823C0",
         "steam_167": "0x00182090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10686,
+      "name": "Animation_SynchronizedControllerGroup_Construct",
+      "cpp_identifier": "Animation_SynchronizedControllerGroup_Construct",
+      "kind": "function",
+      "signature": "void Animation_SynchronizedControllerGroup_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_SynchronizedControllerGroup.",
+      "rvas": {
+        "retail_167": "0x001828A0",
+        "steam_167": "0x00182570",
         "ea_169": null,
         "origin_169": null
       }
@@ -60400,6 +60638,20 @@
       }
     },
     {
+      "id": 10821,
+      "name": "Services_Command_Construct",
+      "cpp_identifier": "Services_Command_Construct",
+      "kind": "function",
+      "signature": "void Services_Command_Construct(uint32_t param_1)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Services_Command.",
+      "rvas": {
+        "retail_167": "0x0018A480",
+        "steam_167": "0x00189FC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10827,
       "name": "ConsoleCommandManager_ParseText",
       "cpp_identifier": "ConsoleCommandManager_ParseText",
@@ -60465,6 +60717,34 @@
       "rvas": {
         "retail_167": "0x0018DA60",
         "steam_167": "0x0018D800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10888,
+      "name": "Services_CrashReporter_Construct",
+      "cpp_identifier": "Services_CrashReporter_Construct",
+      "kind": "function",
+      "signature": "void Services_CrashReporter_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Services_CrashReporter.",
+      "rvas": {
+        "retail_167": "0x0018DD20",
+        "steam_167": "0x0018DAC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10890,
+      "name": "Debug_HeapExceptionHandler_Construct",
+      "cpp_identifier": "Debug_HeapExceptionHandler_Construct",
+      "kind": "function",
+      "signature": "void Debug_HeapExceptionHandler_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Debug_HeapExceptionHandler.",
+      "rvas": {
+        "retail_167": "0x0018DF90",
+        "steam_167": "0x0018DB80",
         "ea_169": null,
         "origin_169": null
       }
@@ -62794,6 +63074,20 @@
       }
     },
     {
+      "id": 11382,
+      "name": "CAS_ActiveSearch_Construct",
+      "cpp_identifier": "CAS_ActiveSearch_Construct",
+      "kind": "function",
+      "signature": "void CAS_ActiveSearch_Construct(uint8_t param_1,uint32_t param_2)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_ActiveSearch.",
+      "rvas": {
+        "retail_167": "0x001AAE90",
+        "steam_167": "0x001AA650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11386,
       "name": "CASUtils_TextSearchStartSearch",
       "cpp_identifier": "CASUtils_TextSearchStartSearch",
@@ -62817,6 +63111,20 @@
       "rvas": {
         "retail_167": "0x001AC920",
         "steam_167": "0x001AC0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11396,
+      "name": "CAS_TextSearch_KeywordIndex_Construct",
+      "cpp_identifier": "CAS_TextSearch_KeywordIndex_Construct",
+      "kind": "function",
+      "signature": "void CAS_TextSearch_KeywordIndex_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_TextSearch_KeywordIndex.",
+      "rvas": {
+        "retail_167": "0x001AD200",
+        "steam_167": "0x001AC9C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -63167,6 +63475,20 @@
       "rvas": {
         "retail_167": "0x001B1F00",
         "steam_167": "0x001B13D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11512,
+      "name": "CAS_PartDataResource_Assets_Construct",
+      "cpp_identifier": "CAS_PartDataResource_Assets_Construct",
+      "kind": "function",
+      "signature": "void CAS_PartDataResource_Assets_Construct(uint32_t param_1)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_PartDataResource_Assets.",
+      "rvas": {
+        "retail_167": "0x001B2D30",
+        "steam_167": "0x001B2200",
         "ea_169": null,
         "origin_169": null
       }
@@ -64992,6 +65314,20 @@
       }
     },
     {
+      "id": 12229,
+      "name": "CAS_ModelBuilder_Construct",
+      "cpp_identifier": "CAS_ModelBuilder_Construct",
+      "kind": "function",
+      "signature": "void CAS_ModelBuilder_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_ModelBuilder.",
+      "rvas": {
+        "retail_167": "0x001D2F90",
+        "steam_167": "0x001D2610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12232,
       "name": "CasModelBuilder_BuildMissingMaterials",
       "cpp_identifier": "CasModelBuilder_BuildMissingMaterials",
@@ -65566,6 +65902,20 @@
       }
     },
     {
+      "id": 12449,
+      "name": "CAS_SimBuilder_Construct",
+      "cpp_identifier": "CAS_SimBuilder_Construct",
+      "kind": "function",
+      "signature": "void CAS_SimBuilder_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_SimBuilder.",
+      "rvas": {
+        "retail_167": "0x001E3570",
+        "steam_167": "0x001E2E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12452,
       "name": "CASUtils_SimBuilderSetPartCompositor",
       "cpp_identifier": "CASUtils_SimBuilderSetPartCompositor",
@@ -65743,6 +66093,20 @@
       "rvas": {
         "retail_167": "0x001E59D0",
         "steam_167": "0x001E5290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12495,
+      "name": "DownloadContent_ExportConfig_Construct",
+      "cpp_identifier": "DownloadContent_ExportConfig_Construct",
+      "kind": "function",
+      "signature": "void DownloadContent_ExportConfig_Construct(uint8_t param_1,uint8_t param_2)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for DownloadContent_ExportConfig.",
+      "rvas": {
+        "retail_167": "0x001E5C10",
+        "steam_167": "0x001E5550",
         "ea_169": null,
         "origin_169": null
       }
@@ -66798,6 +67162,20 @@
       }
     },
     {
+      "id": 12795,
+      "name": "CAS_DesignModePresetResource_StringPool_Construct",
+      "cpp_identifier": "CAS_DesignModePresetResource_StringPool_Construct",
+      "kind": "function",
+      "signature": "void CAS_DesignModePresetResource_StringPool_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_DesignModePresetResource_StringPool.",
+      "rvas": {
+        "retail_167": "0x001F54F0",
+        "steam_167": "0x001F5040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12804,
       "name": "Preset_ExtractTattooOpacityWord",
       "cpp_identifier": "Preset_ExtractTattooOpacityWord",
@@ -67633,6 +68011,20 @@
       "rvas": {
         "retail_167": "0x00208200",
         "steam_167": "0x00207C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13168,
+      "name": "CAS_TextureCompositorQueue_Construct",
+      "cpp_identifier": "CAS_TextureCompositorQueue_Construct",
+      "kind": "function",
+      "signature": "void CAS_TextureCompositorQueue_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_TextureCompositorQueue.",
+      "rvas": {
+        "retail_167": "0x00208780",
+        "steam_167": "0x002081E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -68562,6 +68954,20 @@
       }
     },
     {
+      "id": 13481,
+      "name": "Services_RTPool_Construct",
+      "cpp_identifier": "Services_RTPool_Construct",
+      "kind": "function",
+      "signature": "void Services_RTPool_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Services_RTPool.",
+      "rvas": {
+        "retail_167": "0x00217B30",
+        "steam_167": "0x002173E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13485,
       "name": "SurfaceRegistry_FindValueByTag",
       "cpp_identifier": "SurfaceRegistry_FindValueByTag",
@@ -68879,6 +69285,20 @@
       "rvas": {
         "retail_167": "0x0021ED90",
         "steam_167": "0x0021E500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13638,
+      "name": "PathPlan_Maps_Construct",
+      "cpp_identifier": "PathPlan_Maps_Construct",
+      "kind": "function",
+      "signature": "void PathPlan_Maps_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for PathPlan_Maps.",
+      "rvas": {
+        "retail_167": "0x0021F670",
+        "steam_167": "0x0021EE60",
         "ea_169": null,
         "origin_169": null
       }
@@ -69962,6 +70382,20 @@
       }
     },
     {
+      "id": 14128,
+      "name": "Routing_PathObstacleInfo_Construct",
+      "cpp_identifier": "Routing_PathObstacleInfo_Construct",
+      "kind": "function",
+      "signature": "void Routing_PathObstacleInfo_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Routing_PathObstacleInfo.",
+      "rvas": {
+        "retail_167": "0x0024EE40",
+        "steam_167": "0x0024E5E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14141,
       "name": "Portal_Construct",
       "cpp_identifier": "Portal_Construct",
@@ -70041,6 +70475,20 @@
       "rvas": {
         "retail_167": "0x00252030",
         "steam_167": "0x002517C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14213,
+      "name": "Routing_EdgeComponents_Construct",
+      "cpp_identifier": "Routing_EdgeComponents_Construct",
+      "kind": "function",
+      "signature": "void Routing_EdgeComponents_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Routing_EdgeComponents.",
+      "rvas": {
+        "retail_167": "0x00253530",
+        "steam_167": "0x00252BF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -70405,6 +70853,20 @@
       "rvas": {
         "retail_167": "0x00282260",
         "steam_167": "0x00281E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14523,
+      "name": "Physics_Realm_Construct",
+      "cpp_identifier": "Physics_Realm_Construct",
+      "kind": "function",
+      "signature": "void Physics_Realm_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Physics_Realm.",
+      "rvas": {
+        "retail_167": "0x00282680",
+        "steam_167": "0x002822B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -71334,6 +71796,20 @@
       }
     },
     {
+      "id": 14828,
+      "name": "Renderer_ExteriorBlobShadowManager_Construct",
+      "cpp_identifier": "Renderer_ExteriorBlobShadowManager_Construct",
+      "kind": "function",
+      "signature": "void Renderer_ExteriorBlobShadowManager_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Renderer_ExteriorBlobShadowManager.",
+      "rvas": {
+        "retail_167": "0x00292C90",
+        "steam_167": "0x00292790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14887,
       "name": "GhostFixup_InitializeStyleAndFlags",
       "cpp_identifier": "GhostFixup_InitializeStyleAndFlags",
@@ -71567,6 +72043,20 @@
       "rvas": {
         "retail_167": "0x0029D730",
         "steam_167": "0x0029D460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15016,
+      "name": "Lighting_LightingOccluder_Construct",
+      "cpp_identifier": "Lighting_LightingOccluder_Construct",
+      "kind": "function",
+      "signature": "void Lighting_LightingOccluder_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_LightingOccluder.",
+      "rvas": {
+        "retail_167": "0x0029E040",
+        "steam_167": "0x0029DE20",
         "ea_169": null,
         "origin_169": null
       }
@@ -71978,6 +72468,20 @@
       }
     },
     {
+      "id": 15339,
+      "name": "Lighting_WallTexelPool_Construct",
+      "cpp_identifier": "Lighting_WallTexelPool_Construct",
+      "kind": "function",
+      "signature": "void Lighting_WallTexelPool_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_WallTexelPool.",
+      "rvas": {
+        "retail_167": "0x002AC6F0",
+        "steam_167": "0x002AC4F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15367,
       "name": "CustomLightRigCatalog_FindReadyName",
       "cpp_identifier": "CustomLightRigCatalog_FindReadyName",
@@ -72034,6 +72538,20 @@
       }
     },
     {
+      "id": 15465,
+      "name": "Renderer_LightObjectMap_Construct",
+      "cpp_identifier": "Renderer_LightObjectMap_Construct",
+      "kind": "function",
+      "signature": "void Renderer_LightObjectMap_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Renderer_LightObjectMap.",
+      "rvas": {
+        "retail_167": "0x002B1C20",
+        "steam_167": "0x002B1AA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15513,
       "name": "CubeToParaTex_Alloc",
       "cpp_identifier": "CubeToParaTex_Alloc",
@@ -72071,6 +72589,20 @@
       "rvas": {
         "retail_167": "0x00193970",
         "steam_167": "0x002B5840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15566,
+      "name": "Lighting_LightCellInfo_Construct",
+      "cpp_identifier": "Lighting_LightCellInfo_Construct",
+      "kind": "function",
+      "signature": "void Lighting_LightCellInfo_Construct(uint32_t param_1)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_LightCellInfo.",
+      "rvas": {
+        "retail_167": "0x002B6D90",
+        "steam_167": "0x002B6C20",
         "ea_169": null,
         "origin_169": null
       }
@@ -72440,6 +72972,20 @@
       }
     },
     {
+      "id": 15808,
+      "name": "Lighting_LightUpdateTree_Collections_Construct",
+      "cpp_identifier": "Lighting_LightUpdateTree_Collections_Construct",
+      "kind": "function",
+      "signature": "void Lighting_LightUpdateTree_Collections_Construct(uint8_t param_1)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_LightUpdateTree_Collections.",
+      "rvas": {
+        "retail_167": "0x002C57E0",
+        "steam_167": "0x002C5680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15814,
       "name": "WorldLeaf_Alloc",
       "cpp_identifier": "WorldLeaf_Alloc",
@@ -72533,6 +73079,20 @@
       "rvas": {
         "retail_167": "0x002C6C10",
         "steam_167": "0x002C6AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15858,
+      "name": "Lighting_LightTreeLevel_Construct",
+      "cpp_identifier": "Lighting_LightTreeLevel_Construct",
+      "kind": "function",
+      "signature": "void Lighting_LightTreeLevel_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Lighting_LightTreeLevel.",
+      "rvas": {
+        "retail_167": "0x002C70C0",
+        "steam_167": "0x002C6F60",
         "ea_169": null,
         "origin_169": null
       }
@@ -72846,6 +73406,20 @@
       }
     },
     {
+      "id": 16013,
+      "name": "CAS_MaterialTextureCompositor_TBEntry_Construct",
+      "cpp_identifier": "CAS_MaterialTextureCompositor_TBEntry_Construct",
+      "kind": "function",
+      "signature": "void CAS_MaterialTextureCompositor_TBEntry_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint16_t param_6)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_MaterialTextureCompositor_TBEntry.",
+      "rvas": {
+        "retail_167": "0x002CCEA0",
+        "steam_167": "0x002CCC50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16018,
       "name": "TextureBuilderEntry_Alloc",
       "cpp_identifier": "TextureBuilderEntry_Alloc",
@@ -72869,6 +73443,20 @@
       "rvas": {
         "retail_167": "0x002CD5D0",
         "steam_167": "0x002CD380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16045,
+      "name": "CAS_MaterialTextureCompositor_Construct",
+      "cpp_identifier": "CAS_MaterialTextureCompositor_Construct",
+      "kind": "function",
+      "signature": "void CAS_MaterialTextureCompositor_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for CAS_MaterialTextureCompositor.",
+      "rvas": {
+        "retail_167": "0x002CED70",
+        "steam_167": "0x002CEB20",
         "ea_169": null,
         "origin_169": null
       }
@@ -74549,6 +75137,20 @@
       "rvas": {
         "retail_167": "0x002E3F00",
         "steam_167": "0x002E42E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16539,
+      "name": "Renderer_Scene_Construct",
+      "cpp_identifier": "Renderer_Scene_Construct",
+      "kind": "function",
+      "signature": "void Renderer_Scene_Construct(int param_1)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Renderer_Scene.",
+      "rvas": {
+        "retail_167": "0x002E41A0",
+        "steam_167": "0x002E4530",
         "ea_169": null,
         "origin_169": null
       }
@@ -76878,6 +77480,20 @@
       }
     },
     {
+      "id": 17538,
+      "name": "Renderer_WaterReflectionManager_Construct",
+      "cpp_identifier": "Renderer_WaterReflectionManager_Construct",
+      "kind": "function",
+      "signature": "void Renderer_WaterReflectionManager_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Renderer_WaterReflectionManager.",
+      "rvas": {
+        "retail_167": "0x00325BB0",
+        "steam_167": "0x00325C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17560,
       "name": "RcolContext_MaterializeTaggedBlock",
       "cpp_identifier": "RcolContext_MaterializeTaggedBlock",
@@ -77097,6 +77713,34 @@
       "rvas": {
         "retail_167": "0x00329D80",
         "steam_167": "0x00329E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17637,
+      "name": "ResourceSystem_CallbackMan_Construct",
+      "cpp_identifier": "ResourceSystem_CallbackMan_Construct",
+      "kind": "function",
+      "signature": "void ResourceSystem_CallbackMan_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for ResourceSystem_CallbackMan.",
+      "rvas": {
+        "retail_167": "0x0032A540",
+        "steam_167": "0x0032A5D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17644,
+      "name": "ResourceSystem_KeyRanges_Construct",
+      "cpp_identifier": "ResourceSystem_KeyRanges_Construct",
+      "kind": "function",
+      "signature": "void ResourceSystem_KeyRanges_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for ResourceSystem_KeyRanges.",
+      "rvas": {
+        "retail_167": "0x0032A940",
+        "steam_167": "0x0032A9D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -77489,6 +78133,20 @@
       "rvas": {
         "retail_167": "0x00300890",
         "steam_167": "0x00333540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17857,
+      "name": "ResourceSystem_ResourceReloader_Construct",
+      "cpp_identifier": "ResourceSystem_ResourceReloader_Construct",
+      "kind": "function",
+      "signature": "void ResourceSystem_ResourceReloader_Construct(void)",
+      "comment": "Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for ResourceSystem_ResourceReloader.",
+      "rvas": {
+        "retail_167": "0x00333450",
+        "steam_167": "0x00333610",
         "ea_169": null,
         "origin_169": null
       }
@@ -79790,6 +80448,20 @@
       }
     },
     {
+      "id": 18422,
+      "name": "Routing_RouteGoal_Construct",
+      "cpp_identifier": "Routing_RouteGoal_Construct",
+      "kind": "function",
+      "signature": "void Routing_RouteGoal_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Routing_RouteGoal.",
+      "rvas": {
+        "retail_167": "0x00353920",
+        "steam_167": "0x00353750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18424,
       "name": "Route_UpdateRouteAnimationSpecMult",
       "cpp_identifier": "Route_UpdateRouteAnimationSpecMult",
@@ -81442,6 +82114,20 @@
       }
     },
     {
+      "id": 18812,
+      "name": "Scripting_NewHotInstallGameDataMsg_Construct",
+      "cpp_identifier": "Scripting_NewHotInstallGameDataMsg_Construct",
+      "kind": "function",
+      "signature": "void Scripting_NewHotInstallGameDataMsg_Construct(short *param_1)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Scripting_NewHotInstallGameDataMsg.",
+      "rvas": {
+        "retail_167": "0x0037F880",
+        "steam_167": "0x0037F5A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18814,
       "name": "Scripting_NewHotInstallGameDataMsg",
       "cpp_identifier": "Scripting_NewHotInstallGameDataMsg",
@@ -82212,6 +82898,34 @@
       }
     },
     {
+      "id": 19039,
+      "name": "Shader_ShaderArray_Construct",
+      "cpp_identifier": "Shader_ShaderArray_Construct",
+      "kind": "function",
+      "signature": "void Shader_ShaderArray_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_ShaderArray.",
+      "rvas": {
+        "retail_167": "0x0039AC00",
+        "steam_167": "0x0039A830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19041,
+      "name": "Shader_SamplerStatesDB_Construct",
+      "cpp_identifier": "Shader_SamplerStatesDB_Construct",
+      "kind": "function",
+      "signature": "void Shader_SamplerStatesDB_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_SamplerStatesDB.",
+      "rvas": {
+        "retail_167": "0x0039AC90",
+        "steam_167": "0x0039A8C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19046,
       "name": "ShaderEffect_CreateVertexBuffer",
       "cpp_identifier": "ShaderEffect_CreateVertexBuffer",
@@ -82221,6 +82935,20 @@
       "rvas": {
         "retail_167": "0x0039B190",
         "steam_167": "0x0039ADC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19054,
+      "name": "Shader_Library_Construct",
+      "cpp_identifier": "Shader_Library_Construct",
+      "kind": "function",
+      "signature": "void Shader_Library_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_Library.",
+      "rvas": {
+        "retail_167": "0x0039B760",
+        "steam_167": "0x0039B390",
         "ea_169": null,
         "origin_169": null
       }
@@ -82249,6 +82977,20 @@
       "rvas": {
         "retail_167": "0x0039BC10",
         "steam_167": "0x0039B840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19061,
+      "name": "Shader_ShaderSetList_Construct",
+      "cpp_identifier": "Shader_ShaderSetList_Construct",
+      "kind": "function",
+      "signature": "void Shader_ShaderSetList_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_ShaderSetList.",
+      "rvas": {
+        "retail_167": "0x0039C050",
+        "steam_167": "0x0039BC70",
         "ea_169": null,
         "origin_169": null
       }
@@ -82319,6 +83061,20 @@
       "rvas": {
         "retail_167": "0x0039D610",
         "steam_167": "0x0039D230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19087,
+      "name": "Shader_ProgramParams_Construct",
+      "cpp_identifier": "Shader_ProgramParams_Construct",
+      "kind": "function",
+      "signature": "void Shader_ProgramParams_Construct(uint32_t param_1)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_ProgramParams.",
+      "rvas": {
+        "retail_167": "0x0039E6A0",
+        "steam_167": "0x0039E2C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -82431,6 +83187,20 @@
       "rvas": {
         "retail_167": "0x003A0220",
         "steam_167": "0x0039FCE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19120,
+      "name": "Shader_ShaderFactory_ParamData_Construct",
+      "cpp_identifier": "Shader_ShaderFactory_ParamData_Construct",
+      "kind": "function",
+      "signature": "void Shader_ShaderFactory_ParamData_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_ShaderFactory_ParamData.",
+      "rvas": {
+        "retail_167": "0x003A0690",
+        "steam_167": "0x003A0150",
         "ea_169": null,
         "origin_169": null
       }
@@ -82557,6 +83327,20 @@
       "rvas": {
         "retail_167": "0x003A1220",
         "steam_167": "0x003A0CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19141,
+      "name": "Shader_Watcher_Construct",
+      "cpp_identifier": "Shader_Watcher_Construct",
+      "kind": "function",
+      "signature": "void Shader_Watcher_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Shader_Watcher.",
+      "rvas": {
+        "retail_167": "0x003A1340",
+        "steam_167": "0x003A0E00",
         "ea_169": null,
         "origin_169": null
       }
@@ -82697,6 +83481,20 @@
       "rvas": {
         "retail_167": "0x003AD0B0",
         "steam_167": "0x003ACD70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19334,
+      "name": "SpeedTree_LeafInfo_Construct",
+      "cpp_identifier": "SpeedTree_LeafInfo_Construct",
+      "kind": "function",
+      "signature": "void SpeedTree_LeafInfo_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SpeedTree_LeafInfo.",
+      "rvas": {
+        "retail_167": "0x003B40D0",
+        "steam_167": "0x003B3D50",
         "ea_169": null,
         "origin_169": null
       }
@@ -83472,6 +84270,20 @@
       }
     },
     {
+      "id": 19613,
+      "name": "SpeedTree_WindFloatVector_Construct",
+      "cpp_identifier": "SpeedTree_WindFloatVector_Construct",
+      "kind": "function",
+      "signature": "void SpeedTree_WindFloatVector_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SpeedTree_WindFloatVector.",
+      "rvas": {
+        "retail_167": "0x003C42F0",
+        "steam_167": "0x003C4240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19665,
       "name": "SIGS_LoadCookieDatabase",
       "cpp_identifier": "SIGS_LoadCookieDatabase",
@@ -84055,6 +84867,20 @@
       "rvas": {
         "retail_167": "0x003D2340",
         "steam_167": "0x003D1FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19874,
+      "name": "Services_PageSpaceAllocator_Page_Construct",
+      "cpp_identifier": "Services_PageSpaceAllocator_Page_Construct",
+      "kind": "function",
+      "signature": "void Services_PageSpaceAllocator_Page_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Services_PageSpaceAllocator_Page.",
+      "rvas": {
+        "retail_167": "0x003D3580",
+        "steam_167": "0x003D31C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -85623,6 +86449,20 @@
       "rvas": {
         "retail_167": "0x003DDC20",
         "steam_167": "0x003DD9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20209,
+      "name": "UI_CollectionsManager_Entry_Construct",
+      "cpp_identifier": "UI_CollectionsManager_Entry_Construct",
+      "kind": "function",
+      "signature": "void UI_CollectionsManager_Entry_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for UI_CollectionsManager_Entry.",
+      "rvas": {
+        "retail_167": "0x003DDF60",
+        "steam_167": "0x003DDD50",
         "ea_169": null,
         "origin_169": null
       }
@@ -90542,6 +91382,34 @@
       }
     },
     {
+      "id": 21316,
+      "name": "Routing_RoutingDataCT_Construct",
+      "cpp_identifier": "Routing_RoutingDataCT_Construct",
+      "kind": "function",
+      "signature": "void Routing_RoutingDataCT_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Routing_RoutingDataCT.",
+      "rvas": {
+        "retail_167": "0x0040FFA0",
+        "steam_167": "0x00410310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21323,
+      "name": "Routing_RoutingDataCT_Chunks_Construct",
+      "cpp_identifier": "Routing_RoutingDataCT_Chunks_Construct",
+      "kind": "function",
+      "signature": "void Routing_RoutingDataCT_Chunks_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Routing_RoutingDataCT_Chunks.",
+      "rvas": {
+        "retail_167": "0x00410360",
+        "steam_167": "0x004106D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21328,
       "name": "DwordVector_CopyAssign_5D3680",
       "cpp_identifier": "DwordVector_CopyAssign_5D3680",
@@ -91746,6 +92614,20 @@
       }
     },
     {
+      "id": 22178,
+      "name": "Locomotion_AvoidanceField_Construct",
+      "cpp_identifier": "Locomotion_AvoidanceField_Construct",
+      "kind": "function",
+      "signature": "void Locomotion_AvoidanceField_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Locomotion_AvoidanceField.",
+      "rvas": {
+        "retail_167": "0x0045CC40",
+        "steam_167": "0x0045D590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22192,
       "name": "Audio_SubmitKeyedPlayCommand",
       "cpp_identifier": "Audio_SubmitKeyedPlayCommand",
@@ -92049,6 +92931,20 @@
       "rvas": {
         "retail_167": "0x00467990",
         "steam_167": "0x00468380",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22324,
+      "name": "Audio_SoundArray_Construct",
+      "cpp_identifier": "Audio_SoundArray_Construct",
+      "kind": "function",
+      "signature": "void Audio_SoundArray_Construct(uint8_t param_1)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Audio_SoundArray.",
+      "rvas": {
+        "retail_167": "0x00468060",
+        "steam_167": "0x00468A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -92530,6 +93426,20 @@
       }
     },
     {
+      "id": 22619,
+      "name": "SIGS_DefaultSettings_Construct",
+      "cpp_identifier": "SIGS_DefaultSettings_Construct",
+      "kind": "function",
+      "signature": "void SIGS_DefaultSettings_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_DefaultSettings.",
+      "rvas": {
+        "retail_167": "0x004747C0",
+        "steam_167": "0x00475450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22638,
       "name": "HttpError_InitMessages",
       "cpp_identifier": "HttpError_InitMessages",
@@ -92670,6 +93580,20 @@
       }
     },
     {
+      "id": 22743,
+      "name": "SIGS_ExchangeError_Construct",
+      "cpp_identifier": "SIGS_ExchangeError_Construct",
+      "kind": "function",
+      "signature": "void SIGS_ExchangeError_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_ExchangeError.",
+      "rvas": {
+        "retail_167": "0x0047CB80",
+        "steam_167": "0x0047D6F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22749,
       "name": "j_ves_icall_System_Environment_get_Platform",
       "cpp_identifier": "j_ves_icall_System_Environment_get_Platform",
@@ -92679,6 +93603,20 @@
       "rvas": {
         "retail_167": "0x0047CF80",
         "steam_167": "0x0047DAF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22775,
+      "name": "SIGS_InstallWaitJob_Construct",
+      "cpp_identifier": "SIGS_InstallWaitJob_Construct",
+      "kind": "function",
+      "signature": "void SIGS_InstallWaitJob_Construct(int *param_1)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_InstallWaitJob.",
+      "rvas": {
+        "retail_167": "0x0047DE30",
+        "steam_167": "0x0047E930",
         "ea_169": null,
         "origin_169": null
       }
@@ -92777,6 +93715,20 @@
       "rvas": {
         "retail_167": "0x004807A0",
         "steam_167": "0x004812C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22851,
+      "name": "SIGS_InstallationInfo_Construct",
+      "cpp_identifier": "SIGS_InstallationInfo_Construct",
+      "kind": "function",
+      "signature": "void SIGS_InstallationInfo_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_InstallationInfo.",
+      "rvas": {
+        "retail_167": "0x00480FF0",
+        "steam_167": "0x00481B10",
         "ea_169": null,
         "origin_169": null
       }
@@ -92889,6 +93841,20 @@
       "rvas": {
         "retail_167": "0x00482380",
         "steam_167": "0x00482E80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22918,
+      "name": "SIGS_GameLauncherParameters_Construct",
+      "cpp_identifier": "SIGS_GameLauncherParameters_Construct",
+      "kind": "function",
+      "signature": "void SIGS_GameLauncherParameters_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_GameLauncherParameters.",
+      "rvas": {
+        "retail_167": "0x00482510",
+        "steam_167": "0x00483010",
         "ea_169": null,
         "origin_169": null
       }
@@ -93426,6 +94392,48 @@
       }
     },
     {
+      "id": 23112,
+      "name": "SIGS_DownloadPngJob_Construct",
+      "cpp_identifier": "SIGS_DownloadPngJob_Construct",
+      "kind": "function",
+      "signature": "void SIGS_DownloadPngJob_Construct(uint32_t *param_1)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_DownloadPngJob.",
+      "rvas": {
+        "retail_167": "0x0048EC20",
+        "steam_167": "0x0048F7F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23118,
+      "name": "SIGS_IgsPurchaseJob_Construct",
+      "cpp_identifier": "SIGS_IgsPurchaseJob_Construct",
+      "kind": "function",
+      "signature": "void SIGS_IgsPurchaseJob_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_IgsPurchaseJob.",
+      "rvas": {
+        "retail_167": "0x0048EE40",
+        "steam_167": "0x0048FA10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23125,
+      "name": "SIGS_InGameStorePurchaseResultMsg_Construct",
+      "cpp_identifier": "SIGS_InGameStorePurchaseResultMsg_Construct",
+      "kind": "function",
+      "signature": "void SIGS_InGameStorePurchaseResultMsg_Construct(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_InGameStorePurchaseResultMsg.",
+      "rvas": {
+        "retail_167": "0x0048F040",
+        "steam_167": "0x0048FC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23154,
       "name": "TelemetryService_Register",
       "cpp_identifier": "TelemetryService_Register",
@@ -93435,6 +94443,20 @@
       "rvas": {
         "retail_167": "0x00491CA0",
         "steam_167": "0x004928E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23163,
+      "name": "Network_Telemetry_Construct",
+      "cpp_identifier": "Network_Telemetry_Construct",
+      "kind": "function",
+      "signature": "void Network_Telemetry_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Network_Telemetry.",
+      "rvas": {
+        "retail_167": "0x00492320",
+        "steam_167": "0x00492E80",
         "ea_169": null,
         "origin_169": null
       }
@@ -95199,6 +96221,20 @@
       "rvas": {
         "retail_167": "0x004CA2E0",
         "steam_167": "0x004CB700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24237,
+      "name": "Swarm_DistributeDesc_Construct",
+      "cpp_identifier": "Swarm_DistributeDesc_Construct",
+      "kind": "function",
+      "signature": "void Swarm_DistributeDesc_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Swarm_DistributeDesc.",
+      "rvas": {
+        "retail_167": "0x004CA630",
+        "steam_167": "0x004CBA50",
         "ea_169": null,
         "origin_169": null
       }
@@ -97416,6 +98452,20 @@
       }
     },
     {
+      "id": 24775,
+      "name": "Swarm_FilterChainDesc_Construct",
+      "cpp_identifier": "Swarm_FilterChainDesc_Construct",
+      "kind": "function",
+      "signature": "void Swarm_FilterChainDesc_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Swarm_FilterChainDesc.",
+      "rvas": {
+        "retail_167": "0x00508E10",
+        "steam_167": "0x0050A1C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24791,
       "name": "Stream_ReadByteVector",
       "cpp_identifier": "Stream_ReadByteVector",
@@ -97439,6 +98489,20 @@
       "rvas": {
         "retail_167": "0x00509560",
         "steam_167": "0x0050A910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24797,
+      "name": "Swarm_ScreenState_Construct",
+      "cpp_identifier": "Swarm_ScreenState_Construct",
+      "kind": "function",
+      "signature": "void Swarm_ScreenState_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Swarm_ScreenState.",
+      "rvas": {
+        "retail_167": "0x005098B0",
+        "steam_167": "0x0050AC60",
         "ea_169": null,
         "origin_169": null
       }
@@ -98363,6 +99427,20 @@
       "rvas": {
         "retail_167": "0x005162A0",
         "steam_167": "0x00517640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25074,
+      "name": "Swarm_VisualEffectDesc_Construct",
+      "cpp_identifier": "Swarm_VisualEffectDesc_Construct",
+      "kind": "function",
+      "signature": "void Swarm_VisualEffectDesc_Construct(void)",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for Swarm_VisualEffectDesc.",
+      "rvas": {
+        "retail_167": "0x00516570",
+        "steam_167": "0x00517910",
         "ea_169": null,
         "origin_169": null
       }
@@ -172087,6 +173165,34 @@
       "rvas": {
         "retail_167": "0x00CF5A50",
         "steam_167": "0x00CF4A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51994,
+      "name": "vt_UTFWin_SerCollection",
+      "cpp_identifier": "vt_UTFWin_SerCollection",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 80: engine ctors (EA/UTFWin/DDF/Debug): Steam-matched vtable written last by UTFWin_SerCollection_Construct.",
+      "rvas": {
+        "retail_167": "0x00BC1D88",
+        "steam_167": "0x00BC0D28",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51995,
+      "name": "vt_Routing_RouteGoal",
+      "cpp_identifier": "vt_Routing_RouteGoal",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Steam-matched vtable written last by Routing_RouteGoal_Construct.",
+      "rvas": {
+        "retail_167": "0x00C05364",
+        "steam_167": "0x00C042F4",
         "ea_169": null,
         "origin_169": null
       }
