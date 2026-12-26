@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 27,
+  "db_revision": 28,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -45658,6 +45658,20 @@
       }
     },
     {
+      "id": 3706,
+      "name": "IMEMsgData_Alloc",
+      "cpp_identifier": "IMEMsgData_Alloc",
+      "kind": "function",
+      "signature": "uint32_t IMEMsgData_Alloc(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint8_t *param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/EAApp/IME/MsgData'",
+      "rvas": {
+        "retail_167": "0x00013740",
+        "steam_167": "0x00013760",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3778,
       "name": "jpeg_CreateCompress",
       "cpp_identifier": "jpeg_CreateCompress",
@@ -49340,6 +49354,20 @@
       }
     },
     {
+      "id": 5968,
+      "name": "DBPFUtil_RunBuffer",
+      "cpp_identifier": "DBPFUtil_RunBuffer",
+      "kind": "function",
+      "signature": "int DBPFUtil_RunBuffer(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'ResourceSystem/ResourceMan/DBPFUtil/RunBuffer'",
+      "rvas": {
+        "retail_167": "0x000AEA50",
+        "steam_167": "0x000AE870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5970,
       "name": "ResourceKey_FindNumericSuffix",
       "cpp_identifier": "ResourceKey_FindNumericSuffix",
@@ -50343,6 +50371,20 @@
       "rvas": {
         "retail_167": "0x000E9CF0",
         "steam_167": "0x000E9750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7196,
+      "name": "Clipboard_Alloc",
+      "cpp_identifier": "Clipboard_Alloc",
+      "kind": "function",
+      "signature": "uint32_t Clipboard_Alloc(char param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/UTFFoundation/EAClipboard/Clipboard'",
+      "rvas": {
+        "retail_167": "0x000E9E90",
+        "steam_167": "0x000E98F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -55752,6 +55794,20 @@
       }
     },
     {
+      "id": 10077,
+      "name": "Sequence_Create",
+      "cpp_identifier": "Sequence_Create",
+      "kind": "function",
+      "signature": "void Sequence_Create(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Animation/RandomClipController/Sequence'",
+      "rvas": {
+        "retail_167": "0x0016D8A0",
+        "steam_167": "0x0016D560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10087,
       "name": "Word32Vector_Resize",
       "cpp_identifier": "Word32Vector_Resize",
@@ -58524,6 +58580,20 @@
       }
     },
     {
+      "id": 11149,
+      "name": "LocalizedStringService_Alloc",
+      "cpp_identifier": "LocalizedStringService_Alloc",
+      "kind": "function",
+      "signature": "void LocalizedStringService_Alloc(void *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'String/LocalizedStringService'",
+      "rvas": {
+        "retail_167": "0x0019CDD0",
+        "steam_167": "0x0019C430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11150,
       "name": "DirectTargetOf_LocalizedStringService_LocalizedStringService_ChangeLocale",
       "cpp_identifier": "DirectTargetOf_LocalizedStringService_LocalizedStringService_ChangeLocale",
@@ -60652,6 +60722,20 @@
       }
     },
     {
+      "id": 11915,
+      "name": "ValueAllocator_Alloc",
+      "cpp_identifier": "ValueAllocator_Alloc",
+      "kind": "function",
+      "signature": "uint32_t * ValueAllocator_Alloc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/DesignModePresetResource/ValueAllocator'",
+      "rvas": {
+        "retail_167": "0x001C4230",
+        "steam_167": "0x001C3A90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11933,
       "name": "FacialBlendResourceFactory_VSlot11",
       "cpp_identifier": "FacialBlendResourceFactory_VSlot11",
@@ -60731,6 +60815,20 @@
       "rvas": {
         "retail_167": "0x001C5510",
         "steam_167": "0x001C4D80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11956,
+      "name": "FacialBlendDataElement_Alloc",
+      "cpp_identifier": "FacialBlendDataElement_Alloc",
+      "kind": "function",
+      "signature": "int * FacialBlendDataElement_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/FacialBlendDataElement'",
+      "rvas": {
+        "retail_167": "0x001C5520",
+        "steam_167": "0x001C4D90",
         "ea_169": null,
         "origin_169": null
       }
@@ -61123,6 +61221,20 @@
       "rvas": {
         "retail_167": "0x001CFCF0",
         "steam_167": "0x001CF360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12210,
+      "name": "CAS_SetupPartTexture",
+      "cpp_identifier": "CAS_SetupPartTexture",
+      "kind": "function",
+      "signature": "void CAS_SetupPartTexture(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/SetupPartTexture'",
+      "rvas": {
+        "retail_167": "0x001D0420",
+        "steam_167": "0x001CFA90",
         "ea_169": null,
         "origin_169": null
       }
@@ -61604,6 +61716,20 @@
       }
     },
     {
+      "id": 12446,
+      "name": "SimBuilder_SetPartCompositor",
+      "cpp_identifier": "SimBuilder_SetPartCompositor",
+      "kind": "function",
+      "signature": "uint32_t * SimBuilder_SetPartCompositor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/SimBuilder/SetPartCompositor'",
+      "rvas": {
+        "retail_167": "0x001E3340",
+        "steam_167": "0x001E2C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12447,
       "name": "CASUtils_SimBuilderGetPatternKey",
       "cpp_identifier": "CASUtils_SimBuilderGetPatternKey",
@@ -61935,6 +62061,20 @@
       "rvas": {
         "retail_167": "0x001E8920",
         "steam_167": "0x001E8620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12577,
+      "name": "SimOutfitResourcePreset_Alloc",
+      "cpp_identifier": "SimOutfitResourcePreset_Alloc",
+      "kind": "function",
+      "signature": "void SimOutfitResourcePreset_Alloc(int *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/SimOutfitResource/Preset'",
+      "rvas": {
+        "retail_167": "0x001E9A80",
+        "steam_167": "0x001E9780",
         "ea_169": null,
         "origin_169": null
       }
@@ -64628,6 +64768,20 @@
       }
     },
     {
+      "id": 13932,
+      "name": "PortalSaveList_Alloc",
+      "cpp_identifier": "PortalSaveList_Alloc",
+      "kind": "function",
+      "signature": "uint8_t PortalSaveList_Alloc(int param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/PathPlanner/PortalSaveList'",
+      "rvas": {
+        "retail_167": "0x0022B3F0",
+        "steam_167": "0x0022AD40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13934,
       "name": "RoutingFootprintTable_Write",
       "cpp_identifier": "RoutingFootprintTable_Write",
@@ -64763,6 +64917,20 @@
       "rvas": {
         "retail_167": "0x002340C0",
         "steam_167": "0x002338A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14008,
+      "name": "RoutingPath_Alloc",
+      "cpp_identifier": "RoutingPath_Alloc",
+      "kind": "function",
+      "signature": "uint16_t RoutingPath_Alloc(short param_1,float *param_2,uint32_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/Path'",
+      "rvas": {
+        "retail_167": "0x002347C0",
+        "steam_167": "0x00233FA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -65692,6 +65860,20 @@
       }
     },
     {
+      "id": 14604,
+      "name": "MaterialData_Alloc",
+      "cpp_identifier": "MaterialData_Alloc",
+      "kind": "function",
+      "signature": "void MaterialData_Alloc(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/MaterialData'",
+      "rvas": {
+        "retail_167": "0x002880D0",
+        "steam_167": "0x00287CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14607,
       "name": "AnimatedTextureManagerService_Create",
       "cpp_identifier": "AnimatedTextureManagerService_Create",
@@ -66163,6 +66345,20 @@
       "rvas": {
         "retail_167": "0x00291F10",
         "steam_167": "0x00291A30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14817,
+      "name": "TextStyleTempBuffer_Alloc",
+      "cpp_identifier": "TextStyleTempBuffer_Alloc",
+      "kind": "function",
+      "signature": "void TextStyleTempBuffer_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/EATextRenderer/TextStyleTempBuffer'",
+      "rvas": {
+        "retail_167": "0x00292680",
+        "steam_167": "0x002921A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -66686,6 +66882,20 @@
       }
     },
     {
+      "id": 15252,
+      "name": "LightMapTexture_Alloc",
+      "cpp_identifier": "LightMapTexture_Alloc",
+      "kind": "function",
+      "signature": "void LightMapTexture_Alloc(uint32_t param_1,uint32_t param_2,int *param_3,char param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightMapTexture'",
+      "rvas": {
+        "retail_167": "0x002A9390",
+        "steam_167": "0x002A91B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15299,
       "name": "LightingTile_AssignPartitionAtlasOrigins",
       "cpp_identifier": "LightingTile_AssignPartitionAtlasOrigins",
@@ -66910,6 +67120,20 @@
       }
     },
     {
+      "id": 15610,
+      "name": "HDLightData_Alloc",
+      "cpp_identifier": "HDLightData_Alloc",
+      "kind": "function",
+      "signature": "void HDLightData_Alloc(char param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/HDLightData'",
+      "rvas": {
+        "retail_167": "0x002B97A0",
+        "steam_167": "0x002B9630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15611,
       "name": "LightInterest_ApplyPortalStateOffset4",
       "cpp_identifier": "LightInterest_ApplyPortalStateOffset4",
@@ -67073,6 +67297,76 @@
       "rvas": {
         "retail_167": "0x002C48D0",
         "steam_167": "0x002C4770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15818,
+      "name": "LightTreeNodeCollection_Alloc",
+      "cpp_identifier": "LightTreeNodeCollection_Alloc",
+      "kind": "function",
+      "signature": "void LightTreeNodeCollection_Alloc(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightTreeLevel/LightTreeNodeCollection'",
+      "rvas": {
+        "retail_167": "0x002C5EB0",
+        "steam_167": "0x002C5D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15822,
+      "name": "LightUpdateTree_NewLightEmitterNode",
+      "cpp_identifier": "LightUpdateTree_NewLightEmitterNode",
+      "kind": "function",
+      "signature": "uint32_t LightUpdateTree_NewLightEmitterNode(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightUpdateTree/NewLightEmitterNode'",
+      "rvas": {
+        "retail_167": "0x002C5FD0",
+        "steam_167": "0x002C5E70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15823,
+      "name": "LightUpdateTree_NewLightRigNode",
+      "cpp_identifier": "LightUpdateTree_NewLightRigNode",
+      "kind": "function",
+      "signature": "int LightUpdateTree_NewLightRigNode(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightUpdateTree/NewLightRigNode'",
+      "rvas": {
+        "retail_167": "0x002C6040",
+        "steam_167": "0x002C5EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15832,
+      "name": "LightUpdateTree_NewOccluderNode",
+      "cpp_identifier": "LightUpdateTree_NewOccluderNode",
+      "kind": "function",
+      "signature": "void LightUpdateTree_NewOccluderNode(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightUpdateTree/NewOccluderNode'",
+      "rvas": {
+        "retail_167": "0x002C61F0",
+        "steam_167": "0x002C6090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15838,
+      "name": "SceneObjectNode_Alloc",
+      "cpp_identifier": "SceneObjectNode_Alloc",
+      "kind": "function",
+      "signature": "void SceneObjectNode_Alloc(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lighting/LightUpdateTree/SceneObjectNode'",
+      "rvas": {
+        "retail_167": "0x002C66B0",
+        "steam_167": "0x002C6550",
         "ea_169": null,
         "origin_169": null
       }
@@ -67367,6 +67661,20 @@
       "rvas": {
         "retail_167": "0x00731790",
         "steam_167": "0x002CF460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16074,
+      "name": "PooledMesh_Create",
+      "cpp_identifier": "PooledMesh_Create",
+      "kind": "function",
+      "signature": "uint32_t *PooledMesh_Create(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int param_5,int param_6)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/MeshPool/PooledMesh'",
+      "rvas": {
+        "retail_167": "0x002CFE30",
+        "steam_167": "0x002CFBD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -68333,6 +68641,20 @@
       "rvas": {
         "retail_167": "0x002DD4D0",
         "steam_167": "0x002DD7A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16443,
+      "name": "DisplayList_Alloc",
+      "cpp_identifier": "DisplayList_Alloc",
+      "kind": "function",
+      "signature": "uint32_t DisplayList_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/RenderPickManager/DisplayList'",
+      "rvas": {
+        "retail_167": "0x002DEC00",
+        "steam_167": "0x002DEEE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -69346,6 +69668,20 @@
       }
     },
     {
+      "id": 16968,
+      "name": "MeteorShadowFixupLOD_Alloc",
+      "cpp_identifier": "MeteorShadowFixupLOD_Alloc",
+      "kind": "function",
+      "signature": "uint32_t MeteorShadowFixupLOD_Alloc(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/MeteorShadowFixupLOD'",
+      "rvas": {
+        "retail_167": "0x002FEF00",
+        "steam_167": "0x002FF190",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16971,
       "name": "WeatherGeometry_UpdateFrostedGlassFixupAttachments",
       "cpp_identifier": "WeatherGeometry_UpdateFrostedGlassFixupAttachments",
@@ -70256,6 +70592,20 @@
       }
     },
     {
+      "id": 17314,
+      "name": "ModelProxy_Alloc",
+      "cpp_identifier": "ModelProxy_Alloc",
+      "kind": "function",
+      "signature": "uint32_t ModelProxy_Alloc(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/SwarmRenderer/ModelProxy'",
+      "rvas": {
+        "retail_167": "0x0031AB50",
+        "steam_167": "0x0031AB80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17371,
       "name": "SwarmSystemService_Construct",
       "cpp_identifier": "SwarmSystemService_Construct",
@@ -70788,6 +71138,20 @@
       }
     },
     {
+      "id": 17713,
+      "name": "TempIndexBuffer_Alloc",
+      "cpp_identifier": "TempIndexBuffer_Alloc",
+      "kind": "function",
+      "signature": "uint8_t TempIndexBuffer_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'ResourceLoad/PackedStream/TempIndexBuffer'",
+      "rvas": {
+        "retail_167": "0x0032D140",
+        "steam_167": "0x0032D150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17768,
       "name": "ResourceManager_ReplaceGlobalInterface",
       "cpp_identifier": "ResourceManager_ReplaceGlobalInterface",
@@ -71208,6 +71572,20 @@
       }
     },
     {
+      "id": 17919,
+      "name": "DatabaseIndex_Alloc",
+      "cpp_identifier": "DatabaseIndex_Alloc",
+      "kind": "function",
+      "signature": "void DatabaseIndex_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'ResourceSystem/DatabaseShadow/DatabaseIndex'",
+      "rvas": {
+        "retail_167": "0x00335160",
+        "steam_167": "0x00335320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17931,
       "name": "ResourceManager_BuildEnabledKeyNameMaps",
       "cpp_identifier": "ResourceManager_BuildEnabledKeyNameMaps",
@@ -71483,6 +71861,20 @@
       "rvas": {
         "retail_167": "0x0033BC00",
         "steam_167": "0x0033BB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18035,
+      "name": "CharBuffer_Alloc",
+      "cpp_identifier": "CharBuffer_Alloc",
+      "kind": "function",
+      "signature": "char CharBuffer_Alloc(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scripting/AssemblyManifestResource/CharBuffer'",
+      "rvas": {
+        "retail_167": "0x0033C020",
+        "steam_167": "0x0033BF50",
         "ea_169": null,
         "origin_169": null
       }
@@ -73238,6 +73630,20 @@
       }
     },
     {
+      "id": 18484,
+      "name": "ObjectFootprint_Alloc",
+      "cpp_identifier": "ObjectFootprint_Alloc",
+      "kind": "function",
+      "signature": "uint32_t ObjectFootprint_Alloc(int param_1,float *param_2,uint32_t *param_3,int *param_4,int *param_5,int *param_6,uint32_t param_7,float param_8,float param_9)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/ObjectFootprint'",
+      "rvas": {
+        "retail_167": "0x0035DF20",
+        "steam_167": "0x0035DE90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18489,
       "name": "SlotGoals_ResizeWithUnitWeight",
       "cpp_identifier": "SlotGoals_ResizeWithUnitWeight",
@@ -74540,6 +74946,20 @@
       }
     },
     {
+      "id": 18814,
+      "name": "Scripting_NewHotInstallGameDataMsg",
+      "cpp_identifier": "Scripting_NewHotInstallGameDataMsg",
+      "kind": "function",
+      "signature": "void Scripting_NewHotInstallGameDataMsg(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scripting/NewHotInstallGameDataMsg'",
+      "rvas": {
+        "retail_167": "0x0037F950",
+        "steam_167": "0x0037F620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18818,
       "name": "UiHost_ProcessWindowEvent",
       "cpp_identifier": "UiHost_ProcessWindowEvent",
@@ -75114,6 +75534,20 @@
       }
     },
     {
+      "id": 19019,
+      "name": "TextureHook_Alloc",
+      "cpp_identifier": "TextureHook_Alloc",
+      "kind": "function",
+      "signature": "void TextureHook_Alloc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Shader/RenderDataArray/TextureHook'",
+      "rvas": {
+        "retail_167": "0x0039A470",
+        "steam_167": "0x0039A0A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19021,
       "name": "ShaderParameterRegistry_RegisterNamedRow",
       "cpp_identifier": "ShaderParameterRegistry_RegisterNamedRow",
@@ -75585,6 +76019,34 @@
       "rvas": {
         "retail_167": "0x002E4940",
         "steam_167": "0x003AAB20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19265,
+      "name": "FrondEngine_Alloc",
+      "cpp_identifier": "FrondEngine_Alloc",
+      "kind": "function",
+      "signature": "void FrondEngine_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SpeedTree/FrondEngine'",
+      "rvas": {
+        "retail_167": "0x003AD0B0",
+        "steam_167": "0x003ACD70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19340,
+      "name": "IdvFileName_Alloc",
+      "cpp_identifier": "IdvFileName_Alloc",
+      "kind": "function",
+      "signature": "void IdvFileName_Alloc(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SpeedTree/IdvFileName'",
+      "rvas": {
+        "retail_167": "0x003B4690",
+        "steam_167": "0x003B4310",
         "ea_169": null,
         "origin_169": null
       }
@@ -77858,6 +78320,34 @@
       }
     },
     {
+      "id": 20094,
+      "name": "XMLReader_Alloc",
+      "cpp_identifier": "XMLReader_Alloc",
+      "kind": "function",
+      "signature": "uint32_t XMLReader_Alloc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/XML Reader'",
+      "rvas": {
+        "retail_167": "0x003DA230",
+        "steam_167": "0x003D9FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20104,
+      "name": "XMLWriter_Create",
+      "cpp_identifier": "XMLWriter_Create",
+      "kind": "function",
+      "signature": "uint32_t XMLWriter_Create(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/XmlStreamAdapter/XML Writer'",
+      "rvas": {
+        "retail_167": "0x003DA470",
+        "steam_167": "0x003DA230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20113,
       "name": "XmlStreamAdapter_CopyCurrentElementName",
       "cpp_identifier": "XmlStreamAdapter_CopyCurrentElementName",
@@ -78754,6 +79244,20 @@
       }
     },
     {
+      "id": 20477,
+      "name": "UTFWinImage_Alloc",
+      "cpp_identifier": "UTFWinImage_Alloc",
+      "kind": "function",
+      "signature": "uint32_t UTFWinImage_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/UTFWin/Image'",
+      "rvas": {
+        "retail_167": "0x003E8BA0",
+        "steam_167": "0x003E88D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20480,
       "name": "UILayoutFactory_VSlot0",
       "cpp_identifier": "UILayoutFactory_VSlot0",
@@ -78833,6 +79337,20 @@
       "rvas": {
         "retail_167": "0x003E9F10",
         "steam_167": "0x003E9C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20528,
+      "name": "MapTagCamera_Alloc",
+      "cpp_identifier": "MapTagCamera_Alloc",
+      "kind": "function",
+      "signature": "void MapTagCamera_Alloc(uint32_t param_1,uint32_t param_2,float param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,uint32_t param_12,uint32_t param_13,uint32_t param_14,uint32_t param_15,uint32_t param_16,uint32_t param_17,uint32_t param_18)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/MapTagCamera'",
+      "rvas": {
+        "retail_167": "0x003E9FB0",
+        "steam_167": "0x003E9CD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -81876,6 +82394,20 @@
       }
     },
     {
+      "id": 21125,
+      "name": "ClipMonitor_Alloc",
+      "cpp_identifier": "ClipMonitor_Alloc",
+      "kind": "function",
+      "signature": "void ClipMonitor_Alloc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SACS/Walker/ClipMonitor'",
+      "rvas": {
+        "retail_167": "0x004039E0",
+        "steam_167": "0x00403E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21126,
       "name": "SacsDriver_CreateDefinedActorWalker",
       "cpp_identifier": "SacsDriver_CreateDefinedActorWalker",
@@ -82366,6 +82898,34 @@
       }
     },
     {
+      "id": 21376,
+      "name": "DisplayWorldRoutingData_Alloc",
+      "cpp_identifier": "DisplayWorldRoutingData_Alloc",
+      "kind": "function",
+      "signature": "void DisplayWorldRoutingData_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/DisplayWorldRoutingData'",
+      "rvas": {
+        "retail_167": "0x004169B0",
+        "steam_167": "0x00416D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21378,
+      "name": "DebugRouteEntryLineSet_Alloc",
+      "cpp_identifier": "DebugRouteEntryLineSet_Alloc",
+      "kind": "function",
+      "signature": "void DebugRouteEntryLineSet_Alloc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/DebugRouteEntry/LineSet'",
+      "rvas": {
+        "retail_167": "0x00417D30",
+        "steam_167": "0x004180D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21382,
       "name": "RoutingPolygon_WriteRingsAndBounds",
       "cpp_identifier": "RoutingPolygon_WriteRingsAndBounds",
@@ -82702,6 +83262,20 @@
       }
     },
     {
+      "id": 21637,
+      "name": "PersistentLotRoutingData_Alloc",
+      "cpp_identifier": "PersistentLotRoutingData_Alloc",
+      "kind": "function",
+      "signature": "uint32_t * PersistentLotRoutingData_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/PersistentLotRoutingData'",
+      "rvas": {
+        "retail_167": "0x0042BDD0",
+        "steam_167": "0x0042C490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21649,
       "name": "RoutingManager_ReconcileSlotPortals",
       "cpp_identifier": "RoutingManager_ReconcileSlotPortals",
@@ -82879,6 +83453,20 @@
       "rvas": {
         "retail_167": "0x00435E50",
         "steam_167": "0x00436310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21729,
+      "name": "Triangulation_Alloc",
+      "cpp_identifier": "Triangulation_Alloc",
+      "kind": "function",
+      "signature": "void Triangulation_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Routing/Triangulation'",
+      "rvas": {
+        "retail_167": "0x00438140",
+        "steam_167": "0x004385A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -83229,6 +83817,20 @@
       "rvas": {
         "retail_167": "0x004644C0",
         "steam_167": "0x00464F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22289,
+      "name": "Audio_SetFocusMessage",
+      "cpp_identifier": "Audio_SetFocusMessage",
+      "kind": "function",
+      "signature": "void Audio_SetFocusMessage(char param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/SetFocusMessage'",
+      "rvas": {
+        "retail_167": "0x00465560",
+        "steam_167": "0x00465F40",
         "ea_169": null,
         "origin_169": null
       }
@@ -83962,6 +84564,20 @@
       }
     },
     {
+      "id": 23281,
+      "name": "YUVBuffer_Alloc",
+      "cpp_identifier": "YUVBuffer_Alloc",
+      "kind": "function",
+      "signature": "bool YUVBuffer_Alloc(uint32_t param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/MovieDecoder/YUVBuffer'",
+      "rvas": {
+        "retail_167": "0x0049A210",
+        "steam_167": "0x0049AD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23450,
       "name": "AudioEmitter_UpdateSpatialProperties",
       "cpp_identifier": "AudioEmitter_UpdateSpatialProperties",
@@ -83999,6 +84615,20 @@
       "rvas": {
         "retail_167": "0x004A1B40",
         "steam_167": "0x004A2820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23460,
+      "name": "VoiceContainer_Alloc",
+      "cpp_identifier": "VoiceContainer_Alloc",
+      "kind": "function",
+      "signature": "uint32_t VoiceContainer_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/EmitterSndPlayer/CreateVoice/VoiceContainer'",
+      "rvas": {
+        "retail_167": "0x004A1FC0",
+        "steam_167": "0x004A2CA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -84461,6 +85091,20 @@
       "rvas": {
         "retail_167": "0x004B88B0",
         "steam_167": "0x004B9B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23972,
+      "name": "Playlist_Alloc",
+      "cpp_identifier": "Playlist_Alloc",
+      "kind": "function",
+      "signature": "uint32_t Playlist_Alloc(uint32_t *param_1,int param_2,uint32_t *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/Playlist'",
+      "rvas": {
+        "retail_167": "0x004B9A80",
+        "steam_167": "0x004BACF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -87868,6 +88512,20 @@
       }
     },
     {
+      "id": 25065,
+      "name": "FXString_Alloc",
+      "cpp_identifier": "FXString_Alloc",
+      "kind": "function",
+      "signature": "uint32_t FXString_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Swarm/FXString'",
+      "rvas": {
+        "retail_167": "0x00515CC0",
+        "steam_167": "0x00517060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25214,
       "name": "Swarm_RegisterEffectMapCommand",
       "cpp_identifier": "Swarm_RegisterEffectMapCommand",
@@ -87877,6 +88535,20 @@
       "rvas": {
         "retail_167": "0x0051E230",
         "steam_167": "0x0051F910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25217,
+      "name": "MapsDesc_Alloc",
+      "cpp_identifier": "MapsDesc_Alloc",
+      "kind": "function",
+      "signature": "uint32_t * MapsDesc_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Swarm/MapsDesc'",
+      "rvas": {
+        "retail_167": "0x0051E760",
+        "steam_167": "0x0051FE40",
         "ea_169": null,
         "origin_169": null
       }
@@ -90976,6 +91648,20 @@
       }
     },
     {
+      "id": 26006,
+      "name": "DesignModePresetResource_Alloc",
+      "cpp_identifier": "DesignModePresetResource_Alloc",
+      "kind": "function",
+      "signature": "uint32_t DesignModePresetResource_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/DesignModePresetResource'",
+      "rvas": {
+        "retail_167": "0x00548ED0",
+        "steam_167": "0x0054A400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26013,
       "name": "Model_OnVisualStateChanged",
       "cpp_identifier": "Model_OnVisualStateChanged",
@@ -93916,6 +94602,20 @@
       }
     },
     {
+      "id": 26766,
+      "name": "Camera_SetPhotoRenderCamera",
+      "cpp_identifier": "Camera_SetPhotoRenderCamera",
+      "kind": "function",
+      "signature": "void Camera_SetPhotoRenderCamera(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Misc/Camera/SetPhotoRenderCamera'",
+      "rvas": {
+        "retail_167": "0x0056C9E0",
+        "steam_167": "0x0056E180",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26809,
       "name": "MainCamera_GetBaseTarget",
       "cpp_identifier": "MainCamera_GetBaseTarget",
@@ -94574,6 +95274,20 @@
       }
     },
     {
+      "id": 27338,
+      "name": "DatabaseProtectedPackage_Alloc",
+      "cpp_identifier": "DatabaseProtectedPackage_Alloc",
+      "kind": "function",
+      "signature": "uint8_t DatabaseProtectedPackage_Alloc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/DatabaseProtectedPackage'",
+      "rvas": {
+        "retail_167": "0x00594DC0",
+        "steam_167": "0x00596590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27344,
       "name": "Inventory_CopyScriptTail",
       "cpp_identifier": "Inventory_CopyScriptTail",
@@ -95227,6 +95941,20 @@
       "rvas": {
         "retail_167": "0x00511250",
         "steam_167": "0x005B4330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27833,
+      "name": "RemapStream_Alloc",
+      "cpp_identifier": "RemapStream_Alloc",
+      "kind": "function",
+      "signature": "uint32_t RemapStream_Alloc(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/DownloadContent/RemapStream'",
+      "rvas": {
+        "retail_167": "0x005BEB10",
+        "steam_167": "0x005C0300",
         "ea_169": null,
         "origin_169": null
       }
@@ -96291,6 +97019,20 @@
       "rvas": {
         "retail_167": "0x005F4420",
         "steam_167": "0x005F5C70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29620,
+      "name": "AccountManager_AddEntitlementData",
+      "cpp_identifier": "AccountManager_AddEntitlementData",
+      "kind": "function",
+      "signature": "void AccountManager_AddEntitlementData(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/AccountManager/AddEntitlementData'",
+      "rvas": {
+        "retail_167": "0x00619BB0",
+        "steam_167": "0x0061B280",
         "ea_169": null,
         "origin_169": null
       }
@@ -99460,6 +100202,62 @@
       }
     },
     {
+      "id": 30152,
+      "name": "FriendList_AddMissingFriendsQuery",
+      "cpp_identifier": "FriendList_AddMissingFriendsQuery",
+      "kind": "function",
+      "signature": "int * FriendList_AddMissingFriendsQuery(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/FriendList/AddMissingFriendsQuery'",
+      "rvas": {
+        "retail_167": "0x00634F20",
+        "steam_167": "0x006365E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30159,
+      "name": "Crossroads_SetFriendSubscription",
+      "cpp_identifier": "Crossroads_SetFriendSubscription",
+      "kind": "function",
+      "signature": "void Crossroads_SetFriendSubscription(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/SetFriendSubscription'",
+      "rvas": {
+        "retail_167": "0x00635250",
+        "steam_167": "0x00636910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30167,
+      "name": "FriendList_AddFriend",
+      "cpp_identifier": "FriendList_AddFriend",
+      "kind": "function",
+      "signature": "int * FriendList_AddFriend(int param_1,int param_2,char param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/FriendList/AddFriend'",
+      "rvas": {
+        "retail_167": "0x00635950",
+        "steam_167": "0x00637010",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30176,
+      "name": "FriendSearchManager_AddSearchResult",
+      "cpp_identifier": "FriendSearchManager_AddSearchResult",
+      "kind": "function",
+      "signature": "uint32_t *FriendSearchManager_AddSearchResult(char *param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t *param_5)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/FriendSearchManager/AddSearchResult'",
+      "rvas": {
+        "retail_167": "0x00635FB0",
+        "steam_167": "0x00637670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30181,
       "name": "OnlineEventListenerService_Init",
       "cpp_identifier": "OnlineEventListenerService_Init",
@@ -99567,6 +100365,342 @@
       "rvas": {
         "retail_167": "0x00638C60",
         "steam_167": "0x0063A330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30206,
+      "name": "OnlineProfile_SetPersonaName",
+      "cpp_identifier": "OnlineProfile_SetPersonaName",
+      "kind": "function",
+      "signature": "void OnlineProfile_SetPersonaName(uint8_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/SetPersonaName'",
+      "rvas": {
+        "retail_167": "0x00638DB0",
+        "steam_167": "0x0063A480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30207,
+      "name": "OnlineProfile_SetCrossroadsName",
+      "cpp_identifier": "OnlineProfile_SetCrossroadsName",
+      "kind": "function",
+      "signature": "void OnlineProfile_SetCrossroadsName(uint8_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/SetCrossroadsName'",
+      "rvas": {
+        "retail_167": "0x00638F60",
+        "steam_167": "0x0063A630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30208,
+      "name": "OnlineProfile_SetCrossroadsCountry",
+      "cpp_identifier": "OnlineProfile_SetCrossroadsCountry",
+      "kind": "function",
+      "signature": "void OnlineProfile_SetCrossroadsCountry(uint8_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/SetCrossroadsCountry'",
+      "rvas": {
+        "retail_167": "0x00639110",
+        "steam_167": "0x0063A7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30209,
+      "name": "OnlineProfile_SetCrossroadsLocation",
+      "cpp_identifier": "OnlineProfile_SetCrossroadsLocation",
+      "kind": "function",
+      "signature": "void OnlineProfile_SetCrossroadsLocation(uint8_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/SetCrossroadsLocation'",
+      "rvas": {
+        "retail_167": "0x006392B0",
+        "steam_167": "0x0063A980",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30210,
+      "name": "OnlineProfile_SetCrossroadsDesc",
+      "cpp_identifier": "OnlineProfile_SetCrossroadsDesc",
+      "kind": "function",
+      "signature": "void OnlineProfile_SetCrossroadsDesc(uint8_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/SetCrossroadsDesc'",
+      "rvas": {
+        "retail_167": "0x00639460",
+        "steam_167": "0x0063AB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30231,
+      "name": "OnlineProfile_UpdateMyStatus",
+      "cpp_identifier": "OnlineProfile_UpdateMyStatus",
+      "kind": "function",
+      "signature": "uint32_t OnlineProfile_UpdateMyStatus(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/UpdateMyStatus'",
+      "rvas": {
+        "retail_167": "0x00639D50",
+        "steam_167": "0x0063B420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30232,
+      "name": "OnlineProfile_UpdateCrossroadsDesc",
+      "cpp_identifier": "OnlineProfile_UpdateCrossroadsDesc",
+      "kind": "function",
+      "signature": "uint32_t OnlineProfile_UpdateCrossroadsDesc(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/UpdateCrossroadsDesc'",
+      "rvas": {
+        "retail_167": "0x00639DE0",
+        "steam_167": "0x0063B4B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30239,
+      "name": "OnlineProfile_GetEarnedBadges",
+      "cpp_identifier": "OnlineProfile_GetEarnedBadges",
+      "kind": "function",
+      "signature": "uint32_t OnlineProfile_GetEarnedBadges(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/OnlineProfile/GetEarnedBadges'",
+      "rvas": {
+        "retail_167": "0x0063A760",
+        "steam_167": "0x0063BE30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30292,
+      "name": "PassportManager_AcceptHostMySimInvite",
+      "cpp_identifier": "PassportManager_AcceptHostMySimInvite",
+      "kind": "function",
+      "signature": "void PassportManager_AcceptHostMySimInvite(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/PassportManager/PassportManager/AcceptHostMySimInvite'",
+      "rvas": {
+        "retail_167": "0x0063CE00",
+        "steam_167": "0x0063E4D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30294,
+      "name": "PassportManager_RejectPassportInvite",
+      "cpp_identifier": "PassportManager_RejectPassportInvite",
+      "kind": "function",
+      "signature": "void PassportManager_RejectPassportInvite(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/PassportManager/PassportManager/RejectPassportInvite'",
+      "rvas": {
+        "retail_167": "0x0063D2E0",
+        "steam_167": "0x0063E9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30295,
+      "name": "PassportManager_StartPassportDownload",
+      "cpp_identifier": "PassportManager_StartPassportDownload",
+      "kind": "function",
+      "signature": "void PassportManager_StartPassportDownload(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/PassportManager/PassportManager/StartPassportDownload'",
+      "rvas": {
+        "retail_167": "0x0063D440",
+        "steam_167": "0x0063EB10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30298,
+      "name": "PassportManager_DebugClearAllPassportState",
+      "cpp_identifier": "PassportManager_DebugClearAllPassportState",
+      "kind": "function",
+      "signature": "void PassportManager_DebugClearAllPassportState(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/PassportManager/PassportManager/DebugClearAllPassportState'",
+      "rvas": {
+        "retail_167": "0x0063D930",
+        "steam_167": "0x0063F000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30302,
+      "name": "Wall_SetStateToHostMySimInvite",
+      "cpp_identifier": "Wall_SetStateToHostMySimInvite",
+      "kind": "function",
+      "signature": "void Wall_SetStateToHostMySimInvite(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/PassportManager/Wall/SetStateToHostMySimInvite'",
+      "rvas": {
+        "retail_167": "0x0063E0F0",
+        "steam_167": "0x0063F7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30306,
+      "name": "ProfileManager_AddOnlineProfile",
+      "cpp_identifier": "ProfileManager_AddOnlineProfile",
+      "kind": "function",
+      "signature": "int ProfileManager_AddOnlineProfile(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/ProfileManager/AddOnlineProfile'",
+      "rvas": {
+        "retail_167": "0x0063E4F0",
+        "steam_167": "0x0063FBC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30332,
+      "name": "SystemPostWall_GetSystemPostsFromCrossroads",
+      "cpp_identifier": "SystemPostWall_GetSystemPostsFromCrossroads",
+      "kind": "function",
+      "signature": "void SystemPostWall_GetSystemPostsFromCrossroads(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/SystemPostWall/GetSystemPostsFromCrossroads'",
+      "rvas": {
+        "retail_167": "0x0063ED90",
+        "steam_167": "0x00640450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30333,
+      "name": "Wall_GetWallFromCrossroadsInternal",
+      "cpp_identifier": "Wall_GetWallFromCrossroadsInternal",
+      "kind": "function",
+      "signature": "void Wall_GetWallFromCrossroadsInternal(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/GetWallFromCrossroadsInternal'",
+      "rvas": {
+        "retail_167": "0x0063EEE0",
+        "steam_167": "0x006405A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30334,
+      "name": "LikeSystemPost_Alloc",
+      "cpp_identifier": "LikeSystemPost_Alloc",
+      "kind": "function",
+      "signature": "uint32_t LikeSystemPost_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/SystemPostWall/LikeSystemPost'",
+      "rvas": {
+        "retail_167": "0x0063EFA0",
+        "steam_167": "0x00640660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30335,
+      "name": "Wall_AddSystemPost",
+      "cpp_identifier": "Wall_AddSystemPost",
+      "kind": "function",
+      "signature": "int * Wall_AddSystemPost(int param_1,int param_2,int param_3,int param_4,int param_5,uint8_t param_6,int param_7,int param_8,int param_9,int param_10,int param_11,int param_12)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/AddSystemPost'",
+      "rvas": {
+        "retail_167": "0x0063F070",
+        "steam_167": "0x00640730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30401,
+      "name": "Wall_DeletePost",
+      "cpp_identifier": "Wall_DeletePost",
+      "kind": "function",
+      "signature": "uint32_t Wall_DeletePost(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/DeletePost'",
+      "rvas": {
+        "retail_167": "0x006414F0",
+        "steam_167": "0x00642BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30402,
+      "name": "Wall_SendPostImage",
+      "cpp_identifier": "Wall_SendPostImage",
+      "kind": "function",
+      "signature": "uint32_t Wall_SendPostImage(uint32_t param_1,char *param_2,uint8_t param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/SendPostImage'",
+      "rvas": {
+        "retail_167": "0x006416E0",
+        "steam_167": "0x00642DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30404,
+      "name": "LikeComment_Alloc",
+      "cpp_identifier": "LikeComment_Alloc",
+      "kind": "function",
+      "signature": "uint32_t LikeComment_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/LikeComment'",
+      "rvas": {
+        "retail_167": "0x006419C0",
+        "steam_167": "0x00643080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30405,
+      "name": "Wall_SendDirectMessage",
+      "cpp_identifier": "Wall_SendDirectMessage",
+      "kind": "function",
+      "signature": "uint32_t Wall_SendDirectMessage(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/SendDirectMessage'",
+      "rvas": {
+        "retail_167": "0x00641AF0",
+        "steam_167": "0x006431B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30406,
+      "name": "Wall_SendHelpWanted",
+      "cpp_identifier": "Wall_SendHelpWanted",
+      "kind": "function",
+      "signature": "uint32_t Wall_SendHelpWanted(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,int param_8)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/SendHelpWanted'",
+      "rvas": {
+        "retail_167": "0x00641BF0",
+        "steam_167": "0x006432B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30408,
+      "name": "Wall_SetLastPostTNSId",
+      "cpp_identifier": "Wall_SetLastPostTNSId",
+      "kind": "function",
+      "signature": "void Wall_SetLastPostTNSId(uint32_t param_1,char param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Crossroads/Wall/SetLastPostTNSId'",
+      "rvas": {
+        "retail_167": "0x00641DD0",
+        "steam_167": "0x00643490",
         "ea_169": null,
         "origin_169": null
       }
@@ -99978,6 +101112,62 @@
       }
     },
     {
+      "id": 30834,
+      "name": "DesignModeSwap_SetFloorValues",
+      "cpp_identifier": "DesignModeSwap_SetFloorValues",
+      "kind": "function",
+      "signature": "void DesignModeSwap_SetFloorValues(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/DesignModeSwap/SetFloorValues'",
+      "rvas": {
+        "retail_167": "0x0065E690",
+        "steam_167": "0x0065FDB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30835,
+      "name": "DesignModeSwap_SetWallValues",
+      "cpp_identifier": "DesignModeSwap_SetWallValues",
+      "kind": "function",
+      "signature": "void DesignModeSwap_SetWallValues(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/DesignModeSwap/SetWallValues'",
+      "rvas": {
+        "retail_167": "0x0065E8E0",
+        "steam_167": "0x00660000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30836,
+      "name": "DesignModeSwap_SetFenceValues",
+      "cpp_identifier": "DesignModeSwap_SetFenceValues",
+      "kind": "function",
+      "signature": "void DesignModeSwap_SetFenceValues(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/DesignModeSwap/SetFenceValues'",
+      "rvas": {
+        "retail_167": "0x0065EAA0",
+        "steam_167": "0x006601C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30837,
+      "name": "DesignModeSwap_SetStiltedFoundationValues",
+      "cpp_identifier": "DesignModeSwap_SetStiltedFoundationValues",
+      "kind": "function",
+      "signature": "void DesignModeSwap_SetStiltedFoundationValues(int param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/DesignModeSwap/SetStiltedFoundationValues'",
+      "rvas": {
+        "retail_167": "0x0065EBE0",
+        "steam_167": "0x00660300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30842,
       "name": "World_DesignModeSwap_SetSourceBuildBuy",
       "cpp_identifier": "World_DesignModeSwap_SetSourceBuildBuy",
@@ -100169,6 +101359,20 @@
       "rvas": {
         "retail_167": "0x00664840",
         "steam_167": "0x00666010",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30945,
+      "name": "FencePostResourceKeyMap_Alloc",
+      "cpp_identifier": "FencePostResourceKeyMap_Alloc",
+      "kind": "function",
+      "signature": "void FencePostResourceKeyMap_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lot/FencePostLayer/FencePostResourceKeyMap'",
+      "rvas": {
+        "retail_167": "0x006662F0",
+        "steam_167": "0x00667A50",
         "ea_169": null,
         "origin_169": null
       }
@@ -100393,6 +101597,20 @@
       "rvas": {
         "retail_167": "0x001CA970",
         "steam_167": "0x006725E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31183,
+      "name": "WallGraph_Alloc",
+      "cpp_identifier": "WallGraph_Alloc",
+      "kind": "function",
+      "signature": "void WallGraph_Alloc(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/FloorEdgeSnowRenderer/WallGraph'",
+      "rvas": {
+        "retail_167": "0x00673F50",
+        "steam_167": "0x00675BB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -100897,6 +102115,34 @@
       "rvas": {
         "retail_167": "0x006841A0",
         "steam_167": "0x00685E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31406,
+      "name": "SubsetQuads_Alloc",
+      "cpp_identifier": "SubsetQuads_Alloc",
+      "kind": "function",
+      "signature": "char SubsetQuads_Alloc(char *param_1,int *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/FloorGeometry/SubsetQuads'",
+      "rvas": {
+        "retail_167": "0x00687A30",
+        "steam_167": "0x006893A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31409,
+      "name": "SubsetInfo_Alloc",
+      "cpp_identifier": "SubsetInfo_Alloc",
+      "kind": "function",
+      "signature": "void SubsetInfo_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/FloorGeometry/SubsetInfo'",
+      "rvas": {
+        "retail_167": "0x00687D80",
+        "steam_167": "0x006896F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -102185,6 +103431,20 @@
       "rvas": {
         "retail_167": "0x006AB1B0",
         "steam_167": "0x006ACA30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31971,
+      "name": "World_LoadSaveManager",
+      "cpp_identifier": "World_LoadSaveManager",
+      "kind": "function",
+      "signature": "uint8_t World_LoadSaveManager(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/LoadSaveManager'",
+      "rvas": {
+        "retail_167": "0x006AB6E0",
+        "steam_167": "0x006ACF60",
         "ea_169": null,
         "origin_169": null
       }
@@ -104402,6 +105662,20 @@
       }
     },
     {
+      "id": 32509,
+      "name": "CustomErrorString_Alloc",
+      "cpp_identifier": "CustomErrorString_Alloc",
+      "kind": "function",
+      "signature": "void CustomErrorString_Alloc(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lot/LotEditError/CustomErrorString'",
+      "rvas": {
+        "retail_167": "0x006D7110",
+        "steam_167": "0x006D8040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32510,
       "name": "BuildEditError_FormatText",
       "cpp_identifier": "BuildEditError_FormatText",
@@ -104607,6 +105881,20 @@
       "rvas": {
         "retail_167": "0x006E0B10",
         "steam_167": "0x006E1B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32738,
+      "name": "LotWeatherRenderData_Alloc",
+      "cpp_identifier": "LotWeatherRenderData_Alloc",
+      "kind": "function",
+      "signature": "void LotWeatherRenderData_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/LotWeatherRenderData'",
+      "rvas": {
+        "retail_167": "0x006E2BE0",
+        "steam_167": "0x006E3C50",
         "ea_169": null,
         "origin_169": null
       }
@@ -105377,6 +106665,20 @@
       "rvas": {
         "retail_167": "0x006F8ED0",
         "steam_167": "0x006FA890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33110,
+      "name": "LotWaterRendererSubset_Alloc",
+      "cpp_identifier": "LotWaterRendererSubset_Alloc",
+      "kind": "function",
+      "signature": "void LotWaterRendererSubset_Alloc(char *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/LotWaterRenderer/Subset'",
+      "rvas": {
+        "retail_167": "0x006FA6B0",
+        "steam_167": "0x006FC070",
         "ea_169": null,
         "origin_169": null
       }
@@ -106287,6 +107589,20 @@
       "rvas": {
         "retail_167": "0x00718BE0",
         "steam_167": "0x0071A440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33557,
+      "name": "ModularStairsManagerMsgData_Alloc",
+      "cpp_identifier": "ModularStairsManagerMsgData_Alloc",
+      "kind": "function",
+      "signature": "void ModularStairsManagerMsgData_Alloc(int param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lot/ModularStairsManager/MsgData'",
+      "rvas": {
+        "retail_167": "0x00719340",
+        "steam_167": "0x0071ABA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -108126,6 +109442,20 @@
       }
     },
     {
+      "id": 34269,
+      "name": "WaterLevel_Alloc",
+      "cpp_identifier": "WaterLevel_Alloc",
+      "kind": "function",
+      "signature": "void WaterLevel_Alloc(int param_1,int param_2,float param_3,int *param_4)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Misc/Pond/WaterLevel'",
+      "rvas": {
+        "retail_167": "0x007616E0",
+        "steam_167": "0x00762E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34296,
       "name": "LotPonds_WriteScriptInfo",
       "cpp_identifier": "LotPonds_WriteScriptInfo",
@@ -108532,6 +109862,20 @@
       }
     },
     {
+      "id": 34441,
+      "name": "RectMergeUtil_Alloc",
+      "cpp_identifier": "RectMergeUtil_Alloc",
+      "kind": "function",
+      "signature": "void RectMergeUtil_Alloc(uint32_t *****param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/RectMergeUtil'",
+      "rvas": {
+        "retail_167": "0x0076F660",
+        "steam_167": "0x00770A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34445,
       "name": "WallPatternMap_WriteResource",
       "cpp_identifier": "WallPatternMap_WriteResource",
@@ -108756,6 +110100,34 @@
       }
     },
     {
+      "id": 34746,
+      "name": "LODCreator_BuildPagodaMansardRoof",
+      "cpp_identifier": "LODCreator_BuildPagodaMansardRoof",
+      "kind": "function",
+      "signature": "void LODCreator_BuildPagodaMansardRoof(int *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/Roof/LODCreator/BuildPagodaMansardRoof'",
+      "rvas": {
+        "retail_167": "0x00793C40",
+        "steam_167": "0x007953B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34747,
+      "name": "LODCreator_BuildDiagonalPagodaMansardRoof",
+      "cpp_identifier": "LODCreator_BuildDiagonalPagodaMansardRoof",
+      "kind": "function",
+      "signature": "void LODCreator_BuildDiagonalPagodaMansardRoof(int *param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/Roof/LODCreator/BuildDiagonalPagodaMansardRoof'",
+      "rvas": {
+        "retail_167": "0x00793EE0",
+        "steam_167": "0x00795650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34755,
       "name": "World_LotGetAutoRoofStyle",
       "cpp_identifier": "World_LotGetAutoRoofStyle",
@@ -108975,6 +110347,20 @@
       "rvas": {
         "retail_167": "0x00104FC0",
         "steam_167": "0x0079C560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34918,
+      "name": "BaseRoofRenderer_SetupModelBuilder",
+      "cpp_identifier": "BaseRoofRenderer_SetupModelBuilder",
+      "kind": "function",
+      "signature": "void BaseRoofRenderer_SetupModelBuilder(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'LotRenderer/BaseRoofRenderer/SetupModelBuilder'",
+      "rvas": {
+        "retail_167": "0x0079CDE0",
+        "steam_167": "0x0079E3A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -109269,6 +110655,20 @@
       "rvas": {
         "retail_167": "0x007F6970",
         "steam_167": "0x007F7E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35411,
+      "name": "RoofTypes_CreatingNewRoof",
+      "cpp_identifier": "RoofTypes_CreatingNewRoof",
+      "kind": "function",
+      "signature": "void RoofTypes_CreatingNewRoof(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lot/RoofTypes/CreatingNewRoof'",
+      "rvas": {
+        "retail_167": "0x008024F0",
+        "steam_167": "0x008039D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -109764,6 +111164,20 @@
       }
     },
     {
+      "id": 35659,
+      "name": "MoonVertexBuffer_Alloc",
+      "cpp_identifier": "MoonVertexBuffer_Alloc",
+      "kind": "function",
+      "signature": "uint32_t MoonVertexBuffer_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Misc/Weather/Sky/MoonVertexBuffer'",
+      "rvas": {
+        "retail_167": "0x0080FF00",
+        "steam_167": "0x00811520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35791,
       "name": "NameGuidMapsService_Dtor",
       "cpp_identifier": "NameGuidMapsService_Dtor",
@@ -109829,6 +111243,20 @@
       "rvas": {
         "retail_167": "0x00820960",
         "steam_167": "0x00821FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35889,
+      "name": "LayerMap_Alloc",
+      "cpp_identifier": "LayerMap_Alloc",
+      "kind": "function",
+      "signature": "uint32_t LayerMap_Alloc(int *param_1,uint8_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Terrain/BlendMap/LayerMap'",
+      "rvas": {
+        "retail_167": "0x00821740",
+        "steam_167": "0x00822DD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -109988,6 +111416,20 @@
       }
     },
     {
+      "id": 35941,
+      "name": "PackedNormalMap_Alloc",
+      "cpp_identifier": "PackedNormalMap_Alloc",
+      "kind": "function",
+      "signature": "uint8_t PackedNormalMap_Alloc(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'TerrainBuilder/PackedNormalMap'",
+      "rvas": {
+        "retail_167": "0x008246A0",
+        "steam_167": "0x00825C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35943,
       "name": "TerrainQuadMesh_Create",
       "cpp_identifier": "TerrainQuadMesh_Create",
@@ -110067,6 +111509,20 @@
       "rvas": {
         "retail_167": "0x00828C50",
         "steam_167": "0x0082A1F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35985,
+      "name": "HeightMap_Alloc",
+      "cpp_identifier": "HeightMap_Alloc",
+      "kind": "function",
+      "signature": "int HeightMap_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Terrain/TerrainData/HeightMap'",
+      "rvas": {
+        "retail_167": "0x00828E80",
+        "steam_167": "0x0082A370",
         "ea_169": null,
         "origin_169": null
       }
@@ -111710,6 +113166,20 @@
       }
     },
     {
+      "id": 37098,
+      "name": "TuningData_Alloc",
+      "cpp_identifier": "TuningData_Alloc",
+      "kind": "function",
+      "signature": "uint8_t TuningData_Alloc(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Objects/TuningData'",
+      "rvas": {
+        "retail_167": "0x00871F90",
+        "steam_167": "0x00872170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37115,
       "name": "World_IsSimNearShoreline",
       "cpp_identifier": "World_IsSimNearShoreline",
@@ -111845,6 +113315,20 @@
       "rvas": {
         "retail_167": "0x0087E230",
         "steam_167": "0x0087E320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37205,
+      "name": "TexturePool_Alloc",
+      "cpp_identifier": "TexturePool_Alloc",
+      "kind": "function",
+      "signature": "void TexturePool_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Terrain/TexturePool'",
+      "rvas": {
+        "retail_167": "0x0087E4D0",
+        "steam_167": "0x0087E5C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -114370,6 +115854,20 @@
       }
     },
     {
+      "id": 37919,
+      "name": "UserToolUndoableCurvedPool_Alloc",
+      "cpp_identifier": "UserToolUndoableCurvedPool_Alloc",
+      "kind": "function",
+      "signature": "void UserToolUndoableCurvedPool_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'BlueprintHelper/RealizeCurvedPools/UserToolUndoableCurvedPool'",
+      "rvas": {
+        "retail_167": "0x008A0190",
+        "steam_167": "0x008A0330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37977,
       "name": "DeckPlacement_QueueFloorVisibilityRectangle",
       "cpp_identifier": "DeckPlacement_QueueFloorVisibilityRectangle",
@@ -114832,6 +116330,34 @@
       }
     },
     {
+      "id": 38574,
+      "name": "UndoableObject_Alloc",
+      "cpp_identifier": "UndoableObject_Alloc",
+      "kind": "function",
+      "signature": "void UndoableObject_Alloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/UserToolFireplace/DestroyObject/UndoableObject'",
+      "rvas": {
+        "retail_167": "0x008DFF60",
+        "steam_167": "0x008E0070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38589,
+      "name": "ModifyExistingFireplace_NewUndoableFireplace",
+      "cpp_identifier": "ModifyExistingFireplace_NewUndoableFireplace",
+      "kind": "function",
+      "signature": "void ModifyExistingFireplace_NewUndoableFireplace(uint32_t param_1,uint32_t param_2,uint32_t param_3,int *param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/UserToolFireplace/ModifyExistingFireplace/NewUndoableFireplace'",
+      "rvas": {
+        "retail_167": "0x008E0DB0",
+        "steam_167": "0x008E0EC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38594,
       "name": "FireplaceTool_TryPlaceChimney",
       "cpp_identifier": "FireplaceTool_TryPlaceChimney",
@@ -114883,6 +116409,20 @@
       "rvas": {
         "retail_167": "0x008E5D10",
         "steam_167": "0x008E5E20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38639,
+      "name": "UserToolMessageHandler_Create",
+      "cpp_identifier": "UserToolMessageHandler_Create",
+      "kind": "function",
+      "signature": "void UserToolMessageHandler_Create(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/UserToolMessageHandler'",
+      "rvas": {
+        "retail_167": "0x008E6BC0",
+        "steam_167": "0x008E6D10",
         "ea_169": null,
         "origin_169": null
       }
@@ -115448,6 +116988,20 @@
       }
     },
     {
+      "id": 38894,
+      "name": "UserToolWallDrag_Alloc",
+      "cpp_identifier": "UserToolWallDrag_Alloc",
+      "kind": "function",
+      "signature": "void UserToolWallDrag_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/UserToolWallDrag'",
+      "rvas": {
+        "retail_167": "0x008FB6E0",
+        "steam_167": "0x008FB790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38908,
       "name": "ObjectTool_UpdateHeldCursor",
       "cpp_identifier": "ObjectTool_UpdateHeldCursor",
@@ -115471,6 +117025,20 @@
       "rvas": {
         "retail_167": "0x008FCA50",
         "steam_167": "0x008FCB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38916,
+      "name": "UserToolUndoableModelSwap_Alloc",
+      "cpp_identifier": "UserToolUndoableModelSwap_Alloc",
+      "kind": "function",
+      "signature": "uint32_t UserToolUndoableModelSwap_Alloc(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/Object/ObjectUndoable/UserToolUndoableModelSwap'",
+      "rvas": {
+        "retail_167": "0x008FD6E0",
+        "steam_167": "0x008FD790",
         "ea_169": null,
         "origin_169": null
       }
@@ -115863,6 +117431,20 @@
       "rvas": {
         "retail_167": "0x0090EFE0",
         "steam_167": "0x0090F120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39123,
+      "name": "BasementUndoable_Alloc",
+      "cpp_identifier": "BasementUndoable_Alloc",
+      "kind": "function",
+      "signature": "void BasementUndoable_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/SledgeHammer/BasementUndoable'",
+      "rvas": {
+        "retail_167": "0x00913FC0",
+        "steam_167": "0x009140D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -116708,6 +118290,20 @@
       }
     },
     {
+      "id": 39669,
+      "name": "WallPlacementHelper_Create",
+      "cpp_identifier": "WallPlacementHelper_Create",
+      "kind": "function",
+      "signature": "void WallPlacementHelper_Create(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/UndoableWallDrag/WallPlacementHelper'",
+      "rvas": {
+        "retail_167": "0x009305C0",
+        "steam_167": "0x009302F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39724,
       "name": "UInt32PairMap_Find",
       "cpp_identifier": "UInt32PairMap_Find",
@@ -116913,6 +118509,20 @@
       "rvas": {
         "retail_167": "0x00940660",
         "steam_167": "0x00940410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39895,
+      "name": "UserToolWorldLotOperations_TryPlace",
+      "cpp_identifier": "UserToolWorldLotOperations_TryPlace",
+      "kind": "function",
+      "signature": "uint32_t UserToolWorldLotOperations_TryPlace(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Scratch/UserToolWorldLotOperations/TryPlace'",
+      "rvas": {
+        "retail_167": "0x00942A90",
+        "steam_167": "0x00942870",
         "ea_169": null,
         "origin_169": null
       }
@@ -117949,6 +119559,20 @@
       "rvas": {
         "retail_167": "0x009644B0",
         "steam_167": "0x00964370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40304,
+      "name": "ThumbnailValidationResource_Alloc",
+      "cpp_identifier": "ThumbnailValidationResource_Alloc",
+      "kind": "function",
+      "signature": "uint32_t * ThumbnailValidationResource_Alloc(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/Thumbnails/ThumbnailValidationResourceFactory/ThumbnailValidationResource'",
+      "rvas": {
+        "retail_167": "0x00964540",
+        "steam_167": "0x00964400",
         "ea_169": null,
         "origin_169": null
       }
@@ -146481,6 +148105,76 @@
       "rvas": {
         "retail_167": "0x00C32570",
         "steam_167": "0x00C31550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51773,
+      "name": "vt_Sequence",
+      "cpp_identifier": "vt_Sequence",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for 'Animation/RandomClipController/Sequence' (written by Sequence_Create)",
+      "rvas": {
+        "retail_167": "0x00BC3040",
+        "steam_167": "0x00BC1FD8",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51774,
+      "name": "vt_PooledMesh",
+      "cpp_identifier": "vt_PooledMesh",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for 'Renderer/MeshPool/PooledMesh' (written by PooledMesh_Create)",
+      "rvas": {
+        "retail_167": "0x00BF701C",
+        "steam_167": "0x00BF5FAC",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51775,
+      "name": "vt_XMLWriter",
+      "cpp_identifier": "vt_XMLWriter",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for 'Services/XmlStreamAdapter/XML Writer' (written by XMLWriter_Create)",
+      "rvas": {
+        "retail_167": "0x00C1B7EC",
+        "steam_167": "0x00C1A774",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51776,
+      "name": "vt_UserToolMessageHandler",
+      "cpp_identifier": "vt_UserToolMessageHandler",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for 'UserTool/UserToolMessageHandler' (written by UserToolMessageHandler_Create)",
+      "rvas": {
+        "retail_167": "0x00C81550",
+        "steam_167": "0x00C80518",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51777,
+      "name": "vt_WallPlacementHelper",
+      "cpp_identifier": "vt_WallPlacementHelper",
+      "kind": "vtable",
+      "signature": "",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Primary vtable for 'UserTool/UndoableWallDrag/WallPlacementHelper' (written by WallPlacementHelper_Create)",
+      "rvas": {
+        "retail_167": "0x00C87A58",
+        "steam_167": "0x00C86A18",
         "ea_169": null,
         "origin_169": null
       }
