@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 57u;
+inline constexpr uint32_t kDatabaseRevision = 58u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -15928,6 +15928,11 @@ inline constexpr uint32_t RWFS_IOThread_Main = 3210u;
 // RVAs: retail_167=0x00001EF0, steam_167=0x00001EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RwFileSystem_Manager_Allocate = 3213u;
 
+// [function] RwFileSystem_Manager_Free | void RwFileSystem_Manager_Free(uint32_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Frees param_1 through the RwFileSystemManager allocator global DAT_011B058C vtable slot +0xc, paired with neighbor RwFileSystem_Manager_Allocate.
+// RVAs: retail_167=0x00001F10, steam_167=0x00001F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystem_Manager_Free = 3214u;
+
 // [function] RwCore_FilesystemManager_Create | uint32_t RwCore_FilesystemManager_Create(int param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Stores the allocator and allocates/initializes the 0x48-byte singleton manager tagged 'Services/rw/core/filesystem/Manager/Allocate'.
 // RVAs: retail_167=0x00002100, steam_167=0x00002100, ea_169=unmapped, origin_169=unmapped
@@ -15947,6 +15952,11 @@ inline constexpr uint32_t RwFileSystemManager_Allocate = 3224u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates RenderWare filesystem manager buffers under 'Services/rw/core/filesystem/Manager/Allocate', registers 'null:', and records GetCurrentDirectoryA.
 // RVAs: retail_167=0x00002410, steam_167=0x00002410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RwFileSystemManager_Init = 3227u;
+
+// [function] RwFileSystemManager_Shutdown | void RwFileSystemManager_Shutdown(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Destroys and frees the DAT_011B0588 singleton via DAT_011B058C slot +0xc and clears both globals, called from ResourceSystem_ShutdownServices and paired with RwFileSystemManager_Init.
+// RVAs: retail_167=0x000024B0, steam_167=0x000024B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RwFileSystemManager_Shutdown = 3228u;
 
 // [function] ArgScript_CountTokens | int ArgScript_CountTokens(char *param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Counts whitespace-separated tokens in an ArgScript line while respecting double-quoted strings and nested parentheses; called by ArgScript_MetaParticleForce_ParseLine.
@@ -25348,6 +25358,21 @@ inline constexpr uint32_t EAIO_FnMatch_RangeMatchW = 6942u;
 // RVAs: retail_167=0x000DFB40, steam_167=0x000DF6C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_FnMatch16 = 6943u;
 
+// [function] EAIO_Path_CompareW | uint32_t EAIO_Path_CompareW(short *param_1,short *param_2,short *param_3,short *param_4)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Compares two 16-bit path ranges using the _DAT_011c8e2c end sentinel and treating '\\' (0x5c) and '/' (0x2f) as equivalent separators.
+// RVAs: retail_167=0x000DFE80, steam_167=0x000DFA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_CompareW = 6946u;
+
+// [function] EAIO_Path_FindComponentW | short * EAIO_Path_FindComponentW(short *param_1,short *param_2)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Skips an optional leading UNC "\\\\" prefix and advances a 16-bit path pointer past the next '\\', '/', or ':' using _DAT_011c8e2c; called by EAIO_Path_GetPathComponentStart and EAIO_Path_GetPathComponentEnd.
+// RVAs: retail_167=0x000DFF30, steam_167=0x000DFAB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_FindComponentW = 6947u;
+
+// [function] EAIO_Path_FindComponent | char * EAIO_Path_FindComponent(char *param_1,char *param_2)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: 8-bit counterpart to EAIO_Path_FindComponentW using _DAT_011c8e30 sentinel, advancing past optional "\\\\" and the next '\\', '/', or ':'.
+// RVAs: retail_167=0x000DFFB0, steam_167=0x000DFB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_FindComponent = 6948u;
+
 // [function] EAIO_Path_FindComponentR | short * EAIO_Path_FindComponentR(short *param_1,short *param_2)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Scans a UTF-16 path range backward skipping trailing '/', '\', and ':' to the start of the previous component while preserving leading UNC '\\' or '//'.
 // RVAs: retail_167=0x000E0020, steam_167=0x000DFBA0, ea_169=unmapped, origin_169=unmapped
@@ -25392,6 +25417,16 @@ inline constexpr uint32_t EAIO_NormalizePathSeparatorsW = 6958u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Grows a UTF-16 basic_string buffer when mpEnd + 2 == mpCapacity, appends one char16_t element, and writes the trailing 2-byte null terminator.
 // RVAs: retail_167=0x000E0700, steam_167=0x000E0280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_BasicString16_PushBack = 6962u;
+
+// [function] EAIO_Path_JoinW | int * EAIO_Path_JoinW(int *param_1,short *param_2,short *param_3)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Joins a 16-bit path segment using _DAT_011c8e2c, replacing destination if rooted or ensuring a trailing '\\' via EASTL_BasicString16_PushBack(0x5c) before appending; called by EAIO_MakeTempPathNameW.
+// RVAs: retail_167=0x000E0850, steam_167=0x000E0340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_JoinW = 6964u;
+
+// [function] EAIO_Path_Join | int * EAIO_Path_Join(int *param_1,char *param_2,char *param_3)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: 8-bit counterpart to EAIO_Path_JoinW using _DAT_011c8e30 sentinel; called by EAIO_MakeTempPathName.
+// RVAs: retail_167=0x000E0910, steam_167=0x000E0400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_Join = 6965u;
 
 // [function] EASTL_UpperBoundUInt32 | void EASTL_UpperBoundUInt32(int param_1,int param_2,uint32_t *param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Performs binary search over a sorted uint32_t range advancing past elements <= *param_3, matching eastl::upper_bound.
@@ -26538,6 +26573,11 @@ inline constexpr uint32_t Variant_ConstructDouble = 7464u;
 // RVAs: retail_167=0x000F64B0, steam_167=0x000F62C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Variant_Assign = 7466u;
 
+// [function] OperationDispatch_GetHandler | void * OperationDispatch_GetHandler(int param_1,uint16_t param_2)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Looks up a handler callback in the 32x32 table at 0x11cc928 or fallback hash table (DAT_0114DA14/DAT_0114DA18), returning s3al_fn_7472 if missing; registered by OperationDispatch_InitTable and paired with OperationDispatch_SetHandler.
+// RVAs: retail_167=0x000F9940, steam_167=0x000F9750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OperationDispatch_GetHandler = 7473u;
+
 // [function] OperationDispatch_SetHandler | uint32_t OperationDispatch_SetHandler(int param_1,uint32_t param_2,uint32_t param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Stores a handler function pointer for (op, typeId) in the 32x32 table at 0x011cc928 or overflow hash map, returning the previous handler.
 // RVAs: retail_167=0x000F9A60, steam_167=0x000F9870, ea_169=unmapped, origin_169=unmapped
@@ -26957,6 +26997,11 @@ inline constexpr uint32_t UInt128_Equal = 7621u;
 // Wave 69: Compares two 128-bit values (4 dwords) for inequality, returning 0 if equal and 1 if different.
 // RVAs: retail_167=0x00100D20, steam_167=0x00100AF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UInt128_NotEqual = 7622u;
+
+// [function] Net_ParseIPv4Address | uint32_t Net_ParseIPv4Address(char *param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Parses a dotted IPv4 address string via inet_addr or a pure decimal integer via atoi and 32-bit byte-swap (returning 0xffffffff on non-digits), adjacent to Net_GetHostName at 0x001021E0.
+// RVAs: retail_167=0x00102100, steam_167=0x00101ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Net_ParseIPv4Address = 7637u;
 
 // [function] Net_GetHostName | bool Net_GetHostName(uint32_t param_1,uint32_t param_2)
 // Wave 91: parallel sandwiched (100% named callers & callees): Boolean wrapper returning gethostname(param_1, param_2) == 0, adjacent to NetSocket_CreateWithIoctl (0x00102200).
@@ -33013,6 +33058,11 @@ inline constexpr uint32_t GameConfig_AddModFileName = 11073u;
 // RVAs: retail_167=0x00196B80, steam_167=0x001961C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceCfg_ParseGameDataPaths = 11074u;
 
+// [function] CanvasMsgHandler_Destroy | void CanvasMsgHandler_Destroy(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Unregisters _DAT_011cf2bc from _DAT_011cebd0 message handler (0x1ee100c) and invokes its deleting destructor; paired with CanvasMsgHandler_Create and CanvasMsgHandler_Get.
+// RVAs: retail_167=0x00198F20, steam_167=0x00198560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CanvasMsgHandler_Destroy = 11076u;
+
 // [function] InputService_PreShutdown | void __thiscall InputService_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_InputService
 // RVAs: retail_167=0x00199010, steam_167=0x00198650, ea_169=unmapped, origin_169=unmapped
@@ -33022,6 +33072,11 @@ inline constexpr uint32_t InputService_PreShutdown = 11077u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_InputService
 // RVAs: retail_167=0x00199020, steam_167=0x00198660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputService_Update = 11078u;
+
+// [function] InputService_Get | uint32_t InputService_Get(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the InputService singleton pointer _DAT_011cf2c0 alongside InputService_PreShutdown, InputService_Update, and InputService_HandleMessage.
+// RVAs: retail_167=0x00199040, steam_167=0x00198680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputService_Get = 11079u;
 
 // [function] InputService_HandleMessage | uint32_t InputService_HandleMessage(int param_1,int param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_InputService slot 14: handles message 0x1ee100c subcodes 0x200 (marks handled), 0x501 (posts 0x502 via PostMessageA), and 0x502 (calls CanvasMsgHandler_SetSwallowMouseMove).
@@ -33087,6 +33142,11 @@ inline constexpr uint32_t JobManagerService_PreShutdown = 11096u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_JobManagerService
 // RVAs: retail_167=0x00199D70, steam_167=0x001993B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t JobManagerService_Shutdown = 11097u;
+
+// [function] JobManagerService_Get | uint32_t JobManagerService_Get(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the JobManagerService singleton pointer _DAT_011cf2c8, managed by JobService_InitializeAndPublishInterface and JobManagerService_Shutdown.
+// RVAs: retail_167=0x00199DA0, steam_167=0x001993E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t JobManagerService_Get = 11098u;
 
 // [function] JobManagerJobLink_Alloc | uint32_t JobManagerJobLink_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Services/JobManager/JobLink'
@@ -35778,10 +35838,25 @@ inline constexpr uint32_t CAS_PooledStrMap_Insert = 12789u;
 // RVAs: retail_167=0x001F54F0, steam_167=0x001F5040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CAS_DesignModePresetResource_StringPool_Construct = 12795u;
 
+// [function] CAS_DesignModePresetResource_StringPool_AddRef | void CAS_DesignModePresetResource_StringPool_AddRef(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Lazy-initializes CAS_DesignModePresetResource_StringPool via _DAT_011cf958, locks CS 0x11cf778, locates the entry with UInt32HashTable_Find, and increments its refcount at +0x14.
+// RVAs: retail_167=0x001F5590, steam_167=0x001F50E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_DesignModePresetResource_StringPool_AddRef = 12797u;
+
 // [function] CAS_DesignModePresetResource_StringPool_Find | void * CAS_DesignModePresetResource_StringPool_Find(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Thread-safely initializes the pool via CAS_DesignModePresetResource_StringPool_Construct (tag 'CAS/DesignModePresetResource'), looks up an entry under critical section, and increments its refcount or returns empty string.
 // RVAs: retail_167=0x001F5610, steam_167=0x001F5160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CAS_DesignModePresetResource_StringPool_Find = 12798u;
+
+// [function] CAS_DesignModePresetResource_StringPool_Release | void CAS_DesignModePresetResource_StringPool_Release(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Lazy-initializes CAS_DesignModePresetResource_StringPool via _DAT_011cf958, locks CS 0x11cf778, locates the entry with UInt32HashTable_Find, decrements its refcount at +0x14, and removes it when zero.
+// RVAs: retail_167=0x001F56E0, steam_167=0x001F5230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_DesignModePresetResource_StringPool_Release = 12799u;
+
+// [function] CAS_DesignModePresetResource_WriteString | void CAS_DesignModePresetResource_WriteString(int param_1,int param_2)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Writes a zero byte via Stream_WriteByte for a null handle or missing entry in CAS_DesignModePresetResource_StringPool (guarded by _DAT_011cf958 and CS 0x11cf778), paired with neighbor CAS_DesignModePresetResource_ReadString.
+// RVAs: retail_167=0x001F5780, steam_167=0x001F52D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_DesignModePresetResource_WriteString = 12800u;
 
 // [function] CAS_DesignModePresetResource_ReadString | uint32_t CAS_DesignModePresetResource_ReadString(int param_1,int *param_2)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Reads a compact/interned string from a stream using Stream_ReadByte and StreamReader_AccumulateStatus, backed by 'CAS/TempLoadString' and CAS_DesignModePresetResource_StringPool_Construct.
@@ -36342,6 +36417,11 @@ inline constexpr uint32_t TextureCompositor_CreateFromResourceStream = 13148u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns global g_MaterialTextureCompositor singleton pointer
 // RVAs: retail_167=0x00207F60, steam_167=0x002079C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialTextureCompositor_GetInstance = 13150u;
+
+// [function] TextureCompositorQueue_Get | uint32_t TextureCompositorQueue_Get(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the TextureCompositorQueue singleton pointer _DAT_011cfb84, managed by TextureCompositorQueue_Init and TextureCompositorQueue_Shutdown.
+// RVAs: retail_167=0x00207F80, steam_167=0x002079E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextureCompositorQueue_Get = 13152u;
 
 // [function] TextureCompositorQueue_PreShutdown | void __thiscall TextureCompositorQueue_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_TextureCompositorQueue
@@ -37013,15 +37093,30 @@ inline constexpr uint32_t VertexFormatCache_GetOrCreate = 13576u;
 // RVAs: retail_167=0x0021B2F0, steam_167=0x0021AC10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VertexFormatCache_Construct = 13579u;
 
+// [function] AStarGoalNode_Alloc | int * AStarGoalNode_Alloc(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Pops a node from the fixed allocator freelist at _DAT_011cff50 + 0x10 via PPMalloc_FixedAllocator_AddCore, paired with neighbor cAStarGoalNode_InitAllocator and AStarGoalNode_ctor.
+// RVAs: retail_167=0x0021B370, steam_167=0x0021AC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AStarGoalNode_Alloc = 13580u;
+
 // [function] cAStarGoalNode_InitAllocator | void cAStarGoalNode_InitAllocator(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x50-byte fixed pool allocator for 'Routing/cAStarGoalNode' tagged 'Routing/cAStarGoalNode/Allocator' in _DAT_011cff50 (called by PathPlanner_Reset).
 // RVAs: retail_167=0x0021B410, steam_167=0x0021AD30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t cAStarGoalNode_InitAllocator = 13581u;
 
+// [function] AStarGraphNode_Alloc | int * AStarGraphNode_Alloc(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Pops a node from the fixed allocator freelist at _DAT_011cff68 + 0x10 via PPMalloc_FixedAllocator_AddCore, paired with neighbor cAStarGraphNode_InitAllocator.
+// RVAs: retail_167=0x0021B5A0, steam_167=0x0021AE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AStarGraphNode_Alloc = 13583u;
+
 // [function] cAStarGraphNode_InitAllocator | void cAStarGraphNode_InitAllocator(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x40-byte fixed pool allocator tagged 'Routing/cAStarGraphNode/Allocator' in _DAT_011cff68 (called by PathPlanner_Reset).
 // RVAs: retail_167=0x0021B600, steam_167=0x0021AEE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t cAStarGraphNode_InitAllocator = 13585u;
+
+// [function] cAStarGraphNode_DestroyAllocator | void cAStarGraphNode_DestroyAllocator(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Destroys and frees the graph node fixed allocator singleton _DAT_011cff68 via Memory_FreeIfNonNull and clears it, called from PathPlanner_Reset and paired with cAStarGraphNode_InitAllocator.
+// RVAs: retail_167=0x0021B810, steam_167=0x0021B140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t cAStarGraphNode_DestroyAllocator = 13591u;
 
 // [function] AStarGraphNode_Destruct | void AStarGraphNode_Destruct(void)
 // Wave 73: Destructor tearing down vt_AStarGraphNode.
@@ -37047,6 +37142,11 @@ inline constexpr uint32_t AStarSearch_Initialize = 13630u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Routing/AStarSearch/{tmpNeighborCellRefs,tmpStack,tmpCellPosStack}'
 // RVAs: retail_167=0x0021ED90, steam_167=0x0021E500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Routing_AStarSearch = 13631u;
+
+// [function] AStarStartNode_Alloc | int * AStarStartNode_Alloc(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Pops a node from the fixed allocator freelist at _DAT_011cff90 + 0x10 via PPMalloc_FixedAllocator_AddCore, paired with neighbor cAStarStartNode_InitAllocator and AStarStartNode_ctor.
+// RVAs: retail_167=0x0021F420, steam_167=0x0021EB90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AStarStartNode_Alloc = 13632u;
 
 // [function] cAStarStartNode_InitAllocator | void cAStarStartNode_InitAllocator(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and initializes the 0x48-byte fixed pool allocator for 'Routing/cAStarStartNode' tagged 'Routing/cAStarStartNode/Allocator' in _DAT_011cff90 (called by PathPlanner_Reset).
@@ -37913,6 +38013,11 @@ inline constexpr uint32_t KDTreeFactory_VSlot13 = 14494u;
 // RVAs: retail_167=0x00280CA0, steam_167=0x00280880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t KDTreeFactory_VSlot14 = 14502u;
 
+// [function] LooseQuadTree_InsertNode | void LooseQuadTree_InsertNode(int param_1,int param_2,uint32_t param_3)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Descends LooseQuadTree nodes up to depth < 0xb using the 1.5x loose child-bounds test (s3al_fn_14509), called directly by LooseQuadTree_Insert.
+// RVAs: retail_167=0x002815F0, steam_167=0x002811D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LooseQuadTree_InsertNode = 14511u;
+
 // [function] LooseQuadTree_Construct | void LooseQuadTree_Construct(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs the loose quadtree (EASTL fixed_vector member and freelist-allocated root node), next to LooseQuadTree_Unlink/RayCast/Insert and called by Physics_Realm_Construct.
 // RVAs: retail_167=0x00281B90, steam_167=0x00281770, ea_169=unmapped, origin_169=unmapped
@@ -37922,6 +38027,11 @@ inline constexpr uint32_t LooseQuadTree_Construct = 14512u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Forwards param_1 to LooseQuadTree_Unlink and returns 1; called by Realm_RemoveShape.
 // RVAs: retail_167=0x00281DF0, steam_167=0x002819D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LooseQuadTree_Remove = 14513u;
+
+// [function] LooseQuadTree_Destruct | void LooseQuadTree_Destruct(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor that sets vtable &UNK_00ff0c0c, unlinks entries via LooseQuadTree_Unlink, returns root node in_ECX[2] to freelist _DAT_01159808, frees heap buffer in_ECX[6], and restores base vtable &UNK_0102bba4.
+// RVAs: retail_167=0x00281E00, steam_167=0x002819E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LooseQuadTree_Destruct = 14514u;
 
 // [function] LooseQuadTree_ReinsertFromWrapper | void LooseQuadTree_ReinsertFromWrapper(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Tail-jump thunk forwarding [this+0x04] to LooseQuadTree_Reinsert
@@ -40148,6 +40258,16 @@ inline constexpr uint32_t SceneLODScheduler_Update = 16584u;
 // RVAs: retail_167=0x002E8170, steam_167=0x002E8330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LoadPump_ReadFrameServiceGlobal = 16586u;
 
+// [function] LoadPump_SetFrameServiceGlobal | uint32_t LoadPump_SetFrameServiceGlobal(uint32_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Sets _DAT_011d2860 to param_1 and returns its previous value, paired with neighbor LoadPump_ReadFrameServiceGlobal and called by LoadingScreen_Present_A.
+// RVAs: retail_167=0x002E8180, steam_167=0x002E8340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LoadPump_SetFrameServiceGlobal = 16587u;
+
+// [function] SceneManager_IsCurrent | bool SceneManager_IsCurrent(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns whether this equals the global SceneManager singleton DAT_011D2868 shared by Renderer_SceneManager_Construct and SceneManager_dtor.
+// RVAs: retail_167=0x002E8190, steam_167=0x002E8350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneManager_IsCurrent = 16588u;
+
 // [function] Renderer_SetCurseLevel | void Renderer_SetCurseLevel(int param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Selects default day/night or 'CurseLevel1'/'CurseLevel2'/'CurseLevel3' setting into this+0x538 based on curse level (0..3); located between Renderer_SetRenderTime (0x002E8750) and Renderer_PostProcess (0x002E8820).
 // RVAs: retail_167=0x002E8770, steam_167=0x002E8940, ea_169=unmapped, origin_169=unmapped
@@ -40643,6 +40763,11 @@ inline constexpr uint32_t SculptureCaptureMessage_Send = 17097u;
 // RVAs: retail_167=0x0030AB10, steam_167=0x0030ABB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SculptureCapture_Enqueue = 17102u;
 
+// [function] Renderer_SculptureCapture_Shutdown | void Renderer_SculptureCapture_Shutdown(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by WorldManager_Shutdown; resets intrusive list DAT_0115c3b4 and unregisters message handlers 0xebde6e98/0x6b08859b on DAT_0115c3a4.
+// RVAs: retail_167=0x0030ACE0, steam_167=0x0030AD80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_SculptureCapture_Shutdown = 17105u;
+
 // [function] ShaderSystem_SelectByNameAndDeclaration | void * __cdecl ShaderSystem_SelectByNameAndDeclaration(char * param_1, void * vertexDeclaration, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0030BB50, steam_167=0x0030BBF0, ea_169=unmapped, origin_169=unmapped
@@ -40818,6 +40943,11 @@ inline constexpr uint32_t SpeedTreeService_Register = 17207u;
 // RVAs: retail_167=0x00312D50, steam_167=0x00312D40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Flora_UpdateCachedSpeedTreeCamera = 17208u;
 
+// [function] SpeedTreeService_Update | void SpeedTreeService_Update(uint32_t param_1,uint32_t param_2,float param_3)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by WorldService_Update; updates camera via Flora_UpdateCachedSpeedTreeCamera, wraps _DAT_011d3ab0 at 50000.0, and updates SpeedTree wind data in _DAT_0115c490.
+// RVAs: retail_167=0x00312F10, steam_167=0x00312F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTreeService_Update = 17209u;
+
 // [function] Flora_GetTreeTypeLodDistanceRecord | int __thiscall Flora_GetTreeTypeLodDistanceRecord(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00313100, steam_167=0x003130F0, ea_169=unmapped, origin_169=unmapped
@@ -40842,6 +40972,11 @@ inline constexpr uint32_t Flora_ReadLodDistanceAndAlphaEdgeConfig = 17224u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003135C0, steam_167=0x003135B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Flora_PrepareBatchLightWindAndDispatch = 17225u;
+
+// [function] SpeedTreeService_LoadWindParameters | void SpeedTreeService_LoadWindParameters(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by Seasons_RegisterTreeShaderInputs; loads resource at this+0x168 via ResourceSystem_Get and parses it with SpeedTree_ParseWindParameters.
+// RVAs: retail_167=0x00314250, steam_167=0x00314240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTreeService_LoadWindParameters = 17229u;
 
 // [function] Seasons_SpeedTree_HandleConfigMessage | void Seasons_SpeedTree_HandleConfigMessage(uint32_t param_1,int *param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Message listener registered/unregistered via vtable slot +0x24 in Seasons_RegisterTreeShaderInputs that references inline strings 'SpeedTree.ini' and 'Scale'.
@@ -42438,6 +42573,11 @@ inline constexpr uint32_t UiScriptEventRegistry_Register = 18148u;
 // RVAs: retail_167=0x003427A0, steam_167=0x00342590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_EventQueueInitializer = 18149u;
 
+// [function] EventQueue_Event_AllocFromPool | uint32_t * EventQueue_Event_AllocFromPool(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Freelist allocator counterpart to EventQueue_Event_FreeToPool; pops a node from _DAT_011d4f8c, increments _DAT_011d4fac, and grows via PPMalloc_FixedAllocator_AddCore.
+// RVAs: retail_167=0x003427B0, steam_167=0x003425A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EventQueue_Event_AllocFromPool = 18150u;
+
 // [function] EventQueue_Event_FreeToPool | void EventQueue_Event_FreeToPool(uint32_t *param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Called by EventQueue_Event_DeletingDtor; pushes param_1 onto the intrusive freelist head _DAT_011d4f8c and decrements the active count _DAT_011d4fac.
 // RVAs: retail_167=0x003427F0, steam_167=0x003425E0, ea_169=unmapped, origin_169=unmapped
@@ -42637,6 +42777,11 @@ inline constexpr uint32_t OnlineInformationManager_SendMemoryShareInfoMsg = 1821
 // Wave 86: parallel Steam-matched vtables & writers: Destroys the OnlineFeatures native script descriptor (vtable 0x00C03A74), unregistering its message listener and releasing _DAT_011d5000.
 // RVAs: retail_167=0x00346650, steam_167=0x00346450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineFeaturesNativeDescriptor_Destruct = 18224u;
+
+// [function] OnlineFeaturesHost_InvokeMemoryUploadStatusChangedCallback | void OnlineFeaturesHost_InvokeMemoryUploadStatusChangedCallback(uint32_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Invokes the registered callback handle _DAT_011d4ff8 (peer of IC_OnlineFeaturesHost_RegisterMemoryUploadStatusChangedCallback) on ScriptHost_GetWorld vtable+0x134 with 3 uint32 Variants.
+// RVAs: retail_167=0x00346730, steam_167=0x00346530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_InvokeMemoryUploadStatusChangedCallback = 18225u;
 
 // [function] OnlineFeaturesHost_SetCookieValueByKey | void OnlineFeaturesHost_SetCookieValueByKey(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_SetCookieValueByKey (callers=5)
@@ -43808,6 +43953,11 @@ inline constexpr uint32_t Swarm_SetEffectHeadlineTextureOverride = 18723u;
 // RVAs: retail_167=0x00376DA0, steam_167=0x00376AD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Scripting_RegisterSwarmHost = 18724u;
 
+// [function] SwarmScriptHost_InvokeCallbackMethod | uint32_t * SwarmScriptHost_InvokeCallbackMethod(uint32_t *param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by SwarmScriptHost_MessageListener_HandleMessage; fetches registered class/method strings from DAT_011d7958/DAT_011d7968 and invokes ScriptHost_GetWorld vtable+0x138.
+// RVAs: retail_167=0x00376DF0, steam_167=0x00376B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmScriptHost_InvokeCallbackMethod = 18725u;
+
 // [function] SwarmScriptHost_MessageListener_HandleMessage | uint32_t SwarmScriptHost_MessageListener_HandleMessage(int param_1,int param_2)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Slot 1/9 of vt_SwarmScriptHost_MessageListener; filters message ID 0x65e411b, assigns uint64 payload via Variant_AssignUInt64, invokes s3al_fn_18725, cleans up variants, and returns handled status.
 // RVAs: retail_167=0x00376ED0, steam_167=0x00376C00, ea_169=unmapped, origin_169=unmapped
@@ -44933,6 +45083,11 @@ inline constexpr uint32_t SpeedTree_ExportBillboardGeometry = 19422u;
 // RVAs: retail_167=0x003B8910, steam_167=0x003B85B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTree_LoadProjectedShadow = 19423u;
 
+// [function] SpeedTree_GetGlobalTextureVInversion | uint8_t SpeedTree_GetGlobalTextureVInversion(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns DAT_011d962d immediately preceding SpeedTree_SetGlobalTextureVInversion at 0x003B8AD0.
+// RVAs: retail_167=0x003B8AC0, steam_167=0x003B8760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_GetGlobalTextureVInversion = 19425u;
+
 // [function] SpeedTree_SetGlobalTextureVInversion | undefined __cdecl SpeedTree_SetGlobalTextureVInversion(undefined1 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003B8AD0, steam_167=0x003B8770, ea_169=unmapped, origin_169=unmapped
@@ -45012,6 +45167,11 @@ inline constexpr uint32_t SpeedTree_DeleteMatrixArray = 19455u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Frees the previous array, allocates param_1 entries tagged 'SpeedTree/Matrices', and initializes each matrix element.
 // RVAs: retail_167=0x003BA410, steam_167=0x003BA070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTree_MatrixArray_Resize = 19460u;
+
+// [function] SpeedTree_SetGlobalTime | void SpeedTree_SetGlobalTime(uint32_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Stores global SpeedTree time in _DAT_011d9640 and marks branch/frond/leaf wind geometry dirty across all instances in [_DAT_01164234, _DAT_01164238).
+// RVAs: retail_167=0x003BA460, steam_167=0x003BA0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpeedTree_SetGlobalTime = 19461u;
 
 // [function] SpeedTree_ReleaseBranchGeometry | void SpeedTree_ReleaseBranchGeometry(void)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Conditionally releases SpeedTree branch geometry tagged 'SpeedTree/BranchGeometry' from Flora_InitializeSpeciesGeometry.
@@ -47557,6 +47717,11 @@ inline constexpr uint32_t UIService_Shutdown = 20704u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and registers cursor providers tagged 'UI/WindowCursorProvider' and 'UI/WindowsHardwareCursorProvider' during UIService_Init.
 // RVAs: retail_167=0x003F1D00, steam_167=0x003F1910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIService_InitCursorProviders = 20705u;
+
+// [function] UiPresentation_ApplyDisplayMode | uint32_t UiPresentation_ApplyDisplayMode(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by UiPresentation_HandleDisplayModeMessages; applies resolution, fullscreen, and viewport via DeviceConfig_SetResolution, DeviceConfig_SetFullScreen, and Device_SetViewport.
+// RVAs: retail_167=0x003F1DD0, steam_167=0x003F19E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiPresentation_ApplyDisplayMode = 20707u;
 
 // [function] UiPresentation_HandleDisplayModeMessages | bool __thiscall UiPresentation_HandleDisplayModeMessages(pointer receiver, uint messageId, pointer payload)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -50338,6 +50503,16 @@ inline constexpr uint32_t Audio_Sound_Destruct = 22538u;
 // RVAs: retail_167=0x004710C0, steam_167=0x00471C20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_Sound_DeletingDtor = 22543u;
 
+// [function] SIGS_InvokePromptForCredentialsCallback | bool SIGS_InvokePromptForCredentialsCallback(uint32_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Callback thunk passed by SIGS_CallPromptForCredentialsFunction that invokes (*_DAT_011da618)(param_1) and returns whether the result is non-zero.
+// RVAs: retail_167=0x004722D0, steam_167=0x00472E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_InvokePromptForCredentialsCallback = 22559u;
+
+// [function] SIGS_SetPromptForCredentialsCallback | void SIGS_SetPromptForCredentialsCallback(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Registers the prompt-for-credentials callback pointer into _DAT_011da618 under critical section 0x11da628.
+// RVAs: retail_167=0x00472460, steam_167=0x00472FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_SetPromptForCredentialsCallback = 22562u;
+
 // [function] DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_HandlePromptForCredentialsResponse | undefined __cdecl DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_HandlePromptForCredentialsResponse(char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00472480, steam_167=0x00472FE0, ea_169=unmapped, origin_169=unmapped
@@ -50387,6 +50562,11 @@ inline constexpr uint32_t SIGS_DefaultSettings_Construct = 22619u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Guarded by initialized flag at +4, loads an embedded Win32 resource via FindResourceW/LoadResource/LockResource/SizeofResource using tags 'SIGS/DefaultSettings/pSettingsString', 'settingsStr', and 'setting'.
 // RVAs: retail_167=0x00474830, steam_167=0x004754C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_DefaultSettings_Load = 22621u;
+
+// [function] TSLHost_FolderManager_Get | int TSLHost_FolderManager_Get(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the TSLHost FolderManager singleton adjusted by -0x370 from _DAT_011da734 (shared with TSLHost_FolderManager_Construct and DeletingDtor).
+// RVAs: retail_167=0x00474DE0, steam_167=0x00475A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TSLHost_FolderManager_Get = 22630u;
 
 // [function] SIGS_DoExchangeDownload_CreateTempFileStream | uint32_t * SIGS_DoExchangeDownload_CreateTempFileStream(uint32_t *param_1)
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Allocates and opens a FileReadStream (0x228 bytes, tag 'SIGS/DoExchangeDownload/tempFileStream') from the path at this+0x268 and returns it as a ref-counted pointer.
@@ -50603,6 +50783,11 @@ inline constexpr uint32_t SIGS_LoadDownloadThumbnailJob_Run = 22847u;
 // RVAs: retail_167=0x00480FF0, steam_167=0x00481B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_InstallationInfo_Construct = 22851u;
 
+// [function] SIGS_InstallationInfo_Destruct | void SIGS_InstallationInfo_Destruct(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor peer of SIGS_InstallationInfo_Construct (0x00480FF0); frees five string buffers and clears global _DAT_011da7d4.
+// RVAs: retail_167=0x00481080, steam_167=0x00481BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_InstallationInfo_Destruct = 22852u;
+
 // [function] Network_IsInternetConnected | bool Network_IsInternetConnected(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Queries WININET!InternetGetConnectedState
 // RVAs: retail_167=0x00481470, steam_167=0x00481F90, ea_169=unmapped, origin_169=unmapped
@@ -50613,10 +50798,25 @@ inline constexpr uint32_t Network_IsInternetConnected = 22861u;
 // RVAs: retail_167=0x004814E0, steam_167=0x00482000, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentType_GetNameByResourceType = 22864u;
 
+// [function] SimpleFileDownload_Shutdown | void SimpleFileDownload_Shutdown(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by OnlineInformationManager_Shutdown; atomically clears uRam011da7e4 and resets the three SimpleFileDownload buffers at DAT_0116a29c/DAT_0116a2ac/DAT_0116a2bc.
+// RVAs: retail_167=0x00481770, steam_167=0x004822D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimpleFileDownload_Shutdown = 22875u;
+
 // [function] SIGSStartSimpleDownload_Construct | void SIGSStartSimpleDownload_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_SIGSStartSimpleDownload (SIGS/OnlineInformationManager/StartSimpleDownload)
 // RVAs: retail_167=0x00481830, steam_167=0x00482360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGSStartSimpleDownload_Construct = 22877u;
+
+// [function] DownloadContent_GetNumChallengeManifestEntries | int DownloadContent_GetNumChallengeManifestEntries(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Core implementation for IC_DownloadContent_GetNumChallengeManifestEntries; initializes via ChallengeManifestData_Create(1) if needed and returns vector count with stride 0xe08 from _DAT_011da850.
+// RVAs: retail_167=0x004818F0, steam_167=0x00482420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_GetNumChallengeManifestEntries = 22881u;
+
+// [function] ChallengeManifestData_Reload | void ChallengeManifestData_Reload(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Clears the _DAT_011da850 challenge manifest vector, resets its loaded flag, and reloads via ChallengeManifestData_Create.
+// RVAs: retail_167=0x00481930, steam_167=0x00482460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ChallengeManifestData_Reload = 22882u;
 
 // [function] DownloadContent_GetChallengeManifestEntry | uint32_t DownloadContent_GetChallengeManifestEntry(uint32_t param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_GetChallengeManifestEntry (callers=1)
@@ -50653,6 +50853,11 @@ inline constexpr uint32_t SIGS_DownloadPurchaseManifestJob_Adj20_DeletingDtor = 
 // RVAs: retail_167=0x00481F40, steam_167=0x00482A40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_DownloadPurchaseManifestJob_Adj8_DeletingDtor = 22897u;
 
+// [function] SIGS_DownloadPurchaseManifestJob_DeletingDtor | void SIGS_DownloadPurchaseManifestJob_DeletingDtor(uint8_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Unadjusted deleting destructor for SIGS_DownloadPurchaseManifestJob; clears _DAT_011da858 and restores vtables 0x0102dc3c/0x0102db0c (peer of Adj8/Adj20 DeletingDtor).
+// RVAs: retail_167=0x00481F50, steam_167=0x00482A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_DownloadPurchaseManifestJob_DeletingDtor = 22898u;
+
 // [function] SIGS_UploadThread_Construct | void SIGS_UploadThread_Construct(void)
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Constructor for SIGS UploadThread; writes vtables 0x0102dc5c/58/54 and global _DAT_011da84c, with caller OnlineFeaturesHost_RequestStatusUpdate and slot 0x00475570 containing 'SIGS/UploadThread/exchangeAuthToken'.
 // RVAs: retail_167=0x00481FB0, steam_167=0x00482AB0, ea_169=unmapped, origin_169=unmapped
@@ -50662,6 +50867,16 @@ inline constexpr uint32_t SIGS_UploadThread_Construct = 22899u;
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Exclusive slot 0 scalar deleting destructor of vt_SIGS_UploadThread_Adj20.
 // RVAs: retail_167=0x00482030, steam_167=0x00482B30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_UploadThread_Adj20_DeletingDtor = 22900u;
+
+// [function] SIGS_UploadThread_Adj8_DeletingDtor | uint32_t * SIGS_UploadThread_Adj8_DeletingDtor(uint8_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: this-8 deleting destructor thunk for SIGS_UploadThread; clears _DAT_011da84c and restores vtables 0x0102dc50/0x0102db10 (peer of Adj20_DeletingDtor).
+// RVAs: retail_167=0x00482050, steam_167=0x00482B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_UploadThread_Adj8_DeletingDtor = 22902u;
+
+// [function] SIGS_UploadThread_DeletingDtor | void SIGS_UploadThread_DeletingDtor(uint8_t param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Unadjusted deleting destructor for SIGS_UploadThread; clears _DAT_011da84c and restores vtables 0x0102dc50/0x0102db10.
+// RVAs: retail_167=0x00482060, steam_167=0x00482B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_UploadThread_DeletingDtor = 22903u;
 
 // [function] SIGS_UploadInfo_Construct | void SIGS_UploadInfo_Construct(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for SIGS_UploadInfo (vtable 0x00C2DC84, EASTL tag 'SIGS/UploadInfo/fullPath')
@@ -51547,6 +51762,11 @@ inline constexpr uint32_t Playlist_GetCurrent = 23482u;
 // Wave 91: parallel sandwiched (100% named callers & callees): Called by Playlist_Alloc; resets playlist fields +0x214, +0x218, +0x200..+0x208, end +0xc, and cursor +0x210 back to vector begin +0x8.
 // RVAs: retail_167=0x004A35C0, steam_167=0x004A4060, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Playlist_Reset = 23483u;
+
+// [function] AudioDsp_StereoDelay_Construct | uint32_t AudioDsp_StereoDelay_Construct(int param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Initializes an AudioDsp_StereoDelay instance (calls base ctor s3al_fn_23495, sets +0x0c to +0xa0, clears 0x1e 8-byte slots, returns 1), immediately preceding AudioDsp_StereoDelay_GetInstanceSize at 0x004A4210.
+// RVAs: retail_167=0x004A41D0, steam_167=0x004A4D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_StereoDelay_Construct = 23498u;
 
 // [function] AudioDsp_StereoDelay_GetInstanceSize | uint32_t AudioDsp_StereoDelay_GetInstanceSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Audio plugin descriptor GetInstanceSize slot at -4 from "Stereo Delay", returning instance size 0xd8 matching AudioDsp_StereoDelay_Init.
@@ -52747,6 +52967,11 @@ inline constexpr uint32_t ArgScript_FastParticle_ParseOptions = 24334u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ServicesFastParticleEffect slot 1 matches sibling ParseLine(11), reading an argument via s3al_fn_3310(1) and passing it to s3al_fn_25096.
 // RVAs: retail_167=0x004D62E0, steam_167=0x004D76E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ServicesFastParticleEffect_ParseLine = 24335u;
+
+// [function] FastParticleEffect_Construct | void FastParticleEffect_Construct(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Constructor peer of FastParticleEffect_Destruct (0x004D6050) called by ArgScript_FastParticleEffect_Construct; sets vtable 0x0103de6c and default particle fields.
+// RVAs: retail_167=0x004D6310, steam_167=0x004D7710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FastParticleEffect_Construct = 24336u;
 
 // [function] ServicesFastParticleEffect_DeletingDestructor | void ServicesFastParticleEffect_DeletingDestructor(uint8_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_ServicesFastParticleEffect slot 6 calls destructor helper s3al_fn_24333 and conditionally frees this via Memory_FreeIfNonNull when (param_1 & 1) != 0.
@@ -56813,6 +57038,11 @@ inline constexpr uint32_t TransformComponent_GetWorldMatrix = 26343u;
 // RVAs: retail_167=0x00557B60, steam_167=0x00559130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformComponent_ForwardPoseEvent = 26344u;
 
+// [function] TransformComponent_SetUpdateEnabled | void TransformComponent_SetUpdateEnabled(char param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Toggles bit 0 of this+0x34 and calls Object_ClearUpdateFlags or Object_MarkUpdateFlags with TransformComponent global _DAT_011ea154.
+// RVAs: retail_167=0x00557BA0, steam_167=0x00559170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TransformComponent_SetUpdateEnabled = 26345u;
+
 // [function] TransformComponent_NotifyPoseChanged | void TransformComponent_NotifyPoseChanged(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00557BE0, steam_167=0x005591B0, ea_169=unmapped, origin_169=unmapped
@@ -60128,6 +60358,11 @@ inline constexpr uint32_t SIGS_SetEAWebkitCookiesAndDiskCacheSettings = 28650u;
 // RVAs: retail_167=0x005EDA30, steam_167=0x005EF100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAWebkitGlyphCache_Create = 28653u;
 
+// [function] Sims3WebKitAllocator_Realloc | uint32_t Sims3WebKitAllocator_Realloc(uint32_t param_1,uint32_t param_2)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Thread-safe wrapper around GeneralAllocator_ReallocCore using lock *(_DAT_011cc864+0x4e4), immediately preceding Sims3WebKitAllocator_Create at 0x005EDC90.
+// RVAs: retail_167=0x005EDC40, steam_167=0x005EF310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3WebKitAllocator_Realloc = 28658u;
+
 // [function] Sims3WebKitAllocator_Create | uint32_t Sims3WebKitAllocator_Create(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'SIGS/Sims3WebKitAllocator'
 // RVAs: retail_167=0x005EDC90, steam_167=0x005EF380, ea_169=unmapped, origin_169=unmapped
@@ -61087,6 +61322,11 @@ inline constexpr uint32_t SocialFeaturesCallbackService_Create = 29736u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_SocialFeaturesCallbackService
 // RVAs: retail_167=0x00622340, steam_167=0x00623A00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SocialFeaturesCallbackService_DeletingDtor = 29737u;
+
+// [function] SocialFeaturesCallbackService_DispatchCallbacks | uint32_t SocialFeaturesCallbackService_DispatchCallbacks(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by SocialFeaturesCallbackService_SimUpdate; locks 0x0105ad04 and invokes the registered callback _DAT_011d782c on ScriptHost_GetWorld vtable+0x134 with 3 Variant arguments.
+// RVAs: retail_167=0x00622360, steam_167=0x00623A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesCallbackService_DispatchCallbacks = 29738u;
 
 // [function] SocialFeaturesCallbackService_SimUpdate | void __thiscall SocialFeaturesCallbackService_SimUpdate(void *this, float dt, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::SimUpdate (slot 8) in vt_SocialFeaturesCallbackService
@@ -63223,6 +63463,11 @@ inline constexpr uint32_t CurvedPoolPreview_CreateVertexFormat = 30758u;
 // RVAs: retail_167=0x0065A500, steam_167=0x0065BCA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CurvedPoolPreview_CreateIndexBuffer = 30759u;
 
+// [function] CurvedPoolPreview_Draw | void CurvedPoolPreview_Draw(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Binds vertex declaration, stream source, and indices from CurvedPoolPreview fields and draws a line strip using count DAT_01183938 shared with CurvedPoolPreview_Create*.
+// RVAs: retail_167=0x0065A600, steam_167=0x0065BDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CurvedPoolPreview_Draw = 30760u;
+
 // [function] CurvedPoolPreview_CreatePreview | void CurvedPoolPreview_CreatePreview(uint32_t *param_1)
 // Wave 77-79: Globally-unique slash tag 'Scratch/CurvedPoolPreview/CreatePreview'.
 // RVAs: retail_167=0x0065A8A0, steam_167=0x0065C040, ea_169=unmapped, origin_169=unmapped
@@ -64822,6 +65067,11 @@ inline constexpr uint32_t Lot_IsCommercialDivingLot = 32032u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Constructs a row-major 4x4 Y-axis rotation (fsin/fcos of param_2) and translation (param_1[0..2]) matrix into param_3[0..15]; called by Lot_Load and UserToolWorldLotOperations_TryPlace.
 // RVAs: retail_167=0x006B0620, steam_167=0x006B1F90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Matrix4x4_BuildTranslationAndYaw = 32035u;
+
+// [function] World_IsBuyDebugModeEnabled | uint8_t World_IsBuyDebugModeEnabled(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns global boolean DAT_011EC49A, which is the buydebug mode flag shared with IC_World_EnableBuyDebugModeImpl.
+// RVAs: retail_167=0x006B0820, steam_167=0x006B2190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_IsBuyDebugModeEnabled = 32037u;
 
 // [function] ObjectPickup_IsContextGateEnabled | undefined1 __stdcall ObjectPickup_IsContextGateEnabled(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -68073,6 +68323,11 @@ inline constexpr uint32_t PoolRenderManager_BindNormalMaps = 34400u;
 // RVAs: retail_167=0x0076D200, steam_167=0x0076E620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolRenderManager_LoadAnimationData = 34401u;
 
+// [function] PoolRenderManager_Update | void PoolRenderManager_Update(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Updates active PoolRenderManager entries per frame from LotRenderer_UpdatePartManagers, referencing frame-time global DAT_011CEDAC and PoolGeometry rebuild logic.
+// RVAs: retail_167=0x0076D410, steam_167=0x0076E830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PoolRenderManager_Update = 34403u;
+
 // [function] PoolRenderManager_Construct | void PoolRenderManager_Construct(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Initializes a hash table tagged LotRenderer/PoolRenderManager/LevelToPoolGeometryMap and an ElapsedClock; called by AdvanceLotRendererDetailInitialization.
 // RVAs: retail_167=0x0076D770, steam_167=0x0076EB90, ea_169=unmapped, origin_169=unmapped
@@ -70367,6 +70622,11 @@ inline constexpr uint32_t WorldManager_ReadManagerList = 36995u;
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Reloads the lot list from the object manager using temporary vector tag 'WorldManager::OnObjMgrReload/vector of Lots' via s3al_fn_36997 and processes lots through s3al_fn_36983.
 // RVAs: retail_167=0x008666D0, steam_167=0x008667A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldManager_OnObjMgrReload = 36998u;
+
+// [function] WorldManager_Dtor | void WorldManager_Dtor(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor for WorldManager: resets vtable to 0x0107A3A8 and unregisters member handlers on singleton shared with WorldManager_Init and WorldManager_ScoreAndStreamLots.
+// RVAs: retail_167=0x008668F0, steam_167=0x00866AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WorldManager_Dtor = 37000u;
 
 // [function] WorldManager_MountObjMgrDatabases | uint8_t WorldManager_MountObjMgrDatabases(void *param_1)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Strings 'World/MountObjMgrDatabases' and 'World/MountObjMgrDatabases/worldFileName'; called from WorldManager_LoadObjectManagers near WorldManager_Init.
@@ -73178,6 +73438,11 @@ inline constexpr uint32_t UserToolUtils_ForwardUserToolTriggerEvent = 38776u;
 // RVAs: retail_167=0x008F1780, steam_167=0x008F1800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolManager_InitializeDefaults = 38777u;
 
+// [function] UserToolManager_Dtor | void UserToolManager_Dtor(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor for UserToolManager: clears singleton DAT_011EE780, calls UserToolUtils_ShutdownUserToolManager, releases sub-objects, and restores base vtables.
+// RVAs: retail_167=0x008F1950, steam_167=0x008F19D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolManager_Dtor = 38779u;
+
 // [function] ModularStairsUndoable_Create | void ModularStairsUndoable_Create(char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UserTool/ModularStairsUndoable and invokes constructor
 // RVAs: retail_167=0x008F1DD0, steam_167=0x008F1E50, ea_169=unmapped, origin_169=unmapped
@@ -74923,6 +75188,11 @@ inline constexpr uint32_t WaterTool_OnLotMoveRetainPoint = 39836u;
 // RVAs: retail_167=0x0093F970, steam_167=0x0093F710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WaterTool_BeginStroke = 39837u;
 
+// [function] WaterTool_SetSoftness | void WaterTool_SetSoftness(float param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Sets WaterTool softness global DAT_01192A14, computes the piecewise-linear curve centered at 5.0 matching LotPaintTool_SetSoftness, and updates the brush cursor.
+// RVAs: retail_167=0x0093FA20, steam_167=0x0093F7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WaterTool_SetSoftness = 39839u;
+
 // [function] WaterTool_HandleMessage | uint32_t WaterTool_HandleMessage(int param_1,float param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_WaterTool_Adj40 slot 9 handles brush parameter messages 0x4b6e377 and 0x4b6e3b1 and delegates remaining messages to s3al_fn_7761.
 // RVAs: retail_167=0x0093FAD0, steam_167=0x0093F870, ea_169=unmapped, origin_169=unmapped
@@ -75707,6 +75977,11 @@ inline constexpr uint32_t Weather_PrecipitationManager_Construct = 40344u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00966AD0, steam_167=0x009669D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_UpdatePrecipitationCells = 40349u;
+
+// [function] SplashManager_CreateEffect | uint32_t SplashManager_CreateEffect(char param_1)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Creates a hail (DAT_01192D10) or rain-ground-splash (DAT_01192D20) effect object via ObjectService_CreateObject with Effect and Transform components.
+// RVAs: retail_167=0x00967E60, steam_167=0x00967D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SplashManager_CreateEffect = 40361u;
 
 // [function] Weather_SplashManager_Init | void Weather_SplashManager_Init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EASTL tag 'World/Weather/SplashManager'
@@ -84652,6 +84927,11 @@ inline constexpr uint32_t ves_icall_System_Threading_Thread_FreeLocalSlotValues 
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): Returns current thread's interruption_requested flag (+0x5c) when global counter _DAT_011f57dc is nonzero; called by InternalUnload (Mono threads.c).
 // RVAs: retail_167=0x00ABAFE0, steam_167=0x00ABACC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_thread_interruption_requested = 45964u;
+
+// [function] mono_thread_interruption_request_flag | void * mono_thread_interruption_request_flag(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Upstream Mono threads.c accessor returning &DAT_011F57DC (interruption request flag), called by mono_interp_init and shared with mono_thread_interruption_requested.
+// RVAs: retail_167=0x00ABB010, steam_167=0x00ABACF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_thread_interruption_request_flag = 45965u;
 
 // [function] ves_icall_System_Threading_Thread_Sleep_internal | void ves_icall_System_Threading_Thread_Sleep_internal(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Thread::Sleep_internal
@@ -95273,6 +95553,11 @@ inline constexpr uint32_t SpeedTree_Matrices_RegisterAtExit = 49647u;
 // RVAs: retail_167=0x00B85550, steam_167=0x00B84B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ElapsedClock_DynamicInitializer = 49649u;
 
+// [function] StaticInit_Swarm_RibbonEffect_IdentityMatrix | void StaticInit_Swarm_RibbonEffect_IdentityMatrix(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: CRT static initializer populating the 3x3 identity matrix at DAT_011DBFD0..DAT_011DBFF0 used by Swarm_RibbonEffect_SetTransform and Swarm_RibbonEffect_Construct.
+// RVAs: retail_167=0x00B88630, steam_167=0x00B87C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_Swarm_RibbonEffect_IdentityMatrix = 49937u;
+
 // [function] TransformBounds_InitializeMinimum | void TransformBounds_InitializeMinimum(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B8AB00, steam_167=0x00B8A120, ea_169=unmapped, origin_169=unmapped
@@ -95552,6 +95837,11 @@ inline constexpr uint32_t UISound_Init_ui_build_water_lp = 50330u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Static initializer hashing UI sound string 'ui_basement_build' into _DAT_011ec0c8, matching neighboring UISound_Init_ui_build_wall_* functions.
 // RVAs: retail_167=0x00B8CB50, steam_167=0x00B8C170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UISound_Init_ui_basement_build = 50333u;
+
+// [function] StaticInit_FogOfExplorationFadeMilliseconds | uint32_t StaticInit_FogOfExplorationFadeMilliseconds(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: CRT static initializer atomically setting FogOfExploration fade duration global DAT_011EC628 (shared with FogOfExploration_ExchangeFadeMilliseconds) to 500 ms.
+// RVAs: retail_167=0x00B8CDA0, steam_167=0x00B8C3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_FogOfExplorationFadeMilliseconds = 50349u;
 
 // [function] RoofRenderManager_InitTallGableRoofKey | void RoofRenderManager_InitTallGableRoofKey(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Initializes ResourceKey at 0x011ed4c0 with FNV64 hash of 'TallGable' and roof type 0x91edbd3e, adjacent to RoofRenderManager_InitRainRoofDripsLightString.
@@ -95903,6 +96193,11 @@ inline constexpr uint32_t SplashManager_InitRainDropsGroundString = 50636u;
 // RVAs: retail_167=0x00B90890, steam_167=0x00B8FEB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeLeafFallManager_CreateEffect = 50652u;
 
+// [function] StaticInit_EAText_FontStyle | uint32_t StaticInit_EAText_FontStyle(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: Static initializer calling EAText_FontStyle_Construct() and initializing trailing style fields (0x01200754..0x012007a4) on the global object at 0x01200530.
+// RVAs: retail_167=0x00B90990, steam_167=0x00B8FFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticInit_EAText_FontStyle = 50660u;
+
 // [function] TS3Patch_InitMutexCheck | void TS3Patch_InitMutexCheck(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Creates and immediately closes named mutex 'TS3Patch_956BF9F2-CD47-4b95-919E-02FD9A1F5B3D', records GetLastError, and registers an atexit handler.
 // RVAs: retail_167=0x00B91260, steam_167=0x00B90880, ea_169=unmapped, origin_169=unmapped
@@ -96003,6 +96298,11 @@ inline constexpr uint32_t StaticTerm_MapChainsNext8_01158de0 = 50885u;
 // RVAs: retail_167=0x00B92710, steam_167=0x00B91D30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StaticTerm_MapChainsNext8_01158eb4 = 50892u;
 
+// [function] StaticTerm_LooseQuadTree | void StaticTerm_LooseQuadTree(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor freeing the linked list at 0x0115980c and clearing LooseQuadTree global 0x01159808 (shared with LooseQuadTree_Construct and LooseQuadTree_Unlink).
+// RVAs: retail_167=0x00B92990, steam_167=0x00B91FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticTerm_LooseQuadTree = 50903u;
+
 // [function] StaticTerm_HashChainsNext4_011d1334 | void StaticTerm_HashChainsNext4_011d1334(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] atexit teardown calling HashChainsNext4_FreeNodes
 // RVAs: retail_167=0x00B92AC0, steam_167=0x00B920E0, ea_169=unmapped, origin_169=unmapped
@@ -96073,6 +96373,11 @@ inline constexpr uint32_t SpeedTree_Branch_BuildIndexStrip_AtExitCleanup = 50982
 // RVAs: retail_167=0x00B93620, steam_167=0x00B92C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpeedTree_Matrices_Destroy = 50993u;
 
+// [function] StaticTerm_MapTagSystem | void StaticTerm_MapTagSystem(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor releasing the MapTagSystem singleton pointer at 0x011d9c10 via vtable slot +4 (shared with UIManager_GetMapTagSystem and UIManager_SetMapTagSystem).
+// RVAs: retail_167=0x00B93810, steam_167=0x00B92E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticTerm_MapTagSystem = 51011u;
+
 // [function] SacsDecisionGraph_DispatchPhase_AtExitCleanup | void SacsDecisionGraph_DispatchPhase_AtExitCleanup(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Registered via crt_atexit in SacsDecisionGraph_DispatchPhase; releases global interfaces, string buffer, and linked list at 0x011d9c70..0x011d9d20.
 // RVAs: retail_167=0x00B93870, steam_167=0x00B92E90, ea_169=unmapped, origin_169=unmapped
@@ -96082,6 +96387,16 @@ inline constexpr uint32_t SacsDecisionGraph_DispatchPhase_AtExitCleanup = 51016u
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Registered via crt_atexit in Variant_GetString8 (and 0x004A6DC0); frees the global string buffer at 0x011db048.
 // RVAs: retail_167=0x00B93CD0, steam_167=0x00B932F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Variant_GetString8_AtExitCleanup = 51054u;
+
+// [function] StaticTerm_SimComponent | void StaticTerm_SimComponent(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor resetting the SimComponent static instance vtable at 0x0117ca80 to 0x00fb3ccc (shared with SimComponent_StaticInit and SimComponent_RegisterEvents).
+// RVAs: retail_167=0x00B93E20, steam_167=0x00B93440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticTerm_SimComponent = 51066u;
+
+// [function] StaticTerm_ContentManager | void StaticTerm_ContentManager(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor releasing the ContentManager singleton at 0x011ea63c via interface vtable at +0x08 slot +4 (shared with DownloadContent_ContentManager_Shutdown and ContentManager_InitEntitledClassnames).
+// RVAs: retail_167=0x00B93F30, steam_167=0x00B93550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticTerm_ContentManager = 51075u;
 
 // [function] ComplateRemapper_StaticDestruct | void ComplateRemapper_StaticDestruct(void)
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Static destructor for the ComplateRemapper singleton at _DAT_01182038; resets vtables 0x01050398/84/74 and calls XMLWriter_Destruct.
@@ -96097,6 +96412,11 @@ inline constexpr uint32_t SimExportCallbackHandler_StaticDestruct = 51118u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Registered via crt_atexit in BrowserWinView_Init and BrowserWinView_Shutdown; releases globals at 0x011eb200 and 0x011eb1fc and resets vtable at 0x011eb1f4.
 // RVAs: retail_167=0x00B94770, steam_167=0x00B93D90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BrowserWinView_AtExitCleanup = 51140u;
+
+// [function] StaticTerm_BrowserWin | void StaticTerm_BrowserWin(void)
+// Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor releasing the global BrowserWin instance at 0x011eb230 via vtable slot +4 (shared with BrowserWin_Construct, BrowserWin_GetForgotPasswordUrl, BrowserWinView_OnUpdate, and IC_UIManager_SendBrowserCommandImpl).
+// RVAs: retail_167=0x00B94810, steam_167=0x00B93E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StaticTerm_BrowserWin = 51145u;
 
 // [function] RoofRenderManager_RainRoofDripsLightStringAtExitCleanup | void RoofRenderManager_RainRoofDripsLightStringAtExitCleanup(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Registered via crt_atexit in RoofRenderManager_InitRainRoofDripsLightString; frees string buffer at 0x01184c48.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 57,
+  "db_revision": 58,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -44580,6 +44580,20 @@
       }
     },
     {
+      "id": 3214,
+      "name": "RwFileSystem_Manager_Free",
+      "cpp_identifier": "RwFileSystem_Manager_Free",
+      "kind": "function",
+      "signature": "void RwFileSystem_Manager_Free(uint32_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Frees param_1 through the RwFileSystemManager allocator global DAT_011B058C vtable slot +0xc, paired with neighbor RwFileSystem_Manager_Allocate.",
+      "rvas": {
+        "retail_167": "0x00001F10",
+        "steam_167": "0x00001F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3222,
       "name": "RwCore_FilesystemManager_Create",
       "cpp_identifier": "RwCore_FilesystemManager_Create",
@@ -44631,6 +44645,20 @@
       "rvas": {
         "retail_167": "0x00002410",
         "steam_167": "0x00002410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3228,
+      "name": "RwFileSystemManager_Shutdown",
+      "cpp_identifier": "RwFileSystemManager_Shutdown",
+      "kind": "function",
+      "signature": "void RwFileSystemManager_Shutdown(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Destroys and frees the DAT_011B0588 singleton via DAT_011B058C slot +0xc and clears both globals, called from ResourceSystem_ShutdownServices and paired with RwFileSystemManager_Init.",
+      "rvas": {
+        "retail_167": "0x000024B0",
+        "steam_167": "0x000024B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -70956,6 +70984,48 @@
       }
     },
     {
+      "id": 6946,
+      "name": "EAIO_Path_CompareW",
+      "cpp_identifier": "EAIO_Path_CompareW",
+      "kind": "function",
+      "signature": "uint32_t EAIO_Path_CompareW(short *param_1,short *param_2,short *param_3,short *param_4)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Compares two 16-bit path ranges using the _DAT_011c8e2c end sentinel and treating '\\\\' (0x5c) and '/' (0x2f) as equivalent separators.",
+      "rvas": {
+        "retail_167": "0x000DFE80",
+        "steam_167": "0x000DFA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6947,
+      "name": "EAIO_Path_FindComponentW",
+      "cpp_identifier": "EAIO_Path_FindComponentW",
+      "kind": "function",
+      "signature": "short * EAIO_Path_FindComponentW(short *param_1,short *param_2)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Skips an optional leading UNC \"\\\\\\\\\" prefix and advances a 16-bit path pointer past the next '\\\\', '/', or ':' using _DAT_011c8e2c; called by EAIO_Path_GetPathComponentStart and EAIO_Path_GetPathComponentEnd.",
+      "rvas": {
+        "retail_167": "0x000DFF30",
+        "steam_167": "0x000DFAB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6948,
+      "name": "EAIO_Path_FindComponent",
+      "cpp_identifier": "EAIO_Path_FindComponent",
+      "kind": "function",
+      "signature": "char * EAIO_Path_FindComponent(char *param_1,char *param_2)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: 8-bit counterpart to EAIO_Path_FindComponentW using _DAT_011c8e30 sentinel, advancing past optional \"\\\\\\\\\" and the next '\\\\', '/', or ':'.",
+      "rvas": {
+        "retail_167": "0x000DFFB0",
+        "steam_167": "0x000DFB30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6949,
       "name": "EAIO_Path_FindComponentR",
       "cpp_identifier": "EAIO_Path_FindComponentR",
@@ -71077,6 +71147,34 @@
       "rvas": {
         "retail_167": "0x000E0700",
         "steam_167": "0x000E0280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6964,
+      "name": "EAIO_Path_JoinW",
+      "cpp_identifier": "EAIO_Path_JoinW",
+      "kind": "function",
+      "signature": "int * EAIO_Path_JoinW(int *param_1,short *param_2,short *param_3)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Joins a 16-bit path segment using _DAT_011c8e2c, replacing destination if rooted or ensuring a trailing '\\\\' via EASTL_BasicString16_PushBack(0x5c) before appending; called by EAIO_MakeTempPathNameW.",
+      "rvas": {
+        "retail_167": "0x000E0850",
+        "steam_167": "0x000E0340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6965,
+      "name": "EAIO_Path_Join",
+      "cpp_identifier": "EAIO_Path_Join",
+      "kind": "function",
+      "signature": "int * EAIO_Path_Join(int *param_1,char *param_2,char *param_3)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: 8-bit counterpart to EAIO_Path_JoinW using _DAT_011c8e30 sentinel; called by EAIO_MakeTempPathName.",
+      "rvas": {
+        "retail_167": "0x000E0910",
+        "steam_167": "0x000E0400",
         "ea_169": null,
         "origin_169": null
       }
@@ -74288,6 +74386,20 @@
       }
     },
     {
+      "id": 7473,
+      "name": "OperationDispatch_GetHandler",
+      "cpp_identifier": "OperationDispatch_GetHandler",
+      "kind": "function",
+      "signature": "void * OperationDispatch_GetHandler(int param_1,uint16_t param_2)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Looks up a handler callback in the 32x32 table at 0x11cc928 or fallback hash table (DAT_0114DA14/DAT_0114DA18), returning s3al_fn_7472 if missing; registered by OperationDispatch_InitTable and paired with OperationDispatch_SetHandler.",
+      "rvas": {
+        "retail_167": "0x000F9940",
+        "steam_167": "0x000F9750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7476,
       "name": "OperationDispatch_SetHandler",
       "cpp_identifier": "OperationDispatch_SetHandler",
@@ -75459,6 +75571,20 @@
       "rvas": {
         "retail_167": "0x00100D20",
         "steam_167": "0x00100AF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7637,
+      "name": "Net_ParseIPv4Address",
+      "cpp_identifier": "Net_ParseIPv4Address",
+      "kind": "function",
+      "signature": "uint32_t Net_ParseIPv4Address(char *param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Parses a dotted IPv4 address string via inet_addr or a pure decimal integer via atoi and 32-bit byte-swap (returning 0xffffffff on non-digits), adjacent to Net_GetHostName at 0x001021E0.",
+      "rvas": {
+        "retail_167": "0x00102100",
+        "steam_167": "0x00101ED0",
         "ea_169": null,
         "origin_169": null
       }
@@ -92418,6 +92544,20 @@
       }
     },
     {
+      "id": 11076,
+      "name": "CanvasMsgHandler_Destroy",
+      "cpp_identifier": "CanvasMsgHandler_Destroy",
+      "kind": "function",
+      "signature": "void CanvasMsgHandler_Destroy(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Unregisters _DAT_011cf2bc from _DAT_011cebd0 message handler (0x1ee100c) and invokes its deleting destructor; paired with CanvasMsgHandler_Create and CanvasMsgHandler_Get.",
+      "rvas": {
+        "retail_167": "0x00198F20",
+        "steam_167": "0x00198560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11077,
       "name": "InputService_PreShutdown",
       "cpp_identifier": "InputService_PreShutdown",
@@ -92441,6 +92581,20 @@
       "rvas": {
         "retail_167": "0x00199020",
         "steam_167": "0x00198660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11079,
+      "name": "InputService_Get",
+      "cpp_identifier": "InputService_Get",
+      "kind": "function",
+      "signature": "uint32_t InputService_Get(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the InputService singleton pointer _DAT_011cf2c0 alongside InputService_PreShutdown, InputService_Update, and InputService_HandleMessage.",
+      "rvas": {
+        "retail_167": "0x00199040",
+        "steam_167": "0x00198680",
         "ea_169": null,
         "origin_169": null
       }
@@ -92623,6 +92777,20 @@
       "rvas": {
         "retail_167": "0x00199D70",
         "steam_167": "0x001993B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11098,
+      "name": "JobManagerService_Get",
+      "cpp_identifier": "JobManagerService_Get",
+      "kind": "function",
+      "signature": "uint32_t JobManagerService_Get(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the JobManagerService singleton pointer _DAT_011cf2c8, managed by JobService_InitializeAndPublishInterface and JobManagerService_Shutdown.",
+      "rvas": {
+        "retail_167": "0x00199DA0",
+        "steam_167": "0x001993E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -100160,6 +100328,20 @@
       }
     },
     {
+      "id": 12797,
+      "name": "CAS_DesignModePresetResource_StringPool_AddRef",
+      "cpp_identifier": "CAS_DesignModePresetResource_StringPool_AddRef",
+      "kind": "function",
+      "signature": "void CAS_DesignModePresetResource_StringPool_AddRef(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Lazy-initializes CAS_DesignModePresetResource_StringPool via _DAT_011cf958, locks CS 0x11cf778, locates the entry with UInt32HashTable_Find, and increments its refcount at +0x14.",
+      "rvas": {
+        "retail_167": "0x001F5590",
+        "steam_167": "0x001F50E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12798,
       "name": "CAS_DesignModePresetResource_StringPool_Find",
       "cpp_identifier": "CAS_DesignModePresetResource_StringPool_Find",
@@ -100169,6 +100351,34 @@
       "rvas": {
         "retail_167": "0x001F5610",
         "steam_167": "0x001F5160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12799,
+      "name": "CAS_DesignModePresetResource_StringPool_Release",
+      "cpp_identifier": "CAS_DesignModePresetResource_StringPool_Release",
+      "kind": "function",
+      "signature": "void CAS_DesignModePresetResource_StringPool_Release(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Lazy-initializes CAS_DesignModePresetResource_StringPool via _DAT_011cf958, locks CS 0x11cf778, locates the entry with UInt32HashTable_Find, decrements its refcount at +0x14, and removes it when zero.",
+      "rvas": {
+        "retail_167": "0x001F56E0",
+        "steam_167": "0x001F5230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12800,
+      "name": "CAS_DesignModePresetResource_WriteString",
+      "cpp_identifier": "CAS_DesignModePresetResource_WriteString",
+      "kind": "function",
+      "signature": "void CAS_DesignModePresetResource_WriteString(int param_1,int param_2)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Writes a zero byte via Stream_WriteByte for a null handle or missing entry in CAS_DesignModePresetResource_StringPool (guarded by _DAT_011cf958 and CS 0x11cf778), paired with neighbor CAS_DesignModePresetResource_ReadString.",
+      "rvas": {
+        "retail_167": "0x001F5780",
+        "steam_167": "0x001F52D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -101737,6 +101947,20 @@
       "rvas": {
         "retail_167": "0x00207F60",
         "steam_167": "0x002079C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13152,
+      "name": "TextureCompositorQueue_Get",
+      "cpp_identifier": "TextureCompositorQueue_Get",
+      "kind": "function",
+      "signature": "uint32_t TextureCompositorQueue_Get(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the TextureCompositorQueue singleton pointer _DAT_011cfb84, managed by TextureCompositorQueue_Init and TextureCompositorQueue_Shutdown.",
+      "rvas": {
+        "retail_167": "0x00207F80",
+        "steam_167": "0x002079E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -103618,6 +103842,20 @@
       }
     },
     {
+      "id": 13580,
+      "name": "AStarGoalNode_Alloc",
+      "cpp_identifier": "AStarGoalNode_Alloc",
+      "kind": "function",
+      "signature": "int * AStarGoalNode_Alloc(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Pops a node from the fixed allocator freelist at _DAT_011cff50 + 0x10 via PPMalloc_FixedAllocator_AddCore, paired with neighbor cAStarGoalNode_InitAllocator and AStarGoalNode_ctor.",
+      "rvas": {
+        "retail_167": "0x0021B370",
+        "steam_167": "0x0021AC90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13581,
       "name": "cAStarGoalNode_InitAllocator",
       "cpp_identifier": "cAStarGoalNode_InitAllocator",
@@ -103632,6 +103870,20 @@
       }
     },
     {
+      "id": 13583,
+      "name": "AStarGraphNode_Alloc",
+      "cpp_identifier": "AStarGraphNode_Alloc",
+      "kind": "function",
+      "signature": "int * AStarGraphNode_Alloc(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Pops a node from the fixed allocator freelist at _DAT_011cff68 + 0x10 via PPMalloc_FixedAllocator_AddCore, paired with neighbor cAStarGraphNode_InitAllocator.",
+      "rvas": {
+        "retail_167": "0x0021B5A0",
+        "steam_167": "0x0021AE80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13585,
       "name": "cAStarGraphNode_InitAllocator",
       "cpp_identifier": "cAStarGraphNode_InitAllocator",
@@ -103641,6 +103893,20 @@
       "rvas": {
         "retail_167": "0x0021B600",
         "steam_167": "0x0021AEE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13591,
+      "name": "cAStarGraphNode_DestroyAllocator",
+      "cpp_identifier": "cAStarGraphNode_DestroyAllocator",
+      "kind": "function",
+      "signature": "void cAStarGraphNode_DestroyAllocator(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Destroys and frees the graph node fixed allocator singleton _DAT_011cff68 via Memory_FreeIfNonNull and clears it, called from PathPlanner_Reset and paired with cAStarGraphNode_InitAllocator.",
+      "rvas": {
+        "retail_167": "0x0021B810",
+        "steam_167": "0x0021B140",
         "ea_169": null,
         "origin_169": null
       }
@@ -103711,6 +103977,20 @@
       "rvas": {
         "retail_167": "0x0021ED90",
         "steam_167": "0x0021E500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13632,
+      "name": "AStarStartNode_Alloc",
+      "cpp_identifier": "AStarStartNode_Alloc",
+      "kind": "function",
+      "signature": "int * AStarStartNode_Alloc(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Pops a node from the fixed allocator freelist at _DAT_011cff90 + 0x10 via PPMalloc_FixedAllocator_AddCore, paired with neighbor cAStarStartNode_InitAllocator and AStarStartNode_ctor.",
+      "rvas": {
+        "retail_167": "0x0021F420",
+        "steam_167": "0x0021EB90",
         "ea_169": null,
         "origin_169": null
       }
@@ -106138,6 +106418,20 @@
       }
     },
     {
+      "id": 14511,
+      "name": "LooseQuadTree_InsertNode",
+      "cpp_identifier": "LooseQuadTree_InsertNode",
+      "kind": "function",
+      "signature": "void LooseQuadTree_InsertNode(int param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Descends LooseQuadTree nodes up to depth < 0xb using the 1.5x loose child-bounds test (s3al_fn_14509), called directly by LooseQuadTree_Insert.",
+      "rvas": {
+        "retail_167": "0x002815F0",
+        "steam_167": "0x002811D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14512,
       "name": "LooseQuadTree_Construct",
       "cpp_identifier": "LooseQuadTree_Construct",
@@ -106161,6 +106455,20 @@
       "rvas": {
         "retail_167": "0x00281DF0",
         "steam_167": "0x002819D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14514,
+      "name": "LooseQuadTree_Destruct",
+      "cpp_identifier": "LooseQuadTree_Destruct",
+      "kind": "function",
+      "signature": "void LooseQuadTree_Destruct(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor that sets vtable &UNK_00ff0c0c, unlinks entries via LooseQuadTree_Unlink, returns root node in_ECX[2] to freelist _DAT_01159808, frees heap buffer in_ECX[6], and restores base vtable &UNK_0102bba4.",
+      "rvas": {
+        "retail_167": "0x00281E00",
+        "steam_167": "0x002819E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -112396,6 +112704,34 @@
       }
     },
     {
+      "id": 16587,
+      "name": "LoadPump_SetFrameServiceGlobal",
+      "cpp_identifier": "LoadPump_SetFrameServiceGlobal",
+      "kind": "function",
+      "signature": "uint32_t LoadPump_SetFrameServiceGlobal(uint32_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Sets _DAT_011d2860 to param_1 and returns its previous value, paired with neighbor LoadPump_ReadFrameServiceGlobal and called by LoadingScreen_Present_A.",
+      "rvas": {
+        "retail_167": "0x002E8180",
+        "steam_167": "0x002E8340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16588,
+      "name": "SceneManager_IsCurrent",
+      "cpp_identifier": "SceneManager_IsCurrent",
+      "kind": "function",
+      "signature": "bool SceneManager_IsCurrent(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns whether this equals the global SceneManager singleton DAT_011D2868 shared by Renderer_SceneManager_Construct and SceneManager_dtor.",
+      "rvas": {
+        "retail_167": "0x002E8190",
+        "steam_167": "0x002E8350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16609,
       "name": "Renderer_SetCurseLevel",
       "cpp_identifier": "Renderer_SetCurseLevel",
@@ -113782,6 +114118,20 @@
       }
     },
     {
+      "id": 17105,
+      "name": "Renderer_SculptureCapture_Shutdown",
+      "cpp_identifier": "Renderer_SculptureCapture_Shutdown",
+      "kind": "function",
+      "signature": "void Renderer_SculptureCapture_Shutdown(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by WorldManager_Shutdown; resets intrusive list DAT_0115c3b4 and unregisters message handlers 0xebde6e98/0x6b08859b on DAT_0115c3a4.",
+      "rvas": {
+        "retail_167": "0x0030ACE0",
+        "steam_167": "0x0030AD80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17119,
       "name": "ShaderSystem_SelectByNameAndDeclaration",
       "cpp_identifier": "ShaderSystem_SelectByNameAndDeclaration",
@@ -114272,6 +114622,20 @@
       }
     },
     {
+      "id": 17209,
+      "name": "SpeedTreeService_Update",
+      "cpp_identifier": "SpeedTreeService_Update",
+      "kind": "function",
+      "signature": "void SpeedTreeService_Update(uint32_t param_1,uint32_t param_2,float param_3)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by WorldService_Update; updates camera via Flora_UpdateCachedSpeedTreeCamera, wraps _DAT_011d3ab0 at 50000.0, and updates SpeedTree wind data in _DAT_0115c490.",
+      "rvas": {
+        "retail_167": "0x00312F10",
+        "steam_167": "0x00312F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17213,
       "name": "Flora_GetTreeTypeLodDistanceRecord",
       "cpp_identifier": "Flora_GetTreeTypeLodDistanceRecord",
@@ -114337,6 +114701,20 @@
       "rvas": {
         "retail_167": "0x003135C0",
         "steam_167": "0x003135B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17229,
+      "name": "SpeedTreeService_LoadWindParameters",
+      "cpp_identifier": "SpeedTreeService_LoadWindParameters",
+      "kind": "function",
+      "signature": "void SpeedTreeService_LoadWindParameters(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by Seasons_RegisterTreeShaderInputs; loads resource at this+0x168 via ResourceSystem_Get and parses it with SpeedTree_ParseWindParameters.",
+      "rvas": {
+        "retail_167": "0x00314250",
+        "steam_167": "0x00314240",
         "ea_169": null,
         "origin_169": null
       }
@@ -118808,6 +119186,20 @@
       }
     },
     {
+      "id": 18150,
+      "name": "EventQueue_Event_AllocFromPool",
+      "cpp_identifier": "EventQueue_Event_AllocFromPool",
+      "kind": "function",
+      "signature": "uint32_t * EventQueue_Event_AllocFromPool(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Freelist allocator counterpart to EventQueue_Event_FreeToPool; pops a node from _DAT_011d4f8c, increments _DAT_011d4fac, and grows via PPMalloc_FixedAllocator_AddCore.",
+      "rvas": {
+        "retail_167": "0x003427B0",
+        "steam_167": "0x003425A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18151,
       "name": "EventQueue_Event_FreeToPool",
       "cpp_identifier": "EventQueue_Event_FreeToPool",
@@ -119363,6 +119755,20 @@
       "rvas": {
         "retail_167": "0x00346650",
         "steam_167": "0x00346450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18225,
+      "name": "OnlineFeaturesHost_InvokeMemoryUploadStatusChangedCallback",
+      "cpp_identifier": "OnlineFeaturesHost_InvokeMemoryUploadStatusChangedCallback",
+      "kind": "function",
+      "signature": "void OnlineFeaturesHost_InvokeMemoryUploadStatusChangedCallback(uint32_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Invokes the registered callback handle _DAT_011d4ff8 (peer of IC_OnlineFeaturesHost_RegisterMemoryUploadStatusChangedCallback) on ScriptHost_GetWorld vtable+0x134 with 3 uint32 Variants.",
+      "rvas": {
+        "retail_167": "0x00346730",
+        "steam_167": "0x00346530",
         "ea_169": null,
         "origin_169": null
       }
@@ -122644,6 +123050,20 @@
       }
     },
     {
+      "id": 18725,
+      "name": "SwarmScriptHost_InvokeCallbackMethod",
+      "cpp_identifier": "SwarmScriptHost_InvokeCallbackMethod",
+      "kind": "function",
+      "signature": "uint32_t * SwarmScriptHost_InvokeCallbackMethod(uint32_t *param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by SwarmScriptHost_MessageListener_HandleMessage; fetches registered class/method strings from DAT_011d7958/DAT_011d7968 and invokes ScriptHost_GetWorld vtable+0x138.",
+      "rvas": {
+        "retail_167": "0x00376DF0",
+        "steam_167": "0x00376B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18726,
       "name": "SwarmScriptHost_MessageListener_HandleMessage",
       "cpp_identifier": "SwarmScriptHost_MessageListener_HandleMessage",
@@ -125794,6 +126214,20 @@
       }
     },
     {
+      "id": 19425,
+      "name": "SpeedTree_GetGlobalTextureVInversion",
+      "cpp_identifier": "SpeedTree_GetGlobalTextureVInversion",
+      "kind": "function",
+      "signature": "uint8_t SpeedTree_GetGlobalTextureVInversion(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns DAT_011d962d immediately preceding SpeedTree_SetGlobalTextureVInversion at 0x003B8AD0.",
+      "rvas": {
+        "retail_167": "0x003B8AC0",
+        "steam_167": "0x003B8760",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19426,
       "name": "SpeedTree_SetGlobalTextureVInversion",
       "cpp_identifier": "SpeedTree_SetGlobalTextureVInversion",
@@ -126013,6 +126447,20 @@
       "rvas": {
         "retail_167": "0x003BA410",
         "steam_167": "0x003BA070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19461,
+      "name": "SpeedTree_SetGlobalTime",
+      "cpp_identifier": "SpeedTree_SetGlobalTime",
+      "kind": "function",
+      "signature": "void SpeedTree_SetGlobalTime(uint32_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Stores global SpeedTree time in _DAT_011d9640 and marks branch/frond/leaf wind geometry dirty across all instances in [_DAT_01164234, _DAT_01164238).",
+      "rvas": {
+        "retail_167": "0x003BA460",
+        "steam_167": "0x003BA0C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -133139,6 +133587,20 @@
       "rvas": {
         "retail_167": "0x003F1D00",
         "steam_167": "0x003F1910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20707,
+      "name": "UiPresentation_ApplyDisplayMode",
+      "cpp_identifier": "UiPresentation_ApplyDisplayMode",
+      "kind": "function",
+      "signature": "uint32_t UiPresentation_ApplyDisplayMode(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by UiPresentation_HandleDisplayModeMessages; applies resolution, fullscreen, and viewport via DeviceConfig_SetResolution, DeviceConfig_SetFullScreen, and Device_SetViewport.",
+      "rvas": {
+        "retail_167": "0x003F1DD0",
+        "steam_167": "0x003F19E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -140928,6 +141390,34 @@
       }
     },
     {
+      "id": 22559,
+      "name": "SIGS_InvokePromptForCredentialsCallback",
+      "cpp_identifier": "SIGS_InvokePromptForCredentialsCallback",
+      "kind": "function",
+      "signature": "bool SIGS_InvokePromptForCredentialsCallback(uint32_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Callback thunk passed by SIGS_CallPromptForCredentialsFunction that invokes (*_DAT_011da618)(param_1) and returns whether the result is non-zero.",
+      "rvas": {
+        "retail_167": "0x004722D0",
+        "steam_167": "0x00472E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22562,
+      "name": "SIGS_SetPromptForCredentialsCallback",
+      "cpp_identifier": "SIGS_SetPromptForCredentialsCallback",
+      "kind": "function",
+      "signature": "void SIGS_SetPromptForCredentialsCallback(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Registers the prompt-for-credentials callback pointer into _DAT_011da618 under critical section 0x11da628.",
+      "rvas": {
+        "retail_167": "0x00472460",
+        "steam_167": "0x00472FC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22563,
       "name": "DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_HandlePromptForCredentialsResponse",
       "cpp_identifier": "DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_HandlePromptForCredentialsResponse",
@@ -141063,6 +141553,20 @@
       "rvas": {
         "retail_167": "0x00474830",
         "steam_167": "0x004754C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22630,
+      "name": "TSLHost_FolderManager_Get",
+      "cpp_identifier": "TSLHost_FolderManager_Get",
+      "kind": "function",
+      "signature": "int TSLHost_FolderManager_Get(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns the TSLHost FolderManager singleton adjusted by -0x370 from _DAT_011da734 (shared with TSLHost_FolderManager_Construct and DeletingDtor).",
+      "rvas": {
+        "retail_167": "0x00474DE0",
+        "steam_167": "0x00475A70",
         "ea_169": null,
         "origin_169": null
       }
@@ -141670,6 +142174,20 @@
       }
     },
     {
+      "id": 22852,
+      "name": "SIGS_InstallationInfo_Destruct",
+      "cpp_identifier": "SIGS_InstallationInfo_Destruct",
+      "kind": "function",
+      "signature": "void SIGS_InstallationInfo_Destruct(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor peer of SIGS_InstallationInfo_Construct (0x00480FF0); frees five string buffers and clears global _DAT_011da7d4.",
+      "rvas": {
+        "retail_167": "0x00481080",
+        "steam_167": "0x00481BA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22861,
       "name": "Network_IsInternetConnected",
       "cpp_identifier": "Network_IsInternetConnected",
@@ -141698,6 +142216,20 @@
       }
     },
     {
+      "id": 22875,
+      "name": "SimpleFileDownload_Shutdown",
+      "cpp_identifier": "SimpleFileDownload_Shutdown",
+      "kind": "function",
+      "signature": "void SimpleFileDownload_Shutdown(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by OnlineInformationManager_Shutdown; atomically clears uRam011da7e4 and resets the three SimpleFileDownload buffers at DAT_0116a29c/DAT_0116a2ac/DAT_0116a2bc.",
+      "rvas": {
+        "retail_167": "0x00481770",
+        "steam_167": "0x004822D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22877,
       "name": "SIGSStartSimpleDownload_Construct",
       "cpp_identifier": "SIGSStartSimpleDownload_Construct",
@@ -141707,6 +142239,34 @@
       "rvas": {
         "retail_167": "0x00481830",
         "steam_167": "0x00482360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22881,
+      "name": "DownloadContent_GetNumChallengeManifestEntries",
+      "cpp_identifier": "DownloadContent_GetNumChallengeManifestEntries",
+      "kind": "function",
+      "signature": "int DownloadContent_GetNumChallengeManifestEntries(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Core implementation for IC_DownloadContent_GetNumChallengeManifestEntries; initializes via ChallengeManifestData_Create(1) if needed and returns vector count with stride 0xe08 from _DAT_011da850.",
+      "rvas": {
+        "retail_167": "0x004818F0",
+        "steam_167": "0x00482420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22882,
+      "name": "ChallengeManifestData_Reload",
+      "cpp_identifier": "ChallengeManifestData_Reload",
+      "kind": "function",
+      "signature": "void ChallengeManifestData_Reload(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Clears the _DAT_011da850 challenge manifest vector, resets its loaded flag, and reloads via ChallengeManifestData_Create.",
+      "rvas": {
+        "retail_167": "0x00481930",
+        "steam_167": "0x00482460",
         "ea_169": null,
         "origin_169": null
       }
@@ -141810,6 +142370,20 @@
       }
     },
     {
+      "id": 22898,
+      "name": "SIGS_DownloadPurchaseManifestJob_DeletingDtor",
+      "cpp_identifier": "SIGS_DownloadPurchaseManifestJob_DeletingDtor",
+      "kind": "function",
+      "signature": "void SIGS_DownloadPurchaseManifestJob_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Unadjusted deleting destructor for SIGS_DownloadPurchaseManifestJob; clears _DAT_011da858 and restores vtables 0x0102dc3c/0x0102db0c (peer of Adj8/Adj20 DeletingDtor).",
+      "rvas": {
+        "retail_167": "0x00481F50",
+        "steam_167": "0x00482A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22899,
       "name": "SIGS_UploadThread_Construct",
       "cpp_identifier": "SIGS_UploadThread_Construct",
@@ -141833,6 +142407,34 @@
       "rvas": {
         "retail_167": "0x00482030",
         "steam_167": "0x00482B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22902,
+      "name": "SIGS_UploadThread_Adj8_DeletingDtor",
+      "cpp_identifier": "SIGS_UploadThread_Adj8_DeletingDtor",
+      "kind": "function",
+      "signature": "uint32_t * SIGS_UploadThread_Adj8_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: this-8 deleting destructor thunk for SIGS_UploadThread; clears _DAT_011da84c and restores vtables 0x0102dc50/0x0102db10 (peer of Adj20_DeletingDtor).",
+      "rvas": {
+        "retail_167": "0x00482050",
+        "steam_167": "0x00482B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22903,
+      "name": "SIGS_UploadThread_DeletingDtor",
+      "cpp_identifier": "SIGS_UploadThread_DeletingDtor",
+      "kind": "function",
+      "signature": "void SIGS_UploadThread_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Unadjusted deleting destructor for SIGS_UploadThread; clears _DAT_011da84c and restores vtables 0x0102dc50/0x0102db10.",
+      "rvas": {
+        "retail_167": "0x00482060",
+        "steam_167": "0x00482B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -144311,6 +144913,20 @@
       "rvas": {
         "retail_167": "0x004A35C0",
         "steam_167": "0x004A4060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23498,
+      "name": "AudioDsp_StereoDelay_Construct",
+      "cpp_identifier": "AudioDsp_StereoDelay_Construct",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_StereoDelay_Construct(int param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Initializes an AudioDsp_StereoDelay instance (calls base ctor s3al_fn_23495, sets +0x0c to +0xa0, clears 0x1e 8-byte slots, returns 1), immediately preceding AudioDsp_StereoDelay_GetInstanceSize at 0x004A4210.",
+      "rvas": {
+        "retail_167": "0x004A41D0",
+        "steam_167": "0x004A4D70",
         "ea_169": null,
         "origin_169": null
       }
@@ -147671,6 +148287,20 @@
       "rvas": {
         "retail_167": "0x004D62E0",
         "steam_167": "0x004D76E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24336,
+      "name": "FastParticleEffect_Construct",
+      "cpp_identifier": "FastParticleEffect_Construct",
+      "kind": "function",
+      "signature": "void FastParticleEffect_Construct(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Constructor peer of FastParticleEffect_Destruct (0x004D6050) called by ArgScript_FastParticleEffect_Construct; sets vtable 0x0103de6c and default particle fields.",
+      "rvas": {
+        "retail_167": "0x004D6310",
+        "steam_167": "0x004D7710",
         "ea_169": null,
         "origin_169": null
       }
@@ -159058,6 +159688,20 @@
       }
     },
     {
+      "id": 26345,
+      "name": "TransformComponent_SetUpdateEnabled",
+      "cpp_identifier": "TransformComponent_SetUpdateEnabled",
+      "kind": "function",
+      "signature": "void TransformComponent_SetUpdateEnabled(char param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Toggles bit 0 of this+0x34 and calls Object_ClearUpdateFlags or Object_MarkUpdateFlags with TransformComponent global _DAT_011ea154.",
+      "rvas": {
+        "retail_167": "0x00557BA0",
+        "steam_167": "0x00559170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26346,
       "name": "TransformComponent_NotifyPoseChanged",
       "cpp_identifier": "TransformComponent_NotifyPoseChanged",
@@ -168340,6 +168984,20 @@
       }
     },
     {
+      "id": 28658,
+      "name": "Sims3WebKitAllocator_Realloc",
+      "cpp_identifier": "Sims3WebKitAllocator_Realloc",
+      "kind": "function",
+      "signature": "uint32_t Sims3WebKitAllocator_Realloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Thread-safe wrapper around GeneralAllocator_ReallocCore using lock *(_DAT_011cc864+0x4e4), immediately preceding Sims3WebKitAllocator_Create at 0x005EDC90.",
+      "rvas": {
+        "retail_167": "0x005EDC40",
+        "steam_167": "0x005EF310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28661,
       "name": "Sims3WebKitAllocator_Create",
       "cpp_identifier": "Sims3WebKitAllocator_Create",
@@ -171023,6 +171681,20 @@
       "rvas": {
         "retail_167": "0x00622340",
         "steam_167": "0x00623A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29738,
+      "name": "SocialFeaturesCallbackService_DispatchCallbacks",
+      "cpp_identifier": "SocialFeaturesCallbackService_DispatchCallbacks",
+      "kind": "function",
+      "signature": "uint32_t SocialFeaturesCallbackService_DispatchCallbacks(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Called by SocialFeaturesCallbackService_SimUpdate; locks 0x0105ad04 and invokes the registered callback _DAT_011d782c on ScriptHost_GetWorld vtable+0x134 with 3 Variant arguments.",
+      "rvas": {
+        "retail_167": "0x00622360",
+        "steam_167": "0x00623A20",
         "ea_169": null,
         "origin_169": null
       }
@@ -177006,6 +177678,20 @@
       }
     },
     {
+      "id": 30760,
+      "name": "CurvedPoolPreview_Draw",
+      "cpp_identifier": "CurvedPoolPreview_Draw",
+      "kind": "function",
+      "signature": "void CurvedPoolPreview_Draw(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Binds vertex declaration, stream source, and indices from CurvedPoolPreview fields and draws a line strip using count DAT_01183938 shared with CurvedPoolPreview_Create*.",
+      "rvas": {
+        "retail_167": "0x0065A600",
+        "steam_167": "0x0065BDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30766,
       "name": "CurvedPoolPreview_CreatePreview",
       "cpp_identifier": "CurvedPoolPreview_CreatePreview",
@@ -181481,6 +182167,20 @@
       "rvas": {
         "retail_167": "0x006B0620",
         "steam_167": "0x006B1F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32037,
+      "name": "World_IsBuyDebugModeEnabled",
+      "cpp_identifier": "World_IsBuyDebugModeEnabled",
+      "kind": "function",
+      "signature": "uint8_t World_IsBuyDebugModeEnabled(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Returns global boolean DAT_011EC49A, which is the buydebug mode flag shared with IC_World_EnableBuyDebugModeImpl.",
+      "rvas": {
+        "retail_167": "0x006B0820",
+        "steam_167": "0x006B2190",
         "ea_169": null,
         "origin_169": null
       }
@@ -190586,6 +191286,20 @@
       }
     },
     {
+      "id": 34403,
+      "name": "PoolRenderManager_Update",
+      "cpp_identifier": "PoolRenderManager_Update",
+      "kind": "function",
+      "signature": "void PoolRenderManager_Update(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Updates active PoolRenderManager entries per frame from LotRenderer_UpdatePartManagers, referencing frame-time global DAT_011CEDAC and PoolGeometry rebuild logic.",
+      "rvas": {
+        "retail_167": "0x0076D410",
+        "steam_167": "0x0076E830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34405,
       "name": "PoolRenderManager_Construct",
       "cpp_identifier": "PoolRenderManager_Construct",
@@ -197007,6 +197721,20 @@
       "rvas": {
         "retail_167": "0x008666D0",
         "steam_167": "0x008667A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37000,
+      "name": "WorldManager_Dtor",
+      "cpp_identifier": "WorldManager_Dtor",
+      "kind": "function",
+      "signature": "void WorldManager_Dtor(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor for WorldManager: resets vtable to 0x0107A3A8 and unregisters member handlers on singleton shared with WorldManager_Init and WorldManager_ScoreAndStreamLots.",
+      "rvas": {
+        "retail_167": "0x008668F0",
+        "steam_167": "0x00866AB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -204880,6 +205608,20 @@
       }
     },
     {
+      "id": 38779,
+      "name": "UserToolManager_Dtor",
+      "cpp_identifier": "UserToolManager_Dtor",
+      "kind": "function",
+      "signature": "void UserToolManager_Dtor(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Destructor for UserToolManager: clears singleton DAT_011EE780, calls UserToolUtils_ShutdownUserToolManager, releases sub-objects, and restores base vtables.",
+      "rvas": {
+        "retail_167": "0x008F1950",
+        "steam_167": "0x008F19D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38784,
       "name": "ModularStairsUndoable_Create",
       "cpp_identifier": "ModularStairsUndoable_Create",
@@ -209766,6 +210508,20 @@
       }
     },
     {
+      "id": 39839,
+      "name": "WaterTool_SetSoftness",
+      "cpp_identifier": "WaterTool_SetSoftness",
+      "kind": "function",
+      "signature": "void WaterTool_SetSoftness(float param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Sets WaterTool softness global DAT_01192A14, computes the piecewise-linear curve centered at 5.0 matching LotPaintTool_SetSoftness, and updates the brush cursor.",
+      "rvas": {
+        "retail_167": "0x0093FA20",
+        "steam_167": "0x0093F7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39840,
       "name": "WaterTool_HandleMessage",
       "cpp_identifier": "WaterTool_HandleMessage",
@@ -211959,6 +212715,20 @@
       "rvas": {
         "retail_167": "0x00966AD0",
         "steam_167": "0x009669D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40361,
+      "name": "SplashManager_CreateEffect",
+      "cpp_identifier": "SplashManager_CreateEffect",
+      "kind": "function",
+      "signature": "uint32_t SplashManager_CreateEffect(char param_1)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Creates a hail (DAT_01192D10) or rain-ground-splash (DAT_01192D20) effect object via ObjectService_CreateObject with Effect and Transform components.",
+      "rvas": {
+        "retail_167": "0x00967E60",
+        "steam_167": "0x00967D60",
         "ea_169": null,
         "origin_169": null
       }
@@ -237005,6 +237775,20 @@
       "rvas": {
         "retail_167": "0x00ABAFE0",
         "steam_167": "0x00ABACC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45965,
+      "name": "mono_thread_interruption_request_flag",
+      "cpp_identifier": "mono_thread_interruption_request_flag",
+      "kind": "function",
+      "signature": "void * mono_thread_interruption_request_flag(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Upstream Mono threads.c accessor returning &DAT_011F57DC (interruption request flag), called by mono_interp_init and shared with mono_thread_interruption_requested.",
+      "rvas": {
+        "retail_167": "0x00ABB010",
+        "steam_167": "0x00ABACF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -266746,6 +267530,20 @@
       }
     },
     {
+      "id": 49937,
+      "name": "StaticInit_Swarm_RibbonEffect_IdentityMatrix",
+      "cpp_identifier": "StaticInit_Swarm_RibbonEffect_IdentityMatrix",
+      "kind": "function",
+      "signature": "void StaticInit_Swarm_RibbonEffect_IdentityMatrix(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: CRT static initializer populating the 3x3 identity matrix at DAT_011DBFD0..DAT_011DBFF0 used by Swarm_RibbonEffect_SetTransform and Swarm_RibbonEffect_Construct.",
+      "rvas": {
+        "retail_167": "0x00B88630",
+        "steam_167": "0x00B87C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50119,
       "name": "TransformBounds_InitializeMinimum",
       "cpp_identifier": "TransformBounds_InitializeMinimum",
@@ -267525,6 +268323,20 @@
       "rvas": {
         "retail_167": "0x00B8CB50",
         "steam_167": "0x00B8C170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 50349,
+      "name": "StaticInit_FogOfExplorationFadeMilliseconds",
+      "cpp_identifier": "StaticInit_FogOfExplorationFadeMilliseconds",
+      "kind": "function",
+      "signature": "uint32_t StaticInit_FogOfExplorationFadeMilliseconds(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: CRT static initializer atomically setting FogOfExploration fade duration global DAT_011EC628 (shared with FogOfExploration_ExchangeFadeMilliseconds) to 500 ms.",
+      "rvas": {
+        "retail_167": "0x00B8CDA0",
+        "steam_167": "0x00B8C3C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -268510,6 +269322,20 @@
       }
     },
     {
+      "id": 50660,
+      "name": "StaticInit_EAText_FontStyle",
+      "cpp_identifier": "StaticInit_EAText_FontStyle",
+      "kind": "function",
+      "signature": "uint32_t StaticInit_EAText_FontStyle(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: Static initializer calling EAText_FontStyle_Construct() and initializing trailing style fields (0x01200754..0x012007a4) on the global object at 0x01200530.",
+      "rvas": {
+        "retail_167": "0x00B90990",
+        "steam_167": "0x00B8FFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50714,
       "name": "TS3Patch_InitMutexCheck",
       "cpp_identifier": "TS3Patch_InitMutexCheck",
@@ -268790,6 +269616,20 @@
       }
     },
     {
+      "id": 50903,
+      "name": "StaticTerm_LooseQuadTree",
+      "cpp_identifier": "StaticTerm_LooseQuadTree",
+      "kind": "function",
+      "signature": "void StaticTerm_LooseQuadTree(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor freeing the linked list at 0x0115980c and clearing LooseQuadTree global 0x01159808 (shared with LooseQuadTree_Construct and LooseQuadTree_Unlink).",
+      "rvas": {
+        "retail_167": "0x00B92990",
+        "steam_167": "0x00B91FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 50912,
       "name": "StaticTerm_HashChainsNext4_011d1334",
       "cpp_identifier": "StaticTerm_HashChainsNext4_011d1334",
@@ -268986,6 +269826,20 @@
       }
     },
     {
+      "id": 51011,
+      "name": "StaticTerm_MapTagSystem",
+      "cpp_identifier": "StaticTerm_MapTagSystem",
+      "kind": "function",
+      "signature": "void StaticTerm_MapTagSystem(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor releasing the MapTagSystem singleton pointer at 0x011d9c10 via vtable slot +4 (shared with UIManager_GetMapTagSystem and UIManager_SetMapTagSystem).",
+      "rvas": {
+        "retail_167": "0x00B93810",
+        "steam_167": "0x00B92E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 51016,
       "name": "SacsDecisionGraph_DispatchPhase_AtExitCleanup",
       "cpp_identifier": "SacsDecisionGraph_DispatchPhase_AtExitCleanup",
@@ -269009,6 +269863,34 @@
       "rvas": {
         "retail_167": "0x00B93CD0",
         "steam_167": "0x00B932F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51066,
+      "name": "StaticTerm_SimComponent",
+      "cpp_identifier": "StaticTerm_SimComponent",
+      "kind": "function",
+      "signature": "void StaticTerm_SimComponent(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor resetting the SimComponent static instance vtable at 0x0117ca80 to 0x00fb3ccc (shared with SimComponent_StaticInit and SimComponent_RegisterEvents).",
+      "rvas": {
+        "retail_167": "0x00B93E20",
+        "steam_167": "0x00B93440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51075,
+      "name": "StaticTerm_ContentManager",
+      "cpp_identifier": "StaticTerm_ContentManager",
+      "kind": "function",
+      "signature": "void StaticTerm_ContentManager(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor releasing the ContentManager singleton at 0x011ea63c via interface vtable at +0x08 slot +4 (shared with DownloadContent_ContentManager_Shutdown and ContentManager_InitEntitledClassnames).",
+      "rvas": {
+        "retail_167": "0x00B93F30",
+        "steam_167": "0x00B93550",
         "ea_169": null,
         "origin_169": null
       }
@@ -269051,6 +269933,20 @@
       "rvas": {
         "retail_167": "0x00B94770",
         "steam_167": "0x00B93D90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51145,
+      "name": "StaticTerm_BrowserWin",
+      "cpp_identifier": "StaticTerm_BrowserWin",
+      "kind": "function",
+      "signature": "void StaticTerm_BrowserWin(void)",
+      "comment": "Wave 101: parallel .CRT static initializers & shared global singleton peers: atexit destructor releasing the global BrowserWin instance at 0x011eb230 via vtable slot +4 (shared with BrowserWin_Construct, BrowserWin_GetForgotPasswordUrl, BrowserWinView_OnUpdate, and IC_UIManager_SendBrowserCommandImpl).",
+      "rvas": {
+        "retail_167": "0x00B94810",
+        "steam_167": "0x00B93E30",
         "ea_169": null,
         "origin_169": null
       }
