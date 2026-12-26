@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 66,
+  "db_revision": 67,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -66457,6 +66457,20 @@
       "rvas": {
         "retail_167": "0x000ABAC0",
         "steam_167": "0x000AB770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5892,
+      "name": "EASTL_RBTree_InsertUniqueHintInt32",
+      "cpp_identifier": "EASTL_RBTree_InsertUniqueHintInt32",
+      "kind": "function",
+      "signature": "uint32_t * EASTL_RBTree_InsertUniqueHintInt32(uint32_t *param_1,int *param_2,int *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: EASTL rb_tree hint-based unique int32 insertion using EASTL_RBTreeIncrement with fallback to EASTL_RBTree_InsertUniqueInt32, shared by ResourceMan_PackedFile_HoleTable_Allocate, ResourceMan_PackedFile_HoleTable_Free, and UndoableFloorElevat",
+      "rvas": {
+        "retail_167": "0x00921C40",
+        "steam_167": "0x000AB890",
         "ea_169": null,
         "origin_169": null
       }
@@ -201296,6 +201310,34 @@
       }
     },
     {
+      "id": 31482,
+      "name": "FloorManager_GetQuarterFlags",
+      "cpp_identifier": "FloorManager_GetQuarterFlags",
+      "kind": "function",
+      "signature": "void FloorManager_GetQuarterFlags(char *param_1,uint8_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Reads the byte at the tile level offset from grid +0x28 and outputs the lower (bit q) and upper (bit q+4) quarter flags into param_3 and param_4.",
+      "rvas": {
+        "retail_167": "0x0068CB70",
+        "steam_167": "0x0068E460",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31483,
+      "name": "FloorManager_LevelHasAnyUpperQuarterFlag",
+      "cpp_identifier": "FloorManager_LevelHasAnyUpperQuarterFlag",
+      "kind": "function",
+      "signature": "uint32_t FloorManager_LevelHasAnyUpperQuarterFlag(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Scans all x/y tiles at level param_1 minus +0x10 in grid +0x28 and returns true if any byte has upper quarter flag bits (0xF0) set.",
+      "rvas": {
+        "retail_167": "0x0068CBD0",
+        "steam_167": "0x0068E4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31485,
       "name": "FloorManager_HasShellSupportAtCell",
       "cpp_identifier": "FloorManager_HasShellSupportAtCell",
@@ -201324,6 +201366,20 @@
       }
     },
     {
+      "id": 31487,
+      "name": "FloorManager_HasShellSupportAtWall",
+      "cpp_identifier": "FloorManager_HasShellSupportAtWall",
+      "kind": "function",
+      "signature": "uint32_t FloorManager_HasShellSupportAtWall(uint32_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Checks FloorManager_HasShellSupportAtCell on both adjacent tiles from WallLocator_QueryFirstAdjacentTile and WallLocator_QueryOtherAdjacentTile.",
+      "rvas": {
+        "retail_167": "0x0068CFE0",
+        "steam_167": "0x0068E8D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31488,
       "name": "FloorManager_HasShellSupportInRegion",
       "cpp_identifier": "FloorManager_HasShellSupportInRegion",
@@ -201333,6 +201389,20 @@
       "rvas": {
         "retail_167": "0x0068D060",
         "steam_167": "0x0068E950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31489,
+      "name": "FloorManager_ClearHeightFieldShapes",
+      "cpp_identifier": "FloorManager_ClearHeightFieldShapes",
+      "kind": "function",
+      "signature": "void FloorManager_ClearHeightFieldShapes(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Removes every height-field physics shape in vector [+0xE0, +0xE4) from PhysicsWorld_Get via PhysicsWorld_RemoveShape, calls PhysShape_Release, and clears the vector.",
+      "rvas": {
+        "retail_167": "0x0068D0C0",
+        "steam_167": "0x0068E9B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -201814,6 +201884,20 @@
       }
     },
     {
+      "id": 31599,
+      "name": "FloorManager_FlushPendingUpperQuarterFlags",
+      "cpp_identifier": "FloorManager_FlushPendingUpperQuarterFlags",
+      "kind": "function",
+      "signature": "void FloorManager_FlushPendingUpperQuarterFlags(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Clears batch counter +0x178 and, when +0x128 is set, flushes queued 3-byte tiles in [+0xF0, +0xF4) through RefreshFloorUpperQuarterFlags with mask 0xF.",
+      "rvas": {
+        "retail_167": "0x00691C00",
+        "steam_167": "0x00693610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31601,
       "name": "FloorManager_RefreshAreaSupportedByBuildableShell",
       "cpp_identifier": "FloorManager_RefreshAreaSupportedByBuildableShell",
@@ -201949,6 +202033,20 @@
       "rvas": {
         "retail_167": "0x006930A0",
         "steam_167": "0x00694AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31618,
+      "name": "FloorManager_TileHasAnyUpperQuarterFlag",
+      "cpp_identifier": "FloorManager_TileHasAnyUpperQuarterFlag",
+      "kind": "function",
+      "signature": "uint32_t FloorManager_TileHasAnyUpperQuarterFlag(char *param_1,char param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Optionally flushes pending entries in [+0xF0, +0xF4) and checks whether any quarter bit in param_1[3] has its upper quarter flag (1 << (q+4)) set in grid +0x28.",
+      "rvas": {
+        "retail_167": "0x006934A0",
+        "steam_167": "0x00694EB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -202822,6 +202920,20 @@
       }
     },
     {
+      "id": 31845,
+      "name": "FloorPatternMap_Destruct",
+      "cpp_identifier": "FloorPatternMap_Destruct",
+      "kind": "function",
+      "signature": "void FloorPatternMap_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Frees the buffer at +0x84 and destroys/frees both hash table bucket arrays (+0x24/+0x28 and +0x04/+0x08) belonging to FloorPatternMap.",
+      "rvas": {
+        "retail_167": "0x006A4FC0",
+        "steam_167": "0x006A69A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31846,
       "name": "FloorPatternMap_Initialize",
       "cpp_identifier": "FloorPatternMap_Initialize",
@@ -203293,6 +203405,20 @@
       "rvas": {
         "retail_167": "0x006A8B40",
         "steam_167": "0x006AA4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31914,
+      "name": "LeafFloorFeatureGeometry_QueryTile",
+      "cpp_identifier": "LeafFloorFeatureGeometry_QueryTile",
+      "kind": "function",
+      "signature": "uint32_t LeafFloorFeatureGeometry_QueryTile(uint32_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Guards on *(+0x29C)+0x258 and forwards the tile query to FloorFeatureRenderState_QueryTile(param_1, 8, 0).",
+      "rvas": {
+        "retail_167": "0x006A8BA0",
+        "steam_167": "0x006AA520",
         "ea_169": null,
         "origin_169": null
       }
@@ -204180,6 +204306,20 @@
       }
     },
     {
+      "id": 32072,
+      "name": "Lot_LocalToWorld2D",
+      "cpp_identifier": "Lot_LocalToWorld2D",
+      "kind": "function",
+      "signature": "void Lot_LocalToWorld2D(float param_1,float param_2,float *param_3,float *param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Transforms a local 2D XZ coordinate to world XZ using lot yaw at +0x1A0 and origin at (+0x190, +0x198).",
+      "rvas": {
+        "retail_167": "0x006B16E0",
+        "steam_167": "0x006B2FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32076,
       "name": "Lot_SetId",
       "cpp_identifier": "Lot_SetId",
@@ -204236,6 +204376,20 @@
       }
     },
     {
+      "id": 32080,
+      "name": "Lot_GetDisplayLocalToWorldPose",
+      "cpp_identifier": "Lot_GetDisplayLocalToWorldPose",
+      "kind": "function",
+      "signature": "float * Lot_GetDisplayLocalToWorldPose(float *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns Lot_GetLocalToWorldPose when +0x444 is zero, otherwise composes it with Lot_GetHouseboatDisplayTransform via quaternion multiplication.",
+      "rvas": {
+        "retail_167": "0x006B1E10",
+        "steam_167": "0x006B3700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32081,
       "name": "Lot_GetLocalToWorldMatrix",
       "cpp_identifier": "Lot_GetLocalToWorldMatrix",
@@ -204287,6 +204441,20 @@
       "rvas": {
         "retail_167": "0x006B2D40",
         "steam_167": "0x006B4630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32089,
+      "name": "Lot_ComputeWorldCornersAndBounds",
+      "cpp_identifier": "Lot_ComputeWorldCornersAndBounds",
+      "kind": "function",
+      "signature": "void Lot_ComputeWorldCornersAndBounds(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Transforms the four local lot corners (0,0), (0,sizeZ), (sizeX,sizeZ), (sizeX,0) into world space at +0x134 and initializes the lot world bounds.",
+      "rvas": {
+        "retail_167": "0x006B2D90",
+        "steam_167": "0x006B4680",
         "ea_169": null,
         "origin_169": null
       }
@@ -204768,6 +204936,20 @@
       }
     },
     {
+      "id": 32163,
+      "name": "Lot_WorldPositionToLocalVectorWithMovingPose",
+      "cpp_identifier": "Lot_WorldPositionToLocalVectorWithMovingPose",
+      "kind": "function",
+      "signature": "void Lot_WorldPositionToLocalVectorWithMovingPose(float *param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Transforms the world position by Lot_GetWorldToLocalMatrix when +0x444 is nonzero before forwarding to Lot_WorldPositionToLocalVector, matching neighbor Lot_WorldXZToLocalXZWithMovingPose.",
+      "rvas": {
+        "retail_167": "0x006B7320",
+        "steam_167": "0x006B8A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32164,
       "name": "Lot_TransformWorldPointToLocal",
       "cpp_identifier": "Lot_TransformWorldPointToLocal",
@@ -205071,6 +205253,20 @@
       "rvas": {
         "retail_167": "0x006BD140",
         "steam_167": "0x006BE6B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32225,
+      "name": "World_SetLotAddress",
+      "cpp_identifier": "World_SetLotAddress",
+      "kind": "function",
+      "signature": "void World_SetLotAddress(short *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Immediately precedes World_GetLotAddress in the SetLot*/GetLot* pair sequence (0x80-byte setter / 0x70-byte getter); assigns a UTF-16 string via eastl_string16_AssignRange into +0x3f0 and stores HashStringFNV64_W at +0x400 (clearing on empt",
+      "rvas": {
+        "retail_167": "0x006BD1B0",
+        "steam_167": "0x006BE720",
         "ea_169": null,
         "origin_169": null
       }
@@ -205720,6 +205916,34 @@
       }
     },
     {
+      "id": 32326,
+      "name": "Lot_ReadSavedDataLayers",
+      "cpp_identifier": "Lot_ReadSavedDataLayers",
+      "kind": "function",
+      "signature": "char Lot_ReadSavedDataLayers(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by Lot_FinishLoad to open the reader at +0x3A8 and read saved lot data layers via LotDataLayers_ReadSavedResources with a fallback retry.",
+      "rvas": {
+        "retail_167": "0x006CAE00",
+        "steam_167": "0x006CBC90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32328,
+      "name": "Lot_ComputeTotalWorth",
+      "cpp_identifier": "Lot_ComputeTotalWorth",
+      "kind": "function",
+      "signature": "int Lot_ComputeTotalWorth(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Temporarily sets +0x414 while recomputing lot worth (calling Lot_ComputeLotWorth in the default branch) and returns the non-negative clamped total worth.",
+      "rvas": {
+        "retail_167": "0x006CAED0",
+        "steam_167": "0x006CBD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32329,
       "name": "Lot_ExportCurrentState",
       "cpp_identifier": "Lot_ExportCurrentState",
@@ -205958,6 +206182,20 @@
       }
     },
     {
+      "id": 32374,
+      "name": "Lot_TestSelectedFloorZone1",
+      "cpp_identifier": "Lot_TestSelectedFloorZone1",
+      "kind": "function",
+      "signature": "uint32_t Lot_TestSelectedFloorZone1(uint32_t param_1,uint16_t *param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates masked tile parts and tests LotRegion_MatchesTypeCode(region, 1), bracketed directly by Lot_TestSelectedFloorZone2 and Lot_TestSelectedFloorZone4.",
+      "rvas": {
+        "retail_167": "0x006CF460",
+        "steam_167": "0x006D02F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32375,
       "name": "Lot_TestSelectedFloorZone4",
       "cpp_identifier": "Lot_TestSelectedFloorZone4",
@@ -205986,6 +206224,20 @@
       }
     },
     {
+      "id": 32382,
+      "name": "Lot_TestLowerLevelCellSupportRegionType",
+      "cpp_identifier": "Lot_TestLowerLevelCellSupportRegionType",
+      "kind": "function",
+      "signature": "void Lot_TestLowerLevelCellSupportRegionType(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Decrements the packed tile level (param_2[2] - 1) and forwards the query to Lot_TestCellSupportRegionType.",
+      "rvas": {
+        "retail_167": "0x006CFA20",
+        "steam_167": "0x006D08B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32385,
       "name": "Lot_TestLowerLevelPropertyAtPosition",
       "cpp_identifier": "Lot_TestLowerLevelPropertyAtPosition",
@@ -205995,6 +206247,34 @@
       "rvas": {
         "retail_167": "0x006CFBC0",
         "steam_167": "0x006D0A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32388,
+      "name": "Lot_TestLowerCellSupportRegionType",
+      "cpp_identifier": "Lot_TestLowerCellSupportRegionType",
+      "kind": "function",
+      "signature": "void Lot_TestLowerCellSupportRegionType(uint32_t param_1,uint16_t *param_2,uint32_t param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Decrements the packed cell level byte (byte 2) by 1 and forwards to Lot_TestCellSupportRegionType(param_1, &param_2, param_3, 0).",
+      "rvas": {
+        "retail_167": "0x006CFCD0",
+        "steam_167": "0x006D0B60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32389,
+      "name": "Lot_HasBasementPartAtPosition",
+      "cpp_identifier": "Lot_HasBasementPartAtPosition",
+      "kind": "function",
+      "signature": "uint32_t Lot_HasBasementPartAtPosition(int param_1,int param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: For negative levels, encodes via LotLocation_EncodeCellAndQuadrant, checks lot bounds (+0x174..+0x180), and calls LotBasement_TestAnyRequestedPart; sits between Lot_TestLowerLevelPropertyAtPosition and Lot_HasBasementPartInVertexRegion.",
+      "rvas": {
+        "retail_167": "0x006CFD10",
+        "steam_167": "0x006D0BA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -206308,6 +206588,20 @@
       }
     },
     {
+      "id": 32436,
+      "name": "LotCompositors_FreeResourceMapBuckets",
+      "cpp_identifier": "LotCompositors_FreeResourceMapBuckets",
+      "kind": "function",
+      "signature": "void LotCompositors_FreeResourceMapBuckets(int param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates param_2 hash buckets following chain +0x18, releases *(node+0x14) via vtable +4 if non-null, and frees each node; called by 0x006D3380 on both LotCompositors resource maps.",
+      "rvas": {
+        "retail_167": "0x006D3130",
+        "steam_167": "0x006D3FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32438,
       "name": "LotCompositors_LoadAndRetainByKey",
       "cpp_identifier": "LotCompositors_LoadAndRetainByKey",
@@ -206317,6 +206611,34 @@
       "rvas": {
         "retail_167": "0x006D3250",
         "steam_167": "0x006D40D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32439,
+      "name": "LotCompositors_EraseResourceMapEntry",
+      "cpp_identifier": "LotCompositors_EraseResourceMapEntry",
+      "kind": "function",
+      "signature": "int * LotCompositors_EraseResourceMapEntry(int *param_1,int param_2,int *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Advances iterator param_1 past param_2, unlinks param_2 from bucket param_3, releases *(param_2+0x14) via vtable +4, frees the node, and decrements element count at +0x0c.",
+      "rvas": {
+        "retail_167": "0x006D3300",
+        "steam_167": "0x006D4180",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32440,
+      "name": "LotCompositors_Clear",
+      "cpp_identifier": "LotCompositors_Clear",
+      "kind": "function",
+      "signature": "void LotCompositors_Clear(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Releases *(in_ECX+0x40) via vtable +4, frees both resource map bucket arrays (+0x04/+0x08 and +0x24/+0x28) via s3al_fn_32436, and zeroes both counts (+0x0c, +0x2c).",
+      "rvas": {
+        "retail_167": "0x006D3380",
+        "steam_167": "0x006D4200",
         "ea_169": null,
         "origin_169": null
       }
@@ -206513,6 +206835,20 @@
       "rvas": {
         "retail_167": "0x006D4550",
         "steam_167": "0x006D53D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32469,
+      "name": "LotContentManagerService_DeleteLotResources",
+      "cpp_identifier": "LotContentManagerService_DeleteLotResources",
+      "kind": "function",
+      "signature": "void LotContentManagerService_DeleteLotResources(uint32_t *param_1,uint32_t param_2,uint32_t *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Contains string 'Scratch/LotContentManager/ResourceKeyList' and is called by DownloadContent_DeleteLotContents to collect lot resource keys via s3al_fn_32460/s3al_fn_32468 and delete each through vtable +0x40 on *param_3.",
+      "rvas": {
+        "retail_167": "0x006D4C10",
+        "steam_167": "0x006D5A90",
         "ea_169": null,
         "origin_169": null
       }
@@ -207638,6 +207974,34 @@
       }
     },
     {
+      "id": 32848,
+      "name": "PickCandidateMap_FindOrInsert",
+      "cpp_identifier": "PickCandidateMap_FindOrInsert",
+      "kind": "function",
+      "signature": "int PickCandidateMap_FindOrInsert(int *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Calls PickCandidateMap_FindIterator and inserts a zero-initialized entry via PickCandidateMap_InsertFirst when missing, returning a pointer to the mapped value at node+4.",
+      "rvas": {
+        "retail_167": "0x006EC160",
+        "steam_167": "0x006EDB00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32850,
+      "name": "ResourceKeyMap_InsertRange",
+      "cpp_identifier": "ResourceKeyMap_InsertRange",
+      "kind": "function",
+      "signature": "void ResourceKeyMap_InsertRange(int param_1,int param_2,int param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Counts entries via s3al_fn_32813, selects prime bucket count via HashGrowth_SelectPrimeCapacity, conditionally calls ResourceKeyMap_Rehash, and inserts each node via ResourceKeyMap_InsertUnique.",
+      "rvas": {
+        "retail_167": "0x006EC1C0",
+        "steam_167": "0x006EDBB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32851,
       "name": "LotTerrain_RebuildSeaBoundaryPairs",
       "cpp_identifier": "LotTerrain_RebuildSeaBoundaryPairs",
@@ -208478,6 +208842,34 @@
       }
     },
     {
+      "id": 33050,
+      "name": "LotLocation_ResolveTileCenterPosition",
+      "cpp_identifier": "LotLocation_ResolveTileCenterPosition",
+      "kind": "function",
+      "signature": "void LotLocation_ResolveTileCenterPosition(uint32_t param_1,char *param_2,uint32_t param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Converts signed-char tile coordinates (param_2[0..2]) to tile center (x+0.5f, z+0.5f, level) and resolves the position via LotPoint_ResolveLevelPosition.",
+      "rvas": {
+        "retail_167": "0x006F7C20",
+        "steam_167": "0x006F95E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33053,
+      "name": "LotLocation_FromLotPoint",
+      "cpp_identifier": "LotLocation_FromLotPoint",
+      "kind": "function",
+      "signature": "void LotLocation_FromLotPoint(float *param_1,uint8_t *param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Rounds float X/Z coordinates from param_1[0..1] to bytes in param_2[0..1] and copies the level byte from param_1+2 to param_2[2]; adjacent to LotLocation_ToTileCenter.",
+      "rvas": {
+        "retail_167": "0x006F7D00",
+        "steam_167": "0x006F96C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33054,
       "name": "LotLocation_ToTileCenter",
       "cpp_identifier": "LotLocation_ToTileCenter",
@@ -208557,6 +208949,20 @@
       "rvas": {
         "retail_167": "0x006F84D0",
         "steam_167": "0x006F9E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33070,
+      "name": "LotWaterRenderer_RemoveSceneObject",
+      "cpp_identifier": "LotWaterRenderer_RemoveSceneObject",
+      "kind": "function",
+      "signature": "void LotWaterRenderer_RemoveSceneObject(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: When *(in_ECX+0x30) and LoadPump_ReadFrameServiceGlobal() are non-zero, calls Renderer_RemoveSceneObject().",
+      "rvas": {
+        "retail_167": "0x006F87C0",
+        "steam_167": "0x006FA180",
         "ea_169": null,
         "origin_169": null
       }
@@ -210102,6 +210508,20 @@
       }
     },
     {
+      "id": 33471,
+      "name": "FenceDesignMap_Destruct",
+      "cpp_identifier": "FenceDesignMap_Destruct",
+      "kind": "function",
+      "signature": "void FenceDesignMap_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Frees the FenceDesignMap unique-triple buffer at +0x74 and both hash tables (+0x24/+0x28 and +0x04/+0x08) via s3al_fn_30952 and Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x007148A0",
+        "steam_167": "0x007160A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33472,
       "name": "FenceDesignMap_RegisterUniqueTriple",
       "cpp_identifier": "FenceDesignMap_RegisterUniqueTriple",
@@ -210550,6 +210970,20 @@
       }
     },
     {
+      "id": 33696,
+      "name": "ModularStairsRenderManager_Destruct",
+      "cpp_identifier": "ModularStairsRenderManager_Destruct",
+      "kind": "function",
+      "signature": "void ModularStairsRenderManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called directly by ModularStairsRenderManager_DeletingDtor; resets vtable *in_ECX to 0x0106c520, releases refcounted pointers at in_ECX[0x44..0x46], and frees hash table buckets at in_ECX[0x3d..0x3f].",
+      "rvas": {
+        "retail_167": "0x007291D0",
+        "steam_167": "0x0072AA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33699,
       "name": "ModularStairsRenderer_AddFourStepBlock",
       "cpp_identifier": "ModularStairsRenderer_AddFourStepBlock",
@@ -210895,6 +211329,20 @@
       "rvas": {
         "retail_167": "0x00731670",
         "steam_167": "0x00732D30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33762,
+      "name": "WorldGetCompositorPreviewImage_AsInterface",
+      "cpp_identifier": "WorldGetCompositorPreviewImage_AsInterface",
+      "kind": "function",
+      "signature": "uint32_t WorldGetCompositorPreviewImage_AsInterface(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Multiple-inheritance AsInterface implementation enclosed between WorldGetCompositorPreviewImage_Construct and Release; adjusts this by -8 for IID 0x44dfff6 and returns non-null this for IID 0x1be8ca6.",
+      "rvas": {
+        "retail_167": "0x007316B0",
+        "steam_167": "0x00732D70",
         "ea_169": null,
         "origin_169": null
       }
@@ -211698,6 +212146,20 @@
       }
     },
     {
+      "id": 33867,
+      "name": "ObjectOutline_DrawCallback",
+      "cpp_identifier": "ObjectOutline_DrawCallback",
+      "kind": "function",
+      "signature": "void ObjectOutline_DrawCallback(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Callback trampoline passed to ShaderSet_Draw that forwards two fields from param_1 to ObjectOutline_Draw.",
+      "rvas": {
+        "retail_167": "0x0073A680",
+        "steam_167": "0x0073BF00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33871,
       "name": "ObjectOutline_Init",
       "cpp_identifier": "ObjectOutline_Init",
@@ -212496,6 +212958,20 @@
       }
     },
     {
+      "id": 34037,
+      "name": "ChangeInWallsToBeHiddenMsgData_Destruct",
+      "cpp_identifier": "ChangeInWallsToBeHiddenMsgData_Destruct",
+      "kind": "function",
+      "signature": "void ChangeInWallsToBeHiddenMsgData_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by ChangeInWallsToBeHiddenMsgData_DeletingDtor; frees the three hash tables at +0x54, +0x34, and +0x14 and restores vtable &UNK_00f9b454.",
+      "rvas": {
+        "retail_167": "0x0074A4E0",
+        "steam_167": "0x0074BAF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34038,
       "name": "ChangeInWallsToBeHiddenMsgData_DeletingDtor",
       "cpp_identifier": "ChangeInWallsToBeHiddenMsgData_DeletingDtor",
@@ -212519,6 +212995,20 @@
       "rvas": {
         "retail_167": "0x0074A590",
         "steam_167": "0x0074BBA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34040,
+      "name": "WallsNotDrawnMsgData_Destruct",
+      "cpp_identifier": "WallsNotDrawnMsgData_Destruct",
+      "kind": "function",
+      "signature": "void WallsNotDrawnMsgData_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Destructor for WallsNotDrawnMsgData enclosed by Construct/DeletingDtor and called by WallsNotDrawnMsgData_DeletingDtor; frees three maps via MapChainsNext8_FreeNodes and HashChainsNext12_FreeNodes and resets vptr to &UNK_00f9b454.",
+      "rvas": {
+        "retail_167": "0x0074A620",
+        "steam_167": "0x0074BC30",
         "ea_169": null,
         "origin_169": null
       }
@@ -213448,6 +213938,34 @@
       }
     },
     {
+      "id": 34299,
+      "name": "BlockCompressed2DArray_GetElementPtr",
+      "cpp_identifier": "BlockCompressed2DArray_GetElementPtr",
+      "kind": "function",
+      "signature": "int BlockCompressed2DArray_GetElementPtr(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Looks up a 16-bit element pointer in a 4x4 block-compressed 2D array (+0x30 block index table selecting constant values at +0x10 when negative, else +0x20 indexed by (x&3, y&3)); adjacent to BlockCompressed2DArray_Compress and BlockCompress",
+      "rvas": {
+        "retail_167": "0x00763590",
+        "steam_167": "0x00764CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34302,
+      "name": "LotPonds_FindIdAtLotLocation",
+      "cpp_identifier": "LotPonds_FindIdAtLotLocation",
+      "kind": "function",
+      "signature": "int LotPonds_FindIdAtLotLocation(char *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by LotPonds_FindIdAtWorldPoint to verify non-empty pond list, level 0, initialized grid, and bounds (s3al_fn_31215) before returning a positive short pond ID from s3al_fn_34299.",
+      "rvas": {
+        "retail_167": "0x00763640",
+        "steam_167": "0x00764D90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34303,
       "name": "LotPonds_TryWriteInfoForId",
       "cpp_identifier": "LotPonds_TryWriteInfoForId",
@@ -213541,6 +214059,20 @@
       "rvas": {
         "retail_167": "0x00764390",
         "steam_167": "0x00765A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34321,
+      "name": "BlockCompressed2DArray_SetCell",
+      "cpp_identifier": "BlockCompressed2DArray_SetCell",
+      "kind": "function",
+      "signature": "void BlockCompressed2DArray_SetCell(short *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Decompresses a uniform 4x4 uint16 block at +0x30/+0x10 into the +0x20/+0x24 block buffer via UInt16Vector_ResizeZeroed when writing a differing cell value.",
+      "rvas": {
+        "retail_167": "0x007645F0",
+        "steam_167": "0x00765CE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -213737,6 +214269,34 @@
       "rvas": {
         "retail_167": "0x007665F0",
         "steam_167": "0x00767CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34348,
+      "name": "PoolGeometry_ReleaseResources",
+      "cpp_identifier": "PoolGeometry_ReleaseResources",
+      "kind": "function",
+      "signature": "void PoolGeometry_ReleaseResources(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by PoolGeometry_Destruct; removes the object via Renderer_RemoveSceneObject when +0x268 is set and destroys buffers at +0x234, +0x238, and +0x23c.",
+      "rvas": {
+        "retail_167": "0x007666C0",
+        "steam_167": "0x00767DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34349,
+      "name": "PoolGeometry_AddToScene",
+      "cpp_identifier": "PoolGeometry_AddToScene",
+      "kind": "function",
+      "signature": "void PoolGeometry_AddToScene(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Registers the pool geometry via Renderer_AddSceneObject when +0x268 is zero and marks +0x268 as added.",
+      "rvas": {
+        "retail_167": "0x00766780",
+        "steam_167": "0x00767E70",
         "ea_169": null,
         "origin_169": null
       }
@@ -214106,6 +214666,20 @@
       }
     },
     {
+      "id": 34402,
+      "name": "PoolRenderManager_ClearGeometry",
+      "cpp_identifier": "PoolRenderManager_ClearGeometry",
+      "kind": "function",
+      "signature": "void PoolRenderManager_ClearGeometry(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Resets counts at +0x04/+0x1c, iterates the hash map at +0x24/+0x28 releasing each entry with PoolGeometry_ReleaseResources (s3al_fn_34348), and clears the buckets via s3al_fn_8072.",
+      "rvas": {
+        "retail_167": "0x0076D330",
+        "steam_167": "0x0076E750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34403,
       "name": "PoolRenderManager_Update",
       "cpp_identifier": "PoolRenderManager_Update",
@@ -214129,6 +214703,20 @@
       "rvas": {
         "retail_167": "0x0076D770",
         "steam_167": "0x0076EB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34406,
+      "name": "PoolRenderManager_Destruct",
+      "cpp_identifier": "PoolRenderManager_Destruct",
+      "kind": "function",
+      "signature": "void PoolRenderManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by PoolRenderManager_DeletingDtor; unwinds vtable 0x0106fad8, unregisters ResourceCallback_InvokeVirtual04, frees the hash map at +0x24/+0x28, and releases animation data at +0x08.",
+      "rvas": {
+        "retail_167": "0x0076D830",
+        "steam_167": "0x0076EC50",
         "ea_169": null,
         "origin_169": null
       }
@@ -214988,6 +215576,118 @@
       }
     },
     {
+      "id": 34566,
+      "name": "RoadNetwork_IsPointInSplineDistanceRange",
+      "cpp_identifier": "RoadNetwork_IsPointInSplineDistanceRange",
+      "kind": "function",
+      "signature": "uint32_t RoadNetwork_IsPointInSplineDistanceRange(float param_1,float param_2,float param_3,float param_4,int param_5)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Tests (param_1, param_2) against spline AABB +0x10..+0x1c, finds closest parameter t in [0,1] via s3al_fn_34472, evaluates the spline via s3al_fn_34468, and checks squared distance against [param_3^2, param_4^2].",
+      "rvas": {
+        "retail_167": "0x00776430",
+        "steam_167": "0x007778A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34567,
+      "name": "RoadNetwork_IsPointInOBB2D",
+      "cpp_identifier": "RoadNetwork_IsPointInOBB2D",
+      "kind": "function",
+      "signature": "uint32_t RoadNetwork_IsPointInOBB2D(float param_1,float param_2,float *param_3,float param_4,float param_5,float param_6,float param_7)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Tests whether 2D point (param_1, param_2) lies within an oriented rectangle centered at param_3 with direction (param_4, param_5) and half-extents (param_6, param_7) via cross and dot projections.",
+      "rvas": {
+        "retail_167": "0x00776530",
+        "steam_167": "0x007779A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34581,
+      "name": "RoadNetwork_SetChunkHiddenAt",
+      "cpp_identifier": "RoadNetwork_SetChunkHiddenAt",
+      "kind": "function",
+      "signature": "void RoadNetwork_SetChunkHiddenAt(uint32_t param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Sets chunk grid cell (param_1>>8, param_2>>8) flag +0x0f (which forces scene object visibility off in s3al_fn_34580) and refreshes the chunk via s3al_fn_34580 using flag +0x0d.",
+      "rvas": {
+        "retail_167": "0x00777630",
+        "steam_167": "0x00778AA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34601,
+      "name": "RoadNetwork_GetChunkSceneObject",
+      "cpp_identifier": "RoadNetwork_GetChunkSceneObject",
+      "kind": "function",
+      "signature": "uint32_t RoadNetwork_GetChunkSceneObject(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Indexes the stride-0x10 chunk array at this+0x1c using grid width *(this+0xc)+0xcc and returns scene object pointer slot 0 (+0x00) or slot 1 (+0x04).",
+      "rvas": {
+        "retail_167": "0x00778A00",
+        "steam_167": "0x00779E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34608,
+      "name": "RoadNetwork_RoadTextureInfo_Destruct",
+      "cpp_identifier": "RoadNetwork_RoadTextureInfo_Destruct",
+      "kind": "function",
+      "signature": "void RoadNetwork_RoadTextureInfo_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Destructs a 0x250-byte RoadNetwork_RoadTextureInfo by freeing non-inline eastl::string16 buffers via Memory_FreeIfNonNull at +0x230 and at +0x30/+0x40 across its 7 stride-0x50 entries; pairs with RoadNetwork_RoadTextureInfo_Construct in s3a",
+      "rvas": {
+        "retail_167": "0x00778D70",
+        "steam_167": "0x0077A200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34610,
+      "name": "RoadNetwork_RoadTextureInfoEntry_CopyConstruct",
+      "cpp_identifier": "RoadNetwork_RoadTextureInfoEntry_CopyConstruct",
+      "kind": "function",
+      "signature": "void RoadNetwork_RoadTextureInfoEntry_CopyConstruct(uint32_t *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Copy-constructs a 0x50-byte entry inside RoadNetwork_RoadTextureInfo by copying 12 dwords (+0x00..+0x2c) and calling eastl_string16_CopyConstruct at +0x30 and +0x40.",
+      "rvas": {
+        "retail_167": "0x00779520",
+        "steam_167": "0x0077A9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34611,
+      "name": "RoadNetwork_MakeHeapByBoxDistance",
+      "cpp_identifier": "RoadNetwork_MakeHeapByBoxDistance",
+      "kind": "function",
+      "signature": "void RoadNetwork_MakeHeapByBoxDistance(int param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Builds a binary heap over AABB-pointer elements via adjust_heap helper s3al_fn_34605 ordered by 2D distance to (param_3, param_4).",
+      "rvas": {
+        "retail_167": "0x00779590",
+        "steam_167": "0x0077AA20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34612,
+      "name": "RoadNetwork_SortHeapByBoxDistance",
+      "cpp_identifier": "RoadNetwork_SortHeapByBoxDistance",
+      "kind": "function",
+      "signature": "void RoadNetwork_SortHeapByBoxDistance(uint32_t *param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Performs heapsort extraction loop over AABB-pointer elements by swapping root with tail and calling adjust_heap helper s3al_fn_34605 ordered by 2D distance to (param_3, param_4).",
+      "rvas": {
+        "retail_167": "0x007795E0",
+        "steam_167": "0x0077AA70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34613,
       "name": "WordSet_InsertUnique",
       "cpp_identifier": "WordSet_InsertUnique",
@@ -215016,6 +215716,104 @@
       }
     },
     {
+      "id": 34618,
+      "name": "RoadNetwork_RoadTextureInfoEntry_Assign",
+      "cpp_identifier": "RoadNetwork_RoadTextureInfoEntry_Assign",
+      "kind": "function",
+      "signature": "void RoadNetwork_RoadTextureInfoEntry_Assign(uint32_t *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Assigns a 0x50-byte entry inside RoadNetwork_RoadTextureInfo by copying 12 dwords (+0x00..+0x2c) and calling eastl_string16_AssignRange at +0x30 and +0x40; called 7 times in a loop by s3al_fn_34625.",
+      "rvas": {
+        "retail_167": "0x007798D0",
+        "steam_167": "0x0077AE80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34622,
+      "name": "RoadNetwork_RoadTextureInfo_CopyConstruct",
+      "cpp_identifier": "RoadNetwork_RoadTextureInfo_CopyConstruct",
+      "kind": "function",
+      "signature": "void RoadNetwork_RoadTextureInfo_CopyConstruct(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Copy-constructs a 0x250-byte RoadNetwork_RoadTextureInfo by copying its 7 stride-0x50 entries via s3al_fn_6533, calling eastl_string16_CopyConstruct on +0x230, and copying dword +0x240.",
+      "rvas": {
+        "retail_167": "0x00779BF0",
+        "steam_167": "0x0077B1A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34625,
+      "name": "RoadNetwork_RoadTextureInfo_Assign",
+      "cpp_identifier": "RoadNetwork_RoadTextureInfo_Assign",
+      "kind": "function",
+      "signature": "void RoadNetwork_RoadTextureInfo_Assign(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Assigns a 0x250-byte RoadNetwork_RoadTextureInfo by assigning its 7 stride-0x50 entries via s3al_fn_34618, calling eastl_string16_AssignRange on +0x230, and copying dword +0x240.",
+      "rvas": {
+        "retail_167": "0x00779DC0",
+        "steam_167": "0x0077B430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34626,
+      "name": "RoadNetwork_IntroSortByBoxDistance",
+      "cpp_identifier": "RoadNetwork_IntroSortByBoxDistance",
+      "kind": "function",
+      "signature": "void RoadNetwork_IntroSortByBoxDistance(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Introsort loop with 0x70-byte cutoff calling median-of-three s3al_fn_34590, partition s3al_fn_34615, and partial_sort fallback s3al_fn_34619 when depth limit reaches 0.",
+      "rvas": {
+        "retail_167": "0x00779E20",
+        "steam_167": "0x0077B490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34630,
+      "name": "RoadNetwork_RoadTextureInfo_CopyBackward",
+      "cpp_identifier": "RoadNetwork_RoadTextureInfo_CopyBackward",
+      "kind": "function",
+      "signature": "int RoadNetwork_RoadTextureInfo_CopyBackward(int param_1,int param_2,int param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Backward-copies a range of 0x250-byte RoadNetwork_RoadTextureInfo elements by calling assignment helper s3al_fn_34625 on each element.",
+      "rvas": {
+        "retail_167": "0x0077A160",
+        "steam_167": "0x0077B8E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34631,
+      "name": "RoadNetwork_ClearRoadTextureInfos",
+      "cpp_identifier": "RoadNetwork_ClearRoadTextureInfos",
+      "kind": "function",
+      "signature": "void RoadNetwork_ClearRoadTextureInfos(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Destructs all 0x250-byte RoadNetwork_RoadTextureInfo elements in vector this+0x114..0x118 via s3al_fn_34608 and resets end pointer this+0x118 to begin pointer this+0x114.",
+      "rvas": {
+        "retail_167": "0x0077A1E0",
+        "steam_167": "0x0077B920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34634,
+      "name": "RoadNetwork_SortByBoxDistance",
+      "cpp_identifier": "RoadNetwork_SortByBoxDistance",
+      "kind": "function",
+      "signature": "void RoadNetwork_SortByBoxDistance(int param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Introsort entry point (depth limit 2*log2(n)-2, 0x1c-element insertion-sort cutoff) dispatching to s3al_fn_34626, s3al_fn_34586, and s3al_fn_34587 over AABB-pointer elements ordered by 2D distance to (param_3, param_4).",
+      "rvas": {
+        "retail_167": "0x0077A2C0",
+        "steam_167": "0x0077BA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34639,
       "name": "RoadNetwork_Construct",
       "cpp_identifier": "RoadNetwork_Construct",
@@ -215025,6 +215823,20 @@
       "rvas": {
         "retail_167": "0x0077A510",
         "steam_167": "0x0077BD60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34662,
+      "name": "RoadNetwork_ClipPolygonToQuad",
+      "cpp_identifier": "RoadNetwork_ClipPolygonToQuad",
+      "kind": "function",
+      "signature": "void RoadNetwork_ClipPolygonToQuad(uint32_t param_1,uint32_t param_2,int *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by RoadNetwork_DrawQuadClippedMeshTriangles and WorldLoadRoadSpline_BuildRoadVertices; runs four Sutherland-Hodgman plane-clipping passes via s3al_fn_34653 using bitmasks 1, 2, 4, and 8.",
+      "rvas": {
+        "retail_167": "0x0077CCF0",
+        "steam_167": "0x0077E2D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -215053,6 +215865,20 @@
       "rvas": {
         "retail_167": "0x0077E120",
         "steam_167": "0x0077F890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34677,
+      "name": "RoadNetwork_AddRoadTextureInfo",
+      "cpp_identifier": "RoadNetwork_AddRoadTextureInfo",
+      "kind": "function",
+      "signature": "int RoadNetwork_AddRoadTextureInfo(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Constructs a temporary 0x250-byte RoadNetwork_RoadTextureInfo via RoadNetwork_RoadTextureInfo_Construct(param_1), appends a copy to vector this+0x114..0x11c, destructs the temporary via s3al_fn_34608, and returns the appended index or -1 if",
+      "rvas": {
+        "retail_167": "0x0077EB90",
+        "steam_167": "0x00780300",
         "ea_169": null,
         "origin_169": null
       }
@@ -215422,6 +216248,34 @@
       }
     },
     {
+      "id": 34795,
+      "name": "RoofManager_GetRoof",
+      "cpp_identifier": "RoofManager_GetRoof",
+      "kind": "function",
+      "signature": "uint32_t RoofManager_GetRoof(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Acquires DualModeLock_AcquireUntilTick, looks up the roof key in the level-index map (+0x20/+0x24) and per-level map (+0x0c), addrefs and outputs the roof pointer, and returns 1 if found.",
+      "rvas": {
+        "retail_167": "0x00795B30",
+        "steam_167": "0x007971F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34796,
+      "name": "RoofManager_HasRoof",
+      "cpp_identifier": "RoofManager_HasRoof",
+      "kind": "function",
+      "signature": "bool RoofManager_HasRoof(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Acquires DualModeLock_AcquireUntilTick, runs UInt32PairMap_Find on the RoofManager level-index map (+0x20/+0x24), and returns whether the result differs from sentinel UNK_01070b2c.",
+      "rvas": {
+        "retail_167": "0x00795C10",
+        "steam_167": "0x007972D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34802,
       "name": "RoofManager_HasAdjustableSlope",
       "cpp_identifier": "RoofManager_HasAdjustableSlope",
@@ -215487,6 +216341,20 @@
       "rvas": {
         "retail_167": "0x00796E00",
         "steam_167": "0x00798430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34813,
+      "name": "RoofManager_ReadRoofsIniCurveCallback",
+      "cpp_identifier": "RoofManager_ReadRoofsIniCurveCallback",
+      "kind": "function",
+      "signature": "uint32_t RoofManager_ReadRoofsIniCurveCallback(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Callback registered via vtable +0x4c in RoofManager_ReadRoofsIniCurves that appends a 0x14-byte curve entry to param_3, calls cCurve_SetCurveData(param_2), and rolls back on failure.",
+      "rvas": {
+        "retail_167": "0x007975F0",
+        "steam_167": "0x00798C20",
         "ea_169": null,
         "origin_169": null
       }
@@ -215590,6 +216458,34 @@
       }
     },
     {
+      "id": 34832,
+      "name": "RoofManager_Destruct",
+      "cpp_identifier": "RoofManager_Destruct",
+      "kind": "function",
+      "signature": "void RoofManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Sets RoofManager vtable to UNK_01070f40, calls DualModeLock_Destruct, and frees the collision shape map (+0x5c), ID map (+0x20), and level map vector (+0x0c); called by 0x0079A640.",
+      "rvas": {
+        "retail_167": "0x007994A0",
+        "steam_167": "0x0079AAD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34833,
+      "name": "RoofManager_Clear",
+      "cpp_identifier": "RoofManager_Clear",
+      "kind": "function",
+      "signature": "void RoofManager_Clear(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Removes all shapes in the collision shape map (+0x5c/+0x60) via PhysicsWorld_RemoveShape, clears that map via s3al_fn_34784, and releases level maps via s3al_fn_34817; called by 0x006BE6D0.",
+      "rvas": {
+        "retail_167": "0x00799530",
+        "steam_167": "0x0079AB60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34834,
       "name": "RoofManager_ReadSavedRoofRecords",
       "cpp_identifier": "RoofManager_ReadSavedRoofRecords",
@@ -215641,6 +216537,20 @@
       "rvas": {
         "retail_167": "0x0079A3C0",
         "steam_167": "0x0079B9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34841,
+      "name": "RoofManager_DeletingDtor",
+      "cpp_identifier": "RoofManager_DeletingDtor",
+      "kind": "function",
+      "signature": "void RoofManager_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Scalar deleting destructor calling RoofManager_Destruct (s3al_fn_34832) and conditionally freeing memory when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0079A640",
+        "steam_167": "0x0079BC70",
         "ea_169": null,
         "origin_169": null
       }
@@ -216178,6 +217088,20 @@
       }
     },
     {
+      "id": 35134,
+      "name": "RoofRenderManager_GetMaxRoofHeightUpToLevel",
+      "cpp_identifier": "RoofRenderManager_GetMaxRoofHeightUpToLevel",
+      "kind": "function",
+      "signature": "double RoofRenderManager_GetMaxRoofHeightUpToLevel(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates levels 0 through param_3, checks s3al_fn_35069, samples height via RoofHeight_SampleWithFloorFallback, and returns the maximum height found.",
+      "rvas": {
+        "retail_167": "0x007EB770",
+        "steam_167": "0x007ECBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35137,
       "name": "RoofRenderManager_AddIciclesForRoof",
       "cpp_identifier": "RoofRenderManager_AddIciclesForRoof",
@@ -216220,6 +217144,34 @@
       }
     },
     {
+      "id": 35150,
+      "name": "RoofRenderManager_GetMaxRoofHeight",
+      "cpp_identifier": "RoofRenderManager_GetMaxRoofHeight",
+      "kind": "function",
+      "signature": "void RoofRenderManager_GetMaxRoofHeight(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Calls s3al_fn_35134 with the lot max level index at *(int *)(*(int *)(in_ECX + 0x28) + 0x6c) to return the highest roof height at (param_1, param_2).",
+      "rvas": {
+        "retail_167": "0x007EE130",
+        "steam_167": "0x007EF5A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35153,
+      "name": "RoofRenderManager_DispatchMessage",
+      "cpp_identifier": "RoofRenderManager_DispatchMessage",
+      "kind": "function",
+      "signature": "void RoofRenderManager_DispatchMessage(uint32_t param_1,int param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Dispatches roof render message IDs (0x71e6f361, 0x5937308, 0x31e454a1, 0x31e6eb36, 0x91e6f095, 0xf1e6e4f2); called by RoofRenderManager_OnMessage and deferred queue flush helpers.",
+      "rvas": {
+        "retail_167": "0x007EE320",
+        "steam_167": "0x007EF790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35154,
       "name": "RoofRenderManager_Construct",
       "cpp_identifier": "RoofRenderManager_Construct",
@@ -216234,6 +217186,48 @@
       }
     },
     {
+      "id": 35155,
+      "name": "RoofRenderManager_Destruct",
+      "cpp_identifier": "RoofRenderManager_Destruct",
+      "kind": "function",
+      "signature": "void RoofRenderManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Sets RoofRenderManager vtable to UNK_0107347c and tears down its member vectors and maps; called directly by RoofRenderManager_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x007EE5C0",
+        "steam_167": "0x007EFA30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35156,
+      "name": "RoofRenderManager_FlushDeferredMessages",
+      "cpp_identifier": "RoofRenderManager_FlushDeferredMessages",
+      "kind": "function",
+      "signature": "void RoofRenderManager_FlushDeferredMessages(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Decrements deferral counter (+0x60) and, when <= 0, dispatches and clears all queued 0x0c-byte messages in +0x64..+0x68 via s3al_fn_35153; called by RoofRenderManager_OnMessage.",
+      "rvas": {
+        "retail_167": "0x007EE750",
+        "steam_167": "0x007EFBC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35157,
+      "name": "RoofRenderManager_DetachAllFromScene",
+      "cpp_identifier": "RoofRenderManager_DetachAllFromScene",
+      "kind": "function",
+      "signature": "void RoofRenderManager_DetachAllFromScene(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates every level renderer map in +0x2c/+0x30 (stride 0x24) and calls RoofRenderer_SetSceneMembership(0) on each non-null renderer.",
+      "rvas": {
+        "retail_167": "0x007EE7B0",
+        "steam_167": "0x007EFC20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35159,
       "name": "RoofRenderManager_DeletingDtor",
       "cpp_identifier": "RoofRenderManager_DeletingDtor",
@@ -216243,6 +217237,20 @@
       "rvas": {
         "retail_167": "0x007EEA50",
         "steam_167": "0x007EFEC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35161,
+      "name": "RoofRenderManager_ForceFlushDeferredMessages",
+      "cpp_identifier": "RoofRenderManager_ForceFlushDeferredMessages",
+      "kind": "function",
+      "signature": "void RoofRenderManager_ForceFlushDeferredMessages(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Resets positive deferral counter (+0x60) to 1, decrements to 0, and dispatches and clears all queued messages in +0x64..+0x68 via s3al_fn_35153; called by RoofRenderManager_OnMessage.",
+      "rvas": {
+        "retail_167": "0x007EEAC0",
+        "steam_167": "0x007EFF30",
         "ea_169": null,
         "origin_169": null
       }
@@ -217522,6 +218530,20 @@
       }
     },
     {
+      "id": 35552,
+      "name": "RugManager_Clear",
+      "cpp_identifier": "RugManager_Clear",
+      "kind": "function",
+      "signature": "void RugManager_Clear(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Zeroes vector pointers (+0x2c/+0x30/+0x34), resets intrusive list sentinel (+0x04/+0x08), and frees owner map nodes (+0x10/+0x14) via s3al_fn_23884 while zeroing count (+0x18); called by 0x006BE6D0.",
+      "rvas": {
+        "retail_167": "0x00809970",
+        "steam_167": "0x0080AF50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35553,
       "name": "RugManager_Construct",
       "cpp_identifier": "RugManager_Construct",
@@ -217564,6 +218586,34 @@
       }
     },
     {
+      "id": 35569,
+      "name": "Sea_Load",
+      "cpp_identifier": "Sea_Load",
+      "kind": "function",
+      "signature": "uint32_t Sea_Load(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by WorldManager_InitializeCommon in the Sea cluster; reads resource type 0xb074ace6 via Stream_ReadUInt16/Stream_ReadUInt32 with a version < 4 branch.",
+      "rvas": {
+        "retail_167": "0x0080A9D0",
+        "steam_167": "0x0080BFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35570,
+      "name": "Sea_Save",
+      "cpp_identifier": "Sea_Save",
+      "kind": "function",
+      "signature": "uint32_t Sea_Save(int *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by WorldManager_Save in the Sea cluster; writes resource type 0xb074ace6 at format version 4 matching Sea_Load fields +0x14 and +0x2c8..+0x2cc.",
+      "rvas": {
+        "retail_167": "0x0080AB10",
+        "steam_167": "0x0080C0F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35571,
       "name": "Sea_LoadIniConfig",
       "cpp_identifier": "Sea_LoadIniConfig",
@@ -217587,6 +218637,20 @@
       "rvas": {
         "retail_167": "0x0080CCA0",
         "steam_167": "0x0080E280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35584,
+      "name": "Renderer_Sea_AddToScene",
+      "cpp_identifier": "Renderer_Sea_AddToScene",
+      "kind": "function",
+      "signature": "void Renderer_Sea_AddToScene(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Enclosed in Renderer_Sea methods; calls LoadPump_ReadFrameServiceGlobal and Renderer_AddSceneObject to register the sea object with the renderer.",
+      "rvas": {
+        "retail_167": "0x0080CCC0",
+        "steam_167": "0x0080E2A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -217629,6 +218693,20 @@
       "rvas": {
         "retail_167": "0x0080CEB0",
         "steam_167": "0x0080E490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35590,
+      "name": "Renderer_Sea_ReleaseResources",
+      "cpp_identifier": "Renderer_Sea_ReleaseResources",
+      "kind": "function",
+      "signature": "void Renderer_Sea_ReleaseResources(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by Renderer_Sea_Destruct; clears active flag +0x210, removes the scene object via Renderer_RemoveSceneObject, invokes four resource cleanup calls, and zeroes +0x218.",
+      "rvas": {
+        "retail_167": "0x0080D030",
+        "steam_167": "0x0080E610",
         "ea_169": null,
         "origin_169": null
       }
@@ -217788,6 +218866,34 @@
       }
     },
     {
+      "id": 35631,
+      "name": "SeaLifeRenderManager_Destruct",
+      "cpp_identifier": "SeaLifeRenderManager_Destruct",
+      "kind": "function",
+      "signature": "void SeaLifeRenderManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called directly by SeaLifeRenderManager_DeletingDtor; installs vtable 0x010750b4, frees buffers at +0x4c/+0x1c, unregisters listener via s3al_fn_14622, and restores base vtable 0x00fb3ccc.",
+      "rvas": {
+        "retail_167": "0x0080ECD0",
+        "steam_167": "0x008102F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35632,
+      "name": "SeaLifeRenderManager_ClearSceneObjects",
+      "cpp_identifier": "SeaLifeRenderManager_ClearSceneObjects",
+      "kind": "function",
+      "signature": "void SeaLifeRenderManager_ClearSceneObjects(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates 4-pointer scene-object groups at +0x1c..+0x20, calls Renderer_RemoveSceneObject and releases each pointer before clearing the vector via s3al_fn_35623.",
+      "rvas": {
+        "retail_167": "0x0080ED40",
+        "steam_167": "0x00810360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35634,
       "name": "SeaLifeRenderManager_DeletingDtor",
       "cpp_identifier": "SeaLifeRenderManager_DeletingDtor",
@@ -217797,6 +218903,20 @@
       "rvas": {
         "retail_167": "0x0080F180",
         "steam_167": "0x008107A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35635,
+      "name": "SeaLifeRenderManager_Shutdown",
+      "cpp_identifier": "SeaLifeRenderManager_Shutdown",
+      "kind": "function",
+      "signature": "void SeaLifeRenderManager_Shutdown(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Clears scene objects via s3al_fn_35632, unregisters the message listener via s3al_fn_14622 on +0x04..+0x14, and nulls the host pointer at +0x18.",
+      "rvas": {
+        "retail_167": "0x0080F1A0",
+        "steam_167": "0x008107C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -217825,6 +218945,20 @@
       "rvas": {
         "retail_167": "0x0080F4F0",
         "steam_167": "0x00810B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35643,
+      "name": "World_GetMoonCycle",
+      "cpp_identifier": "World_GetMoonCycle",
+      "kind": "function",
+      "signature": "int World_GetMoonCycle(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Int getter situated immediately after World_SetMoonCycle and before World_SetMoonPhase (no getter slot follows SetMoonPhase); returns override field +0x250 if non-negative else default field +0x890.",
+      "rvas": {
+        "retail_167": "0x0080F510",
+        "steam_167": "0x00810B30",
         "ea_169": null,
         "origin_169": null
       }
@@ -217914,6 +219048,20 @@
       }
     },
     {
+      "id": 35666,
+      "name": "SceneObjectSky_SphericalToDirection",
+      "cpp_identifier": "SceneObjectSky_SphericalToDirection",
+      "kind": "function",
+      "signature": "void SceneObjectSky_SphericalToDirection(float param_1,float param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Converts spherical angles (param_1, param_2) via fcos/fsin into a unit direction vector (cos*cos, sin*cos, sin, 0.0) written to in_EAX.",
+      "rvas": {
+        "retail_167": "0x008102E0",
+        "steam_167": "0x00811900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35676,
       "name": "SceneObjectSky_Construct",
       "cpp_identifier": "SceneObjectSky_Construct",
@@ -217979,6 +219127,20 @@
       "rvas": {
         "retail_167": "0x00813220",
         "steam_167": "0x00814840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35692,
+      "name": "SceneObjectSky_Update",
+      "cpp_identifier": "SceneObjectSky_Update",
+      "kind": "function",
+      "signature": "void SceneObjectSky_Update(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by SceneObjectSky_Init(0,0) and WorldManager_Update(param_2,param_1); updates sky state when DAT_01184f70 is set or elapsed time > 0 and sets byte +0x98c.",
+      "rvas": {
+        "retail_167": "0x00814760",
+        "steam_167": "0x00815D80",
         "ea_169": null,
         "origin_169": null
       }
@@ -218301,6 +219463,34 @@
       "rvas": {
         "retail_167": "0x0081F500",
         "steam_167": "0x00820B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35859,
+      "name": "StiltedFoundationRenderManager_Destruct",
+      "cpp_identifier": "StiltedFoundationRenderManager_Destruct",
+      "kind": "function",
+      "signature": "void StiltedFoundationRenderManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called directly by StiltedFoundationRenderManager_DeletingDtor; installs vtable 0x010771e0, destroys hashtables at +0x58/+0x38, unregisters listener via s3al_fn_14622, and restores base vtable 0x00fb3ccc.",
+      "rvas": {
+        "retail_167": "0x0081F7A0",
+        "steam_167": "0x00820E30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35860,
+      "name": "StiltedFoundationRenderManager_Shutdown",
+      "cpp_identifier": "StiltedFoundationRenderManager_Shutdown",
+      "kind": "function",
+      "signature": "void StiltedFoundationRenderManager_Shutdown(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Unregisters the message listener via s3al_fn_14622 on +0x0c..+0x1c and iterates hashtable +0x38 calling Renderer_RemoveSceneObject on active scene objects at +0x60.",
+      "rvas": {
+        "retail_167": "0x0081F840",
+        "steam_167": "0x00820ED0",
         "ea_169": null,
         "origin_169": null
       }
@@ -218791,6 +219981,20 @@
       "rvas": {
         "retail_167": "0x00826D30",
         "steam_167": "0x008282C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35956,
+      "name": "Terrain_Compositor_Destruct",
+      "cpp_identifier": "Terrain_Compositor_Destruct",
+      "kind": "function",
+      "signature": "void Terrain_Compositor_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Enclosed between Terrain_Compositor_Construct and Terrain_Compositor_CreateTextures; releases four interface pointers at +0x160..+0x16c and frees buffers at +0x54 and +0x44.",
+      "rvas": {
+        "retail_167": "0x00826D80",
+        "steam_167": "0x00828310",
         "ea_169": null,
         "origin_169": null
       }
@@ -219608,6 +220812,20 @@
       }
     },
     {
+      "id": 36139,
+      "name": "SpanShape_GetLocationCount",
+      "cpp_identifier": "SpanShape_GetLocationCount",
+      "kind": "function",
+      "signature": "uint32_t SpanShape_GetLocationCount(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: If dirty byte +0x34 is set, calls SpanShape_TrimEmptyLevelBounds and SpanShape_RecountLocations before clearing +0x34 and returning cached count +0x30.",
+      "rvas": {
+        "retail_167": "0x00832220",
+        "steam_167": "0x008337F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36140,
       "name": "SpanShape_BeginLocationEnumeration",
       "cpp_identifier": "SpanShape_BeginLocationEnumeration",
@@ -219631,6 +220849,34 @@
       "rvas": {
         "retail_167": "0x00832B10",
         "steam_167": "0x008340E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36152,
+      "name": "WallCutawayManager_NeedsUpdate",
+      "cpp_identifier": "WallCutawayManager_NeedsUpdate",
+      "kind": "function",
+      "signature": "bool WallCutawayManager_NeedsUpdate(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns true if any flag at +0xb0/+0xb1/+0xb2 is set or if the 3-float vector from s3al_fn_37169 differs from the cached coordinates at +0x30/+0x34/+0x38.",
+      "rvas": {
+        "retail_167": "0x00832CA0",
+        "steam_167": "0x00834270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36160,
+      "name": "WallCutawayManager_Destruct",
+      "cpp_identifier": "WallCutawayManager_Destruct",
+      "kind": "function",
+      "signature": "void WallCutawayManager_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called solely by WallCutawayManager_DeletingDtor; sets vtable UNK_01077fbc, frees member containers and Memory_FreeIfNonNull buffer, and restores base vtable UNK_00fb3ccc.",
+      "rvas": {
+        "retail_167": "0x00833330",
+        "steam_167": "0x00834900",
         "ea_169": null,
         "origin_169": null
       }
@@ -219771,6 +221017,62 @@
       "rvas": {
         "retail_167": "0x00835F20",
         "steam_167": "0x00837430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36200,
+      "name": "QuadEdge_Oprev",
+      "cpp_identifier": "QuadEdge_Oprev",
+      "kind": "function",
+      "signature": "uint8_t * QuadEdge_Oprev(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->Rot()->Onext()->Rot() using quadrant index (*e & 3) and stride 0x10.",
+      "rvas": {
+        "retail_167": "0x00835F30",
+        "steam_167": "0x00837440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36201,
+      "name": "QuadEdge_Dprev",
+      "cpp_identifier": "QuadEdge_Dprev",
+      "kind": "function",
+      "signature": "uint8_t * QuadEdge_Dprev(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->InvRot()->Onext()->InvRot() using quadrant index (*e & 3) and stride 0x10.",
+      "rvas": {
+        "retail_167": "0x00835F60",
+        "steam_167": "0x00837470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36202,
+      "name": "QuadEdge_Lnext",
+      "cpp_identifier": "QuadEdge_Lnext",
+      "kind": "function",
+      "signature": "uint8_t * QuadEdge_Lnext(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->InvRot()->Onext()->Rot() using quadrant index (*e & 3) and stride 0x10.",
+      "rvas": {
+        "retail_167": "0x00835F80",
+        "steam_167": "0x00837490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36203,
+      "name": "QuadEdge_Lprev",
+      "cpp_identifier": "QuadEdge_Lprev",
+      "kind": "function",
+      "signature": "uint8_t * QuadEdge_Lprev(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->Onext()->Sym() using quadrant index (*e & 3) and stride 0x10.",
+      "rvas": {
+        "retail_167": "0x00835FA0",
+        "steam_167": "0x008374B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -220084,6 +221386,76 @@
       }
     },
     {
+      "id": 36349,
+      "name": "WallGraph_SetGridLevelRange",
+      "cpp_identifier": "WallGraph_SetGridLevelRange",
+      "kind": "function",
+      "signature": "void WallGraph_SetGridLevelRange(int param_1,int param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Compares param_1/param_2 against base level at this+0x48 and grid depth (*(this+0x44))[3] and invokes grid vslot +0x04 to adjust low and high level bounds.",
+      "rvas": {
+        "retail_167": "0x0083FC80",
+        "steam_167": "0x00840FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36355,
+      "name": "WallGraph_GetEdgeEndpointsByIndex",
+      "cpp_identifier": "WallGraph_GetEdgeEndpointsByIndex",
+      "kind": "function",
+      "signature": "void WallGraph_GetEdgeEndpointsByIndex(uint32_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Bounds-checks param_1 against edge vector (this+0x1c..0x20), reads origin vertex (+0x0c) and WallHalfEdge_ReadOppositeVertex, and emits both char (x,y,level) coords via s3al_fn_30923.",
+      "rvas": {
+        "retail_167": "0x00840380",
+        "steam_167": "0x008416F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36356,
+      "name": "WallGraph_FindDualEdgeForFace",
+      "cpp_identifier": "WallGraph_FindDualEdgeForFace",
+      "kind": "function",
+      "signature": "int WallGraph_FindDualEdgeForFace(int param_1,uint8_t *param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Scans edge vector (this+0x1c..0x20) using QuadEdge_Rot and QuadEdge_InvRot to return the dual edge whose face pointer (+0x08) equals param_1, recording side in *param_2.",
+      "rvas": {
+        "retail_167": "0x00840420",
+        "steam_167": "0x00841790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36357,
+      "name": "WallGraph_TryGetFaceEdgeEndpoints",
+      "cpp_identifier": "WallGraph_TryGetFaceEdgeEndpoints",
+      "kind": "function",
+      "signature": "uint32_t WallGraph_TryGetFaceEdgeEndpoints(short param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Looks up a face by short ID via s3al_fn_36352, finds its dual edge via s3al_fn_36356, resolves primal endpoints with QuadEdge_Rot/InvRot and WallHalfEdge_ReadOppositeVertex, and returns 1 on success (called by Lot_HasLoadBearingRoomFloorSup",
+      "rvas": {
+        "retail_167": "0x00840490",
+        "steam_167": "0x00841800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36358,
+      "name": "WallGraph_HasVertexOnLevelOrBelow",
+      "cpp_identifier": "WallGraph_HasVertexOnLevelOrBelow",
+      "kind": "function",
+      "signature": "uint32_t WallGraph_HasVertexOnLevelOrBelow(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Scans the vertex pointer vector (this+0x0c..0x10) and returns true if any vertex has level byte (+0x06) equal to param_1 or param_1 - 1.",
+      "rvas": {
+        "retail_167": "0x00840560",
+        "steam_167": "0x008418D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36362,
       "name": "WallGraph_Construct",
       "cpp_identifier": "WallGraph_Construct",
@@ -220093,6 +221465,34 @@
       "rvas": {
         "retail_167": "0x00840900",
         "steam_167": "0x00841C70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36363,
+      "name": "WallGraph_ReleasePooledElements",
+      "cpp_identifier": "WallGraph_ReleasePooledElements",
+      "kind": "function",
+      "signature": "void WallGraph_ReleasePooledElements(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by WallGraph_Destruct; pushes elements from the edge (this+0x1c..0x20), vertex (this+0x0c..0x10), and third (this+0x2c..0x30) vectors back onto intrusive freelists at this+0x5c and this+0x60.",
+      "rvas": {
+        "retail_167": "0x00840970",
+        "steam_167": "0x00841CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36364,
+      "name": "WallGraph_TestGridCellFlag",
+      "cpp_identifier": "WallGraph_TestGridCellFlag",
+      "kind": "function",
+      "signature": "uint32_t WallGraph_TestGridCellFlag(char *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns false if grid pointer at this+0x44 is null; otherwise fetches the byte via ByteTileGrid_CellPointer(x, y, level - this+0x48) and tests it against the bitmask register.",
+      "rvas": {
+        "retail_167": "0x00840A10",
+        "steam_167": "0x00841D80",
         "ea_169": null,
         "origin_169": null
       }
@@ -220359,6 +221759,62 @@
       "rvas": {
         "retail_167": "0x00846600",
         "steam_167": "0x008479F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36457,
+      "name": "WallSimplifiedData_GetMinY",
+      "cpp_identifier": "WallSimplifiedData_GetMinY",
+      "kind": "function",
+      "signature": "double WallSimplifiedData_GetMinY(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns the minimum of the two bottom-endpoint float Y coordinates at this+0x84 and this+0x94.",
+      "rvas": {
+        "retail_167": "0x00846620",
+        "steam_167": "0x00847A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36458,
+      "name": "WallSimplifiedData_GetMaxY",
+      "cpp_identifier": "WallSimplifiedData_GetMaxY",
+      "kind": "function",
+      "signature": "double WallSimplifiedData_GetMaxY(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns this+0x0c when type field at this+0x24 equals 3, otherwise returns the maximum of the two top-endpoint float Y coordinates at this+0x64 and this+0x74.",
+      "rvas": {
+        "retail_167": "0x00846670",
+        "steam_167": "0x00847A60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36459,
+      "name": "WallSimplifiedData_GetHeight",
+      "cpp_identifier": "WallSimplifiedData_GetHeight",
+      "kind": "function",
+      "signature": "double WallSimplifiedData_GetHeight(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns max Y (this+0x0c if this+0x24 == 3 else max(this+0x64, this+0x74)) minus min Y (min(this+0x84, this+0x94)).",
+      "rvas": {
+        "retail_167": "0x008466E0",
+        "steam_167": "0x00847AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36460,
+      "name": "WallSimplifiedData_GetHorizontalLength",
+      "cpp_identifier": "WallSimplifiedData_GetHorizontalLength",
+      "kind": "function",
+      "signature": "double WallSimplifiedData_GetHorizontalLength(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Computes sqrt((this+0x90 - this+0x80)^2 + (this+0x98 - this+0x88)^2) over the X/Z coordinates of the two bottom endpoints.",
+      "rvas": {
+        "retail_167": "0x00846780",
+        "steam_167": "0x00847B70",
         "ea_169": null,
         "origin_169": null
       }
@@ -220667,6 +222123,20 @@
       "rvas": {
         "retail_167": "0x00854A90",
         "steam_167": "0x00854FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36701,
+      "name": "WallRenderManager_RemoveFromSubsetIDSet",
+      "cpp_identifier": "WallRenderManager_RemoveFromSubsetIDSet",
+      "kind": "function",
+      "signature": "void WallRenderManager_RemoveFromSubsetIDSet(int param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Queries WallRenderManager_GetOrCreateSubsetIDSet for param_1, updates the set via s3al_fn_36561, and calls s3al_fn_36653 to erase the entry when count at +0x14 becomes 0.",
+      "rvas": {
+        "retail_167": "0x00854F00",
+        "steam_167": "0x00855410",
         "ea_169": null,
         "origin_169": null
       }
@@ -222408,6 +223878,20 @@
       }
     },
     {
+      "id": 37183,
+      "name": "WorldRenderManager_SetLotRenderer",
+      "cpp_identifier": "WorldRenderManager_SetLotRenderer",
+      "kind": "function",
+      "signature": "void WorldRenderManager_SetLotRenderer(int param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by BindLotRendererToLot and with 0 to unbind; erases via LotRenderer_ErasePending when null or stores in the lot-renderer map, updates active renderer +0x50 when the lot ID matches +0x48/+0x4c, and marks dirty flag +0xb0.",
+      "rvas": {
+        "retail_167": "0x0087D2C0",
+        "steam_167": "0x0087D350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37185,
       "name": "WorldRenderManager_InitPreviewGeometry",
       "cpp_identifier": "WorldRenderManager_InitPreviewGeometry",
@@ -222445,6 +223929,20 @@
       "rvas": {
         "retail_167": "0x0087D860",
         "steam_167": "0x0087D8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37190,
+      "name": "WorldRenderManager_OnMessage",
+      "cpp_identifier": "WorldRenderManager_OnMessage",
+      "kind": "function",
+      "signature": "uint32_t WorldRenderManager_OnMessage(uint32_t param_1,int param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: WorldRenderManager message handler enclosed between Destruct and Construct; dispatches on 32-bit message IDs (0x5678eb6, 0x4891b02, 0x4877c07) reading payload fields from param_2 and returning 1 when handled, matching the nearby SeaLifeRend",
+      "rvas": {
+        "retail_167": "0x0087D980",
+        "steam_167": "0x0087DA10",
         "ea_169": null,
         "origin_169": null
       }
@@ -222660,6 +224158,20 @@
       }
     },
     {
+      "id": 37251,
+      "name": "WorldTerrainChunk_InitMaterialVars",
+      "cpp_identifier": "WorldTerrainChunk_InitMaterialVars",
+      "kind": "function",
+      "signature": "void WorldTerrainChunk_InitMaterialVars(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: References string 'World/WorldTerrainChunk/ssVars' and stores material variable lookup results from s3al_fn_15943 into chunk fields +0x10c and +0x110 when material +0x108 is non-null.",
+      "rvas": {
+        "retail_167": "0x00881050",
+        "steam_167": "0x00881090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37254,
       "name": "Terrain_GetLotChunkMembership",
       "cpp_identifier": "Terrain_GetLotChunkMembership",
@@ -222697,6 +224209,34 @@
       "rvas": {
         "retail_167": "0x00881570",
         "steam_167": "0x008815B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37261,
+      "name": "Terrain_InitLotChunks",
+      "cpp_identifier": "Terrain_InitLotChunks",
+      "kind": "function",
+      "signature": "void Terrain_InitLotChunks(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by WorldTerrain_Init; initializes chunk grid dimensions (+0xc0/+0xc4) and cell size (+0xc8 = 0x100), allocates a 16-byte-aligned 0x140-stride array at +0xcc, and constructs elements via Terrain_LotChunkInfo_Construct.",
+      "rvas": {
+        "retail_167": "0x00881590",
+        "steam_167": "0x008815E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37262,
+      "name": "WorldTerrainChunk_RecreateMaterial",
+      "cpp_identifier": "WorldTerrainChunk_RecreateMaterial",
+      "kind": "function",
+      "signature": "void WorldTerrainChunk_RecreateMaterial(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Releases the existing material at param_1 + 0x108, recreates it via Material_Create, and reinitializes shader variable handles via 0x00881050 ('World/WorldTerrainChunk/ssVars').",
+      "rvas": {
+        "retail_167": "0x00881720",
+        "steam_167": "0x00881770",
         "ea_169": null,
         "origin_169": null
       }
@@ -222842,6 +224382,20 @@
       }
     },
     {
+      "id": 37306,
+      "name": "Terrain_TessGL_AddTriangles",
+      "cpp_identifier": "Terrain_TessGL_AddTriangles",
+      "kind": "function",
+      "signature": "void Terrain_TessGL_AddTriangles(int param_1,int param_2,int param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates param_3 indexed triangles (stride 0x10 in param_1) calling GLU tessellator pointers _DAT_011edee4 (gluTessBeginContour), _DAT_011eded8 (gluTessVertex), and _DAT_011edee8 (gluTessEndContour).",
+      "rvas": {
+        "retail_167": "0x00886370",
+        "steam_167": "0x008863C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37317,
       "name": "Terrain_Skirt_Construct",
       "cpp_identifier": "Terrain_Skirt_Construct",
@@ -222893,6 +224447,34 @@
       "rvas": {
         "retail_167": "0x00887050",
         "steam_167": "0x00887100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37323,
+      "name": "Terrain_TessGL_AddContour",
+      "cpp_identifier": "Terrain_TessGL_AddContour",
+      "kind": "function",
+      "signature": "void Terrain_TessGL_AddContour(int param_1,uint32_t param_2,char param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Begins a GLU tessellator contour via _DAT_011edee4 and appends param_2 16-byte vertices forward or reversed depending on param_3 to the Terrain_TessGL vector at +0x14..+0x1c.",
+      "rvas": {
+        "retail_167": "0x00887070",
+        "steam_167": "0x00887120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37327,
+      "name": "Terrain_TessGL_AddReversedContour",
+      "cpp_identifier": "Terrain_TessGL_AddReversedContour",
+      "kind": "function",
+      "signature": "void Terrain_TessGL_AddReversedContour(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Forwards (param_1, param_2, 1) directly to 0x00887070 (Terrain_TessGL_AddContour) to submit a contour in reverse vertex order.",
+      "rvas": {
+        "retail_167": "0x00887350",
+        "steam_167": "0x00887400",
         "ea_169": null,
         "origin_169": null
       }
@@ -223229,6 +224811,20 @@
       "rvas": {
         "retail_167": "0x00889550",
         "steam_167": "0x00889600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37375,
+      "name": "LocationComponent_SetPlacementModeFlag",
+      "cpp_identifier": "LocationComponent_SetPlacementModeFlag",
+      "kind": "function",
+      "signature": "void LocationComponent_SetPlacementModeFlag(uint8_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Toggles bit 6 (0x40) of LocationComponent flags at +0x2C, called directly by World_ObjectSetPlacementMode.",
+      "rvas": {
+        "retail_167": "0x008895A0",
+        "steam_167": "0x00889650",
         "ea_169": null,
         "origin_169": null
       }
@@ -223901,6 +225497,20 @@
       "rvas": {
         "retail_167": "0x0088F330",
         "steam_167": "0x0088F3D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37564,
+      "name": "ProductCatalog_Destruct",
+      "cpp_identifier": "ProductCatalog_Destruct",
+      "kind": "function",
+      "signature": "void ProductCatalog_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Restores ProductCatalog vtable 0x0107c378, shuts down when initialized flag at +0x04 is set, and frees catalog vectors and the four product banks.",
+      "rvas": {
+        "retail_167": "0x0088F750",
+        "steam_167": "0x0088F7F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -225259,6 +226869,20 @@
       "rvas": {
         "retail_167": "0x00896A80",
         "steam_167": "0x00896B30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37727,
+      "name": "StairProduct_GetFirstAuthoredPreset",
+      "cpp_identifier": "StairProduct_GetFirstAuthoredPreset",
+      "kind": "function",
+      "signature": "uint32_t StairProduct_GetFirstAuthoredPreset(uint32_t *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Enclosed between StairProduct_FirstAuthoredPresetId and StairProduct_CountPresets; returns 0 if preset vector +0xf8..+0xfc is empty, otherwise outputs and AddRefs the first entry.",
+      "rvas": {
+        "retail_167": "0x00896AA0",
+        "steam_167": "0x00896B50",
         "ea_169": null,
         "origin_169": null
       }
@@ -227728,6 +229352,20 @@
       }
     },
     {
+      "id": 38389,
+      "name": "UserTool_GetDistanceToCamera",
+      "cpp_identifier": "UserTool_GetDistanceToCamera",
+      "kind": "function",
+      "signature": "double UserTool_GetDistanceToCamera(float *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Reads camera position from s3al_fn_16594() + 0x60, transforms it via Lot_TransformWorldPointToLocal when lot flag +0x444 is set, and computes sqrtps Euclidean distance to param_1.",
+      "rvas": {
+        "retail_167": "0x008D3450",
+        "steam_167": "0x008D34A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38393,
       "name": "UserTool_UpdateItemCostCursor",
       "cpp_identifier": "UserTool_UpdateItemCostCursor",
@@ -228423,6 +230061,20 @@
       "rvas": {
         "retail_167": "0x008DBC30",
         "steam_167": "0x008DBD40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38508,
+      "name": "UserToolEffect_DeletingDtor",
+      "cpp_identifier": "UserToolEffect_DeletingDtor",
+      "kind": "function",
+      "signature": "void UserToolEffect_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Scalar deleting destructor calling UserToolEffect_Destruct and freeing memory via Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x008DC150",
+        "steam_167": "0x008DC260",
         "ea_169": null,
         "origin_169": null
       }
@@ -230122,6 +231774,20 @@
       }
     },
     {
+      "id": 38751,
+      "name": "UserToolUtils_GetBuildModePriceScale",
+      "cpp_identifier": "UserToolUtils_GetBuildModePriceScale",
+      "kind": "function",
+      "signature": "double UserToolUtils_GetBuildModePriceScale(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Enclosed between UserToolUtils_SetBuildModePriceScale and UserToolUtils_SetBuyModePriceScale; returns float field +0x16c matching the SetBuildModePriceScale field hint.",
+      "rvas": {
+        "retail_167": "0x008EF640",
+        "steam_167": "0x008EF6F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38752,
       "name": "UserToolUtils_SetBuyModePriceScale",
       "cpp_identifier": "UserToolUtils_SetBuyModePriceScale",
@@ -230131,6 +231797,20 @@
       "rvas": {
         "retail_167": "0x008EF650",
         "steam_167": "0x008EF700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38753,
+      "name": "UserToolUtils_GetBuyModePriceScale",
+      "cpp_identifier": "UserToolUtils_GetBuyModePriceScale",
+      "kind": "function",
+      "signature": "double UserToolUtils_GetBuyModePriceScale(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Enclosed between UserToolUtils_SetBuyModePriceScale and UserToolUtils_SetElectronicsPriceScale; returns float field +0x170 matching the SetBuyModePriceScale field hint.",
+      "rvas": {
+        "retail_167": "0x008EF670",
+        "steam_167": "0x008EF720",
         "ea_169": null,
         "origin_169": null
       }
@@ -230411,6 +232091,20 @@
       "rvas": {
         "retail_167": "0x008F2600",
         "steam_167": "0x008F2680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38792,
+      "name": "PatternDesignModeData_Destruct",
+      "cpp_identifier": "PatternDesignModeData_Destruct",
+      "kind": "function",
+      "signature": "void PatternDesignModeData_Destruct(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by PatternDesignModeData_DeletingDtor; unwinds the class vtables (0x010838d0, 0x0107fb70, 0x010118b8) and releases owned subobjects.",
+      "rvas": {
+        "retail_167": "0x008F26E0",
+        "steam_167": "0x008F2760",
         "ea_169": null,
         "origin_169": null
       }
@@ -231209,6 +232903,20 @@
       "rvas": {
         "retail_167": "0x0090A6E0",
         "steam_167": "0x0090A7D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39025,
+      "name": "UserToolRoof_ResolveRoofType",
+      "cpp_identifier": "UserToolRoof_ResolveRoofType",
+      "kind": "function",
+      "signature": "uint32_t UserToolRoof_ResolveRoofType(uint32_t param_1,int *param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Looks up the roof catalog entry via ProductCatalog_LookupRoofStyle, reads roof type at +0x88 with fallback values 5 and 0xd when s3al_fn_35418/s3al_fn_35419 checks fail, and outputs the entry pointer.",
+      "rvas": {
+        "retail_167": "0x0090A7C0",
+        "steam_167": "0x0090A8B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -232740,6 +234448,20 @@
       }
     },
     {
+      "id": 39280,
+      "name": "UserToolUndoableDeckFoundation_ApplyAndSwapState",
+      "cpp_identifier": "UserToolUndoableDeckFoundation_ApplyAndSwapState",
+      "kind": "function",
+      "signature": "void UserToolUndoableDeckFoundation_ApplyAndSwapState(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Iterates +0x50..+0x54 tile entries saving previous Lot_TileLookup values while calling Lot_SetDirty(1, 1), updates stilts via StiltedFoundation_CollectPreExistingStilts, and toggles the boolean at +0x7c.",
+      "rvas": {
+        "retail_167": "0x0091D120",
+        "steam_167": "0x0091D2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39288,
       "name": "UserToolUndoableDeckFoundation_Construct",
       "cpp_identifier": "UserToolUndoableDeckFoundation_Construct",
@@ -233155,6 +234877,20 @@
       "rvas": {
         "retail_167": "0x00921EC0",
         "steam_167": "0x00921D10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39376,
+      "name": "UndoableFloorElevation_SetElevationAt",
+      "cpp_identifier": "UndoableFloorElevation_SetElevationAt",
+      "kind": "function",
+      "signature": "void UndoableFloorElevation_SetElevationAt(char *param_1,float param_2,uint32_t param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Compares the tile vertex elevation in *(lot + 0x290) against param_2 and, if changed, records (s3al_fn_39374), updates/propagates (s3al_fn_39375), and calls Lot_SetDirty.",
+      "rvas": {
+        "retail_167": "0x00922360",
+        "steam_167": "0x009221B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -233678,6 +235414,20 @@
       }
     },
     {
+      "id": 39473,
+      "name": "ObjectUndoable_RefreshSlottedObjectTileMembership",
+      "cpp_identifier": "ObjectUndoable_RefreshSlottedObjectTileMembership",
+      "kind": "function",
+      "signature": "void ObjectUndoable_RefreshSlottedObjectTileMembership(int param_1,int param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Recursively traverses _g_CompBit_Slot child objects owned by param_2 (via interface 0x90566b0e) and calls RefreshLotObjectTileMembership on each.",
+      "rvas": {
+        "retail_167": "0x009262D0",
+        "steam_167": "0x00925D60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39480,
       "name": "ObjectUndoable_SetHeldObject",
       "cpp_identifier": "ObjectUndoable_SetHeldObject",
@@ -233790,6 +235540,34 @@
       }
     },
     {
+      "id": 39490,
+      "name": "ObjectUndoable_ApplySlotCandidatePlacement",
+      "cpp_identifier": "ObjectUndoable_ApplySlotCandidatePlacement",
+      "kind": "function",
+      "signature": "uint32_t ObjectUndoable_ApplySlotCandidatePlacement(uint32_t param_1,uint32_t param_2,short param_3,uint32_t param_4)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Guards held object pointer at +0x58 and forwards arguments to HandTool_ApplySlotCandidatePlacement.",
+      "rvas": {
+        "retail_167": "0x009281E0",
+        "steam_167": "0x00927C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39496,
+      "name": "ObjectUndoable_DestroyHeldObject",
+      "cpp_identifier": "ObjectUndoable_DestroyHeldObject",
+      "kind": "function",
+      "signature": "void ObjectUndoable_DestroyHeldObject(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Destroys the held object at +0x58 via ObjectService_DestroyById, emits message 0x428e0a8 when +0xdc drops to zero, and releases its refcount.",
+      "rvas": {
+        "retail_167": "0x009284D0",
+        "steam_167": "0x00927F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39499,
       "name": "ObjectUndoable_Apply",
       "cpp_identifier": "ObjectUndoable_Apply",
@@ -233883,6 +235661,20 @@
       "rvas": {
         "retail_167": "0x009290D0",
         "steam_167": "0x00928B40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39511,
+      "name": "ObjectDesignCommand_FreeTreeNodes",
+      "cpp_identifier": "ObjectDesignCommand_FreeTreeNodes",
+      "kind": "function",
+      "signature": "void ObjectDesignCommand_FreeTreeNodes(uint32_t *param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called twice by ObjectDesignCommand_Destruct to recursively free tree nodes (*param_1, param_1[1]), releasing refcounted pointers in param_1[0x16..0x17] and freeing buffers at param_1[0x1a] and param_1[0x1e] when larger than 2 bytes.",
+      "rvas": {
+        "retail_167": "0x00929230",
+        "steam_167": "0x00928CA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -234149,6 +235941,34 @@
       "rvas": {
         "retail_167": "0x0092AAF0",
         "steam_167": "0x0092A590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39552,
+      "name": "UserToolUndoableRoofPitch_NotifyRoofChanged",
+      "cpp_identifier": "UserToolUndoableRoofPitch_NotifyRoofChanged",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoofPitch_NotifyRoofChanged(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Updates roof objects via RoofManager_UpdateRoofObjectsOnSlopeOrCurveChange and dispatches message 0x6e130aa with lot coordinates (+0x48, +0x4c, 2) through MessageDispatch_GetCurrent.",
+      "rvas": {
+        "retail_167": "0x0092AB00",
+        "steam_167": "0x0092A5A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39553,
+      "name": "UserToolUndoableRoofPitch_ApplyAndSwapState",
+      "cpp_identifier": "UserToolUndoableRoofPitch_ApplyAndSwapState",
+      "kind": "function",
+      "signature": "void UserToolUndoableRoofPitch_ApplyAndSwapState(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by UserToolUndoableRoofPitch_UndoRedo and ResetCapturedState; iterates the hash map at +0x58/+0x5c, applies puVar5[2] via s3al_fn_33303/s3al_fn_34794, and swaps puVar5[1] with puVar5[2].",
+      "rvas": {
+        "retail_167": "0x0092ABA0",
+        "steam_167": "0x0092A640",
         "ea_169": null,
         "origin_169": null
       }
@@ -234560,6 +236380,20 @@
       }
     },
     {
+      "id": 39615,
+      "name": "UserToolWallPlacementHelper_Apply",
+      "cpp_identifier": "UserToolWallPlacementHelper_Apply",
+      "kind": "function",
+      "signature": "void UserToolWallPlacementHelper_Apply(char param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by UserToolWallPlacementHelper_Undo(0), Redo(1), and ResetCapturedState(0); iterates the 0xd8-byte change array at +0x5c..+0x60 backward for undo and forward for redo.",
+      "rvas": {
+        "retail_167": "0x0092C9D0",
+        "steam_167": "0x0092C710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39619,
       "name": "UserToolWallPlacementHelper_Destruct",
       "cpp_identifier": "UserToolWallPlacementHelper_Destruct",
@@ -234821,6 +236655,34 @@
       "rvas": {
         "retail_167": "0x00930B10",
         "steam_167": "0x00930840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39691,
+      "name": "WallPlacementHelper_InsertTrackedId",
+      "cpp_identifier": "WallPlacementHelper_InsertTrackedId",
+      "kind": "function",
+      "signature": "void WallPlacementHelper_InsertTrackedId(uint32_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Uses UInt32Range_LowerBound on the sorted uint32 vector at this+0x104..0x108; if non-zero and absent, calls s3al_fn_33379(0x428e0a3, id) and inserts it via s3al_fn_33577.",
+      "rvas": {
+        "retail_167": "0x00932FD0",
+        "steam_167": "0x00932D00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39692,
+      "name": "WallPlacementHelper_ReplaceTrackedId",
+      "cpp_identifier": "WallPlacementHelper_ReplaceTrackedId",
+      "kind": "function",
+      "signature": "void WallPlacementHelper_ReplaceTrackedId(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by WallPlacementHelper_Adj80_ReplaceHeldAndCachedReferences; removes param_1 from sorted vector this+0x104..0x108 with s3al_fn_33379(0x428e0a8, id) and memmove, then inserts param_2 via s3al_fn_39691.",
+      "rvas": {
+        "retail_167": "0x00933050",
+        "steam_167": "0x00932D80",
         "ea_169": null,
         "origin_169": null
       }
@@ -236151,6 +238013,34 @@
       "rvas": {
         "retail_167": "0x00943E70",
         "steam_167": "0x00943C30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39936,
+      "name": "UserToolWorldTreeClusterHelper_RemoveHeldObject",
+      "cpp_identifier": "UserToolWorldTreeClusterHelper_RemoveHeldObject",
+      "kind": "function",
+      "signature": "uint32_t UserToolWorldTreeClusterHelper_RemoveHeldObject(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Removes the held object at +0x88 from Object_GetOwner via vslot +0x3c, notifies with s3al_fn_18895(guid, 2), and atomically releases and clears the +0x88 pointer.",
+      "rvas": {
+        "retail_167": "0x00943EA0",
+        "steam_167": "0x00943C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39937,
+      "name": "UserToolWorldTreeClusterHelper_CancelPlacement",
+      "cpp_identifier": "UserToolWorldTreeClusterHelper_CancelPlacement",
+      "kind": "function",
+      "signature": "void UserToolWorldTreeClusterHelper_CancelPlacement(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Called by HandleCommand and Retire; removes an unplaced held object via s3al_fn_39936 when +0xc3 is 0, or restores its footprint via Locomotion_Notify and pose via TransformComponent_SetWorldPose(+0xa0).",
+      "rvas": {
+        "retail_167": "0x00943F20",
+        "steam_167": "0x00943CE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -237710,6 +239600,20 @@
       }
     },
     {
+      "id": 40241,
+      "name": "ThumbnailManager_GenerateLotThumbnailsForGroup",
+      "cpp_identifier": "ThumbnailManager_GenerateLotThumbnailsForGroup",
+      "kind": "function",
+      "signature": "uint32_t ThumbnailManager_GenerateLotThumbnailsForGroup(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int param_6,int *param_7)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Direct implementation called by IC_ThumbnailManager_GenerateLotThumbnailsForGroup and ThumbnailManager_GenerateLotThumbnails; loops mask bits 0..3, calls ThumbnailManager_EnqueuePendingRequests, and calls ThumbnailManager_CreateThumbnailTex",
+      "rvas": {
+        "retail_167": "0x009613C0",
+        "steam_167": "0x00961280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40242,
       "name": "ThumbnailManager_GenerateHouseholdThumbnail",
       "cpp_identifier": "ThumbnailManager_GenerateHouseholdThumbnail",
@@ -238111,6 +240015,20 @@
       "rvas": {
         "retail_167": "0x009644B0",
         "steam_167": "0x00964370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40303,
+      "name": "ThumbnailValidationResource_ContainsKey",
+      "cpp_identifier": "ThumbnailValidationResource_ContainsKey",
+      "kind": "function",
+      "signature": "bool ThumbnailValidationResource_ContainsKey(uint32_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Queries the hash table at +0x2c/+0x30 via s3al_fn_17723 and returns true if the found entry iterator does not equal the end sentinel.",
+      "rvas": {
+        "retail_167": "0x00964510",
+        "steam_167": "0x009643D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -239348,6 +241266,132 @@
       }
     },
     {
+      "id": 40555,
+      "name": "EnumFieldCache_LowerBoundUInt8Pair",
+      "cpp_identifier": "EnumFieldCache_LowerBoundUInt8Pair",
+      "kind": "function",
+      "signature": "int EnumFieldCache_LowerBoundUInt8Pair(int param_1,int param_2,uint8_t *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by unsigned byte, called by UInt8FieldPairs_GetValueSlot in EnumFieldCache cluster.",
+      "rvas": {
+        "retail_167": "0x00973430",
+        "steam_167": "0x00973250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40556,
+      "name": "EnumFieldCache_LowerBoundInt8Pair",
+      "cpp_identifier": "EnumFieldCache_LowerBoundInt8Pair",
+      "kind": "function",
+      "signature": "int EnumFieldCache_LowerBoundInt8Pair(int param_1,int param_2,char *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by signed char, matching EnumFieldCache_LowerBoundUInt8/Int8 cluster siblings.",
+      "rvas": {
+        "retail_167": "0x00973480",
+        "steam_167": "0x009732A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40557,
+      "name": "EnumFieldCache_LowerBoundUInt16Pair",
+      "cpp_identifier": "EnumFieldCache_LowerBoundUInt16Pair",
+      "kind": "function",
+      "signature": "void EnumFieldCache_LowerBoundUInt16Pair(int param_1,int param_2,uint16_t *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by unsigned short, matching EnumFieldCache_LowerBoundUInt16 cluster siblings.",
+      "rvas": {
+        "retail_167": "0x009734D0",
+        "steam_167": "0x009732F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40558,
+      "name": "EnumFieldCache_LowerBoundInt16Pair",
+      "cpp_identifier": "EnumFieldCache_LowerBoundInt16Pair",
+      "kind": "function",
+      "signature": "void EnumFieldCache_LowerBoundInt16Pair(int param_1,int param_2,short *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by signed short in EnumFieldCache cluster.",
+      "rvas": {
+        "retail_167": "0x00973510",
+        "steam_167": "0x00973330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40559,
+      "name": "EnumFieldCache_LowerBoundInt32Pair",
+      "cpp_identifier": "EnumFieldCache_LowerBoundInt32Pair",
+      "kind": "function",
+      "signature": "void EnumFieldCache_LowerBoundInt32Pair(int param_1,int param_2,int *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by signed 32-bit int in EnumFieldCache cluster.",
+      "rvas": {
+        "retail_167": "0x00973550",
+        "steam_167": "0x00973370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40560,
+      "name": "EnumFieldCache_LowerBoundInt64Pair",
+      "cpp_identifier": "EnumFieldCache_LowerBoundInt64Pair",
+      "kind": "function",
+      "signature": "void EnumFieldCache_LowerBoundInt64Pair(uint32_t *param_1,int param_2,uint32_t *param_3)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 16-byte entries (stride >> 4) keyed by signed 64-bit integer, matching EnumFieldCache_LowerBoundInt64 cluster siblings.",
+      "rvas": {
+        "retail_167": "0x00973590",
+        "steam_167": "0x009733B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40562,
+      "name": "eastl_make_heap_uint16",
+      "cpp_identifier": "eastl_make_heap_uint16",
+      "kind": "function",
+      "signature": "void eastl_make_heap_uint16(int param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Standard EASTL make_heap over a uint16 range calling adjust_heap helper s3al_fn_40530 from (len-2)/2 down to 0.",
+      "rvas": {
+        "retail_167": "0x00973650",
+        "steam_167": "0x00973470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40563,
+      "name": "eastl_sort_heap_uint16",
+      "cpp_identifier": "eastl_sort_heap_uint16",
+      "kind": "function",
+      "signature": "void eastl_sort_heap_uint16(uint16_t *param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Standard EASTL sort_heap over a uint16 range popping the root element to the tail and calling adjust_heap helper s3al_fn_40530.",
+      "rvas": {
+        "retail_167": "0x009736A0",
+        "steam_167": "0x009734C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40572,
+      "name": "eastl_string_AssignRange",
+      "cpp_identifier": "eastl_string_AssignRange",
+      "kind": "function",
+      "signature": "void eastl_string_AssignRange(int param_1,int param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Assigns a [begin, end) char range to an EASTL basic_string via memmove, appending overflow via s3al_fn_40540 or moving the trailing NUL to shrink.",
+      "rvas": {
+        "retail_167": "0x00973A70",
+        "steam_167": "0x00973890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40573,
       "name": "EnumFieldCache_Insert",
       "cpp_identifier": "EnumFieldCache_Insert",
@@ -239525,6 +241569,20 @@
       "rvas": {
         "retail_167": "0x00979490",
         "steam_167": "0x009790A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40675,
+      "name": "MonoScriptHost_GetOrCreateCachedString",
+      "cpp_identifier": "MonoScriptHost_GetOrCreateCachedString",
+      "kind": "function",
+      "signature": "uint32_t MonoScriptHost_GetOrCreateCachedString(uint32_t param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Converts C-string param_1 to UTF-16 in scratch buffer +0x34/+0x38, looks it up in cache map +0x18/+0x1c (s3al_fn_40539), and on miss allocates via mono_string_from_utf16 and inserts via s3al_fn_40605.",
+      "rvas": {
+        "retail_167": "0x00979B20",
+        "steam_167": "0x00979730",
         "ea_169": null,
         "origin_169": null
       }
@@ -240407,6 +242465,104 @@
       "rvas": {
         "retail_167": "0x009AE650",
         "steam_167": "0x009AE410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41551,
+      "name": "System_Math_Abs_SByte_InterpThunk",
+      "cpp_identifier": "System_Math_Abs_SByte_InterpThunk",
+      "kind": "function",
+      "signature": "void System_Math_Abs_SByte_InterpThunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered in s3al_fn_41149(0x459fc0c3, ...) forwarding frame arguments to System_Math_Abs_SByte.",
+      "rvas": {
+        "retail_167": "0x009AE730",
+        "steam_167": "0x009AE4F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41558,
+      "name": "System_Math_Max_UInt32",
+      "cpp_identifier": "System_Math_Max_UInt32",
+      "kind": "function",
+      "signature": "void System_Math_Max_UInt32(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Registered via s3al_fn_41149(0x4651f403, ...) in the System AOT cluster between System_Math_Abs_SByte and System_Math_Abs_Int32; compares two uint32 args and writes the larger to *out.",
+      "rvas": {
+        "retail_167": "0x009AEB30",
+        "steam_167": "0x009AE8F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41559,
+      "name": "System_Math_Max_UInt32_InterpThunk",
+      "cpp_identifier": "System_Math_Max_UInt32_InterpThunk",
+      "kind": "function",
+      "signature": "void System_Math_Max_UInt32_InterpThunk(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered alongside s3al_fn_41558 via s3al_fn_41149(0x4651f403, ...); reads two uint32 frame arguments and writes their unsigned maximum to the return slot.",
+      "rvas": {
+        "retail_167": "0x009AEB50",
+        "steam_167": "0x009AE910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41563,
+      "name": "System_Math_Max_UInt64",
+      "cpp_identifier": "System_Math_Max_UInt64",
+      "kind": "function",
+      "signature": "void System_Math_Max_UInt64(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Registered via s3al_fn_41149(0x477cb2f0, ...) in the System AOT cluster between System_Math_Abs_SByte and System_Math_Abs_Int32; compares two uint64 lo/hi pairs and writes the larger to out.",
+      "rvas": {
+        "retail_167": "0x009AEC40",
+        "steam_167": "0x009AEA00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41564,
+      "name": "System_Math_Max_UInt64_InterpThunk",
+      "cpp_identifier": "System_Math_Max_UInt64_InterpThunk",
+      "kind": "function",
+      "signature": "void System_Math_Max_UInt64_InterpThunk(int param_1)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered alongside s3al_fn_41563 via s3al_fn_41149(0x477cb2f0, ...); reads two uint64 frame arguments and writes their unsigned maximum to the return slot.",
+      "rvas": {
+        "retail_167": "0x009AEC80",
+        "steam_167": "0x009AEA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41569,
+      "name": "System_Math_Min_Single",
+      "cpp_identifier": "System_Math_Min_Single",
+      "kind": "function",
+      "signature": "void System_Math_Min_Single(uint32_t param_1,int *param_2,uint32_t param_3,double *param_4,float param_5,float param_6)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Registered via s3al_fn_41149(0x48387ed8, ...) in the System AOT cluster; takes two float args, checks NaN via _DAT_011f0184/_DAT_011f0188 and _isnan, and returns NaN or the smaller value.",
+      "rvas": {
+        "retail_167": "0x009AEE10",
+        "steam_167": "0x009AEBD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41570,
+      "name": "System_Math_Min_Single_InterpThunk",
+      "cpp_identifier": "System_Math_Min_Single_InterpThunk",
+      "kind": "function",
+      "signature": "void System_Math_Min_Single_InterpThunk(int param_1,uint32_t param_2)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered in s3al_fn_41149(0x48387ed8, ...) unpacking two float arguments from double frame slots and invoking s3al_fn_41569.",
+      "rvas": {
+        "retail_167": "0x009AEF30",
+        "steam_167": "0x009AECF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -267600,6 +269756,20 @@
       }
     },
     {
+      "id": 46597,
+      "name": "AudioDsp_AiffWriter_GetName",
+      "cpp_identifier": "AudioDsp_AiffWriter_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_AiffWriter_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a42c8 for AudioDsp plugin string 'AiffWriter' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AEFF70",
+        "steam_167": "0x00AEF2A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46598,
       "name": "AudioDsp_AiffWriter_Process",
       "cpp_identifier": "AudioDsp_AiffWriter_Process",
@@ -267628,6 +269798,20 @@
       }
     },
     {
+      "id": 46600,
+      "name": "AudioDsp_BandPassFir64_GetName",
+      "cpp_identifier": "AudioDsp_BandPassFir64_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_BandPassFir64_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4354 for AudioDsp plugin string 'BandPassFir64' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF0000",
+        "steam_167": "0x00AEF330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46601,
       "name": "AudioDsp_BandPassFir64_UpdateCoeffs",
       "cpp_identifier": "AudioDsp_BandPassFir64_UpdateCoeffs",
@@ -267637,6 +269821,20 @@
       "rvas": {
         "retail_167": "0x00AF0010",
         "steam_167": "0x00AEF340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46603,
+      "name": "AudioDsp_BandPassIir2_GetName",
+      "cpp_identifier": "AudioDsp_BandPassIir2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_BandPassIir2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4470 for AudioDsp plugin string 'BandPassIir2' (called by 0x004646C0 and 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF0150",
+        "steam_167": "0x00AEF480",
         "ea_169": null,
         "origin_169": null
       }
@@ -267684,6 +269882,20 @@
       }
     },
     {
+      "id": 46607,
+      "name": "AudioDsp_Compressor1_GetName",
+      "cpp_identifier": "AudioDsp_Compressor1_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Compressor1_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a450c for AudioDsp plugin string 'Compressor1' (called by 0x004646C0 and 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF0250",
+        "steam_167": "0x00AEF580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46608,
       "name": "AudioDsp_Compressor1_UpdateParams",
       "cpp_identifier": "AudioDsp_Compressor1_UpdateParams",
@@ -267707,6 +269919,34 @@
       "rvas": {
         "retail_167": "0x00AF03A0",
         "steam_167": "0x00AEF6D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46611,
+      "name": "AudioDsp_Dac_GetName",
+      "cpp_identifier": "AudioDsp_Dac_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Dac_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4878 for AudioDsp plugin string 'Dac' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF04B0",
+        "steam_167": "0x00AEF7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46620,
+      "name": "AudioDsp_Delay_GetName",
+      "cpp_identifier": "AudioDsp_Delay_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Delay_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4b74 for AudioDsp plugin string 'Delay' (called by 0x004646C0, 0x004B0AD0, and 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF0AB0",
+        "steam_167": "0x00AEFDF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -267754,6 +269994,20 @@
       }
     },
     {
+      "id": 46626,
+      "name": "AudioDsp_Gain_GetName",
+      "cpp_identifier": "AudioDsp_Gain_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Gain_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4d2c for AudioDsp plugin string 'Gain' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF0D30",
+        "steam_167": "0x00AF0070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46627,
       "name": "AudioDsp_GainFader_GetSize",
       "cpp_identifier": "AudioDsp_GainFader_GetSize",
@@ -267763,6 +270017,20 @@
       "rvas": {
         "retail_167": "0x00AF0D40",
         "steam_167": "0x00AF0080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46628,
+      "name": "AudioDsp_GainFader_GetName",
+      "cpp_identifier": "AudioDsp_GainFader_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_GainFader_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4d84 for AudioDsp plugin string 'GainFader' (called by RWMovie_AudioRendererRwac_Construct, 0x004646C0, and 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF0D50",
+        "steam_167": "0x00AF0090",
         "ea_169": null,
         "origin_169": null
       }
@@ -267810,6 +270078,20 @@
       }
     },
     {
+      "id": 46633,
+      "name": "AudioDsp_HighPassButterworth_GetName",
+      "cpp_identifier": "AudioDsp_HighPassButterworth_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_HighPassButterworth_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4fdc for AudioDsp plugin string 'HighPassButterworth' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF1150",
+        "steam_167": "0x00AF0490",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46634,
       "name": "AudioDsp_HighPassButterworth_Process",
       "cpp_identifier": "AudioDsp_HighPassButterworth_Process",
@@ -267819,6 +270101,20 @@
       "rvas": {
         "retail_167": "0x00AF1160",
         "steam_167": "0x00AF04A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46636,
+      "name": "AudioDsp_HighPassFir64_GetName",
+      "cpp_identifier": "AudioDsp_HighPassFir64_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_HighPassFir64_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a50d8 for AudioDsp plugin string 'HighPassFir64' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF12C0",
+        "steam_167": "0x00AF0600",
         "ea_169": null,
         "origin_169": null
       }
@@ -267852,6 +270148,20 @@
       }
     },
     {
+      "id": 46639,
+      "name": "AudioDsp_HighPassIir2_GetName",
+      "cpp_identifier": "AudioDsp_HighPassIir2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_HighPassIir2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5144 for AudioDsp plugin string 'HighPassIir2' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF13D0",
+        "steam_167": "0x00AF0700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46640,
       "name": "AudioDsp_HighPassIir2_UpdateCoeffs",
       "cpp_identifier": "AudioDsp_HighPassIir2_UpdateCoeffs",
@@ -267866,6 +270176,20 @@
       }
     },
     {
+      "id": 46642,
+      "name": "AudioDsp_HighShelfIir2_GetName",
+      "cpp_identifier": "AudioDsp_HighShelfIir2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_HighShelfIir2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5210 for AudioDsp plugin string 'HighShelfIir2' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF14B0",
+        "steam_167": "0x00AF07E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46643,
       "name": "AudioDsp_HighShelfIir2_UpdateCoeffs",
       "cpp_identifier": "AudioDsp_HighShelfIir2_UpdateCoeffs",
@@ -267875,6 +270199,20 @@
       "rvas": {
         "retail_167": "0x00AF14C0",
         "steam_167": "0x00AF07F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46645,
+      "name": "AudioDsp_Limiter1_GetName",
+      "cpp_identifier": "AudioDsp_Limiter1_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Limiter1_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a52ac for AudioDsp plugin string 'Limiter1' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF15E0",
+        "steam_167": "0x00AF0920",
         "ea_169": null,
         "origin_169": null
       }
@@ -267908,6 +270246,20 @@
       }
     },
     {
+      "id": 46648,
+      "name": "AudioDsp_LowPassButterworth_GetName",
+      "cpp_identifier": "AudioDsp_LowPassButterworth_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_LowPassButterworth_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5448 for AudioDsp plugin string 'LowPassButterworth' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF1710",
+        "steam_167": "0x00AF0A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46649,
       "name": "AudioDsp_LowPassButterworth_Process",
       "cpp_identifier": "AudioDsp_LowPassButterworth_Process",
@@ -267931,6 +270283,20 @@
       "rvas": {
         "retail_167": "0x00AF1850",
         "steam_167": "0x00AF0B90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46651,
+      "name": "AudioDsp_LowPassFir64_GetName",
+      "cpp_identifier": "AudioDsp_LowPassFir64_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_LowPassFir64_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a54e4 for AudioDsp plugin string 'LowPassFir64' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF1880",
+        "steam_167": "0x00AF0BC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -267964,6 +270330,20 @@
       }
     },
     {
+      "id": 46654,
+      "name": "AudioDsp_LowPassIir2_GetName",
+      "cpp_identifier": "AudioDsp_LowPassIir2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_LowPassIir2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5590 for AudioDsp plugin string 'LowPassIir2' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF1960",
+        "steam_167": "0x00AF0CA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46655,
       "name": "AudioDsp_LowPassIir2_UpdateCoeffs",
       "cpp_identifier": "AudioDsp_LowPassIir2_UpdateCoeffs",
@@ -267987,6 +270367,20 @@
       "rvas": {
         "retail_167": "0x00AF1A10",
         "steam_167": "0x00AF0D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46657,
+      "name": "AudioDsp_LowShelfIir2_GetName",
+      "cpp_identifier": "AudioDsp_LowShelfIir2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_LowShelfIir2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a55fc for AudioDsp plugin string 'LowShelfIir2' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF1A40",
+        "steam_167": "0x00AF0D80",
         "ea_169": null,
         "origin_169": null
       }
@@ -268048,6 +270442,20 @@
       }
     },
     {
+      "id": 46662,
+      "name": "AudioDsp_MatrixPanner_GetName",
+      "cpp_identifier": "AudioDsp_MatrixPanner_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_MatrixPanner_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a6bd8 for AudioDsp plugin string 'MatrixPanner' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF1D50",
+        "steam_167": "0x00AF1080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46663,
       "name": "AudioDsp_MatrixPanner_Process",
       "cpp_identifier": "AudioDsp_MatrixPanner_Process",
@@ -268076,6 +270484,20 @@
       }
     },
     {
+      "id": 46665,
+      "name": "AudioDsp_PacketPlayer_GetName",
+      "cpp_identifier": "AudioDsp_PacketPlayer_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_PacketPlayer_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a6e48 for AudioDsp plugin string 'PacketPlayer' (called by RWMovie_AudioRendererRwac_Construct, 0x004646C0, and 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF1EE0",
+        "steam_167": "0x00AF1210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46668,
       "name": "AudioDsp_PacketPlayer_CalcInputSamples",
       "cpp_identifier": "AudioDsp_PacketPlayer_CalcInputSamples",
@@ -268099,6 +270521,20 @@
       "rvas": {
         "retail_167": "0x00AF20F0",
         "steam_167": "0x00AF1420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46671,
+      "name": "AudioDsp_Pan2D_GetName",
+      "cpp_identifier": "AudioDsp_Pan2D_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Pan2D_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7150 for AudioDsp plugin string 'Pan2D' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF2100",
+        "steam_167": "0x00AF1430",
         "ea_169": null,
         "origin_169": null
       }
@@ -268141,6 +270577,20 @@
       "rvas": {
         "retail_167": "0x00AF22D0",
         "steam_167": "0x00AF1600",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46675,
+      "name": "AudioDsp_Pan2D1_GetName",
+      "cpp_identifier": "AudioDsp_Pan2D1_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Pan2D1_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a72d8 for AudioDsp plugin string 'Pan2D1' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF22E0",
+        "steam_167": "0x00AF1610",
         "ea_169": null,
         "origin_169": null
       }
@@ -268328,6 +270778,20 @@
       }
     },
     {
+      "id": 46692,
+      "name": "AudioDsp_Pan3D_GetName",
+      "cpp_identifier": "AudioDsp_Pan3D_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Pan3D_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7718 for AudioDsp plugin string 'Pan3D' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF4660",
+        "steam_167": "0x00AF3990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46695,
       "name": "AudioDsp_Pan3D_ResampleAndFilter",
       "cpp_identifier": "AudioDsp_Pan3D_ResampleAndFilter",
@@ -268398,6 +270862,20 @@
       }
     },
     {
+      "id": 46705,
+      "name": "AudioDsp_Pause_GetName",
+      "cpp_identifier": "AudioDsp_Pause_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Pause_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7834 for AudioDsp plugin string 'Pause' (called by 0x004646C0 and 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF59B0",
+        "steam_167": "0x00AF4CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46707,
       "name": "AudioDsp_SndPlayer_Process",
       "cpp_identifier": "AudioDsp_SndPlayer_Process",
@@ -268454,6 +270932,20 @@
       }
     },
     {
+      "id": 46712,
+      "name": "AudioDsp_PeakingIir2_GetName",
+      "cpp_identifier": "AudioDsp_PeakingIir2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_PeakingIir2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7950 for AudioDsp plugin string 'PeakingIir2' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF5DE0",
+        "steam_167": "0x00AF5110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46713,
       "name": "AudioDsp_PeakingIir2_CalcCoefficients",
       "cpp_identifier": "AudioDsp_PeakingIir2_CalcCoefficients",
@@ -268477,6 +270969,20 @@
       "rvas": {
         "retail_167": "0x00AF5EB0",
         "steam_167": "0x00AF51E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46716,
+      "name": "AudioDsp_RawPuller2_GetName",
+      "cpp_identifier": "AudioDsp_RawPuller2_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_RawPuller2_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7a1c for AudioDsp plugin string 'RawPuller2' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF5EF0",
+        "steam_167": "0x00AF5220",
         "ea_169": null,
         "origin_169": null
       }
@@ -268524,6 +271030,20 @@
       }
     },
     {
+      "id": 46722,
+      "name": "AudioDsp_Rechannel_GetName",
+      "cpp_identifier": "AudioDsp_Rechannel_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Rechannel_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7bc8 for AudioDsp plugin string 'Rechannel' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF60E0",
+        "steam_167": "0x00AF5410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46723,
       "name": "AudioDsp_Rechannel_Process",
       "cpp_identifier": "AudioDsp_Rechannel_Process",
@@ -268533,6 +271053,20 @@
       "rvas": {
         "retail_167": "0x00AF60F0",
         "steam_167": "0x00AF5430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46725,
+      "name": "AudioDsp_Resample_GetName",
+      "cpp_identifier": "AudioDsp_Resample_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Resample_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7c04 for AudioDsp plugin string 'Resample' (called by 0x00AD6C90 and 0x00AD6F70).",
+      "rvas": {
+        "retail_167": "0x00AF6200",
+        "steam_167": "0x00AF5540",
         "ea_169": null,
         "origin_169": null
       }
@@ -268566,6 +271100,20 @@
       }
     },
     {
+      "id": 46730,
+      "name": "AudioDsp_ReverbIR1_GetName",
+      "cpp_identifier": "AudioDsp_ReverbIR1_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_ReverbIR1_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7cc8 for AudioDsp plugin string 'ReverbIR1' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF6830",
+        "steam_167": "0x00AF5B70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46732,
       "name": "AudioDsp_ReverbIR1_Process",
       "cpp_identifier": "AudioDsp_ReverbIR1_Process",
@@ -268575,6 +271123,20 @@
       "rvas": {
         "retail_167": "0x00AF6870",
         "steam_167": "0x00AF5BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46734,
+      "name": "AudioDsp_ReverbModel1_GetName",
+      "cpp_identifier": "AudioDsp_ReverbModel1_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_ReverbModel1_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7d54 for AudioDsp plugin string 'ReverbModel1' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF6940",
+        "steam_167": "0x00AF5C80",
         "ea_169": null,
         "origin_169": null
       }
@@ -268664,6 +271226,34 @@
       }
     },
     {
+      "id": 46744,
+      "name": "AudioDsp_Route_GetName",
+      "cpp_identifier": "AudioDsp_Route_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Route_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7f08 for AudioDsp plugin string 'Route' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF6F80",
+        "steam_167": "0x00AF62C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46746,
+      "name": "AudioDsp_SampleCapture_GetName",
+      "cpp_identifier": "AudioDsp_SampleCapture_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_SampleCapture_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a8014 for AudioDsp plugin string 'SampleCapture' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF6FC0",
+        "steam_167": "0x00AF6300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46748,
       "name": "AudioDsp_SampleCapture_Process",
       "cpp_identifier": "AudioDsp_SampleCapture_Process",
@@ -268729,6 +271319,20 @@
       "rvas": {
         "retail_167": "0x00AF7720",
         "steam_167": "0x00AF6A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46759,
+      "name": "AudioDsp_Snd9Service_GetName",
+      "cpp_identifier": "AudioDsp_Snd9Service_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_Snd9Service_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a84c8 for AudioDsp plugin string 'Snd9Service' (called by 0x00AD6C90 and 0x00B16240).",
+      "rvas": {
+        "retail_167": "0x00AF7730",
+        "steam_167": "0x00AF6A60",
         "ea_169": null,
         "origin_169": null
       }
@@ -268925,6 +271529,20 @@
       "rvas": {
         "retail_167": "0x00AF8A30",
         "steam_167": "0x00AF7D60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46792,
+      "name": "AudioDsp_VuMeter_GetName",
+      "cpp_identifier": "AudioDsp_VuMeter_GetName",
+      "kind": "function",
+      "signature": "uint32_t AudioDsp_VuMeter_GetName(void)",
+      "comment": "Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a8954 for AudioDsp plugin string 'VuMeter' (registered by 0x00AD6C90).",
+      "rvas": {
+        "retail_167": "0x00AF8A40",
+        "steam_167": "0x00AF7D70",
         "ea_169": null,
         "origin_169": null
       }

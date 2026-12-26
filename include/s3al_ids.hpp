@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 66u;
+inline constexpr uint32_t kDatabaseRevision = 67u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -23742,6 +23742,11 @@ inline constexpr uint32_t DbpfIndex_InsertFirstRecord = 5890u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL vector single-element insert for 8-byte elements handling self-aliasing adjustment and 2x capacity growth.
 // RVAs: retail_167=0x000ABAC0, steam_167=0x000AB770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_Vector_Elem8_Insert = 5891u;
+
+// [function] EASTL_RBTree_InsertUniqueHintInt32 | uint32_t * EASTL_RBTree_InsertUniqueHintInt32(uint32_t *param_1,int *param_2,int *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: EASTL rb_tree hint-based unique int32 insertion using EASTL_RBTreeIncrement with fallback to EASTL_RBTree_InsertUniqueInt32, shared by ResourceMan_PackedFile_HoleTable_Allocate, ResourceMan_PackedFile_HoleTable_Free, and UndoableFloorElevat
+// RVAs: retail_167=0x00921C40, steam_167=0x000AB890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTree_InsertUniqueHintInt32 = 5892u;
 
 // [function] EASTL_IntrosortLoop_Stride8 | void EASTL_IntrosortLoop_Stride8(int *param_1,int param_2,int param_3,uint32_t param_4)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL introsort_loop over 8-byte pairs using median-of-3 on *(uint*)(ptr + 8) and insertion threshold 0xe1 (28 elements).
@@ -71898,6 +71903,16 @@ inline constexpr uint32_t LotImport_ApplyFloorHeightTransform = 31475u;
 // RVAs: retail_167=0x0068CB10, steam_167=0x0068E400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorManager_TileHasAnyRequestedFlag = 31481u;
 
+// [function] FloorManager_GetQuarterFlags | void FloorManager_GetQuarterFlags(char *param_1,uint8_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Reads the byte at the tile level offset from grid +0x28 and outputs the lower (bit q) and upper (bit q+4) quarter flags into param_3 and param_4.
+// RVAs: retail_167=0x0068CB70, steam_167=0x0068E460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_GetQuarterFlags = 31482u;
+
+// [function] FloorManager_LevelHasAnyUpperQuarterFlag | uint32_t FloorManager_LevelHasAnyUpperQuarterFlag(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Scans all x/y tiles at level param_1 minus +0x10 in grid +0x28 and returns true if any byte has upper quarter flag bits (0xF0) set.
+// RVAs: retail_167=0x0068CBD0, steam_167=0x0068E4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_LevelHasAnyUpperQuarterFlag = 31483u;
+
 // [function] FloorManager_HasShellSupportAtCell | bool __thiscall FloorManager_HasShellSupportAtCell(char * cell)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0068CF20, steam_167=0x0068E810, ea_169=unmapped, origin_169=unmapped
@@ -71908,10 +71923,20 @@ inline constexpr uint32_t FloorManager_HasShellSupportAtCell = 31485u;
 // RVAs: retail_167=0x0068CFA0, steam_167=0x0068E890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorManager_HasShellSupportAtLocation = 31486u;
 
+// [function] FloorManager_HasShellSupportAtWall | uint32_t FloorManager_HasShellSupportAtWall(uint32_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Checks FloorManager_HasShellSupportAtCell on both adjacent tiles from WallLocator_QueryFirstAdjacentTile and WallLocator_QueryOtherAdjacentTile.
+// RVAs: retail_167=0x0068CFE0, steam_167=0x0068E8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_HasShellSupportAtWall = 31487u;
+
 // [function] FloorManager_HasShellSupportInRegion | uint32_t FloorManager_HasShellSupportInRegion(uint32_t param_1)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to FloorManager_HasShellSupportAtLocation; iterates a vertex region with InitializeVertexRegionIterator/AdvanceVertexRegionIterator and returns 1 if any cell passes FloorManager_HasShellSupportAtCell.
 // RVAs: retail_167=0x0068D060, steam_167=0x0068E950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorManager_HasShellSupportInRegion = 31488u;
+
+// [function] FloorManager_ClearHeightFieldShapes | void FloorManager_ClearHeightFieldShapes(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Removes every height-field physics shape in vector [+0xE0, +0xE4) from PhysicsWorld_Get via PhysicsWorld_RemoveShape, calls PhysShape_Release, and clears the vector.
+// RVAs: retail_167=0x0068D0C0, steam_167=0x0068E9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_ClearHeightFieldShapes = 31489u;
 
 // [function] FloorManager_SetQuarterFlagsRaw | void __thiscall FloorManager_SetQuarterFlagsRaw(bool enabled, pointer signedTileMask4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -72083,6 +72108,11 @@ inline constexpr uint32_t RefreshRoomUpperQuarterFlags = 31592u;
 // RVAs: retail_167=0x00691BE0, steam_167=0x006935F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorManager_EndUpperQuarterFlagsBatch = 31598u;
 
+// [function] FloorManager_FlushPendingUpperQuarterFlags | void FloorManager_FlushPendingUpperQuarterFlags(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Clears batch counter +0x178 and, when +0x128 is set, flushes queued 3-byte tiles in [+0xF0, +0xF4) through RefreshFloorUpperQuarterFlags with mask 0xF.
+// RVAs: retail_167=0x00691C00, steam_167=0x00693610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_FlushPendingUpperQuarterFlags = 31599u;
+
 // [function] FloorManager_RefreshAreaSupportedByBuildableShell | void FloorManager_RefreshAreaSupportedByBuildableShell(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 77-79: Globally-unique slash tag 'Lot/FloorManager/RefreshAreaSupportedByBuildableShell'.
 // RVAs: retail_167=0x00691F40, steam_167=0x00693950, ea_169=unmapped, origin_169=unmapped
@@ -72132,6 +72162,11 @@ inline constexpr uint32_t FloorManager_Construct = 31614u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sets a float vertex height in the FloorManager level grid (in_ECX+0x24) after lot bounds checks, then calls Lot_GetLocalSeaLevel, WorldManager_PostWaterGridDirty, FloorManager_RepositionTreesAtVertex, and broadcasts via MessageDispatch_Broa
 // RVAs: retail_167=0x006930A0, steam_167=0x00694AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorManager_SetVertexHeight = 31616u;
+
+// [function] FloorManager_TileHasAnyUpperQuarterFlag | uint32_t FloorManager_TileHasAnyUpperQuarterFlag(char *param_1,char param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Optionally flushes pending entries in [+0xF0, +0xF4) and checks whether any quarter bit in param_1[3] has its upper quarter flag (1 << (q+4)) set in grid +0x28.
+// RVAs: retail_167=0x006934A0, steam_167=0x00694EB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_TileHasAnyUpperQuarterFlag = 31618u;
 
 // [function] FloorManager_RebuildLotFloorCollision | void FloorManager_RebuildLotFloorCollision(void)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Removes prior floor physics shapes via PhysicsWorld_RemoveShape/PhysShape_Release, constructs new shapes with FloorManager_LotFloorCollisionShape_Construct, recomputes height extrema, and fires World_FireEvent.
@@ -72443,6 +72478,11 @@ inline constexpr uint32_t FloorRenderManager_UpdateSnowTilePartsOccludedFromAbov
 // RVAs: retail_167=0x006A4D60, steam_167=0x006A67B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorPatternMap_WriteResource = 31844u;
 
+// [function] FloorPatternMap_Destruct | void FloorPatternMap_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Frees the buffer at +0x84 and destroys/frees both hash table bucket arrays (+0x24/+0x28 and +0x04/+0x08) belonging to FloorPatternMap.
+// RVAs: retail_167=0x006A4FC0, steam_167=0x006A69A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorPatternMap_Destruct = 31845u;
+
 // [function] FloorPatternMap_Initialize | undefined __fastcall FloorPatternMap_Initialize(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006A5030, steam_167=0x006A6A10, ea_169=unmapped, origin_169=unmapped
@@ -72612,6 +72652,11 @@ inline constexpr uint32_t LayerManager_ReadChildDescriptions = 31910u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006A8B40, steam_167=0x006AA4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LeafFloorFeatureGeometry_InitializeDensity = 31913u;
+
+// [function] LeafFloorFeatureGeometry_QueryTile | uint32_t LeafFloorFeatureGeometry_QueryTile(uint32_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Guards on *(+0x29C)+0x258 and forwards the tile query to FloorFeatureRenderState_QueryTile(param_1, 8, 0).
+// RVAs: retail_167=0x006A8BA0, steam_167=0x006AA520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LeafFloorFeatureGeometry_QueryTile = 31914u;
 
 // [function] LeafFloorFeatureGeometry_UpdateTextureAndUpload | void LeafFloorFeatureGeometry_UpdateTextureAndUpload(void)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Positioned between LeafFloorFeatureGeometry_InitializeDensity and LeafFloorFeatureGeometry_ApplyTileChange; when dirty (+0x2d4), locks the texture, copies 0x40 rows from density buffer +0x2d0, unlocks, and calls FloorFeatureGeometry_Advance
@@ -72928,6 +72973,11 @@ inline constexpr uint32_t Lot_BuildLocalToWorldPoseMatrix = 32070u;
 // RVAs: retail_167=0x006B1610, steam_167=0x006B2F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_BuildWorldToLocalPoseMatrix = 32071u;
 
+// [function] Lot_LocalToWorld2D | void Lot_LocalToWorld2D(float param_1,float param_2,float *param_3,float *param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Transforms a local 2D XZ coordinate to world XZ using lot yaw at +0x1A0 and origin at (+0x190, +0x198).
+// RVAs: retail_167=0x006B16E0, steam_167=0x006B2FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_LocalToWorld2D = 32072u;
+
 // [function] Lot_SetId | void Lot_SetId(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_Lot slot 24/30: calls base s3al_fn_37033 and syncs the 64-bit ID at this+0x48/+0x4c into the linked object at *(this+0x36c)+0x38/+0x3c.
 // RVAs: retail_167=0x006B1A10, steam_167=0x006B3300, ea_169=unmapped, origin_169=unmapped
@@ -72948,6 +72998,11 @@ inline constexpr uint32_t Lot_GetLocalSeaLevel = 32078u;
 // RVAs: retail_167=0x006B1CB0, steam_167=0x006B35A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_GetHouseboatDisplayToWorldTransform = 32079u;
 
+// [function] Lot_GetDisplayLocalToWorldPose | float * Lot_GetDisplayLocalToWorldPose(float *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns Lot_GetLocalToWorldPose when +0x444 is zero, otherwise composes it with Lot_GetHouseboatDisplayTransform via quaternion multiplication.
+// RVAs: retail_167=0x006B1E10, steam_167=0x006B3700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_GetDisplayLocalToWorldPose = 32080u;
+
 // [function] Lot_GetLocalToWorldMatrix | undefined __thiscall Lot_GetLocalToWorldMatrix(void * this, uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B1F40, steam_167=0x006B3830, ea_169=unmapped, origin_169=unmapped
@@ -72967,6 +73022,11 @@ inline constexpr uint32_t Lot_GetHouseboatContainmentTransform = 32087u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B2D40, steam_167=0x006B4630, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_CompleteObjectAdmission = 32088u;
+
+// [function] Lot_ComputeWorldCornersAndBounds | void Lot_ComputeWorldCornersAndBounds(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Transforms the four local lot corners (0,0), (0,sizeZ), (sizeX,sizeZ), (sizeX,0) into world space at +0x134 and initializes the lot world bounds.
+// RVAs: retail_167=0x006B2D90, steam_167=0x006B4680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_ComputeWorldCornersAndBounds = 32089u;
 
 // [function] Lot_LoadRoutingResources | undefined __thiscall Lot_LoadRoutingResources(ushort * param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -73138,6 +73198,11 @@ inline constexpr uint32_t Lot_TransformPositionByResolvedPose = 32160u;
 // RVAs: retail_167=0x006B71A0, steam_167=0x006B88A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_WorldPositionToLocalVector = 32161u;
 
+// [function] Lot_WorldPositionToLocalVectorWithMovingPose | void Lot_WorldPositionToLocalVectorWithMovingPose(float *param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Transforms the world position by Lot_GetWorldToLocalMatrix when +0x444 is nonzero before forwarding to Lot_WorldPositionToLocalVector, matching neighbor Lot_WorldXZToLocalXZWithMovingPose.
+// RVAs: retail_167=0x006B7320, steam_167=0x006B8A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_WorldPositionToLocalVectorWithMovingPose = 32163u;
+
 // [function] Lot_TransformWorldPointToLocal | undefined __thiscall Lot_TransformWorldPointToLocal(void * this, float * param_1, float * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B73B0, steam_167=0x006B8AB0, ea_169=unmapped, origin_169=unmapped
@@ -73247,6 +73312,11 @@ inline constexpr uint32_t World_SetLotName = 32223u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetLotName (callers=2)
 // RVAs: retail_167=0x006BD140, steam_167=0x006BE6B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_GetLotName = 32224u;
+
+// [function] World_SetLotAddress | void World_SetLotAddress(short *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Immediately precedes World_GetLotAddress in the SetLot*/GetLot* pair sequence (0x80-byte setter / 0x70-byte getter); assigns a UTF-16 string via eastl_string16_AssignRange into +0x3f0 and stores HashStringFNV64_W at +0x400 (clearing on empt
+// RVAs: retail_167=0x006BD1B0, steam_167=0x006BE720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetLotAddress = 32225u;
 
 // [function] World_GetLotAddress | void World_GetLotAddress(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetLotAddress (callers=2)
@@ -73478,6 +73548,16 @@ inline constexpr uint32_t Lot_OnRenderInitLotObjectsCallback = 32324u;
 // RVAs: retail_167=0x006CAD10, steam_167=0x006CBBA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_NotifyObjectsCurrent = 32325u;
 
+// [function] Lot_ReadSavedDataLayers | char Lot_ReadSavedDataLayers(uint32_t param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by Lot_FinishLoad to open the reader at +0x3A8 and read saved lot data layers via LotDataLayers_ReadSavedResources with a fallback retry.
+// RVAs: retail_167=0x006CAE00, steam_167=0x006CBC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_ReadSavedDataLayers = 32326u;
+
+// [function] Lot_ComputeTotalWorth | int Lot_ComputeTotalWorth(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Temporarily sets +0x414 while recomputing lot worth (calling Lot_ComputeLotWorth in the default branch) and returns the non-negative clamped total worth.
+// RVAs: retail_167=0x006CAED0, steam_167=0x006CBD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_ComputeTotalWorth = 32328u;
+
 // [function] Lot_ExportCurrentState | byte __thiscall Lot_ExportCurrentState(void * this, char * param_1, int param_2, int * param_3, undefined4 * param_4, uint param_5, uint param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006CAF70, steam_167=0x006CBE00, ea_169=unmapped, origin_169=unmapped
@@ -73563,6 +73643,11 @@ inline constexpr uint32_t LotQuarter_IsCoveredByRoofOrHigherFloor = 32370u;
 // RVAs: retail_167=0x006CF3D0, steam_167=0x006D0260, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_TestSelectedFloorZone2 = 32373u;
 
+// [function] Lot_TestSelectedFloorZone1 | uint32_t Lot_TestSelectedFloorZone1(uint32_t param_1,uint16_t *param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates masked tile parts and tests LotRegion_MatchesTypeCode(region, 1), bracketed directly by Lot_TestSelectedFloorZone2 and Lot_TestSelectedFloorZone4.
+// RVAs: retail_167=0x006CF460, steam_167=0x006D02F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_TestSelectedFloorZone1 = 32374u;
+
 // [function] Lot_TestSelectedFloorZone4 | undefined4 __cdecl Lot_TestSelectedFloorZone4(void * param_1, undefined2 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006CF4F0, steam_167=0x006D0380, ea_169=unmapped, origin_169=unmapped
@@ -73573,10 +73658,25 @@ inline constexpr uint32_t Lot_TestSelectedFloorZone4 = 32375u;
 // RVAs: retail_167=0x006CF820, steam_167=0x006D06B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_TestCellSupportRegionType = 32378u;
 
+// [function] Lot_TestLowerLevelCellSupportRegionType | void Lot_TestLowerLevelCellSupportRegionType(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Decrements the packed tile level (param_2[2] - 1) and forwards the query to Lot_TestCellSupportRegionType.
+// RVAs: retail_167=0x006CFA20, steam_167=0x006D08B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_TestLowerLevelCellSupportRegionType = 32382u;
+
 // [function] Lot_TestLowerLevelPropertyAtPosition | uint Lot_TestLowerLevelPropertyAtPosition(void * param_1, LotXZLevel * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006CFBC0, steam_167=0x006D0A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_TestLowerLevelPropertyAtPosition = 32385u;
+
+// [function] Lot_TestLowerCellSupportRegionType | void Lot_TestLowerCellSupportRegionType(uint32_t param_1,uint16_t *param_2,uint32_t param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Decrements the packed cell level byte (byte 2) by 1 and forwards to Lot_TestCellSupportRegionType(param_1, &param_2, param_3, 0).
+// RVAs: retail_167=0x006CFCD0, steam_167=0x006D0B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_TestLowerCellSupportRegionType = 32388u;
+
+// [function] Lot_HasBasementPartAtPosition | uint32_t Lot_HasBasementPartAtPosition(int param_1,int param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: For negative levels, encodes via LotLocation_EncodeCellAndQuadrant, checks lot bounds (+0x174..+0x180), and calls LotBasement_TestAnyRequestedPart; sits between Lot_TestLowerLevelPropertyAtPosition and Lot_HasBasementPartInVertexRegion.
+// RVAs: retail_167=0x006CFD10, steam_167=0x006D0BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Lot_HasBasementPartAtPosition = 32389u;
 
 // [function] Lot_HasBasementPartInVertexRegion | uint32_t Lot_HasBasementPartInVertexRegion(uint32_t param_1,int param_2)
 // Wave 91: parallel sandwiched (100% named callers & callees): For basement levels (<0), iterates InitializeVertexRegionIterator/GetVertexRegionIteratorCell within lot bounds (+0x174..+0x180) and returns 1 if any cell matches LotBasement_TestAnyRequestedPart; caller BasementTool_SelectBottomHeight.
@@ -73688,10 +73788,25 @@ inline constexpr uint32_t LotCompositors_WriteResource = 32433u;
 // RVAs: retail_167=0x001ED9E0, steam_167=0x006D3F40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceKeyMap_Find = 32435u;
 
+// [function] LotCompositors_FreeResourceMapBuckets | void LotCompositors_FreeResourceMapBuckets(int param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates param_2 hash buckets following chain +0x18, releases *(node+0x14) via vtable +4 if non-null, and frees each node; called by 0x006D3380 on both LotCompositors resource maps.
+// RVAs: retail_167=0x006D3130, steam_167=0x006D3FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotCompositors_FreeResourceMapBuckets = 32436u;
+
 // [function] LotCompositors_LoadAndRetainByKey | void LotCompositors_LoadAndRetainByKey(uint32_t param_1)
 // Wave 91: parallel sandwiched (100% named callers & callees): Looks up param_1 in ResourceKeyMap_Find, loads it via ResourceMan_GetManager querying interface 0x3420bd6 on miss, and forwards to LotCompositors_RetainProgramByResourceKey.
 // RVAs: retail_167=0x006D3250, steam_167=0x006D40D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotCompositors_LoadAndRetainByKey = 32438u;
+
+// [function] LotCompositors_EraseResourceMapEntry | int * LotCompositors_EraseResourceMapEntry(int *param_1,int param_2,int *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Advances iterator param_1 past param_2, unlinks param_2 from bucket param_3, releases *(param_2+0x14) via vtable +4, frees the node, and decrements element count at +0x0c.
+// RVAs: retail_167=0x006D3300, steam_167=0x006D4180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotCompositors_EraseResourceMapEntry = 32439u;
+
+// [function] LotCompositors_Clear | void LotCompositors_Clear(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Releases *(in_ECX+0x40) via vtable +4, frees both resource map bucket arrays (+0x04/+0x08 and +0x24/+0x28) via s3al_fn_32436, and zeroes both counts (+0x0c, +0x2c).
+// RVAs: retail_167=0x006D3380, steam_167=0x006D4200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotCompositors_Clear = 32440u;
 
 // [function] LotCompositors_RetainProgramByResourceKey | undefined __thiscall LotCompositors_RetainProgramByResourceKey(void * this, int * param_1, char param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -73762,6 +73877,11 @@ inline constexpr uint32_t Service_AddRef_Adj16 = 32462u;
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Exclusive slot 2 scalar deleting destructor of vt_LotContentManagerService_Adj16.
 // RVAs: retail_167=0x006D4550, steam_167=0x006D53D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotContentManagerService_Adj16_DeletingDtor = 32463u;
+
+// [function] LotContentManagerService_DeleteLotResources | void LotContentManagerService_DeleteLotResources(uint32_t *param_1,uint32_t param_2,uint32_t *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Contains string 'Scratch/LotContentManager/ResourceKeyList' and is called by DownloadContent_DeleteLotContents to collect lot resource keys via s3al_fn_32460/s3al_fn_32468 and delete each through vtable +0x40 on *param_3.
+// RVAs: retail_167=0x006D4C10, steam_167=0x006D5A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotContentManagerService_DeleteLotResources = 32469u;
 
 // [function] LotContentManagerService_Construct | void * __thiscall LotContentManagerService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for LotContentManagerService (vt 0x00C66DC4)
@@ -74163,6 +74283,16 @@ inline constexpr uint32_t LotTerrain_Construct = 32845u;
 // RVAs: retail_167=0x006EC0E0, steam_167=0x006EDA80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotTerrain_SetPaintLayerKey = 32846u;
 
+// [function] PickCandidateMap_FindOrInsert | int PickCandidateMap_FindOrInsert(int *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Calls PickCandidateMap_FindIterator and inserts a zero-initialized entry via PickCandidateMap_InsertFirst when missing, returning a pointer to the mapped value at node+4.
+// RVAs: retail_167=0x006EC160, steam_167=0x006EDB00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PickCandidateMap_FindOrInsert = 32848u;
+
+// [function] ResourceKeyMap_InsertRange | void ResourceKeyMap_InsertRange(int param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Counts entries via s3al_fn_32813, selects prime bucket count via HashGrowth_SelectPrimeCapacity, conditionally calls ResourceKeyMap_Rehash, and inserts each node via ResourceKeyMap_InsertUnique.
+// RVAs: retail_167=0x006EC1C0, steam_167=0x006EDBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKeyMap_InsertRange = 32850u;
+
 // [function] LotTerrain_RebuildSeaBoundaryPairs | undefined __fastcall LotTerrain_RebuildSeaBoundaryPairs(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006EC260, steam_167=0x006EDC50, ea_169=unmapped, origin_169=unmapped
@@ -74463,6 +74593,16 @@ inline constexpr uint32_t FloorEdge_ComputeDirectedEndpoints = 33047u;
 // RVAs: retail_167=0x006F7BC0, steam_167=0x006F9580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLocation_SelectQuadrantFromFraction = 33049u;
 
+// [function] LotLocation_ResolveTileCenterPosition | void LotLocation_ResolveTileCenterPosition(uint32_t param_1,char *param_2,uint32_t param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Converts signed-char tile coordinates (param_2[0..2]) to tile center (x+0.5f, z+0.5f, level) and resolves the position via LotPoint_ResolveLevelPosition.
+// RVAs: retail_167=0x006F7C20, steam_167=0x006F95E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotLocation_ResolveTileCenterPosition = 33050u;
+
+// [function] LotLocation_FromLotPoint | void LotLocation_FromLotPoint(float *param_1,uint8_t *param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Rounds float X/Z coordinates from param_1[0..1] to bytes in param_2[0..1] and copies the level byte from param_1+2 to param_2[2]; adjacent to LotLocation_ToTileCenter.
+// RVAs: retail_167=0x006F7D00, steam_167=0x006F96C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotLocation_FromLotPoint = 33053u;
+
 // [function] LotLocation_ToTileCenter | void LotLocation_ToTileCenter(uint32_t param_1,float *param_2)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Near 0x006F7DB0:LotLocation_EncodeCellAndQuadrant and called by HandTool_ResolvePlacementPoint; decodes cell coordinates via EncodeCellCoordinates and outputs (x + 0.5f, z + 0.5f, level).
 // RVAs: retail_167=0x006F7D50, steam_167=0x006F9710, ea_169=unmapped, origin_169=unmapped
@@ -74492,6 +74632,11 @@ inline constexpr uint32_t TilePart_ResolveLevelPosition = 33061u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_LotWaterRenderer slot 3/32: slot-3 IID query comparing param_1 against 0x86412182 (-0x79bede7e).
 // RVAs: retail_167=0x006F84D0, steam_167=0x006F9E90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWaterRenderer_AsInterface = 33063u;
+
+// [function] LotWaterRenderer_RemoveSceneObject | void LotWaterRenderer_RemoveSceneObject(void)
+// Wave 110: parallel .obj translation-unit class clusters B: When *(in_ECX+0x30) and LoadPump_ReadFrameServiceGlobal() are non-zero, calls Renderer_RemoveSceneObject().
+// RVAs: retail_167=0x006F87C0, steam_167=0x006FA180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotWaterRenderer_RemoveSceneObject = 33070u;
 
 // [function] LotWaterRenderer_CreateBuffers | uint32_t LotWaterRenderer_CreateBuffers(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LotWaterRenderer VertexBuffer & IndexBuffer
@@ -75043,6 +75188,11 @@ inline constexpr uint32_t MiscLotUtils_GetLinearAdjacentWallSections = 33469u;
 // RVAs: retail_167=0x007146F0, steam_167=0x00715EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FenceDesignMap_WriteResource = 33470u;
 
+// [function] FenceDesignMap_Destruct | void FenceDesignMap_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Frees the FenceDesignMap unique-triple buffer at +0x74 and both hash tables (+0x24/+0x28 and +0x04/+0x08) via s3al_fn_30952 and Memory_FreeIfNonNull.
+// RVAs: retail_167=0x007148A0, steam_167=0x007160A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FenceDesignMap_Destruct = 33471u;
+
 // [function] FenceDesignMap_RegisterUniqueTriple | void __thiscall FenceDesignMap_RegisterUniqueTriple(uint * tripleWords)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00714910, steam_167=0x00716110, ea_169=unmapped, origin_169=unmapped
@@ -75203,6 +75353,11 @@ inline constexpr uint32_t ModularStairsRenderManager_MetaSceneObject_ConstructDe
 // RVAs: retail_167=0x00728BD0, steam_167=0x0072A3F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModularStairsRenderer_PrepareComponentSceneModel = 33692u;
 
+// [function] ModularStairsRenderManager_Destruct | void ModularStairsRenderManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called directly by ModularStairsRenderManager_DeletingDtor; resets vtable *in_ECX to 0x0106c520, releases refcounted pointers at in_ECX[0x44..0x46], and frees hash table buckets at in_ECX[0x3d..0x3f].
+// RVAs: retail_167=0x007291D0, steam_167=0x0072AA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModularStairsRenderManager_Destruct = 33696u;
+
 // [function] ModularStairsRenderer_AddFourStepBlock | void __thiscall ModularStairsRenderer_AddFourStepBlock(void * this, uint flightId, int level, uint retainedWord, void * descriptor, float * position4, int direction, float * outAdvance4, void * metaSceneObject, byte flag)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007298A0, steam_167=0x0072B110, ea_169=unmapped, origin_169=unmapped
@@ -75327,6 +75482,11 @@ inline constexpr uint32_t World_ObjectDesigner_GetDesignPresetThumbnail = 33753u
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_WorldGetCompositorPreviewImage (World/ObjectDesignerService/GetCompositorPreviewImage)
 // RVAs: retail_167=0x00731670, steam_167=0x00732D30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldGetCompositorPreviewImage_Construct = 33761u;
+
+// [function] WorldGetCompositorPreviewImage_AsInterface | uint32_t WorldGetCompositorPreviewImage_AsInterface(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Multiple-inheritance AsInterface implementation enclosed between WorldGetCompositorPreviewImage_Construct and Release; adjusts this by -8 for IID 0x44dfff6 and returns non-null this for IID 0x1be8ca6.
+// RVAs: retail_167=0x007316B0, steam_167=0x00732D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WorldGetCompositorPreviewImage_AsInterface = 33762u;
 
 // [function] WorldGetCompositorPreviewImage_Release | int WorldGetCompositorPreviewImage_Release(void)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: Decrements refcount at this+0x4, invokes *(this+0x8)->vftable+0x14 under a temporary refcount guard when reaching zero, and calls scalar deleting destructor vftable[0](1) on final release (vt_WorldGetCompositorPreviewImage slot 2/4).
@@ -75613,6 +75773,11 @@ inline constexpr uint32_t ObjectOutline_CreateIndexBuffer = 33865u;
 // RVAs: retail_167=0x0073A610, steam_167=0x0073BE90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectOutline_Draw = 33866u;
 
+// [function] ObjectOutline_DrawCallback | void ObjectOutline_DrawCallback(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Callback trampoline passed to ShaderSet_Draw that forwards two fields from param_1 to ObjectOutline_Draw.
+// RVAs: retail_167=0x0073A680, steam_167=0x0073BF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectOutline_DrawCallback = 33867u;
+
 // [function] ObjectOutline_Init | uint32_t ObjectOutline_Init(void)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Initializes ObjectOutline vertex/index buffers, shader, and 'ObjOutlineTexture'/'ObjOutlineRefPoint'/'ObjOutlineUVScale' parameters (called by WorldRenderManager_InitPreviewGeometry and PlaceElevatorOutlines_CreateObjectOutline).
 // RVAs: retail_167=0x0073A850, steam_167=0x0073C0D0, ea_169=unmapped, origin_169=unmapped
@@ -75898,6 +76063,11 @@ inline constexpr uint32_t World_SetRoomStrobeDelay = 34033u;
 // RVAs: retail_167=0x0074A450, steam_167=0x0074BA60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ChangeInWallsToBeHiddenMsgData_Construct = 34036u;
 
+// [function] ChangeInWallsToBeHiddenMsgData_Destruct | void ChangeInWallsToBeHiddenMsgData_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by ChangeInWallsToBeHiddenMsgData_DeletingDtor; frees the three hash tables at +0x54, +0x34, and +0x14 and restores vtable &UNK_00f9b454.
+// RVAs: retail_167=0x0074A4E0, steam_167=0x0074BAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ChangeInWallsToBeHiddenMsgData_Destruct = 34037u;
+
 // [function] ChangeInWallsToBeHiddenMsgData_DeletingDtor | void ChangeInWallsToBeHiddenMsgData_DeletingDtor(uint8_t param_1)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Scalar deleting destructor for ChangeInWallsToBeHiddenMsgData (mini-vtable 0x00C6DF7C s0/3, ref ChangeInWallsToBeHiddenMsgData_Construct); calls s3al_fn_34037 and frees via s3al_fn_32666 if param_1 & 1.
 // RVAs: retail_167=0x0074A570, steam_167=0x0074BB80, ea_169=unmapped, origin_169=unmapped
@@ -75907,6 +76077,11 @@ inline constexpr uint32_t ChangeInWallsToBeHiddenMsgData_DeletingDtor = 34038u;
 // Wave 83: gameplay ctors (Download/Video/Lot): Slash-tagged constructor for WallsNotDrawnMsgData.
 // RVAs: retail_167=0x0074A590, steam_167=0x0074BBA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallsNotDrawnMsgData_Construct = 34039u;
+
+// [function] WallsNotDrawnMsgData_Destruct | void WallsNotDrawnMsgData_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Destructor for WallsNotDrawnMsgData enclosed by Construct/DeletingDtor and called by WallsNotDrawnMsgData_DeletingDtor; frees three maps via MapChainsNext8_FreeNodes and HashChainsNext12_FreeNodes and resets vptr to &UNK_00f9b454.
+// RVAs: retail_167=0x0074A620, steam_167=0x0074BC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallsNotDrawnMsgData_Destruct = 34040u;
 
 // [function] WallsNotDrawnMsgData_DeletingDtor | void WallsNotDrawnMsgData_DeletingDtor(uint8_t param_1)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Scalar deleting destructor for WallsNotDrawnMsgData (mini-vtable 0x00C6E058 s0/3, ref WallsNotDrawnMsgData_Construct); calls s3al_fn_34040 and frees via s3al_fn_32666 if param_1 & 1.
@@ -76238,6 +76413,16 @@ inline constexpr uint32_t IntRect_Intersect = 34290u;
 // RVAs: retail_167=0x00762ED0, steam_167=0x00764620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotPonds_WriteScriptInfo = 34296u;
 
+// [function] BlockCompressed2DArray_GetElementPtr | int BlockCompressed2DArray_GetElementPtr(uint32_t param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Looks up a 16-bit element pointer in a 4x4 block-compressed 2D array (+0x30 block index table selecting constant values at +0x10 when negative, else +0x20 indexed by (x&3, y&3)); adjacent to BlockCompressed2DArray_Compress and BlockCompress
+// RVAs: retail_167=0x00763590, steam_167=0x00764CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlockCompressed2DArray_GetElementPtr = 34299u;
+
+// [function] LotPonds_FindIdAtLotLocation | int LotPonds_FindIdAtLotLocation(char *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by LotPonds_FindIdAtWorldPoint to verify non-empty pond list, level 0, initialized grid, and bounds (s3al_fn_31215) before returning a positive short pond ID from s3al_fn_34299.
+// RVAs: retail_167=0x00763640, steam_167=0x00764D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotPonds_FindIdAtLotLocation = 34302u;
+
 // [function] LotPonds_TryWriteInfoForId | undefined4 __thiscall LotPonds_TryWriteInfoForId(void * this, short param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007636B0, steam_167=0x00764E00, ea_169=unmapped, origin_169=unmapped
@@ -76272,6 +76457,11 @@ inline constexpr uint32_t LotPonds_GetAllPondIds = 34319u;
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: String tags 'Lot/BlockCompressed2DArray/Compress/freeBlocks' and 'canBeCompressed' directly identify BlockCompressed2DArray compression.
 // RVAs: retail_167=0x00764390, steam_167=0x00765A80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BlockCompressed2DArray_Compress = 34320u;
+
+// [function] BlockCompressed2DArray_SetCell | void BlockCompressed2DArray_SetCell(short *param_1,uint32_t param_2,uint32_t param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Decompresses a uniform 4x4 uint16 block at +0x30/+0x10 into the +0x20/+0x24 block buffer via UInt16Vector_ResizeZeroed when writing a differing cell value.
+// RVAs: retail_167=0x007645F0, steam_167=0x00765CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlockCompressed2DArray_SetCell = 34321u;
 
 // [function] BlockCompressed2DArray_Resize | void BlockCompressed2DArray_Resize(int param_1,int param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called by BlockCompressed2DArray_Load and LotPonds_RebuildAndUpdateNativeHelpers; stores dimensions and 4x4 block counts (dim+3)>>2, resizes both UInt16 vectors via UInt16Vector_ResizeZeroed, and fills new first-vector entries with 0x8000.
@@ -76342,6 +76532,16 @@ inline constexpr uint32_t PoolGeometry_DrawBatch = 34341u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007665F0, steam_167=0x00767CE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolGeometry_Construct = 34347u;
+
+// [function] PoolGeometry_ReleaseResources | void PoolGeometry_ReleaseResources(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by PoolGeometry_Destruct; removes the object via Renderer_RemoveSceneObject when +0x268 is set and destroys buffers at +0x234, +0x238, and +0x23c.
+// RVAs: retail_167=0x007666C0, steam_167=0x00767DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PoolGeometry_ReleaseResources = 34348u;
+
+// [function] PoolGeometry_AddToScene | void PoolGeometry_AddToScene(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Registers the pool geometry via Renderer_AddSceneObject when +0x268 is zero and marks +0x268 as added.
+// RVAs: retail_167=0x00766780, steam_167=0x00767E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PoolGeometry_AddToScene = 34349u;
 
 // [function] PoolGeometry_Destruct | void PoolGeometry_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys PoolGeometry (writes vt_PoolGeometry -> root vtable)
@@ -76473,6 +76673,11 @@ inline constexpr uint32_t PoolRenderManager_BindNormalMaps = 34400u;
 // RVAs: retail_167=0x0076D200, steam_167=0x0076E620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolRenderManager_LoadAnimationData = 34401u;
 
+// [function] PoolRenderManager_ClearGeometry | void PoolRenderManager_ClearGeometry(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Resets counts at +0x04/+0x1c, iterates the hash map at +0x24/+0x28 releasing each entry with PoolGeometry_ReleaseResources (s3al_fn_34348), and clears the buckets via s3al_fn_8072.
+// RVAs: retail_167=0x0076D330, steam_167=0x0076E750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PoolRenderManager_ClearGeometry = 34402u;
+
 // [function] PoolRenderManager_Update | void PoolRenderManager_Update(void)
 // Wave 101: parallel .CRT static initializers & shared global singleton peers: Updates active PoolRenderManager entries per frame from LotRenderer_UpdatePartManagers, referencing frame-time global DAT_011CEDAC and PoolGeometry rebuild logic.
 // RVAs: retail_167=0x0076D410, steam_167=0x0076E830, ea_169=unmapped, origin_169=unmapped
@@ -76482,6 +76687,11 @@ inline constexpr uint32_t PoolRenderManager_Update = 34403u;
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Initializes a hash table tagged LotRenderer/PoolRenderManager/LevelToPoolGeometryMap and an ElapsedClock; called by AdvanceLotRendererDetailInitialization.
 // RVAs: retail_167=0x0076D770, steam_167=0x0076EB90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolRenderManager_Construct = 34405u;
+
+// [function] PoolRenderManager_Destruct | void PoolRenderManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by PoolRenderManager_DeletingDtor; unwinds vtable 0x0106fad8, unregisters ResourceCallback_InvokeVirtual04, frees the hash map at +0x24/+0x28, and releases animation data at +0x08.
+// RVAs: retail_167=0x0076D830, steam_167=0x0076EC50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PoolRenderManager_Destruct = 34406u;
 
 // [function] PoolRenderManager_DeletingDtor | void PoolRenderManager_DeletingDtor(uint8_t param_1)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Scalar deleting destructor for PoolRenderManager (mini-vtable 0x00C6FAD8 s0/2, ref PoolRenderManager_Construct, sibling s1 PoolRenderManager_HandleLotEvent); calls s3al_fn_34406 and frees this if param_1 & 1.
@@ -76788,6 +76998,46 @@ inline constexpr uint32_t RoadNetwork_SetupRoadMaterialParams = 34556u;
 // RVAs: retail_167=0x00775910, steam_167=0x00776D80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_SetupIntersectionMaterialParams = 34557u;
 
+// [function] RoadNetwork_IsPointInSplineDistanceRange | uint32_t RoadNetwork_IsPointInSplineDistanceRange(float param_1,float param_2,float param_3,float param_4,int param_5)
+// Wave 110: parallel .obj translation-unit class clusters B: Tests (param_1, param_2) against spline AABB +0x10..+0x1c, finds closest parameter t in [0,1] via s3al_fn_34472, evaluates the spline via s3al_fn_34468, and checks squared distance against [param_3^2, param_4^2].
+// RVAs: retail_167=0x00776430, steam_167=0x007778A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_IsPointInSplineDistanceRange = 34566u;
+
+// [function] RoadNetwork_IsPointInOBB2D | uint32_t RoadNetwork_IsPointInOBB2D(float param_1,float param_2,float *param_3,float param_4,float param_5,float param_6,float param_7)
+// Wave 110: parallel .obj translation-unit class clusters B: Tests whether 2D point (param_1, param_2) lies within an oriented rectangle centered at param_3 with direction (param_4, param_5) and half-extents (param_6, param_7) via cross and dot projections.
+// RVAs: retail_167=0x00776530, steam_167=0x007779A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_IsPointInOBB2D = 34567u;
+
+// [function] RoadNetwork_SetChunkHiddenAt | void RoadNetwork_SetChunkHiddenAt(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Sets chunk grid cell (param_1>>8, param_2>>8) flag +0x0f (which forces scene object visibility off in s3al_fn_34580) and refreshes the chunk via s3al_fn_34580 using flag +0x0d.
+// RVAs: retail_167=0x00777630, steam_167=0x00778AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_SetChunkHiddenAt = 34581u;
+
+// [function] RoadNetwork_GetChunkSceneObject | uint32_t RoadNetwork_GetChunkSceneObject(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Indexes the stride-0x10 chunk array at this+0x1c using grid width *(this+0xc)+0xcc and returns scene object pointer slot 0 (+0x00) or slot 1 (+0x04).
+// RVAs: retail_167=0x00778A00, steam_167=0x00779E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_GetChunkSceneObject = 34601u;
+
+// [function] RoadNetwork_RoadTextureInfo_Destruct | void RoadNetwork_RoadTextureInfo_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Destructs a 0x250-byte RoadNetwork_RoadTextureInfo by freeing non-inline eastl::string16 buffers via Memory_FreeIfNonNull at +0x230 and at +0x30/+0x40 across its 7 stride-0x50 entries; pairs with RoadNetwork_RoadTextureInfo_Construct in s3a
+// RVAs: retail_167=0x00778D70, steam_167=0x0077A200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_RoadTextureInfo_Destruct = 34608u;
+
+// [function] RoadNetwork_RoadTextureInfoEntry_CopyConstruct | void RoadNetwork_RoadTextureInfoEntry_CopyConstruct(uint32_t *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Copy-constructs a 0x50-byte entry inside RoadNetwork_RoadTextureInfo by copying 12 dwords (+0x00..+0x2c) and calling eastl_string16_CopyConstruct at +0x30 and +0x40.
+// RVAs: retail_167=0x00779520, steam_167=0x0077A9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_RoadTextureInfoEntry_CopyConstruct = 34610u;
+
+// [function] RoadNetwork_MakeHeapByBoxDistance | void RoadNetwork_MakeHeapByBoxDistance(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Builds a binary heap over AABB-pointer elements via adjust_heap helper s3al_fn_34605 ordered by 2D distance to (param_3, param_4).
+// RVAs: retail_167=0x00779590, steam_167=0x0077AA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_MakeHeapByBoxDistance = 34611u;
+
+// [function] RoadNetwork_SortHeapByBoxDistance | void RoadNetwork_SortHeapByBoxDistance(uint32_t *param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Performs heapsort extraction loop over AABB-pointer elements by swapping root with tail and calling adjust_heap helper s3al_fn_34605 ordered by 2D distance to (param_3, param_4).
+// RVAs: retail_167=0x007795E0, steam_167=0x0077AA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_SortHeapByBoxDistance = 34612u;
+
 // [function] WordSet_InsertUnique
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002B5BC0, steam_167=0x0077AAD0, ea_169=unmapped, origin_169=unmapped
@@ -76798,10 +77048,50 @@ inline constexpr uint32_t WordSet_InsertUnique = 34613u;
 // RVAs: retail_167=0x00779820, steam_167=0x0077ADD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_RoadTextureInfo_Construct = 34617u;
 
+// [function] RoadNetwork_RoadTextureInfoEntry_Assign | void RoadNetwork_RoadTextureInfoEntry_Assign(uint32_t *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Assigns a 0x50-byte entry inside RoadNetwork_RoadTextureInfo by copying 12 dwords (+0x00..+0x2c) and calling eastl_string16_AssignRange at +0x30 and +0x40; called 7 times in a loop by s3al_fn_34625.
+// RVAs: retail_167=0x007798D0, steam_167=0x0077AE80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_RoadTextureInfoEntry_Assign = 34618u;
+
+// [function] RoadNetwork_RoadTextureInfo_CopyConstruct | void RoadNetwork_RoadTextureInfo_CopyConstruct(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Copy-constructs a 0x250-byte RoadNetwork_RoadTextureInfo by copying its 7 stride-0x50 entries via s3al_fn_6533, calling eastl_string16_CopyConstruct on +0x230, and copying dword +0x240.
+// RVAs: retail_167=0x00779BF0, steam_167=0x0077B1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_RoadTextureInfo_CopyConstruct = 34622u;
+
+// [function] RoadNetwork_RoadTextureInfo_Assign | void RoadNetwork_RoadTextureInfo_Assign(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Assigns a 0x250-byte RoadNetwork_RoadTextureInfo by assigning its 7 stride-0x50 entries via s3al_fn_34618, calling eastl_string16_AssignRange on +0x230, and copying dword +0x240.
+// RVAs: retail_167=0x00779DC0, steam_167=0x0077B430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_RoadTextureInfo_Assign = 34625u;
+
+// [function] RoadNetwork_IntroSortByBoxDistance | void RoadNetwork_IntroSortByBoxDistance(int param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)
+// Wave 110: parallel .obj translation-unit class clusters B: Introsort loop with 0x70-byte cutoff calling median-of-three s3al_fn_34590, partition s3al_fn_34615, and partial_sort fallback s3al_fn_34619 when depth limit reaches 0.
+// RVAs: retail_167=0x00779E20, steam_167=0x0077B490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_IntroSortByBoxDistance = 34626u;
+
+// [function] RoadNetwork_RoadTextureInfo_CopyBackward | int RoadNetwork_RoadTextureInfo_CopyBackward(int param_1,int param_2,int param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Backward-copies a range of 0x250-byte RoadNetwork_RoadTextureInfo elements by calling assignment helper s3al_fn_34625 on each element.
+// RVAs: retail_167=0x0077A160, steam_167=0x0077B8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_RoadTextureInfo_CopyBackward = 34630u;
+
+// [function] RoadNetwork_ClearRoadTextureInfos | void RoadNetwork_ClearRoadTextureInfos(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Destructs all 0x250-byte RoadNetwork_RoadTextureInfo elements in vector this+0x114..0x118 via s3al_fn_34608 and resets end pointer this+0x118 to begin pointer this+0x114.
+// RVAs: retail_167=0x0077A1E0, steam_167=0x0077B920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_ClearRoadTextureInfos = 34631u;
+
+// [function] RoadNetwork_SortByBoxDistance | void RoadNetwork_SortByBoxDistance(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Introsort entry point (depth limit 2*log2(n)-2, 0x1c-element insertion-sort cutoff) dispatching to s3al_fn_34626, s3al_fn_34586, and s3al_fn_34587 over AABB-pointer elements ordered by 2D distance to (param_3, param_4).
+// RVAs: retail_167=0x0077A2C0, steam_167=0x0077BA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_SortByBoxDistance = 34634u;
+
 // [function] RoadNetwork_Construct | void RoadNetwork_Construct(uint32_t param_1)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoadNetwork.
 // RVAs: retail_167=0x0077A510, steam_167=0x0077BD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_Construct = 34639u;
+
+// [function] RoadNetwork_ClipPolygonToQuad | void RoadNetwork_ClipPolygonToQuad(uint32_t param_1,uint32_t param_2,int *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by RoadNetwork_DrawQuadClippedMeshTriangles and WorldLoadRoadSpline_BuildRoadVertices; runs four Sutherland-Hodgman plane-clipping passes via s3al_fn_34653 using bitmasks 1, 2, 4, and 8.
+// RVAs: retail_167=0x0077CCF0, steam_167=0x0077E2D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_ClipPolygonToQuad = 34662u;
 
 // [function] RoadNetwork_DrawQuadClippedMeshTriangles | undefined __thiscall RoadNetwork_DrawQuadClippedMeshTriangles(void * this, void * param_1, char param_2, int param_3, undefined1[16] * param_4, float * param_5, float * param_6, undefined1[16] * param_7, undefined1[16] * param_8, undefined1[16] * param_9, undefined1[16] * param_10, char param_11, char param_12, float * param_13)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -76812,6 +77102,11 @@ inline constexpr uint32_t RoadNetwork_DrawQuadClippedMeshTriangles = 34668u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'World/RoadNetwork/RoadSplinePartition'
 // RVAs: retail_167=0x0077E120, steam_167=0x0077F890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadSplinePartition_Alloc = 34673u;
+
+// [function] RoadNetwork_AddRoadTextureInfo | int RoadNetwork_AddRoadTextureInfo(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Constructs a temporary 0x250-byte RoadNetwork_RoadTextureInfo via RoadNetwork_RoadTextureInfo_Construct(param_1), appends a copy to vector this+0x114..0x11c, destructs the temporary via s3al_fn_34608, and returns the appended index or -1 if
+// RVAs: retail_167=0x0077EB90, steam_167=0x00780300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadNetwork_AddRoadTextureInfo = 34677u;
 
 // [function] RoadSplinePartition_DeletingDtor | void RoadSplinePartition_DeletingDtor(void)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Scalar deleting destructor for RoadSplinePartition (mini-vtable 0x00C70718 s0/2, ref RoadSplinePartition_Alloc); destroys/frees inline array in_ECX[6..8] and frees this on deleting-dtor flag.
@@ -76943,6 +77238,16 @@ inline constexpr uint32_t RoofCollisionShape_Clone = 34788u;
 // RVAs: retail_167=0x007957F0, steam_167=0x00796F70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_CollisionShapeMap_Erase = 34790u;
 
+// [function] RoofManager_GetRoof | uint32_t RoofManager_GetRoof(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Acquires DualModeLock_AcquireUntilTick, looks up the roof key in the level-index map (+0x20/+0x24) and per-level map (+0x0c), addrefs and outputs the roof pointer, and returns 1 if found.
+// RVAs: retail_167=0x00795B30, steam_167=0x007971F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_GetRoof = 34795u;
+
+// [function] RoofManager_HasRoof | bool RoofManager_HasRoof(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Acquires DualModeLock_AcquireUntilTick, runs UInt32PairMap_Find on the RoofManager level-index map (+0x20/+0x24), and returns whether the result differs from sentinel UNK_01070b2c.
+// RVAs: retail_167=0x00795C10, steam_167=0x007972D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_HasRoof = 34796u;
+
 // [function] RoofManager_HasAdjustableSlope | uint32_t RoofManager_HasAdjustableSlope(uint32_t param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Looks up a roof via s3al_fn_34795, checks RoofType_HasFixedSlope and types 0x10/8 (returning 0 if fixed, else 1), and releases the refcount; called only by IC_World_HasAnyRoofWithAdjustableSlopeImpl and RoofPitch_UpdateHoveredRoof.
 // RVAs: retail_167=0x00795F10, steam_167=0x007975D0, ea_169=unmapped, origin_169=unmapped
@@ -76967,6 +77272,11 @@ inline constexpr uint32_t RoofManager_RemoveRoof = 34806u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00796E00, steam_167=0x00798430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_CreateAndRegisterCollisionShape = 34812u;
+
+// [function] RoofManager_ReadRoofsIniCurveCallback | uint32_t RoofManager_ReadRoofsIniCurveCallback(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Callback registered via vtable +0x4c in RoofManager_ReadRoofsIniCurves that appends a 0x14-byte curve entry to param_3, calls cCurve_SetCurveData(param_2), and rolls back on failure.
+// RVAs: retail_167=0x007975F0, steam_167=0x00798C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_ReadRoofsIniCurveCallback = 34813u;
 
 // [function] RoofManager_ReadRoofsIniCurves | uint32_t RoofManager_ReadRoofsIniCurves(int *param_1)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Parses roof curve sections (PagodaGableCurves, PagodaHalfGableCurves, PagodaHippedCornerCurves, etc.) from the Roofs.ini reader passed by RoofManager_Construct and RoofManager_LoadRoofsIni.
@@ -77003,6 +77313,16 @@ inline constexpr uint32_t RoofManager_ConstructAndPublishRoof = 34829u;
 // RVAs: retail_167=0x00799330, steam_167=0x0079A960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_Construct = 34831u;
 
+// [function] RoofManager_Destruct | void RoofManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Sets RoofManager vtable to UNK_01070f40, calls DualModeLock_Destruct, and frees the collision shape map (+0x5c), ID map (+0x20), and level map vector (+0x0c); called by 0x0079A640.
+// RVAs: retail_167=0x007994A0, steam_167=0x0079AAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_Destruct = 34832u;
+
+// [function] RoofManager_Clear | void RoofManager_Clear(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Removes all shapes in the collision shape map (+0x5c/+0x60) via PhysicsWorld_RemoveShape, clears that map via s3al_fn_34784, and releases level maps via s3al_fn_34817; called by 0x006BE6D0.
+// RVAs: retail_167=0x00799530, steam_167=0x0079AB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_Clear = 34833u;
+
 // [function] RoofManager_ReadSavedRoofRecords | undefined4 __thiscall RoofManager_ReadSavedRoofRecords(void * this, void * param_1, void * param_2, uint param_3, undefined4 param_4, uint param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007995E0, steam_167=0x0079AC10, ea_169=unmapped, origin_169=unmapped
@@ -77022,6 +77342,11 @@ inline constexpr uint32_t RoofManager_TrySampleHeightAtOrBelow = 34839u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Lot/RoofManager/UpdateRoofObjectsOnSlopeOrCurveChange'
 // RVAs: retail_167=0x0079A3C0, steam_167=0x0079B9F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_UpdateRoofObjectsOnSlopeOrCurveChange = 34840u;
+
+// [function] RoofManager_DeletingDtor | void RoofManager_DeletingDtor(uint8_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Scalar deleting destructor calling RoofManager_Destruct (s3al_fn_34832) and conditionally freeing memory when (param_1 & 1) != 0.
+// RVAs: retail_167=0x0079A640, steam_167=0x0079BC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofManager_DeletingDtor = 34841u;
 
 // [function] RoofManager_SetRoofSlopeAngle | void RoofManager_SetRoofSlopeAngle(float param_1)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called only by IC_World_SetRoofSlopeAngleImpl and DirectTargetOf_World_World_SetRoofSlopeAngleImpl; updates slope field at in_ECX+0x54, calls Lot_SetDirty, acquires lock at 0x01070b2c, iterates roof entries, and invokes RoofManager_UpdateRo
@@ -77213,6 +77538,11 @@ inline constexpr uint32_t RoofRenderManager_AdvanceRoofCreation = 35132u;
 // RVAs: retail_167=0x007EB570, steam_167=0x007EC9E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderManager_GetRoofs = 35133u;
 
+// [function] RoofRenderManager_GetMaxRoofHeightUpToLevel | double RoofRenderManager_GetMaxRoofHeightUpToLevel(uint32_t param_1,uint32_t param_2,int param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates levels 0 through param_3, checks s3al_fn_35069, samples height via RoofHeight_SampleWithFloorFallback, and returns the maximum height found.
+// RVAs: retail_167=0x007EB770, steam_167=0x007ECBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_GetMaxRoofHeightUpToLevel = 35134u;
+
 // [function] RoofRenderManager_AddIciclesForRoof | void RoofRenderManager_AddIciclesForRoof(int *param_1)
 // Wave 77-79: Globally-unique slash tag 'Scratch/RoofRenderManager/AddIciclesForRoof/roofOutlines'.
 // RVAs: retail_167=0x007EB950, steam_167=0x007ECDC0, ea_169=unmapped, origin_169=unmapped
@@ -77228,15 +77558,45 @@ inline constexpr uint32_t RoofRenderManager_AddHolidayLightsForRoof = 35138u;
 // RVAs: retail_167=0x007ED100, steam_167=0x007EE570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderManager_AddWaterDripsForRoof = 35140u;
 
+// [function] RoofRenderManager_GetMaxRoofHeight | void RoofRenderManager_GetMaxRoofHeight(uint32_t param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Calls s3al_fn_35134 with the lot max level index at *(int *)(*(int *)(in_ECX + 0x28) + 0x6c) to return the highest roof height at (param_1, param_2).
+// RVAs: retail_167=0x007EE130, steam_167=0x007EF5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_GetMaxRoofHeight = 35150u;
+
+// [function] RoofRenderManager_DispatchMessage | void RoofRenderManager_DispatchMessage(uint32_t param_1,int param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Dispatches roof render message IDs (0x71e6f361, 0x5937308, 0x31e454a1, 0x31e6eb36, 0x91e6f095, 0xf1e6e4f2); called by RoofRenderManager_OnMessage and deferred queue flush helpers.
+// RVAs: retail_167=0x007EE320, steam_167=0x007EF790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_DispatchMessage = 35153u;
+
 // [function] RoofRenderManager_Construct | void RoofRenderManager_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoofRenderManager.
 // RVAs: retail_167=0x007EE400, steam_167=0x007EF870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderManager_Construct = 35154u;
 
+// [function] RoofRenderManager_Destruct | void RoofRenderManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Sets RoofRenderManager vtable to UNK_0107347c and tears down its member vectors and maps; called directly by RoofRenderManager_DeletingDtor.
+// RVAs: retail_167=0x007EE5C0, steam_167=0x007EFA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_Destruct = 35155u;
+
+// [function] RoofRenderManager_FlushDeferredMessages | void RoofRenderManager_FlushDeferredMessages(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Decrements deferral counter (+0x60) and, when <= 0, dispatches and clears all queued 0x0c-byte messages in +0x64..+0x68 via s3al_fn_35153; called by RoofRenderManager_OnMessage.
+// RVAs: retail_167=0x007EE750, steam_167=0x007EFBC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_FlushDeferredMessages = 35156u;
+
+// [function] RoofRenderManager_DetachAllFromScene | void RoofRenderManager_DetachAllFromScene(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates every level renderer map in +0x2c/+0x30 (stride 0x24) and calls RoofRenderer_SetSceneMembership(0) on each non-null renderer.
+// RVAs: retail_167=0x007EE7B0, steam_167=0x007EFC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_DetachAllFromScene = 35157u;
+
 // [function] RoofRenderManager_DeletingDtor | void RoofRenderManager_DeletingDtor(uint8_t param_1)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Scalar deleting destructor for RoofRenderManager (mini-vtable 0x00C7347C s0/2, ref RoofRenderManager_Construct); calls destructor s3al_fn_35155 and frees this if param_1 & 1.
 // RVAs: retail_167=0x007EEA50, steam_167=0x007EFEC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderManager_DeletingDtor = 35159u;
+
+// [function] RoofRenderManager_ForceFlushDeferredMessages | void RoofRenderManager_ForceFlushDeferredMessages(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Resets positive deferral counter (+0x60) to 1, decrements to 0, and dispatches and clears all queued messages in +0x64..+0x68 via s3al_fn_35153; called by RoofRenderManager_OnMessage.
+// RVAs: retail_167=0x007EEAC0, steam_167=0x007EFF30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofRenderManager_ForceFlushDeferredMessages = 35161u;
 
 // [function] RoofRenderManager_UpdateWaterDrips | void RoofRenderManager_UpdateWaterDrips(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Called from WeatherManager_Update to lazily populate roof water drip effects by iterating roof segments and calling RoofRenderManager_AddWaterDripsForRoof.
@@ -77693,6 +78053,11 @@ inline constexpr uint32_t RugManager_RemoveAndRelayer = 35550u;
 // RVAs: retail_167=0x00809930, steam_167=0x0080AF10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RugManager_Init = 35551u;
 
+// [function] RugManager_Clear | void RugManager_Clear(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Zeroes vector pointers (+0x2c/+0x30/+0x34), resets intrusive list sentinel (+0x04/+0x08), and frees owner map nodes (+0x10/+0x14) via s3al_fn_23884 while zeroing count (+0x18); called by 0x006BE6D0.
+// RVAs: retail_167=0x00809970, steam_167=0x0080AF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RugManager_Clear = 35552u;
+
 // [function] RugManager_Construct | void RugManager_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RugManager.
 // RVAs: retail_167=0x008099A0, steam_167=0x0080AF80, ea_169=unmapped, origin_169=unmapped
@@ -77708,6 +78073,16 @@ inline constexpr uint32_t WorldManager_ReadCullUndergroundConfig = 35559u;
 // RVAs: retail_167=0x0080A890, steam_167=0x0080BE70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sea_ReadConfigFloat = 35567u;
 
+// [function] Sea_Load | uint32_t Sea_Load(uint32_t param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by WorldManager_InitializeCommon in the Sea cluster; reads resource type 0xb074ace6 via Stream_ReadUInt16/Stream_ReadUInt32 with a version < 4 branch.
+// RVAs: retail_167=0x0080A9D0, steam_167=0x0080BFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sea_Load = 35569u;
+
+// [function] Sea_Save | uint32_t Sea_Save(int *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by WorldManager_Save in the Sea cluster; writes resource type 0xb074ace6 at format version 4 matching Sea_Load fields +0x14 and +0x2c8..+0x2cc.
+// RVAs: retail_167=0x0080AB10, steam_167=0x0080C0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sea_Save = 35570u;
+
 // [function] Sea_LoadIniConfig | void Sea_LoadIniConfig(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Opens 'Sea.ini' and reads sea scale parameters (Level1ScaleU/V, Level2ScaleU/V, NoiseScaleU, etc.) via Sea_ReadConfigFloat.
 // RVAs: retail_167=0x0080AC00, steam_167=0x0080C1E0, ea_169=unmapped, origin_169=unmapped
@@ -77717,6 +78092,11 @@ inline constexpr uint32_t Sea_LoadIniConfig = 35571u;
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_Renderer_Sea slot 3/32 matches sibling AsInterface(3), testing interface ID 0xf486bef.
 // RVAs: retail_167=0x0080CCA0, steam_167=0x0080E280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Renderer_Sea_AsInterface = 35583u;
+
+// [function] Renderer_Sea_AddToScene | void Renderer_Sea_AddToScene(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Enclosed in Renderer_Sea methods; calls LoadPump_ReadFrameServiceGlobal and Renderer_AddSceneObject to register the sea object with the renderer.
+// RVAs: retail_167=0x0080CCC0, steam_167=0x0080E2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_Sea_AddToScene = 35584u;
 
 // [function] Renderer_Sea_DrawQuad | void Renderer_Sea_DrawQuad(void)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to Renderer_Sea_AsInterface and Renderer_Sea_DrawQuadCallback; when *(char*)(in_ECX + 0x240) is non-zero, binds VDecl +0x2a0, VB +0x2cc (stride 8), IB +0x2ec and calls Device_DrawIndexedPrimitive(3,0,0,4,0,2).
@@ -77732,6 +78112,11 @@ inline constexpr uint32_t Renderer_Sea_CreateQuadBuffers = 35586u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Callback passed to ShaderSet_Draw from Renderer_Sea_Draw that binds vertex declaration, stream source, and indices before calling Device_DrawIndexedPrimitive(3, 0, 0, 4, 0, 2) when the sea flag at +0x240 is set.
 // RVAs: retail_167=0x0080CEB0, steam_167=0x0080E490, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Renderer_Sea_DrawQuadCallback = 35587u;
+
+// [function] Renderer_Sea_ReleaseResources | void Renderer_Sea_ReleaseResources(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by Renderer_Sea_Destruct; clears active flag +0x210, removes the scene object via Renderer_RemoveSceneObject, invokes four resource cleanup calls, and zeroes +0x218.
+// RVAs: retail_167=0x0080D030, steam_167=0x0080E610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Renderer_Sea_ReleaseResources = 35590u;
 
 // [function] Renderer_Sea_Draw | void Renderer_Sea_Draw(uint32_t param_1,int param_2)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_Renderer_Sea slot 6 selects technique ordinal (including 'edit_mode_sea') via ShaderDefinition_SelectTechniqueOrdinal and issues ShaderSet_Draw.
@@ -77788,10 +78173,25 @@ inline constexpr uint32_t LotSeaLife_ImportSavedResource = 35619u;
 // RVAs: retail_167=0x0080EC60, steam_167=0x00810280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SeaLifeRenderManager_Construct = 35630u;
 
+// [function] SeaLifeRenderManager_Destruct | void SeaLifeRenderManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called directly by SeaLifeRenderManager_DeletingDtor; installs vtable 0x010750b4, frees buffers at +0x4c/+0x1c, unregisters listener via s3al_fn_14622, and restores base vtable 0x00fb3ccc.
+// RVAs: retail_167=0x0080ECD0, steam_167=0x008102F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SeaLifeRenderManager_Destruct = 35631u;
+
+// [function] SeaLifeRenderManager_ClearSceneObjects | void SeaLifeRenderManager_ClearSceneObjects(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates 4-pointer scene-object groups at +0x1c..+0x20, calls Renderer_RemoveSceneObject and releases each pointer before clearing the vector via s3al_fn_35623.
+// RVAs: retail_167=0x0080ED40, steam_167=0x00810360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SeaLifeRenderManager_ClearSceneObjects = 35632u;
+
 // [function] SeaLifeRenderManager_DeletingDtor | void SeaLifeRenderManager_DeletingDtor(uint8_t param_1)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Scalar deleting destructor for SeaLifeRenderManager (mini-vtable 0x00C750B4 s0/2, ref SeaLifeRenderManager_Construct); calls destructor s3al_fn_35631 and frees this if param_1 & 1.
 // RVAs: retail_167=0x0080F180, steam_167=0x008107A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SeaLifeRenderManager_DeletingDtor = 35634u;
+
+// [function] SeaLifeRenderManager_Shutdown | void SeaLifeRenderManager_Shutdown(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Clears scene objects via s3al_fn_35632, unregisters the message listener via s3al_fn_14622 on +0x04..+0x14, and nulls the host pointer at +0x18.
+// RVAs: retail_167=0x0080F1A0, steam_167=0x008107C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SeaLifeRenderManager_Shutdown = 35635u;
 
 // [function] SeaLifeRenderManager_OnMessage | uint32_t SeaLifeRenderManager_OnMessage(int param_1,int param_2)
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Message handler for SeaLifeRenderManager (mini-vtable 0x00C750B4 s1/2, ref SeaLifeRenderManager_Construct); handles message 0xf559592 matching lot ID at *(in_ECX+0x18)+0x10/+0x14.
@@ -77802,6 +78202,11 @@ inline constexpr uint32_t SeaLifeRenderManager_OnMessage = 35641u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetMoonCycleImpl (callers=1)
 // RVAs: retail_167=0x0080F4F0, steam_167=0x00810B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_SetMoonCycle = 35642u;
+
+// [function] World_GetMoonCycle | int World_GetMoonCycle(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Int getter situated immediately after World_SetMoonCycle and before World_SetMoonPhase (no getter slot follows SetMoonPhase); returns override field +0x250 if non-negative else default field +0x890.
+// RVAs: retail_167=0x0080F510, steam_167=0x00810B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetMoonCycle = 35643u;
 
 // [function] World_SetMoonPhase | void World_SetMoonPhase(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetMoonPhaseImpl (callers=1)
@@ -77833,6 +78238,11 @@ inline constexpr uint32_t Weather_Sky_CreateVertexFormats = 35660u;
 // RVAs: retail_167=0x00810110, steam_167=0x00811730, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneObjectSky_Shutdown = 35662u;
 
+// [function] SceneObjectSky_SphericalToDirection | void SceneObjectSky_SphericalToDirection(float param_1,float param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Converts spherical angles (param_1, param_2) via fcos/fsin into a unit direction vector (cos*cos, sin*cos, sin, 0.0) written to in_EAX.
+// RVAs: retail_167=0x008102E0, steam_167=0x00811900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObjectSky_SphericalToDirection = 35666u;
+
 // [function] SceneObjectSky_Construct | void SceneObjectSky_Construct(uint32_t param_1)
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Constructor called by WorldManager_InitializeCommon that calls base ctor s3al_fn_16927 and installs SceneObjectSky vtables at +0x0 (0x010752a0), +0x210 (0x01075290), and +0x214 (0x0107528c).
 // RVAs: retail_167=0x00810D60, steam_167=0x00812380, ea_169=unmapped, origin_169=unmapped
@@ -77857,6 +78267,11 @@ inline constexpr uint32_t SceneObjectSky_LoadSkyCommonConfig = 35679u;
 // Wave 106: parallel second-order harvest of newly-unlocked slots & sandwiched leaves: Scalar deleting destructor calling SceneObjectSky_Destruct and Memory_FreeIfNonNull when (param_1 & 1) != 0, exclusive slot 7/37 on vt_SceneObjectSky_Adj532.
 // RVAs: retail_167=0x00813220, steam_167=0x00814840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneObjectSky_DeletingDtor = 35688u;
+
+// [function] SceneObjectSky_Update | void SceneObjectSky_Update(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by SceneObjectSky_Init(0,0) and WorldManager_Update(param_2,param_1); updates sky state when DAT_01184f70 is set or elapsed time > 0 and sets byte +0x98c.
+// RVAs: retail_167=0x00814760, steam_167=0x00815D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SceneObjectSky_Update = 35692u;
 
 // [function] SceneObjectSky_Init | uint32_t SceneObjectSky_Init(uint32_t param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Called by WorldManager_InitializeCommon and adjacent to SceneObjectSky_GetDebugInfo; binds sky rendering resources/parameters including 'UndergroundBackdrop', 'ClipToWorldSpaceMatrix', 'SunVector', 'MoonVector', 'StarNoiseCubemap', and 'Sky
@@ -77972,6 +78387,16 @@ inline constexpr uint32_t ModelBinding_ApplyTexCompFixupLOD = 35853u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EASTL tag 'LotRenderer/StiltedFoundationRenderManager/SceneModel'
 // RVAs: retail_167=0x0081F500, steam_167=0x00820B90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StiltedFoundationRenderManager_InitSceneModel = 35857u;
+
+// [function] StiltedFoundationRenderManager_Destruct | void StiltedFoundationRenderManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called directly by StiltedFoundationRenderManager_DeletingDtor; installs vtable 0x010771e0, destroys hashtables at +0x58/+0x38, unregisters listener via s3al_fn_14622, and restores base vtable 0x00fb3ccc.
+// RVAs: retail_167=0x0081F7A0, steam_167=0x00820E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StiltedFoundationRenderManager_Destruct = 35859u;
+
+// [function] StiltedFoundationRenderManager_Shutdown | void StiltedFoundationRenderManager_Shutdown(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Unregisters the message listener via s3al_fn_14622 on +0x0c..+0x1c and iterates hashtable +0x38 calling Renderer_RemoveSceneObject on active scene objects at +0x60.
+// RVAs: retail_167=0x0081F840, steam_167=0x00820ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StiltedFoundationRenderManager_Shutdown = 35860u;
 
 // [function] StiltedFoundationRenderManager_Construct | void StiltedFoundationRenderManager_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for StiltedFoundationRenderManager.
@@ -78147,6 +78572,11 @@ inline constexpr uint32_t TerrainCompositor_Init = 35951u;
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_Compositor.
 // RVAs: retail_167=0x00826D30, steam_167=0x008282C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Terrain_Compositor_Construct = 35955u;
+
+// [function] Terrain_Compositor_Destruct | void Terrain_Compositor_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Enclosed between Terrain_Compositor_Construct and Terrain_Compositor_CreateTextures; releases four interface pointers at +0x160..+0x16c and frees buffers at +0x54 and +0x44.
+// RVAs: retail_167=0x00826D80, steam_167=0x00828310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_Compositor_Destruct = 35956u;
 
 // [function] Terrain_Compositor_CreateTextures | uint32_t Terrain_Compositor_CreateTextures(void)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Allocates and initializes the 2D CompositorReadback and BlendTexture textures for TerrainCompositor using tags 'Terrain/TerrainCompositor/*'.
@@ -78438,6 +78868,11 @@ inline constexpr uint32_t TilePartCollection_Construct = 36133u;
 // RVAs: retail_167=0x00831F80, steam_167=0x00833550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SpanShape_TrimEmptyLevelBounds = 36137u;
 
+// [function] SpanShape_GetLocationCount | uint32_t SpanShape_GetLocationCount(void)
+// Wave 110: parallel .obj translation-unit class clusters B: If dirty byte +0x34 is set, calls SpanShape_TrimEmptyLevelBounds and SpanShape_RecountLocations before clearing +0x34 and returning cached count +0x30.
+// RVAs: retail_167=0x00832220, steam_167=0x008337F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SpanShape_GetLocationCount = 36139u;
+
 // [function] SpanShape_BeginLocationEnumeration | byte __thiscall SpanShape_BeginLocationEnumeration(void * this, char * outLocation4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00832240, steam_167=0x00833810, ea_169=unmapped, origin_169=unmapped
@@ -78447,6 +78882,16 @@ inline constexpr uint32_t SpanShape_BeginLocationEnumeration = 36140u;
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Message handler for WallCutawayManager (mini-vtable 0x00C77FBC s1/2, ref WallCutawayManager_Construct); checks enabled flag at +0xc, matches lot ID at *(in_ECX+4)+0x10/+0x14, and dispatches 0x9d1d133, 0xa9f50cb, and 0x5251d88c.
 // RVAs: retail_167=0x00832B10, steam_167=0x008340E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallCutawayManager_OnMessage = 36150u;
+
+// [function] WallCutawayManager_NeedsUpdate | bool WallCutawayManager_NeedsUpdate(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns true if any flag at +0xb0/+0xb1/+0xb2 is set or if the 3-float vector from s3al_fn_37169 differs from the cached coordinates at +0x30/+0x34/+0x38.
+// RVAs: retail_167=0x00832CA0, steam_167=0x00834270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallCutawayManager_NeedsUpdate = 36152u;
+
+// [function] WallCutawayManager_Destruct | void WallCutawayManager_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called solely by WallCutawayManager_DeletingDtor; sets vtable UNK_01077fbc, frees member containers and Memory_FreeIfNonNull buffer, and restores base vtable UNK_00fb3ccc.
+// RVAs: retail_167=0x00833330, steam_167=0x00834900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallCutawayManager_Destruct = 36160u;
 
 // [function] WallCutawayManager_Construct | void WallCutawayManager_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for WallCutawayManager.
@@ -78497,6 +78942,26 @@ inline constexpr uint32_t QuadEdge_InvRot = 36198u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Flips a 0x10-byte quad-edge slot by 2 modulo 4 ((idx + 2) & 3 via *in_ECX & 3: +0x20 or -0x20), matching Guibas-Stolfi QuadEdge::Sym.
 // RVAs: retail_167=0x00835F20, steam_167=0x00837430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t QuadEdge_Sym = 36199u;
+
+// [function] QuadEdge_Oprev | uint8_t * QuadEdge_Oprev(void)
+// Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->Rot()->Onext()->Rot() using quadrant index (*e & 3) and stride 0x10.
+// RVAs: retail_167=0x00835F30, steam_167=0x00837440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadEdge_Oprev = 36200u;
+
+// [function] QuadEdge_Dprev | uint8_t * QuadEdge_Dprev(void)
+// Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->InvRot()->Onext()->InvRot() using quadrant index (*e & 3) and stride 0x10.
+// RVAs: retail_167=0x00835F60, steam_167=0x00837470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadEdge_Dprev = 36201u;
+
+// [function] QuadEdge_Lnext | uint8_t * QuadEdge_Lnext(void)
+// Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->InvRot()->Onext()->Rot() using quadrant index (*e & 3) and stride 0x10.
+// RVAs: retail_167=0x00835F80, steam_167=0x00837490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadEdge_Lnext = 36202u;
+
+// [function] QuadEdge_Lprev | uint8_t * QuadEdge_Lprev(void)
+// Wave 110: parallel .obj translation-unit class clusters B: QuadEdge operator computing e->Onext()->Sym() using quadrant index (*e & 3) and stride 0x10.
+// RVAs: retail_167=0x00835FA0, steam_167=0x008374B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t QuadEdge_Lprev = 36203u;
 
 // [function] QuadEdge_Rnext | uint8_t * QuadEdge_Rnext(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Computes InvRot(Onext(Rot(this))) by stepping +0x10/-0x30, dereferencing next pointer at +0x4, then stepping +0x30/-0x10, matching Guibas-Stolfi QuadEdge::Rnext.
@@ -78608,10 +79073,45 @@ inline constexpr uint32_t StatePointerRange_FindIdentity = 36347u;
 // RVAs: retail_167=0x0083F910, steam_167=0x00840C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallGraph_WriteResource = 36348u;
 
+// [function] WallGraph_SetGridLevelRange | void WallGraph_SetGridLevelRange(int param_1,int param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Compares param_1/param_2 against base level at this+0x48 and grid depth (*(this+0x44))[3] and invokes grid vslot +0x04 to adjust low and high level bounds.
+// RVAs: retail_167=0x0083FC80, steam_167=0x00840FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_SetGridLevelRange = 36349u;
+
+// [function] WallGraph_GetEdgeEndpointsByIndex | void WallGraph_GetEdgeEndpointsByIndex(uint32_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Bounds-checks param_1 against edge vector (this+0x1c..0x20), reads origin vertex (+0x0c) and WallHalfEdge_ReadOppositeVertex, and emits both char (x,y,level) coords via s3al_fn_30923.
+// RVAs: retail_167=0x00840380, steam_167=0x008416F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_GetEdgeEndpointsByIndex = 36355u;
+
+// [function] WallGraph_FindDualEdgeForFace | int WallGraph_FindDualEdgeForFace(int param_1,uint8_t *param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Scans edge vector (this+0x1c..0x20) using QuadEdge_Rot and QuadEdge_InvRot to return the dual edge whose face pointer (+0x08) equals param_1, recording side in *param_2.
+// RVAs: retail_167=0x00840420, steam_167=0x00841790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_FindDualEdgeForFace = 36356u;
+
+// [function] WallGraph_TryGetFaceEdgeEndpoints | uint32_t WallGraph_TryGetFaceEdgeEndpoints(short param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Looks up a face by short ID via s3al_fn_36352, finds its dual edge via s3al_fn_36356, resolves primal endpoints with QuadEdge_Rot/InvRot and WallHalfEdge_ReadOppositeVertex, and returns 1 on success (called by Lot_HasLoadBearingRoomFloorSup
+// RVAs: retail_167=0x00840490, steam_167=0x00841800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_TryGetFaceEdgeEndpoints = 36357u;
+
+// [function] WallGraph_HasVertexOnLevelOrBelow | uint32_t WallGraph_HasVertexOnLevelOrBelow(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Scans the vertex pointer vector (this+0x0c..0x10) and returns true if any vertex has level byte (+0x06) equal to param_1 or param_1 - 1.
+// RVAs: retail_167=0x00840560, steam_167=0x008418D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_HasVertexOnLevelOrBelow = 36358u;
+
 // [function] WallGraph_Construct | void WallGraph_Construct(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for WallGraph (vtable 0x00C786F8, EASTL tag 'Lot/WallGraph/{Vertices,Sections,Rooms,RoomChangeInfos}')
 // RVAs: retail_167=0x00840900, steam_167=0x00841C70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallGraph_Construct = 36362u;
+
+// [function] WallGraph_ReleasePooledElements | void WallGraph_ReleasePooledElements(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by WallGraph_Destruct; pushes elements from the edge (this+0x1c..0x20), vertex (this+0x0c..0x10), and third (this+0x2c..0x30) vectors back onto intrusive freelists at this+0x5c and this+0x60.
+// RVAs: retail_167=0x00840970, steam_167=0x00841CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_ReleasePooledElements = 36363u;
+
+// [function] WallGraph_TestGridCellFlag | uint32_t WallGraph_TestGridCellFlag(char *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns false if grid pointer at this+0x44 is null; otherwise fetches the byte via ByteTileGrid_CellPointer(x, y, level - this+0x48) and tests it against the bitmask register.
+// RVAs: retail_167=0x00840A10, steam_167=0x00841D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallGraph_TestGridCellFlag = 36364u;
 
 // [function] WallGraph_CrossesLocalSegment | undefined4 __thiscall WallGraph_CrossesLocalSegment(float * param_1, float * param_2, void * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -78707,6 +79207,26 @@ inline constexpr uint32_t WallLocator_QueryOtherAdjacentTile = 36449u;
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WallSimplifiedData slot 2/7 clears all six fields initialized by WallSimplifiedData_Init (+0x4, +0x8, +0x10, +0x14, +0x18, +0x1c) when +0x4 is non-null.
 // RVAs: retail_167=0x00846600, steam_167=0x008479F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallSimplifiedData_Shutdown = 36456u;
+
+// [function] WallSimplifiedData_GetMinY | double WallSimplifiedData_GetMinY(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns the minimum of the two bottom-endpoint float Y coordinates at this+0x84 and this+0x94.
+// RVAs: retail_167=0x00846620, steam_167=0x00847A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallSimplifiedData_GetMinY = 36457u;
+
+// [function] WallSimplifiedData_GetMaxY | double WallSimplifiedData_GetMaxY(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns this+0x0c when type field at this+0x24 equals 3, otherwise returns the maximum of the two top-endpoint float Y coordinates at this+0x64 and this+0x74.
+// RVAs: retail_167=0x00846670, steam_167=0x00847A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallSimplifiedData_GetMaxY = 36458u;
+
+// [function] WallSimplifiedData_GetHeight | double WallSimplifiedData_GetHeight(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns max Y (this+0x0c if this+0x24 == 3 else max(this+0x64, this+0x74)) minus min Y (min(this+0x84, this+0x94)).
+// RVAs: retail_167=0x008466E0, steam_167=0x00847AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallSimplifiedData_GetHeight = 36459u;
+
+// [function] WallSimplifiedData_GetHorizontalLength | double WallSimplifiedData_GetHorizontalLength(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Computes sqrt((this+0x90 - this+0x80)^2 + (this+0x98 - this+0x88)^2) over the X/Z coordinates of the two bottom endpoints.
+// RVAs: retail_167=0x00846780, steam_167=0x00847B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallSimplifiedData_GetHorizontalLength = 36460u;
 
 // [function] WallSimplifiedData_Init | uint32_t WallSimplifiedData_Init(int param_1,uint32_t param_2)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_WallSimplifiedData slot 1/7 initializes owner/lot pointers, caches ResourceMan_GetManager() at +0x1c and sub-objects from param_1+0x298/+0x364, and returns true.
@@ -78817,6 +79337,11 @@ inline constexpr uint32_t WallRenderManager_GetOrCreateSubsetIDSet = 36695u;
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for WallRenderManager.
 // RVAs: retail_167=0x00854A90, steam_167=0x00854FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallRenderManager_Construct = 36697u;
+
+// [function] WallRenderManager_RemoveFromSubsetIDSet | void WallRenderManager_RemoveFromSubsetIDSet(int param_1,uint32_t param_2,uint8_t param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Queries WallRenderManager_GetOrCreateSubsetIDSet for param_1, updates the set via s3al_fn_36561, and calls s3al_fn_36653 to erase the entry when count at +0x14 becomes 0.
+// RVAs: retail_167=0x00854F00, steam_167=0x00855410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallRenderManager_RemoveFromSubsetIDSet = 36701u;
 
 // [function] WallRenderManager_RefreshWalls | void WallRenderManager_RefreshWalls(void)
 // Wave 77-79: Globally-unique slash tag 'LotRenderer/WallRenderManager/RefreshWalls'.
@@ -79438,6 +79963,11 @@ inline constexpr uint32_t LotRenderer_UpdateAll = 37176u;
 // RVAs: retail_167=0x0087CFF0, steam_167=0x0087D080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldRenderManager_UpdateFloorGridsAndRefreshWalls = 37179u;
 
+// [function] WorldRenderManager_SetLotRenderer | void WorldRenderManager_SetLotRenderer(int param_1,uint32_t param_2,int param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by BindLotRendererToLot and with 0 to unbind; erases via LotRenderer_ErasePending when null or stores in the lot-renderer map, updates active renderer +0x50 when the lot ID matches +0x48/+0x4c, and marks dirty flag +0xb0.
+// RVAs: retail_167=0x0087D2C0, steam_167=0x0087D350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WorldRenderManager_SetLotRenderer = 37183u;
+
 // [function] WorldRenderManager_InitPreviewGeometry | uint32_t WorldRenderManager_InitPreviewGeometry(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ObjectOutline & CurvedPoolPreview
 // RVAs: retail_167=0x0087D3A0, steam_167=0x0087D430, ea_169=unmapped, origin_169=unmapped
@@ -79452,6 +79982,11 @@ inline constexpr uint32_t PlaceElevatorOutlines_CreateObjectOutline = 37188u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor for WorldRenderManager (vtable 0x00C7B2A4)
 // RVAs: retail_167=0x0087D860, steam_167=0x0087D8F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldRenderManager_Destruct = 37189u;
+
+// [function] WorldRenderManager_OnMessage | uint32_t WorldRenderManager_OnMessage(uint32_t param_1,int param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: WorldRenderManager message handler enclosed between Destruct and Construct; dispatches on 32-bit message IDs (0x5678eb6, 0x4891b02, 0x4877c07) reading payload fields from param_2 and returning 1 when handled, matching the nearby SeaLifeRend
+// RVAs: retail_167=0x0087D980, steam_167=0x0087DA10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WorldRenderManager_OnMessage = 37190u;
 
 // [function] WorldRenderManager_Construct | void WorldRenderManager_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for WorldRenderManager (vtable 0x00C7B2A4, EASTL tag 'World/WorldRenderManager/{LotRenderers,HouseboatLotRenderers,LotRendererPartitions}')
@@ -79528,6 +80063,11 @@ inline constexpr uint32_t Terrain_UpdateBlendMaskTextures = 37242u;
 // RVAs: retail_167=0x00880800, steam_167=0x008808A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Terrain_LotCoverageList_FindOrInsert = 37243u;
 
+// [function] WorldTerrainChunk_InitMaterialVars | void WorldTerrainChunk_InitMaterialVars(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: References string 'World/WorldTerrainChunk/ssVars' and stores material variable lookup results from s3al_fn_15943 into chunk fields +0x10c and +0x110 when material +0x108 is non-null.
+// RVAs: retail_167=0x00881050, steam_167=0x00881090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WorldTerrainChunk_InitMaterialVars = 37251u;
+
 // [function] Terrain_GetLotChunkMembership | void * __thiscall Terrain_GetLotChunkMembership(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00881300, steam_167=0x00881340, ea_169=unmapped, origin_169=unmapped
@@ -79542,6 +80082,16 @@ inline constexpr uint32_t Terrain_CollisionAndChunks_Destruct = 37257u;
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Exclusive slot 2 scalar deleting destructor of vt_Terrain_CollisionAndChunks_Adj4.
 // RVAs: retail_167=0x00881570, steam_167=0x008815B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Terrain_CollisionAndChunks_Adj4_DeletingDtor = 37258u;
+
+// [function] Terrain_InitLotChunks | void Terrain_InitLotChunks(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by WorldTerrain_Init; initializes chunk grid dimensions (+0xc0/+0xc4) and cell size (+0xc8 = 0x100), allocates a 16-byte-aligned 0x140-stride array at +0xcc, and constructs elements via Terrain_LotChunkInfo_Construct.
+// RVAs: retail_167=0x00881590, steam_167=0x008815E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_InitLotChunks = 37261u;
+
+// [function] WorldTerrainChunk_RecreateMaterial | void WorldTerrainChunk_RecreateMaterial(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Releases the existing material at param_1 + 0x108, recreates it via Material_Create, and reinitializes shader variable handles via 0x00881050 ('World/WorldTerrainChunk/ssVars').
+// RVAs: retail_167=0x00881720, steam_167=0x00881770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WorldTerrainChunk_RecreateMaterial = 37262u;
 
 // [function] Terrain_BuildLotMaterialLayers | undefined4 * Terrain_BuildLotMaterialLayers(void * this, int param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -79593,6 +80143,11 @@ inline constexpr uint32_t GluTess_LoadLibrary = 37304u;
 // RVAs: retail_167=0x00886350, steam_167=0x008863A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Terrain_TessGL_BeginDataCallback = 37305u;
 
+// [function] Terrain_TessGL_AddTriangles | void Terrain_TessGL_AddTriangles(int param_1,int param_2,int param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates param_3 indexed triangles (stride 0x10 in param_1) calling GLU tessellator pointers _DAT_011edee4 (gluTessBeginContour), _DAT_011eded8 (gluTessVertex), and _DAT_011edee8 (gluTessEndContour).
+// RVAs: retail_167=0x00886370, steam_167=0x008863C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_TessGL_AddTriangles = 37306u;
+
 // [function] Terrain_Skirt_Construct | void Terrain_Skirt_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_Skirt.
 // RVAs: retail_167=0x00886B80, steam_167=0x00886C30, ea_169=unmapped, origin_169=unmapped
@@ -79612,6 +80167,16 @@ inline constexpr uint32_t Terrain_TessGL_CombineDataCallback = 37321u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Registered in Terrain_TessGL_Construct with GLU_TESS_VERTEX_DATA (0x1870b); forwards the vertex data pointer to s3al_fn_37320.
 // RVAs: retail_167=0x00887050, steam_167=0x00887100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Terrain_TessGL_VertexDataCallback = 37322u;
+
+// [function] Terrain_TessGL_AddContour | void Terrain_TessGL_AddContour(int param_1,uint32_t param_2,char param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Begins a GLU tessellator contour via _DAT_011edee4 and appends param_2 16-byte vertices forward or reversed depending on param_3 to the Terrain_TessGL vector at +0x14..+0x1c.
+// RVAs: retail_167=0x00887070, steam_167=0x00887120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_TessGL_AddContour = 37323u;
+
+// [function] Terrain_TessGL_AddReversedContour | void Terrain_TessGL_AddReversedContour(uint32_t param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Forwards (param_1, param_2, 1) directly to 0x00887070 (Terrain_TessGL_AddContour) to submit a contour in reverse vertex order.
+// RVAs: retail_167=0x00887350, steam_167=0x00887400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Terrain_TessGL_AddReversedContour = 37327u;
 
 // [function] Terrain_TessGL_Construct | void Terrain_TessGL_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for Terrain_TessGL.
@@ -79732,6 +80297,11 @@ inline constexpr uint32_t ObjectLocation_GetPosition = 37370u;
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Called by IC_World_SetFloorCutoutStateForObjectImpl; toggles bit 0x800 in LocationComponent flags at +0x2c (same bitfield used by neighboring LocationComponent methods at 0x00889610/0x00889630).
 // RVAs: retail_167=0x00889550, steam_167=0x00889600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LocationComponent_SetFloorCutoutFlag = 37373u;
+
+// [function] LocationComponent_SetPlacementModeFlag | void LocationComponent_SetPlacementModeFlag(uint8_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Toggles bit 6 (0x40) of LocationComponent flags at +0x2C, called directly by World_ObjectSetPlacementMode.
+// RVAs: retail_167=0x008895A0, steam_167=0x00889650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LocationComponent_SetPlacementModeFlag = 37375u;
 
 // [function] LocationComponent_SetHouseboatFlag | void LocationComponent_SetHouseboatFlag(char param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Called by Lot_SetHouseboatParent adjacent to LocationComponent_PreLeavingConfiguration; sets or clears bit 0x1000 in flags at +0x2c.
@@ -79972,6 +80542,11 @@ inline constexpr uint32_t CatalogToolProxies_FindByToolType = 37558u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0088F330, steam_167=0x0088F3D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProductCatalog_LookupDescriptionProduct = 37559u;
+
+// [function] ProductCatalog_Destruct | void ProductCatalog_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Restores ProductCatalog vtable 0x0107c378, shuts down when initialized flag at +0x04 is set, and frees catalog vectors and the four product banks.
+// RVAs: retail_167=0x0088F750, steam_167=0x0088F7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ProductCatalog_Destruct = 37564u;
 
 // [function] ProductCatalog_GetProductByType | uint32_t ProductCatalog_GetProductByType(uint32_t param_1,uint32_t param_2)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sole caller is IC_UserToolUtils_GetProductImpl; switches on product type enum param_1 to dispatch to ProductCatalog_LookupWallProduct, PatternCatalog_LookupBankProduct, ObjectCatalog_FindByTypedKey, ProductCatalog_LookupRoofStyle, ProductCa
@@ -80457,6 +81032,11 @@ inline constexpr uint32_t StairProduct_GetAuthoredPresetCount = 37724u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00896A80, steam_167=0x00896B30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StairProduct_FirstAuthoredPresetId = 37726u;
+
+// [function] StairProduct_GetFirstAuthoredPreset | uint32_t StairProduct_GetFirstAuthoredPreset(uint32_t *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Enclosed between StairProduct_FirstAuthoredPresetId and StairProduct_CountPresets; returns 0 if preset vector +0xf8..+0xfc is empty, otherwise outputs and AddRefs the first entry.
+// RVAs: retail_167=0x00896AA0, steam_167=0x00896B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StairProduct_GetFirstAuthoredPreset = 37727u;
 
 // [function] StairProduct_CountPresets | uint32_t StairProduct_CountPresets(void)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Between StairProduct_FirstAuthoredPresetId and StairProduct_GetPresetByOrdinal, called by IC_UserToolUtils_ProductGenericImpl; queries ProductPresets_GetGlobalOwner/ProductPresets_AcquireCollection and calls ProductPresetCollection_CountRow
@@ -81338,6 +81918,11 @@ inline constexpr uint32_t LotLevels_ExpandBounds = 38379u;
 // RVAs: retail_167=0x008D2E10, steam_167=0x008D2E60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserTool_CanAffordCost = 38380u;
 
+// [function] UserTool_GetDistanceToCamera | double UserTool_GetDistanceToCamera(float *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Reads camera position from s3al_fn_16594() + 0x60, transforms it via Lot_TransformWorldPointToLocal when lot flag +0x444 is set, and computes sqrtps Euclidean distance to param_1.
+// RVAs: retail_167=0x008D3450, steam_167=0x008D34A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserTool_GetDistanceToCamera = 38389u;
+
 // [function] UserTool_UpdateItemCostCursor | void UserTool_UpdateItemCostCursor(float param_1,uint32_t param_2,float param_3,char param_4,char param_5)
 // Wave 90: parallel string-anchored Gameplay/World/Lot/Terrain/SIGS/UserTool: Creates, updates, or clears the item cost cursor visual effect ('ep2ItemCostCursor', 'itemCostCursor', 'UserTool/UserToolEffect') based on the float cost argument.
 // RVAs: retail_167=0x008D3670, steam_167=0x008D36C0, ea_169=unmapped, origin_169=unmapped
@@ -81587,6 +82172,11 @@ inline constexpr uint32_t Object_IsEffectComponentActive = 38498u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Precedes UserToolEffect_CreateEffectObject/Construct; stops any active effect via Swarm_StopVisualEffect(1), destroys this+0xc via ObjectService_DestroyById, and frees owned buffers.
 // RVAs: retail_167=0x008DBC30, steam_167=0x008DBD40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolEffect_Destruct = 38505u;
+
+// [function] UserToolEffect_DeletingDtor | void UserToolEffect_DeletingDtor(uint8_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Scalar deleting destructor calling UserToolEffect_Destruct and freeing memory via Memory_FreeIfNonNull when (param_1 & 1) != 0.
+// RVAs: retail_167=0x008DC150, steam_167=0x008DC260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolEffect_DeletingDtor = 38508u;
 
 // [function] UserToolEffect_CreateEffectObject | void UserToolEffect_CreateEffectObject(void)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserToolEffect_Construct; builds an Effect+Transform object spec with parameter 0x8cdb555b from this+0x10 and stores the created ObjectService object at this+0xc.
@@ -82193,10 +82783,20 @@ inline constexpr uint32_t CommandHandler_Init = 38746u;
 // RVAs: retail_167=0x008EF620, steam_167=0x008EF6D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUtils_SetBuildModePriceScale = 38750u;
 
+// [function] UserToolUtils_GetBuildModePriceScale | double UserToolUtils_GetBuildModePriceScale(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Enclosed between UserToolUtils_SetBuildModePriceScale and UserToolUtils_SetBuyModePriceScale; returns float field +0x16c matching the SetBuildModePriceScale field hint.
+// RVAs: retail_167=0x008EF640, steam_167=0x008EF6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_GetBuildModePriceScale = 38751u;
+
 // [function] UserToolUtils_SetBuyModePriceScale | void UserToolUtils_SetBuyModePriceScale(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_SetBuyModePriceScaleImpl (callers=1)
 // RVAs: retail_167=0x008EF650, steam_167=0x008EF700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUtils_SetBuyModePriceScale = 38752u;
+
+// [function] UserToolUtils_GetBuyModePriceScale | double UserToolUtils_GetBuyModePriceScale(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Enclosed between UserToolUtils_SetBuyModePriceScale and UserToolUtils_SetElectronicsPriceScale; returns float field +0x170 matching the SetBuyModePriceScale field hint.
+// RVAs: retail_167=0x008EF670, steam_167=0x008EF720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_GetBuyModePriceScale = 38753u;
 
 // [function] UserToolUtils_SetElectronicsPriceScale | void UserToolUtils_SetElectronicsPriceScale(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_SetElectronicsPriceScaleImpl (callers=1)
@@ -82297,6 +82897,11 @@ inline constexpr uint32_t ModularStairsUndoable_Create = 38784u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for PatternDesignModeData (vtable 0x00C838D0, EASTL tag 'Lot/tPatterDesignModeData')
 // RVAs: retail_167=0x008F2600, steam_167=0x008F2680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PatternDesignModeData_Construct = 38791u;
+
+// [function] PatternDesignModeData_Destruct | void PatternDesignModeData_Destruct(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by PatternDesignModeData_DeletingDtor; unwinds the class vtables (0x010838d0, 0x0107fb70, 0x010118b8) and releases owned subobjects.
+// RVAs: retail_167=0x008F26E0, steam_167=0x008F2760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PatternDesignModeData_Destruct = 38792u;
 
 // [function] PatternDesignModeData_DeletingDtor | void PatternDesignModeData_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_PatternDesignModeData.
@@ -82582,6 +83187,11 @@ inline constexpr uint32_t UserToolRoof_BeginAtLotPick = 39022u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Stores the roof style ResourceKey, swaps the ProductCatalog_LookupRoofStyle reference, and emits 'roofDrawCreate'; called by UserToolRoof_Activate.
 // RVAs: retail_167=0x0090A6E0, steam_167=0x0090A7D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolRoof_SetRoofStyle = 39024u;
+
+// [function] UserToolRoof_ResolveRoofType | uint32_t UserToolRoof_ResolveRoofType(uint32_t param_1,int *param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Looks up the roof catalog entry via ProductCatalog_LookupRoofStyle, reads roof type at +0x88 with fallback values 5 and 0xd when s3al_fn_35418/s3al_fn_35419 checks fail, and outputs the entry pointer.
+// RVAs: retail_167=0x0090A7C0, steam_167=0x0090A8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoof_ResolveRoofType = 39025u;
 
 // [function] UserToolRoof_Activate | uint32_t UserToolRoof_Activate(uint32_t param_1)
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_UserToolRoof slot 1 activates the roof tool via base s3al_fn_38377 and lazily allocates UserToolUndoableRoof (0x68) and UserToolWallPlacementHelper (0x110).
@@ -83128,6 +83738,11 @@ inline constexpr uint32_t UserToolUndoableDeckFoundation_HasLocalChanges = 39277
 // RVAs: retail_167=0x0091D060, steam_167=0x0091D1F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUndoableDeckFoundation_GetTotalCost = 39279u;
 
+// [function] UserToolUndoableDeckFoundation_ApplyAndSwapState | void UserToolUndoableDeckFoundation_ApplyAndSwapState(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Iterates +0x50..+0x54 tile entries saving previous Lot_TileLookup values while calling Lot_SetDirty(1, 1), updates stilts via StiltedFoundation_CollectPreExistingStilts, and toggles the boolean at +0x7c.
+// RVAs: retail_167=0x0091D120, steam_167=0x0091D2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUndoableDeckFoundation_ApplyAndSwapState = 39280u;
+
 // [function] UserToolUndoableDeckFoundation_Construct | void UserToolUndoableDeckFoundation_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for UserToolUndoableDeckFoundation (vtable 0x00C86280, EASTL tag 'World/UserToolUndoableDeckFoundation/Changes')
 // RVAs: retail_167=0x0091D540, steam_167=0x0091D6D0, ea_169=unmapped, origin_169=unmapped
@@ -83277,6 +83892,11 @@ inline constexpr uint32_t UndoableFloorElevation_ResetCapturedState = 39367u;
 // Wave 77-79: Globally-unique slash tag 'UserTool/UndoableFloorElevation/UpdateWaterElevation/editedVertices'.
 // RVAs: retail_167=0x00921EC0, steam_167=0x00921D10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UndoableFloorElevation_UpdateWaterElevation = 39373u;
+
+// [function] UndoableFloorElevation_SetElevationAt | void UndoableFloorElevation_SetElevationAt(char *param_1,float param_2,uint32_t param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Compares the tile vertex elevation in *(lot + 0x290) against param_2 and, if changed, records (s3al_fn_39374), updates/propagates (s3al_fn_39375), and calls Lot_SetDirty.
+// RVAs: retail_167=0x00922360, steam_167=0x009221B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UndoableFloorElevation_SetElevationAt = 39376u;
 
 // [function] UndoableFloorElevation_Apply | void UndoableFloorElevation_Apply(char *param_1,float param_2,int param_3,uint32_t param_4,uint32_t *param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UndoableFloorElevation'
@@ -83463,6 +84083,11 @@ inline constexpr uint32_t ModularStairsUndoable_DeletingDtor = 39448u;
 // RVAs: retail_167=0x00925D70, steam_167=0x00925800, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectUndoable_HasChanges = 39464u;
 
+// [function] ObjectUndoable_RefreshSlottedObjectTileMembership | void ObjectUndoable_RefreshSlottedObjectTileMembership(int param_1,int param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Recursively traverses _g_CompBit_Slot child objects owned by param_2 (via interface 0x90566b0e) and calls RefreshLotObjectTileMembership on each.
+// RVAs: retail_167=0x009262D0, steam_167=0x00925D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectUndoable_RefreshSlottedObjectTileMembership = 39473u;
+
 // [function] ObjectUndoable_SetHeldObject | undefined4 __thiscall ObjectUndoable_SetHeldObject(void * this, undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009269D0, steam_167=0x00926460, ea_169=unmapped, origin_169=unmapped
@@ -83503,6 +84128,16 @@ inline constexpr uint32_t ObjectUndoable_GetType = 39488u;
 // RVAs: retail_167=0x009281D0, steam_167=0x00927C50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectUndoable_AsInterface = 39489u;
 
+// [function] ObjectUndoable_ApplySlotCandidatePlacement | uint32_t ObjectUndoable_ApplySlotCandidatePlacement(uint32_t param_1,uint32_t param_2,short param_3,uint32_t param_4)
+// Wave 110: parallel .obj translation-unit class clusters B: Guards held object pointer at +0x58 and forwards arguments to HandTool_ApplySlotCandidatePlacement.
+// RVAs: retail_167=0x009281E0, steam_167=0x00927C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectUndoable_ApplySlotCandidatePlacement = 39490u;
+
+// [function] ObjectUndoable_DestroyHeldObject | void ObjectUndoable_DestroyHeldObject(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Destroys the held object at +0x58 via ObjectService_DestroyById, emits message 0x428e0a8 when +0xdc drops to zero, and releases its refcount.
+// RVAs: retail_167=0x009284D0, steam_167=0x00927F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectUndoable_DestroyHeldObject = 39496u;
+
 // [function] ObjectUndoable_Apply | void ObjectUndoable_Apply(char param_1)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called exclusively by ObjectUndoable_Undo(0), ObjectUndoable_Redo(0), and ObjectUndoable_ResetState(1); guards with byte +0xd8, notifies 0x428e0a3, switches on action type at +0x54, and invokes Lot_SetDirty, ScriptMessageServer_Get, World_O
 // RVAs: retail_167=0x009286A0, steam_167=0x00928120, ea_169=unmapped, origin_169=unmapped
@@ -83537,6 +84172,11 @@ inline constexpr uint32_t ObjectUndoable_DeletingDtor = 39504u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009290D0, steam_167=0x00928B40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignCommand_ApplyAndExchangeValues = 39510u;
+
+// [function] ObjectDesignCommand_FreeTreeNodes | void ObjectDesignCommand_FreeTreeNodes(uint32_t *param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Called twice by ObjectDesignCommand_Destruct to recursively free tree nodes (*param_1, param_1[1]), releasing refcounted pointers in param_1[0x16..0x17] and freeing buffers at param_1[0x1a] and param_1[0x1e] when larger than 2 bytes.
+// RVAs: retail_167=0x00929230, steam_167=0x00928CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectDesignCommand_FreeTreeNodes = 39511u;
 
 // [function] ObjectDesignCommand_ReapplyStoredRows | undefined __fastcall ObjectDesignCommand_ReapplyStoredRows(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -83632,6 +84272,16 @@ inline constexpr uint32_t UserToolUndoableRoofPattern_DeletingDtor = 39548u;
 // Wave 87: parallel named-vtable exclusive virtual overrides: vt_UserToolUndoableRoofPitch slot 9 returns whether the captured entry count at +0x60 is nonzero (sibling HasLocalChanges).
 // RVAs: retail_167=0x0092AAF0, steam_167=0x0092A590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolUndoableRoofPitch_HasLocalChanges = 39551u;
+
+// [function] UserToolUndoableRoofPitch_NotifyRoofChanged | void UserToolUndoableRoofPitch_NotifyRoofChanged(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Updates roof objects via RoofManager_UpdateRoofObjectsOnSlopeOrCurveChange and dispatches message 0x6e130aa with lot coordinates (+0x48, +0x4c, 2) through MessageDispatch_GetCurrent.
+// RVAs: retail_167=0x0092AB00, steam_167=0x0092A5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUndoableRoofPitch_NotifyRoofChanged = 39552u;
+
+// [function] UserToolUndoableRoofPitch_ApplyAndSwapState | void UserToolUndoableRoofPitch_ApplyAndSwapState(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by UserToolUndoableRoofPitch_UndoRedo and ResetCapturedState; iterates the hash map at +0x58/+0x5c, applies puVar5[2] via s3al_fn_33303/s3al_fn_34794, and swaps puVar5[1] with puVar5[2].
+// RVAs: retail_167=0x0092ABA0, steam_167=0x0092A640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUndoableRoofPitch_ApplyAndSwapState = 39553u;
 
 // [function] UserToolUndoableRoofPitch_Destruct | void UserToolUndoableRoofPitch_Destruct(void)
 // Wave 72: Destructor writing vt_UserToolUndoableRoofPitch (0x00C87168).
@@ -83778,6 +84428,11 @@ inline constexpr uint32_t Camera_SetProjectionModeAndCache = 39608u;
 // RVAs: retail_167=0x0092C8C0, steam_167=0x0092C600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolWallPlacementHelper_HasLocalChanges = 39611u;
 
+// [function] UserToolWallPlacementHelper_Apply | void UserToolWallPlacementHelper_Apply(char param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by UserToolWallPlacementHelper_Undo(0), Redo(1), and ResetCapturedState(0); iterates the 0xd8-byte change array at +0x5c..+0x60 backward for undo and forward for redo.
+// RVAs: retail_167=0x0092C9D0, steam_167=0x0092C710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWallPlacementHelper_Apply = 39615u;
+
 // [function] UserToolWallPlacementHelper_Destruct | void UserToolWallPlacementHelper_Destruct(void)
 // Wave 73: Destructor tearing down vt_UserToolWallPlacementHelper.
 // RVAs: retail_167=0x0092CDA0, steam_167=0x0092CB30, ea_169=unmapped, origin_169=unmapped
@@ -83872,6 +84527,16 @@ inline constexpr uint32_t WallPlacementHelper_ResetCapturedState = 39676u;
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_WallPlacementHelper.
 // RVAs: retail_167=0x00930B10, steam_167=0x00930840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallPlacementHelper_DeletingDtor = 39679u;
+
+// [function] WallPlacementHelper_InsertTrackedId | void WallPlacementHelper_InsertTrackedId(uint32_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Uses UInt32Range_LowerBound on the sorted uint32 vector at this+0x104..0x108; if non-zero and absent, calls s3al_fn_33379(0x428e0a3, id) and inserts it via s3al_fn_33577.
+// RVAs: retail_167=0x00932FD0, steam_167=0x00932D00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallPlacementHelper_InsertTrackedId = 39691u;
+
+// [function] WallPlacementHelper_ReplaceTrackedId | void WallPlacementHelper_ReplaceTrackedId(uint32_t param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by WallPlacementHelper_Adj80_ReplaceHeldAndCachedReferences; removes param_1 from sorted vector this+0x104..0x108 with s3al_fn_33379(0x428e0a8, id) and memmove, then inserts param_2 via s3al_fn_39691.
+// RVAs: retail_167=0x00933050, steam_167=0x00932D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallPlacementHelper_ReplaceTrackedId = 39692u;
 
 // [function] WallPlacementHelper_Adj80_ReplaceHeldAndCachedReferences | void WallPlacementHelper_Adj80_ReplaceHeldAndCachedReferences(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_WallPlacementHelper_Adj80 slot 2 updates held references at [0x54..0xa4] via s3al_fn_39649 and ObjectService_FindById under re-entrancy guard [0xc8].
@@ -84347,6 +85012,16 @@ inline constexpr uint32_t Object_GetTransformYawAngle = 39933u;
 // Wave 108: parallel split-vtable virtual slots & 2-3 slot functor mini-vtables: Mini-vtable 0x00C88F10 slot 1 (referenced only by UserToolWorldTreeClusterHelper_Construct) calling LotRoomSeedTree_FindGuidNode and returning whether the iterator differs from the end sentinel at this+8.
 // RVAs: retail_167=0x00943E70, steam_167=0x00943C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolWorldTreeClusterHelper_ContainsGuid = 39935u;
+
+// [function] UserToolWorldTreeClusterHelper_RemoveHeldObject | uint32_t UserToolWorldTreeClusterHelper_RemoveHeldObject(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Removes the held object at +0x88 from Object_GetOwner via vslot +0x3c, notifies with s3al_fn_18895(guid, 2), and atomically releases and clears the +0x88 pointer.
+// RVAs: retail_167=0x00943EA0, steam_167=0x00943C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWorldTreeClusterHelper_RemoveHeldObject = 39936u;
+
+// [function] UserToolWorldTreeClusterHelper_CancelPlacement | void UserToolWorldTreeClusterHelper_CancelPlacement(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Called by HandleCommand and Retire; removes an unplaced held object via s3al_fn_39936 when +0xc3 is 0, or restores its footprint via Locomotion_Notify and pose via TransformComponent_SetWorldPose(+0xa0).
+// RVAs: retail_167=0x00943F20, steam_167=0x00943CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWorldTreeClusterHelper_CancelPlacement = 39937u;
 
 // [function] UserToolWorldTreeClusterHelper_HandleCommand | uint32_t UserToolWorldTreeClusterHelper_HandleCommand(int param_1,uint32_t param_2)
 // Wave 93: parallel Tier-1 exclusive named-vtable virtual overrides pass 2: vt_UserToolWorldTreeClusterHelper slot 7/26 handles command group 0x5ece0000 subcommands 0x2551003, 0x2551004, and 0x2552003 with BuildBuy_PlayKeyedSound and delegates others to s3al_fn_38295.
@@ -84903,6 +85578,11 @@ inline constexpr uint32_t ThumbnailManager_InvalidateHouseholdSimThumbnail = 402
 // RVAs: retail_167=0x00961060, steam_167=0x00960F20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManager_InvalidateLotThumbnailsForGroup = 40238u;
 
+// [function] ThumbnailManager_GenerateLotThumbnailsForGroup | uint32_t ThumbnailManager_GenerateLotThumbnailsForGroup(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int param_6,int *param_7)
+// Wave 110: parallel .obj translation-unit class clusters B: Direct implementation called by IC_ThumbnailManager_GenerateLotThumbnailsForGroup and ThumbnailManager_GenerateLotThumbnails; loops mask bits 0..3, calls ThumbnailManager_EnqueuePendingRequests, and calls ThumbnailManager_CreateThumbnailTex
+// RVAs: retail_167=0x009613C0, steam_167=0x00961280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GenerateLotThumbnailsForGroup = 40241u;
+
 // [function] ThumbnailManager_GenerateHouseholdThumbnail | uint32_t ThumbnailManager_GenerateHouseholdThumbnail(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int *param_6)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Builds a household thumbnail request (resource type 0xb3a415e) across the param_5 size bitmask (uVar3 + 0x6b6d837c) and dispatches it via ThumbnailManager_EnqueuePendingRequests and ThumbnailManager_CreateThumbnailTexture; sole caller is IC
 // RVAs: retail_167=0x009614F0, steam_167=0x009613B0, ea_169=unmapped, origin_169=unmapped
@@ -85047,6 +85727,11 @@ inline constexpr uint32_t ThumbnailValidationResource_Construct = 40301u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for ThumbnailValidationResource
 // RVAs: retail_167=0x009644B0, steam_167=0x00964370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailValidationResource_VSlot2 = 40302u;
+
+// [function] ThumbnailValidationResource_ContainsKey | bool ThumbnailValidationResource_ContainsKey(uint32_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Queries the hash table at +0x2c/+0x30 via s3al_fn_17723 and returns true if the found entry iterator does not equal the end sentinel.
+// RVAs: retail_167=0x00964510, steam_167=0x009643D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailValidationResource_ContainsKey = 40303u;
 
 // [function] ThumbnailValidationResource_Alloc | uint32_t * ThumbnailValidationResource_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/Thumbnails/ThumbnailValidationResourceFactory/ThumbnailValidationResource'
@@ -85488,6 +86173,51 @@ inline constexpr uint32_t EnumFieldCache_LowerBoundUInt16 = 40551u;
 // RVAs: retail_167=0x009732D0, steam_167=0x009730F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EnumFieldCache_LowerBoundInt64 = 40552u;
 
+// [function] EnumFieldCache_LowerBoundUInt8Pair | int EnumFieldCache_LowerBoundUInt8Pair(int param_1,int param_2,uint8_t *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by unsigned byte, called by UInt8FieldPairs_GetValueSlot in EnumFieldCache cluster.
+// RVAs: retail_167=0x00973430, steam_167=0x00973250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EnumFieldCache_LowerBoundUInt8Pair = 40555u;
+
+// [function] EnumFieldCache_LowerBoundInt8Pair | int EnumFieldCache_LowerBoundInt8Pair(int param_1,int param_2,char *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by signed char, matching EnumFieldCache_LowerBoundUInt8/Int8 cluster siblings.
+// RVAs: retail_167=0x00973480, steam_167=0x009732A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EnumFieldCache_LowerBoundInt8Pair = 40556u;
+
+// [function] EnumFieldCache_LowerBoundUInt16Pair | void EnumFieldCache_LowerBoundUInt16Pair(int param_1,int param_2,uint16_t *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by unsigned short, matching EnumFieldCache_LowerBoundUInt16 cluster siblings.
+// RVAs: retail_167=0x009734D0, steam_167=0x009732F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EnumFieldCache_LowerBoundUInt16Pair = 40557u;
+
+// [function] EnumFieldCache_LowerBoundInt16Pair | void EnumFieldCache_LowerBoundInt16Pair(int param_1,int param_2,short *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by signed short in EnumFieldCache cluster.
+// RVAs: retail_167=0x00973510, steam_167=0x00973330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EnumFieldCache_LowerBoundInt16Pair = 40558u;
+
+// [function] EnumFieldCache_LowerBoundInt32Pair | void EnumFieldCache_LowerBoundInt32Pair(int param_1,int param_2,int *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 8-byte entries (stride >> 3) keyed by signed 32-bit int in EnumFieldCache cluster.
+// RVAs: retail_167=0x00973550, steam_167=0x00973370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EnumFieldCache_LowerBoundInt32Pair = 40559u;
+
+// [function] EnumFieldCache_LowerBoundInt64Pair | void EnumFieldCache_LowerBoundInt64Pair(uint32_t *param_1,int param_2,uint32_t *param_3)
+// Wave 110: parallel .obj translation-unit class clusters B: Binary-search lower_bound over 16-byte entries (stride >> 4) keyed by signed 64-bit integer, matching EnumFieldCache_LowerBoundInt64 cluster siblings.
+// RVAs: retail_167=0x00973590, steam_167=0x009733B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EnumFieldCache_LowerBoundInt64Pair = 40560u;
+
+// [function] eastl_make_heap_uint16 | void eastl_make_heap_uint16(int param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Standard EASTL make_heap over a uint16 range calling adjust_heap helper s3al_fn_40530 from (len-2)/2 down to 0.
+// RVAs: retail_167=0x00973650, steam_167=0x00973470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_make_heap_uint16 = 40562u;
+
+// [function] eastl_sort_heap_uint16 | void eastl_sort_heap_uint16(uint16_t *param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Standard EASTL sort_heap over a uint16 range popping the root element to the tail and calling adjust_heap helper s3al_fn_40530.
+// RVAs: retail_167=0x009736A0, steam_167=0x009734C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_sort_heap_uint16 = 40563u;
+
+// [function] eastl_string_AssignRange | void eastl_string_AssignRange(int param_1,int param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Assigns a [begin, end) char range to an EASTL basic_string via memmove, appending overflow via s3al_fn_40540 or moving the trailing NUL to shrink.
+// RVAs: retail_167=0x00973A70, steam_167=0x00973890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eastl_string_AssignRange = 40572u;
+
 // [function] EnumFieldCache_Insert | void EnumFieldCache_Insert(uint32_t *param_1,uint32_t *param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Looks up *param_2 modulo bucket count and inserts a new 0x14-byte hash node (rehashing via s3al_fn_40526 if needed) when absent; called by EnumFieldCache_FindUInt8/Int8/UInt16/Int16.
 // RVAs: retail_167=0x00973AF0, steam_167=0x00973910, ea_169=unmapped, origin_169=unmapped
@@ -85552,6 +86282,11 @@ inline constexpr uint32_t UInt64FieldPairs_GetValueSlot = 40670u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scripting/MonoScriptHost/Mono'
 // RVAs: retail_167=0x00979490, steam_167=0x009790A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MonoScriptHost_InitMono = 40674u;
+
+// [function] MonoScriptHost_GetOrCreateCachedString | uint32_t MonoScriptHost_GetOrCreateCachedString(uint32_t param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Converts C-string param_1 to UTF-16 in scratch buffer +0x34/+0x38, looks it up in cache map +0x18/+0x1c (s3al_fn_40539), and on miss allocates via mono_string_from_utf16 and inserts via s3al_fn_40605.
+// RVAs: retail_167=0x00979B20, steam_167=0x00979730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MonoScriptHost_GetOrCreateCachedString = 40675u;
 
 // [function] MonoScriptHost_LoadAssemblies | uint32_t MonoScriptHost_LoadAssemblies(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'Scripting/MonoScriptHost/Assemblies'
@@ -85867,6 +86602,41 @@ inline constexpr uint32_t MonoScriptHost_BindDefaultEqualsMethods = 41374u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): AOT-compiled mscorlib System.Math.Abs(sbyte) implementation registered via s3al_fn_41149; checks param_5 == -0x80 (SByte.MinValue) to raise a managed exception and otherwise negates negative values into *param_4.
 // RVAs: retail_167=0x009AE650, steam_167=0x009AE410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t System_Math_Abs_SByte = 41550u;
+
+// [function] System_Math_Abs_SByte_InterpThunk | void System_Math_Abs_SByte_InterpThunk(int param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered in s3al_fn_41149(0x459fc0c3, ...) forwarding frame arguments to System_Math_Abs_SByte.
+// RVAs: retail_167=0x009AE730, steam_167=0x009AE4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Abs_SByte_InterpThunk = 41551u;
+
+// [function] System_Math_Max_UInt32 | void System_Math_Max_UInt32(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Registered via s3al_fn_41149(0x4651f403, ...) in the System AOT cluster between System_Math_Abs_SByte and System_Math_Abs_Int32; compares two uint32 args and writes the larger to *out.
+// RVAs: retail_167=0x009AEB30, steam_167=0x009AE8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Max_UInt32 = 41558u;
+
+// [function] System_Math_Max_UInt32_InterpThunk | void System_Math_Max_UInt32_InterpThunk(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered alongside s3al_fn_41558 via s3al_fn_41149(0x4651f403, ...); reads two uint32 frame arguments and writes their unsigned maximum to the return slot.
+// RVAs: retail_167=0x009AEB50, steam_167=0x009AE910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Max_UInt32_InterpThunk = 41559u;
+
+// [function] System_Math_Max_UInt64 | void System_Math_Max_UInt64(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Registered via s3al_fn_41149(0x477cb2f0, ...) in the System AOT cluster between System_Math_Abs_SByte and System_Math_Abs_Int32; compares two uint64 lo/hi pairs and writes the larger to out.
+// RVAs: retail_167=0x009AEC40, steam_167=0x009AEA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Max_UInt64 = 41563u;
+
+// [function] System_Math_Max_UInt64_InterpThunk | void System_Math_Max_UInt64_InterpThunk(int param_1)
+// Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered alongside s3al_fn_41563 via s3al_fn_41149(0x477cb2f0, ...); reads two uint64 frame arguments and writes their unsigned maximum to the return slot.
+// RVAs: retail_167=0x009AEC80, steam_167=0x009AEA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Max_UInt64_InterpThunk = 41564u;
+
+// [function] System_Math_Min_Single | void System_Math_Min_Single(uint32_t param_1,int *param_2,uint32_t param_3,double *param_4,float param_5,float param_6)
+// Wave 110: parallel .obj translation-unit class clusters B: Registered via s3al_fn_41149(0x48387ed8, ...) in the System AOT cluster; takes two float args, checks NaN via _DAT_011f0184/_DAT_011f0188 and _isnan, and returns NaN or the smaller value.
+// RVAs: retail_167=0x009AEE10, steam_167=0x009AEBD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Min_Single = 41569u;
+
+// [function] System_Math_Min_Single_InterpThunk | void System_Math_Min_Single_InterpThunk(int param_1,uint32_t param_2)
+// Wave 110: parallel .obj translation-unit class clusters B: Interpreter thunk registered in s3al_fn_41149(0x48387ed8, ...) unpacking two float arguments from double frame slots and invoking s3al_fn_41569.
+// RVAs: retail_167=0x009AEF30, steam_167=0x009AECF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t System_Math_Min_Single_InterpThunk = 41570u;
 
 // [function] System_Math_Abs_Int32 | void System_Math_Abs_Int32(uint32_t param_1,int *param_2,uint32_t param_3,int *param_4,int param_5)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): AOT-compiled mscorlib System.Math.Abs(int) implementation registered via s3al_fn_41149; checks param_5 == -0x80000000 (Int32.MinValue) to raise a managed exception and otherwise negates negative values into *param_4.
@@ -95578,6 +96348,11 @@ inline constexpr uint32_t Pcm16BE_Decode = 46586u;
 // RVAs: retail_167=0x00AEFF00, steam_167=0x00AEF230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_AiffWriter_WriteExtended80 = 46596u;
 
+// [function] AudioDsp_AiffWriter_GetName | uint32_t AudioDsp_AiffWriter_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a42c8 for AudioDsp plugin string 'AiffWriter' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AEFF70, steam_167=0x00AEF2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_AiffWriter_GetName = 46597u;
+
 // [function] AudioDsp_AiffWriter_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'AiffWriter' processing callback
 // RVAs: retail_167=0x00AEFF80, steam_167=0x00AEF2B0, ea_169=unmapped, origin_169=unmapped
@@ -95588,10 +96363,20 @@ inline constexpr uint32_t AudioDsp_AiffWriter_Process = 46598u;
 // RVAs: retail_167=0x00AEFFD0, steam_167=0x00AEF300, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_AiffWriter_GetDescriptor = 46599u;
 
+// [function] AudioDsp_BandPassFir64_GetName | uint32_t AudioDsp_BandPassFir64_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4354 for AudioDsp plugin string 'BandPassFir64' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF0000, steam_167=0x00AEF330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_BandPassFir64_GetName = 46600u;
+
 // [function] AudioDsp_BandPassFir64_UpdateCoeffs | void AudioDsp_BandPassFir64_UpdateCoeffs(float param_1,float param_2)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 64-tap windowed-sinc bandpass FIR coefficients ((sin-sin)/(n*pi), center (w2-w1)/pi) and applies window s3al_fn_46327; called by AudioDsp_BandPassFir64_Process.
 // RVAs: retail_167=0x00AF0010, steam_167=0x00AEF340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_BandPassFir64_UpdateCoeffs = 46601u;
+
+// [function] AudioDsp_BandPassIir2_GetName | uint32_t AudioDsp_BandPassIir2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4470 for AudioDsp plugin string 'BandPassIir2' (called by 0x004646C0 and 0x00AD6C90).
+// RVAs: retail_167=0x00AF0150, steam_167=0x00AEF480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_BandPassIir2_GetName = 46603u;
 
 // [function] AudioDsp_BandPassIir2_UpdateCoeffs | void AudioDsp_BandPassIir2_UpdateCoeffs(float param_1,float param_2)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order biquad bandpass IIR filter coefficients (a1, a2, b0, b1=0, b2) clamped to Q<=20.0; called by AudioDsp_BandPassIir2_Process.
@@ -95608,6 +96393,11 @@ inline constexpr uint32_t AudioDsp_BandPassIir2_GetDescriptor = 46605u;
 // RVAs: retail_167=0x00AF0240, steam_167=0x00AEF570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Compressor1_GetSize = 46606u;
 
+// [function] AudioDsp_Compressor1_GetName | uint32_t AudioDsp_Compressor1_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a450c for AudioDsp plugin string 'Compressor1' (called by 0x004646C0 and 0x00AD6C90).
+// RVAs: retail_167=0x00AF0250, steam_167=0x00AEF580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Compressor1_GetName = 46607u;
+
 // [function] AudioDsp_Compressor1_UpdateParams | void AudioDsp_Compressor1_UpdateParams(float param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps Compressor1 attack (0..10), release (0..30), and threshold (>= -500), converts dB via pow, and computes sample counts; called by AudioDsp_Compressor1_Process.
 // RVAs: retail_167=0x00AF0260, steam_167=0x00AEF590, ea_169=unmapped, origin_169=unmapped
@@ -95617,6 +96407,16 @@ inline constexpr uint32_t AudioDsp_Compressor1_UpdateParams = 46608u;
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the Compressor1 DSP descriptor at 0x11a4700 via s3al_fn_46347(0x11a450c, 0x11a4610, 0); immediately follows 0x00AF0260 and called by 0x00AD6C90.
 // RVAs: retail_167=0x00AF03A0, steam_167=0x00AEF6D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Compressor1_GetDescriptor = 46609u;
+
+// [function] AudioDsp_Dac_GetName | uint32_t AudioDsp_Dac_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4878 for AudioDsp plugin string 'Dac' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF04B0, steam_167=0x00AEF7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Dac_GetName = 46611u;
+
+// [function] AudioDsp_Delay_GetName | uint32_t AudioDsp_Delay_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4b74 for AudioDsp plugin string 'Delay' (called by 0x004646C0, 0x004B0AD0, and 0x00AD6C90).
+// RVAs: retail_167=0x00AF0AB0, steam_167=0x00AEFDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Delay_GetName = 46620u;
 
 // [function] AudioDsp_Delay_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'Delay' processing callback
@@ -95633,10 +96433,20 @@ inline constexpr uint32_t AudioDsp_DistortionClip_GetSize = 46624u;
 // RVAs: retail_167=0x00AF0BA0, steam_167=0x00AEFEE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_DistortionClip_Process = 46625u;
 
+// [function] AudioDsp_Gain_GetName | uint32_t AudioDsp_Gain_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4d2c for AudioDsp plugin string 'Gain' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF0D30, steam_167=0x00AF0070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Gain_GetName = 46626u;
+
 // [function] AudioDsp_GainFader_GetSize | uint32_t AudioDsp_GainFader_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP GainFader descriptor slot -4 returns fixed instance size 0x70 bytes.
 // RVAs: retail_167=0x00AF0D40, steam_167=0x00AF0080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_GainFader_GetSize = 46627u;
+
+// [function] AudioDsp_GainFader_GetName | uint32_t AudioDsp_GainFader_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4d84 for AudioDsp plugin string 'GainFader' (called by RWMovie_AudioRendererRwac_Construct, 0x004646C0, and 0x00AD6C90).
+// RVAs: retail_167=0x00AF0D50, steam_167=0x00AF0090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_GainFader_GetName = 46628u;
 
 // [function] AudioDsp_GainFader_Process | uint32_t AudioDsp_GainFader_Process(int param_1,uint32_t param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP GainFader descriptor slot -16 updates fade state and processes channel buffers.
@@ -95653,10 +96463,20 @@ inline constexpr uint32_t AudioDsp_Gain_Process = 46631u;
 // RVAs: retail_167=0x00AF1120, steam_167=0x00AF0460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Gain_GetDescriptor = 46632u;
 
+// [function] AudioDsp_HighPassButterworth_GetName | uint32_t AudioDsp_HighPassButterworth_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a4fdc for AudioDsp plugin string 'HighPassButterworth' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF1150, steam_167=0x00AF0490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighPassButterworth_GetName = 46633u;
+
 // [function] AudioDsp_HighPassButterworth_Process | uint32_t AudioDsp_HighPassButterworth_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP HighPassButterworth descriptor slot -16 clamps cutoff below Nyquist and updates filter coefficients.
 // RVAs: retail_167=0x00AF1160, steam_167=0x00AF04A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_HighPassButterworth_Process = 46634u;
+
+// [function] AudioDsp_HighPassFir64_GetName | uint32_t AudioDsp_HighPassFir64_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a50d8 for AudioDsp plugin string 'HighPassFir64' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF12C0, steam_167=0x00AF0600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighPassFir64_GetName = 46636u;
 
 // [function] AudioDsp_HighPassFir64_UpdateCoeffs | void AudioDsp_HighPassFir64_UpdateCoeffs(float param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 64-tap windowed-sinc highpass FIR coefficients ((sin-sin)/(n*pi), center 1-wc/pi) and applies window s3al_fn_46327; called by AudioDsp_HighPassFir64_Process.
@@ -95668,15 +96488,30 @@ inline constexpr uint32_t AudioDsp_HighPassFir64_UpdateCoeffs = 46637u;
 // RVAs: retail_167=0x00AF1390, steam_167=0x00AF06D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_HighPassFir64_GetDescriptor = 46638u;
 
+// [function] AudioDsp_HighPassIir2_GetName | uint32_t AudioDsp_HighPassIir2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5144 for AudioDsp plugin string 'HighPassIir2' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF13D0, steam_167=0x00AF0700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighPassIir2_GetName = 46639u;
+
 // [function] AudioDsp_HighPassIir2_UpdateCoeffs | void AudioDsp_HighPassIir2_UpdateCoeffs(void)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes RBJ biquad high-pass filter coefficients using cos/sin (caller AudioDsp_HighPassIir2_Process).
 // RVAs: retail_167=0x00AF13E0, steam_167=0x00AF0710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_HighPassIir2_UpdateCoeffs = 46640u;
 
+// [function] AudioDsp_HighShelfIir2_GetName | uint32_t AudioDsp_HighShelfIir2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5210 for AudioDsp plugin string 'HighShelfIir2' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF14B0, steam_167=0x00AF07E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_HighShelfIir2_GetName = 46642u;
+
 // [function] AudioDsp_HighShelfIir2_UpdateCoeffs | void AudioDsp_HighShelfIir2_UpdateCoeffs(void)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes RBJ biquad high-shelf filter coefficients using cos/sin/sqrt with slope factor 1.414214 (caller AudioDsp_HighShelfIir2_Process).
 // RVAs: retail_167=0x00AF14C0, steam_167=0x00AF07F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_HighShelfIir2_UpdateCoeffs = 46643u;
+
+// [function] AudioDsp_Limiter1_GetName | uint32_t AudioDsp_Limiter1_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a52ac for AudioDsp plugin string 'Limiter1' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF15E0, steam_167=0x00AF0920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Limiter1_GetName = 46645u;
 
 // [function] AudioDsp_Limiter1_UpdateParams | void AudioDsp_Limiter1_UpdateParams(float param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Clamps Limiter1 release (0..10), converts threshold via pow, computes attack/release sample counts, and calls s3al_fn_46290; called by AudioDsp_Limiter1_Process.
@@ -95688,6 +96523,11 @@ inline constexpr uint32_t AudioDsp_Limiter1_UpdateParams = 46646u;
 // RVAs: retail_167=0x00AF16E0, steam_167=0x00AF0A20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Limiter1_GetDescriptor = 46647u;
 
+// [function] AudioDsp_LowPassButterworth_GetName | uint32_t AudioDsp_LowPassButterworth_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5448 for AudioDsp plugin string 'LowPassButterworth' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF1710, steam_167=0x00AF0A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassButterworth_GetName = 46648u;
+
 // [function] AudioDsp_LowPassButterworth_Process | uint32_t AudioDsp_LowPassButterworth_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP LowPassButterworth descriptor slot -16 bypasses above Nyquist and updates filter coefficients.
 // RVAs: retail_167=0x00AF1720, steam_167=0x00AF0A60, ea_169=unmapped, origin_169=unmapped
@@ -95697,6 +96537,11 @@ inline constexpr uint32_t AudioDsp_LowPassButterworth_Process = 46649u;
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the LowPassButterworth DSP descriptor at 0x11a547c via s3al_fn_46347(0x11a5448, 0x11a5480, 0); immediately follows AudioDsp_LowPassButterworth_Process and precedes 0x00AF1890, called by 0x00AD6C90.
 // RVAs: retail_167=0x00AF1850, steam_167=0x00AF0B90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_LowPassButterworth_GetDescriptor = 46650u;
+
+// [function] AudioDsp_LowPassFir64_GetName | uint32_t AudioDsp_LowPassFir64_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a54e4 for AudioDsp plugin string 'LowPassFir64' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF1880, steam_167=0x00AF0BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassFir64_GetName = 46651u;
 
 // [function] AudioDsp_LowPassFir64_UpdateCoeffs | void AudioDsp_LowPassFir64_UpdateCoeffs(float param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 64-tap windowed-sinc lowpass FIR coefficients (sin/(n*pi), center wc/pi) and applies window s3al_fn_46327; called by AudioDsp_LowPassFir64_Process.
@@ -95708,6 +96553,11 @@ inline constexpr uint32_t AudioDsp_LowPassFir64_UpdateCoeffs = 46652u;
 // RVAs: retail_167=0x00AF1930, steam_167=0x00AF0C70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_LowPassFir64_GetDescriptor = 46653u;
 
+// [function] AudioDsp_LowPassIir2_GetName | uint32_t AudioDsp_LowPassIir2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a5590 for AudioDsp plugin string 'LowPassIir2' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF1960, steam_167=0x00AF0CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowPassIir2_GetName = 46654u;
+
 // [function] AudioDsp_LowPassIir2_UpdateCoeffs | void AudioDsp_LowPassIir2_UpdateCoeffs(void)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Computes 2nd-order biquad lowpass IIR coefficients (a1, a2, b0, b1, b2) from cosine and sine terms; called by AudioDsp_LowPassIir2_Process.
 // RVAs: retail_167=0x00AF1970, steam_167=0x00AF0CB0, ea_169=unmapped, origin_169=unmapped
@@ -95717,6 +96567,11 @@ inline constexpr uint32_t AudioDsp_LowPassIir2_UpdateCoeffs = 46655u;
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the LowPassIir2 DSP descriptor at 0x11a55c4 via s3al_fn_46347(0x11a5590, 0x11a55c8, 0); immediately follows 0x00AF1970 and precedes AudioDsp_MapChannels_Process, called by 0x00AD6C90.
 // RVAs: retail_167=0x00AF1A10, steam_167=0x00AF0D50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_LowPassIir2_GetDescriptor = 46656u;
+
+// [function] AudioDsp_LowShelfIir2_GetName | uint32_t AudioDsp_LowShelfIir2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a55fc for AudioDsp plugin string 'LowShelfIir2' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF1A40, steam_167=0x00AF0D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_LowShelfIir2_GetName = 46657u;
 
 // [function] AudioDsp_LowShelfIir2_CalcCoefficients | void AudioDsp_LowShelfIir2_CalcCoefficients(void)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_LowShelfIir2_Process; implements textbook RBJ low-shelf biquad coefficient computation using cos, sin/1.414214, and sqrt into this+0x9c..0xa8+.
@@ -95738,6 +96593,11 @@ inline constexpr uint32_t AudioDsp_MapChannels_GetDescriptor = 46660u;
 // RVAs: retail_167=0x00AF1D40, steam_167=0x00AF1070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_MatrixPanner_GetSize = 46661u;
 
+// [function] AudioDsp_MatrixPanner_GetName | uint32_t AudioDsp_MatrixPanner_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a6bd8 for AudioDsp plugin string 'MatrixPanner' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF1D50, steam_167=0x00AF1080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_MatrixPanner_GetName = 46662u;
+
 // [function] AudioDsp_MatrixPanner_Process | uint32_t AudioDsp_MatrixPanner_Process(int param_1,int param_2,char param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP MatrixPanner descriptor slot -16 updates per-channel pan gains from lookup table 0x11a6c0c.
 // RVAs: retail_167=0x00AF1D60, steam_167=0x00AF1090, ea_169=unmapped, origin_169=unmapped
@@ -95748,6 +96608,11 @@ inline constexpr uint32_t AudioDsp_MatrixPanner_Process = 46663u;
 // RVAs: retail_167=0x00AF1EB0, steam_167=0x00AF11E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_MatrixPanner_GetDescriptor = 46664u;
 
+// [function] AudioDsp_PacketPlayer_GetName | uint32_t AudioDsp_PacketPlayer_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a6e48 for AudioDsp plugin string 'PacketPlayer' (called by RWMovie_AudioRendererRwac_Construct, 0x004646C0, and 0x00AD6C90).
+// RVAs: retail_167=0x00AF1EE0, steam_167=0x00AF1210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_PacketPlayer_GetName = 46665u;
+
 // [function] AudioDsp_PacketPlayer_CalcInputSamples | uint32_t AudioDsp_PacketPlayer_CalcInputSamples(int param_1,uint32_t param_2,uint32_t param_3,uint16_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP PacketPlayer descriptor slot -12 stores requested output sample count at this+0x160 and returns 0 upstream samples.
 // RVAs: retail_167=0x00AF20A0, steam_167=0x00AF13D0, ea_169=unmapped, origin_169=unmapped
@@ -95757,6 +96622,11 @@ inline constexpr uint32_t AudioDsp_PacketPlayer_CalcInputSamples = 46668u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Pan2D descriptor slot -4 returns fixed instance size 0xf0 bytes.
 // RVAs: retail_167=0x00AF20F0, steam_167=0x00AF1420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D_GetSize = 46670u;
+
+// [function] AudioDsp_Pan2D_GetName | uint32_t AudioDsp_Pan2D_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7150 for AudioDsp plugin string 'Pan2D' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF2100, steam_167=0x00AF1430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D_GetName = 46671u;
 
 // [function] AudioDsp_Pan2D_ComputeSpeakerMatrix | void AudioDsp_Pan2D_ComputeSpeakerMatrix(int param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_Pan2D_GetSize (0x00AF20F0) and AudioDsp_Pan2D1_GetSize (0x00AF22D0), called four times by 0x00AF21E0; computes inverse 2x2 speaker-pair panning matrix from sin/cos determinant into this+0x7c+param_1*0x10.
@@ -95772,6 +96642,11 @@ inline constexpr uint32_t AudioDsp_Pan2D_InitSpeakerAngles = 46673u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Pan2D1 descriptor slot -4 returns fixed instance size 0x1b8 bytes.
 // RVAs: retail_167=0x00AF22D0, steam_167=0x00AF1600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D1_GetSize = 46674u;
+
+// [function] AudioDsp_Pan2D1_GetName | uint32_t AudioDsp_Pan2D1_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a72d8 for AudioDsp plugin string 'Pan2D1' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF22E0, steam_167=0x00AF1610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan2D1_GetName = 46675u;
 
 // [function] AudioDsp_Pan2D1_Invert2x2Matrix | void AudioDsp_Pan2D1_Invert2x2Matrix(float *param_1,float *param_2,float *param_3)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Inverts a 2x2 matrix defined by two 2D speaker basis vectors param_2 and param_3 into param_1; called 4 times by Pan2D1 speaker layout init 0x00AF2370.
@@ -95838,6 +96713,11 @@ inline constexpr uint32_t AudioDsp_Pan2D_ApplyRampedGains = 46689u;
 // RVAs: retail_167=0x00AF42F0, steam_167=0x00AF3620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Pan2D_Process = 46690u;
 
+// [function] AudioDsp_Pan3D_GetName | uint32_t AudioDsp_Pan3D_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7718 for AudioDsp plugin string 'Pan3D' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF4660, steam_167=0x00AF3990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pan3D_GetName = 46692u;
+
 // [function] AudioDsp_Pan3D_ResampleAndFilter | void AudioDsp_Pan3D_ResampleAndFilter(int param_1,float *param_2,float *param_3,float param_4,float *param_5)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Runs 256-sample 16.16 fixed-point linear-interpolated delay resampling followed by a biquad IIR filter with 1e-18 anti-denormal offset (called by 0x00AF4900 from AudioDsp_Pan3D_Process).
 // RVAs: retail_167=0x00AF46C0, steam_167=0x00AF39F0, ea_169=unmapped, origin_169=unmapped
@@ -95863,6 +96743,11 @@ inline constexpr uint32_t AudioDsp_CalcLowPassBiquadCoeffs = 46699u;
 // RVAs: retail_167=0x00AF4E40, steam_167=0x00AF4170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_CalcLowShelfBiquadCoeffs = 46700u;
 
+// [function] AudioDsp_Pause_GetName | uint32_t AudioDsp_Pause_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7834 for AudioDsp plugin string 'Pause' (called by 0x004646C0 and 0x00AD6C90).
+// RVAs: retail_167=0x00AF59B0, steam_167=0x00AF4CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Pause_GetName = 46705u;
+
 // [function] AudioDsp_SndPlayer_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'SndPlayer' processing callback
 // RVAs: retail_167=0x00AF59E0, steam_167=0x00AF4D10, ea_169=unmapped, origin_169=unmapped
@@ -95883,6 +96768,11 @@ inline constexpr uint32_t AudioDsp_Pause_Process = 46709u;
 // RVAs: retail_167=0x00AF5DD0, steam_167=0x00AF5100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_PeakingIir2_GetSize = 46711u;
 
+// [function] AudioDsp_PeakingIir2_GetName | uint32_t AudioDsp_PeakingIir2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7950 for AudioDsp plugin string 'PeakingIir2' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF5DE0, steam_167=0x00AF5110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_PeakingIir2_GetName = 46712u;
+
 // [function] AudioDsp_PeakingIir2_CalcCoefficients | void AudioDsp_PeakingIir2_CalcCoefficients(uint32_t param_1,uint32_t param_2,float param_3)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_PeakingIir2_Process; implements textbook RBJ peaking EQ biquad coefficient formulas (alpha=sin/(2*Q), A=sqrt) writing a1/a2/b0/b1/b2 to this+0xa4..0xb4.
 // RVAs: retail_167=0x00AF5DF0, steam_167=0x00AF5120, ea_169=unmapped, origin_169=unmapped
@@ -95892,6 +96782,11 @@ inline constexpr uint32_t AudioDsp_PeakingIir2_CalcCoefficients = 46713u;
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Initializes and returns the PeakingIir2 DSP descriptor at 0x11a7984 via s3al_fn_46347(0x11a7950, 0x11a7988, 0); follows AudioDsp_PeakingIir2_GetSize and called by 0x00AD6C90.
 // RVAs: retail_167=0x00AF5EB0, steam_167=0x00AF51E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_PeakingIir2_GetDescriptor = 46714u;
+
+// [function] AudioDsp_RawPuller2_GetName | uint32_t AudioDsp_RawPuller2_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7a1c for AudioDsp plugin string 'RawPuller2' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF5EF0, steam_167=0x00AF5220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_RawPuller2_GetName = 46716u;
 
 // [function] AudioDsp_RawPuller2_CalcInputSamples | uint32_t AudioDsp_RawPuller2_CalcInputSamples(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP RawPuller2 descriptor slot -12 stores requested sample count at this+0x30 and returns 0 upstream samples.
@@ -95908,10 +96803,20 @@ inline constexpr uint32_t AudioDsp_RawPuller2_Process = 46720u;
 // RVAs: retail_167=0x00AF60B0, steam_167=0x00AF53E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_RawPuller2_GetDescriptor = 46721u;
 
+// [function] AudioDsp_Rechannel_GetName | uint32_t AudioDsp_Rechannel_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7bc8 for AudioDsp plugin string 'Rechannel' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF60E0, steam_167=0x00AF5410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Rechannel_GetName = 46722u;
+
 // [function] AudioDsp_Rechannel_Process | uint32_t AudioDsp_Rechannel_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Rechannel descriptor slot -16 converts up to 6 channels between input and output buffers.
 // RVAs: retail_167=0x00AF60F0, steam_167=0x00AF5430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Rechannel_Process = 46723u;
+
+// [function] AudioDsp_Resample_GetName | uint32_t AudioDsp_Resample_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7c04 for AudioDsp plugin string 'Resample' (called by 0x00AD6C90 and 0x00AD6F70).
+// RVAs: retail_167=0x00AF6200, steam_167=0x00AF5540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Resample_GetName = 46725u;
 
 // [function] AudioDsp_Resample_SetRatio | void AudioDsp_Resample_SetRatio(float param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_Resample_CalcInputSamples; clamps resample ratio to 4.0f (0x40800000 / 0x40000 in 16.16 fixed-point via *65536.0) and stores clamped float (+0x30), raw float (+0x34), and fixed-point step (+0x3c).
@@ -95923,10 +96828,20 @@ inline constexpr uint32_t AudioDsp_Resample_SetRatio = 46726u;
 // RVAs: retail_167=0x00AF6820, steam_167=0x00AF5B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_ReverbIR1_GetSize = 46729u;
 
+// [function] AudioDsp_ReverbIR1_GetName | uint32_t AudioDsp_ReverbIR1_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7cc8 for AudioDsp plugin string 'ReverbIR1' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF6830, steam_167=0x00AF5B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ReverbIR1_GetName = 46730u;
+
 // [function] AudioDsp_ReverbIR1_Process | uint32_t AudioDsp_ReverbIR1_Process(int param_1,int param_2)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP ReverbIR1 descriptor slot -16 clears output when idle (this+0xe8==0) or runs IR convolution s3al_fn_46451 when active.
 // RVAs: retail_167=0x00AF6870, steam_167=0x00AF5BB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_ReverbIR1_Process = 46732u;
+
+// [function] AudioDsp_ReverbModel1_GetName | uint32_t AudioDsp_ReverbModel1_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7d54 for AudioDsp plugin string 'ReverbModel1' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF6940, steam_167=0x00AF5C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_ReverbModel1_GetName = 46734u;
 
 // [function] AudioDsp_ReverbModel1_GetSize | uint32_t AudioDsp_ReverbModel1_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP ReverbModel1 descriptor slot -4 returns fixed instance size 0x440 bytes.
@@ -95958,6 +96873,16 @@ inline constexpr uint32_t AudioDsp_SubMix_GetSize = 46742u;
 // RVAs: retail_167=0x00AF6F70, steam_167=0x00AF62B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Route_GetSize = 46743u;
 
+// [function] AudioDsp_Route_GetName | uint32_t AudioDsp_Route_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a7f08 for AudioDsp plugin string 'Route' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF6F80, steam_167=0x00AF62C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Route_GetName = 46744u;
+
+// [function] AudioDsp_SampleCapture_GetName | uint32_t AudioDsp_SampleCapture_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a8014 for AudioDsp plugin string 'SampleCapture' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF6FC0, steam_167=0x00AF6300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_SampleCapture_GetName = 46746u;
+
 // [function] AudioDsp_SampleCapture_Process
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'SampleCapture' processing callback
 // RVAs: retail_167=0x00AF7010, steam_167=0x00AF6350, ea_169=unmapped, origin_169=unmapped
@@ -95982,6 +96907,11 @@ inline constexpr uint32_t AudioDsp_SinePlayer_Process = 46756u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP Snd9Service descriptor slot -4 returns fixed instance size 0x6c bytes.
 // RVAs: retail_167=0x00AF7720, steam_167=0x00AF6A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_Snd9Service_GetSize = 46758u;
+
+// [function] AudioDsp_Snd9Service_GetName | uint32_t AudioDsp_Snd9Service_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a84c8 for AudioDsp plugin string 'Snd9Service' (called by 0x00AD6C90 and 0x00B16240).
+// RVAs: retail_167=0x00AF7730, steam_167=0x00AF6A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_Snd9Service_GetName = 46759u;
 
 // [function] AudioDsp_Snd9Service_InitMixer | void AudioDsp_Snd9Service_InitMixer(float param_1)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Sole caller AudioDsp_Snd9Service_Process; initializes a Mixer_Init parameter struct from rounded sample rate param_1, callback s3al_fn_46967, and globals DAT_0120be0a/DAT_0120be0f/DAT_0120be10 before calling Mixer_Init.
@@ -96052,6 +96982,11 @@ inline constexpr uint32_t rw_audio_core_TimeStretch_OverlapAdd = 46786u;
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP VuMeter descriptor slot -4 returns fixed instance size 0x150 bytes.
 // RVAs: retail_167=0x00AF8A30, steam_167=0x00AF7D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_VuMeter_GetSize = 46791u;
+
+// [function] AudioDsp_VuMeter_GetName | uint32_t AudioDsp_VuMeter_GetName(void)
+// Wave 110: parallel .obj translation-unit class clusters B: Returns static pointer 0x11a8954 for AudioDsp plugin string 'VuMeter' (registered by 0x00AD6C90).
+// RVAs: retail_167=0x00AF8A40, steam_167=0x00AF7D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDsp_VuMeter_GetName = 46792u;
 
 // [function] AudioDsp_VuMeter_Reset | void AudioDsp_VuMeter_Reset(void)
 // Wave 100: parallel Audio DSP/SND/EALayer3 & On2 VP6/FLV/CRT functions: Between AudioDsp_VuMeter_GetSize (0x00AF8A30) and AudioDsp_VuMeter_Process (0x00AF8B00) and called by AudioDsp_VuMeter_Init; zeroes 18 (0x12) meter accumulators at this+0x40 (stride 8) and state fields at this+0xe8..0x140.
