@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 23u;
+inline constexpr uint32_t kDatabaseRevision = 24u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -17458,6 +17458,11 @@ inline constexpr uint32_t PackedFile_AccessResourceOrTestPresence = 5827u;
 // RVAs: retail_167=0x000A9C70, steam_167=0x000A9950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedFile_LoadIndex = 5828u;
 
+// [function] DBPF_PackedFile_WriteCompactLocked | uint8_t DBPF_PackedFile_WriteCompactLocked(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Acquires g_PackedFileLock, calls DBPF_PackedFile_WriteCompact, releases lock
+// RVAs: retail_167=0x000A9E40, steam_167=0x000A9B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DBPF_PackedFile_WriteCompactLocked = 5829u;
+
 // [function] DbpfIndex_WriteBuffer | undefined1 DbpfIndex_WriteBuffer(void * this, undefined4 * outBuffer, undefined4 * outBytes, uint option)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000AAE50, steam_167=0x000AABB0, ea_169=unmapped, origin_169=unmapped
@@ -17693,6 +17698,11 @@ inline constexpr uint32_t FileReadStream_GetAvailable = 6818u;
 // RVAs: retail_167=0x000DBB40, steam_167=0x000DB970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FileReadStream_Construct = 6822u;
 
+// [function] EAIO_FileExistsW | uint32_t EAIO_FileExistsW(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Checks wide file path via KERNEL32!GetFileAttributesW
+// RVAs: retail_167=0x000DBD70, steam_167=0x000DBBA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_FileExistsW = 6828u;
+
 // [function] EAIO_GetSpecialFolderPathW | uint32_t EAIO_GetSpecialFolderPathW(int param_1,short *param_2,char param_3,uint32_t param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resolves Windows special folder via SHELL32!SHGetFolderPathW
 // RVAs: retail_167=0x000DC2D0, steam_167=0x000DC100, ea_169=unmapped, origin_169=unmapped
@@ -17793,6 +17803,11 @@ inline constexpr uint32_t ThreadIdentity_GetCurrentCachedHandle = 6987u;
 // RVAs: retail_167=0x000E1840, steam_167=0x000E1330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_GetTickCount = 6988u;
 
+// [function] DualModeLock_Destruct | void DualModeLock_Destruct(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Closes mutex handle or deletes CRITICAL_SECTION for DualModeLock
+// RVAs: retail_167=0x000E1B80, steam_167=0x000E1670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DualModeLock_Destruct = 6995u;
+
 // [function] DualModeLock_AcquireUntilTick
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000E1C00, steam_167=0x000E16F0, ea_169=unmapped, origin_169=unmapped
@@ -17822,6 +17837,11 @@ inline constexpr uint32_t Memory_FreeIfNonNull = 7090u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Debug-tagged allocator wrapper forwarding (size, flags) to GeneralAllocator_Malloc
 // RVAs: retail_167=0x000E4500, steam_167=0x000E3F90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAAllocator_AllocTagged = 7091u;
+
+// [function] EAAllocator_Memalign | void EAAllocator_Memalign(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Delegates aligned allocation to GeneralAllocator_Memalign
+// RVAs: retail_167=0x000E4520, steam_167=0x000E3FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAAllocator_Memalign = 7092u;
 
 // [function] Clipboard_SetData | uint8_t Clipboard_SetData(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] OpenClipboard -> EmptyClipboard -> SetClipboardData -> CloseClipboard
@@ -18042,6 +18062,11 @@ inline constexpr uint32_t BytePrefix_CompareCaseSensitive = 7560u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000FEC40, steam_167=0x000FEA70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NumericText_ParseSignedOrUnsigned64 = 7576u;
+
+// [function] NumericText_ParseInt64 | void NumericText_ParseInt64(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls NumericText_ParseSignedOrUnsigned64(..., 0)
+// RVAs: retail_167=0x000FEF20, steam_167=0x000FED50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NumericText_ParseInt64 = 7577u;
 
 // [function] NumericText_ParseUnsigned64 | ulonglong __cdecl NumericText_ParseUnsigned64(ushort * text, ushort * * outEnd, uint radix)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19443,6 +19468,11 @@ inline constexpr uint32_t LayoutXml_ReadAuthoredArray = 9568u;
 // RVAs: retail_167=0x0014B600, steam_167=0x0014B290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LayoutXml_ApplyAuthoredProperty = 9570u;
 
+// [function] UTFWin_XmlReader_DeletingDtor | void UTFWin_XmlReader_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor wrapping UTFWin_XmlReader_dtor
+// RVAs: retail_167=0x0014BAF0, steam_167=0x0014B780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFWin_XmlReader_DeletingDtor = 9573u;
+
 // [function] LayoutXml_ReadObjectProperties | bool __thiscall LayoutXml_ReadObjectProperties(void * propertyContext, void * pendingReferences)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0014BC00, steam_167=0x0014B890, ea_169=unmapped, origin_169=unmapped
@@ -19482,6 +19512,21 @@ inline constexpr uint32_t Matrix4_InvertWithReplicatedDeterminant = 9795u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001684B0, steam_167=0x00165700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamReader_ReadUInt32Into = 9814u;
+
+// [function] StreamWriter_WriteUInt32Checked | void StreamWriter_WriteUInt32Checked(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_WriteUInt32 + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x00165AE0, steam_167=0x00165730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamWriter_WriteUInt32Checked = 9815u;
+
+// [function] StreamReader_ReadBooleanChecked | void StreamReader_ReadBooleanChecked(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_ReadBoolean + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x00165B10, steam_167=0x00165760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamReader_ReadBooleanChecked = 9816u;
+
+// [function] StreamWriter_WriteBooleanChecked | void StreamWriter_WriteBooleanChecked(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_WriteBoolean + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x00165B30, steam_167=0x00165780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamWriter_WriteBooleanChecked = 9817u;
 
 // [function] AnimationController_FinishListenerDispatch | undefined AnimationController_FinishListenerDispatch(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19592,6 +19637,11 @@ inline constexpr uint32_t AnimationSequenceController_DeletingDtor = 9888u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00168510, steam_167=0x001680D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamContext_ReadResourceKey = 9890u;
+
+// [function] StreamWriter_WriteResourceKeyTGIChecked | void StreamWriter_WriteResourceKeyTGIChecked(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_WriteResourceKeyTGI + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x00168540, steam_167=0x00168100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamWriter_WriteResourceKeyTGIChecked = 9891u;
 
 // [function] AnimationClipController_GetAccumulatedTime | float10 AnimationClipController_GetAccumulatedTime(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19727,6 +19777,11 @@ inline constexpr uint32_t Animation_CreateTimeController = 10034u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0016D0E0, steam_167=0x0016CCD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ReadUInt16AndAccumulateStatus = 10058u;
+
+// [function] StreamWriter_WriteUInt16Checked | void StreamWriter_WriteUInt16Checked(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_WriteUInt16 + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x0016D110, steam_167=0x0016CD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamWriter_WriteUInt16Checked = 10059u;
 
 // [function] Word32Vector_Resize | void __thiscall Word32Vector_Resize(uint elementCount)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22308,6 +22363,11 @@ inline constexpr uint32_t StreamReader_ReadByteInto = 12982u;
 // RVAs: retail_167=0x0019FDB0, steam_167=0x001FE3A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamContext_WriteByte = 12983u;
 
+// [function] StreamReader_ReadUInt64Checked | void StreamReader_ReadUInt64Checked(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_ReadUInt64 + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x001FE990, steam_167=0x001FE3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamReader_ReadUInt64Checked = 12984u;
+
 // [function] TextureCompositorResource_VSlot3 | void TextureCompositorResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for TextureCompositorResource
 // RVAs: retail_167=0x001FEB50, steam_167=0x001FE580, ea_169=unmapped, origin_169=unmapped
@@ -22733,6 +22793,11 @@ inline constexpr uint32_t TextureFormat_TightRowBytes = 13495u;
 // RVAs: retail_167=0x00217FE0, steam_167=0x00217890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureFormat_AlignedRowBytes = 13496u;
 
+// [function] TextureFormat_GetFirstField | uint32_t TextureFormat_GetFirstField(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns first uint32 field from TextureFormat_FindDescriptor
+// RVAs: retail_167=0x00218BB0, steam_167=0x00218470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextureFormat_GetFirstField = 13520u;
+
 // [function] MipDimensions_ShiftAndClampOne | void MipDimensions_ShiftAndClampOne(uint width, uint height, uint shiftWord, uint * outputWidth, uint * outputHeight)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002194F0, steam_167=0x00218DB0, ea_169=unmapped, origin_169=unmapped
@@ -22818,6 +22883,11 @@ inline constexpr uint32_t PortalLocalPosition_Distance = 13741u;
 // RVAs: retail_167=0x00225050, steam_167=0x00224850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Portal_BypassesEndPositionCheck = 13742u;
 
+// [function] Footprint_DeletingDtor | void Footprint_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor wrapping Footprint_Dtor
+// RVAs: retail_167=0x00225620, steam_167=0x00224DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Footprint_DeletingDtor = 13757u;
+
 // [function] PrivateFootprint_DeletingDtor | void PrivateFootprint_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor for PrivateFootprint (param_1 & 1)
 // RVAs: retail_167=0x002256D0, steam_167=0x00224E80, ea_169=unmapped, origin_169=unmapped
@@ -22832,6 +22902,16 @@ inline constexpr uint32_t ves_icall_System_Diagnostics_Process_ExitTime_internal
 // [verified: disassembly] Scalar deleting destructor in vt_AStarHeuristicZero
 // RVAs: retail_167=0x00808950, steam_167=0x00224F80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AStarHeuristicZero_DeletingDtor = 13774u;
+
+// [function] LotFloorFootprint_DeletingDtor | void LotFloorFootprint_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor wrapping LotFloorFootprint_Destruct
+// RVAs: retail_167=0x002258E0, steam_167=0x002250C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotFloorFootprint_DeletingDtor = 13781u;
+
+// [function] LotWallFootprint_DeletingDtor | void LotWallFootprint_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor wrapping LotWallFootprint_Destruct
+// RVAs: retail_167=0x00225940, steam_167=0x00225120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotWallFootprint_DeletingDtor = 13784u;
 
 // [function] RoutingSearchPath_DeletingDtor | void * __thiscall RoutingSearchPath_DeletingDtor(void *this, uint32_t flags)
 // [verified: disassembly] Scalar deleting destructor in vt_RoutingSearchPath
@@ -24938,6 +25018,11 @@ inline constexpr uint32_t TextureProxy_HasUntaggedResource = 17468u;
 // RVAs: retail_167=0x00322EF0, steam_167=0x00322F50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureProxy_SubmitKey = 17471u;
 
+// [function] TextureProxy_SubmitDdsName | void TextureProxy_SubmitDdsName(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Parses DDS ResourceKey (0x00B2D882) and calls TextureProxy_SubmitKey
+// RVAs: retail_167=0x00323070, steam_167=0x003230D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextureProxy_SubmitDdsName = 17476u;
+
 // [function] RendererTexCompositor_Construct | void RendererTexCompositor_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_RendererTexCompositor (Renderer/Material/TexCompositor)
 // RVAs: retail_167=0x003232A0, steam_167=0x00323310, ea_169=unmapped, origin_169=unmapped
@@ -26168,6 +26253,16 @@ inline constexpr uint32_t VectorPair_CopyAlignedXYZToPackedXYZ = 18653u;
 // RVAs: retail_167=0x0036C220, steam_167=0x0036C160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Matrix44_CopyNativeToScriptFields = 18654u;
 
+// [function] World_CreateObjectByNameHash | void World_CreateObjectByNameHash(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resolves GUID via NameGuidMapService and invokes world object manager create (OBJD 0x319E4F1D)
+// RVAs: retail_167=0x0036D250, steam_167=0x0036D190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_CreateObjectByNameHash = 18684u;
+
+// [function] World_DestroyObjectByGuid | void World_DestroyObjectByGuid(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Removes object from world object manager slot+0x0C and World_RemoveObjectFromObjectManager
+// RVAs: retail_167=0x0036D2A0, steam_167=0x0036D1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DestroyObjectByGuid = 18685u;
+
 // [function] GetNativeRegistrationTable_Simulator | undefined __stdcall GetNativeRegistrationTable_Simulator(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0036E3D0, steam_167=0x0036E310, ea_169=unmapped, origin_169=unmapped
@@ -26523,10 +26618,25 @@ inline constexpr uint32_t ObjectPlacement_AdmitCreatedOwner = 18958u;
 // RVAs: retail_167=0x00399910, steam_167=0x00399540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialParams_AppendEntryPayload = 18982u;
 
+// [function] MaterialParams_AppendType1ByHash | void MaterialParams_AppendType1ByHash(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls MaterialParams_AppendEntryPayload(hash, 1, data, size)
+// RVAs: retail_167=0x003999D0, steam_167=0x00399600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialParams_AppendType1ByHash = 18983u;
+
 // [function] MaterialParams_AppendTextureKey | undefined __thiscall MaterialParams_AppendTextureKey(void * this, undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00399A30, steam_167=0x00399660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialParams_AppendTextureKey = 18986u;
+
+// [function] MaterialParams_AppendByteType5 | void MaterialParams_AppendByteType5(uint32_t param_1,uint8_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls MaterialParams_AppendEntryPayload(hash, 5, &val, 1)
+// RVAs: retail_167=0x00399AB0, steam_167=0x003996E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialParams_AppendByteType5 = 18988u;
+
+// [function] MaterialParams_AppendType1ByName | void MaterialParams_AppendType1ByName(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Hashes name via HashLowercasedCStringFNV1 then appends type-1 payload
+// RVAs: retail_167=0x00399AD0, steam_167=0x00399700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialParams_AppendType1ByName = 18989u;
 
 // [function] ShaderBytecode_CreateVertexObject | undefined1 ShaderBytecode_CreateVertexObject(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27228,6 +27338,16 @@ inline constexpr uint32_t NativePropertyStream_ReadBoolean = 19930u;
 // RVAs: retail_167=0x003D5210, steam_167=0x003D4EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NativePropertyStream_ReadInt32 = 19931u;
 
+// [function] NativePropertyStream_ReadUInt64Entry | uint8_t NativePropertyStream_ReadUInt64Entry(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Seeks encoded entry (key^0x071568E6) and reads uint64
+// RVAs: retail_167=0x003D5260, steam_167=0x003D4F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NativePropertyStream_ReadUInt64Entry = 19932u;
+
+// [function] NativePropertyStream_ReadByteEntry | uint32_t NativePropertyStream_ReadByteEntry(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Seeks encoded entry (key^0x52DF1177) and reads byte
+// RVAs: retail_167=0x003D52B0, steam_167=0x003D4F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NativePropertyStream_ReadByteEntry = 19933u;
+
 // [function] NativePropertyStream_ReadUInt16 | undefined1 __thiscall NativePropertyStream_ReadUInt16(void * this, undefined4 param_1, ushort * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D5300, steam_167=0x003D4FD0, ea_169=unmapped, origin_169=unmapped
@@ -27267,6 +27387,11 @@ inline constexpr uint32_t NativePropertyStream_ReadSingleArray = 19941u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D5640, steam_167=0x003D5310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NativePropertyStream_ReadByteString = 19942u;
+
+// [function] NativePropertyStream_ReadUtf16Entry | uint8_t NativePropertyStream_ReadUtf16Entry(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Seeks encoded entry (key^0x15196597) and reads UTF-16 string
+// RVAs: retail_167=0x003D5680, steam_167=0x003D5350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NativePropertyStream_ReadUtf16Entry = 19943u;
 
 // [function] NativePropertyStream_OpenIndex | undefined4 __thiscall NativePropertyStream_OpenIndex(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29513,6 +29638,11 @@ inline constexpr uint32_t Lot_IsSignedTileInBounds = 22350u;
 // RVAs: retail_167=0x00469790, steam_167=0x0046A180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioCustomUserPlayer_Destruct = 22371u;
 
+// [function] AudioCustomUserPlayer_DeletingDtor | void AudioCustomUserPlayer_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor wrapping AudioCustomUserPlayer_Destruct
+// RVAs: retail_167=0x00469830, steam_167=0x0046A220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioCustomUserPlayer_DeletingDtor = 22372u;
+
 // [function] AudioView_QueryFilteredSegmentHit | undefined4 __cdecl AudioView_QueryFilteredSegmentHit(float * param_1, float * param_2, undefined4 param_3, float * param_4, char param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0046C530, steam_167=0x0046CF40, ea_169=unmapped, origin_169=unmapped
@@ -31323,6 +31453,11 @@ inline constexpr uint32_t Object_Dtor = 25569u;
 // RVAs: retail_167=0x00534640, steam_167=0x00535B50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectComponents_WriteSelectedState = 25570u;
 
+// [function] StreamWriter_WriteUInt64VectorChecked | uint8_t StreamWriter_WriteUInt64VectorChecked(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Writes uint32 count then uint64 array via Stream_WriteUInt64ArrayByByteOrder
+// RVAs: retail_167=0x00534880, steam_167=0x00535D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamWriter_WriteUInt64VectorChecked = 25574u;
+
 // [function] Inventory_ReadObjectIdVector | undefined1 __thiscall Inventory_ReadObjectIdVector(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00535560, steam_167=0x00536B30, ea_169=unmapped, origin_169=unmapped
@@ -32247,6 +32382,16 @@ inline constexpr uint32_t PhysicsComponent_GetDescriptor = 26053u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[4] (DescriptorCallback4) for PhysicsComponent
 // RVAs: retail_167=0x0054C430, steam_167=0x0054D9D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PhysicsComponent_DescriptorCallback4 = 26054u;
+
+// [function] StreamReader_ReadBooleanWithFlag | uint8_t StreamReader_ReadBooleanWithFlag(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Sets flag+0x0C=1, reads bool via Stream_ReadBoolean, accumulates status
+// RVAs: retail_167=0x0054C480, steam_167=0x0054DA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamReader_ReadBooleanWithFlag = 26056u;
+
+// [function] StreamWriter_WriteBooleanCheckedAlt | uint8_t StreamWriter_WriteBooleanCheckedAlt(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Stream_WriteBoolean + StreamReader_AccumulateStatus
+// RVAs: retail_167=0x0054C4C0, steam_167=0x0054DA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamWriter_WriteBooleanCheckedAlt = 26057u;
 
 // [function] Objects_SetVisibleForLOS | void Objects_SetVisibleForLOS(char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Objects_SetVisibleForLOS (callers=1)
@@ -35767,6 +35912,11 @@ inline constexpr uint32_t FloorManager_TileHasOtherCutoutOwner = 31514u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0068E090, steam_167=0x0068FA40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FloorManager_AllPatternParts = 31515u;
+
+// [function] FloorManager_TestPatternPartsDefault | void FloorManager_TestPatternPartsDefault(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Calls FloorManager_TestPatternParts(a, b, 0, c)
+// RVAs: retail_167=0x0068E0B0, steam_167=0x0068FA60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FloorManager_TestPatternPartsDefault = 31516u;
 
 // [function] LotLevelSurface_TestCellMask | uint LotLevelSurface_TestCellMask(void * this, char * param_1, byte param_2, undefined4 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41913,6 +42063,11 @@ inline constexpr uint32_t CopyUInt64ValuesToArrayPayload = 40494u;
 // RVAs: retail_167=0x00971750, steam_167=0x00971580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MonoScriptHost_UnpublishAndDestroy = 40503u;
 
+// [function] GeneralAllocator_ReallocOrMallocOrFree | uint32_t GeneralAllocator_ReallocOrMallocOrFree(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Standard realloc wrapper over GeneralAllocator_Malloc/Realloc/Free
+// RVAs: retail_167=0x00971A20, steam_167=0x00971860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocator_ReallocOrMallocOrFree = 40510u;
+
 // [function] AppendNativeClassDescriptor | undefined __thiscall AppendNativeClassDescriptor(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009744E0, steam_167=0x00974200, ea_169=unmapped, origin_169=unmapped
@@ -42237,6 +42392,11 @@ inline constexpr uint32_t mono_g_markup_parse_context_parse = 44102u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: finalizes GMarkupParseContext
 // RVAs: retail_167=0x00A46CE0, steam_167=0x00A469F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_markup_parse_context_end_parse = 44103u;
+
+// [function] g_memdup | int g_memdup(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib: allocates size bytes via g_malloc and copies src via memcpy
+// RVAs: retail_167=0x00A46D10, steam_167=0x00A46A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_memdup = 44104u;
 
 // [function] j_getenv
 // [verified: disassembly] Direct IAT import thunk to msvcr80.dll!getenv
@@ -42627,6 +42787,11 @@ inline constexpr uint32_t mono_gc_base_init = 44535u;
 // [verified: script binding table] Mono corlib internal call: System.GC::CollectionCount
 // RVAs: retail_167=0x00A69940, steam_167=0x00A69660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_GC_CollectionCount = 44537u;
+
+// [function] mono_gc_get_used_size | int mono_gc_get_used_size(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Mono: returns GC_get_heap_size() - GC_get_free_bytes()
+// RVAs: retail_167=0x00A69950, steam_167=0x00A69670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t mono_gc_get_used_size = 44538u;
 
 // [function] j_GC_disable | void j_GC_disable(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to GC_disable (0x00A4E2D0)
@@ -48293,6 +48458,11 @@ inline constexpr uint32_t LuaSocket_auxiliar_newclass = 48619u;
 // RVAs: retail_167=0x00B67970, steam_167=0x00B66FD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_udp_tostring = 48620u;
 
+// [function] auxiliar_setclass | void auxiliar_setclass(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket auxiliar.c: sets metatable from LUA_REGISTRYINDEX by classname
+// RVAs: retail_167=0x00B67AC0, steam_167=0x00B67120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t auxiliar_setclass = 48623u;
+
 // [function] LuaSocket_auxiliar_checkclass | int LuaSocket_auxiliar_checkclass(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: checks userdata class ('%.35s expected')
 // RVAs: retail_167=0x00B67B50, steam_167=0x00B671B0, ea_169=unmapped, origin_169=unmapped
@@ -48302,6 +48472,11 @@ inline constexpr uint32_t LuaSocket_auxiliar_checkclass = 48625u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: checks userdata group ('%.35s expected')
 // RVAs: retail_167=0x00B67BA0, steam_167=0x00B67200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_auxiliar_checkgroup = 48626u;
+
+// [function] socket_destroy | void socket_destroy(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c: sets blocking mode via ioctlsocket(FIONBIO,0) then closesocket
+// RVAs: retail_167=0x00B68460, steam_167=0x00B67AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t socket_destroy = 48641u;
 
 // [function] LuaSocket_inet_trystrerror | void * LuaSocket_inet_trystrerror(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: DNS error string lookup ('host not found')
