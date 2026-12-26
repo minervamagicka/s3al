@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 58,
+  "db_revision": 59,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -44552,6 +44552,20 @@
       }
     },
     {
+      "id": 3195,
+      "name": "RWFS_Request_InitAndQueue",
+      "cpp_identifier": "RWFS_Request_InitAndQueue",
+      "kind": "function",
+      "signature": "void RWFS_Request_InitAndQueue(char *param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Initializes RWFS request fields, allocates and copies the path via RwFileSystem_Manager_Allocate and j_memcpy, and queues via RwCore_FilesystemManager_Get and RWFS_QueueRequest (near RWFS_ReadRequest_Init).",
+      "rvas": {
+        "retail_167": "0x00001500",
+        "steam_167": "0x00001500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3210,
       "name": "RWFS_IOThread_Main",
       "cpp_identifier": "RWFS_IOThread_Main",
@@ -47086,6 +47100,20 @@
       }
     },
     {
+      "id": 3698,
+      "name": "IMEMsgData_ReadComposition",
+      "cpp_identifier": "IMEMsgData_ReadComposition",
+      "kind": "function",
+      "signature": "void IMEMsgData_ReadComposition(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called from IMEMsgData_Alloc with WM_IME_COMPOSITION (0x10f); reads GCS_COMPATTR (0x10) via j_ImmGetContext, j_ImmGetCompositionStringW, ByteVector_ResizeZeroed, and j_ImmReleaseContext.",
+      "rvas": {
+        "retail_167": "0x00012EC0",
+        "steam_167": "0x00012EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3703,
       "name": "EAApp_IMEStringDataVector_Resize",
       "cpp_identifier": "EAApp_IMEStringDataVector_Resize",
@@ -47198,6 +47226,20 @@
       }
     },
     {
+      "id": 3743,
+      "name": "EAGimex_GIF_Parse",
+      "cpp_identifier": "EAGimex_GIF_Parse",
+      "kind": "function",
+      "signature": "int * EAGimex_GIF_Parse(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): EA Gimex GIF stream parser that seeks to 0, calls EAGimex_GIF_Open, reads bytes via EAIO_IStream_ReadBytes dispatching on GIF extension ('!') and image separator (','), and frees via EAGimex_gfree.",
+      "rvas": {
+        "retail_167": "0x00016A10",
+        "steam_167": "0x00016A30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3755,
       "name": "EAGimex_PNG_about",
       "cpp_identifier": "EAGimex_PNG_about",
@@ -47212,6 +47254,62 @@
       }
     },
     {
+      "id": 3757,
+      "name": "EAGimex_PNG_open",
+      "cpp_identifier": "EAGimex_PNG_open",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_PNG_open(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Calls png_create_read_struct_2, png_read_info, and sets PNG FourCC 0x00504e47 with libpng version string '1.0.5' right after EAGimex_PNG_about.",
+      "rvas": {
+        "retail_167": "0x000175D0",
+        "steam_167": "0x000175F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3758,
+      "name": "EAGimex_PNG_info",
+      "cpp_identifier": "EAGimex_PNG_info",
+      "kind": "function",
+      "signature": "uint32_t * EAGimex_PNG_info(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Allocates a 0x2a70-byte zeroed GINFO struct via EAGimex_galloc, switches on libpng color type and bit depth, and queries metadata via png_get_text_count, png_get_x_pixels_per_meter, and png_get_tRNS.",
+      "rvas": {
+        "retail_167": "0x00017700",
+        "steam_167": "0x00017720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3759,
+      "name": "EAGimex_PNG_read",
+      "cpp_identifier": "EAGimex_PNG_read",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_PNG_read(int param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Creates libpng read struct ('1.0.5'), seeks via EAGimex_StreamSeek, reads PNG header, and applies png_set_swap/strip_16/packing/strip_alpha/gray_to_rgb/rgb_to_gray transforms.",
+      "rvas": {
+        "retail_167": "0x000179F0",
+        "steam_167": "0x00017A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3763,
+      "name": "EAGimex_PNG_write",
+      "cpp_identifier": "EAGimex_PNG_write",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_PNG_write(int param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Creates libpng write struct ('1.0.5'), binds write callback, calls png_write_info/png_write_end, and destroys the write struct.",
+      "rvas": {
+        "retail_167": "0x00017EE0",
+        "steam_167": "0x00017F00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3768,
       "name": "EAGimex_TGA_About",
       "cpp_identifier": "EAGimex_TGA_About",
@@ -47221,6 +47319,20 @@
       "rvas": {
         "retail_167": "0x00018810",
         "steam_167": "0x00018830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3772,
+      "name": "EAGimex_TGA_Read",
+      "cpp_identifier": "EAGimex_TGA_Read",
+      "kind": "function",
+      "signature": "uint32_t EAGimex_TGA_Read(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): EA Gimex TGA reader that reads the 18-byte (0x12) header via EAIO_IStream_ReadBytes, checks top-left (0x2000) and horizontal-flip (0x10) descriptor flags, allocates via EAGimex_galloc, and decodes scanlines.",
+      "rvas": {
+        "retail_167": "0x00018F50",
+        "steam_167": "0x00018F70",
         "ea_169": null,
         "origin_169": null
       }
@@ -62640,6 +62752,62 @@
       }
     },
     {
+      "id": 5478,
+      "name": "T2K_Glyph_ReadFromGlyf",
+      "cpp_identifier": "T2K_Glyph_ReadFromGlyf",
+      "kind": "function",
+      "signature": "uint32_t * T2K_Glyph_ReadFromGlyf(char param_1,short param_2,short param_3,short param_4,short param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Parses a TrueType 'glyf' table glyph by allocating a glyph via s3al_fn_5506 and reading contour count and bounding box shorts with T2K_InputStream_ReadInt16; called by 0x00098D00 after looking up tag 0x676c7966 ('glyf').",
+      "rvas": {
+        "retail_167": "0x00097CB0",
+        "steam_167": "0x00097DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5481,
+      "name": "T2K_ReadNameTableString",
+      "cpp_identifier": "T2K_ReadNameTableString",
+      "kind": "function",
+      "signature": "void T2K_ReadNameTableString(int *param_1,short param_2,short param_3,uint32_t *param_4,uint32_t *param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by T2K_SetNameString; searches the sfnt directory table for tag 0x6e616d65 ('name'), opens a T2K_InputStream_NewSubStream, and reads the matching name record into the output pointers.",
+      "rvas": {
+        "retail_167": "0x00098920",
+        "steam_167": "0x00098A30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5483,
+      "name": "T2K_Font_LoadGlyph",
+      "cpp_identifier": "T2K_Font_LoadGlyph",
+      "kind": "function",
+      "signature": "int T2K_Font_LoadGlyph(int param_1,int param_2,uint32_t param_3,uint16_t *param_4,uint16_t *param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Top-level T2K glyph loader dispatching to CFF_LoadGlyph, Type1_LoadGlyph, format 0x7d2, or the 'glyf' table (0x676c7966) via s3al_fn_5478, then writing the glyph index to offset 0x76.",
+      "rvas": {
+        "retail_167": "0x00098D00",
+        "steam_167": "0x00098E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5493,
+      "name": "T2K_Cmap_Create",
+      "cpp_identifier": "T2K_Cmap_Create",
+      "kind": "function",
+      "signature": "uint32_t * T2K_Cmap_Create(uint32_t param_1,short param_2,short param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Allocates and reads a TrueType cmap table (0x38-byte header, version and table count via T2K_InputStream_ReadInt16, and count 8-byte encoding records) given preferred platform/encoding shorts.",
+      "rvas": {
+        "retail_167": "0x00099A00",
+        "steam_167": "0x00099B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5519,
       "name": "Int16HashTable_FindByString",
       "cpp_identifier": "Int16HashTable_FindByString",
@@ -65888,6 +66056,20 @@
       }
     },
     {
+      "id": 6184,
+      "name": "UTFXML_XmlReader_ParseReference",
+      "cpp_identifier": "UTFXML_XmlReader_ParseReference",
+      "kind": "function",
+      "signature": "bool UTFXML_XmlReader_ParseReference(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UTFXML_XmlReader_ParseElement and UTFXML_XmlReader_Read; branches on '#' (0x23) for numeric character references, otherwise parses an entity name via UTFXML_XmlReader_ParseEntityRef and looks it up with EASTL_StringHashTable_Find.",
+      "rvas": {
+        "retail_167": "0x000B7360",
+        "steam_167": "0x000B7090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6185,
       "name": "UTFXML_XmlReader_Destruct",
       "cpp_identifier": "UTFXML_XmlReader_Destruct",
@@ -67316,6 +67498,20 @@
       }
     },
     {
+      "id": 6359,
+      "name": "Expat_normal_scanLt",
+      "cpp_identifier": "Expat_normal_scanLt",
+      "kind": "function",
+      "signature": "uint32_t Expat_normal_scanLt(uint32_t *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Matches Expat xmltok_impl.c PREFIX(scanLt): returns XML_TOK_PARTIAL (-1) at end, handles BT_LEAD2/3/4 (cases 5-7) with XML_TOK_PARTIAL_CHAR (-2) and enc name callbacks, BT_QUEST (0xf), and calls Expat_normal_scanPi/scanCdataSection/scanComm",
+      "rvas": {
+        "retail_167": "0x000C3230",
+        "steam_167": "0x000C2E20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6387,
       "name": "Expat_little2_scanComment",
       "cpp_identifier": "Expat_little2_scanComment",
@@ -67442,6 +67638,20 @@
       }
     },
     {
+      "id": 6398,
+      "name": "Expat_little2_scanLt",
+      "cpp_identifier": "Expat_little2_scanLt",
+      "kind": "function",
+      "signature": "uint32_t Expat_little2_scanLt(int param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Expat xmltok_impl.c scanLt for UTF-16LE (little2): checks end-of-buffer (-1) and partial-char cases 5-7 (-2) before dispatching to Expat_little2_scanPi, scanCdataSection, scanComment, and scanEndTag.",
+      "rvas": {
+        "retail_167": "0x000C6A90",
+        "steam_167": "0x000C6680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6415,
       "name": "Expat_big2_scanComment",
       "cpp_identifier": "Expat_big2_scanComment",
@@ -67563,6 +67773,20 @@
       "rvas": {
         "retail_167": "0x000C9250",
         "steam_167": "0x000C8E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6426,
+      "name": "Expat_big2_scanLt",
+      "cpp_identifier": "Expat_big2_scanLt",
+      "kind": "function",
+      "signature": "uint32_t Expat_big2_scanLt(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Expat xmltok_impl.c scanLt for UTF-16BE (big2): checks end-of-buffer (-1) and partial-char cases 5-7 (-2) before dispatching to Expat_big2_scanPi (case 0xf), scanCdataSection, scanComment, and scanEndTag.",
+      "rvas": {
+        "retail_167": "0x000C99A0",
+        "steam_167": "0x000C9590",
         "ea_169": null,
         "origin_169": null
       }
@@ -67703,6 +67927,34 @@
       "rvas": {
         "retail_167": "0x000CCCA0",
         "steam_167": "0x000CC870",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6494,
+      "name": "DWARF2_ReadDataForm",
+      "cpp_identifier": "DWARF2_ReadDataForm",
+      "kind": "function",
+      "signature": "uint32_t DWARF2_ReadDataForm(uint32_t param_1,int param_2,uint32_t *param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Dispatches on DWARF DW_FORM_* data codes (0x05=data2, 0x06=data4, 0x07=data8, 0x0b=data1, 0x0d=sdata) using Stream_ReadUInt16/32/64 and Stream_ReadByte.",
+      "rvas": {
+        "retail_167": "0x000CD590",
+        "steam_167": "0x000CD160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6495,
+      "name": "DWARF2_ReadRefForm",
+      "cpp_identifier": "DWARF2_ReadRefForm",
+      "kind": "function",
+      "signature": "uint32_t DWARF2_ReadRefForm(uint32_t param_1,int param_2,uint32_t *param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Dispatches on DWARF DW_FORM_ref* codes (0x10=ref_addr checking 4-byte address size at +0x54c, 0x11=ref1, 0x12=ref2) adding the compilation-unit base offset from +0x550 via Stream_ReadUInt16/32/64 and Stream_ReadByte.",
+      "rvas": {
+        "retail_167": "0x000CD700",
+        "steam_167": "0x000CD2D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -71516,6 +71768,20 @@
       }
     },
     {
+      "id": 7004,
+      "name": "EAThreadPool_WaitForJob",
+      "cpp_identifier": "EAThreadPool_WaitForJob",
+      "kind": "function",
+      "signature": "uint32_t EAThreadPool_WaitForJob(int param_1,uint32_t *param_2,uint32_t *param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by EAThreadPool_Shutdown with -1; acquires lock 0x00fb9988, scans pending (+0xdc) and active (+0xcc) job lists for the target ID, tracks 0xfffffffe while running, and waits using GetTickCount and Sleep.",
+      "rvas": {
+        "retail_167": "0x000E1E70",
+        "steam_167": "0x000E1960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7007,
       "name": "EAThreadPool_Shutdown",
       "cpp_identifier": "EAThreadPool_Shutdown",
@@ -72463,6 +72729,20 @@
       "rvas": {
         "retail_167": "0x000E7EB0",
         "steam_167": "0x000E7960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7155,
+      "name": "GeneralAllocatorDebug_Malloc",
+      "cpp_identifier": "GeneralAllocatorDebug_Malloc",
+      "kind": "function",
+      "signature": "int GeneralAllocatorDebug_Malloc(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): PPMalloc debug allocator malloc that locks the mutex at +0x4e4, adds debug header overhead via s3al_fn_7145, calls GeneralAllocator_MallocCore, and retries after GeneralAllocatorDebug_FreeDelayedFreeList; neighbor of GeneralAllocatorDebug_M",
+      "rvas": {
+        "retail_167": "0x000E86F0",
+        "steam_167": "0x000E81A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -74507,6 +74787,20 @@
       "rvas": {
         "retail_167": "0x000F9CE0",
         "steam_167": "0x000F9AF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7485,
+      "name": "DateTime_Set",
+      "cpp_identifier": "DateTime_Set",
+      "kind": "function",
+      "signature": "void DateTime_Set(uint32_t param_1,uint32_t param_2,int param_3,int param_4,int param_5,int param_6)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by caller passing struct tm fields (year+0x76c, month+1, day, hour, min, sec), preserves unspecified (-1/0) fields via DateTime_GetParameter and DateTime_IsLeapYear and recomputes epoch seconds using crt_alldvrm/crt_allrem/crt_allmul",
+      "rvas": {
+        "retail_167": "0x000F9F60",
+        "steam_167": "0x000F9D70",
         "ea_169": null,
         "origin_169": null
       }
@@ -77648,6 +77942,20 @@
       }
     },
     {
+      "id": 8194,
+      "name": "WinButton_CalcContentSize",
+      "cpp_identifier": "WinButton_CalcContentSize",
+      "kind": "function",
+      "signature": "uint32_t WinButton_CalcContentSize(float param_1,float *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by WinButton_AutoSize to measure button icon (this+0x204) and caption text (this+0x7c..0x80) using EAText_Typesetter_Reset, SetDefaultTextStyle, and LayoutLine.",
+      "rvas": {
+        "retail_167": "0x00118D70",
+        "steam_167": "0x00118920",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8195,
       "name": "WinButton_AutoSize",
       "cpp_identifier": "WinButton_AutoSize",
@@ -80224,6 +80532,20 @@
       }
     },
     {
+      "id": 8644,
+      "name": "UiGrid_MeasureCellWidth",
+      "cpp_identifier": "UiGrid_MeasureCellWidth",
+      "kind": "function",
+      "signature": "double UiGrid_MeasureCellWidth(uint32_t param_1,uint32_t param_2,float *param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Measures a UiGrid cell width using right-minus-left bounds for drawable cells, EAText_Typesetter for text cells, and fallback field +0x2c8; neighbor of UiGrid_RetireCellPayload.",
+      "rvas": {
+        "retail_167": "0x00128B30",
+        "steam_167": "0x00128660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8654,
       "name": "UiGrid_OnMouseMove",
       "cpp_identifier": "UiGrid_OnMouseMove",
@@ -80429,6 +80751,20 @@
       "rvas": {
         "retail_167": "0x0012BC90",
         "steam_167": "0x0012B890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8727,
+      "name": "UiGrid_MeasureCellHeight",
+      "cpp_identifier": "UiGrid_MeasureCellHeight",
+      "kind": "function",
+      "signature": "double UiGrid_MeasureCellHeight(uint32_t param_1,uint32_t param_2,int *param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Measures a UiGrid cell height using bottom-minus-top bounds for drawable cells, EAText_Typesetter for text cells, and fallback field +0x2cc; neighbor of UiGrid_DeletingDtor.",
+      "rvas": {
+        "retail_167": "0x0012E530",
+        "steam_167": "0x0012E130",
         "ea_169": null,
         "origin_169": null
       }
@@ -84088,6 +84424,20 @@
       }
     },
     {
+      "id": 9222,
+      "name": "WinText_TypesetText",
+      "cpp_identifier": "WinText_TypesetText",
+      "kind": "function",
+      "signature": "uint32_t WinText_TypesetText(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to WinText_DrawSelf, WinText_WritePropertyContext, and WinText_DeletingDtor; acquires the EAText style manager, calls EAText_Typesetter_Reset/SetDefaultTextStyle/AddTextRun on the UTF-16 string at in_ECX+0x7c..0x80, and invokes EAT",
+      "rvas": {
+        "retail_167": "0x0013EBC0",
+        "steam_167": "0x0013E930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9223,
       "name": "WinText_DeletingDtor",
       "cpp_identifier": "WinText_DeletingDtor",
@@ -84685,6 +85035,20 @@
       "rvas": {
         "retail_167": "0x00142DF0",
         "steam_167": "0x00142AE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9347,
+      "name": "UiTextEdit_LayoutParagraph",
+      "cpp_identifier": "UiTextEdit_LayoutParagraph",
+      "kind": "function",
+      "signature": "void UiTextEdit_LayoutParagraph(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Neighbor of UiTextEdit_Init; resets laid-out lines at this+0x568/0x56c, configures EAText_Typesetter with style this+0x2e8, adds a UTF-16 text run from this+0x7c, and loops EAText_Typesetter_ProcessLine.",
+      "rvas": {
+        "retail_167": "0x00142FE0",
+        "steam_167": "0x00142CD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -85427,6 +85791,20 @@
       "rvas": {
         "retail_167": "0x00148820",
         "steam_167": "0x00148510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9476,
+      "name": "WatchWindow_UpdateLayout",
+      "cpp_identifier": "WatchWindow_UpdateLayout",
+      "kind": "function",
+      "signature": "void WatchWindow_UpdateLayout(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by WatchWindow_OnUpdate; resets EAText_Typesetter, sets style at this+0x268, and lays out wide-string entries from the list at this+0x24c/0x250 via EAText_Typesetter_LayoutLine.",
+      "rvas": {
+        "retail_167": "0x00148890",
+        "steam_167": "0x00148580",
         "ea_169": null,
         "origin_169": null
       }
@@ -89646,6 +90024,20 @@
       }
     },
     {
+      "id": 10480,
+      "name": "ClipResource_Clear",
+      "cpp_identifier": "ClipResource_Clear",
+      "kind": "function",
+      "signature": "void ClipResource_Clear(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ClipResource_VSlot5 and ClipResource_VSlot2; acquires DualModeLock(&UNK_00fc40a4), frees all node payloads in the RB-tree at in_ECX+0x30 via EASTL_RBTreeIncrement and GeneralAllocator_Free, releases +0x50, and deletes the virtual ",
+      "rvas": {
+        "retail_167": "0x0017AC70",
+        "steam_167": "0x0017A970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10481,
       "name": "ClipResource_VSlot5",
       "cpp_identifier": "ClipResource_VSlot5",
@@ -90607,6 +90999,20 @@
       "rvas": {
         "retail_167": "0x00182D40",
         "steam_167": "0x00182930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10707,
+      "name": "EffectEventHandler_CreateEffectObject",
+      "cpp_identifier": "EffectEventHandler_CreateEffectObject",
+      "kind": "function",
+      "signature": "uint32_t EffectEventHandler_CreateEffectObject(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called twice by EffectEventHandler_HandleEvent; builds a parameter table with byte-string key 0x8cdb555b, hashes the name with Hash_FNV1_32String, and calls ObjectService_CreateObject with _g_CompBit_Effect | _g_CompBit_Transform.",
+      "rvas": {
+        "retail_167": "0x001838E0",
+        "steam_167": "0x001834D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -93902,6 +94308,20 @@
       }
     },
     {
+      "id": 11237,
+      "name": "StringTableResource_Serialize",
+      "cpp_identifier": "StringTableResource_Serialize",
+      "kind": "function",
+      "signature": "uint32_t StringTableResource_Serialize(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to StringTableResource_Construct and StringTableResource_VSlot2; writes the 'STBL' magic bytes (0x53, 0x54, 0x42, 0x4c), uint16 version 2, and byte 0 via StreamReader_Construct/Stream_WriteBytes/Stream_WriteUInt16/Stream_WriteByte.",
+      "rvas": {
+        "retail_167": "0x001A0090",
+        "steam_167": "0x0019F860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11238,
       "name": "StringTableFactory_VSlot13",
       "cpp_identifier": "StringTableFactory_VSlot13",
@@ -93911,6 +94331,34 @@
       "rvas": {
         "retail_167": "0x001A0220",
         "steam_167": "0x0019F9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11239,
+      "name": "STBL_Load",
+      "cpp_identifier": "STBL_Load",
+      "kind": "function",
+      "signature": "void STBL_Load(uint32_t param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Calls STBL_Clear, reads uint64 key / uint32 length / UTF-16 entries in a loop, inserts via STBL_FindOrInsert, and updates cache size; adjacent to StringTableFactory_VSlot13.",
+      "rvas": {
+        "retail_167": "0x001A0250",
+        "steam_167": "0x0019FA20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11242,
+      "name": "StringTable_Read",
+      "cpp_identifier": "StringTable_Read",
+      "kind": "function",
+      "signature": "bool StringTable_Read(uint8_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Decodes a StringTable resource using UInt128_Equal, DownloadContent_RemapStringKey, and STBL_FindOrInsert immediately before StringTableFactory_VSlot15.",
+      "rvas": {
+        "retail_167": "0x001A05A0",
+        "steam_167": "0x0019FD70",
         "ea_169": null,
         "origin_169": null
       }
@@ -95106,6 +95554,20 @@
       }
     },
     {
+      "id": 11434,
+      "name": "CASPartCacheService_LoadCache",
+      "cpp_identifier": "CASPartCacheService_LoadCache",
+      "kind": "function",
+      "signature": "uint8_t CASPartCacheService_LoadCache(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Loads version 1 CAS part cache entries via StreamReader, ticks WorldLoad_ProgressTick, and initializes CAS_CacheMap_Init between CASPartCacheService_DeletingDtor and CASPartCacheService_ValidateCache.",
+      "rvas": {
+        "retail_167": "0x001AEF30",
+        "steam_167": "0x001AE6C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11435,
       "name": "CASPartCacheService_ValidateCache",
       "cpp_identifier": "CASPartCacheService_ValidateCache",
@@ -95129,6 +95591,20 @@
       "rvas": {
         "retail_167": "0x001AF2B0",
         "steam_167": "0x001AEA40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11438,
+      "name": "CASPartCacheService_BuildCache",
+      "cpp_identifier": "CASPartCacheService_BuildCache",
+      "kind": "function",
+      "signature": "uint32_t CASPartCacheService_BuildCache(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CASPartCacheService_Init; invokes CASPartCacheService_AddSeedParts and CAS_CacheMap_Init, then scans content sources with WorldLoad_ProgressTick and DownloadContent_ContentSource_ScanDBList.",
+      "rvas": {
+        "retail_167": "0x001AF4D0",
+        "steam_167": "0x001AEC60",
         "ea_169": null,
         "origin_169": null
       }
@@ -96282,6 +96758,20 @@
       }
     },
     {
+      "id": 11721,
+      "name": "CAS_CompositorCache_Load",
+      "cpp_identifier": "CAS_CompositorCache_Load",
+      "kind": "function",
+      "signature": "char CAS_CompositorCache_Load(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CASCompositorCache_Fn next to CAS_CompositorCache_Destruct; frees the intrusive node list and reads cache entries via Stream_ReadResourceKeyTGI.",
+      "rvas": {
+        "retail_167": "0x001BC640",
+        "steam_167": "0x001BBDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11722,
       "name": "CAS_CompositorCache_Destruct",
       "cpp_identifier": "CAS_CompositorCache_Destruct",
@@ -96422,6 +96912,20 @@
       }
     },
     {
+      "id": 11759,
+      "name": "CAS_CacheData_Read",
+      "cpp_identifier": "CAS_CacheData_Read",
+      "kind": "function",
+      "signature": "uint32_t CAS_CacheData_Read(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads version 4 CAS cache data using StreamReader, resizes texture keys via CAS_CacheData_ResizeTextureKeys, and deserializes TGI resource keys and byte payloads.",
+      "rvas": {
+        "retail_167": "0x001BE4B0",
+        "steam_167": "0x001BDC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11767,
       "name": "CompoundBlendResourceFactory_Register",
       "cpp_identifier": "CompoundBlendResourceFactory_Register",
@@ -96543,6 +97047,20 @@
       "rvas": {
         "retail_167": "0x001BEC10",
         "steam_167": "0x001BE370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11778,
+      "name": "CompoundBlendResource_Load",
+      "cpp_identifier": "CompoundBlendResource_Load",
+      "kind": "function",
+      "signature": "uint32_t CompoundBlendResource_Load(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CompoundBlendResourceFactory_VSlot15; reads version 1/2 header, optional UTF-16 string, and entry records, then calls Resource_SetCacheSize.",
+      "rvas": {
+        "retail_167": "0x001BEC70",
+        "steam_167": "0x001BE3D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -96688,6 +97206,20 @@
       }
     },
     {
+      "id": 11806,
+      "name": "DesignModePresetResource_Deserialize",
+      "cpp_identifier": "DesignModePresetResource_Deserialize",
+      "kind": "function",
+      "signature": "uint32_t DesignModePresetResource_Deserialize(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to DesignModePresetResourceFactory_VSlot15 and Preset_ReadBinaryBlock; reads uint32 version (accepts 1 or 2), loads the UTF-16 string at in_ECX+0x2c via StreamContext_ReadUtf16String, and updates Resource_SetCacheSize.",
+      "rvas": {
+        "retail_167": "0x001BF980",
+        "steam_167": "0x001BF0E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11808,
       "name": "DesignModePresetResourceFactory_VSlot15",
       "cpp_identifier": "DesignModePresetResourceFactory_VSlot15",
@@ -96814,6 +97346,20 @@
       }
     },
     {
+      "id": 11818,
+      "name": "DesignModePresetResource_Write",
+      "cpp_identifier": "DesignModePresetResource_Write",
+      "kind": "function",
+      "signature": "uint32_t DesignModePresetResource_Write(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Writes a DesignModePresetResource stream (version 2, UTF-16 string at +0x2c, uint32 at +0x5c); neighbor of DesignModePresetResource_VSlot2 and called by DesignModePresetResourceFactory_VSlot10.",
+      "rvas": {
+        "retail_167": "0x001BFFC0",
+        "steam_167": "0x001BF760",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11821,
       "name": "DesignModePresetResourceFactory_VSlot10",
       "cpp_identifier": "DesignModePresetResourceFactory_VSlot10",
@@ -96865,6 +97411,20 @@
       "rvas": {
         "retail_167": "0x001C0410",
         "steam_167": "0x001BFBC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11845,
+      "name": "ResourceMan_GenerateUniqueKey",
+      "cpp_identifier": "ResourceMan_GenerateUniqueKey",
+      "kind": "function",
+      "signature": "void ResourceMan_GenerateUniqueKey(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Generates a random 16-byte ResourceKey (Instance from RandomLCG_NextUInt16, Type=param_2, Group=0), retrying up to 1000 times until neither ResourceMan_GetManager() vslot +0x58 nor +0x44 finds a collision.",
+      "rvas": {
+        "retail_167": "0x001C0900",
+        "steam_167": "0x001C00C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -98662,6 +99222,20 @@
       }
     },
     {
+      "id": 12429,
+      "name": "SimBuilder_BuildModel",
+      "cpp_identifier": "SimBuilder_BuildModel",
+      "kind": "function",
+      "signature": "void SimBuilder_BuildModel(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Builds a Sim model by calling SimBuilder_CreateModelBuilder, AnimationRig_SetCasFlagsAndDirtyState, and Graphics_RegisterResetOwner; called directly by SimBuilder_BuildModelMsg.",
+      "rvas": {
+        "retail_167": "0x001E1FD0",
+        "steam_167": "0x001E17B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12432,
       "name": "CASUtils_SimBuilderGetBoneDelta",
       "cpp_identifier": "CASUtils_SimBuilderGetBoneDelta",
@@ -98760,6 +99334,20 @@
       }
     },
     {
+      "id": 12451,
+      "name": "SimBuilder_SetPartCompositorByKey",
+      "cpp_identifier": "SimBuilder_SetPartCompositorByKey",
+      "kind": "function",
+      "signature": "uint32_t SimBuilder_SetPartCompositorByKey(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CASUtils_SimBuilderSetPartCompositor, IC_CASUtils_ApplyPresetToPartImpl, and IC_CASUtils_InjectHairColorsImpl; finds the part via SimBuilder_FindPartByKey, calls SimBuilder_SetPartCompositor, and queries ResourceMan_GetManager.",
+      "rvas": {
+        "retail_167": "0x001E36D0",
+        "steam_167": "0x001E2FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12452,
       "name": "CASUtils_SimBuilderSetPartCompositor",
       "cpp_identifier": "CASUtils_SimBuilderSetPartCompositor",
@@ -98853,6 +99441,20 @@
       "rvas": {
         "retail_167": "0x001E4880",
         "steam_167": "0x001E4150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12468,
+      "name": "SimBuilder_Destruct",
+      "cpp_identifier": "SimBuilder_Destruct",
+      "kind": "function",
+      "signature": "void SimBuilder_Destruct(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): SimBuilder destructor (neighbor of SimBuilder_ApplyOutfitAppearance); sets vtable 0x00fe5718, releases graphics hook via GraphicsDevice_Get, unregisters this[4] via ResourceMan_GetManager, destructs DualModeLock, and releases ref-counted th",
+      "rvas": {
+        "retail_167": "0x001E4BF0",
+        "steam_167": "0x001E44C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -99147,6 +99749,20 @@
       "rvas": {
         "retail_167": "0x001E7110",
         "steam_167": "0x001E6E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12536,
+      "name": "SimOutfitResource_Clear",
+      "cpp_identifier": "SimOutfitResource_Clear",
+      "kind": "function",
+      "signature": "void SimOutfitResource_Clear(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by SimOutfitResource_Destruct and SimOutfit_ReadWire; cancels the job at +0xb8 via JobManager_CancelJobLocked/Job_Release, releases resource range +0xbc..+0xc0, clears the stride-0x68 vector at +0x98..+0x9c, zeroes two 0xd4-byte bloc",
+      "rvas": {
+        "retail_167": "0x001E7120",
+        "steam_167": "0x001E6E20",
         "ea_169": null,
         "origin_169": null
       }
@@ -99511,6 +100127,20 @@
       "rvas": {
         "retail_167": "0x001EF140",
         "steam_167": "0x001EED90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12668,
+      "name": "SimService_ReadOutfitCacheCompositors",
+      "cpp_identifier": "SimService_ReadOutfitCacheCompositors",
+      "kind": "function",
+      "signature": "uint32_t SimService_ReadOutfitCacheCompositors(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by SimService_ReadLegacyOutfitCache and SimService_ReadOutfitCaches; reads outfit resource keys and constructs compositors via TextureCompositor_CreateFromResourceStream.",
+      "rvas": {
+        "retail_167": "0x001EF870",
+        "steam_167": "0x001EF4C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -101784,6 +102414,20 @@
       }
     },
     {
+      "id": 13090,
+      "name": "SavedModelStepMap_InsertSteps",
+      "cpp_identifier": "SavedModelStepMap_InsertSteps",
+      "kind": "function",
+      "signature": "void SavedModelStepMap_InsertSteps(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by TextureCompositor_WriteEnvelopeWithKeyList; inserts param_2 step IDs via SavedModelStepMap_GetOrInsert and increments the refcount at +0x18 of each newly inserted entry in the lock-guarded UInt32HashTable keyed by stepId >> 8.",
+      "rvas": {
+        "retail_167": "0x00202C60",
+        "steam_167": "0x002026C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13091,
       "name": "SavedModelSharedSteps_Write",
       "cpp_identifier": "SavedModelSharedSteps_Write",
@@ -101877,6 +102521,20 @@
       "rvas": {
         "retail_167": "0x00206B20",
         "steam_167": "0x00206580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13136,
+      "name": "SavedCompositorProperties_Read",
+      "cpp_identifier": "SavedCompositorProperties_Read",
+      "kind": "function",
+      "signature": "void SavedCompositorProperties_Read(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Loops reading a 0-terminated uint32 property key, bool skip flag, and byte type before calling SavedCompositorProperty_ReadTyped; called by TextureCompositorResource_Load and SavedModelSharedSteps_Read.",
+      "rvas": {
+        "retail_167": "0x00206F10",
+        "steam_167": "0x00206970",
         "ea_169": null,
         "origin_169": null
       }
@@ -102134,6 +102792,20 @@
       }
     },
     {
+      "id": 13199,
+      "name": "UserPresetListResource_Save",
+      "cpp_identifier": "UserPresetListResource_Save",
+      "kind": "function",
+      "signature": "uint32_t UserPresetListResource_Save(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserPresetListResourceFactory_VSlot10; writes version 3 header, count placeholder, and preset entries via Stream_WriteUInt32ByByteOrder and StreamContext_WriteUtf16String.",
+      "rvas": {
+        "retail_167": "0x00209FE0",
+        "steam_167": "0x00209990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13201,
       "name": "ProductPresetCollection_CountRows",
       "cpp_identifier": "ProductPresetCollection_CountRows",
@@ -102316,6 +102988,20 @@
       }
     },
     {
+      "id": 13227,
+      "name": "UserPresetListResource_Load",
+      "cpp_identifier": "UserPresetListResource_Load",
+      "kind": "function",
+      "signature": "uint32_t UserPresetListResource_Load(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserPresetListResourceFactory_VSlot15; clears the resource, reads version header and preset entries, and resizes via UserPresetListResource_ResizePresets.",
+      "rvas": {
+        "retail_167": "0x0020B020",
+        "steam_167": "0x0020A9D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13228,
       "name": "UserPresetListResourceFactory_VSlot15",
       "cpp_identifier": "UserPresetListResourceFactory_VSlot15",
@@ -102493,6 +103179,20 @@
       "rvas": {
         "retail_167": "0x0020C600",
         "steam_167": "0x0020BFB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13261,
+      "name": "NPMessageServerService_FlushSendQueue",
+      "cpp_identifier": "NPMessageServerService_FlushSendQueue",
+      "kind": "function",
+      "signature": "uint32_t NPMessageServerService_FlushSendQueue(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located between NPMessageServerService_Construct and NPMessageServerService_Update; drains the lock-guarded outgoing deque (+0x78..+0x88) via LauncherIPC_SendPipeMessage and releases sent messages.",
+      "rvas": {
+        "retail_167": "0x0020C920",
+        "steam_167": "0x0020C2D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -103417,6 +104117,20 @@
       "rvas": {
         "retail_167": "0x00214060",
         "steam_167": "0x00213890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13458,
+      "name": "DdsTexture_Write",
+      "cpp_identifier": "DdsTexture_Write",
+      "kind": "function",
+      "signature": "uint8_t DdsTexture_Write(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Initializes a 0x7c-byte DDS header with magic 0x20534444 ('DDS ') and computes pitch/block dimensions via TextureFormat_* helpers immediately before DdsTexture_WriteLegacyMipChain.",
+      "rvas": {
+        "retail_167": "0x00216D40",
+        "steam_167": "0x00216570",
         "ea_169": null,
         "origin_169": null
       }
@@ -104738,6 +105452,20 @@
       }
     },
     {
+      "id": 13978,
+      "name": "LotRouting_CollectFootprints",
+      "cpp_identifier": "LotRouting_CollectFootprints",
+      "kind": "function",
+      "signature": "bool LotRouting_CollectFootprints(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,char param_6)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by DisplayWorldFootprints_Alloc and RouteObstructionAtPoint (near LotRouting_FindFootprintByKey); clears output set with FootprintSet_FreeTree when !append, queries world or LotTable, and inserts via FootprintSet_Insert.",
+      "rvas": {
+        "retail_167": "0x0022FC90",
+        "steam_167": "0x0022F470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13979,
       "name": "LotRouting_HasFootprintByKey",
       "cpp_identifier": "LotRouting_HasFootprintByKey",
@@ -105004,6 +105732,20 @@
       }
     },
     {
+      "id": 14019,
+      "name": "PathPlanner_RemoveObject",
+      "cpp_identifier": "PathPlanner_RemoveObject",
+      "kind": "function",
+      "signature": "uint32_t PathPlanner_RemoveObject(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Removes an object from a lot entry in LotTable, marks the table dirty, and calls LotRouting_InvalidatePortalRooms and LotRouting_RemoveObjectFootprints between PathPlanner_Reset and PathPlanner_AddHangingFootprint.",
+      "rvas": {
+        "retail_167": "0x00236950",
+        "steam_167": "0x00236130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14020,
       "name": "Routing_ValidateLotDataAndPortals",
       "cpp_identifier": "Routing_ValidateLotDataAndPortals",
@@ -105167,6 +105909,20 @@
       "rvas": {
         "retail_167": "0x0023D100",
         "steam_167": "0x0023C8E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14042,
+      "name": "LotRouting_RebuildLotEdges",
+      "cpp_identifier": "LotRouting_RebuildLotEdges",
+      "kind": "function",
+      "signature": "void LotRouting_RebuildLotEdges(uint32_t param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by LotGraph_Build; updates lot edge flags via Routing_UpdateLotEdgeFlags, allocates LotEdgeFootprint_Alloc entries for the lot edge array at param_2+0x90, selects the main entrance via LotRouting_SelectMainEntranceIdentifier, and res",
+      "rvas": {
+        "retail_167": "0x0023D310",
+        "steam_167": "0x0023CAF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -105424,6 +106180,20 @@
       }
     },
     {
+      "id": 14099,
+      "name": "PathFilter_TestLotSegmentVisibility",
+      "cpp_identifier": "PathFilter_TestLotSegmentVisibility",
+      "kind": "function",
+      "signature": "bool PathFilter_TestLotSegmentVisibility(uint32_t ***param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,int param_6,int param_7)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called twice by PathFilter_TestSegmentVisibility (0x00244900); checks level equality (param_3 == param_6), transforms endpoints with Lot_WorldToLocal2D, and tests segment visibility using LotQuadTree_QuerySegment and FootprintSet helpers.",
+      "rvas": {
+        "retail_167": "0x002446E0",
+        "steam_167": "0x00243E60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14100,
       "name": "PathFilter_TestSegmentVisibility",
       "cpp_identifier": "PathFilter_TestSegmentVisibility",
@@ -105461,6 +106231,20 @@
       "rvas": {
         "retail_167": "0x00244EB0",
         "steam_167": "0x00244630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14108,
+      "name": "Route_SmoothenSubPathConnections",
+      "cpp_identifier": "Route_SmoothenSubPathConnections",
+      "kind": "function",
+      "signature": "uint32_t Route_SmoothenSubPathConnections(int *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sole caller is IC_Route_SmoothenSubPathConnections; uses RoutingPathImp_ctor, World_LotLookup, LotTable_GetCellGraph, PathFilter_TestSegmentVisibility, RoutingPath_GetFinalNodeEndpoint, and RoutingPathImp_Destruct.",
+      "rvas": {
+        "retail_167": "0x00246B50",
+        "steam_167": "0x002462D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -105550,6 +106334,20 @@
       }
     },
     {
+      "id": 14139,
+      "name": "Portal_Save",
+      "cpp_identifier": "Portal_Save",
+      "kind": "function",
+      "signature": "uint32_t Portal_Save(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Serializes a Portal object (+0x08 uint64, +0x10 uint32, +0x14/+0x18 fields) to a stream; called by PortalSaveList_Alloc and adjacent to Portal_Construct.",
+      "rvas": {
+        "retail_167": "0x0024F200",
+        "steam_167": "0x0024E9A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14140,
       "name": "PortalLockCache_AllocNode",
       "cpp_identifier": "PortalLockCache_AllocNode",
@@ -105629,6 +106427,20 @@
       "rvas": {
         "retail_167": "0x0024FA00",
         "steam_167": "0x0024F1A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14146,
+      "name": "Portal_Load",
+      "cpp_identifier": "Portal_Load",
+      "kind": "function",
+      "signature": "uint32_t Portal_Load(int param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Deserializes a Portal object starting with the uint64 at +0x08 via Stream_ReadUInt64; called by LotRouting_LoadPortal and adjacent to Portal_IsLocked.",
+      "rvas": {
+        "retail_167": "0x0024FDF0",
+        "steam_167": "0x0024F590",
         "ea_169": null,
         "origin_169": null
       }
@@ -106040,6 +106852,20 @@
       }
     },
     {
+      "id": 14301,
+      "name": "LotQuadTree_WriteNode",
+      "cpp_identifier": "LotQuadTree_WriteNode",
+      "kind": "function",
+      "signature": "uint8_t LotQuadTree_WriteNode(uint32_t *param_1,int param_2,uint32_t param_3,int *param_4,int param_5,int param_6)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located near LotQuadTree_InsertEntryAt; recursively writes a 4-child quadtree node (+0x0c..+0x18) by ORing child-present bits (0x08000000..0x01000000) into the header word and calling Stream_WriteUInt32.",
+      "rvas": {
+        "retail_167": "0x00265140",
+        "steam_167": "0x00264EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14318,
       "name": "LotQuadTree_RemoveEntry",
       "cpp_identifier": "LotQuadTree_RemoveEntry",
@@ -106138,6 +106964,20 @@
       }
     },
     {
+      "id": 14371,
+      "name": "RTData_Save",
+      "cpp_identifier": "RTData_Save",
+      "kind": "function",
+      "signature": "uint8_t RTData_Save(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located directly before RTData_ctor and RTData_Clear; opens resource type 0x5cd4bb3 for write and serializes version 2 header, uint32 array, and byte buffer.",
+      "rvas": {
+        "retail_167": "0x0026CF00",
+        "steam_167": "0x0026CC30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14376,
       "name": "WaterGrid_GetCellCenter",
       "cpp_identifier": "WaterGrid_GetCellCenter",
@@ -106222,6 +107062,20 @@
       }
     },
     {
+      "id": 14404,
+      "name": "WaterGrid_RemoveFootprint",
+      "cpp_identifier": "WaterGrid_RemoveFootprint",
+      "kind": "function",
+      "signature": "void WaterGrid_RemoveFootprint(uint32_t param_1,uint32_t param_2,uint32_t param_3,float param_4,uint32_t param_5,uint32_t param_6)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Computes footprint mark classes with WaterGrid_FootprintMarkClasses, looks up the record in the RB-tree at in_ECX+0x7d4 via WaterGrid_FindFootprintRecord, and erases/frees the matching node with EASTL_RBTreeIncrement, EASTL_RBTreeErase, and",
+      "rvas": {
+        "retail_167": "0x00270910",
+        "steam_167": "0x00270510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14417,
       "name": "WaterGrid_BuildLotInternalShorelineMap",
       "cpp_identifier": "WaterGrid_BuildLotInternalShorelineMap",
@@ -106301,6 +107155,20 @@
       "rvas": {
         "retail_167": "0x0027DE60",
         "steam_167": "0x0027DCC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14486,
+      "name": "KDTreeShape_Write",
+      "cpp_identifier": "KDTreeShape_Write",
+      "kind": "function",
+      "signature": "bool KDTreeShape_Write(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Serializes a KDTreeShape stream (version 0x100, vertex/triangle/index counts, and bounds); called by KDTreeFactory_VSlot15 and adjacent to KDTreeShape_Clone.",
+      "rvas": {
+        "retail_167": "0x0027E230",
+        "steam_167": "0x0027E0A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -107930,6 +108798,20 @@
       }
     },
     {
+      "id": 14825,
+      "name": "ExteriorSimDropShadow_Draw",
+      "cpp_identifier": "ExteriorSimDropShadow_Draw",
+      "kind": "function",
+      "signature": "void ExteriorSimDropShadow_Draw(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Directly follows ExteriorSimDropShadow_Init and registered via ShaderSet_Draw; binds vertex declaration +0x214 and stream +0x218 (stride 0xc) and calls Device_DrawPrimitive for *(+0x284) / 3 primitives.",
+      "rvas": {
+        "retail_167": "0x00292C00",
+        "steam_167": "0x002926D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14828,
       "name": "Renderer_ExteriorBlobShadowManager_Construct",
       "cpp_identifier": "Renderer_ExteriorBlobShadowManager_Construct",
@@ -108023,6 +108905,20 @@
       "rvas": {
         "retail_167": "0x002943B0",
         "steam_167": "0x002940A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14872,
+      "name": "GammaBlit_Draw",
+      "cpp_identifier": "GammaBlit_Draw",
+      "kind": "function",
+      "signature": "void GammaBlit_Draw(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Calls GammaBlit_InitShaderParams, resolves surface 0x75bd7813 via SurfaceRegistry_FindValueByTag, acquires level 0 via Texture_GetSurfaceLevel, sets up 256x256 (0x43800000) blit params, and draws via ShaderSet_Draw.",
+      "rvas": {
+        "retail_167": "0x002946D0",
+        "steam_167": "0x002943C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -110058,6 +110954,20 @@
       }
     },
     {
+      "id": 15941,
+      "name": "Material_CollectShaderOptions",
+      "cpp_identifier": "Material_CollectShaderOptions",
+      "kind": "function",
+      "signature": "void Material_CollectShaderOptions(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by MaterialShaderBinding_Create (near Material_FindShaderSet); populates the shader option vector at param_1+0x24 using ShadowMap_AppendShaderOptions, RenderSystem_AppendGlobalShaderOptions, and ShaderSet_AppendVertexDeclarationOptio",
+      "rvas": {
+        "retail_167": "0x002CA740",
+        "steam_167": "0x002CA4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15946,
       "name": "MaterialDef_GetPaintingGateByte",
       "cpp_identifier": "MaterialDef_GetPaintingGateByte",
@@ -110403,6 +111313,20 @@
       "rvas": {
         "retail_167": "0x002CFB40",
         "steam_167": "0x002CF8E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16073,
+      "name": "PooledMesh_Draw",
+      "cpp_identifier": "PooledMesh_Draw",
+      "kind": "function",
+      "signature": "void PooledMesh_Draw(int param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located between PooledMesh_DeletingDtor and PooledMesh_Create; binds vertex declaration, indices, and stream source, zeroes a 0xb40-byte bone buffer, and calls ShaderSet_Draw.",
+      "rvas": {
+        "retail_167": "0x002CFB80",
+        "steam_167": "0x002CF920",
         "ea_169": null,
         "origin_169": null
       }
@@ -110781,6 +111705,20 @@
       "rvas": {
         "retail_167": "0x002D78D0",
         "steam_167": "0x002D7C00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16221,
+      "name": "ModelIBFactory_CreateIndexBuffer",
+      "cpp_identifier": "ModelIBFactory_CreateIndexBuffer",
+      "kind": "function",
+      "signature": "uint32_t ModelIBFactory_CreateIndexBuffer(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ModelIBFactory_VSlot14 (near ModelVBFactory_CreateVertexBuffer); decodes chunk via IBUF_DecodeChunk, checks device capability via GraphicsDevice_Get, creates index buffer via IndexBuffer_Create, and updates Resource_SetCacheSize.",
+      "rvas": {
+        "retail_167": "0x002D7A00",
+        "steam_167": "0x002D7D30",
         "ea_169": null,
         "origin_169": null
       }
@@ -112368,6 +113306,20 @@
       }
     },
     {
+      "id": 16506,
+      "name": "RenderSystemService_Cleanup",
+      "cpp_identifier": "RenderSystemService_Cleanup",
+      "kind": "function",
+      "signature": "void RenderSystemService_Cleanup(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by RenderSystemService_Dtor (near PreShutdown/Shutdown); drains Job* deque via Job_Release and Memory_FreeIfNonNull, tears down child singletons, queries GraphicsDevice_Get, and calls MeshPoolBoneMask_Destruct.",
+      "rvas": {
+        "retail_167": "0x002E3390",
+        "steam_167": "0x002E3770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16507,
       "name": "RenderSystemService_PreShutdown",
       "cpp_identifier": "RenderSystemService_PreShutdown",
@@ -113502,6 +114454,20 @@
       }
     },
     {
+      "id": 16915,
+      "name": "SceneObject_RefreshWorldBounds",
+      "cpp_identifier": "SceneObject_RefreshWorldBounds",
+      "kind": "function",
+      "signature": "void SceneObject_RefreshWorldBounds(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Directly precedes SceneObject_SetLocalBoundsAndRefresh; computes world bounds via SceneObject_WriteWorldBounds, writes the bounding sphere to +0x70..+0x7c (zeroed if empty), and calls SceneSpatialOwner_UpdateObjectCell.",
+      "rvas": {
+        "retail_167": "0x002FCBF0",
+        "steam_167": "0x002FCE60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16916,
       "name": "SceneObject_SetLocalBoundsAndRefresh",
       "cpp_identifier": "SceneObject_SetLocalBoundsAndRefresh",
@@ -113903,6 +114869,20 @@
       "rvas": {
         "retail_167": "0x003021A0",
         "steam_167": "0x00302270",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17027,
+      "name": "Renderer_RequestObjectColorTransition",
+      "cpp_identifier": "Renderer_RequestObjectColorTransition",
+      "kind": "function",
+      "signature": "uint32_t Renderer_RequestObjectColorTransition(float param_1,uint32_t param_2,int *param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Directly follows Renderer_RequestObjectOpacityTransition; looks up the scene object via SceneObjMgr_FindObject, unpacks RGBA color bytes (* 0.003921569), and calls Renderer_FindOrInsertColorTransition.",
+      "rvas": {
+        "retail_167": "0x003023C0",
+        "steam_167": "0x00302490",
         "ea_169": null,
         "origin_169": null
       }
@@ -115191,6 +116171,20 @@
       "rvas": {
         "retail_167": "0x0031A610",
         "steam_167": "0x0031A640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17309,
+      "name": "Swarm_ApplyBlendMode",
+      "cpp_identifier": "Swarm_ApplyBlendMode",
+      "kind": "function",
+      "signature": "uint32_t Swarm_ApplyBlendMode(uint8_t param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to Swarm_CreateSceneModel; switches on blend-mode byte param_1 to set RenderDevice_SetDepthWriteByte, RenderDevice_SetAlphaBlendByte, RenderDevice_SetBlendFactorTableEntries, RenderDevice_SetDepthCompareIndex, RenderDevice_SetDepth",
+      "rvas": {
+        "retail_167": "0x0031A720",
+        "steam_167": "0x0031A750",
         "ea_169": null,
         "origin_169": null
       }
@@ -117641,6 +118635,20 @@
       "rvas": {
         "retail_167": "0x00333E10",
         "steam_167": "0x00333FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17893,
+      "name": "ResourceSystem_FindOpenDatabase",
+      "cpp_identifier": "ResourceSystem_FindOpenDatabase",
+      "kind": "function",
+      "signature": "int ResourceSystem_FindOpenDatabase(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ResourceSystem_OpenDatabase; canonicalizes param_1 with EAIO_GetFullPathW, hashes it with Hash_FNV1_32String16(0x811c9dc5), and searches in_ECX+0x2a8..+0x2ac under DualModeLock(&UNK_00fff03c) confirming matches via EAIO_ComparePat",
+      "rvas": {
+        "retail_167": "0x00334030",
+        "steam_167": "0x00334220",
         "ea_169": null,
         "origin_169": null
       }
@@ -122345,6 +123353,20 @@
       "rvas": {
         "retail_167": "0x0036BA20",
         "steam_167": "0x0036B960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18636,
+      "name": "SignedAssemblyResource_Load",
+      "cpp_identifier": "SignedAssemblyResource_Load",
+      "kind": "function",
+      "signature": "uint32_t SignedAssemblyResource_Load(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by SignedAssemblyResourceFactory_VSlot15 to deserialize a SignedAssemblyResource from a stream and verify it with Crypto_VerifySignature.",
+      "rvas": {
+        "retail_167": "0x0036BA90",
+        "steam_167": "0x0036B9D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -127208,6 +128230,20 @@
       }
     },
     {
+      "id": 19624,
+      "name": "OnlineInformationManager_GetDomainFromUrlUtf8",
+      "cpp_identifier": "OnlineInformationManager_GetDomainFromUrlUtf8",
+      "kind": "function",
+      "signature": "uint32_t OnlineInformationManager_GetDomainFromUrlUtf8(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Converts a UTF-8 URL to an EaString, extracts the domain via OnlineInformationManager_GetDomainFromUrl, converts back via Utf_ConvertWideSpanToByteStorage, and frees both temporary buffers.",
+      "rvas": {
+        "retail_167": "0x003C4860",
+        "steam_167": "0x003C4700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19626,
       "name": "Sims3WebKitCookie_SerializeToMemStream",
       "cpp_identifier": "Sims3WebKitCookie_SerializeToMemStream",
@@ -128272,6 +129308,20 @@
       }
     },
     {
+      "id": 19829,
+      "name": "EAIniFile_LoadFile",
+      "cpp_identifier": "EAIniFile_LoadFile",
+      "kind": "function",
+      "signature": "uint8_t EAIniFile_LoadFile(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ExportBinService_LoadHiddenPackages and World_LoadWorldIni; opens param_1 using FileReadStream_Construct and FileStream_Open, parses it through IniFileMem_Alloc before closing and destructing the stream, and passes *(in_ECX+0x48c)",
+      "rvas": {
+        "retail_167": "0x003D0270",
+        "steam_167": "0x003CFFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19834,
       "name": "IniFileMem_ReadFloatValue",
       "cpp_identifier": "IniFileMem_ReadFloatValue",
@@ -128874,6 +129924,20 @@
       }
     },
     {
+      "id": 19920,
+      "name": "PropertyStreamWriter_Open",
+      "cpp_identifier": "PropertyStreamWriter_Open",
+      "kind": "function",
+      "signature": "uint32_t PropertyStreamWriter_Open(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by PropertyStreamWriter_Alloc to bind the stream context, write version 1, reserve a uint32 offset placeholder with bookmark saved at +0x14, and return stream status.",
+      "rvas": {
+        "retail_167": "0x003D4EB0",
+        "steam_167": "0x003D4B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19924,
       "name": "PropertyStreamWriter_Construct",
       "cpp_identifier": "PropertyStreamWriter_Construct",
@@ -129149,6 +130213,20 @@
       "rvas": {
         "retail_167": "0x003D5AB0",
         "steam_167": "0x003D5780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19959,
+      "name": "PropertyStreamWriter_WriteUInt32Array",
+      "cpp_identifier": "PropertyStreamWriter_WriteUInt32Array",
+      "kind": "function",
+      "signature": "uint32_t PropertyStreamWriter_WriteUInt32Array(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Objects_FootprintComponent_WriteProperties to write a uint32 count and array via Stream_WriteUInt32ArrayByByteOrder and record the property hash entry at the saved stream position.",
+      "rvas": {
+        "retail_167": "0x003D5EA0",
+        "steam_167": "0x003D5B70",
         "ea_169": null,
         "origin_169": null
       }
@@ -130554,6 +131632,20 @@
       }
     },
     {
+      "id": 20227,
+      "name": "CollectionsManager_SaveCollection",
+      "cpp_identifier": "CollectionsManager_SaveCollection",
+      "kind": "function",
+      "signature": "uint8_t CollectionsManager_SaveCollection(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CollectionsManager_Save; locates the collection via UserToolUtils_LowerBoundCollection, opens resource type 0xc07456d for write, and serializes header, UTF-16 name, and resource key TGIs.",
+      "rvas": {
+        "retail_167": "0x003DEC00",
+        "steam_167": "0x003DE8D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20235,
       "name": "CollectionsManagerService_Construct",
       "cpp_identifier": "CollectionsManagerService_Construct",
@@ -130703,6 +131795,34 @@
       "rvas": {
         "retail_167": "0x003E1040",
         "steam_167": "0x003E0C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20264,
+      "name": "CollectionsManager_LoadCollection",
+      "cpp_identifier": "CollectionsManager_LoadCollection",
+      "kind": "function",
+      "signature": "uint8_t CollectionsManager_LoadCollection(int param_1,int param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CollectionsManager_Init; opens a resource stream for type 0xc07456d, constructs an entry via UI_CollectionsManager_Entry_Construct, reads UTF-16 string and TGI keys, and closes the stream.",
+      "rvas": {
+        "retail_167": "0x003E12C0",
+        "steam_167": "0x003E0EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20265,
+      "name": "CollectionsManager_LoadCollections",
+      "cpp_identifier": "CollectionsManager_LoadCollections",
+      "kind": "function",
+      "signature": "void CollectionsManager_LoadCollections(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by CollectionsManagerService_Init and Scripting_NewContentInstallledMsg; obtains DownloadContent_GetOwnerFromGlobalLink and ResourceMan_GetManager, queries resource type 0x82d0369, loads newly installed entries, and notifies ScriptMe",
+      "rvas": {
+        "retail_167": "0x003E14A0",
+        "steam_167": "0x003E1080",
         "ea_169": null,
         "origin_169": null
       }
@@ -131627,6 +132747,20 @@
       "rvas": {
         "retail_167": "0x003E5500",
         "steam_167": "0x003E50E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20378,
+      "name": "IMEService_ApplyTextStyle",
+      "cpp_identifier": "IMEService_ApplyTextStyle",
+      "kind": "function",
+      "signature": "void IMEService_ApplyTextStyle(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IME_CreateCandidateList and IMEService_CreateCompositionWindow; ensures EAText style _DAT_011668c8 is registered via TextStyle_Initialize/EAText_StyleManager_AddStyle, locates window interface 0xcf428691 via UTFWin_GetWindowManage",
+      "rvas": {
+        "retail_167": "0x003E5650",
+        "steam_167": "0x003E5230",
         "ea_169": null,
         "origin_169": null
       }
@@ -132817,6 +133951,20 @@
       "rvas": {
         "retail_167": "0x003EB970",
         "steam_167": "0x003EB690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20570,
+      "name": "SceneWindowRenderable_Render",
+      "cpp_identifier": "SceneWindowRenderable_Render",
+      "kind": "function",
+      "signature": "void SceneWindowRenderable_Render(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Immediately follows SceneWindowRenderable_DeletingDtor and executes the UI viewport render pass via UiTransform_TransformPoint, Device_SetViewport, Renderer_BeginFrame, Renderer_DrawScene, Renderer_DrawMainPass, and Renderer_EndFrame.",
+      "rvas": {
+        "retail_167": "0x003EB9B0",
+        "steam_167": "0x003EB6D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -138114,6 +139262,20 @@
       }
     },
     {
+      "id": 21400,
+      "name": "RoutingOptions_Write",
+      "cpp_identifier": "RoutingOptions_Write",
+      "kind": "function",
+      "signature": "void RoutingOptions_Write(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located among RoutingOptions_* methods; writes version 5, fields at +0x20..+0x34, and the uint64 vector using Stream_WriteUInt16, Stream_WriteUInt32, Stream_WriteUInt64ArrayByByteOrder, and StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x0041C640",
+        "steam_167": "0x0041C9F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21401,
       "name": "RoutingOptions_ConstructWithParams",
       "cpp_identifier": "RoutingOptions_ConstructWithParams",
@@ -138590,6 +139752,20 @@
       }
     },
     {
+      "id": 21564,
+      "name": "Routing_PlaceGroupSocial",
+      "cpp_identifier": "Routing_PlaceGroupSocial",
+      "kind": "function",
+      "signature": "bool Routing_PlaceGroupSocial(int *param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Core implementation called by IC_RouteManager_PlaceGroupSocialImpl; invokes Routing_ComputePlacementCirclePositions, Routing_SocialGroupPlacementRayCast, Lot_WorldPositionToLocalLocation, and PartitionManager_RoomAtPoint.",
+      "rvas": {
+        "retail_167": "0x00426FB0",
+        "steam_167": "0x00427430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21565,
       "name": "ObjectSlotResource_Clear",
       "cpp_identifier": "ObjectSlotResource_Clear",
@@ -138823,6 +139999,20 @@
       "rvas": {
         "retail_167": "0x00429300",
         "steam_167": "0x00429900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21603,
+      "name": "RoutingWorld_InitPathPlanner",
+      "cpp_identifier": "RoutingWorld_InitPathPlanner",
+      "kind": "function",
+      "signature": "void RoutingWorld_InitPathPlanner(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Routing_InitPathPlanner, WorldManager_InitializeCommon, and RoutingWorld_Save; acquires lock 0x01022d28, initializes the path planner once via PathPlanner_Setup and PathPlannerWorld_Init, and marks +0x974 active.",
+      "rvas": {
+        "retail_167": "0x00429910",
+        "steam_167": "0x00429F10",
         "ea_169": null,
         "origin_169": null
       }
@@ -139122,6 +140312,20 @@
       }
     },
     {
+      "id": 21666,
+      "name": "RoutingWorld_HandleAddStairPortals",
+      "cpp_identifier": "RoutingWorld_HandleAddStairPortals",
+      "kind": "function",
+      "signature": "void RoutingWorld_HandleAddStairPortals(uint32_t param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by RoutingWorld_OnMessage right after RoutingWorld_ReconcileSlotPortals; resolves the message object via ObjectService_FindById and invokes RoutingManager_AddStairPortals.",
+      "rvas": {
+        "retail_167": "0x0042FCC0",
+        "steam_167": "0x00430290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21669,
       "name": "Routing_RoutingSystemImpl_UpdateLotWallsInPlanner",
       "cpp_identifier": "Routing_RoutingSystemImpl_UpdateLotWallsInPlanner",
@@ -139248,6 +140452,20 @@
       }
     },
     {
+      "id": 21685,
+      "name": "RoutingData_RebuildIfDirty",
+      "cpp_identifier": "RoutingData_RebuildIfDirty",
+      "kind": "function",
+      "signature": "void RoutingData_RebuildIfDirty(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Checks dirty flag in_ECX+0x97c and RTData pointer in_ECX+0x964, rebuilds via Routing_RoutingDataCT_Chunks_Construct, RoutingData_BuildConnections, RTData_PackFromChunks, and WaterGrid_BuildShorelines (if in_ECX+0x8c is set), then clears in_",
+      "rvas": {
+        "retail_167": "0x00434500",
+        "steam_167": "0x004349C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21686,
       "name": "RoutingFloorLevelSetMap_GetOrInsert",
       "cpp_identifier": "RoutingFloorLevelSetMap_GetOrInsert",
@@ -139271,6 +140489,20 @@
       "rvas": {
         "retail_167": "0x00434900",
         "steam_167": "0x00434DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21689,
+      "name": "RoutingWorld_RefreshDirtyLotLevels",
+      "cpp_identifier": "RoutingWorld_RefreshDirtyLotLevels",
+      "kind": "function",
+      "signature": "void RoutingWorld_RefreshDirtyLotLevels(uint8_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by RoutingSystem_OnExitBuildBuy and RoutingWorld_OnMessage; looks up the lot via RoutingWorld_LockKeyFind and WorldManager_FindLotByIdTyped, refreshes each dirty level via LotRouting_RefreshLevelFootprints and Routing_RoutingSystemIm",
+      "rvas": {
+        "retail_167": "0x00434A40",
+        "steam_167": "0x00434F00",
         "ea_169": null,
         "origin_169": null
       }
@@ -144302,6 +145534,20 @@
       }
     },
     {
+      "id": 23252,
+      "name": "FilePath_CreateTempDirectoryW",
+      "cpp_identifier": "FilePath_CreateTempDirectoryW",
+      "kind": "function",
+      "signature": "uint32_t FilePath_CreateTempDirectoryW(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Neighbor of FilePath_MakeTempPathNameW; generates a temp path with FilePath_GetTempDirectoryW and EAIO_MakeTempPathNameW, removes the temp file, ensures a trailing separator, and creates the directory.",
+      "rvas": {
+        "retail_167": "0x00498640",
+        "steam_167": "0x00499150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23254,
       "name": "Locale_LookupEaLocale",
       "cpp_identifier": "Locale_LookupEaLocale",
@@ -144325,6 +145571,20 @@
       "rvas": {
         "retail_167": "0x00498710",
         "steam_167": "0x00499220",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23256,
+      "name": "FilePath_CanOpenReadWrite",
+      "cpp_identifier": "FilePath_CanOpenReadWrite",
+      "kind": "function",
+      "signature": "uint32_t FilePath_CanOpenReadWrite(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Constructs a FileReadStream for param_1, tests FileStream_Open(3, 3, 0, 0) (read/write, open existing), closes on success, destructs the stream, and returns whether opening succeeded.",
+      "rvas": {
+        "retail_167": "0x00498750",
+        "steam_167": "0x00499260",
         "ea_169": null,
         "origin_169": null
       }
@@ -144507,6 +145767,20 @@
       "rvas": {
         "retail_167": "0x0049BF00",
         "steam_167": "0x0049CA10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23309,
+      "name": "SIGS_VideoConverter_ConvertFile",
+      "cpp_identifier": "SIGS_VideoConverter_ConvertFile",
+      "kind": "function",
+      "signature": "uint8_t SIGS_VideoConverter_ConvertFile(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Opens a file with FileReadStream and FileStream_Open, calls SIGS_VideoConverter_ConvertFrame on the stream, and closes/destructs the stream.",
+      "rvas": {
+        "retail_167": "0x0049C0F0",
+        "steam_167": "0x0049CC00",
         "ea_169": null,
         "origin_169": null
       }
@@ -146542,6 +147816,20 @@
       }
     },
     {
+      "id": 24078,
+      "name": "BeamDesc_ReadFromStream",
+      "cpp_identifier": "BeamDesc_ReadFromStream",
+      "kind": "function",
+      "signature": "void BeamDesc_ReadFromStream(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called directly by BeamDesc_Alloc to deserialize BeamDesc fields at param_3 from stream param_1 via Stream_ReadUInt32, Swarm_Curve_ReadKeysFromStream, Stream_ReadUInt16, and Stream_ReadByte.",
+      "rvas": {
+        "retail_167": "0x004C10D0",
+        "steam_167": "0x004C2590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24079,
       "name": "BeamDesc_Alloc",
       "cpp_identifier": "BeamDesc_Alloc",
@@ -146551,6 +147839,20 @@
       "rvas": {
         "retail_167": "0x004C12C0",
         "steam_167": "0x004C2780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24080,
+      "name": "Swarm_BeamDesc_Write",
+      "cpp_identifier": "Swarm_BeamDesc_Write",
+      "kind": "function",
+      "signature": "void Swarm_BeamDesc_Write(int *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Writes a Swarm BeamDesc and its curves via Swarm_Curve_WriteKeysToStream; located directly between BeamDesc_Alloc and ArgScript_BeamEffect_Construct.",
+      "rvas": {
+        "retail_167": "0x004C1310",
+        "steam_167": "0x004C27D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -147452,6 +148754,20 @@
       }
     },
     {
+      "id": 24183,
+      "name": "Swarm_DecalDesc_ReadFromStream",
+      "cpp_identifier": "Swarm_DecalDesc_ReadFromStream",
+      "kind": "function",
+      "signature": "void Swarm_DecalDesc_ReadFromStream(uint32_t param_1,int param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Swarm_CreateDecalDesc to deserialize a decal descriptor from a stream using Stream_ReadUInt32, Stream_ReadUInt64, Stream_ReadByte, and Swarm_Curve_ReadKeysFromStream.",
+      "rvas": {
+        "retail_167": "0x004C7910",
+        "steam_167": "0x004C8D70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24184,
       "name": "Swarm_CreateDecalDesc",
       "cpp_identifier": "Swarm_CreateDecalDesc",
@@ -147769,6 +149085,20 @@
       "rvas": {
         "retail_167": "0x004C9EC0",
         "steam_167": "0x004CB2E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24225,
+      "name": "Swarm_DistributeDesc_Write",
+      "cpp_identifier": "Swarm_DistributeDesc_Write",
+      "kind": "function",
+      "signature": "void Swarm_DistributeDesc_Write(int *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Writes a Swarm DistributeDesc and its curves to a stream, matching the exact field offsets (+0x08, +0x0c, +0x10 string, +0x20, +0x24 byte, +0x28, +0x68 curve, +0x70) read by 0x004CCEB0.",
+      "rvas": {
+        "retail_167": "0x004C9FA0",
+        "steam_167": "0x004CB3C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -148096,6 +149426,20 @@
       }
     },
     {
+      "id": 24273,
+      "name": "Swarm_DistributeDesc_Read",
+      "cpp_identifier": "Swarm_DistributeDesc_Read",
+      "kind": "function",
+      "signature": "void Swarm_DistributeDesc_Read(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a Swarm DistributeDesc and its curves via Swarm_Curve_ReadKeysFromStream; called by Swarm_CreateDistributeDesc and adjacent to ArgScript_DistributeEffect_ParseLine.",
+      "rvas": {
+        "retail_167": "0x004CCEB0",
+        "steam_167": "0x004CE2C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24274,
       "name": "Swarm_CreateDistributeDesc",
       "cpp_identifier": "Swarm_CreateDistributeDesc",
@@ -148320,6 +149664,20 @@
       }
     },
     {
+      "id": 24338,
+      "name": "FastParticlesDesc_ReadFromStream",
+      "cpp_identifier": "FastParticlesDesc_ReadFromStream",
+      "kind": "function",
+      "signature": "void FastParticlesDesc_ReadFromStream(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called directly by Swarm_CreateFastParticlesDesc to deserialize fields at param_3 from stream param_1 via Stream_ReadUInt32, Swarm_Curve_ReadKeysFromStream, Stream_ReadUInt16, and Stream_ReadByte.",
+      "rvas": {
+        "retail_167": "0x004D6550",
+        "steam_167": "0x004D7950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24339,
       "name": "Swarm_CreateFastParticlesDesc",
       "cpp_identifier": "Swarm_CreateFastParticlesDesc",
@@ -148525,6 +149883,20 @@
       "rvas": {
         "retail_167": "0x004D7E20",
         "steam_167": "0x004D9150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24356,
+      "name": "FastParticlesDesc_WriteToStream",
+      "cpp_identifier": "FastParticlesDesc_WriteToStream",
+      "kind": "function",
+      "signature": "void FastParticlesDesc_WriteToStream(int *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Exact field-offset mirror (+0x08 through +0x7c) of 0x004D6550 in the ServicesFastParticleEffect region; serializes fields via Stream_WriteUInt32, Stream_WriteUInt16, Swarm_Curve_WriteKeysToStream, and Stream_WriteByte.",
+      "rvas": {
+        "retail_167": "0x004D7EC0",
+        "steam_167": "0x004D91F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -149286,6 +150658,20 @@
       }
     },
     {
+      "id": 24479,
+      "name": "MetaParticleEffect_Assign",
+      "cpp_identifier": "MetaParticleEffect_Assign",
+      "kind": "function",
+      "signature": "void MetaParticleEffect_Assign(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ArgScript_MetaParticleEffect_ParseLine and adjacent to ArgScript_MetaParticleEffect_DeletingDtor; copies fields +0x08..+0x40 and reallocates/copies curve keys using Swarm_Curve_ReallocKeys, j_memcpy, Memory_FreeIfNonNull, and EAAl",
+      "rvas": {
+        "retail_167": "0x004E2240",
+        "steam_167": "0x004E3630",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24480,
       "name": "ArgScript_MetaParticleSurface_ParseLine",
       "cpp_identifier": "ArgScript_MetaParticleSurface_ParseLine",
@@ -149309,6 +150695,20 @@
       "rvas": {
         "retail_167": "0x004E2A20",
         "steam_167": "0x004E3E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24482,
+      "name": "Swarm_MetaParticlesDesc_Read",
+      "cpp_identifier": "Swarm_MetaParticlesDesc_Read",
+      "kind": "function",
+      "signature": "void Swarm_MetaParticlesDesc_Read(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a Swarm MetaParticlesDesc and its curves via Swarm_Curve_ReadKeysFromStream; called by Swarm_CreateMetaParticlesDesc and adjacent to ArgScript_MetaParticleEffect_ParseLine.",
+      "rvas": {
+        "retail_167": "0x004E2B40",
+        "steam_167": "0x004E3F30",
         "ea_169": null,
         "origin_169": null
       }
@@ -149902,6 +151302,20 @@
       }
     },
     {
+      "id": 24584,
+      "name": "ParticleEffectDesc_WriteToStream",
+      "cpp_identifier": "ParticleEffectDesc_WriteToStream",
+      "kind": "function",
+      "signature": "void ParticleEffectDesc_WriteToStream(int *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located immediately after ServicesParticleEffect_ParseLine; serializes particle effect descriptor fields starting at +0x08 via Stream_WriteUInt32, Stream_WriteUInt16, Swarm_Curve_WriteKeysToStream, and Stream_WriteByte.",
+      "rvas": {
+        "retail_167": "0x004ECF30",
+        "steam_167": "0x004EE210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24587,
       "name": "Swarm_ParticlesDesc_Construct",
       "cpp_identifier": "Swarm_ParticlesDesc_Construct",
@@ -150401,6 +151815,20 @@
       "rvas": {
         "retail_167": "0x004F1AC0",
         "steam_167": "0x004F2E70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24629,
+      "name": "Swarm_ParticlesDesc_Read",
+      "cpp_identifier": "Swarm_ParticlesDesc_Read",
+      "kind": "function",
+      "signature": "void Swarm_ParticlesDesc_Read(uint32_t param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a Swarm ParticlesDesc and its curves via Swarm_Curve_ReadKeysFromStream; called by Swarm_CreateParticlesDesc and adjacent to ArgScript_ParticleEffect_ParseLine.",
+      "rvas": {
+        "retail_167": "0x004F1BB0",
+        "steam_167": "0x004F2F60",
         "ea_169": null,
         "origin_169": null
       }
@@ -151708,6 +153136,20 @@
       }
     },
     {
+      "id": 24846,
+      "name": "SwarmFilterDescVector_ReadFromStream",
+      "cpp_identifier": "SwarmFilterDescVector_ReadFromStream",
+      "kind": "function",
+      "signature": "int * SwarmFilterDescVector_ReadFromStream(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Calls Stream_ReadUInt32, SwarmFilterDescVector_Resize, and reads 0x20-byte entries via Stream_ReadByte, Stream_ReadUInt64, and Stream_ReadByteVector.",
+      "rvas": {
+        "retail_167": "0x0050D290",
+        "steam_167": "0x0050E890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24847,
       "name": "ArgScript_ScreenEffect_ParseLine",
       "cpp_identifier": "ArgScript_ScreenEffect_ParseLine",
@@ -151717,6 +153159,20 @@
       "rvas": {
         "retail_167": "0x0050D310",
         "steam_167": "0x0050E910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24848,
+      "name": "Swarm_ScreenDesc_Read",
+      "cpp_identifier": "Swarm_ScreenDesc_Read",
+      "kind": "function",
+      "signature": "void Swarm_ScreenDesc_Read(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a Swarm ScreenDesc and its curves via Swarm_Curve_ReadKeysFromStream; called by ScreenDesc_Alloc and adjacent to ArgScript_ScreenEffect_ParseLine.",
+      "rvas": {
+        "retail_167": "0x0050D420",
+        "steam_167": "0x0050EA20",
         "ea_169": null,
         "origin_169": null
       }
@@ -154172,6 +155628,20 @@
       }
     },
     {
+      "id": 25553,
+      "name": "FootprintResource_Read",
+      "cpp_identifier": "FootprintResource_Read",
+      "kind": "function",
+      "signature": "uint32_t FootprintResource_Read(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Deserializes a footprint resource stream (versions 1..9) via ObjectsFootprintPolygonVector_Resize and Resource_SetCacheSize for caller FootprintResourceFactory_VSlot15.",
+      "rvas": {
+        "retail_167": "0x00533A70",
+        "steam_167": "0x00534F80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25554,
       "name": "FootprintResourceFactory_VSlot15",
       "cpp_identifier": "FootprintResourceFactory_VSlot15",
@@ -155931,6 +157401,20 @@
       "rvas": {
         "retail_167": "0x0053E0C0",
         "steam_167": "0x0053F690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25798,
+      "name": "AnimationComponent_EvaluatePose",
+      "cpp_identifier": "AnimationComponent_EvaluatePose",
+      "kind": "function",
+      "signature": "bool AnimationComponent_EvaluatePose(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Immediately follows AnimationComponent_ctor (0x0053E330); clears flag 0x40 at in_ECX+0x2c, tests _g_CompBit_Sim on owner in_ECX+4, and evaluates/blends animation state via SimService_Get, Pose_Evaluate, TrackManager_BlendTracks, and PostRen",
+      "rvas": {
+        "retail_167": "0x0053E350",
+        "steam_167": "0x0053F920",
         "ea_169": null,
         "origin_169": null
       }
@@ -158157,6 +159641,20 @@
       "rvas": {
         "retail_167": "0x0054D830",
         "steam_167": "0x0054EDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26096,
+      "name": "ScriptComponent_WriteToStream",
+      "cpp_identifier": "ScriptComponent_WriteToStream",
+      "kind": "function",
+      "signature": "uint8_t ScriptComponent_WriteToStream(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located immediately after ScriptComponent_CreateScriptObject; queries ScriptHost_GetWorld for the script object handle and writes version 6, buffer +0x10..+0x14, and flag +0x21 via Stream_WriteUInt32, Stream_WriteBoolean, and StreamReader_A",
+      "rvas": {
+        "retail_167": "0x0054DCD0",
+        "steam_167": "0x0054F280",
         "ea_169": null,
         "origin_169": null
       }
@@ -161914,6 +163412,20 @@
       }
     },
     {
+      "id": 26727,
+      "name": "Camera_SetActiveController",
+      "cpp_identifier": "Camera_SetActiveController",
+      "kind": "function",
+      "signature": "void Camera_SetActiveController(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Switches the camera's active controller at +0x8c (deactivating the previous controller via vslot 0x14); called by Camera_SetControllerType and Camera_StartFlyThrough.",
+      "rvas": {
+        "retail_167": "0x0056A3A0",
+        "steam_167": "0x0056BB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26741,
       "name": "SimThreadCameraMessage_Alloc",
       "cpp_identifier": "SimThreadCameraMessage_Alloc",
@@ -163468,6 +164980,20 @@
       }
     },
     {
+      "id": 27250,
+      "name": "ContentManager_OpenAllContent",
+      "cpp_identifier": "ContentManager_OpenAllContent",
+      "kind": "function",
+      "signature": "char ContentManager_OpenAllContent(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by DownloadContent_ContentManager_Init; locks 0x010478b4 and opens either both package streams via ContentManager_OpenAllPackageStreams or both DB caches via ContentManager_OpenAllDBCaches depending on mode +0xd8.",
+      "rvas": {
+        "retail_167": "0x0058DFE0",
+        "steam_167": "0x0058F5C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27257,
       "name": "DownloadContent_ContentManager_Init",
       "cpp_identifier": "DownloadContent_ContentManager_Init",
@@ -163505,6 +165031,20 @@
       "rvas": {
         "retail_167": "0x0058FEA0",
         "steam_167": "0x00591480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27262,
+      "name": "DownloadContent_InstallSims3Pack",
+      "cpp_identifier": "DownloadContent_InstallSims3Pack",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_InstallSims3Pack(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_DownloadContent_InstallContentImpl; checks EAIO_FileExistsW, calls Sims3PackFile_InitPackagedFiles and Sims3Pack_OpenRead, rejects type ids -0x4e33e50a and 0x2f7d0004, and invokes DownloadContent_InstallArchive.",
+      "rvas": {
+        "retail_167": "0x00590350",
+        "steam_167": "0x00591930",
         "ea_169": null,
         "origin_169": null
       }
@@ -164023,6 +165563,20 @@
       "rvas": {
         "retail_167": "0x00599A60",
         "steam_167": "0x0059B250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27379,
+      "name": "DownloadContent_GenerateUniqueResourceKey",
+      "cpp_identifier": "DownloadContent_GenerateUniqueResourceKey",
+      "kind": "function",
+      "signature": "uint32_t * DownloadContent_GenerateUniqueResourceKey(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by DownloadContent_GenerateUnusedResourceKey; seeds JobRng_Seed once and makes up to 0x1388 LCG attempts masked to 56 bits while probing ResourceMan_GetManager vtable +0x58.",
+      "rvas": {
+        "retail_167": "0x0059A1D0",
+        "steam_167": "0x0059B9C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -165092,6 +166646,20 @@
       }
     },
     {
+      "id": 27628,
+      "name": "DownloadContent_ResetTempDirectory",
+      "cpp_identifier": "DownloadContent_ResetTempDirectory",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ResetTempDirectory(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by DownloadContent_InitExportContext; gets temp path via FilePath_GetTempDirectoryW, ensures it exists via EAIO_Directory_EnsureExists, removes any existing target directory with EAIO_Directory_Remove, and recreates it.",
+      "rvas": {
+        "retail_167": "0x005AC580",
+        "steam_167": "0x005ADDF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27636,
       "name": "DownloadContent_InitExportContext",
       "cpp_identifier": "DownloadContent_InitExportContext",
@@ -165302,6 +166870,20 @@
       }
     },
     {
+      "id": 27668,
+      "name": "HouseholdMetadata_Read",
+      "cpp_identifier": "HouseholdMetadata_Read",
+      "kind": "function",
+      "signature": "uint32_t HouseholdMetadata_Read(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads versioned household metadata via PropertyStreamReader and NativePropertyStream_Read* helpers for caller DownloadContentHost_Household_ReadKeyList right after HouseholdMetadata_FormatBinSection.",
+      "rvas": {
+        "retail_167": "0x005AF720",
+        "steam_167": "0x005B0F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27669,
       "name": "DownloadContentHost_Household_ReadKeyList",
       "cpp_identifier": "DownloadContentHost_Household_ReadKeyList",
@@ -165409,6 +166991,20 @@
       "rvas": {
         "retail_167": "0x005B0070",
         "steam_167": "0x005B1890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27692,
+      "name": "ExportBin_StoreStream",
+      "cpp_identifier": "ExportBin_StoreStream",
+      "kind": "function",
+      "signature": "uint64_t ExportBin_StoreStream(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Ensures the ExportBin memory DB via ExportBin_EnsureMemoryDB, opens a write stream via ResourceStreamContext_OpenWrite, and copies the input stream with Stream_CopyStream; called by IC_DownloadContent_StoreInventoryImpl.",
+      "rvas": {
+        "retail_167": "0x005B0280",
+        "steam_167": "0x005B1A90",
         "ea_169": null,
         "origin_169": null
       }
@@ -165848,6 +167444,20 @@
       }
     },
     {
+      "id": 27818,
+      "name": "ReferenceTable_ReadFromStream",
+      "cpp_identifier": "ReferenceTable_ReadFromStream",
+      "kind": "function",
+      "signature": "uint8_t ReferenceTable_ReadFromStream(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Constructs StreamReader, reads a uint16 count via Stream_ReadUInt16, accumulates status, calls ReferenceTable_ReadResourceKeys, and releases the reader auxiliary state.",
+      "rvas": {
+        "retail_167": "0x005BDFF0",
+        "steam_167": "0x005BF7E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27833,
       "name": "RemapStream_Alloc",
       "cpp_identifier": "RemapStream_Alloc",
@@ -165857,6 +167467,20 @@
       "rvas": {
         "retail_167": "0x005BEB10",
         "steam_167": "0x005C0300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27847,
+      "name": "DownloadContent_ExportCatalogObject",
+      "cpp_identifier": "DownloadContent_ExportCatalogObject",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_ExportCatalogObject(uint32_t param_1,int *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Verifies ResourceType_IsCatalogObject, constructs DownloadContent_ExportInfo_Construct and DownloadContent_ExportConfig_Construct(0,1), and delegates export to DownloadContent_ExportAsset.",
+      "rvas": {
+        "retail_167": "0x005BF8C0",
+        "steam_167": "0x005C1100",
         "ea_169": null,
         "origin_169": null
       }
@@ -166016,6 +167640,20 @@
       }
     },
     {
+      "id": 27897,
+      "name": "DownloadContent_ComputeFileCRC64",
+      "cpp_identifier": "DownloadContent_ComputeFileCRC64",
+      "kind": "function",
+      "signature": "void DownloadContent_ComputeFileCRC64(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called twice by DownloadContent_ConvertPackage; checks EAIO_FileExistsW, opens the file with FileReadStream_Construct/FileStream_Open, stores EAIO_Stream_ComputeCRC64 at in_ECX+0x18 (and size/meta at +0x20), and closes the stream.",
+      "rvas": {
+        "retail_167": "0x005C4050",
+        "steam_167": "0x005C5890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27899,
       "name": "DownloadContent_CopyStream",
       "cpp_identifier": "DownloadContent_CopyStream",
@@ -166025,6 +167663,20 @@
       "rvas": {
         "retail_167": "0x005C4120",
         "steam_167": "0x005C5960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27900,
+      "name": "DownloadContent_CopyFileToStream",
+      "cpp_identifier": "DownloadContent_CopyFileToStream",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_CopyFileToStream(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by DownloadContent_Sims3PackFile_Save; checks EAIO_FileExistsW, opens a FileReadStream, copies contents via DownloadContent_CopyStream, and closes/destructs the stream.",
+      "rvas": {
+        "retail_167": "0x005C41A0",
+        "steam_167": "0x005C59E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -167976,6 +169628,20 @@
       }
     },
     {
+      "id": 28448,
+      "name": "InGameAdService_ClearContent",
+      "cpp_identifier": "InGameAdService_ClearContent",
+      "kind": "function",
+      "signature": "uint32_t InGameAdService_ClearContent(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Under lock, frees each 0x4b8-byte ad content record in +0x2c..+0x2d via rad_free_content and releases its sub-object at +0x48c; called by InGameAdService_Shutdown.",
+      "rvas": {
+        "retail_167": "0x005E3160",
+        "steam_167": "0x005E4910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28456,
       "name": "RADSDK_RadCellsVector_Construct",
       "cpp_identifier": "RADSDK_RadCellsVector_Construct",
@@ -168069,6 +169735,20 @@
       "rvas": {
         "retail_167": "0x005E3B90",
         "steam_167": "0x005E5320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28481,
+      "name": "InGameAdService_StopSession",
+      "cpp_identifier": "InGameAdService_StopSession",
+      "kind": "function",
+      "signature": "int InGameAdService_StopSession(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Paired with 0x005E4B70 adjacent to InGameAdService_StartCacheRefresherThread; when active flag +0x4c2 is set, calls rad_send_impressions, rad_abort, rad_stop_session (clearing +0x4c2 on success), and EAThread_GetStatus.",
+      "rvas": {
+        "retail_167": "0x005E4930",
+        "steam_167": "0x005E6090",
         "ea_169": null,
         "origin_169": null
       }
@@ -168209,6 +169889,20 @@
       "rvas": {
         "retail_167": "0x005E5630",
         "steam_167": "0x005E6DE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28509,
+      "name": "BrowserWin_InitEAWebKit",
+      "cpp_identifier": "BrowserWin_InitEAWebKit",
+      "kind": "function",
+      "signature": "uint8_t BrowserWin_InitEAWebKit(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by BrowserWin_Init; initializes Sims3WebKitAllocator_Create, Animation_Manager_Create, SIGS_LoadEAWebkitCode (returning 0 on failure), and SSLCertificate_Alloc.",
+      "rvas": {
+        "retail_167": "0x005E59C0",
+        "steam_167": "0x005E7170",
         "ea_169": null,
         "origin_169": null
       }
@@ -176866,6 +178560,20 @@
       }
     },
     {
+      "id": 30378,
+      "name": "Crossroads_GetWallCommentTime",
+      "cpp_identifier": "Crossroads_GetWallCommentTime",
+      "kind": "function",
+      "signature": "uint32_t Crossroads_GetWallCommentTime(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by SocialFeaturesHost_GetWallCommentTime; acquires lock 0x0105f828, finds the comment via Crossroads_WallPost_FindCommentById, and returns Crossroads_CrossroadsUtility_PackDateTime for comment +0x24.",
+      "rvas": {
+        "retail_167": "0x006404C0",
+        "steam_167": "0x00641B80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30387,
       "name": "Crossroads_Wall_AddGiftDataToWallPost",
       "cpp_identifier": "Crossroads_Wall_AddGiftDataToWallPost",
@@ -177524,6 +179232,34 @@
       }
     },
     {
+      "id": 30639,
+      "name": "WeatherClouds_Draw",
+      "cpp_identifier": "WeatherClouds_Draw",
+      "kind": "function",
+      "signature": "void WeatherClouds_Draw(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to WeatherClouds_CreateVertexFormat and Weather_Clouds_CreateBuffers; binds VDecl +0x218, VB +0x21c (stride 0x20), IB +0x220 and calls Device_DrawIndexedPrimitive(3,0,0,0x100,0,0x1c0).",
+      "rvas": {
+        "retail_167": "0x0064F580",
+        "steam_167": "0x00650E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30640,
+      "name": "WeatherClouds_DrawCallback",
+      "cpp_identifier": "WeatherClouds_DrawCallback",
+      "kind": "function",
+      "signature": "void WeatherClouds_DrawCallback(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Callback registered with ShaderSet_Draw performing the identical WeatherClouds Device_DrawIndexedPrimitive(3,0,0,0x100,0,0x1c0) sequence on param_1.",
+      "rvas": {
+        "retail_167": "0x0064F5E0",
+        "steam_167": "0x00650EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30650,
       "name": "SceneObjectClouds_GetDebugInfo",
       "cpp_identifier": "SceneObjectClouds_GetDebugInfo",
@@ -177762,6 +179498,20 @@
       }
     },
     {
+      "id": 30777,
+      "name": "CurvedWallGeometry_Draw",
+      "cpp_identifier": "CurvedWallGeometry_Draw",
+      "kind": "function",
+      "signature": "void CurvedWallGeometry_Draw(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to CurvedWallGeometry_CreateD3DBuffers; binds VDecl +0x268, stream 0 (+0x26c, stride 0x2c), stream 1 (+0x28c, stride 4), IB +0x2ac and calls Device_DrawIndexedPrimitive.",
+      "rvas": {
+        "retail_167": "0x0065B310",
+        "steam_167": "0x0065CA90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30800,
       "name": "CurvedWallGeometry_UpdateLightingTexCoords",
       "cpp_identifier": "CurvedWallGeometry_UpdateLightingTexCoords",
@@ -177967,6 +179717,20 @@
       "rvas": {
         "retail_167": "0x0065F460",
         "steam_167": "0x00660BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30855,
+      "name": "World_DesignModeSwap_Commit",
+      "cpp_identifier": "World_DesignModeSwap_Commit",
+      "kind": "function",
+      "signature": "void World_DesignModeSwap_Commit(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Follows World_DesignModeSwap_SetSourceObject; allocates and records an ObjectDesignCommand on UndoManager_GetInstance and applies wall, floor, fence, and stilted foundation design values.",
+      "rvas": {
+        "retail_167": "0x0065F510",
+        "steam_167": "0x00660C60",
         "ea_169": null,
         "origin_169": null
       }
@@ -178882,6 +180646,20 @@
       }
     },
     {
+      "id": 31221,
+      "name": "FloorEdgeSnowRenderer_Draw",
+      "cpp_identifier": "FloorEdgeSnowRenderer_Draw",
+      "kind": "function",
+      "signature": "void FloorEdgeSnowRenderer_Draw(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to FloorEdgeSnowRenderer_CreateVertexBuffer and FloorEdgeSnowRenderer_CreateIndexBuffer; binds VDecl +0x250, VB +0x254 (stride 0x3c), IB +0x258 and calls Device_DrawIndexedPrimitive.",
+      "rvas": {
+        "retail_167": "0x00676FF0",
+        "steam_167": "0x00678C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31226,
       "name": "FloorRenderer_Construct",
       "cpp_identifier": "FloorRenderer_Construct",
@@ -178989,6 +180767,20 @@
       "rvas": {
         "retail_167": "0x0067C860",
         "steam_167": "0x0067E510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31259,
+      "name": "FloorFeatureGeometry_RebuildIndexBuffer",
+      "cpp_identifier": "FloorFeatureGeometry_RebuildIndexBuffer",
+      "kind": "function",
+      "signature": "void FloorFeatureGeometry_RebuildIndexBuffer(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by FloorFeatureGeometry_RebuildDrawGroups; recreates the buffer with IndexBuffer_Create when smaller than +0x28c, locks via IndexBuffer_Lock, copies bucket index arrays with j_memcpy, and unlocks via IndexBuffer_Unlock.",
+      "rvas": {
+        "retail_167": "0x0067CB60",
+        "steam_167": "0x0067E810",
         "ea_169": null,
         "origin_169": null
       }
@@ -179764,6 +181556,20 @@
       }
     },
     {
+      "id": 31488,
+      "name": "FloorManager_HasShellSupportInRegion",
+      "cpp_identifier": "FloorManager_HasShellSupportInRegion",
+      "kind": "function",
+      "signature": "uint32_t FloorManager_HasShellSupportInRegion(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to FloorManager_HasShellSupportAtLocation; iterates a vertex region with InitializeVertexRegionIterator/AdvanceVertexRegionIterator and returns 1 if any cell passes FloorManager_HasShellSupportAtCell.",
+      "rvas": {
+        "retail_167": "0x0068D060",
+        "steam_167": "0x0068E950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31490,
       "name": "FloorManager_SetQuarterFlagsRaw",
       "cpp_identifier": "FloorManager_SetQuarterFlagsRaw",
@@ -179960,6 +181766,20 @@
       }
     },
     {
+      "id": 31522,
+      "name": "FloorManager_FlushDeferredObjectSync",
+      "cpp_identifier": "FloorManager_FlushDeferredObjectSync",
+      "kind": "function",
+      "signature": "void FloorManager_FlushDeferredObjectSync(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by FloorManager_RepositionTreesAtVertex beside FloorManager_ComputePatternContribution; when the deferral counter at in_ECX + 0x12c is zero, iterates the pending map at in_ECX + 0x130 and syncs each object via Object_SyncLocationFrom",
+      "rvas": {
+        "retail_167": "0x0068E420",
+        "steam_167": "0x0068FDD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31534,
       "name": "FloorKeyMap_FirstFreePositiveId",
       "cpp_identifier": "FloorKeyMap_FirstFreePositiveId",
@@ -179983,6 +181803,20 @@
       "rvas": {
         "retail_167": "0x0068ED70",
         "steam_167": "0x00690780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31541,
+      "name": "FloorManager_EndDeferObjectSync",
+      "cpp_identifier": "FloorManager_EndDeferObjectSync",
+      "kind": "function",
+      "signature": "void FloorManager_EndDeferObjectSync(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ToolFlattenLot_Flatten; decrements the deferral counter at in_ECX + 0x12c and, when it reaches zero, flushes the pending map at in_ECX + 0x130 via ObjectRegistry_FindBorrowedInLot and Object_SyncLocationFromTransform.",
+      "rvas": {
+        "retail_167": "0x0068EE10",
+        "steam_167": "0x00690820",
         "ea_169": null,
         "origin_169": null
       }
@@ -180081,6 +181915,20 @@
       "rvas": {
         "retail_167": "0x00690980",
         "steam_167": "0x00692390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31577,
+      "name": "FloorManager_ReadFloorPatternContents",
+      "cpp_identifier": "FloorManager_ReadFloorPatternContents",
+      "kind": "function",
+      "signature": "uint8_t FloorManager_ReadFloorPatternContents(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Opens a FloorManager pattern resource stream (0x92e36ea / 0x2e32f3) with ResourceStreamContext_OpenRead, reads the uint32 count, and reads reference keys; called by FloorManager_ReadResources and counterpart to FloorManager_WriteFloorPatter",
+      "rvas": {
+        "retail_167": "0x00690A90",
+        "steam_167": "0x006924A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -180277,6 +182125,34 @@
       "rvas": {
         "retail_167": "0x00692C90",
         "steam_167": "0x006946A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31616,
+      "name": "FloorManager_SetVertexHeight",
+      "cpp_identifier": "FloorManager_SetVertexHeight",
+      "kind": "function",
+      "signature": "void FloorManager_SetVertexHeight(float param_1,char *param_2,char param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sets a float vertex height in the FloorManager level grid (in_ECX+0x24) after lot bounds checks, then calls Lot_GetLocalSeaLevel, WorldManager_PostWaterGridDirty, FloorManager_RepositionTreesAtVertex, and broadcasts via MessageDispatch_Broa",
+      "rvas": {
+        "retail_167": "0x006930A0",
+        "steam_167": "0x00694AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31619,
+      "name": "FloorManager_RebuildLotFloorCollision",
+      "cpp_identifier": "FloorManager_RebuildLotFloorCollision",
+      "kind": "function",
+      "signature": "void FloorManager_RebuildLotFloorCollision(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Removes prior floor physics shapes via PhysicsWorld_RemoveShape/PhysShape_Release, constructs new shapes with FloorManager_LotFloorCollisionShape_Construct, recomputes height extrema, and fires World_FireEvent.",
+      "rvas": {
+        "retail_167": "0x00693530",
+        "steam_167": "0x00694F40",
         "ea_169": null,
         "origin_169": null
       }
@@ -181164,6 +183040,20 @@
       }
     },
     {
+      "id": 31851,
+      "name": "FloorKeyMap_ReadResource",
+      "cpp_identifier": "FloorKeyMap_ReadResource",
+      "kind": "function",
+      "signature": "uint8_t FloorKeyMap_ReadResource(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to FloorPatternMap_ReadResourceRows; clears both internal maps, opens the stream, reads UInt32, TGI, and context keys, populates counters via FloorKeyMap_GetOrCreateCounters, and closes the stream.",
+      "rvas": {
+        "retail_167": "0x006A5690",
+        "steam_167": "0x006A7070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31859,
       "name": "FloorThicknessLODCreator_Destruct",
       "cpp_identifier": "FloorThicknessLODCreator_Destruct",
@@ -181388,6 +183278,20 @@
       }
     },
     {
+      "id": 31897,
+      "name": "LotLayer_Save",
+      "cpp_identifier": "LotLayer_Save",
+      "kind": "function",
+      "signature": "uint8_t LotLayer_Save(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located inside the LotLayer block near LotLayer_GetChildAt and LotLayer_Construct; opens resource type 0x3d86ea4 for write and writes version 4, UTF-16 name at this+0x50, and count placeholder.",
+      "rvas": {
+        "retail_167": "0x006A77C0",
+        "steam_167": "0x006A91D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31898,
       "name": "LotLayer_Construct",
       "cpp_identifier": "LotLayer_Construct",
@@ -181551,6 +183455,20 @@
       "rvas": {
         "retail_167": "0x006A8B40",
         "steam_167": "0x006AA4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31915,
+      "name": "LeafFloorFeatureGeometry_UpdateTextureAndUpload",
+      "cpp_identifier": "LeafFloorFeatureGeometry_UpdateTextureAndUpload",
+      "kind": "function",
+      "signature": "void LeafFloorFeatureGeometry_UpdateTextureAndUpload(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Positioned between LeafFloorFeatureGeometry_InitializeDensity and LeafFloorFeatureGeometry_ApplyTileChange; when dirty (+0x2d4), locks the texture, copies 0x40 rows from density buffer +0x2d0, unlocks, and calls FloorFeatureGeometry_Advance",
+      "rvas": {
+        "retail_167": "0x006A8BD0",
+        "steam_167": "0x006AA550",
         "ea_169": null,
         "origin_169": null
       }
@@ -181948,6 +183866,20 @@
       }
     },
     {
+      "id": 31985,
+      "name": "LoadSaveMetadata_ReadDatabase",
+      "cpp_identifier": "LoadSaveMetadata_ReadDatabase",
+      "kind": "function",
+      "signature": "uint8_t LoadSaveMetadata_ReadDatabase(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_UIManager_GetSaveGameMetadataImpl and neighboring LoadSaveMetadata_WriteDatabase; invokes Save_FillInfo, LoadSaveMetadata_OpenReadDatabase, and LoadSaveMetadata_Destruct.",
+      "rvas": {
+        "retail_167": "0x006AD780",
+        "steam_167": "0x006AF0F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31986,
       "name": "LoadSaveMetadata_WriteDatabase",
       "cpp_identifier": "LoadSaveMetadata_WriteDatabase",
@@ -182139,6 +184071,20 @@
       "rvas": {
         "retail_167": "0x006B0380",
         "steam_167": "0x006B1CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32031,
+      "name": "Lot_RemoveFromRoutingWorld",
+      "cpp_identifier": "Lot_RemoveFromRoutingWorld",
+      "kind": "function",
+      "signature": "void Lot_RemoveFromRoutingWorld(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Lot_BulldozeLot; gets RoutingSystem_Get() and invokes RoutingWorld_RemoveLot for the lot ID at +0x48/+0x4c inside a ScriptMessageScope_Begin/End pair.",
+      "rvas": {
+        "retail_167": "0x006B0540",
+        "steam_167": "0x006B1EB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -182489,6 +184435,34 @@
       "rvas": {
         "retail_167": "0x006B32D0",
         "steam_167": "0x006B4BC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32098,
+      "name": "Lot_TransformObjectsWorldToLocal",
+      "cpp_identifier": "Lot_TransformObjectsWorldToLocal",
+      "kind": "function",
+      "signature": "void Lot_TransformObjectsWorldToLocal(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Lot_ExportCurrentState; fetches Lot_GetWorldToLocalPose and transforms each unparented object's world pose via TransformComponent_GetWorldQuaternionTranslation and TransformComponent_SetWorldPose.",
+      "rvas": {
+        "retail_167": "0x006B36E0",
+        "steam_167": "0x006B4FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32099,
+      "name": "Lot_TransformObjectsLocalToWorld",
+      "cpp_identifier": "Lot_TransformObjectsLocalToWorld",
+      "kind": "function",
+      "signature": "void Lot_TransformObjectsLocalToWorld(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Lot_LoadObjectLayer and Lot_ExportCurrentState; fetches Lot_GetLocalToWorldPose and transforms each unparented object's world pose via TransformComponent_GetWorldQuaternionTranslation and TransformComponent_SetWorldPose.",
+      "rvas": {
+        "retail_167": "0x006B3840",
+        "steam_167": "0x006B5130",
         "ea_169": null,
         "origin_169": null
       }
@@ -183544,6 +185518,20 @@
       }
     },
     {
+      "id": 32301,
+      "name": "LotGrid_RemapLevelRange",
+      "cpp_identifier": "LotGrid_RemapLevelRange",
+      "kind": "function",
+      "signature": "void LotGrid_RemapLevelRange(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located immediately before LotGrid_ReadHeaderAndResize and called by Lot_InsertFloorLevelsAndBasementRows and Lot_ImportDataLayers; exports via FourWordGrid_ExportLevelXZCells, re-imports via FourWordGrid_ImportLevelXZCells, compacts with F",
+      "rvas": {
+        "retail_167": "0x006C6150",
+        "steam_167": "0x006C6FE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32302,
       "name": "LotGrid_ReadHeaderAndResize",
       "cpp_identifier": "LotGrid_ReadHeaderAndResize",
@@ -184594,6 +186582,20 @@
       }
     },
     {
+      "id": 32475,
+      "name": "LotContent_StoreLotContents",
+      "cpp_identifier": "LotContent_StoreLotContents",
+      "kind": "function",
+      "signature": "uint64_t LotContent_StoreLotContents(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_DownloadContent_StoreLotContentsImpl; ensures ExportBin_EnsureMemoryDB, locates the lot via WorldManager_FindLotByIdTyped, runs Lot_ExportCurrentState, opens resource key 0x611b0e7 with ResourceStreamContext_OpenWrite, and writ",
+      "rvas": {
+        "retail_167": "0x006D4FD0",
+        "steam_167": "0x006D5E50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32477,
       "name": "LotContent_CopyUpdatedLocalKeyRecord",
       "cpp_identifier": "LotContent_CopyUpdatedLocalKeyRecord",
@@ -184687,6 +186689,20 @@
       "rvas": {
         "retail_167": "0x006D6150",
         "steam_167": "0x006D6FD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32486,
+      "name": "DownloadContent_ImportSimDescription",
+      "cpp_identifier": "DownloadContent_ImportSimDescription",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_ImportSimDescription(uint32_t param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sole caller is IC_DownloadContent_ImportSimDescriptionImpl; imports a Sim description from DownloadContent/ExportBin using ExportBin_EnsureMemoryDB, DbpfIndex_FindIterator, DownloadContent_GenerateUnusedResourceKey, and DownloadContent_Regi",
+      "rvas": {
+        "retail_167": "0x006D6310",
+        "steam_167": "0x006D7190",
         "ea_169": null,
         "origin_169": null
       }
@@ -186372,6 +188388,20 @@
       }
     },
     {
+      "id": 33073,
+      "name": "LotWaterRenderer_DrawBatch",
+      "cpp_identifier": "LotWaterRenderer_DrawBatch",
+      "kind": "function",
+      "signature": "void LotWaterRenderer_DrawBatch(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to LotWaterRenderer_CreateBuffers; selects batch param_1 from *(in_ECX + 0x284), binds VDecl +0x2e0, VB +0x2e4 (stride 8), IB +0x2e8 and calls Device_DrawIndexedPrimitive.",
+      "rvas": {
+        "retail_167": "0x006F8A70",
+        "steam_167": "0x006FA430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33076,
       "name": "PondRenderer_WriteTransformedBoundsMidpoint",
       "cpp_identifier": "PondRenderer_WriteTransformedBoundsMidpoint",
@@ -186512,6 +188542,20 @@
       }
     },
     {
+      "id": 33111,
+      "name": "LotWaterRenderer_RebuildBuffers",
+      "cpp_identifier": "LotWaterRenderer_RebuildBuffers",
+      "kind": "function",
+      "signature": "void LotWaterRenderer_RebuildBuffers(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located between LotWaterRendererSubset_Alloc and LotWaterRenderer_FloodFillVisibility; calls LotWaterRenderer_CreateBuffers, locks and unlocks the index buffer, expands AABB bounds, and updates them via SceneObject_SetLocalBoundsAndRefresh.",
+      "rvas": {
+        "retail_167": "0x006FA850",
+        "steam_167": "0x006FC210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33112,
       "name": "LotWaterRenderer_FloodFillVisibility",
       "cpp_identifier": "LotWaterRenderer_FloodFillVisibility",
@@ -186591,6 +188635,20 @@
       "rvas": {
         "retail_167": "0x006FBE60",
         "steam_167": "0x006FD820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33137,
+      "name": "LotBasement_FindFirstRequestedPartInRegion",
+      "cpp_identifier": "LotBasement_FindFirstRequestedPartInRegion",
+      "kind": "function",
+      "signature": "uint32_t LotBasement_FindFirstRequestedPartInRegion(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Iterates vertex region param_2 via InitializeVertexRegionIterator/AdvanceVertexRegionIterator, checks cells with LotBasement_TestAnyRequestedPart, writes the first matching cell to *param_1 and returns 1.",
+      "rvas": {
+        "retail_167": "0x006FBFA0",
+        "steam_167": "0x006FD960",
         "ea_169": null,
         "origin_169": null
       }
@@ -187179,6 +189237,20 @@
       "rvas": {
         "retail_167": "0x00702EA0",
         "steam_167": "0x00704810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33314,
+      "name": "World_DeleteLot",
+      "cpp_identifier": "World_DeleteLot",
+      "kind": "function",
+      "signature": "void World_DeleteLot(int param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_World_BulldozeLotImpl and IC_World_DeleteHouseboatLotImpl; detaches and destroys the houseboat object when *(char *)(param_2 + 0x4bc) is nonzero, ensures heightmap data, calls WorldManager_RemoveLot(param_2, 1), and notifies Ro",
+      "rvas": {
+        "retail_167": "0x00703180",
+        "steam_167": "0x00704AF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -188346,6 +190418,34 @@
       }
     },
     {
+      "id": 33741,
+      "name": "ObjectDesignerService_GetPresetCount",
+      "cpp_identifier": "ObjectDesignerService_GetPresetCount",
+      "kind": "function",
+      "signature": "uint32_t ObjectDesignerService_GetPresetCount(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Acquires DualModeLock and dispatches across ObjectProduct, CAS part, PatternProduct, FenceProduct, StairProduct, Product, and FoundationProduct preset counters; adjacent to World_ObjectDesigner_IsUserDesignPreset.",
+      "rvas": {
+        "retail_167": "0x00730A30",
+        "steam_167": "0x00732140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33742,
+      "name": "World_ObjectDesigner_GetDefaultPresetId",
+      "cpp_identifier": "World_ObjectDesigner_GetDefaultPresetId",
+      "kind": "function",
+      "signature": "uint32_t World_ObjectDesigner_GetDefaultPresetId(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Acquires the ObjectDesigner lock (0x0106c8a4) and returns the default or first authored preset ID via Product_GetDefaultPresetId, FenceProduct_FirstAuthoredPresetId, or StairProduct_FirstAuthoredPresetId depending on active product fields; ",
+      "rvas": {
+        "retail_167": "0x00730B40",
+        "steam_167": "0x00732250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33743,
       "name": "World_ObjectDesigner_IsUserDesignPreset",
       "cpp_identifier": "World_ObjectDesigner_IsUserDesignPreset",
@@ -188528,6 +190628,20 @@
       }
     },
     {
+      "id": 33774,
+      "name": "World_ObjectDesigner_GetObjectDesignPreset",
+      "cpp_identifier": "World_ObjectDesigner_GetObjectDesignPreset",
+      "kind": "function",
+      "signature": "int World_ObjectDesigner_GetObjectDesignPreset(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_World_ObjectDesigner_GetObjectDesignPresetImpl and adjacent to World_ObjectDesigner_ClearObjectDesignPreset; finds the object via ObjectService_FindById, checks _g_CompBit_Model, and queries the preset cache map at in_ECX+0x80.",
+      "rvas": {
+        "retail_167": "0x00731C40",
+        "steam_167": "0x00733300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33775,
       "name": "World_ObjectDesigner_ClearObjectDesignPreset",
       "cpp_identifier": "World_ObjectDesigner_ClearObjectDesignPreset",
@@ -188579,6 +190693,20 @@
       "rvas": {
         "retail_167": "0x00732230",
         "steam_167": "0x00733960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33788,
+      "name": "CASUtils_PartDataIsUserPreset",
+      "cpp_identifier": "CASUtils_PartDataIsUserPreset",
+      "kind": "function",
+      "signature": "uint8_t CASUtils_PartDataIsUserPreset(int param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_CASUtils_PartDataIsUserPresetImpl and adjacent to CASUtils_PartDataAddDesignPreset; dispatches on resource type at param_1+8 (0x4c58103, 0x34aeecb, 0x418fe2a, 0x49ca4cd, etc.) across ProductCatalog_FindByKey, ObjectCatalog_Find",
+      "rvas": {
+        "retail_167": "0x00732570",
+        "steam_167": "0x00733CA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -189172,6 +191300,20 @@
       }
     },
     {
+      "id": 33854,
+      "name": "ObjectDesignerService_ExportDesignPreset",
+      "cpp_identifier": "ObjectDesignerService_ExportDesignPreset",
+      "kind": "function",
+      "signature": "uint8_t ObjectDesignerService_ExportDesignPreset(int *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Remote-method callback in ObjectDesignerService (between ObjectDesignerService_Update and World_ObjectDesigner_ShareDesignPreset) that acquires lock 0x0106c8a4, builds export config via DownloadContent_ExportConfig_Construct, and exports th",
+      "rvas": {
+        "retail_167": "0x007394A0",
+        "steam_167": "0x0073AD20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33855,
       "name": "World_ObjectDesigner_ShareDesignPreset",
       "cpp_identifier": "World_ObjectDesigner_ShareDesignPreset",
@@ -189223,6 +191365,20 @@
       "rvas": {
         "retail_167": "0x0073A4D0",
         "steam_167": "0x0073BD50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33866,
+      "name": "ObjectOutline_Draw",
+      "cpp_identifier": "ObjectOutline_Draw",
+      "kind": "function",
+      "signature": "void ObjectOutline_Draw(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to ObjectOutline_CreateVertexBuffer and ObjectOutline_CreateIndexBuffer; binds VDecl +0x2a0, VB +0x2a4 (stride 8), IB +0x2a8 and calls Device_DrawIndexedPrimitive.",
+      "rvas": {
+        "retail_167": "0x0073A610",
+        "steam_167": "0x0073BE90",
         "ea_169": null,
         "origin_169": null
       }
@@ -189410,6 +191566,20 @@
       }
     },
     {
+      "id": 33910,
+      "name": "PlacementArea_ValidateTerrainAndSurface",
+      "cpp_identifier": "PlacementArea_ValidateTerrainAndSurface",
+      "kind": "function",
+      "signature": "uint8_t PlacementArea_ValidateTerrainAndSurface(uint32_t *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Placement_ValidateTransformedFootprintCoverage to validate PlacementArea_TestSurfaceKinds, PlacementArea_TestInsideOutside, PlacementArea_TestSlopeSupport, and TileQuarterList_AnyPredicateFailure.",
+      "rvas": {
+        "retail_167": "0x0073F540",
+        "steam_167": "0x00740DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33912,
       "name": "WallEdgeSet_InsertUnique",
       "cpp_identifier": "WallEdgeSet_InsertUnique",
@@ -189508,6 +191678,20 @@
       }
     },
     {
+      "id": 33927,
+      "name": "Slots_CanAttachToSlot",
+      "cpp_identifier": "Slots_CanAttachToSlot",
+      "kind": "function",
+      "signature": "uint32_t Slots_CanAttachToSlot(uint32_t param_1,int param_2,uint32_t param_3,uint32_t *param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_Slots_CanAttachToSlotImpl and IC_Slots_CanAttachToSlotWithOffsetImpl to check non-Sim components, look up _g_CompBit_Slot and SlotComponent_FindFirstNameWordThunk, and validate attachment via HandTool_ValidateSlotPlacementAndFl",
+      "rvas": {
+        "retail_167": "0x00743620",
+        "steam_167": "0x00744D30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33930,
       "name": "Placement_TestObjectsForHeldFootprint",
       "cpp_identifier": "Placement_TestObjectsForHeldFootprint",
@@ -189564,6 +191748,20 @@
       }
     },
     {
+      "id": 33934,
+      "name": "Placement_ValidateObjectFootprint",
+      "cpp_identifier": "Placement_ValidateObjectFootprint",
+      "kind": "function",
+      "signature": "uint8_t Placement_ValidateObjectFootprint(int *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to Placement_ValidateEnabledFootprintAreas and Placement_ValidateTransformedFootprintCoverage; checks FootprintComp_HasFootprintFlags(5, 0) to validate enabled footprint areas or falls back to transformed circle coverage validation",
+      "rvas": {
+        "retail_167": "0x007452B0",
+        "steam_167": "0x007469C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33935,
       "name": "ObjectPlacement_TestLotAdmission",
       "cpp_identifier": "ObjectPlacement_TestLotAdmission",
@@ -189601,6 +191799,20 @@
       "rvas": {
         "retail_167": "0x00745930",
         "steam_167": "0x00747040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33939,
+      "name": "FglCandidate_RefreshYawAndTestPlacement",
+      "cpp_identifier": "FglCandidate_RefreshYawAndTestPlacement",
+      "kind": "function",
+      "signature": "uint32_t FglCandidate_RefreshYawAndTestPlacement(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Neighbor of FglCandidate_ExcludeDescendantsAndTestPlacement; updates param_1[5] from PlacementLocation_ReadYawWithRefresh, excludes slotted descendants via ObjectGuidSet_AddObjectAndSlottedDescendants, and calls FglCandidate_TestPlacementCh",
+      "rvas": {
+        "retail_167": "0x00745960",
+        "steam_167": "0x00747070",
         "ea_169": null,
         "origin_169": null
       }
@@ -190082,6 +192294,20 @@
       }
     },
     {
+      "id": 34094,
+      "name": "World_PartitionManager_Destruct",
+      "cpp_identifier": "World_PartitionManager_Destruct",
+      "kind": "function",
+      "signature": "void World_PartitionManager_Destruct(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Non-deleting destructor right after World_PartitionManager_Construct that sets vtable 0x0106e328 and frees owned buffers and chains via MapChainsNext8_FreeNodes, HashChainsNext4_FreeNodes, Memory_FreeIfNonNull, and GeneralAllocator_Free.",
+      "rvas": {
+        "retail_167": "0x0074F790",
+        "steam_167": "0x00750E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34096,
       "name": "PartitionState_ReadCountedUInt16Vector",
       "cpp_identifier": "PartitionState_ReadCountedUInt16Vector",
@@ -190278,6 +192504,20 @@
       }
     },
     {
+      "id": 34120,
+      "name": "LotPartition_UpdateRoomLists",
+      "cpp_identifier": "LotPartition_UpdateRoomLists",
+      "kind": "function",
+      "signature": "void LotPartition_UpdateRoomLists(char param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located between LotPartition_ClearRoomMarkerSeed and LotPartition_FlushChangesAndRebuild; immediately refreshes fogged, tomb, blacklit, strobelit, and public room lists when param_1 is nonzero, or manages a 4-second debounce timer via Elaps",
+      "rvas": {
+        "retail_167": "0x007531D0",
+        "steam_167": "0x00754850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34121,
       "name": "LotPartition_FlushChangesAndRebuild",
       "cpp_identifier": "LotPartition_FlushChangesAndRebuild",
@@ -190287,6 +192527,34 @@
       "rvas": {
         "retail_167": "0x00753330",
         "steam_167": "0x007549B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34122,
+      "name": "LotPartition_EndBatchUpdate",
+      "cpp_identifier": "LotPartition_EndBatchUpdate",
+      "kind": "function",
+      "signature": "void LotPartition_EndBatchUpdate(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Decrements the pending-batch counter at this+0x28c and tail-shares LotPartition_FlushChangesAndRebuild when it reaches zero.",
+      "rvas": {
+        "retail_167": "0x007534A0",
+        "steam_167": "0x00754B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34123,
+      "name": "LotPartition_FlushBatchUpdates",
+      "cpp_identifier": "LotPartition_FlushBatchUpdates",
+      "kind": "function",
+      "signature": "void LotPartition_FlushBatchUpdates(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Clears a nonzero batch counter at this+0x28c and tail-shares LotPartition_FlushChangesAndRebuild immediately.",
+      "rvas": {
+        "retail_167": "0x007534C0",
+        "steam_167": "0x00754B40",
         "ea_169": null,
         "origin_169": null
       }
@@ -190455,6 +192723,20 @@
       "rvas": {
         "retail_167": "0x0075CA90",
         "steam_167": "0x0075E3F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34220,
+      "name": "RE_WaterGeometry_Write",
+      "cpp_identifier": "RE_WaterGeometry_Write",
+      "kind": "function",
+      "signature": "void RE_WaterGeometry_Write(uint32_t param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sole caller is RE_WaterGeometry_GenerateAndSerialize; constructs a StreamReader, writes format version 3 and element count *in_ECX, and serializes each element using Stream_WriteUInt16ByByteOrder, Stream_WriteByte, and Stream_WriteUInt32.",
+      "rvas": {
+        "retail_167": "0x0075CBA0",
+        "steam_167": "0x0075E500",
         "ea_169": null,
         "origin_169": null
       }
@@ -190838,6 +193120,62 @@
       }
     },
     {
+      "id": 34323,
+      "name": "BlockCompressed2DArray_Save",
+      "cpp_identifier": "BlockCompressed2DArray_Save",
+      "kind": "function",
+      "signature": "uint8_t BlockCompressed2DArray_Save(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Optionally calls BlockCompressed2DArray_Compress, opens resource type 0x6dc847e for write, and writes version 1, dimensions, and uint16 array data.",
+      "rvas": {
+        "retail_167": "0x00764720",
+        "steam_167": "0x00765E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34324,
+      "name": "BlockCompressed2DArray_Load",
+      "cpp_identifier": "BlockCompressed2DArray_Load",
+      "kind": "function",
+      "signature": "uint8_t BlockCompressed2DArray_Load(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Opens resource type 0x6dc847e, reads header and dimensions, resizes via UInt16Vector_ResizeZeroed, and loads data with Stream_ReadUInt16Array.",
+      "rvas": {
+        "retail_167": "0x00764820",
+        "steam_167": "0x00765F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34326,
+      "name": "LotPonds_WriteSavedResources",
+      "cpp_identifier": "LotPonds_WriteSavedResources",
+      "kind": "function",
+      "signature": "uint8_t LotPonds_WriteSavedResources(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by LotDataLayers_WriteSavedResources (adjacent to LotPonds_SetHelperRectangleFootprint) to open resource 0x0dc1e525 for write, emit version 1 and the stride-0x60 pond record count, serialize each entry, and close the stream.",
+      "rvas": {
+        "retail_167": "0x00764A00",
+        "steam_167": "0x007660F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34327,
+      "name": "LotPonds_ReadSavedResources",
+      "cpp_identifier": "LotPonds_ReadSavedResources",
+      "kind": "function",
+      "signature": "uint8_t LotPonds_ReadSavedResources(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by LotDataLayers_ReadSavedResources (adjacent to LotPonds_SetHelperRectangleFootprint and LotPonds_RebuildAndUpdateNativeHelpers) to open resource 0x0dc1e525 for read, read version and record count, and set the error flag on failure.",
+      "rvas": {
+        "retail_167": "0x00764B30",
+        "steam_167": "0x00766220",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34328,
       "name": "LotPonds_SetHelperRectangleFootprint",
       "cpp_identifier": "LotPonds_SetHelperRectangleFootprint",
@@ -190931,6 +193269,20 @@
       "rvas": {
         "retail_167": "0x00766120",
         "steam_167": "0x00767810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34341,
+      "name": "PoolGeometry_DrawBatch",
+      "cpp_identifier": "PoolGeometry_DrawBatch",
+      "kind": "function",
+      "signature": "void PoolGeometry_DrawBatch(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to PoolGeometry_UpdatePresenceRectangle; indexes batch param_1 in *(in_ECX + 0x244) (stride 0x24), binds VDecl +0x234, VB +0x238 (stride 4), IB +0x23c and calls Device_DrawIndexedPrimitive.",
+      "rvas": {
+        "retail_167": "0x00766370",
+        "steam_167": "0x00767A60",
         "ea_169": null,
         "origin_169": null
       }
@@ -191127,6 +193479,20 @@
       "rvas": {
         "retail_167": "0x00768E50",
         "steam_167": "0x0076A340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34388,
+      "name": "PoolManager_CanDeletePoolTile",
+      "cpp_identifier": "PoolManager_CanDeletePoolTile",
+      "kind": "function",
+      "signature": "uint32_t PoolManager_CanDeletePoolTile(uint16_t *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by World_CanDeletePoolTile beside PoolManager_ReadRoomObjectMap; validates pool support region and room ID, looks up the pool room object via ObjectService_FindById, and checks World_DispatchHandToolAllowUserPickup with BuildEditErro",
+      "rvas": {
+        "retail_167": "0x00769120",
+        "steam_167": "0x0076A540",
         "ea_169": null,
         "origin_169": null
       }
@@ -192238,6 +194604,20 @@
       }
     },
     {
+      "id": 34706,
+      "name": "RoadNetwork_BuildAndWriteModel",
+      "cpp_identifier": "RoadNetwork_BuildAndWriteModel",
+      "kind": "function",
+      "signature": "uint32_t RoadNetwork_BuildAndWriteModel(uint32_t param_1,int param_2,int param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by RoadNetwork_BuildTrimmedRoadBridgeList and RoadNetwork_DirtyChunks to build a chunk model via ModelBuilder_Construct and RoadNetwork_DrawMaterialPassSets, then write it out using ResourceStreamContext_OpenWrite and ResourceStreamC",
+      "rvas": {
+        "retail_167": "0x00786DF0",
+        "steam_167": "0x00788560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34707,
       "name": "RoadNetwork_BuildTrimmedRoadBridgeList",
       "cpp_identifier": "RoadNetwork_BuildTrimmedRoadBridgeList",
@@ -192504,6 +194884,20 @@
       }
     },
     {
+      "id": 34806,
+      "name": "RoofManager_RemoveRoof",
+      "cpp_identifier": "RoofManager_RemoveRoof",
+      "kind": "function",
+      "signature": "uint32_t RoofManager_RemoveRoof(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Acquires lock, locates a roof entry via UInt32PairMap_Find, erases it via UInt32PairMap_EraseIterator, and broadcasts roof removal messages near RoofManager_WriteResource.",
+      "rvas": {
+        "retail_167": "0x00796510",
+        "steam_167": "0x00797BD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34812,
       "name": "RoofManager_CreateAndRegisterCollisionShape",
       "cpp_identifier": "RoofManager_CreateAndRegisterCollisionShape",
@@ -192630,6 +195024,20 @@
       }
     },
     {
+      "id": 34836,
+      "name": "RoofManager_AddRoof",
+      "cpp_identifier": "RoofManager_AddRoof",
+      "kind": "function",
+      "signature": "int RoofManager_AddRoof(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Looks up a roof style with ProductCatalog_LookupRoofStyle, creates the roof via RoofManager_ConstructAndPublishRoof, allocates a 0x18 message (vtable 0x01070b8c), broadcasts it via MessageDispatch_Broadcast, and returns the roof index or -1",
+      "rvas": {
+        "retail_167": "0x00799EB0",
+        "steam_167": "0x0079B4E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34839,
       "name": "RoofManager_TrySampleHeightAtOrBelow",
       "cpp_identifier": "RoofManager_TrySampleHeightAtOrBelow",
@@ -192658,6 +195066,20 @@
       }
     },
     {
+      "id": 34842,
+      "name": "RoofManager_SetRoofSlopeAngle",
+      "cpp_identifier": "RoofManager_SetRoofSlopeAngle",
+      "kind": "function",
+      "signature": "void RoofManager_SetRoofSlopeAngle(float param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called only by IC_World_SetRoofSlopeAngleImpl and DirectTargetOf_World_World_SetRoofSlopeAngleImpl; updates slope field at in_ECX+0x54, calls Lot_SetDirty, acquires lock at 0x01070b2c, iterates roof entries, and invokes RoofManager_UpdateRo",
+      "rvas": {
+        "retail_167": "0x0079A660",
+        "steam_167": "0x0079BC90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34844,
       "name": "RoofManager_HighestHeightAtPoint",
       "cpp_identifier": "RoofManager_HighestHeightAtPoint",
@@ -192667,6 +195089,20 @@
       "rvas": {
         "retail_167": "0x0079A7A0",
         "steam_167": "0x0079BDD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34845,
+      "name": "RoofManager_SetPagodaRoofCurveChoice",
+      "cpp_identifier": "RoofManager_SetPagodaRoofCurveChoice",
+      "kind": "function",
+      "signature": "void RoofManager_SetPagodaRoofCurveChoice(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by IC_World_SetPagodaRoofCurveChoiceImpl; stores the curve choice at +0x8c, calls Lot_SetDirty(1, 1), and iterates pagoda roofs via RoofManager_HasPagodaRoofs and RoofType_IsPagoda to update them.",
+      "rvas": {
+        "retail_167": "0x0079A830",
+        "steam_167": "0x0079BE60",
         "ea_169": null,
         "origin_169": null
       }
@@ -192695,6 +195131,20 @@
       "rvas": {
         "retail_167": "0x0079B460",
         "steam_167": "0x0079CA90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34912,
+      "name": "RoofNormal_ToDirectionMask",
+      "cpp_identifier": "RoofNormal_ToDirectionMask",
+      "kind": "function",
+      "signature": "uint8_t RoofNormal_ToDirectionMask(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Maps a roof normal to a 4-way bitmask using RoofNormal_IsPositiveX (1), RoofNormal_IsNegativeX (2), RoofNormal_IsPositiveZ (4), and RoofNormal_IsNegativeZ (8).",
+      "rvas": {
+        "retail_167": "0x0079C1E0",
+        "steam_167": "0x0079D810",
         "ea_169": null,
         "origin_169": null
       }
@@ -194170,6 +196620,34 @@
       }
     },
     {
+      "id": 35585,
+      "name": "Renderer_Sea_DrawQuad",
+      "cpp_identifier": "Renderer_Sea_DrawQuad",
+      "kind": "function",
+      "signature": "void Renderer_Sea_DrawQuad(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to Renderer_Sea_AsInterface and Renderer_Sea_DrawQuadCallback; when *(char*)(in_ECX + 0x240) is non-zero, binds VDecl +0x2a0, VB +0x2cc (stride 8), IB +0x2ec and calls Device_DrawIndexedPrimitive(3,0,0,4,0,2).",
+      "rvas": {
+        "retail_167": "0x0080CCF0",
+        "steam_167": "0x0080E2D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35586,
+      "name": "Renderer_Sea_CreateQuadBuffers",
+      "cpp_identifier": "Renderer_Sea_CreateQuadBuffers",
+      "kind": "function",
+      "signature": "void Renderer_Sea_CreateQuadBuffers(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Directly before Renderer_Sea_DrawQuadCallback; creates the vertex declaration, 32-byte quad vertex buffer populated from in_ECX+0x220..0x224, and index buffer via VertexDecl_Create, VertexBuffer_CreateD3D, and IndexBuffer_Create.",
+      "rvas": {
+        "retail_167": "0x0080CD50",
+        "steam_167": "0x0080E330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35587,
       "name": "Renderer_Sea_DrawQuadCallback",
       "cpp_identifier": "Renderer_Sea_DrawQuadCallback",
@@ -194655,6 +197133,34 @@
       "rvas": {
         "retail_167": "0x0081C240",
         "steam_167": "0x0081D910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35828,
+      "name": "StiltedFoundationManager_ReadSavedResources",
+      "cpp_identifier": "StiltedFoundationManager_ReadSavedResources",
+      "kind": "function",
+      "signature": "uint8_t StiltedFoundationManager_ReadSavedResources(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by LotDataLayers_ReadSavedResources (adjacent to StiltedFoundation_CollectPreExistingStilts) to clear existing entries via MapChainsNext8_FreeNodes, open the stream via ResourceStreamContext_OpenRead, read version/count, and deserial",
+      "rvas": {
+        "retail_167": "0x0081D5F0",
+        "steam_167": "0x0081ECC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35829,
+      "name": "StiltedFoundationManager_ImportResources",
+      "cpp_identifier": "StiltedFoundationManager_ImportResources",
+      "kind": "function",
+      "signature": "uint8_t StiltedFoundationManager_ImportResources(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by LotImport_ImportManagersAndObjects (adjacent to StiltedFoundation_CollectPreExistingStilts) to clear existing entries via MapChainsNext8_FreeNodes, open the lot-import stream via ResourceStreamContext_OpenRead, and read version/co",
+      "rvas": {
+        "retail_167": "0x0081D700",
+        "steam_167": "0x0081EDD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -195388,6 +197894,20 @@
       }
     },
     {
+      "id": 36006,
+      "name": "ByteBlockMap_Save",
+      "cpp_identifier": "ByteBlockMap_Save",
+      "kind": "function",
+      "signature": "uint8_t ByteBlockMap_Save(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Optionally calls ByteBlockMap_CompressUniformBlocks, opens resource type 0x6dc847e for write, and writes version 1, dimensions, and uint32 array data.",
+      "rvas": {
+        "retail_167": "0x0082A6C0",
+        "steam_167": "0x0082BBC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36007,
       "name": "ByteBlockMap_ResizeGrid",
       "cpp_identifier": "ByteBlockMap_ResizeGrid",
@@ -195397,6 +197917,20 @@
       "rvas": {
         "retail_167": "0x0082A7C0",
         "steam_167": "0x0082BCC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36011,
+      "name": "ByteBlockMap_Load",
+      "cpp_identifier": "ByteBlockMap_Load",
+      "kind": "function",
+      "signature": "uint8_t ByteBlockMap_Load(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Opens resource type 0x6dc847e, reads header and dimensions, and populates storage via ByteBlockMap_ResizeGrid and ByteVector_ResizeZeroed.",
+      "rvas": {
+        "retail_167": "0x0082A980",
+        "steam_167": "0x0082BE80",
         "ea_169": null,
         "origin_169": null
       }
@@ -195542,6 +198076,20 @@
       }
     },
     {
+      "id": 36065,
+      "name": "TerrainLightProbe_Render",
+      "cpp_identifier": "TerrainLightProbe_Render",
+      "kind": "function",
+      "signature": "void TerrainLightProbe_Render(char param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Positioned between TerrainLightProbe_Init and TerrainLightProbe_CreateTexture and called by WorldTerrain_Update to render the light probe texture via Device_SetRenderTarget and ShaderSet_Draw.",
+      "rvas": {
+        "retail_167": "0x0082E9E0",
+        "steam_167": "0x0082FEE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36066,
       "name": "TerrainLightProbe_CreateTexture",
       "cpp_identifier": "TerrainLightProbe_CreateTexture",
@@ -195635,6 +198183,20 @@
       "rvas": {
         "retail_167": "0x0082F3F0",
         "steam_167": "0x008308E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36078,
+      "name": "TerrainMeshResource_Read",
+      "cpp_identifier": "TerrainMeshResource_Read",
+      "kind": "function",
+      "signature": "uint32_t TerrainMeshResource_Read(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by TerrainMeshResourceFactory_VSlot9 and adjacent to TerrainMeshResource_Write; reads uint32 headers via StreamReader, validates array byte sizes, calls TerrainLayerIB_Read and Resource_SetCacheSize, and releases auxiliary stream sta",
+      "rvas": {
+        "retail_167": "0x0082F480",
+        "steam_167": "0x00830970",
         "ea_169": null,
         "origin_169": null
       }
@@ -196391,6 +198953,20 @@
       "rvas": {
         "retail_167": "0x00842CE0",
         "steam_167": "0x00844050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36397,
+      "name": "LotRoomGraph_MergeRoomsAcrossEdge",
+      "cpp_identifier": "LotRoomGraph_MergeRoomsAcrossEdge",
+      "kind": "function",
+      "signature": "void LotRoomGraph_MergeRoomsAcrossEdge(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to LotRoomGraph_CreateRoomAndQueueAdded; traverses a quad-edge loop with QuadEdge_Sym, QuadEdge_Rnext, and QuadEdge_Rot to merge distinct room IDs while preserving exterior room 0, queuing updates via LotRoomGraph_QueueRoomChange.",
+      "rvas": {
+        "retail_167": "0x00842EB0",
+        "steam_167": "0x00844220",
         "ea_169": null,
         "origin_169": null
       }
@@ -197502,6 +200078,20 @@
       }
     },
     {
+      "id": 36939,
+      "name": "World_SaveNativeObjects",
+      "cpp_identifier": "World_SaveNativeObjects",
+      "kind": "function",
+      "signature": "uint8_t World_SaveNativeObjects(int *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by World_Save to persist native objects using PersistWriter_ConstructStorage, NativeObjectTable_WriteRecords, and Stream_BackpatchUInt32.",
+      "rvas": {
+        "retail_167": "0x00862330",
+        "steam_167": "0x00862860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36940,
       "name": "World_LoadHeightmapJobCallback",
       "cpp_identifier": "World_LoadHeightmapJobCallback",
@@ -197852,6 +200442,20 @@
       }
     },
     {
+      "id": 37018,
+      "name": "WorldManager_Save",
+      "cpp_identifier": "WorldManager_Save",
+      "kind": "function",
+      "signature": "uint8_t WorldManager_Save(int *param_1,int *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Saves world data between WorldManager_FindHouseboatLotSlot and WorldManager_Shutdown by calling WorldManager_WriteTerrainSizeInfo, WorldManager_RebuildLotIndex, RoutingWorld_Save, and WorldTemplate_WriteMetadata.",
+      "rvas": {
+        "retail_167": "0x0086AED0",
+        "steam_167": "0x0086B090",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37020,
       "name": "WorldSurface_TestLowerRegionGroundAdmission",
       "cpp_identifier": "WorldSurface_TestLowerRegionGroundAdmission",
@@ -197973,6 +200577,20 @@
       "rvas": {
         "retail_167": "0x0086DCC0",
         "steam_167": "0x0086DE70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37043,
+      "name": "ObjectManager_Reload",
+      "cpp_identifier": "ObjectManager_Reload",
+      "kind": "function",
+      "signature": "uint8_t ObjectManager_Reload(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Immediately before ObjectManager_GetCount; constructs NativeObjectTable and ObjectIoContexts, serializes the current lot objects, resets via vtable+0x14, reloads via vtable+0x18, calls WorldManager_OnObjMgrReload, and destroys NativeObjectT",
+      "rvas": {
+        "retail_167": "0x0086DEB0",
+        "steam_167": "0x0086E060",
         "ea_169": null,
         "origin_169": null
       }
@@ -198202,6 +200820,20 @@
       }
     },
     {
+      "id": 37114,
+      "name": "RoutingSystem_IsPointRoutable",
+      "cpp_identifier": "RoutingSystem_IsPointRoutable",
+      "kind": "function",
+      "signature": "uint32_t RoutingSystem_IsPointRoutable(uint32_t *param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Route_IsPointRoutable, World_FindPlacesOnRoad, and Route_GoalStep; queries RoutingSystem_Get, lot/world planners, and PathPlan_TestRoutablePoint to test whether a point is routable.",
+      "rvas": {
+        "retail_167": "0x00873640",
+        "steam_167": "0x00873820",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37115,
       "name": "World_IsSimNearShoreline",
       "cpp_identifier": "World_IsSimNearShoreline",
@@ -198239,6 +200871,20 @@
       "rvas": {
         "retail_167": "0x008783E0",
         "steam_167": "0x00878510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37155,
+      "name": "World_FindGoodLocationForLotObject",
+      "cpp_identifier": "World_FindGoodLocationForLotObject",
+      "kind": "function",
+      "signature": "uint32_t World_FindGoodLocationForLotObject(uint32_t param_1,uint32_t param_2,int param_3,int param_4,float param_5,uint32_t param_6,float *param_7,float *param_8)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by World_FindGoodLocationForSpecialLotObject; locates a valid object placement on a lot using WorldManager_FindLotByIdTyped, JobRng_Seed, RandomLCG_NextRange, and ObjectPlacement_TestLotAdmission.",
+      "rvas": {
+        "retail_167": "0x00878DB0",
+        "steam_167": "0x00878EE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -198967,6 +201613,20 @@
       "rvas": {
         "retail_167": "0x00888F00",
         "steam_167": "0x00888FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37355,
+      "name": "ImageResource_LoadSurfaceFromFile",
+      "cpp_identifier": "ImageResource_LoadSurfaceFromFile",
+      "kind": "function",
+      "signature": "uint8_t ImageResource_LoadSurfaceFromFile(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Directly before ImageResource_LoadProfileSurface (called by DownloadContent_ExportWorld and WorldTemplate_WriteMetadata); opens a FileReadStream on the file path, checks extension via _wcsicmp, and decodes frame 0 via ImageResource_DecodeFi",
+      "rvas": {
+        "retail_167": "0x00888F40",
+        "steam_167": "0x00888FF0",
         "ea_169": null,
         "origin_169": null
       }
@@ -199784,6 +202444,20 @@
       }
     },
     {
+      "id": 37565,
+      "name": "ProductCatalog_GetProductByType",
+      "cpp_identifier": "ProductCatalog_GetProductByType",
+      "kind": "function",
+      "signature": "uint32_t ProductCatalog_GetProductByType(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Sole caller is IC_UserToolUtils_GetProductImpl; switches on product type enum param_1 to dispatch to ProductCatalog_LookupWallProduct, PatternCatalog_LookupBankProduct, ObjectCatalog_FindByTypedKey, ProductCatalog_LookupRoofStyle, ProductCa",
+      "rvas": {
+        "retail_167": "0x0088F8C0",
+        "steam_167": "0x0088F960",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37576,
       "name": "PatternCatalog_CollectWallByMask",
       "cpp_identifier": "PatternCatalog_CollectWallByMask",
@@ -200106,6 +202780,34 @@
       }
     },
     {
+      "id": 37624,
+      "name": "ProductCatalog_ReloadAll",
+      "cpp_identifier": "ProductCatalog_ReloadAll",
+      "kind": "function",
+      "signature": "uint32_t ProductCatalog_ReloadAll(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Rebuilds all CTCatalog key lists, ObjectCatalog loaders, ProductCatalog_LoadCurvedPoolBank, and CatalogToolProxies_Reload, then notifies ScriptMessageServer_Get.",
+      "rvas": {
+        "retail_167": "0x00892D80",
+        "steam_167": "0x00892E20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37626,
+      "name": "ProductCatalog_OnNewContentInstalled",
+      "cpp_identifier": "ProductCatalog_OnNewContentInstalled",
+      "kind": "function",
+      "signature": "uint32_t ProductCatalog_OnNewContentInstalled(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by Scripting_NewContentInstallledMsg to run pre-reload setup and rebuild all CTCatalog key lists, ObjectCatalog loaders, ProductCatalog_LoadCurvedPoolBank, and CatalogToolProxies_Reload.",
+      "rvas": {
+        "retail_167": "0x00892FA0",
+        "steam_167": "0x00893040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37627,
       "name": "CatalogProduct_SetStatusByte",
       "cpp_identifier": "CatalogProduct_SetStatusByte",
@@ -200269,6 +202971,20 @@
       "rvas": {
         "retail_167": "0x00893940",
         "steam_167": "0x008939F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37651,
+      "name": "FoundationProduct_GetPresetByIndex",
+      "cpp_identifier": "FoundationProduct_GetPresetByIndex",
+      "kind": "function",
+      "signature": "uint32_t FoundationProduct_GetPresetByIndex(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to FoundationProduct_CountPresets and FoundationProduct_ResolveFullPresetIdToOrdinal; returns a cached preset from in_ECX + 0xec or fetches row from ProductPresetCollection_GetRowByOrdinal(7, iVar5) and initializes a DesignPreset.",
+      "rvas": {
+        "retail_167": "0x00893A20",
+        "steam_167": "0x00893AD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -200871,6 +203587,20 @@
       "rvas": {
         "retail_167": "0x00895F80",
         "steam_167": "0x00896040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37712,
+      "name": "RailingProduct_GetPresetByIndex",
+      "cpp_identifier": "RailingProduct_GetPresetByIndex",
+      "kind": "function",
+      "signature": "uint32_t RailingProduct_GetPresetByIndex(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to RailingProduct_CountPresets and ProductPresets_GetPresetIdByIndex; returns a cached preset from in_ECX + 0xe0 or fetches row from ProductPresetCollection_GetRowByOrdinal(6, iVar5) and initializes a DesignPreset.",
+      "rvas": {
+        "retail_167": "0x00896060",
+        "steam_167": "0x00896120",
         "ea_169": null,
         "origin_169": null
       }
@@ -201487,6 +204217,20 @@
       "rvas": {
         "retail_167": "0x00899BD0",
         "steam_167": "0x00899D40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37802,
+      "name": "PatternProduct_GetPresetByOrdinal",
+      "cpp_identifier": "PatternProduct_GetPresetByOrdinal",
+      "kind": "function",
+      "signature": "uint32_t PatternProduct_GetPresetByOrdinal(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Between PatternProduct_GetPresetSubsortMask and PatternProduct_ResolveFullPresetIdToOrdinal (called by PatternContext_PrepareFromProductPreset); returns a cached preset from in_ECX+0xc0..0xc4 (stride 0x14) or acquires one via ProductPresets",
+      "rvas": {
+        "retail_167": "0x00899C90",
+        "steam_167": "0x00899E00",
         "ea_169": null,
         "origin_169": null
       }
@@ -202514,6 +205258,20 @@
       }
     },
     {
+      "id": 38017,
+      "name": "Lot_TestFloorPatternPartsInRegion",
+      "cpp_identifier": "Lot_TestFloorPatternPartsInRegion",
+      "kind": "function",
+      "signature": "uint8_t Lot_TestFloorPatternPartsInRegion(int param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Checks lot bounds (+0x174..0x180), iterates a vertex region via InitializeVertexRegionIterator/GetVertexRegionIteratorCell/AdvanceVertexRegionIterator, tests FloorManager_TestPatternPartsDefault(cell, 0xf, 1), and optionally builds an edit ",
+      "rvas": {
+        "retail_167": "0x008AF440",
+        "steam_167": "0x008AF590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38035,
       "name": "FloorPatternPlacementHelper_Update",
       "cpp_identifier": "FloorPatternPlacementHelper_Update",
@@ -202962,6 +205720,20 @@
       }
     },
     {
+      "id": 38297,
+      "name": "UserTool_RayCastScreenPoint",
+      "cpp_identifier": "UserTool_RayCastScreenPoint",
+      "kind": "function",
+      "signature": "uint32_t UserTool_RayCastScreenPoint(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Full body visible under UserTool_ neighbors; converts screen coordinates to a ray segment, optionally transforms endpoints via Lot_TransformWorldPointToLocal when lot flag +0x444 is set, and casts against PhysicsWorld_Get via PhysicsWorld_R",
+      "rvas": {
+        "retail_167": "0x008CE970",
+        "steam_167": "0x008CE990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38298,
       "name": "CatalogPrice_ForwardDisplayPrice",
       "cpp_identifier": "CatalogPrice_ForwardDisplayPrice",
@@ -203013,6 +205785,20 @@
       "rvas": {
         "retail_167": "0x008D05A0",
         "steam_167": "0x008D05F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38335,
+      "name": "UserToolBasement_UpdatePreviewCostAndAffordability",
+      "cpp_identifier": "UserToolBasement_UpdatePreviewCostAndAffordability",
+      "kind": "function",
+      "signature": "void UserToolBasement_UpdatePreviewCostAndAffordability(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by BasementTool_ValidateDraggedRegion alongside UserToolBasement_SetLevel/SetMode; computes preview cost via BasementRegion_ComputePreviewCost (or vtable+0x34), then calls UserTool_UpdateItemCostCursor, UserTool_CanAffordCost, and Bu",
+      "rvas": {
+        "retail_167": "0x008D0630",
+        "steam_167": "0x008D0680",
         "ea_169": null,
         "origin_169": null
       }
@@ -203676,6 +206462,20 @@
       }
     },
     {
+      "id": 38470,
+      "name": "UserToolDeckFoundation_PreparePatternContexts",
+      "cpp_identifier": "UserToolDeckFoundation_PreparePatternContexts",
+      "kind": "function",
+      "signature": "void UserToolDeckFoundation_PreparePatternContexts(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserToolDeckFoundation_Activate and adjacent to UserToolDeckFoundation_Retire; looks up pattern products via ProductCatalog_FindExactKeyInFourBanks and initializes them with PatternContext_PrepareFromBankProduct.",
+      "rvas": {
+        "retail_167": "0x008D8C50",
+        "steam_167": "0x008D8CF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38472,
       "name": "UserToolDeckFoundation_Retire",
       "cpp_identifier": "UserToolDeckFoundation_Retire",
@@ -203914,6 +206714,34 @@
       }
     },
     {
+      "id": 38505,
+      "name": "UserToolEffect_Destruct",
+      "cpp_identifier": "UserToolEffect_Destruct",
+      "kind": "function",
+      "signature": "void UserToolEffect_Destruct(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Precedes UserToolEffect_CreateEffectObject/Construct; stops any active effect via Swarm_StopVisualEffect(1), destroys this+0xc via ObjectService_DestroyById, and frees owned buffers.",
+      "rvas": {
+        "retail_167": "0x008DBC30",
+        "steam_167": "0x008DBD40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38509,
+      "name": "UserToolEffect_CreateEffectObject",
+      "cpp_identifier": "UserToolEffect_CreateEffectObject",
+      "kind": "function",
+      "signature": "void UserToolEffect_CreateEffectObject(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserToolEffect_Construct; builds an Effect+Transform object spec with parameter 0x8cdb555b from this+0x10 and stores the created ObjectService object at this+0xc.",
+      "rvas": {
+        "retail_167": "0x008DC170",
+        "steam_167": "0x008DC280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38510,
       "name": "UserToolEffect_Construct",
       "cpp_identifier": "UserToolEffect_Construct",
@@ -204054,6 +206882,20 @@
       }
     },
     {
+      "id": 38536,
+      "name": "UserToolEyeDropper_SetHighlightState",
+      "cpp_identifier": "UserToolEyeDropper_SetHighlightState",
+      "kind": "function",
+      "signature": "void UserToolEyeDropper_SetHighlightState(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserToolEyeDropper_OnRelease and the eyedropper pick updater to dispatch SetHighlightStateFor*MsgData messages or World_SetObjectHighlight by tool category.",
+      "rvas": {
+        "retail_167": "0x008DCEE0",
+        "steam_167": "0x008DCFF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38537,
       "name": "UserToolEyeDropper_Retire",
       "cpp_identifier": "UserToolEyeDropper_Retire",
@@ -204077,6 +206919,20 @@
       "rvas": {
         "retail_167": "0x008DD2D0",
         "steam_167": "0x008DD3E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38539,
+      "name": "UserToolEyeDropper_UpdateTarget",
+      "cpp_identifier": "UserToolEyeDropper_UpdateTarget",
+      "kind": "function",
+      "signature": "void UserToolEyeDropper_UpdateTarget(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UserToolEyeDropper_Press, UserToolEyeDropper_OnMove, and UserToolEyeDropper_OnRelease to pick floor/wall/fence/object targets and update UserToolEyeDropper_BuildDisplayInfo.",
+      "rvas": {
+        "retail_167": "0x008DD320",
+        "steam_167": "0x008DD430",
         "ea_169": null,
         "origin_169": null
       }
@@ -207190,6 +210046,20 @@
       }
     },
     {
+      "id": 39145,
+      "name": "UserToolSledgeHammer_ClearHighlights",
+      "cpp_identifier": "UserToolSledgeHammer_ClearHighlights",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_ClearHighlights(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located between UserToolSledgeHammer_SetRoofHighlights and UserToolSledgeHammer_SetSelectedRoofs and called by SledgeHammer_DeleteObjectsUndoable_Init; switches on this+0x50 to clear highlights (state 0) via Lot_SendSetHighlightStateForFenc",
+      "rvas": {
+        "retail_167": "0x00916BC0",
+        "steam_167": "0x00916CD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39146,
       "name": "UserToolSledgeHammer_SetSelectedRoofs",
       "cpp_identifier": "UserToolSledgeHammer_SetSelectedRoofs",
@@ -207241,6 +210111,20 @@
       "rvas": {
         "retail_167": "0x00917600",
         "steam_167": "0x00917710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39151,
+      "name": "UserToolSledgeHammer_UpdateSelection",
+      "cpp_identifier": "UserToolSledgeHammer_UpdateSelection",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_UpdateSelection(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Follows UserToolSledgeHammer_HandleCommand and dispatches selection updates to UserToolSledgeHammer_SetSelectedFloorTiles, Walls, Fences, Objects, Roofs, and ModularStairs.",
+      "rvas": {
+        "retail_167": "0x00917690",
+        "steam_167": "0x009177A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -208548,6 +211432,20 @@
       }
     },
     {
+      "id": 39427,
+      "name": "UserToolUndoableModelSwap_SwapObjectModel",
+      "cpp_identifier": "UserToolUndoableModelSwap_SwapObjectModel",
+      "kind": "function",
+      "signature": "void UserToolUndoableModelSwap_SwapObjectModel(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Located immediately before UserToolUndoableModelSwap_HasLocalChanges; finds the object via ObjectService_FindById, updates its model with ModelComponent_SetReplacedModelKey, and swaps the entry's two resource key slots.",
+      "rvas": {
+        "retail_167": "0x009245C0",
+        "steam_167": "0x00924360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39428,
       "name": "UserToolUndoableModelSwap_HasLocalChanges",
       "cpp_identifier": "UserToolUndoableModelSwap_HasLocalChanges",
@@ -208795,6 +211693,20 @@
       "rvas": {
         "retail_167": "0x009281D0",
         "steam_167": "0x00927C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39499,
+      "name": "ObjectUndoable_Apply",
+      "cpp_identifier": "ObjectUndoable_Apply",
+      "kind": "function",
+      "signature": "void ObjectUndoable_Apply(char param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called exclusively by ObjectUndoable_Undo(0), ObjectUndoable_Redo(0), and ObjectUndoable_ResetState(1); guards with byte +0xd8, notifies 0x428e0a3, switches on action type at +0x54, and invokes Lot_SetDirty, ScriptMessageServer_Get, World_O",
+      "rvas": {
+        "retail_167": "0x009286A0",
+        "steam_167": "0x00928120",
         "ea_169": null,
         "origin_169": null
       }
@@ -210298,6 +213210,20 @@
       }
     },
     {
+      "id": 39794,
+      "name": "UserToolWallDrag_SetHighlightState",
+      "cpp_identifier": "UserToolWallDrag_SetHighlightState",
+      "kind": "function",
+      "signature": "void UserToolWallDrag_SetHighlightState(uint8_t param_1,int *param_2,uint32_t param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Switches on partition type param_3 to allocate and dispatch SetHighlightStateForWallsMsgData or SetHighlightStateForFencesMsgData via MessageDispatch_GetCurrent using highlight flag param_1 and locator list param_2; flanked by UserToolWallD",
+      "rvas": {
+        "retail_167": "0x0093CBD0",
+        "steam_167": "0x0093C970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39796,
       "name": "UserToolWallDrag_Construct",
       "cpp_identifier": "UserToolWallDrag_Construct",
@@ -211698,6 +214624,20 @@
       }
     },
     {
+      "id": 40100,
+      "name": "ThumbnailManager_WriteKeyTable",
+      "cpp_identifier": "ThumbnailManager_WriteKeyTable",
+      "kind": "function",
+      "signature": "uint8_t ThumbnailManager_WriteKeyTable(int param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to ThumbnailManager_KeyExistsInDB; opens write stream at 0x1192bd8, writes version 1 and count *(in_ECX + 0x150), and iterates the hash table at *(in_ECX + 0x148) calling Stream_WriteResourceKeyTGI.",
+      "rvas": {
+        "retail_167": "0x0094E670",
+        "steam_167": "0x0094E470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40109,
       "name": "ThumbnailManager_PendingRequest_Construct",
       "cpp_identifier": "ThumbnailManager_PendingRequest_Construct",
@@ -211819,6 +214759,20 @@
       "rvas": {
         "retail_167": "0x00952480",
         "steam_167": "0x009521D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40158,
+      "name": "ThumbnailManager_WriteThumbnailDds",
+      "cpp_identifier": "ThumbnailManager_WriteThumbnailDds",
+      "kind": "function",
+      "signature": "uint8_t ThumbnailManager_WriteThumbnailDds(int param_1,int param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ThumbnailManager_SaveThumbnailTexture to lock a texture, copy pitched 2D pixels, and write a DDS resource stream via DdsTexture_WriteLegacyMipChain.",
+      "rvas": {
+        "retail_167": "0x00953510",
+        "steam_167": "0x00953260",
         "ea_169": null,
         "origin_169": null
       }
@@ -212202,6 +215156,20 @@
       }
     },
     {
+      "id": 40214,
+      "name": "ThumbnailManagerService_ProcessQueue",
+      "cpp_identifier": "ThumbnailManagerService_ProcessQueue",
+      "kind": "function",
+      "signature": "uint32_t ThumbnailManagerService_ProcessQueue(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by ThumbnailManagerService_Update; allocates ThumbnailRenderer_Alloc on demand, timestamps the queue head with Timer_Now, drives ThumbnailRequest_AdvancePreparationAndRender until state 0x1e completes or pauses, and cleans up the ren",
+      "rvas": {
+        "retail_167": "0x0095C810",
+        "steam_167": "0x0095C6D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40215,
       "name": "UIThumbnail_AllocateImageAndPublishCommand",
       "cpp_identifier": "UIThumbnail_AllocateImageAndPublishCommand",
@@ -212337,6 +215305,34 @@
       "rvas": {
         "retail_167": "0x00960940",
         "steam_167": "0x00960800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40234,
+      "name": "ThumbnailManager_EnqueuePendingRequests",
+      "cpp_identifier": "ThumbnailManager_EnqueuePendingRequests",
+      "kind": "function",
+      "signature": "void ThumbnailManager_EnqueuePendingRequests(int *param_1,char param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Constructs a ThumbnailManager_PendingRequest (type 2 or 1 via param_2), resolves keys with UIThumbnail_SelectCatalogIconOrDeriveKey, and queues the batch under DualModeLock_AcquireUntilTick/Release; called by ThumbnailManager_InvalidateHous",
+      "rvas": {
+        "retail_167": "0x00960B80",
+        "steam_167": "0x00960A40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40235,
+      "name": "ThumbnailManager_EnqueueUncacheRequest",
+      "cpp_identifier": "ThumbnailManager_EnqueueUncacheRequest",
+      "kind": "function",
+      "signature": "void ThumbnailManager_EnqueueUncacheRequest(int *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Constructs a single-entry ThumbnailManager_PendingRequest (type 4), derives the thumbnail key via UIThumbnail_SelectCatalogIconOrDeriveKey, and queues it under DualModeLock_AcquireUntilTick/Release; called by CASUtils_SimOutfitUncache.",
+      "rvas": {
+        "retail_167": "0x00960D40",
+        "steam_167": "0x00960C00",
         "ea_169": null,
         "origin_169": null
       }
@@ -212636,6 +215632,20 @@
       }
     },
     {
+      "id": 40299,
+      "name": "ThumbnailValidationResource_WriteToStream",
+      "cpp_identifier": "ThumbnailValidationResource_WriteToStream",
+      "kind": "function",
+      "signature": "uint32_t ThumbnailValidationResource_WriteToStream(uint32_t param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to ThumbnailValidationResource_Construct; constructs a StreamReader for writing, writes version 0x100 and count *(in_ECX + 0x34), and iterates the hash table at *(in_ECX + 0x2c) calling Stream_WriteResourceKeyTGI.",
+      "rvas": {
+        "retail_167": "0x00964340",
+        "steam_167": "0x00964200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40301,
       "name": "ThumbnailValidationResource_Construct",
       "cpp_identifier": "ThumbnailValidationResource_Construct",
@@ -212673,6 +215683,20 @@
       "rvas": {
         "retail_167": "0x00964540",
         "steam_167": "0x00964400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40305,
+      "name": "ThumbnailValidationResource_Deserialize",
+      "cpp_identifier": "ThumbnailValidationResource_Deserialize",
+      "kind": "function",
+      "signature": "uint32_t ThumbnailValidationResource_Deserialize(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Adjacent to ThumbnailValidationResource_Alloc (0x00964540); constructs a StreamReader, reads uint32 header fields verifying value 0x100, checks 0x10 bytes with StreamReader_CheckArrayBytes, reads a ResourceKeyTGI, and updates Resource_SetCa",
+      "rvas": {
+        "retail_167": "0x00964570",
+        "steam_167": "0x00964430",
         "ea_169": null,
         "origin_169": null
       }
@@ -212743,6 +215767,20 @@
       "rvas": {
         "retail_167": "0x00968160",
         "steam_167": "0x00968060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40371,
+      "name": "Seasons_CleanupGroundSplashes",
+      "cpp_identifier": "Seasons_CleanupGroundSplashes",
+      "kind": "function",
+      "signature": "void Seasons_CleanupGroundSplashes(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Directly before Seasons_WrapAndFilterGroundSplashes and Seasons_SpawnMissingGroundSplashes; iterates entries at in_ECX+0xc..0x10, verifies each effect object via ObjectService_FindById and Swarm_HasEffectStarted, and destroys inactive ones ",
+      "rvas": {
+        "retail_167": "0x00968420",
+        "steam_167": "0x00968320",
         "ea_169": null,
         "origin_169": null
       }
@@ -213728,6 +216766,20 @@
       }
     },
     {
+      "id": 40619,
+      "name": "ScriptHost_GenerateUniqueHandle",
+      "cpp_identifier": "ScriptHost_GenerateUniqueHandle",
+      "kind": "function",
+      "signature": "uint64_t ScriptHost_GenerateUniqueHandle(void)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Near MonoScriptHost_CheckCoreAssemblyResourceVersions; loops generating random 64-bit handles using RandomLCG_NextRange(0x1000000) and RandomLCG_NextUInt16 until ScriptHost_HandleMapLookup confirms uniqueness.",
+      "rvas": {
+        "retail_167": "0x00975AE0",
+        "steam_167": "0x009758A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40620,
       "name": "MonoScriptHost_CheckCoreAssemblyResourceVersions",
       "cpp_identifier": "MonoScriptHost_CheckCoreAssemblyResourceVersions",
@@ -214003,6 +217055,20 @@
       "rvas": {
         "retail_167": "0x0097CA30",
         "steam_167": "0x0097C5A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40696,
+      "name": "ScriptHost_FindMethod",
+      "cpp_identifier": "ScriptHost_FindMethod",
+      "kind": "function",
+      "signature": "int ScriptHost_FindMethod(char *param_1)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Resolves a class with ScriptHost_FindClass and searches for a Mono method using mono_method_desc_new, mono_method_desc_search_in_class, and mono_method_desc_free; called repeatedly by RegisterAllNativeMethodTables.",
+      "rvas": {
+        "retail_167": "0x0097CAF0",
+        "steam_167": "0x0097C660",
         "ea_169": null,
         "origin_169": null
       }
@@ -214554,6 +217620,62 @@
       }
     },
     {
+      "id": 41113,
+      "name": "mono_interp_store_static_field",
+      "cpp_identifier": "mono_interp_store_static_field",
+      "kind": "function",
+      "signature": "void mono_interp_store_static_field(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Initializes the field class vtable, resolves special static storage via eglib_g_hash_table_lookup and mono_get_special_static_data (or vtable+offset), and writes the value with mono_interp_stackval_to_data.",
+      "rvas": {
+        "retail_167": "0x0098A020",
+        "steam_167": "0x00989BF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41115,
+      "name": "mono_interp_load_static_field",
+      "cpp_identifier": "mono_interp_load_static_field",
+      "kind": "function",
+      "signature": "void mono_interp_load_static_field(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Initializes the field class vtable, resolves special static storage via eglib_g_hash_table_lookup and mono_get_special_static_data (or vtable+offset), and reads the value with mono_interp_stackval_from_data.",
+      "rvas": {
+        "retail_167": "0x0098A100",
+        "steam_167": "0x00989CD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41117,
+      "name": "ScriptHost_LoadMethodILString",
+      "cpp_identifier": "ScriptHost_LoadMethodILString",
+      "kind": "function",
+      "signature": "void ScriptHost_LoadMethodILString(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Calls GetOrCreateMethodBodyHeader and mono_method_header_get_code, extracts the 24-bit metadata token (& 0xffffff) at bytecode offset param_3, and invokes mono_ldstr to load the string literal.",
+      "rvas": {
+        "retail_167": "0x0098A1C0",
+        "steam_167": "0x00989D90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41118,
+      "name": "mono_interp_resolve_class_at_offset",
+      "cpp_identifier": "mono_interp_resolve_class_at_offset",
+      "kind": "function",
+      "signature": "int mono_interp_resolve_class_at_offset(uint32_t param_1,uint32_t param_2,int param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a type token at code+offset via mono_method_header_get_code, resolves it with mono_class_get_full, and initializes class and vtable.",
+      "rvas": {
+        "retail_167": "0x0098A210",
+        "steam_167": "0x00989DE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 41120,
       "name": "j_GetOrCreateMethodBodyHeader",
       "cpp_identifier": "j_GetOrCreateMethodBodyHeader",
@@ -214563,6 +217685,20 @@
       "rvas": {
         "retail_167": "0x0098A2D0",
         "steam_167": "0x00989EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41150,
+      "name": "mono_interp_resolve_runtime_method",
+      "cpp_identifier": "mono_interp_resolve_runtime_method",
+      "kind": "function",
+      "signature": "int mono_interp_resolve_runtime_method(uint32_t param_1,int param_2,int param_3,uint32_t param_4)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Reads a method token at code+offset via mono_method_header_get_code, resolves it with mono_get_method_full or mono_method_get_wrapper_data, initializes the class/vtable, and returns mono_interp_get_runtime_method.",
+      "rvas": {
+        "retail_167": "0x0099AC30",
+        "steam_167": "0x0099A890",
         "ea_169": null,
         "origin_169": null
       }
@@ -214591,6 +217727,62 @@
       "rvas": {
         "retail_167": "0x009A5B50",
         "steam_167": "0x009A5910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41550,
+      "name": "System_Math_Abs_SByte",
+      "cpp_identifier": "System_Math_Abs_SByte",
+      "kind": "function",
+      "signature": "void System_Math_Abs_SByte(uint32_t param_1,int *param_2,uint32_t param_3,int *param_4,char param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): AOT-compiled mscorlib System.Math.Abs(sbyte) implementation registered via s3al_fn_41149; checks param_5 == -0x80 (SByte.MinValue) to raise a managed exception and otherwise negates negative values into *param_4.",
+      "rvas": {
+        "retail_167": "0x009AE650",
+        "steam_167": "0x009AE410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41588,
+      "name": "System_Math_Abs_Int32",
+      "cpp_identifier": "System_Math_Abs_Int32",
+      "kind": "function",
+      "signature": "void System_Math_Abs_Int32(uint32_t param_1,int *param_2,uint32_t param_3,int *param_4,int param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): AOT-compiled mscorlib System.Math.Abs(int) implementation registered via s3al_fn_41149; checks param_5 == -0x80000000 (Int32.MinValue) to raise a managed exception and otherwise negates negative values into *param_4.",
+      "rvas": {
+        "retail_167": "0x009AF990",
+        "steam_167": "0x009AF750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41833,
+      "name": "System_Math_Abs_Int16",
+      "cpp_identifier": "System_Math_Abs_Int16",
+      "kind": "function",
+      "signature": "void System_Math_Abs_Int16(uint32_t param_1,int *param_2,uint32_t param_3,int *param_4,short param_5)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): AOT-compiled mscorlib System.Math.Abs(short) implementation registered via s3al_fn_41149; checks param_5 == -0x8000 (Int16.MinValue) to raise a managed exception and otherwise negates negative values into *param_4.",
+      "rvas": {
+        "retail_167": "0x009BB170",
+        "steam_167": "0x009BAED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 42551,
+      "name": "System_Math_AbsInt64",
+      "cpp_identifier": "System_Math_AbsInt64",
+      "kind": "function",
+      "signature": "void System_Math_AbsInt64(uint32_t param_1,int *param_2,uint32_t param_3,int *param_4,int param_5,int param_6)",
+      "comment": "Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Exact mscorlib System.Math.Abs(long) logic: negates 64-bit (param_5, param_6) when negative and throws a constructed managed exception via ScriptHost_NativeToManaged when input is INT64_MIN (0, -0x80000000).",
+      "rvas": {
+        "retail_167": "0x009E1B70",
+        "steam_167": "0x009E18B0",
         "ea_169": null,
         "origin_169": null
       }
