@@ -15,6 +15,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 import build_db  # noqa: E402
 import build_site  # noqa: E402
+import census_unnamed  # noqa: E402
 import import_symbols  # noqa: E402
 import match_retail_167  # noqa: E402
 import query_db  # noqa: E402
@@ -387,6 +388,50 @@ class S3alToolingTests(unittest.TestCase):
         self.assertEqual((l2, f2), (5, [(6, "rel32")]))
         l3, f3 = match_retail_167.decode_insn32(code, 10, len(code))
         self.assertEqual((l3, f3), (3, []))
+
+    def test_census_unnamed_database_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            addresses_path = tmp_path / "addresses.json"
+            functions_path = tmp_path / "functions.csv"
+            addresses_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "db_revision": 4,
+                        "addresses": [
+                            {
+                                "id": 1,
+                                "name": "Foo_Init",
+                                "kind": "function",
+                                "rvas": {"retail_167": "0x00105000", "steam_167": "0x00105100"},
+                            },
+                            {
+                                "id": 2,
+                                "name": "vt_Foo",
+                                "kind": "vtable",
+                                "rvas": {"retail_167": "0x00BC0000", "steam_167": "0x00BC0100"},
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            functions_path.write_text(
+                "id,retail_167,steam_167,ea_169,origin_169\n"
+                "3,0x00106000,0x00106100,,\n"
+                "4,0x00B50000,0x00B50100,,\n",
+                encoding="utf-8",
+            )
+            state = census_unnamed.load_database_state(addresses_path, functions_path)
+            self.assertEqual(state["db_revision"], 4)
+            self.assertEqual(state["named_total"], 2)
+            self.assertEqual(len(state["unnamed_fns"]), 2)
+            bands = census_unnamed.classify_band_counts(state)
+            ui_band = next(b for b in bands if "UTFWin" in b["label"])
+            lua_band = next(b for b in bands if "Lua" in b["label"])
+            self.assertEqual((ui_band["named"], ui_band["unnamed"]), (1, 1))
+            self.assertEqual((lua_band["named"], lua_band["unnamed"]), (0, 1))
 
 
 
