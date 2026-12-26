@@ -116,6 +116,7 @@ All address data lives in human-readable JSON under [`database/`](database/) so 
 - [`database/versions.json`](database/versions.json), in-memory PE header fingerprints (`TimeDateStamp`, `SizeOfImage`, `AddressOfEntryPoint`) for each supported executable.
 - [`database/addresses.json`](database/addresses.json), master named symbol & RVA registry (`address - 0x00400000`) keyed by permanent `uint32` ID (emits C++ constants into `include/s3al_ids.hpp`).
 - [`database/functions.csv`](database/functions.csv), SKSE-style full-binary index of unnamed 1-to-1 CFG-verified functions across builds (`s3al::resolve(id)` works immediately on any indexed function without waiting for a naming PR; naming one later via `import_symbols.py` promotes its permanent ID into `addresses.json`).
+- [`docs/SYMBOL_RECOVERY_ROADMAP.md`](docs/SYMBOL_RECOVERY_ROADMAP.md), quantitative 7-tier plan for mapping the remaining ~41k unnamed functions (run `python tools/census_unnamed.py --exe TS3W.exe --export-workpacks workpacks/` to generate prioritized Ghidra workpacks).
 
 > **Golden Rule of IDs:** Once an `id` is published in a release, **never delete or reuse it**. Renaming `name` or `cpp_identifier` as reverse engineering improves is 100% safe and won't break existing compiled `.asi` mods!
 

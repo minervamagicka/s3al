@@ -42,6 +42,8 @@ GENERIC_VER_DETAILS = {
     "decompiled references",
     "body, callers and pointers read",
     "callers",
+    "ghidra decompile (retail 1.67); steam 1.67 1-to-1 cfg bijection",
+    "ghidra disassembly (retail 1.67); steam 1.67 1-to-1 cfg bijection",
 }
 
 
