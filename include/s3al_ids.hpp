@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 16u;
+inline constexpr uint32_t kDatabaseRevision = 17u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16748,10 +16748,20 @@ inline constexpr uint32_t EAMessageServer_DeletingDtor = 4460u;
 // RVAs: retail_167=0x000527D0, steam_167=0x00052740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EATextGlyphCache_Dtor = 4564u;
 
+// [function] EAText_LoadFontFile | int EAText_LoadFontFile(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.bmpFont', '.polygonFont'
+// RVAs: retail_167=0x000558B0, steam_167=0x00055730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_LoadFontFile = 4611u;
+
 // [function] HitMaskResource_DeletingDtor
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for HitMaskResource
 // RVAs: retail_167=0x00149000, steam_167=0x0005B580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HitMaskResource_DeletingDtor = 4725u;
+
+// [function] EAText_ParseFontStyle | uint32_t EAText_ParseFontStyle(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'italic', 'oblique', 'bold', 'smallcaps'
+// RVAs: retail_167=0x0005C5C0, steam_167=0x0005C420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAText_ParseFontStyle = 4748u;
 
 // [function] TextStyle_Initialize | undefined2 * __fastcall TextStyle_Initialize(undefined2 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16803,6 +16813,26 @@ inline constexpr uint32_t XmlCursor_InstallHandlers = 5082u;
 // RVAs: retail_167=0x000718B0, steam_167=0x000719C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlCursor_ConstructEntry = 5083u;
 
+// [function] UTFXml_UnescapeEntity | uint32_t UTFXml_UnescapeEntity(uint16_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '&amp;', '&quot;', '&apos;'
+// RVAs: retail_167=0x000719F0, steam_167=0x00071B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_UnescapeEntity = 5085u;
+
+// [function] UTFXml_ParseCData | uint32_t UTFXml_ParseCData(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '<![CDATA['
+// RVAs: retail_167=0x00071DC0, steam_167=0x00071ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_ParseCData = 5092u;
+
+// [function] UTFXml_ParseDeclaration | uint32_t UTFXml_ParseDeclaration(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'version', 'UTF-8', 'encoding', 'US-ASCII'
+// RVAs: retail_167=0x00071E50, steam_167=0x00071F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_ParseDeclaration = 5094u;
+
+// [function] InputMan_DetectXInputController | void InputMan_DetectXInputController(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Controller', 'XInput Controller', 'xbox'
+// RVAs: retail_167=0x0009BD20, steam_167=0x0009BE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_DetectXInputController = 5533u;
+
 // [function] Bytes_CompareCaseFolded | int Bytes_CompareCaseFolded(byte * param_1, byte * param_2, int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0009F000, steam_167=0x0009F250, ea_169=unmapped, origin_169=unmapped
@@ -16812,6 +16842,16 @@ inline constexpr uint32_t Bytes_CompareCaseFolded = 5613u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000A3970, steam_167=0x000A3A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UnsignedKey128_IsBefore = 5694u;
+
+// [function] ResourceMan_LoadDDFList | int **** ResourceMan_LoadDDFList(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'DDFList.txt'
+// RVAs: retail_167=0x000A5A70, steam_167=0x000A56B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_LoadDDFList = 5745u;
+
+// [function] ResourceMan_InitDDFMap | uint32_t ResourceMan_InitDDFMap(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'DDFMap', 'DDFList'
+// RVAs: retail_167=0x000A64C0, steam_167=0x000A6100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceMan_InitDDFMap = 5748u;
 
 // [function] PackedFile_CreateModifiableIndex | undefined4 PackedFile_CreateModifiableIndex(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -16983,6 +17023,11 @@ inline constexpr uint32_t XmlParser_SetUserData = 6223u;
 // RVAs: retail_167=0x000B9880, steam_167=0x000B9470, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlParser_SetElementHandlers = 6224u;
 
+// [function] UTFXml_ParseNotation | int UTFXml_ParseNotation(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'NOTATION('
+// RVAs: retail_167=0x000BE6C0, steam_167=0x000BE2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_ParseNotation = 6283u;
+
 // [function] XmlParser_CreateWithOptionalNamespaceSeparator | void * __cdecl XmlParser_CreateWithOptionalNamespaceSeparator(void * allocatorSuite, ushort * encoding, ushort * namespaceSeparator, void * sharedContext)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000C0180, steam_167=0x000BFD70, ea_169=unmapped, origin_169=unmapped
@@ -16992,6 +17037,16 @@ inline constexpr uint32_t XmlParser_CreateWithOptionalNamespaceSeparator = 6289u
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000C03A0, steam_167=0x000BFF90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlParser_CreateWithoutNamespace = 6290u;
+
+// [function] EACallstack_FindSymbolFile | uint32_t EACallstack_FindSymbolFile(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.elf', '.self', '.map', '.pdb'
+// RVAs: retail_167=0x000CF520, steam_167=0x000CF390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_FindSymbolFile = 6532u;
+
+// [function] EACallstack_OpenSymbolDB | void EACallstack_OpenSymbolDB(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.map', '.pdb'
+// RVAs: retail_167=0x000D0290, steam_167=0x000D01B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_OpenSymbolDB = 6552u;
 
 // [function] QueryableFactories_GetGlobalInterface | undefined4 __stdcall QueryableFactories_GetGlobalInterface(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17243,6 +17298,11 @@ inline constexpr uint32_t Path_SplitWidePointers = 7252u;
 // RVAs: retail_167=0x000EE640, steam_167=0x000EE030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GameUtils_IsValidFilename = 7295u;
 
+// [function] EAIO_NormalizeUNCPath | char EAIO_NormalizeUNCPath(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '\\\\?\\UNC\\'
+// RVAs: retail_167=0x000EE940, steam_167=0x000EE330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_NormalizeUNCPath = 7296u;
+
 // [function] Ini_ReadSectionFormattedValue | int __cdecl Ini_ReadSectionFormattedValue(pointer ini, ushort * sectionUtf16, ushort * entryUtf16, ushort * formatUtf16, ...)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000EF7F0, steam_167=0x000EF230, ea_169=unmapped, origin_169=unmapped
@@ -17252,6 +17312,11 @@ inline constexpr uint32_t Ini_ReadSectionFormattedValue = 7312u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000EF870, steam_167=0x000EF2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Ini_ReadSectionFormattedValueOnNonzeroLookup = 7313u;
+
+// [function] EAIO_OpenUrlInShell | bool EAIO_OpenUrlInShell(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'shell32.dll', 'http://', 'url:', 'open'
+// RVAs: retail_167=0x000F23A0, steam_167=0x000F1F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_OpenUrlInShell = 7357u;
 
 // [function] ServicesEASharedLibrary_DeletingDtor | void ServicesEASharedLibrary_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ServicesEASharedLibrary
@@ -17748,6 +17813,11 @@ inline constexpr uint32_t UiButton_ActivateAndDispatchClick = 8192u;
 // RVAs: retail_167=0x0011A5D0, steam_167=0x0011A180, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiImagePointerArray_WriteProperty = 8201u;
 
+// [function] WinButton_DeletingDtor | void WinButton_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinButton
+// RVAs: retail_167=0x0011A6E0, steam_167=0x0011A290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinButton_DeletingDtor = 8205u;
+
 // [function] WinButton_Construct | void * __thiscall WinButton_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinButton_Create ('UI/UTFWin/EA::UTFWinControls::WinButton')
 // RVAs: retail_167=0x0011A780, steam_167=0x0011A310, ea_169=unmapped, origin_169=unmapped
@@ -17772,6 +17842,11 @@ inline constexpr uint32_t ButtonDrawableStandard_Create = 8214u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ButtonDrawableRadio'
 // RVAs: retail_167=0x0011ADF0, steam_167=0x0011A970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ButtonDrawableRadio_Create = 8215u;
+
+// [function] CascadeEffect_HandleTimelineEvent | uint32_t CascadeEffect_HandleTimelineEvent(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IBaseEffect slot[6] (+0x18) override on vt_CascadeEffect
+// RVAs: retail_167=0x0011AF50, steam_167=0x0011AAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CascadeEffect_HandleTimelineEvent = 8226u;
 
 // [function] CascadeEffect_Construct | void * __thiscall CascadeEffect_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by CascadeEffect_Create ('UI/UTFWin/EA::UTFWinControls::CascadeEffect')
@@ -17858,6 +17933,11 @@ inline constexpr uint32_t ConsoleWindow_DrawSelf = 8351u;
 // RVAs: retail_167=0x0011F2B0, steam_167=0x0011EE30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConsoleWindow_Construct = 8352u;
 
+// [function] ConsoleWindow_DeletingDtor | void ConsoleWindow_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_ConsoleWindow
+// RVAs: retail_167=0x0011F4F0, steam_167=0x0011F070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ConsoleWindow_DeletingDtor = 8353u;
+
 // [function] ConsoleWindow_Create | int ConsoleWindow_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::ConsoleWindow'
 // RVAs: retail_167=0x0011F570, steam_167=0x0011F0F0, ea_169=unmapped, origin_169=unmapped
@@ -17897,6 +17977,11 @@ inline constexpr uint32_t WinDialog_PickComponent = 8402u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinDialog_Create ('UI/UTFWin/EA::UTFWinControls::WinDialog')
 // RVAs: retail_167=0x00122100, steam_167=0x00121C60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinDialog_Construct = 8425u;
+
+// [function] WinDialog_DeletingDtor | void WinDialog_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinDialog
+// RVAs: retail_167=0x00122260, steam_167=0x00121DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinDialog_DeletingDtor = 8426u;
 
 // [function] DialogDrawable_Construct | void * __thiscall DialogDrawable_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by DialogDrawable_Create ('UI/UTFWin/EA::UTFWinControls::DialogDrawable')
@@ -18078,10 +18163,35 @@ inline constexpr uint32_t ProportionalLayout_Create = 8837u;
 // RVAs: retail_167=0x00133560, steam_167=0x00133170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimpleLayout_Create = 8839u;
 
+// [function] UIEAUTFWinControlsWinMessageBox_QueryInterface | int UIEAUTFWinControlsWinMessageBox_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_UIEAUTFWinControlsWinMessageBox
+// RVAs: retail_167=0x00133610, steam_167=0x00133220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_QueryInterface = 8843u;
+
+// [function] UIEAUTFWinControlsWinMessageBox_WritePropertyContext | void UIEAUTFWinControlsWinMessageBox_WritePropertyContext(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_UIEAUTFWinControlsWinMessageBox
+// RVAs: retail_167=0x00133920, steam_167=0x00133530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_WritePropertyContext = 8865u;
+
+// [function] UIEAUTFWinControlsWinMessageBox_HandleMessage | uint32_t UIEAUTFWinControlsWinMessageBox_HandleMessage(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[8] (+0x20) override on vt_UIEAUTFWinControlsWinMessageBox
+// RVAs: retail_167=0x001339A0, steam_167=0x001335C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_HandleMessage = 8869u;
+
+// [function] UIEAUTFWinControlsWinMessageBox_Shutdown | uint32_t UIEAUTFWinControlsWinMessageBox_Shutdown(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[7] (+0x1C) override on vt_UIEAUTFWinControlsWinMessageBox
+// RVAs: retail_167=0x00134540, steam_167=0x00134160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_Shutdown = 8872u;
+
 // [function] UIEAUTFWinControlsWinMessageBox_Construct | void UIEAUTFWinControlsWinMessageBox_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_UIEAUTFWinControlsWinMessageBox (UI/UTFWin/EA::UTFWinControls::WinMessageBox)
 // RVAs: retail_167=0x001347A0, steam_167=0x001343E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_Construct = 8887u;
+
+// [function] UIEAUTFWinControlsWinMessageBox_DeletingDtor | void UIEAUTFWinControlsWinMessageBox_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_UIEAUTFWinControlsWinMessageBox
+// RVAs: retail_167=0x00134930, steam_167=0x00134570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_DeletingDtor = 8888u;
 
 // [function] UIEAUTFWinControlsWinMessageBox_Create | int UIEAUTFWinControlsWinMessageBox_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UI/UTFWin/EA::UTFWinControls::WinMessageBox and invokes constructor
@@ -18093,6 +18203,11 @@ inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_Create = 8889u;
 // RVAs: retail_167=0x00134D10, steam_167=0x001348C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModulateEffect_Create = 8907u;
 
+// [function] MultiDrawable_Draw | void MultiDrawable_Draw(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IDrawable slot[4] (+0x10) override on vt_MultiDrawable
+// RVAs: retail_167=0x00134F70, steam_167=0x00134B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MultiDrawable_Draw = 8917u;
+
 // [function] MultiDrawable_Construct | void * __thiscall MultiDrawable_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by MultiDrawable_Create ('UI/UTFWin/EA::UTFWinControls::MultiDrawable')
 // RVAs: retail_167=0x00135100, steam_167=0x00134CB0, ea_169=unmapped, origin_169=unmapped
@@ -18102,6 +18217,11 @@ inline constexpr uint32_t MultiDrawable_Construct = 8924u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::MultiDrawable'
 // RVAs: retail_167=0x001351B0, steam_167=0x00134D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MultiDrawable_Create = 8926u;
+
+// [function] PerspectiveEffect_HandleTimelineEvent | uint32_t PerspectiveEffect_HandleTimelineEvent(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IBaseEffect slot[6] (+0x18) override on vt_PerspectiveEffect
+// RVAs: retail_167=0x001353E0, steam_167=0x00134FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PerspectiveEffect_HandleTimelineEvent = 8942u;
 
 // [function] PerspectiveEffect_Create | uint32_t * PerspectiveEffect_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::PerspectiveEffect'
@@ -18122,6 +18242,11 @@ inline constexpr uint32_t EAUTFWinControlsRotateEffect_Construct = 8984u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UI/UTFWin/EA::UTFWinControls::RotateEffect and invokes constructor
 // RVAs: retail_167=0x00135EC0, steam_167=0x00135BA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAUTFWinControlsRotateEffect_Create = 8985u;
+
+// [function] WinScrollbar_QueryInterface | int WinScrollbar_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinScrollbar
+// RVAs: retail_167=0x00135F70, steam_167=0x00135C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinScrollbar_QueryInterface = 8989u;
 
 // [function] WinScrollbar_SetTargetValue | undefined WinScrollbar_SetTargetValue(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18193,6 +18318,11 @@ inline constexpr uint32_t WinScrollbar_Create = 9033u;
 // RVAs: retail_167=0x00139020, steam_167=0x00138D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScrollbarDrawable_Create = 9034u;
 
+// [function] WinSlider_QueryInterface | int WinSlider_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinSlider
+// RVAs: retail_167=0x001391C0, steam_167=0x00138F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSlider_QueryInterface = 9038u;
+
 // [function] WinSlider_OnMouseDown | undefined WinSlider_OnMouseDown(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001392F0, steam_167=0x00139000, ea_169=unmapped, origin_169=unmapped
@@ -18207,6 +18337,11 @@ inline constexpr uint32_t WinSlider_OnMouseUp = 9044u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00139420, steam_167=0x00139130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinSlider_OnMouseMove = 9045u;
+
+// [function] WinSlider_WritePropertyContext | void WinSlider_WritePropertyContext(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinSlider
+// RVAs: retail_167=0x00139660, steam_167=0x001393C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSlider_WritePropertyContext = 9059u;
 
 // [function] WinSlider_SetInteractiveValue | undefined __thiscall WinSlider_SetInteractiveValue(void * this, int param_1, char param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18238,6 +18373,11 @@ inline constexpr uint32_t WinSlider_UpdateComponentGeometry = 9071u;
 // RVAs: retail_167=0x00139EF0, steam_167=0x00139C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinSlider_ValueAtPointer = 9072u;
 
+// [function] WinSlider_DeletingDtor | void WinSlider_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinSlider
+// RVAs: retail_167=0x0013B3E0, steam_167=0x0013B130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSlider_DeletingDtor = 9075u;
+
 // [function] UIRenderer_DeletingDtor | void * __thiscall UIRenderer_DeletingDtor(void *this, uint32_t flags)
 // [verified: disassembly] Scalar deleting destructor in UIRenderer_vtable
 // RVAs: retail_167=0x0011A720, steam_167=0x0013B170, ea_169=unmapped, origin_169=unmapped
@@ -18262,6 +18402,31 @@ inline constexpr uint32_t SliderDrawable_Create = 9087u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to UiWindow_Shutdown (0x00115B60)
 // RVAs: retail_167=0x0013B650, steam_167=0x0013B3C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_UiWindow_Shutdown = 9091u;
+
+// [function] WinSpinner_QueryInterface | int WinSpinner_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinSpinner
+// RVAs: retail_167=0x0013B660, steam_167=0x0013B3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_QueryInterface = 9092u;
+
+// [function] WinSpinner_OnMouseDown | uint32_t WinSpinner_OnMouseDown(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[15] (+0x3C) override on vt_WinSpinner
+// RVAs: retail_167=0x0013B750, steam_167=0x0013B4C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_OnMouseDown = 9098u;
+
+// [function] WinSpinner_WritePropertyContext | void WinSpinner_WritePropertyContext(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinSpinner
+// RVAs: retail_167=0x0013BC70, steam_167=0x0013B9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_WritePropertyContext = 9113u;
+
+// [function] WinSpinner_DrawSelf | uint32_t WinSpinner_DrawSelf(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_WinSpinner
+// RVAs: retail_167=0x0013BE50, steam_167=0x0013BBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_DrawSelf = 9123u;
+
+// [function] WinSpinner_DeletingDtor | void WinSpinner_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinSpinner
+// RVAs: retail_167=0x0013CD80, steam_167=0x0013CAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinSpinner_DeletingDtor = 9129u;
 
 // [function] WinSpinner_Construct | void * __thiscall WinSpinner_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinSpinner_Create ('UI/UTFWin/EA::UTFWinControls::WinSpinner')
@@ -18383,6 +18548,26 @@ inline constexpr uint32_t UiStdDrawable_DeleteByFlags = 9199u;
 // RVAs: retail_167=0x0013E720, steam_167=0x0013E480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiStdDrawable_CreateFromDescriptor = 9200u;
 
+// [function] WinText_QueryInterface | int WinText_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinText
+// RVAs: retail_167=0x0013E890, steam_167=0x0013E5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinText_QueryInterface = 9205u;
+
+// [function] WinText_DrawSelf | uint32_t WinText_DrawSelf(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_WinText
+// RVAs: retail_167=0x0013EA60, steam_167=0x0013E7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinText_DrawSelf = 9220u;
+
+// [function] WinText_WritePropertyContext | void WinText_WritePropertyContext(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinText
+// RVAs: retail_167=0x0013EB90, steam_167=0x0013E900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinText_WritePropertyContext = 9221u;
+
+// [function] WinText_DeletingDtor | void WinText_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinText
+// RVAs: retail_167=0x0013EDB0, steam_167=0x0013EB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinText_DeletingDtor = 9223u;
+
 // [function] WinText_Construct | void * __thiscall WinText_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinText_Create ('UI/UTFWin/EA::UTFWinControls::WinText')
 // RVAs: retail_167=0x0013EE20, steam_167=0x0013EB90, ea_169=unmapped, origin_169=unmapped
@@ -18448,10 +18633,40 @@ inline constexpr uint32_t UiTextEdit_CreateWindow = 9337u;
 // RVAs: retail_167=0x001427F0, steam_167=0x001424E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiTextEdit_ReplaceRange = 9339u;
 
+// [function] WinTreeView_QueryInterface | int WinTreeView_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinTreeView
+// RVAs: retail_167=0x001453D0, steam_167=0x001450B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_QueryInterface = 9371u;
+
+// [function] WinTreeView_Init | uint8_t WinTreeView_Init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[6] (+0x18) override on vt_WinTreeView
+// RVAs: retail_167=0x00145430, steam_167=0x001450F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_Init = 9373u;
+
 // [function] ObjectProduct_GetSlotPlacementFlags | uint __thiscall ObjectProduct_GetSlotPlacementFlags(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00897780, steam_167=0x001451F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectProduct_GetSlotPlacementFlags = 9379u;
+
+// [function] WinTreeView_WritePropertyContext | void WinTreeView_WritePropertyContext(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinTreeView
+// RVAs: retail_167=0x001457A0, steam_167=0x00145470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_WritePropertyContext = 9396u;
+
+// [function] WinTreeView_Shutdown | uint32_t WinTreeView_Shutdown(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[7] (+0x1C) override on vt_WinTreeView
+// RVAs: retail_167=0x001457D0, steam_167=0x001454A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_Shutdown = 9397u;
+
+// [function] WinTreeView_HandleMessage | uint32_t WinTreeView_HandleMessage(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[8] (+0x20) override on vt_WinTreeView
+// RVAs: retail_167=0x00145AB0, steam_167=0x00145780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_HandleMessage = 9402u;
+
+// [function] WinTreeView_DrawSelf | uint32_t WinTreeView_DrawSelf(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_WinTreeView
+// RVAs: retail_167=0x00146D50, steam_167=0x00146A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_DrawSelf = 9418u;
 
 // [function] TreeNode_Create | uint32_t * TreeNode_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::TreeNode'
@@ -18468,20 +18683,45 @@ inline constexpr uint32_t TreeExpanderDrawable_Create = 9442u;
 // RVAs: retail_167=0x00147A50, steam_167=0x00147720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinTreeView_Construct = 9444u;
 
+// [function] WinTreeView_OnMouseDown | uint32_t WinTreeView_OnMouseDown(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[15] (+0x3C) override on vt_WinTreeView
+// RVAs: retail_167=0x00147ED0, steam_167=0x00147BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_OnMouseDown = 9451u;
+
 // [function] WinTreeView_Create | int WinTreeView_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WinTreeView'
 // RVAs: retail_167=0x00147F50, steam_167=0x00147C20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinTreeView_Create = 9452u;
+
+// [function] WinTreeView_DeletingDtor | void WinTreeView_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinTreeView
+// RVAs: retail_167=0x00147F90, steam_167=0x00147C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WinTreeView_DeletingDtor = 9453u;
+
+// [function] UIEAUTFWinControlsWatchGraph_QueryInterface | int UIEAUTFWinControlsWatchGraph_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_UIEAUTFWinControlsWatchGraph
+// RVAs: retail_167=0x00147FB0, steam_167=0x00147C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_QueryInterface = 9454u;
 
 // [function] UIEAUTFWinControlsWatchGraph_Construct | void UIEAUTFWinControlsWatchGraph_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_UIEAUTFWinControlsWatchGraph (UI/UTFWin/EA::UTFWinControls::WatchGraph)
 // RVAs: retail_167=0x00148050, steam_167=0x00147D40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_Construct = 9459u;
 
+// [function] UIEAUTFWinControlsWatchGraph_DrawSelf | uint32_t UIEAUTFWinControlsWatchGraph_DrawSelf(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_UIEAUTFWinControlsWatchGraph
+// RVAs: retail_167=0x001481E0, steam_167=0x00147ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_DrawSelf = 9464u;
+
 // [function] UIEAUTFWinControlsWatchGraph_Create | int UIEAUTFWinControlsWatchGraph_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UI/UTFWin/EA::UTFWinControls::WatchGraph and invokes constructor
 // RVAs: retail_167=0x00148550, steam_167=0x00148240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_Create = 9466u;
+
+// [function] UIEAUTFWinControlsWatchGraph_DeletingDtor | void UIEAUTFWinControlsWatchGraph_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_UIEAUTFWinControlsWatchGraph
+// RVAs: retail_167=0x00148590, steam_167=0x00148280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIEAUTFWinControlsWatchGraph_DeletingDtor = 9467u;
 
 // [function] WatchWindow_AsType | void * __thiscall WatchWindow_AsType(void *this, uint32_t typeId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Derived Window_vtable virtual override
@@ -18502,6 +18742,11 @@ inline constexpr uint32_t WatchWindow_DrawSelf = 9477u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::WatchWindow'
 // RVAs: retail_167=0x00148D50, steam_167=0x00148A40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WatchWindow_Create = 9479u;
+
+// [function] WatchWindow_DeletingDtor | void WatchWindow_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WatchWindow
+// RVAs: retail_167=0x00148D90, steam_167=0x00148A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WatchWindow_DeletingDtor = 9480u;
 
 // [function] ReturnFalse_Pop36 | bool ReturnFalse_Pop36(undefined4 unusedWord0, undefined4 unusedWord1, undefined4 unusedWord2, undefined4 unusedWord3, undefined4 unusedWord4, undefined4 unusedWord5, undefined4 unusedWord6, undefined4 unusedWord7, undefined4 unusedWord8)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18933,6 +19178,11 @@ inline constexpr uint32_t AnimationSystemService_Register = 10170u;
 // RVAs: retail_167=0x00171AD0, steam_167=0x001719D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationManager_GetConfiguredFallbackClip = 10272u;
 
+// [function] Animation_RegisterFootPlantDebugVars | void Animation_RegisterFootPlantDebugVars(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'FootPlantWeight', 'DisplayFootPlant'
+// RVAs: retail_167=0x00171FC0, steam_167=0x00171EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_RegisterFootPlantDebugVars = 10274u;
+
 // [function] AnimationSystemService_Shutdown | void __thiscall AnimationSystemService_Shutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_AnimationSystemService
 // RVAs: retail_167=0x00172200, steam_167=0x00172100, ea_169=unmapped, origin_169=unmapped
@@ -18957,6 +19207,11 @@ inline constexpr uint32_t TrackMaskResourceFactory_VSlot16 = 10279u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Resource factory constructor/registrar
 // RVAs: retail_167=0x001722A0, steam_167=0x001721A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationFactories_Register = 10281u;
+
+// [function] Animation_RegisterDebugVars | void Animation_RegisterDebugVars(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Animation', 'Draw Skeletons', 'Pose Caching'
+// RVAs: retail_167=0x00172590, steam_167=0x00172490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_RegisterDebugVars = 10287u;
 
 // [function] AnimationSystemService_Init | bool __thiscall AnimationSystemService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_AnimationSystemService
@@ -19463,6 +19718,16 @@ inline constexpr uint32_t ConsoleCommandManager_ParseText = 10827u;
 // RVAs: retail_167=0x0018AB80, steam_167=0x0018A820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConsoleCommandManager_ExecuteText = 10828u;
 
+// [function] Profiler_RegisterDebugVars | void Profiler_RegisterDebugVars(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'ProfileFrames', 'ProfileAverages', 'ProfileEnabled'
+// RVAs: retail_167=0x0018B670, steam_167=0x0018B310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Profiler_RegisterDebugVars = 10848u;
+
+// [function] Config_LoadLocalIni | void Config_LoadLocalIni(uint32_t param_1,uint32_t param_2,short *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'LocalIni', 'gameplayscripts', '%lsDefault.ini'
+// RVAs: retail_167=0x0018B790, steam_167=0x0018B440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Config_LoadLocalIni = 10851u;
+
 // [function] DeviceConfig_ApplyOptions | void DeviceConfig_ApplyOptions(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_ApplyOptions (callers=1)
 // RVAs: retail_167=0x0018EBC0, steam_167=0x0018E7D0, ea_169=unmapped, origin_169=unmapped
@@ -19603,10 +19868,30 @@ inline constexpr uint32_t InstalledProducts_GetStartupSuffix = 11037u;
 // RVAs: retail_167=0x00195510, steam_167=0x00194A10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentRoots_FindByKey = 11039u;
 
+// [function] ResourceCfg_ExpandExeVar | void ResourceCfg_ExpandExeVar(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '$EXE'
+// RVAs: retail_167=0x00195B30, steam_167=0x00195170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceCfg_ExpandExeVar = 11057u;
+
+// [function] ResourceCfg_ExpandDataVar | uint32_t ResourceCfg_ExpandDataVar(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '$DATA'
+// RVAs: retail_167=0x00195FE0, steam_167=0x00195620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceCfg_ExpandDataVar = 11063u;
+
+// [function] ResourceCfg_LoadDeltaPackages | void ResourceCfg_LoadDeltaPackages(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '%sShared\\DeltaPackages\\p%02d.cfg', 'CfgFullPath'
+// RVAs: retail_167=0x00196210, steam_167=0x00195850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceCfg_LoadDeltaPackages = 11065u;
+
 // [function] ContentRoots_PublishPath | undefined __thiscall ContentRoots_PublishPath(void * this, undefined4 param_1, undefined4 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00196800, steam_167=0x00195E40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentRoots_PublishPath = 11070u;
+
+// [function] ResourceCfg_ParseGameDataPaths | uint32_t ResourceCfg_ParseGameDataPaths(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Win32/Resource.cfg', 'CfgFullPath'
+// RVAs: retail_167=0x00196B80, steam_167=0x001961C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceCfg_ParseGameDataPaths = 11074u;
 
 // [function] InputService_PreShutdown | void __thiscall InputService_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_InputService
@@ -19737,6 +20022,11 @@ inline constexpr uint32_t JobManager_CancelInternalJob = 11127u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::GetOptionalDependencies (slot 12) in vt_LocalizedStringService
 // RVAs: retail_167=0x0019B670, steam_167=0x0019AC70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LocalizedStringService_GetOptionalDependencies = 11132u;
+
+// [function] UI_LoadLocaleTextStylesCss | void UI_LoadLocaleTextStylesCss(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'TextStylesSChinese.css' .. 'TextStylesKorean.css'
+// RVAs: retail_167=0x0019B690, steam_167=0x0019AC80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UI_LoadLocaleTextStylesCss = 11133u;
 
 // [function] LocalizedStringService_Dtor | void __thiscall LocalizedStringService_Dtor(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by LocalizedStringService_DeletingDtor
@@ -20923,6 +21213,11 @@ inline constexpr uint32_t SimOutfit_ReadCachedRecord = 12581u;
 // RVAs: retail_167=0x001EC3F0, steam_167=0x001EC100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_Shutdown = 12594u;
 
+// [function] CAS_RegisterSimLodDebugVars | void CAS_RegisterSimLodDebugVars(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'MinSimLOD', 'RenderSimLODDistances', 'RenderSimUseSpecular'
+// RVAs: retail_167=0x001EC4C0, steam_167=0x001EC1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_RegisterSimLodDebugVars = 12595u;
+
 // [function] CASUtils_GetRigKey | uint32_t CASUtils_GetRigKey(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_GetRigKeyImpl (callers=5)
 // RVAs: retail_167=0x001ECDD0, steam_167=0x001ECAE0, ea_169=unmapped, origin_169=unmapped
@@ -21243,6 +21538,11 @@ inline constexpr uint32_t CompositorBlitOp_ConstructPackedFields = 12896u;
 // RVAs: retail_167=0x001FB870, steam_167=0x001FB290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompositorFabricOp_ConstructPackedFields = 12908u;
 
+// [function] CAS_RegisterRttSizeVars | void CAS_RegisterRttSizeVars(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'RttSizeSmall', 'RttSizeLarge'
+// RVAs: retail_167=0x001FC150, steam_167=0x001FBB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CAS_RegisterRttSizeVars = 12924u;
+
 // [function] GetTextureBuilder_Construct | void GetTextureBuilder_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_GetTextureBuilder (CAS/TextureCompositorResource/GetTextureBuilder)
 // RVAs: retail_167=0x001FD040, steam_167=0x001FCA20, ea_169=unmapped, origin_169=unmapped
@@ -21443,6 +21743,11 @@ inline constexpr uint32_t NPMessageServerService_GetDependencies = 13229u;
 // RVAs: retail_167=0x0020B540, steam_167=0x0020AF30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NPMessageServerService_Shutdown = 13236u;
 
+// [function] LauncherIPC_HandleGameMessages | uint32_t LauncherIPC_HandleGameMessages(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'S3L_NPM_InstallRequest', 'Update_ReceivedMessages_Game'
+// RVAs: retail_167=0x0020B860, steam_167=0x0020B210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LauncherIPC_HandleGameMessages = 13241u;
+
 // [function] NPMessageServerService_Dtor | void __thiscall NPMessageServerService_Dtor(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by NPMessageServerService_DeletingDtor
 // RVAs: retail_167=0x0020BC00, steam_167=0x0020B5B0, ea_169=unmapped, origin_169=unmapped
@@ -21452,6 +21757,21 @@ inline constexpr uint32_t NPMessageServerService_Dtor = 13248u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_NPMessageServerService
 // RVAs: retail_167=0x0020BFE0, steam_167=0x0020B990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NPMessageServerService_DeletingDtor = 13254u;
+
+// [function] LauncherIPC_UpdateReceivedMessages | void LauncherIPC_UpdateReceivedMessages(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'Update_ReceivedMessages'
+// RVAs: retail_167=0x0020C2B0, steam_167=0x0020BC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LauncherIPC_UpdateReceivedMessages = 13257u;
+
+// [function] LauncherIPC_HandleLauncherMessages | uint32_t LauncherIPC_HandleLauncherMessages(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'Update_ReceivedMessages_Launcher'
+// RVAs: retail_167=0x0020C430, steam_167=0x0020BDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LauncherIPC_HandleLauncherMessages = 13258u;
+
+// [function] LauncherIPC_SendPipeMessage | bool LauncherIPC_SendPipeMessage(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'SendPipeMessage_SendMessage'
+// RVAs: retail_167=0x0020C4E0, steam_167=0x0020BE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LauncherIPC_SendPipeMessage = 13259u;
 
 // [function] NPMessageServerService_Construct | void * __thiscall NPMessageServerService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for NPMessageServerService (vt 0x00BE7F80)
@@ -21612,6 +21932,11 @@ inline constexpr uint32_t GraphicsFakeVertexShader_Create = 13392u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates Graphics/FakePixelShader and invokes constructor
 // RVAs: retail_167=0x00212790, steam_167=0x00211FA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GraphicsFakePixelShader_Create = 13393u;
+
+// [function] DxDiag_ReadDisplayDevices | uint32_t DxDiag_ReadDisplayDevices(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'DxDiag_DisplayDevices', 'szDeviceIdentifier'
+// RVAs: retail_167=0x00212E10, steam_167=0x00212640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DxDiag_ReadDisplayDevices = 13404u;
 
 // [function] DdsTexture_WriteLegacyMipChain | bool DdsTexture_WriteLegacyMipChain(int * param_1, uint param_2, int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22027,6 +22352,11 @@ inline constexpr uint32_t RouteGraph_PlanAcrossLotsAndRegions = 14267u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003420B0, steam_167=0x0026F320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UInt32PairMap_EraseIterator = 14395u;
+
+// [function] Routing_RegisterLongRangeDebugVars | void Routing_RegisterLongRangeDebugVars(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'WR Long Distance Threshold', 'WR LONG Sidewalk cost'
+// RVAs: retail_167=0x00274430, steam_167=0x00274010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Routing_RegisterLongRangeDebugVars = 14424u;
 
 // [function] KDTreeResource_VSlot3 | void KDTreeResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for KDTreeResource
@@ -25077,6 +25407,11 @@ inline constexpr uint32_t Sims3CustomWindow_GetNativeClassIdentity = 18770u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0037ED60, steam_167=0x0037EAC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3CustomWindow_GetPropertyContext = 18772u;
+
+// [function] Sims3CustomWindow_DeletingDtor | void Sims3CustomWindow_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_Sims3CustomWindow
+// RVAs: retail_167=0x0037ED80, steam_167=0x0037EAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3CustomWindow_DeletingDtor = 18773u;
 
 // [function] Sims3CustomButton_Construct | void * __thiscall Sims3CustomButton_Construct(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32598,6 +32933,11 @@ inline constexpr uint32_t BrowserWin_Construct = 28563u;
 // RVAs: retail_167=0x005E9AB0, steam_167=0x005EB260, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BrowserWin_Create = 28570u;
 
+// [function] BrowserWin_DeletingDtor | void BrowserWin_DeletingDtor(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_BrowserWin
+// RVAs: retail_167=0x005E9AF0, steam_167=0x005EB2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BrowserWin_DeletingDtor = 28571u;
+
 // [function] BrowserWin_Init | bool __thiscall BrowserWin_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Derived Window_vtable virtual override
 // RVAs: retail_167=0x005E9C70, steam_167=0x005EB420, ea_169=unmapped, origin_169=unmapped
@@ -38573,6 +38913,11 @@ inline constexpr uint32_t ObjectField_Address90 = 37686u;
 // RVAs: retail_167=0x002FA990, steam_167=0x00895420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectField_AddressC0 = 37687u;
 
+// [function] FireplaceProduct_QueryInterface | void FireplaceProduct_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_FireplaceProduct
+// RVAs: retail_167=0x00895380, steam_167=0x00895450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FireplaceProduct_QueryInterface = 37688u;
+
 // [function] FireplaceProduct_Construct | void * FireplaceProduct_Construct(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008954F0, steam_167=0x008955C0, ea_169=unmapped, origin_169=unmapped
@@ -38768,6 +39113,11 @@ inline constexpr uint32_t ObjectProduct_CountAuthoredAndExtraPresets = 37773u;
 // RVAs: retail_167=0x00898660, steam_167=0x00898740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectProduct_ReadCatalog = 37779u;
 
+// [function] PartitionProduct_QueryInterface | void PartitionProduct_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_PartitionProduct
+// RVAs: retail_167=0x00899720, steam_167=0x00899800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PartitionProduct_QueryInterface = 37785u;
+
 // [function] PartitionProduct_ReadFields | bool __thiscall PartitionProduct_ReadFields(void * this, void * reader)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00899740, steam_167=0x00899820, ea_169=unmapped, origin_169=unmapped
@@ -38813,6 +39163,11 @@ inline constexpr uint32_t PatternProduct_CountAuthoredAndInstalledPresets = 3780
 // RVAs: retail_167=0x0089A220, steam_167=0x0089A390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CatalogPattern_ReadPresetRecords = 37810u;
 
+// [function] RoofStyleProduct_QueryInterface | void RoofStyleProduct_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_RoofStyleProduct
+// RVAs: retail_167=0x0089A970, steam_167=0x0089AAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofStyleProduct_QueryInterface = 37813u;
+
 // [function] RoofStyleProduct_Construct | void * RoofStyleProduct_Construct(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0089A990, steam_167=0x0089AB00, ea_169=unmapped, origin_169=unmapped
@@ -38832,6 +39187,11 @@ inline constexpr uint32_t RoofPatternProduct_Construct = 37817u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0089AC60, steam_167=0x0089ADD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofPatternProduct_ReadCatalog = 37818u;
+
+// [function] TerrainPaintProduct_QueryInterface | void TerrainPaintProduct_QueryInterface(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_TerrainPaintProduct
+// RVAs: retail_167=0x0089AE80, steam_167=0x0089AFF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainPaintProduct_QueryInterface = 37819u;
 
 // [function] TerrainPaintProduct_ReadCatalog | undefined1 __thiscall TerrainPaintProduct_ReadCatalog(void * this, void * reader)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 16,
+  "db_revision": 17,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -46876,6 +46876,20 @@
       }
     },
     {
+      "id": 4611,
+      "name": "EAText_LoadFontFile",
+      "cpp_identifier": "EAText_LoadFontFile",
+      "kind": "function",
+      "signature": "int EAText_LoadFontFile(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.bmpFont', '.polygonFont'",
+      "rvas": {
+        "retail_167": "0x000558B0",
+        "steam_167": "0x00055730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4725,
       "name": "HitMaskResource_DeletingDtor",
       "cpp_identifier": "HitMaskResource_DeletingDtor",
@@ -46885,6 +46899,20 @@
       "rvas": {
         "retail_167": "0x00149000",
         "steam_167": "0x0005B580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4748,
+      "name": "EAText_ParseFontStyle",
+      "cpp_identifier": "EAText_ParseFontStyle",
+      "kind": "function",
+      "signature": "uint32_t EAText_ParseFontStyle(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'italic', 'oblique', 'bold', 'smallcaps'",
+      "rvas": {
+        "retail_167": "0x0005C5C0",
+        "steam_167": "0x0005C420",
         "ea_169": null,
         "origin_169": null
       }
@@ -47030,6 +47058,62 @@
       }
     },
     {
+      "id": 5085,
+      "name": "UTFXml_UnescapeEntity",
+      "cpp_identifier": "UTFXml_UnescapeEntity",
+      "kind": "function",
+      "signature": "uint32_t UTFXml_UnescapeEntity(uint16_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '&amp;', '&quot;', '&apos;'",
+      "rvas": {
+        "retail_167": "0x000719F0",
+        "steam_167": "0x00071B00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5092,
+      "name": "UTFXml_ParseCData",
+      "cpp_identifier": "UTFXml_ParseCData",
+      "kind": "function",
+      "signature": "uint32_t UTFXml_ParseCData(short *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '<![CDATA['",
+      "rvas": {
+        "retail_167": "0x00071DC0",
+        "steam_167": "0x00071ED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5094,
+      "name": "UTFXml_ParseDeclaration",
+      "cpp_identifier": "UTFXml_ParseDeclaration",
+      "kind": "function",
+      "signature": "uint32_t UTFXml_ParseDeclaration(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'version', 'UTF-8', 'encoding', 'US-ASCII'",
+      "rvas": {
+        "retail_167": "0x00071E50",
+        "steam_167": "0x00071F60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5533,
+      "name": "InputMan_DetectXInputController",
+      "cpp_identifier": "InputMan_DetectXInputController",
+      "kind": "function",
+      "signature": "void InputMan_DetectXInputController(int param_1,uint32_t *param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Controller', 'XInput Controller', 'xbox'",
+      "rvas": {
+        "retail_167": "0x0009BD20",
+        "steam_167": "0x0009BE30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5613,
       "name": "Bytes_CompareCaseFolded",
       "cpp_identifier": "Bytes_CompareCaseFolded",
@@ -47053,6 +47137,34 @@
       "rvas": {
         "retail_167": "0x000A3970",
         "steam_167": "0x000A3A50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5745,
+      "name": "ResourceMan_LoadDDFList",
+      "cpp_identifier": "ResourceMan_LoadDDFList",
+      "kind": "function",
+      "signature": "int **** ResourceMan_LoadDDFList(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'DDFList.txt'",
+      "rvas": {
+        "retail_167": "0x000A5A70",
+        "steam_167": "0x000A56B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5748,
+      "name": "ResourceMan_InitDDFMap",
+      "cpp_identifier": "ResourceMan_InitDDFMap",
+      "kind": "function",
+      "signature": "uint32_t ResourceMan_InitDDFMap(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'DDFMap', 'DDFList'",
+      "rvas": {
+        "retail_167": "0x000A64C0",
+        "steam_167": "0x000A6100",
         "ea_169": null,
         "origin_169": null
       }
@@ -47534,6 +47646,20 @@
       }
     },
     {
+      "id": 6283,
+      "name": "UTFXml_ParseNotation",
+      "cpp_identifier": "UTFXml_ParseNotation",
+      "kind": "function",
+      "signature": "int UTFXml_ParseNotation(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'NOTATION('",
+      "rvas": {
+        "retail_167": "0x000BE6C0",
+        "steam_167": "0x000BE2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6289,
       "name": "XmlParser_CreateWithOptionalNamespaceSeparator",
       "cpp_identifier": "XmlParser_CreateWithOptionalNamespaceSeparator",
@@ -47557,6 +47683,34 @@
       "rvas": {
         "retail_167": "0x000C03A0",
         "steam_167": "0x000BFF90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6532,
+      "name": "EACallstack_FindSymbolFile",
+      "cpp_identifier": "EACallstack_FindSymbolFile",
+      "kind": "function",
+      "signature": "uint32_t EACallstack_FindSymbolFile(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.elf', '.self', '.map', '.pdb'",
+      "rvas": {
+        "retail_167": "0x000CF520",
+        "steam_167": "0x000CF390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6552,
+      "name": "EACallstack_OpenSymbolDB",
+      "cpp_identifier": "EACallstack_OpenSymbolDB",
+      "kind": "function",
+      "signature": "void EACallstack_OpenSymbolDB(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.map', '.pdb'",
+      "rvas": {
+        "retail_167": "0x000D0290",
+        "steam_167": "0x000D01B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -48262,6 +48416,20 @@
       }
     },
     {
+      "id": 7296,
+      "name": "EAIO_NormalizeUNCPath",
+      "cpp_identifier": "EAIO_NormalizeUNCPath",
+      "kind": "function",
+      "signature": "char EAIO_NormalizeUNCPath(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '\\\\\\\\?\\\\UNC\\\\'",
+      "rvas": {
+        "retail_167": "0x000EE940",
+        "steam_167": "0x000EE330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 7312,
       "name": "Ini_ReadSectionFormattedValue",
       "cpp_identifier": "Ini_ReadSectionFormattedValue",
@@ -48285,6 +48453,20 @@
       "rvas": {
         "retail_167": "0x000EF870",
         "steam_167": "0x000EF2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7357,
+      "name": "EAIO_OpenUrlInShell",
+      "cpp_identifier": "EAIO_OpenUrlInShell",
+      "kind": "function",
+      "signature": "bool EAIO_OpenUrlInShell(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'shell32.dll', 'http://', 'url:', 'open'",
+      "rvas": {
+        "retail_167": "0x000F23A0",
+        "steam_167": "0x000F1F80",
         "ea_169": null,
         "origin_169": null
       }
@@ -49676,6 +49858,20 @@
       }
     },
     {
+      "id": 8205,
+      "name": "WinButton_DeletingDtor",
+      "cpp_identifier": "WinButton_DeletingDtor",
+      "kind": "function",
+      "signature": "void WinButton_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinButton",
+      "rvas": {
+        "retail_167": "0x0011A6E0",
+        "steam_167": "0x0011A290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8209,
       "name": "WinButton_Construct",
       "cpp_identifier": "WinButton_Construct",
@@ -49741,6 +49937,20 @@
       "rvas": {
         "retail_167": "0x0011ADF0",
         "steam_167": "0x0011A970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8226,
+      "name": "CascadeEffect_HandleTimelineEvent",
+      "cpp_identifier": "CascadeEffect_HandleTimelineEvent",
+      "kind": "function",
+      "signature": "uint32_t CascadeEffect_HandleTimelineEvent(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IBaseEffect slot[6] (+0x18) override on vt_CascadeEffect",
+      "rvas": {
+        "retail_167": "0x0011AF50",
+        "steam_167": "0x0011AAD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -49984,6 +50194,20 @@
       }
     },
     {
+      "id": 8353,
+      "name": "ConsoleWindow_DeletingDtor",
+      "cpp_identifier": "ConsoleWindow_DeletingDtor",
+      "kind": "function",
+      "signature": "void ConsoleWindow_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_ConsoleWindow",
+      "rvas": {
+        "retail_167": "0x0011F4F0",
+        "steam_167": "0x0011F070",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8355,
       "name": "ConsoleWindow_Create",
       "cpp_identifier": "ConsoleWindow_Create",
@@ -50091,6 +50315,20 @@
       "rvas": {
         "retail_167": "0x00122100",
         "steam_167": "0x00121C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8426,
+      "name": "WinDialog_DeletingDtor",
+      "cpp_identifier": "WinDialog_DeletingDtor",
+      "kind": "function",
+      "signature": "void WinDialog_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinDialog",
+      "rvas": {
+        "retail_167": "0x00122260",
+        "steam_167": "0x00121DC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -50600,6 +50838,62 @@
       }
     },
     {
+      "id": 8843,
+      "name": "UIEAUTFWinControlsWinMessageBox_QueryInterface",
+      "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_QueryInterface",
+      "kind": "function",
+      "signature": "int UIEAUTFWinControlsWinMessageBox_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_UIEAUTFWinControlsWinMessageBox",
+      "rvas": {
+        "retail_167": "0x00133610",
+        "steam_167": "0x00133220",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8865,
+      "name": "UIEAUTFWinControlsWinMessageBox_WritePropertyContext",
+      "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_WritePropertyContext",
+      "kind": "function",
+      "signature": "void UIEAUTFWinControlsWinMessageBox_WritePropertyContext(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_UIEAUTFWinControlsWinMessageBox",
+      "rvas": {
+        "retail_167": "0x00133920",
+        "steam_167": "0x00133530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8869,
+      "name": "UIEAUTFWinControlsWinMessageBox_HandleMessage",
+      "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t UIEAUTFWinControlsWinMessageBox_HandleMessage(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[8] (+0x20) override on vt_UIEAUTFWinControlsWinMessageBox",
+      "rvas": {
+        "retail_167": "0x001339A0",
+        "steam_167": "0x001335C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8872,
+      "name": "UIEAUTFWinControlsWinMessageBox_Shutdown",
+      "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_Shutdown",
+      "kind": "function",
+      "signature": "uint32_t UIEAUTFWinControlsWinMessageBox_Shutdown(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[7] (+0x1C) override on vt_UIEAUTFWinControlsWinMessageBox",
+      "rvas": {
+        "retail_167": "0x00134540",
+        "steam_167": "0x00134160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8887,
       "name": "UIEAUTFWinControlsWinMessageBox_Construct",
       "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_Construct",
@@ -50609,6 +50903,20 @@
       "rvas": {
         "retail_167": "0x001347A0",
         "steam_167": "0x001343E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8888,
+      "name": "UIEAUTFWinControlsWinMessageBox_DeletingDtor",
+      "cpp_identifier": "UIEAUTFWinControlsWinMessageBox_DeletingDtor",
+      "kind": "function",
+      "signature": "void UIEAUTFWinControlsWinMessageBox_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_UIEAUTFWinControlsWinMessageBox",
+      "rvas": {
+        "retail_167": "0x00134930",
+        "steam_167": "0x00134570",
         "ea_169": null,
         "origin_169": null
       }
@@ -50642,6 +50950,20 @@
       }
     },
     {
+      "id": 8917,
+      "name": "MultiDrawable_Draw",
+      "cpp_identifier": "MultiDrawable_Draw",
+      "kind": "function",
+      "signature": "void MultiDrawable_Draw(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IDrawable slot[4] (+0x10) override on vt_MultiDrawable",
+      "rvas": {
+        "retail_167": "0x00134F70",
+        "steam_167": "0x00134B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 8924,
       "name": "MultiDrawable_Construct",
       "cpp_identifier": "MultiDrawable_Construct",
@@ -50665,6 +50987,20 @@
       "rvas": {
         "retail_167": "0x001351B0",
         "steam_167": "0x00134D60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8942,
+      "name": "PerspectiveEffect_HandleTimelineEvent",
+      "cpp_identifier": "PerspectiveEffect_HandleTimelineEvent",
+      "kind": "function",
+      "signature": "uint32_t PerspectiveEffect_HandleTimelineEvent(int *param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IBaseEffect slot[6] (+0x18) override on vt_PerspectiveEffect",
+      "rvas": {
+        "retail_167": "0x001353E0",
+        "steam_167": "0x00134FD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -50721,6 +51057,20 @@
       "rvas": {
         "retail_167": "0x00135EC0",
         "steam_167": "0x00135BA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 8989,
+      "name": "WinScrollbar_QueryInterface",
+      "cpp_identifier": "WinScrollbar_QueryInterface",
+      "kind": "function",
+      "signature": "int WinScrollbar_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinScrollbar",
+      "rvas": {
+        "retail_167": "0x00135F70",
+        "steam_167": "0x00135C50",
         "ea_169": null,
         "origin_169": null
       }
@@ -50922,6 +51272,20 @@
       }
     },
     {
+      "id": 9038,
+      "name": "WinSlider_QueryInterface",
+      "cpp_identifier": "WinSlider_QueryInterface",
+      "kind": "function",
+      "signature": "int WinSlider_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinSlider",
+      "rvas": {
+        "retail_167": "0x001391C0",
+        "steam_167": "0x00138F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9043,
       "name": "WinSlider_OnMouseDown",
       "cpp_identifier": "WinSlider_OnMouseDown",
@@ -50959,6 +51323,20 @@
       "rvas": {
         "retail_167": "0x00139420",
         "steam_167": "0x00139130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9059,
+      "name": "WinSlider_WritePropertyContext",
+      "cpp_identifier": "WinSlider_WritePropertyContext",
+      "kind": "function",
+      "signature": "void WinSlider_WritePropertyContext(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinSlider",
+      "rvas": {
+        "retail_167": "0x00139660",
+        "steam_167": "0x001393C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -51048,6 +51426,20 @@
       }
     },
     {
+      "id": 9075,
+      "name": "WinSlider_DeletingDtor",
+      "cpp_identifier": "WinSlider_DeletingDtor",
+      "kind": "function",
+      "signature": "void WinSlider_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinSlider",
+      "rvas": {
+        "retail_167": "0x0013B3E0",
+        "steam_167": "0x0013B130",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9076,
       "name": "UIRenderer_DeletingDtor",
       "cpp_identifier": "UIRenderer_DeletingDtor",
@@ -51113,6 +51505,76 @@
       "rvas": {
         "retail_167": "0x0013B650",
         "steam_167": "0x0013B3C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9092,
+      "name": "WinSpinner_QueryInterface",
+      "cpp_identifier": "WinSpinner_QueryInterface",
+      "kind": "function",
+      "signature": "int WinSpinner_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinSpinner",
+      "rvas": {
+        "retail_167": "0x0013B660",
+        "steam_167": "0x0013B3D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9098,
+      "name": "WinSpinner_OnMouseDown",
+      "cpp_identifier": "WinSpinner_OnMouseDown",
+      "kind": "function",
+      "signature": "uint32_t WinSpinner_OnMouseDown(uint32_t param_1,uint32_t param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[15] (+0x3C) override on vt_WinSpinner",
+      "rvas": {
+        "retail_167": "0x0013B750",
+        "steam_167": "0x0013B4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9113,
+      "name": "WinSpinner_WritePropertyContext",
+      "cpp_identifier": "WinSpinner_WritePropertyContext",
+      "kind": "function",
+      "signature": "void WinSpinner_WritePropertyContext(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinSpinner",
+      "rvas": {
+        "retail_167": "0x0013BC70",
+        "steam_167": "0x0013B9B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9123,
+      "name": "WinSpinner_DrawSelf",
+      "cpp_identifier": "WinSpinner_DrawSelf",
+      "kind": "function",
+      "signature": "uint32_t WinSpinner_DrawSelf(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_WinSpinner",
+      "rvas": {
+        "retail_167": "0x0013BE50",
+        "steam_167": "0x0013BBB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9129,
+      "name": "WinSpinner_DeletingDtor",
+      "cpp_identifier": "WinSpinner_DeletingDtor",
+      "kind": "function",
+      "signature": "void WinSpinner_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinSpinner",
+      "rvas": {
+        "retail_167": "0x0013CD80",
+        "steam_167": "0x0013CAE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -51454,6 +51916,62 @@
       }
     },
     {
+      "id": 9205,
+      "name": "WinText_QueryInterface",
+      "cpp_identifier": "WinText_QueryInterface",
+      "kind": "function",
+      "signature": "int WinText_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinText",
+      "rvas": {
+        "retail_167": "0x0013E890",
+        "steam_167": "0x0013E5F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9220,
+      "name": "WinText_DrawSelf",
+      "cpp_identifier": "WinText_DrawSelf",
+      "kind": "function",
+      "signature": "uint32_t WinText_DrawSelf(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_WinText",
+      "rvas": {
+        "retail_167": "0x0013EA60",
+        "steam_167": "0x0013E7D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9221,
+      "name": "WinText_WritePropertyContext",
+      "cpp_identifier": "WinText_WritePropertyContext",
+      "kind": "function",
+      "signature": "void WinText_WritePropertyContext(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinText",
+      "rvas": {
+        "retail_167": "0x0013EB90",
+        "steam_167": "0x0013E900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9223,
+      "name": "WinText_DeletingDtor",
+      "cpp_identifier": "WinText_DeletingDtor",
+      "kind": "function",
+      "signature": "void WinText_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinText",
+      "rvas": {
+        "retail_167": "0x0013EDB0",
+        "steam_167": "0x0013EB20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9225,
       "name": "WinText_Construct",
       "cpp_identifier": "WinText_Construct",
@@ -51636,6 +52154,34 @@
       }
     },
     {
+      "id": 9371,
+      "name": "WinTreeView_QueryInterface",
+      "cpp_identifier": "WinTreeView_QueryInterface",
+      "kind": "function",
+      "signature": "int WinTreeView_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x001453D0",
+        "steam_167": "0x001450B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9373,
+      "name": "WinTreeView_Init",
+      "cpp_identifier": "WinTreeView_Init",
+      "kind": "function",
+      "signature": "uint8_t WinTreeView_Init(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[6] (+0x18) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x00145430",
+        "steam_167": "0x001450F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9379,
       "name": "ObjectProduct_GetSlotPlacementFlags",
       "cpp_identifier": "ObjectProduct_GetSlotPlacementFlags",
@@ -51645,6 +52191,62 @@
       "rvas": {
         "retail_167": "0x00897780",
         "steam_167": "0x001451F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9396,
+      "name": "WinTreeView_WritePropertyContext",
+      "cpp_identifier": "WinTreeView_WritePropertyContext",
+      "kind": "function",
+      "signature": "void WinTreeView_WritePropertyContext(uint32_t *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[4] (+0x10) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x001457A0",
+        "steam_167": "0x00145470",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9397,
+      "name": "WinTreeView_Shutdown",
+      "cpp_identifier": "WinTreeView_Shutdown",
+      "kind": "function",
+      "signature": "uint32_t WinTreeView_Shutdown(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[7] (+0x1C) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x001457D0",
+        "steam_167": "0x001454A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9402,
+      "name": "WinTreeView_HandleMessage",
+      "cpp_identifier": "WinTreeView_HandleMessage",
+      "kind": "function",
+      "signature": "uint32_t WinTreeView_HandleMessage(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[8] (+0x20) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x00145AB0",
+        "steam_167": "0x00145780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9418,
+      "name": "WinTreeView_DrawSelf",
+      "cpp_identifier": "WinTreeView_DrawSelf",
+      "kind": "function",
+      "signature": "uint32_t WinTreeView_DrawSelf(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x00146D50",
+        "steam_167": "0x00146A20",
         "ea_169": null,
         "origin_169": null
       }
@@ -51692,6 +52294,20 @@
       }
     },
     {
+      "id": 9451,
+      "name": "WinTreeView_OnMouseDown",
+      "cpp_identifier": "WinTreeView_OnMouseDown",
+      "kind": "function",
+      "signature": "uint32_t WinTreeView_OnMouseDown(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[15] (+0x3C) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x00147ED0",
+        "steam_167": "0x00147BA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9452,
       "name": "WinTreeView_Create",
       "cpp_identifier": "WinTreeView_Create",
@@ -51701,6 +52317,34 @@
       "rvas": {
         "retail_167": "0x00147F50",
         "steam_167": "0x00147C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9453,
+      "name": "WinTreeView_DeletingDtor",
+      "cpp_identifier": "WinTreeView_DeletingDtor",
+      "kind": "function",
+      "signature": "void WinTreeView_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WinTreeView",
+      "rvas": {
+        "retail_167": "0x00147F90",
+        "steam_167": "0x00147C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9454,
+      "name": "UIEAUTFWinControlsWatchGraph_QueryInterface",
+      "cpp_identifier": "UIEAUTFWinControlsWatchGraph_QueryInterface",
+      "kind": "function",
+      "signature": "int UIEAUTFWinControlsWatchGraph_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[3] (+0x0C) override on vt_UIEAUTFWinControlsWatchGraph",
+      "rvas": {
+        "retail_167": "0x00147FB0",
+        "steam_167": "0x00147C80",
         "ea_169": null,
         "origin_169": null
       }
@@ -51720,6 +52364,20 @@
       }
     },
     {
+      "id": 9464,
+      "name": "UIEAUTFWinControlsWatchGraph_DrawSelf",
+      "cpp_identifier": "UIEAUTFWinControlsWatchGraph_DrawSelf",
+      "kind": "function",
+      "signature": "uint32_t UIEAUTFWinControlsWatchGraph_DrawSelf(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[9] (+0x24) override on vt_UIEAUTFWinControlsWatchGraph",
+      "rvas": {
+        "retail_167": "0x001481E0",
+        "steam_167": "0x00147ED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9466,
       "name": "UIEAUTFWinControlsWatchGraph_Create",
       "cpp_identifier": "UIEAUTFWinControlsWatchGraph_Create",
@@ -51729,6 +52387,20 @@
       "rvas": {
         "retail_167": "0x00148550",
         "steam_167": "0x00148240",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9467,
+      "name": "UIEAUTFWinControlsWatchGraph_DeletingDtor",
+      "cpp_identifier": "UIEAUTFWinControlsWatchGraph_DeletingDtor",
+      "kind": "function",
+      "signature": "void UIEAUTFWinControlsWatchGraph_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_UIEAUTFWinControlsWatchGraph",
+      "rvas": {
+        "retail_167": "0x00148590",
+        "steam_167": "0x00148280",
         "ea_169": null,
         "origin_169": null
       }
@@ -51785,6 +52457,20 @@
       "rvas": {
         "retail_167": "0x00148D50",
         "steam_167": "0x00148A40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 9480,
+      "name": "WatchWindow_DeletingDtor",
+      "cpp_identifier": "WatchWindow_DeletingDtor",
+      "kind": "function",
+      "signature": "void WatchWindow_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_WatchWindow",
+      "rvas": {
+        "retail_167": "0x00148D90",
+        "steam_167": "0x00148A80",
         "ea_169": null,
         "origin_169": null
       }
@@ -52994,6 +53680,20 @@
       }
     },
     {
+      "id": 10274,
+      "name": "Animation_RegisterFootPlantDebugVars",
+      "cpp_identifier": "Animation_RegisterFootPlantDebugVars",
+      "kind": "function",
+      "signature": "void Animation_RegisterFootPlantDebugVars(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'FootPlantWeight', 'DisplayFootPlant'",
+      "rvas": {
+        "retail_167": "0x00171FC0",
+        "steam_167": "0x00171EC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10276,
       "name": "AnimationSystemService_Shutdown",
       "cpp_identifier": "AnimationSystemService_Shutdown",
@@ -53059,6 +53759,20 @@
       "rvas": {
         "retail_167": "0x001722A0",
         "steam_167": "0x001721A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10287,
+      "name": "Animation_RegisterDebugVars",
+      "cpp_identifier": "Animation_RegisterDebugVars",
+      "kind": "function",
+      "signature": "void Animation_RegisterDebugVars(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Animation', 'Draw Skeletons', 'Pose Caching'",
+      "rvas": {
+        "retail_167": "0x00172590",
+        "steam_167": "0x00172490",
         "ea_169": null,
         "origin_169": null
       }
@@ -54478,6 +55192,34 @@
       }
     },
     {
+      "id": 10848,
+      "name": "Profiler_RegisterDebugVars",
+      "cpp_identifier": "Profiler_RegisterDebugVars",
+      "kind": "function",
+      "signature": "void Profiler_RegisterDebugVars(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'ProfileFrames', 'ProfileAverages', 'ProfileEnabled'",
+      "rvas": {
+        "retail_167": "0x0018B670",
+        "steam_167": "0x0018B310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10851,
+      "name": "Config_LoadLocalIni",
+      "cpp_identifier": "Config_LoadLocalIni",
+      "kind": "function",
+      "signature": "void Config_LoadLocalIni(uint32_t param_1,uint32_t param_2,short *param_3)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'LocalIni', 'gameplayscripts', '%lsDefault.ini'",
+      "rvas": {
+        "retail_167": "0x0018B790",
+        "steam_167": "0x0018B440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10910,
       "name": "DeviceConfig_ApplyOptions",
       "cpp_identifier": "DeviceConfig_ApplyOptions",
@@ -54870,6 +55612,48 @@
       }
     },
     {
+      "id": 11057,
+      "name": "ResourceCfg_ExpandExeVar",
+      "cpp_identifier": "ResourceCfg_ExpandExeVar",
+      "kind": "function",
+      "signature": "void ResourceCfg_ExpandExeVar(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '$EXE'",
+      "rvas": {
+        "retail_167": "0x00195B30",
+        "steam_167": "0x00195170",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11063,
+      "name": "ResourceCfg_ExpandDataVar",
+      "cpp_identifier": "ResourceCfg_ExpandDataVar",
+      "kind": "function",
+      "signature": "uint32_t ResourceCfg_ExpandDataVar(uint32_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: '$DATA'",
+      "rvas": {
+        "retail_167": "0x00195FE0",
+        "steam_167": "0x00195620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11065,
+      "name": "ResourceCfg_LoadDeltaPackages",
+      "cpp_identifier": "ResourceCfg_LoadDeltaPackages",
+      "kind": "function",
+      "signature": "void ResourceCfg_LoadDeltaPackages(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '%sShared\\\\DeltaPackages\\\\p%02d.cfg', 'CfgFullPath'",
+      "rvas": {
+        "retail_167": "0x00196210",
+        "steam_167": "0x00195850",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11070,
       "name": "ContentRoots_PublishPath",
       "cpp_identifier": "ContentRoots_PublishPath",
@@ -54879,6 +55663,20 @@
       "rvas": {
         "retail_167": "0x00196800",
         "steam_167": "0x00195E40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11074,
+      "name": "ResourceCfg_ParseGameDataPaths",
+      "cpp_identifier": "ResourceCfg_ParseGameDataPaths",
+      "kind": "function",
+      "signature": "uint32_t ResourceCfg_ParseGameDataPaths(short *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Win32/Resource.cfg', 'CfgFullPath'",
+      "rvas": {
+        "retail_167": "0x00196B80",
+        "steam_167": "0x001961C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -55243,6 +56041,20 @@
       "rvas": {
         "retail_167": "0x0019B670",
         "steam_167": "0x0019AC70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11133,
+      "name": "UI_LoadLocaleTextStylesCss",
+      "cpp_identifier": "UI_LoadLocaleTextStylesCss",
+      "kind": "function",
+      "signature": "void UI_LoadLocaleTextStylesCss(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'TextStylesSChinese.css' .. 'TextStylesKorean.css'",
+      "rvas": {
+        "retail_167": "0x0019B690",
+        "steam_167": "0x0019AC80",
         "ea_169": null,
         "origin_169": null
       }
@@ -58566,6 +59378,20 @@
       }
     },
     {
+      "id": 12595,
+      "name": "CAS_RegisterSimLodDebugVars",
+      "cpp_identifier": "CAS_RegisterSimLodDebugVars",
+      "kind": "function",
+      "signature": "void CAS_RegisterSimLodDebugVars(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'MinSimLOD', 'RenderSimLODDistances', 'RenderSimUseSpecular'",
+      "rvas": {
+        "retail_167": "0x001EC4C0",
+        "steam_167": "0x001EC1D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12601,
       "name": "CASUtils_GetRigKey",
       "cpp_identifier": "CASUtils_GetRigKey",
@@ -59462,6 +60288,20 @@
       }
     },
     {
+      "id": 12924,
+      "name": "CAS_RegisterRttSizeVars",
+      "cpp_identifier": "CAS_RegisterRttSizeVars",
+      "kind": "function",
+      "signature": "void CAS_RegisterRttSizeVars(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'RttSizeSmall', 'RttSizeLarge'",
+      "rvas": {
+        "retail_167": "0x001FC150",
+        "steam_167": "0x001FBB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12945,
       "name": "GetTextureBuilder_Construct",
       "cpp_identifier": "GetTextureBuilder_Construct",
@@ -60022,6 +60862,20 @@
       }
     },
     {
+      "id": 13241,
+      "name": "LauncherIPC_HandleGameMessages",
+      "cpp_identifier": "LauncherIPC_HandleGameMessages",
+      "kind": "function",
+      "signature": "uint32_t LauncherIPC_HandleGameMessages(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'S3L_NPM_InstallRequest', 'Update_ReceivedMessages_Game'",
+      "rvas": {
+        "retail_167": "0x0020B860",
+        "steam_167": "0x0020B210",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13248,
       "name": "NPMessageServerService_Dtor",
       "cpp_identifier": "NPMessageServerService_Dtor",
@@ -60045,6 +60899,48 @@
       "rvas": {
         "retail_167": "0x0020BFE0",
         "steam_167": "0x0020B990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13257,
+      "name": "LauncherIPC_UpdateReceivedMessages",
+      "cpp_identifier": "LauncherIPC_UpdateReceivedMessages",
+      "kind": "function",
+      "signature": "void LauncherIPC_UpdateReceivedMessages(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'Update_ReceivedMessages'",
+      "rvas": {
+        "retail_167": "0x0020C2B0",
+        "steam_167": "0x0020BC60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13258,
+      "name": "LauncherIPC_HandleLauncherMessages",
+      "cpp_identifier": "LauncherIPC_HandleLauncherMessages",
+      "kind": "function",
+      "signature": "uint32_t LauncherIPC_HandleLauncherMessages(int *param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'Update_ReceivedMessages_Launcher'",
+      "rvas": {
+        "retail_167": "0x0020C430",
+        "steam_167": "0x0020BDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13259,
+      "name": "LauncherIPC_SendPipeMessage",
+      "cpp_identifier": "LauncherIPC_SendPipeMessage",
+      "kind": "function",
+      "signature": "bool LauncherIPC_SendPipeMessage(uint32_t param_1,int param_2)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE ref: 'SendPipeMessage_SendMessage'",
+      "rvas": {
+        "retail_167": "0x0020C4E0",
+        "steam_167": "0x0020BE90",
         "ea_169": null,
         "origin_169": null
       }
@@ -60493,6 +61389,20 @@
       "rvas": {
         "retail_167": "0x00212790",
         "steam_167": "0x00211FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13404,
+      "name": "DxDiag_ReadDisplayDevices",
+      "cpp_identifier": "DxDiag_ReadDisplayDevices",
+      "kind": "function",
+      "signature": "uint32_t DxDiag_ReadDisplayDevices(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'DxDiag_DisplayDevices', 'szDeviceIdentifier'",
+      "rvas": {
+        "retail_167": "0x00212E10",
+        "steam_167": "0x00212640",
         "ea_169": null,
         "origin_169": null
       }
@@ -61655,6 +62565,20 @@
       "rvas": {
         "retail_167": "0x003420B0",
         "steam_167": "0x0026F320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14424,
+      "name": "Routing_RegisterLongRangeDebugVars",
+      "cpp_identifier": "Routing_RegisterLongRangeDebugVars",
+      "kind": "function",
+      "signature": "void Routing_RegisterLongRangeDebugVars(void)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'WR Long Distance Threshold', 'WR LONG Sidewalk cost'",
+      "rvas": {
+        "retail_167": "0x00274430",
+        "steam_167": "0x00274010",
         "ea_169": null,
         "origin_169": null
       }
@@ -70195,6 +71119,20 @@
       "rvas": {
         "retail_167": "0x0037ED60",
         "steam_167": "0x0037EAC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18773,
+      "name": "Sims3CustomWindow_DeletingDtor",
+      "cpp_identifier": "Sims3CustomWindow_DeletingDtor",
+      "kind": "function",
+      "signature": "void Sims3CustomWindow_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_Sims3CustomWindow",
+      "rvas": {
+        "retail_167": "0x0037ED80",
+        "steam_167": "0x0037EAE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -91256,6 +92194,20 @@
       }
     },
     {
+      "id": 28571,
+      "name": "BrowserWin_DeletingDtor",
+      "cpp_identifier": "BrowserWin_DeletingDtor",
+      "kind": "function",
+      "signature": "void BrowserWin_DeletingDtor(uint8_t param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IWindow slot[2] (+0x08) override on vt_BrowserWin",
+      "rvas": {
+        "retail_167": "0x005E9AF0",
+        "steam_167": "0x005EB2A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28575,
       "name": "BrowserWin_Init",
       "cpp_identifier": "BrowserWin_Init",
@@ -107986,6 +108938,20 @@
       }
     },
     {
+      "id": 37688,
+      "name": "FireplaceProduct_QueryInterface",
+      "cpp_identifier": "FireplaceProduct_QueryInterface",
+      "kind": "function",
+      "signature": "void FireplaceProduct_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_FireplaceProduct",
+      "rvas": {
+        "retail_167": "0x00895380",
+        "steam_167": "0x00895450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37691,
       "name": "FireplaceProduct_Construct",
       "cpp_identifier": "FireplaceProduct_Construct",
@@ -108532,6 +109498,20 @@
       }
     },
     {
+      "id": 37785,
+      "name": "PartitionProduct_QueryInterface",
+      "cpp_identifier": "PartitionProduct_QueryInterface",
+      "kind": "function",
+      "signature": "void PartitionProduct_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_PartitionProduct",
+      "rvas": {
+        "retail_167": "0x00899720",
+        "steam_167": "0x00899800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37786,
       "name": "PartitionProduct_ReadFields",
       "cpp_identifier": "PartitionProduct_ReadFields",
@@ -108658,6 +109638,20 @@
       }
     },
     {
+      "id": 37813,
+      "name": "RoofStyleProduct_QueryInterface",
+      "cpp_identifier": "RoofStyleProduct_QueryInterface",
+      "kind": "function",
+      "signature": "void RoofStyleProduct_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_RoofStyleProduct",
+      "rvas": {
+        "retail_167": "0x0089A970",
+        "steam_167": "0x0089AAE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37814,
       "name": "RoofStyleProduct_Construct",
       "cpp_identifier": "RoofStyleProduct_Construct",
@@ -108709,6 +109703,20 @@
       "rvas": {
         "retail_167": "0x0089AC60",
         "steam_167": "0x0089ADD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37819,
+      "name": "TerrainPaintProduct_QueryInterface",
+      "cpp_identifier": "TerrainPaintProduct_QueryInterface",
+      "kind": "function",
+      "signature": "void TerrainPaintProduct_QueryInterface(int param_1)",
+      "comment": "[verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive CatalogProduct slot[3] (+0x0C) override on vt_TerrainPaintProduct",
+      "rvas": {
+        "retail_167": "0x0089AE80",
+        "steam_167": "0x0089AFF0",
         "ea_169": null,
         "origin_169": null
       }
