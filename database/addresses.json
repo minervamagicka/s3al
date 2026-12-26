@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 38,
+  "db_revision": 39,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -50978,6 +50978,20 @@
       }
     },
     {
+      "id": 6713,
+      "name": "ExceptionHandler_BuildDescription",
+      "cpp_identifier": "ExceptionHandler_BuildDescription",
+      "kind": "function",
+      "signature": "void ExceptionHandler_BuildDescription(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Debug/ExceptionHandler/BuildDescription'.",
+      "rvas": {
+        "retail_167": "0x000D74C0",
+        "steam_167": "0x000D7290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6751,
       "name": "QueryableFactories_GetGlobalInterface",
       "cpp_identifier": "QueryableFactories_GetGlobalInterface",
@@ -59056,6 +59070,20 @@
       }
     },
     {
+      "id": 10486,
+      "name": "ClipResourceFactory_CreateResource",
+      "cpp_identifier": "ClipResourceFactory_CreateResource",
+      "kind": "function",
+      "signature": "uint32_t * ClipResourceFactory_CreateResource(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Animation/ClipResourceFactory/CreateResource'.",
+      "rvas": {
+        "retail_167": "0x0017AFE0",
+        "steam_167": "0x0017ACE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10487,
       "name": "ClipResource_VSlot2",
       "cpp_identifier": "ClipResource_VSlot2",
@@ -59182,6 +59210,20 @@
       }
     },
     {
+      "id": 10523,
+      "name": "RigResourceFactory_CreateResource",
+      "cpp_identifier": "RigResourceFactory_CreateResource",
+      "kind": "function",
+      "signature": "uint32_t * RigResourceFactory_CreateResource(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Animation/RigResourceFactory/CreateResource'.",
+      "rvas": {
+        "retail_167": "0x0017BF10",
+        "steam_167": "0x0017BBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 10524,
       "name": "RigResource_VSlot2",
       "cpp_identifier": "RigResource_VSlot2",
@@ -59247,6 +59289,20 @@
       "rvas": {
         "retail_167": "0x0017CB50",
         "steam_167": "0x0017C830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 10583,
+      "name": "ClipEvent_CreateProp",
+      "cpp_identifier": "ClipEvent_CreateProp",
+      "kind": "function",
+      "signature": "int * ClipEvent_CreateProp(uint32_t param_1,uint32_t param_2,int *param_3,uint32_t *param_4,char param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Animation/ClipEvent/CreateProp'.",
+      "rvas": {
+        "retail_167": "0x0017F9A0",
+        "steam_167": "0x0017F670",
         "ea_169": null,
         "origin_169": null
       }
@@ -62906,6 +62962,20 @@
       }
     },
     {
+      "id": 11435,
+      "name": "CASPartCacheService_ValidateCache",
+      "cpp_identifier": "CASPartCacheService_ValidateCache",
+      "kind": "function",
+      "signature": "uint32_t CASPartCacheService_ValidateCache(int *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/CASPartCacheService/ValidateCache'.",
+      "rvas": {
+        "retail_167": "0x001AF150",
+        "steam_167": "0x001AE8E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11436,
       "name": "CASPartCacheService_AddSeedParts",
       "cpp_identifier": "CASPartCacheService_AddSeedParts",
@@ -63298,6 +63368,20 @@
       }
     },
     {
+      "id": 11574,
+      "name": "ColorInfoResource_Save",
+      "cpp_identifier": "ColorInfoResource_Save",
+      "kind": "function",
+      "signature": "uint32_t ColorInfoResource_Save(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/ColorInfoResource/Save'.",
+      "rvas": {
+        "retail_167": "0x001B6650",
+        "steam_167": "0x001B5B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11580,
       "name": "ColorInfoResourceFactory_VSlot10",
       "cpp_identifier": "ColorInfoResourceFactory_VSlot10",
@@ -63349,6 +63433,20 @@
       "rvas": {
         "retail_167": "0x001B6C90",
         "steam_167": "0x001B6160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11588,
+      "name": "ColorInfoResource_Load",
+      "cpp_identifier": "ColorInfoResource_Load",
+      "kind": "function",
+      "signature": "uint32_t ColorInfoResource_Load(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/ColorInfoResource/Load'.",
+      "rvas": {
+        "retail_167": "0x001B7020",
+        "steam_167": "0x001B64F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -63690,6 +63788,20 @@
       }
     },
     {
+      "id": 11744,
+      "name": "TCDependencyResourceFactory_CreateResource",
+      "cpp_identifier": "TCDependencyResourceFactory_CreateResource",
+      "kind": "function",
+      "signature": "uint32_t * TCDependencyResourceFactory_CreateResource(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/TCDependencyResourceFactory/CreateResource'.",
+      "rvas": {
+        "retail_167": "0x001BD9A0",
+        "steam_167": "0x001BD100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11745,
       "name": "TCDependencyResource_VSlot2",
       "cpp_identifier": "TCDependencyResource_VSlot2",
@@ -63993,6 +64105,20 @@
       "rvas": {
         "retail_167": "0x001BFB30",
         "steam_167": "0x001BF2D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11812,
+      "name": "DesignModePresetResource_Clone",
+      "cpp_identifier": "DesignModePresetResource_Clone",
+      "kind": "function",
+      "signature": "uint32_t DesignModePresetResource_Clone(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/DesignModePresetResource/Clone'.",
+      "rvas": {
+        "retail_167": "0x001BFBF0",
+        "steam_167": "0x001BF390",
         "ea_169": null,
         "origin_169": null
       }
@@ -64385,6 +64511,20 @@
       "rvas": {
         "retail_167": "0x001C6A90",
         "steam_167": "0x001C6300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11983,
+      "name": "FacialBlendResource_Load",
+      "cpp_identifier": "FacialBlendResource_Load",
+      "kind": "function",
+      "signature": "uint32_t FacialBlendResource_Load(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/FacialBlendResource/Load'.",
+      "rvas": {
+        "retail_167": "0x001C6B00",
+        "steam_167": "0x001C6370",
         "ea_169": null,
         "origin_169": null
       }
@@ -64922,6 +65062,20 @@
       }
     },
     {
+      "id": 12322,
+      "name": "ModelBuilder_LoadBlendGeometryCallback",
+      "cpp_identifier": "ModelBuilder_LoadBlendGeometryCallback",
+      "kind": "function",
+      "signature": "void ModelBuilder_LoadBlendGeometryCallback(uint32_t *param_1,int param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/ModelBuilder/LoadBlendGeometryCallback'.",
+      "rvas": {
+        "retail_167": "0x001DA9F0",
+        "steam_167": "0x001DA0C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12346,
       "name": "CASBuildLOD_Create",
       "cpp_identifier": "CASBuildLOD_Create",
@@ -65113,6 +65267,20 @@
       "rvas": {
         "retail_167": "0x001E0280",
         "steam_167": "0x001DF950",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12385,
+      "name": "ResourceLookupTable_Load",
+      "cpp_identifier": "ResourceLookupTable_Load",
+      "kind": "function",
+      "signature": "uint32_t ResourceLookupTable_Load(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/ResourceLookupTable/Load'.",
+      "rvas": {
+        "retail_167": "0x001E0320",
+        "steam_167": "0x001DF9F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -65594,6 +65762,20 @@
       }
     },
     {
+      "id": 12518,
+      "name": "SimOutfitResource_Save",
+      "cpp_identifier": "SimOutfitResource_Save",
+      "kind": "function",
+      "signature": "void SimOutfitResource_Save(int param_1,uint32_t *param_2,uint32_t param_3,int param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/SimOutfitResource/Save/remappedPresetString'.",
+      "rvas": {
+        "retail_167": "0x001E65E0",
+        "steam_167": "0x001E61A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12519,
       "name": "CASUtils_SimOutfitGetPartPreset",
       "cpp_identifier": "CASUtils_SimOutfitGetPartPreset",
@@ -65645,6 +65827,20 @@
       "rvas": {
         "retail_167": "0x001E7110",
         "steam_167": "0x001E6E10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12539,
+      "name": "SimOutfitResource_RegisterSavedOutfitDatabase",
+      "cpp_identifier": "SimOutfitResource_RegisterSavedOutfitDatabase",
+      "kind": "function",
+      "signature": "int * SimOutfitResource_RegisterSavedOutfitDatabase(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/SimOutfitResource/RegisterSavedOutfitDatabase/outfitsDirPath'.",
+      "rvas": {
+        "retail_167": "0x001E73B0",
+        "steam_167": "0x001E70B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -65729,6 +65925,20 @@
       "rvas": {
         "retail_167": "0x001E8690",
         "steam_167": "0x001E8390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12563,
+      "name": "SimOutfitResource_UpdateDesign",
+      "cpp_identifier": "SimOutfitResource_UpdateDesign",
+      "kind": "function",
+      "signature": "void SimOutfitResource_UpdateDesign(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/SimOutfitResource/UpdateDesign'.",
+      "rvas": {
+        "retail_167": "0x001E8700",
+        "steam_167": "0x001E8400",
         "ea_169": null,
         "origin_169": null
       }
@@ -66756,6 +66966,20 @@
       }
     },
     {
+      "id": 12860,
+      "name": "TextureBuilder_SetupRTT",
+      "cpp_identifier": "TextureBuilder_SetupRTT",
+      "kind": "function",
+      "signature": "uint32_t TextureBuilder_SetupRTT(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/TextureBuilder/SetupRTT'.",
+      "rvas": {
+        "retail_167": "0x001F8170",
+        "steam_167": "0x001F7BA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12868,
       "name": "TextureBuilder_SubmitGeometryOrGlobalQuad",
       "cpp_identifier": "TextureBuilder_SubmitGeometryOrGlobalQuad",
@@ -66905,6 +67129,20 @@
       "rvas": {
         "retail_167": "0x001FBE70",
         "steam_167": "0x001FB890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12923,
+      "name": "FabricOp_IsLoaded",
+      "cpp_identifier": "FabricOp_IsLoaded",
+      "kind": "function",
+      "signature": "void FabricOp_IsLoaded(char param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/FabricOp/IsLoaded/TextureBuilder'.",
+      "rvas": {
+        "retail_167": "0x001FBFD0",
+        "steam_167": "0x001FB9F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -67134,6 +67372,20 @@
       }
     },
     {
+      "id": 13071,
+      "name": "TextureCompositorResourceFactory_CreateResource",
+      "cpp_identifier": "TextureCompositorResourceFactory_CreateResource",
+      "kind": "function",
+      "signature": "uint32_t TextureCompositorResourceFactory_CreateResource(int *param_1,uint32_t *param_2,uint32_t param_3,int param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/TextureCompositorResourceFactory/CreateResource'.",
+      "rvas": {
+        "retail_167": "0x00201EF0",
+        "steam_167": "0x00201A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13072,
       "name": "CAS_TextureCompositorResource_DeletingDtor",
       "cpp_identifier": "CAS_TextureCompositorResource_DeletingDtor",
@@ -67269,6 +67521,20 @@
       "rvas": {
         "retail_167": "0x00207340",
         "steam_167": "0x00206DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13145,
+      "name": "TextureCompositorResource_Load",
+      "cpp_identifier": "TextureCompositorResource_Load",
+      "kind": "function",
+      "signature": "uint32_t TextureCompositorResource_Load(int **param_1,int *param_2,int param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/TextureCompositorResource/Load'.",
+      "rvas": {
+        "retail_167": "0x00207610",
+        "steam_167": "0x00207070",
         "ea_169": null,
         "origin_169": null
       }
@@ -69766,6 +70032,20 @@
       }
     },
     {
+      "id": 14186,
+      "name": "PathPlannerWorld_IsNotPoolWall",
+      "cpp_identifier": "PathPlannerWorld_IsNotPoolWall",
+      "kind": "function",
+      "signature": "uint32_t PathPlannerWorld_IsNotPoolWall(uint32_t param_1,int *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'PathPlannerWorld/IsNotPoolWall'.",
+      "rvas": {
+        "retail_167": "0x00252030",
+        "steam_167": "0x002517C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14214,
       "name": "Routing_FindClosestParams",
       "cpp_identifier": "Routing_FindClosestParams",
@@ -72104,6 +72384,20 @@
       }
     },
     {
+      "id": 15770,
+      "name": "GlobalLightSettings_UpdateTunablesFromIni",
+      "cpp_identifier": "GlobalLightSettings_UpdateTunablesFromIni",
+      "kind": "function",
+      "signature": "void GlobalLightSettings_UpdateTunablesFromIni(uint32_t param_1,int param_2,int *param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'GlobalLightSettings/UpdateTunablesFromIni'.",
+      "rvas": {
+        "retail_167": "0x002C31E0",
+        "steam_167": "0x002C3080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15772,
       "name": "LightProfileReporter_Init",
       "cpp_identifier": "LightProfileReporter_Init",
@@ -72533,6 +72827,20 @@
       "rvas": {
         "retail_167": "0x002CC3D0",
         "steam_167": "0x002CC140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16010,
+      "name": "CompositedTextureMediator_CompareData",
+      "cpp_identifier": "CompositedTextureMediator_CompareData",
+      "kind": "function",
+      "signature": "void CompositedTextureMediator_CompareData(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CAS/CompositedTextureMediator/CompareData'.",
+      "rvas": {
+        "retail_167": "0x002CCDD0",
+        "steam_167": "0x002CCB80",
         "ea_169": null,
         "origin_169": null
       }
@@ -73765,6 +74073,20 @@
       "rvas": {
         "retail_167": "0x002DCE90",
         "steam_167": "0x002DD160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16387,
+      "name": "ModelProxy_FixupLODCallbacks",
+      "cpp_identifier": "ModelProxy_FixupLODCallbacks",
+      "kind": "function",
+      "signature": "void ModelProxy_FixupLODCallbacks(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Renderer/ModelProxy/FixupLODCallbacks'.",
+      "rvas": {
+        "retail_167": "0x002DD2B0",
+        "steam_167": "0x002DD580",
         "ea_169": null,
         "origin_169": null
       }
@@ -76243,6 +76565,20 @@
       "rvas": {
         "retail_167": "0x003204D0",
         "steam_167": "0x00320530",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17425,
+      "name": "SwarmRenderer_FreeParticleSetIDs",
+      "cpp_identifier": "SwarmRenderer_FreeParticleSetIDs",
+      "kind": "function",
+      "signature": "void SwarmRenderer_FreeParticleSetIDs(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Renderer/SwarmRenderer/FreeParticleSetIDs'.",
+      "rvas": {
+        "retail_167": "0x003205C0",
+        "steam_167": "0x00320620",
         "ea_169": null,
         "origin_169": null
       }
@@ -80406,6 +80742,20 @@
       }
     },
     {
+      "id": 18688,
+      "name": "SimulatorHost_LoadNthXml",
+      "cpp_identifier": "SimulatorHost_LoadNthXml",
+      "kind": "function",
+      "signature": "uint32_t SimulatorHost_LoadNthXml(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t *******param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/SimulatorHost/LoadNthXml/dbList'.",
+      "rvas": {
+        "retail_167": "0x0036D5C0",
+        "steam_167": "0x0036D500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18689,
       "name": "GetNativeRegistrationTable_Simulator",
       "cpp_identifier": "GetNativeRegistrationTable_Simulator",
@@ -83318,6 +83668,20 @@
       }
     },
     {
+      "id": 19754,
+      "name": "cCurve_SetCurveData",
+      "cpp_identifier": "cCurve_SetCurveData",
+      "kind": "function",
+      "signature": "uint8_t cCurve_SetCurveData(short *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Services/cCurve/SetCurveData/pointStrArray'.",
+      "rvas": {
+        "retail_167": "0x003CC940",
+        "steam_167": "0x003CC740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19755,
       "name": "DataClassResourceFactory_Construct",
       "cpp_identifier": "DataClassResourceFactory_Construct",
@@ -85334,6 +85698,20 @@
       }
     },
     {
+      "id": 20237,
+      "name": "CollectionsManager_Save",
+      "cpp_identifier": "CollectionsManager_Save",
+      "kind": "function",
+      "signature": "void CollectionsManager_Save(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UI/CollectionsManager/Save'.",
+      "rvas": {
+        "retail_167": "0x003DF1A0",
+        "steam_167": "0x003DED80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20239,
       "name": "UserToolUtils_GetCollectionPresetList",
       "cpp_identifier": "UserToolUtils_GetCollectionPresetList",
@@ -85343,6 +85721,20 @@
       "rvas": {
         "retail_167": "0x003DF600",
         "steam_167": "0x003DF1E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20240,
+      "name": "CollectionsManager_SetCollectionItemsOrder",
+      "cpp_identifier": "CollectionsManager_SetCollectionItemsOrder",
+      "kind": "function",
+      "signature": "uint32_t * CollectionsManager_SetCollectionItemsOrder(uint32_t param_1,uint32_t param_2,int *param_3,int param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/CollectionsManager/SetCollectionItemsOrder'.",
+      "rvas": {
+        "retail_167": "0x003DF7F0",
+        "steam_167": "0x003DF3D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -85390,6 +85782,20 @@
       }
     },
     {
+      "id": 20251,
+      "name": "UI_Collections_InstallDeveloperCollections",
+      "cpp_identifier": "UI_Collections_InstallDeveloperCollections",
+      "kind": "function",
+      "signature": "void UI_Collections_InstallDeveloperCollections(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/UI/Collections/InstallDeveloperCollections'.",
+      "rvas": {
+        "retail_167": "0x003E0280",
+        "steam_167": "0x003DFE60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20260,
       "name": "UserToolUtils_CreateNewCollection",
       "cpp_identifier": "UserToolUtils_CreateNewCollection",
@@ -85413,6 +85819,20 @@
       "rvas": {
         "retail_167": "0x003E1040",
         "steam_167": "0x003E0C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20266,
+      "name": "CollectionsManager_Init",
+      "cpp_identifier": "CollectionsManager_Init",
+      "kind": "function",
+      "signature": "void CollectionsManager_Init(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UI/CollectionsManager/Init'.",
+      "rvas": {
+        "retail_167": "0x003E1EE0",
+        "steam_167": "0x003E1AC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -87317,6 +87737,20 @@
       "rvas": {
         "retail_167": "0x003F45E0",
         "steam_167": "0x003F4300",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20800,
+      "name": "SACS_LogString",
+      "cpp_identifier": "SACS_LogString",
+      "kind": "function",
+      "signature": "void SACS_LogString(uint32_t param_1,int param_2,uint8_t param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SACS/LogString'.",
+      "rvas": {
+        "retail_167": "0x003F4AD0",
+        "steam_167": "0x003F5380",
         "ea_169": null,
         "origin_169": null
       }
@@ -89968,6 +90402,20 @@
       }
     },
     {
+      "id": 21165,
+      "name": "SACS_Load",
+      "cpp_identifier": "SACS_Load",
+      "kind": "function",
+      "signature": "uint8_t SACS_Load(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SACS/Load'.",
+      "rvas": {
+        "retail_167": "0x00405DE0",
+        "steam_167": "0x00406290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21199,
       "name": "RoutingFootprint_WriteBase",
       "cpp_identifier": "RoutingFootprint_WriteBase",
@@ -90472,6 +90920,20 @@
       }
     },
     {
+      "id": 21568,
+      "name": "ObjectSlotResource_InitPointSlot",
+      "cpp_identifier": "ObjectSlotResource_InitPointSlot",
+      "kind": "function",
+      "signature": "uint32_t ObjectSlotResource_InitPointSlot(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Routing/ObjectSlotResource/InitPointSlot'.",
+      "rvas": {
+        "retail_167": "0x004272C0",
+        "steam_167": "0x00427740",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21571,
       "name": "ObjectSlotResource_VSlot2",
       "cpp_identifier": "ObjectSlotResource_VSlot2",
@@ -90733,6 +91195,20 @@
       "rvas": {
         "retail_167": "0x0042F1A0",
         "steam_167": "0x0042F770",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21669,
+      "name": "Routing_RoutingSystemImpl_UpdateLotWallsInPlanner",
+      "cpp_identifier": "Routing_RoutingSystemImpl_UpdateLotWallsInPlanner",
+      "kind": "function",
+      "signature": "void Routing_RoutingSystemImpl_UpdateLotWallsInPlanner(int param_1,char param_2,char param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/Routing/RoutingSystemImpl/UpdateLotWallsInPlanner'.",
+      "rvas": {
+        "retail_167": "0x00430370",
+        "steam_167": "0x00430940",
         "ea_169": null,
         "origin_169": null
       }
@@ -92110,6 +92586,34 @@
       }
     },
     {
+      "id": 22672,
+      "name": "Sims3Web_DownloadData",
+      "cpp_identifier": "Sims3Web_DownloadData",
+      "kind": "function",
+      "signature": "uint32_t Sims3Web_DownloadData(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Sims3Web/DownloadData/pJob'.",
+      "rvas": {
+        "retail_167": "0x004768B0",
+        "steam_167": "0x00477370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22688,
+      "name": "DownloadInfo_MoveTempFileToDownloads",
+      "cpp_identifier": "DownloadInfo_MoveTempFileToDownloads",
+      "kind": "function",
+      "signature": "uint32_t DownloadInfo_MoveTempFileToDownloads(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/DownloadInfo/MoveTempFileToDownloads/fullFilename'.",
+      "rvas": {
+        "retail_167": "0x004782A0",
+        "steam_167": "0x00478D20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22702,
       "name": "SimpleFileDownload_OpenStream",
       "cpp_identifier": "SimpleFileDownload_OpenStream",
@@ -92152,6 +92656,20 @@
       }
     },
     {
+      "id": 22742,
+      "name": "DownloadsManager_InstallOpDataList",
+      "cpp_identifier": "DownloadsManager_InstallOpDataList",
+      "kind": "function",
+      "signature": "uint32_t * DownloadsManager_InstallOpDataList(uint32_t *param_1,int param_2,uint32_t param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/DownloadsManager/InstallOpDataList'.",
+      "rvas": {
+        "retail_167": "0x0047C950",
+        "steam_167": "0x0047D4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22749,
       "name": "j_ves_icall_System_Environment_get_Platform",
       "cpp_identifier": "j_ves_icall_System_Environment_get_Platform",
@@ -92189,6 +92707,34 @@
       "rvas": {
         "retail_167": "0x0047E620",
         "steam_167": "0x0047F120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22798,
+      "name": "InstalledContentManager_Init",
+      "cpp_identifier": "InstalledContentManager_Init",
+      "kind": "function",
+      "signature": "uint32_t InstalledContentManager_Init(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/InstalledContentManager/Init/job'.",
+      "rvas": {
+        "retail_167": "0x0047E920",
+        "steam_167": "0x0047F420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22799,
+      "name": "VideosManager_StartLoadThumbnail",
+      "cpp_identifier": "VideosManager_StartLoadThumbnail",
+      "kind": "function",
+      "signature": "void VideosManager_StartLoadThumbnail(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/VideosManager/StartLoadThumbnail/job'.",
+      "rvas": {
+        "retail_167": "0x0047EA00",
+        "steam_167": "0x0047F500",
         "ea_169": null,
         "origin_169": null
       }
@@ -92301,6 +92847,20 @@
       "rvas": {
         "retail_167": "0x00481B70",
         "steam_167": "0x00482670",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22892,
+      "name": "WebServices_InitParameters",
+      "cpp_identifier": "WebServices_InitParameters",
+      "kind": "function",
+      "signature": "void WebServices_InitParameters(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/WebServices/InitParameters/mExchange_server'.",
+      "rvas": {
+        "retail_167": "0x00481D90",
+        "steam_167": "0x00482890",
         "ea_169": null,
         "origin_169": null
       }
@@ -92488,6 +93048,90 @@
       }
     },
     {
+      "id": 22966,
+      "name": "OnlineInformationManager_NormalizeUrl",
+      "cpp_identifier": "OnlineInformationManager_NormalizeUrl",
+      "kind": "function",
+      "signature": "int * OnlineInformationManager_NormalizeUrl(int *param_1,uint32_t *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/NormalizeUrl/url'.",
+      "rvas": {
+        "retail_167": "0x004843A0",
+        "steam_167": "0x00484EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22970,
+      "name": "OnlineInformationManager_GetUserDataPath",
+      "cpp_identifier": "OnlineInformationManager_GetUserDataPath",
+      "kind": "function",
+      "signature": "uint32_t * OnlineInformationManager_GetUserDataPath(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetUserDataPath/return'.",
+      "rvas": {
+        "retail_167": "0x00484850",
+        "steam_167": "0x00485350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22971,
+      "name": "OnlineInformationManager_GetSigsCacheDir",
+      "cpp_identifier": "OnlineInformationManager_GetSigsCacheDir",
+      "kind": "function",
+      "signature": "uint32_t * OnlineInformationManager_GetSigsCacheDir(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetUserDataPath/path16'.",
+      "rvas": {
+        "retail_167": "0x00484900",
+        "steam_167": "0x00485400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22972,
+      "name": "OnlineInformationManager_GetPlatformCookiePath",
+      "cpp_identifier": "OnlineInformationManager_GetPlatformCookiePath",
+      "kind": "function",
+      "signature": "uint32_t * OnlineInformationManager_GetPlatformCookiePath(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetPlatformCookiePath/cookiePath'.",
+      "rvas": {
+        "retail_167": "0x00484A00",
+        "steam_167": "0x00485500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22973,
+      "name": "OnlineInformationManager_GetSigsCookiePath",
+      "cpp_identifier": "OnlineInformationManager_GetSigsCookiePath",
+      "kind": "function",
+      "signature": "uint32_t * OnlineInformationManager_GetSigsCookiePath(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetSigsCookiePath/cookiePath'.",
+      "rvas": {
+        "retail_167": "0x00484AE0",
+        "steam_167": "0x004855E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22985,
+      "name": "OnlineInformationManager_GetInGameStoreWebServicesUrl",
+      "cpp_identifier": "OnlineInformationManager_GetInGameStoreWebServicesUrl",
+      "kind": "function",
+      "signature": "uint32_t * OnlineInformationManager_GetInGameStoreWebServicesUrl(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetInGameStoreWebServicesUrl/return'.",
+      "rvas": {
+        "retail_167": "0x00485DB0",
+        "steam_167": "0x004868B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22986,
       "name": "OnlineInformationManager_HandleImageDownload",
       "cpp_identifier": "OnlineInformationManager_HandleImageDownload",
@@ -92511,6 +93155,20 @@
       "rvas": {
         "retail_167": "0x00487410",
         "steam_167": "0x00487F10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22998,
+      "name": "OnlineInformationManager_GetContentPatchUrl",
+      "cpp_identifier": "OnlineInformationManager_GetContentPatchUrl",
+      "kind": "function",
+      "signature": "uint32_t * OnlineInformationManager_GetContentPatchUrl(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/GetUserDataPath/url'.",
+      "rvas": {
+        "retail_167": "0x00487540",
+        "steam_167": "0x00488040",
         "ea_169": null,
         "origin_169": null
       }
@@ -92600,6 +93258,48 @@
       }
     },
     {
+      "id": 23024,
+      "name": "GameHost_DownloadChallengePack",
+      "cpp_identifier": "GameHost_DownloadChallengePack",
+      "kind": "function",
+      "signature": "uint32_t GameHost_DownloadChallengePack(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'GameHost/DownloadChallengePack/dirEntryList'.",
+      "rvas": {
+        "retail_167": "0x004890A0",
+        "steam_167": "0x00489CD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23026,
+      "name": "OnlineInformationManager_HandleDownload_Exchange",
+      "cpp_identifier": "OnlineInformationManager_HandleDownload_Exchange",
+      "kind": "function",
+      "signature": "void OnlineInformationManager_HandleDownload_Exchange(uint32_t *param_1,int param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/HandleDownload_Exchange/emptyOfbid'.",
+      "rvas": {
+        "retail_167": "0x00489660",
+        "steam_167": "0x0048A290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23027,
+      "name": "OnlineInformationManager_HandleDownload_Store",
+      "cpp_identifier": "OnlineInformationManager_HandleDownload_Store",
+      "kind": "function",
+      "signature": "void OnlineInformationManager_HandleDownload_Store(uint32_t *param_1,int param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/HandleDownload_Store/contentName'.",
+      "rvas": {
+        "retail_167": "0x00489810",
+        "steam_167": "0x0048A440",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23031,
       "name": "IntrusiveRefCount_IncrementMinus4_889AF0",
       "cpp_identifier": "IntrusiveRefCount_IncrementMinus4_889AF0",
@@ -92656,6 +93356,20 @@
       }
     },
     {
+      "id": 23044,
+      "name": "OnlineInformationManager_DownloadChallengeManifest",
+      "cpp_identifier": "OnlineInformationManager_DownloadChallengeManifest",
+      "kind": "function",
+      "signature": "uint32_t OnlineInformationManager_DownloadChallengeManifest(uint32_t param_1,void *param_2,void *param_3,void *param_4,int param_5,void *param_6,void *param_7,uint32_t param_8,int *param_9,void *param_10,void *param_11)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/DownloadChallengeManifest/webServicesUrl'.",
+      "rvas": {
+        "retail_167": "0x0048A7B0",
+        "steam_167": "0x0048B3E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23048,
       "name": "SIGS_CsvValueDatabase_ConstructFromParam",
       "cpp_identifier": "SIGS_CsvValueDatabase_ConstructFromParam",
@@ -92679,6 +93393,20 @@
       "rvas": {
         "retail_167": "0x0048C7D0",
         "steam_167": "0x0048D400",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23064,
+      "name": "OnlineInformationManager_DownloadUserManifest_Internal",
+      "cpp_identifier": "OnlineInformationManager_DownloadUserManifest_Internal",
+      "kind": "function",
+      "signature": "void OnlineInformationManager_DownloadUserManifest_Internal(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/DownloadUserManifest_Internal/webServicesUrl'.",
+      "rvas": {
+        "retail_167": "0x0048D290",
+        "steam_167": "0x0048DEC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -92791,6 +93519,20 @@
       "rvas": {
         "retail_167": "0x004944C0",
         "steam_167": "0x00495020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23228,
+      "name": "TSLHost_UploadPackage",
+      "cpp_identifier": "TSLHost_UploadPackage",
+      "kind": "function",
+      "signature": "void TSLHost_UploadPackage(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/TSLHost/UploadPackage/packageId'.",
+      "rvas": {
+        "retail_167": "0x00495780",
+        "steam_167": "0x00496290",
         "ea_169": null,
         "origin_169": null
       }
@@ -100678,6 +101420,20 @@
       }
     },
     {
+      "id": 25953,
+      "name": "FootprintComponent_DrawFootprintPolygons",
+      "cpp_identifier": "FootprintComponent_DrawFootprintPolygons",
+      "kind": "function",
+      "signature": "void FootprintComponent_DrawFootprintPolygons(float param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Objects/FootprintComponent/DrawFootprintPolygons'.",
+      "rvas": {
+        "retail_167": "0x00547320",
+        "steam_167": "0x00548860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 25954,
       "name": "FootprintComponent_RebuildExtendedResource",
       "cpp_identifier": "FootprintComponent_RebuildExtendedResource",
@@ -101205,6 +101961,20 @@
       "rvas": {
         "retail_167": "0x005498B0",
         "steam_167": "0x0054AE50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26038,
+      "name": "ModelComponent_Export",
+      "cpp_identifier": "ModelComponent_Export",
+      "kind": "function",
+      "signature": "uint32_t ModelComponent_Export(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/ModelComponent/Export/compIndices'.",
+      "rvas": {
+        "retail_167": "0x00549C40",
+        "steam_167": "0x0054B1E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -101919,6 +102689,20 @@
       "rvas": {
         "retail_167": "0x00550410",
         "steam_167": "0x005519C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26177,
+      "name": "SlotComponent_CloneRoutingSlots",
+      "cpp_identifier": "SlotComponent_CloneRoutingSlots",
+      "kind": "function",
+      "signature": "uint32_t SlotComponent_CloneRoutingSlots(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Objects/SlotComponent/CloneRoutingSlots'.",
+      "rvas": {
+        "retail_167": "0x00550530",
+        "steam_167": "0x00551AE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -104892,6 +105676,48 @@
       }
     },
     {
+      "id": 27001,
+      "name": "ChallengeManifestData_Create",
+      "cpp_identifier": "ChallengeManifestData_Create",
+      "kind": "function",
+      "signature": "uint32_t ChallengeManifestData_Create(char param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/ChallengeManifestData/Create/pMemoryStream'.",
+      "rvas": {
+        "retail_167": "0x00581680",
+        "steam_167": "0x00582E80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27011,
+      "name": "DownloadContent_GetHairColorInfo",
+      "cpp_identifier": "DownloadContent_GetHairColorInfo",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_GetHairColorInfo(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/GetHairColorInfo'.",
+      "rvas": {
+        "retail_167": "0x00581DC0",
+        "steam_167": "0x005835E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27020,
+      "name": "DownloadContent_GetHashFromColorInfo",
+      "cpp_identifier": "DownloadContent_GetHashFromColorInfo",
+      "kind": "function",
+      "signature": "uint64_t DownloadContent_GetHashFromColorInfo(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/GetHashFromColorInfo/idStr'.",
+      "rvas": {
+        "retail_167": "0x00582320",
+        "steam_167": "0x00583B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27045,
       "name": "DownloadContent_GetOwnerFromGlobalLink",
       "cpp_identifier": "DownloadContent_GetOwnerFromGlobalLink",
@@ -104929,6 +105755,34 @@
       "rvas": {
         "retail_167": "0x00583810",
         "steam_167": "0x00584EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27063,
+      "name": "DownloadContent_ContentManager_InstallPackage",
+      "cpp_identifier": "DownloadContent_ContentManager_InstallPackage",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ContentManager_InstallPackage(uint32_t param_1,void *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ContentManager/InstallPackage/dbpf'.",
+      "rvas": {
+        "retail_167": "0x005838A0",
+        "steam_167": "0x00584F40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27077,
+      "name": "ContentManager_CleanupSocialDatabase",
+      "cpp_identifier": "ContentManager_CleanupSocialDatabase",
+      "kind": "function",
+      "signature": "void ContentManager_CleanupSocialDatabase(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/ContentManager/CleanupSocialDatabase/contentKeyList'.",
+      "rvas": {
+        "retail_167": "0x00584330",
+        "steam_167": "0x005859D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -105088,6 +105942,20 @@
       }
     },
     {
+      "id": 27206,
+      "name": "InstallTransactionContext_GetHostInstallDataAsStr",
+      "cpp_identifier": "InstallTransactionContext_GetHostInstallDataAsStr",
+      "kind": "function",
+      "signature": "uint32_t * InstallTransactionContext_GetHostInstallDataAsStr(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'ResourceSystem/DownloadContent/InstallTransactionContext/GetHostInstallDataAsStr/strText'.",
+      "rvas": {
+        "retail_167": "0x005898F0",
+        "steam_167": "0x0058AED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27208,
       "name": "DownloadContent_ContentManager_Construct",
       "cpp_identifier": "DownloadContent_ContentManager_Construct",
@@ -105167,6 +106035,20 @@
       "rvas": {
         "retail_167": "0x0058CFA0",
         "steam_167": "0x0058E580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27260,
+      "name": "DownloadContent_InstallArchive",
+      "cpp_identifier": "DownloadContent_InstallArchive",
+      "kind": "function",
+      "signature": "int DownloadContent_InstallArchive(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/InstallArchive/tempFilepath'.",
+      "rvas": {
+        "retail_167": "0x0058F830",
+        "steam_167": "0x00590E10",
         "ea_169": null,
         "origin_169": null
       }
@@ -105480,6 +106362,20 @@
       }
     },
     {
+      "id": 27393,
+      "name": "DownloadContent_LoadThumbnailImage",
+      "cpp_identifier": "DownloadContent_LoadThumbnailImage",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_LoadThumbnailImage(int *param_1,int *param_2,uint32_t param_3,int *param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/LoadThumbnailImage/pImgData'.",
+      "rvas": {
+        "retail_167": "0x0059AD50",
+        "steam_167": "0x0059C510",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27409,
       "name": "Sims3Pack_ResolveContentResourceType",
       "cpp_identifier": "Sims3Pack_ResolveContentResourceType",
@@ -105545,6 +106441,20 @@
       "rvas": {
         "retail_167": "0x0059D570",
         "steam_167": "0x0059ED50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27435,
+      "name": "DownloadContent_ContentManager_InstallBuffer",
+      "cpp_identifier": "DownloadContent_ContentManager_InstallBuffer",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ContentManager_InstallBuffer(int *param_1,uint32_t param_2,int *param_3,int param_4,uint8_t param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ContentManager/InstallBuffer'.",
+      "rvas": {
+        "retail_167": "0x0059DC10",
+        "steam_167": "0x0059F3F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -105699,6 +106609,20 @@
       "rvas": {
         "retail_167": "0x001E6050",
         "steam_167": "0x005A32B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27518,
+      "name": "DownloadContent_ExportBin_CreateNewDBPath",
+      "cpp_identifier": "DownloadContent_ExportBin_CreateNewDBPath",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportBin_CreateNewDBPath(int *param_1,uint64_t *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportBin/CreateNewDBPath'.",
+      "rvas": {
+        "retail_167": "0x005A2D10",
+        "steam_167": "0x005A46B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -105942,6 +106866,20 @@
       }
     },
     {
+      "id": 27585,
+      "name": "ExportResourceFactory_CreateResource",
+      "cpp_identifier": "ExportResourceFactory_CreateResource",
+      "kind": "function",
+      "signature": "uint32_t ExportResourceFactory_CreateResource(int *param_1,uint32_t *param_2,uint32_t param_3,int param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'ResourceSystem/ExportResourceFactory/CreateResource'.",
+      "rvas": {
+        "retail_167": "0x005A6660",
+        "steam_167": "0x005A8000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27588,
       "name": "BaseExportResource_DeletingDtor",
       "cpp_identifier": "BaseExportResource_DeletingDtor",
@@ -105984,6 +106922,34 @@
       }
     },
     {
+      "id": 27602,
+      "name": "DownloadContent_DeleteSavedGames",
+      "cpp_identifier": "DownloadContent_DeleteSavedGames",
+      "kind": "function",
+      "signature": "uint8_t DownloadContent_DeleteSavedGames(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/DeleteSavedGames/fileList'.",
+      "rvas": {
+        "retail_167": "0x005A7760",
+        "steam_167": "0x005A9100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27603,
+      "name": "DownloadContent_UninstallWorld",
+      "cpp_identifier": "DownloadContent_UninstallWorld",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_UninstallWorld(int param_1,char param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/UninstallWorld/installedWorldsPath'.",
+      "rvas": {
+        "retail_167": "0x005A7910",
+        "steam_167": "0x005A92B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27605,
       "name": "DownloadContent_ExportResources_LocalKeyList",
       "cpp_identifier": "DownloadContent_ExportResources_LocalKeyList",
@@ -105993,6 +106959,20 @@
       "rvas": {
         "retail_167": "0x005A7B40",
         "steam_167": "0x005A94C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27608,
+      "name": "DownloadContent_ExportResources_CommitWorldPackage",
+      "cpp_identifier": "DownloadContent_ExportResources_CommitWorldPackage",
+      "kind": "function",
+      "signature": "int DownloadContent_ExportResources_CommitWorldPackage(int param_1,char param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportResources/CommitWorldPackage/WorldFullPath'.",
+      "rvas": {
+        "retail_167": "0x005A7FF0",
+        "steam_167": "0x005A9970",
         "ea_169": null,
         "origin_169": null
       }
@@ -106021,6 +107001,34 @@
       "rvas": {
         "retail_167": "0x005A87C0",
         "steam_167": "0x005AA140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27613,
+      "name": "DownloadContent_ExportLot",
+      "cpp_identifier": "DownloadContent_ExportLot",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportLot(uint32_t param_1,int *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportLot'.",
+      "rvas": {
+        "retail_167": "0x005A8D50",
+        "steam_167": "0x005AA6D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27614,
+      "name": "DownloadContent_ExportHousehold",
+      "cpp_identifier": "DownloadContent_ExportHousehold",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportHousehold(uint32_t param_1,uint16_t *******param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportHousehold/householdKeyList'.",
+      "rvas": {
+        "retail_167": "0x005A9E20",
+        "steam_167": "0x005AB7A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -106166,6 +107174,20 @@
       }
     },
     {
+      "id": 27665,
+      "name": "DownloadContent_HouseholdMetadata_IsPregnant",
+      "cpp_identifier": "DownloadContent_HouseholdMetadata_IsPregnant",
+      "kind": "function",
+      "signature": "void DownloadContent_HouseholdMetadata_IsPregnant(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'ResourceSystem/DownloadContent/HouseholdMetadata/IsPregnant'.",
+      "rvas": {
+        "retail_167": "0x005AF280",
+        "steam_167": "0x005B0AB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27667,
       "name": "HouseholdMetadata_FormatBinSection",
       "cpp_identifier": "HouseholdMetadata_FormatBinSection",
@@ -106292,6 +107314,34 @@
       }
     },
     {
+      "id": 27803,
+      "name": "DownloadContent_Manifest_Metadata_ParseMetaDataPropertyStream",
+      "cpp_identifier": "DownloadContent_Manifest_Metadata_ParseMetaDataPropertyStream",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_Manifest_Metadata_ParseMetaDataPropertyStream(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/Manifest/Metadata/ParseMetaDataPropertyStream/lotThumb'.",
+      "rvas": {
+        "retail_167": "0x005B8930",
+        "steam_167": "0x005BA120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27804,
+      "name": "DownloadContent_Manifest_MetaData_ParseXML",
+      "cpp_identifier": "DownloadContent_Manifest_MetaData_ParseXML",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_Manifest_MetaData_ParseXML(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/Manifest/MetaData/ParseXML/lotThumb'.",
+      "rvas": {
+        "retail_167": "0x005BA5F0",
+        "steam_167": "0x005BBDE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27833,
       "name": "RemapStream_Alloc",
       "cpp_identifier": "RemapStream_Alloc",
@@ -106329,6 +107379,34 @@
       "rvas": {
         "retail_167": "0x005C1300",
         "steam_167": "0x005C2BC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27875,
+      "name": "DownloadContent_ImportProductPresetCB",
+      "cpp_identifier": "DownloadContent_ImportProductPresetCB",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ImportProductPresetCB(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ImportProductPresetCB'.",
+      "rvas": {
+        "retail_167": "0x005C1690",
+        "steam_167": "0x005C2F50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27880,
+      "name": "DownloadContent_ExportProductPreset",
+      "cpp_identifier": "DownloadContent_ExportProductPreset",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportProductPreset(void **param_1,int *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportProductPreset/presetKeyStr'.",
+      "rvas": {
+        "retail_167": "0x005C2470",
+        "steam_167": "0x005C3D30",
         "ea_169": null,
         "origin_169": null
       }
@@ -106754,6 +107832,20 @@
       }
     },
     {
+      "id": 28008,
+      "name": "DownloadContent_ImportSim",
+      "cpp_identifier": "DownloadContent_ImportSim",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ImportSim(int *param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ImportSim/KeyRemapHashMap'.",
+      "rvas": {
+        "retail_167": "0x005CA890",
+        "steam_167": "0x005CC390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28010,
       "name": "SimStorage_WriteSimRecordAndDependencies",
       "cpp_identifier": "SimStorage_WriteSimRecordAndDependencies",
@@ -106810,6 +107902,34 @@
       }
     },
     {
+      "id": 28032,
+      "name": "DownloadContent_ExportCompositorResource",
+      "cpp_identifier": "DownloadContent_ExportCompositorResource",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportCompositorResource(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportCompositorResource/localKeys'.",
+      "rvas": {
+        "retail_167": "0x005CC840",
+        "steam_167": "0x005CE350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28033,
+      "name": "DownloadContent_ExportSimOutfit",
+      "cpp_identifier": "DownloadContent_ExportSimOutfit",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ExportSimOutfit(int **param_1,int *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ExportSimOutfit'.",
+      "rvas": {
+        "retail_167": "0x005CD060",
+        "steam_167": "0x005CEB70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28058,
       "name": "StoreItemsManagerService_Shutdown",
       "cpp_identifier": "StoreItemsManagerService_Shutdown",
@@ -106847,6 +107967,20 @@
       "rvas": {
         "retail_167": "0x005D0E40",
         "steam_167": "0x005D2890",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28080,
+      "name": "BackupFilesList_RebuildList",
+      "cpp_identifier": "BackupFilesList_RebuildList",
+      "kind": "function",
+      "signature": "void BackupFilesList_RebuildList(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/BackupFilesList/RebuildList'.",
+      "rvas": {
+        "retail_167": "0x005D1120",
+        "steam_167": "0x005D2B70",
         "ea_169": null,
         "origin_169": null
       }
@@ -106931,6 +108065,20 @@
       "rvas": {
         "retail_167": "0x005D4FC0",
         "steam_167": "0x005D6A10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28102,
+      "name": "DownloadContent_ReadThumbnailFromRecord",
+      "cpp_identifier": "DownloadContent_ReadThumbnailFromRecord",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_ReadThumbnailFromRecord(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DownloadContent/ReadThumbnailFromRecord/pThumbData'.",
+      "rvas": {
+        "retail_167": "0x005D5040",
+        "steam_167": "0x005D6A90",
         "ea_169": null,
         "origin_169": null
       }
@@ -107300,6 +108448,20 @@
       }
     },
     {
+      "id": 28399,
+      "name": "VideoRecording_SetSnapshotImageQualityMessage",
+      "cpp_identifier": "VideoRecording_SetSnapshotImageQualityMessage",
+      "kind": "function",
+      "signature": "void VideoRecording_SetSnapshotImageQualityMessage(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'VideoRecording/SetSnapshotImageQualityMessage'.",
+      "rvas": {
+        "retail_167": "0x005E0770",
+        "steam_167": "0x005E21C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28405,
       "name": "VideoRecordingService_Dtor",
       "cpp_identifier": "VideoRecordingService_Dtor",
@@ -107379,6 +108541,20 @@
       "rvas": {
         "retail_167": "0x005E2210",
         "steam_167": "0x005E3A40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28443,
+      "name": "RADSDK_AdGeometry_ClipVerts",
+      "cpp_identifier": "RADSDK_AdGeometry_ClipVerts",
+      "kind": "function",
+      "signature": "void RADSDK_AdGeometry_ClipVerts(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Services/RADSDK/AdGeometry/ClipVerts'.",
+      "rvas": {
+        "retail_167": "0x005E2F90",
+        "steam_167": "0x005E4740",
         "ea_169": null,
         "origin_169": null
       }
@@ -107533,6 +108709,48 @@
       "rvas": {
         "retail_167": "0x005E5EB0",
         "steam_167": "0x005E7660",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28541,
+      "name": "BrowserWin_GetSims3CompleteAccountUrl",
+      "cpp_identifier": "BrowserWin_GetSims3CompleteAccountUrl",
+      "kind": "function",
+      "signature": "void BrowserWin_GetSims3CompleteAccountUrl(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'BrowserWin/GetSims3CompleteAccountUrl/loginToken16'.",
+      "rvas": {
+        "retail_167": "0x005E6A50",
+        "steam_167": "0x005E8200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28550,
+      "name": "BrowserWin_AddToHistory",
+      "cpp_identifier": "BrowserWin_AddToHistory",
+      "kind": "function",
+      "signature": "void BrowserWin_AddToHistory(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/BrowserWin/AddToHistory/uri'.",
+      "rvas": {
+        "retail_167": "0x005E7200",
+        "steam_167": "0x005E89B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28561,
+      "name": "BrowserWin_ParseToken",
+      "cpp_identifier": "BrowserWin_ParseToken",
+      "kind": "function",
+      "signature": "uint32_t BrowserWin_ParseToken(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/BrowserWin/ParseToken'.",
+      "rvas": {
+        "retail_167": "0x005E8830",
+        "steam_167": "0x005E9FE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -107925,6 +109143,20 @@
       "rvas": {
         "retail_167": "0x00619BB0",
         "steam_167": "0x0061B280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29631,
+      "name": "Crossroads_BadgeManager_AddBadge",
+      "cpp_identifier": "Crossroads_BadgeManager_AddBadge",
+      "kind": "function",
+      "signature": "void Crossroads_BadgeManager_AddBadge(char *param_1,char *param_2,char *param_3,int param_4,int param_5,uint32_t *param_6,char *param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,uint32_t param_12,uint32_t param_13,uint32_t param_14,uint32_t param_15,uint32_t param_16,uint32_t param_17,uint32_t param_18,uint32_t param_19,uint32_t param_20,char *param_21,uint32_t param_22)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/BadgeManager/AddBadge/badgeName'.",
+      "rvas": {
+        "retail_167": "0x0061A1A0",
+        "steam_167": "0x0061B870",
         "ea_169": null,
         "origin_169": null
       }
@@ -111094,6 +112326,20 @@
       }
     },
     {
+      "id": 29980,
+      "name": "Crossroads_PostChallengeCompletion",
+      "cpp_identifier": "Crossroads_PostChallengeCompletion",
+      "kind": "function",
+      "signature": "void Crossroads_PostChallengeCompletion(char *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/PostChallengeCompletion/m_guid'.",
+      "rvas": {
+        "retail_167": "0x00627180",
+        "steam_167": "0x00628840",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29985,
       "name": "CrossroadsSendGiftPost_Construct",
       "cpp_identifier": "CrossroadsSendGiftPost_Construct",
@@ -111257,6 +112503,90 @@
       "rvas": {
         "retail_167": "0x006308A0",
         "steam_167": "0x00631F60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30116,
+      "name": "Crossroads_CrossroadsUtility_ExtractDataFromXMLBuffer",
+      "cpp_identifier": "Crossroads_CrossroadsUtility_ExtractDataFromXMLBuffer",
+      "kind": "function",
+      "signature": "int Crossroads_CrossroadsUtility_ExtractDataFromXMLBuffer(char *param_1,uint32_t param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/CrossroadsUtility/ExtractDataFromXMLBuffer/data'.",
+      "rvas": {
+        "retail_167": "0x00632E00",
+        "steam_167": "0x006344C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30117,
+      "name": "Crossroads_CrossroadsUtility_ExtractDataSectionFromXMLBuffer",
+      "cpp_identifier": "Crossroads_CrossroadsUtility_ExtractDataSectionFromXMLBuffer",
+      "kind": "function",
+      "signature": "int Crossroads_CrossroadsUtility_ExtractDataSectionFromXMLBuffer(char *param_1,char *param_2,int param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/CrossroadsUtility/ExtractDataSectionFromXMLBuffer/data'.",
+      "rvas": {
+        "retail_167": "0x00632EA0",
+        "steam_167": "0x00634560",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30118,
+      "name": "Crossroads_CrossroadsUtility_ExtractParamDataFromXMLBuffer",
+      "cpp_identifier": "Crossroads_CrossroadsUtility_ExtractParamDataFromXMLBuffer",
+      "kind": "function",
+      "signature": "int Crossroads_CrossroadsUtility_ExtractParamDataFromXMLBuffer(char *param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/CrossroadsUtility/ExtractParamDataFromXMLBuffer/data'.",
+      "rvas": {
+        "retail_167": "0x00633050",
+        "steam_167": "0x00634710",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30126,
+      "name": "Crossroads_CrossroadsUtility_ExtractBracketValueFromXMLBuffer",
+      "cpp_identifier": "Crossroads_CrossroadsUtility_ExtractBracketValueFromXMLBuffer",
+      "kind": "function",
+      "signature": "int Crossroads_CrossroadsUtility_ExtractBracketValueFromXMLBuffer(char *param_1,char *param_2,char param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/CrossroadsUtility/ExtractBracketValueFromXMLBuffer/data'.",
+      "rvas": {
+        "retail_167": "0x00633690",
+        "steam_167": "0x00634D50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30127,
+      "name": "Crossroads_CrossroadsUtility_GetGenderString",
+      "cpp_identifier": "Crossroads_CrossroadsUtility_GetGenderString",
+      "kind": "function",
+      "signature": "void Crossroads_CrossroadsUtility_GetGenderString(void **param_1,char param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/CrossroadsUtility/GetGenderString/genderStr'.",
+      "rvas": {
+        "retail_167": "0x006337C0",
+        "steam_167": "0x00634E80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30129,
+      "name": "CrossroadsUtility_BuildPassportMessageText",
+      "cpp_identifier": "CrossroadsUtility_BuildPassportMessageText",
+      "kind": "function",
+      "signature": "uint32_t *CrossroadsUtility_BuildPassportMessageText(uint32_t param_1,uint32_t *param_2,int *param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'CrossroadsUtiltiy/BuildPassportMessageText'.",
+      "rvas": {
+        "retail_167": "0x00633AF0",
+        "steam_167": "0x006351B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -111584,6 +112914,20 @@
       }
     },
     {
+      "id": 30211,
+      "name": "Crossroads_OnlineProfile_SetMyStatus",
+      "cpp_identifier": "Crossroads_OnlineProfile_SetMyStatus",
+      "kind": "function",
+      "signature": "void Crossroads_OnlineProfile_SetMyStatus(uint8_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/OnlineProfile/SetMyStatus'.",
+      "rvas": {
+        "retail_167": "0x006395D0",
+        "steam_167": "0x0063ACA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30231,
       "name": "OnlineProfile_UpdateMyStatus",
       "cpp_identifier": "OnlineProfile_UpdateMyStatus",
@@ -111626,6 +112970,20 @@
       }
     },
     {
+      "id": 30257,
+      "name": "Crossroads_PassportManager_GetPassportVenue",
+      "cpp_identifier": "Crossroads_PassportManager_GetPassportVenue",
+      "kind": "function",
+      "signature": "int Crossroads_PassportManager_GetPassportVenue(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/PassportManager/GetPassportVenue'.",
+      "rvas": {
+        "retail_167": "0x0063AEA0",
+        "steam_167": "0x0063C570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30266,
       "name": "CrossroadsGetWall_Alloc",
       "cpp_identifier": "CrossroadsGetWall_Alloc",
@@ -111640,6 +112998,20 @@
       }
     },
     {
+      "id": 30289,
+      "name": "Crossroads_PassportManager_EndSimUpload",
+      "cpp_identifier": "Crossroads_PassportManager_EndSimUpload",
+      "kind": "function",
+      "signature": "void Crossroads_PassportManager_EndSimUpload(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/PassportManager/EndSimUpload'.",
+      "rvas": {
+        "retail_167": "0x0063C450",
+        "steam_167": "0x0063DB20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30292,
       "name": "PassportManager_AcceptHostMySimInvite",
       "cpp_identifier": "PassportManager_AcceptHostMySimInvite",
@@ -111649,6 +113021,20 @@
       "rvas": {
         "retail_167": "0x0063CE00",
         "steam_167": "0x0063E4D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30293,
+      "name": "Crossroads_PassportManager_CancelPassport",
+      "cpp_identifier": "Crossroads_PassportManager_CancelPassport",
+      "kind": "function",
+      "signature": "void Crossroads_PassportManager_CancelPassport(int param_1,char param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/PassportManager/PassportManager/CancelPassport'.",
+      "rvas": {
+        "retail_167": "0x0063D0B0",
+        "steam_167": "0x0063E780",
         "ea_169": null,
         "origin_169": null
       }
@@ -111696,6 +113082,34 @@
       }
     },
     {
+      "id": 30300,
+      "name": "Crossroads_PassportManager_CreateSendMeYourSimInvite",
+      "cpp_identifier": "Crossroads_PassportManager_CreateSendMeYourSimInvite",
+      "kind": "function",
+      "signature": "void Crossroads_PassportManager_CreateSendMeYourSimInvite(char *param_1,char *param_2,char *param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/PassportManager/CreateSendMeYourSimInvite'.",
+      "rvas": {
+        "retail_167": "0x0063DB10",
+        "steam_167": "0x0063F1E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30301,
+      "name": "Crossroads_PassportManager_SetPassportState",
+      "cpp_identifier": "Crossroads_PassportManager_SetPassportState",
+      "kind": "function",
+      "signature": "void Crossroads_PassportManager_SetPassportState(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,uint32_t param_12,uint32_t param_13,uint32_t param_14,uint32_t param_15,char *param_16,char *param_17,char *param_18,uint32_t param_19,uint32_t param_20,uint32_t param_21)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/PassportManager/SetPassportState'.",
+      "rvas": {
+        "retail_167": "0x0063DDF0",
+        "steam_167": "0x0063F4C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30302,
       "name": "Wall_SetStateToHostMySimInvite",
       "cpp_identifier": "Wall_SetStateToHostMySimInvite",
@@ -111719,6 +113133,20 @@
       "rvas": {
         "retail_167": "0x0063E4F0",
         "steam_167": "0x0063FBC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30316,
+      "name": "Crossroads_SocialFeaturesManager_Init",
+      "cpp_identifier": "Crossroads_SocialFeaturesManager_Init",
+      "kind": "function",
+      "signature": "void Crossroads_SocialFeaturesManager_Init(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/SocialFeaturesManager/Init/AccountManager'.",
+      "rvas": {
+        "retail_167": "0x0063E830",
+        "steam_167": "0x0063FF00",
         "ea_169": null,
         "origin_169": null
       }
@@ -111775,6 +113203,20 @@
       "rvas": {
         "retail_167": "0x0063F070",
         "steam_167": "0x00640730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30387,
+      "name": "Crossroads_Wall_AddGiftDataToWallPost",
+      "cpp_identifier": "Crossroads_Wall_AddGiftDataToWallPost",
+      "kind": "function",
+      "signature": "void Crossroads_Wall_AddGiftDataToWallPost(char *param_1,char *param_2,char *param_3,char *param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,int param_8,uint8_t param_9)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/Wall/AddGiftDataToWallPost/giftdata'.",
+      "rvas": {
+        "retail_167": "0x00640760",
+        "steam_167": "0x00641E20",
         "ea_169": null,
         "origin_169": null
       }
@@ -111957,6 +113399,20 @@
       "rvas": {
         "retail_167": "0x006489C0",
         "steam_167": "0x0064A2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30543,
+      "name": "CeilingManager_SetupMessageDataForOutsideRoom",
+      "cpp_identifier": "CeilingManager_SetupMessageDataForOutsideRoom",
+      "kind": "function",
+      "signature": "void CeilingManager_SetupMessageDataForOutsideRoom(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/CeilingManager/SetupMessageDataForOutsideRoom/TilePartVec'.",
+      "rvas": {
+        "retail_167": "0x00648E10",
+        "steam_167": "0x0064A740",
         "ea_169": null,
         "origin_169": null
       }
@@ -112256,6 +113712,20 @@
       }
     },
     {
+      "id": 30675,
+      "name": "ColumnLODCreator_Prepare",
+      "cpp_identifier": "ColumnLODCreator_Prepare",
+      "kind": "function",
+      "signature": "void ColumnLODCreator_Prepare(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'LotRenderer/ColumnLODCreator/Prepare'.",
+      "rvas": {
+        "retail_167": "0x006519A0",
+        "steam_167": "0x00653020",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30679,
       "name": "CurvedPoolHelper_MayPlaceCurvedPool",
       "cpp_identifier": "CurvedPoolHelper_MayPlaceCurvedPool",
@@ -112307,6 +113777,20 @@
       "rvas": {
         "retail_167": "0x0065A430",
         "steam_167": "0x0065BBD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30766,
+      "name": "CurvedPoolPreview_CreatePreview",
+      "cpp_identifier": "CurvedPoolPreview_CreatePreview",
+      "kind": "function",
+      "signature": "void CurvedPoolPreview_CreatePreview(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/CurvedPoolPreview/CreatePreview'.",
+      "rvas": {
+        "retail_167": "0x0065A8A0",
+        "steam_167": "0x0065C040",
         "ea_169": null,
         "origin_169": null
       }
@@ -113320,6 +114804,20 @@
       }
     },
     {
+      "id": 31242,
+      "name": "FloorEdgeSnowRenderer_BuildPoolEdges",
+      "cpp_identifier": "FloorEdgeSnowRenderer_BuildPoolEdges",
+      "kind": "function",
+      "signature": "void FloorEdgeSnowRenderer_BuildPoolEdges(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/FloorEdgeSnowRenderer/BuildPoolEdges'.",
+      "rvas": {
+        "retail_167": "0x006790F0",
+        "steam_167": "0x0067ADE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31275,
       "name": "FloorFeatureGeometry_Construct",
       "cpp_identifier": "FloorFeatureGeometry_Construct",
@@ -114267,6 +115765,20 @@
       "rvas": {
         "retail_167": "0x006913D0",
         "steam_167": "0x00692DE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31601,
+      "name": "FloorManager_RefreshAreaSupportedByBuildableShell",
+      "cpp_identifier": "FloorManager_RefreshAreaSupportedByBuildableShell",
+      "kind": "function",
+      "signature": "void FloorManager_RefreshAreaSupportedByBuildableShell(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/FloorManager/RefreshAreaSupportedByBuildableShell'.",
+      "rvas": {
+        "retail_167": "0x00691F40",
+        "steam_167": "0x00693950",
         "ea_169": null,
         "origin_169": null
       }
@@ -117324,6 +118836,20 @@
       }
     },
     {
+      "id": 32410,
+      "name": "FloorManager_IsInBuildableShell",
+      "cpp_identifier": "FloorManager_IsInBuildableShell",
+      "kind": "function",
+      "signature": "uint32_t FloorManager_IsInBuildableShell(int param_1,char *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/FloorManager/IsInBuildableShell'.",
+      "rvas": {
+        "retail_167": "0x006D1100",
+        "steam_167": "0x006D1F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32419,
       "name": "InsertUniqueCellLocation",
       "cpp_identifier": "InsertUniqueCellLocation",
@@ -118318,6 +119844,20 @@
       }
     },
     {
+      "id": 32866,
+      "name": "Terrain_PaintAlphaSumMap",
+      "cpp_identifier": "Terrain_PaintAlphaSumMap",
+      "kind": "function",
+      "signature": "uint32_t Terrain_PaintAlphaSumMap(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/Terrain/PaintAlphaSumMap'.",
+      "rvas": {
+        "retail_167": "0x006ED8C0",
+        "steam_167": "0x006EF2B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32867,
       "name": "AlphaTexture_Alloc",
       "cpp_identifier": "AlphaTexture_Alloc",
@@ -118458,6 +119998,34 @@
       }
     },
     {
+      "id": 32897,
+      "name": "LotTerrain_ReadVersion7And8AlphaMaps",
+      "cpp_identifier": "LotTerrain_ReadVersion7And8AlphaMaps",
+      "kind": "function",
+      "signature": "uint32_t LotTerrain_ReadVersion7And8AlphaMaps(int param_1,int param_2,uint32_t param_3,int param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/LotTerrain/ReadVersion7And8AlphaMaps/alphaValues'.",
+      "rvas": {
+        "retail_167": "0x006EFAF0",
+        "steam_167": "0x006F1540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32898,
+      "name": "LotTerrain_ReadVersion6AlphaMaps",
+      "cpp_identifier": "LotTerrain_ReadVersion6AlphaMaps",
+      "kind": "function",
+      "signature": "uint32_t LotTerrain_ReadVersion6AlphaMaps(int param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/LotTerrain/ReadVersion6AlphaMaps/alphaValues'.",
+      "rvas": {
+        "retail_167": "0x006EFD40",
+        "steam_167": "0x006F1790",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32900,
       "name": "LotTerrain_SelectPaintLayer",
       "cpp_identifier": "LotTerrain_SelectPaintLayer",
@@ -118495,6 +120063,20 @@
       "rvas": {
         "retail_167": "0x006F0290",
         "steam_167": "0x006F1CE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32907,
+      "name": "Terrain_FixProductSpecificPaints",
+      "cpp_identifier": "Terrain_FixProductSpecificPaints",
+      "kind": "function",
+      "signature": "int Terrain_FixProductSpecificPaints(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/Terrain/FixProductSpecificPaints/PaintInfos'.",
+      "rvas": {
+        "retail_167": "0x006F05F0",
+        "steam_167": "0x006F2040",
         "ea_169": null,
         "origin_169": null
       }
@@ -118551,6 +120133,20 @@
       "rvas": {
         "retail_167": "0x006F12F0",
         "steam_167": "0x006F2D40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32915,
+      "name": "LotTerrain_Import",
+      "cpp_identifier": "LotTerrain_Import",
+      "kind": "function",
+      "signature": "uint8_t LotTerrain_Import(void *param_1,uint32_t *param_2,uint32_t param_3)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/LotTerrain/Import/tempAlphaMap'.",
+      "rvas": {
+        "retail_167": "0x006F1AA0",
+        "steam_167": "0x006F34F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -119956,6 +121552,20 @@
       }
     },
     {
+      "id": 33461,
+      "name": "IsWallPortalPresentAtWorldPos_HasObjectSupport",
+      "cpp_identifier": "IsWallPortalPresentAtWorldPos_HasObjectSupport",
+      "kind": "function",
+      "signature": "uint8_t IsWallPortalPresentAtWorldPos_HasObjectSupport(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/IsWallPortalPresentAtWorldPos/HasObjectSupport/objectsOnTile'.",
+      "rvas": {
+        "retail_167": "0x00710D20",
+        "steam_167": "0x00712520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33463,
       "name": "MiscLotUtils_GetWallsMoveInfo",
       "cpp_identifier": "MiscLotUtils_GetWallsMoveInfo",
@@ -119965,6 +121575,20 @@
       "rvas": {
         "retail_167": "0x00710F00",
         "steam_167": "0x00712700",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33469,
+      "name": "MiscLotUtils_GetLinearAdjacentWallSections",
+      "cpp_identifier": "MiscLotUtils_GetLinearAdjacentWallSections",
+      "kind": "function",
+      "signature": "uint32_t MiscLotUtils_GetLinearAdjacentWallSections(int param_1,char *param_2,uint32_t param_3,float *param_4,int param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/MiscLotUtils/GetLinearAdjacentWallSections'.",
+      "rvas": {
+        "retail_167": "0x007139D0",
+        "steam_167": "0x007151D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -121258,6 +122882,20 @@
       }
     },
     {
+      "id": 33899,
+      "name": "Lot_TestIntersectionWithWallsAndFencesForFootprintPoly",
+      "cpp_identifier": "Lot_TestIntersectionWithWallsAndFencesForFootprintPoly",
+      "kind": "function",
+      "signature": "uint32_t Lot_TestIntersectionWithWallsAndFencesForFootprintPoly(int param_1,int param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'World/Lot/TestIntersectionWithWallsAndFencesForFootprintPoly/walls'.",
+      "rvas": {
+        "retail_167": "0x0073D480",
+        "steam_167": "0x0073ECE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33901,
       "name": "Placement_GetFootprintBoundsForLevel",
       "cpp_identifier": "Placement_GetFootprintBoundsForLevel",
@@ -122056,6 +123694,20 @@
       }
     },
     {
+      "id": 34170,
+      "name": "PolygonTriangulation_QueryStructure",
+      "cpp_identifier": "PolygonTriangulation_QueryStructure",
+      "kind": "function",
+      "signature": "void PolygonTriangulation_QueryStructure(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'World/PolygonTriangulation/QueryStructure'.",
+      "rvas": {
+        "retail_167": "0x007577F0",
+        "steam_167": "0x007590E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34203,
       "name": "Polygon_TriangulateContourSet",
       "cpp_identifier": "Polygon_TriangulateContourSet",
@@ -122434,6 +124086,20 @@
       }
     },
     {
+      "id": 34379,
+      "name": "PoolManager_DeleteAllPoolHelperObjectsFromLot",
+      "cpp_identifier": "PoolManager_DeleteAllPoolHelperObjectsFromLot",
+      "kind": "function",
+      "signature": "void PoolManager_DeleteAllPoolHelperObjectsFromLot(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/PoolManager/DeleteAllPoolHelperObjectsFromLot'.",
+      "rvas": {
+        "retail_167": "0x00768B90",
+        "steam_167": "0x0076A120",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34380,
       "name": "PoolRoomObjectMap_LowerBoundSignedRoom",
       "cpp_identifier": "PoolRoomObjectMap_LowerBoundSignedRoom",
@@ -122513,6 +124179,20 @@
       "rvas": {
         "retail_167": "0x00769950",
         "steam_167": "0x0076AD70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34394,
+      "name": "PoolManager_CreateSlotsForPoolRoomObject",
+      "cpp_identifier": "PoolManager_CreateSlotsForPoolRoomObject",
+      "kind": "function",
+      "signature": "uint32_t * PoolManager_CreateSlotsForPoolRoomObject(int param_1,uint32_t param_2,float *param_3,uint32_t param_4,uint32_t param_5,int param_6,uint32_t param_7)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/PoolManager/CreateSlotsForPoolRoomObject/TileArray'.",
+      "rvas": {
+        "retail_167": "0x00769D80",
+        "steam_167": "0x0076B1A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -122854,6 +124534,20 @@
       }
     },
     {
+      "id": 34541,
+      "name": "RoadNetwork_ClipPolygons",
+      "cpp_identifier": "RoadNetwork_ClipPolygons",
+      "kind": "function",
+      "signature": "uint8_t RoadNetwork_ClipPolygons(float param_1,float param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'RoadNetwork/ClipPolygons'.",
+      "rvas": {
+        "retail_167": "0x007735B0",
+        "steam_167": "0x00774A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34613,
       "name": "WordSet_InsertUnique",
       "cpp_identifier": "WordSet_InsertUnique",
@@ -122919,6 +124613,20 @@
       "rvas": {
         "retail_167": "0x00786EE0",
         "steam_167": "0x00788650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34709,
+      "name": "RoadNetwork_DirtyChunks",
+      "cpp_identifier": "RoadNetwork_DirtyChunks",
+      "kind": "function",
+      "signature": "void RoadNetwork_DirtyChunks(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'RoadNetwork/DirtyChunks'.",
+      "rvas": {
+        "retail_167": "0x00787950",
+        "steam_167": "0x007890C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -123260,6 +124968,20 @@
       }
     },
     {
+      "id": 34987,
+      "name": "BaseRoofRenderer_SmoothSnowNormals",
+      "cpp_identifier": "BaseRoofRenderer_SmoothSnowNormals",
+      "kind": "function",
+      "signature": "void BaseRoofRenderer_SmoothSnowNormals(uint32_t *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/BaseRoofRenderer/SmoothSnowNormals'.",
+      "rvas": {
+        "retail_167": "0x007A3DD0",
+        "steam_167": "0x007A5260",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34999,
       "name": "BaseRoofRenderer_UpdateRoofIDSet",
       "cpp_identifier": "BaseRoofRenderer_UpdateRoofIDSet",
@@ -123330,6 +125052,20 @@
       }
     },
     {
+      "id": 35119,
+      "name": "RoofRenderer_SetVertexProperties",
+      "cpp_identifier": "RoofRenderer_SetVertexProperties",
+      "kind": "function",
+      "signature": "bool RoofRenderer_SetVertexProperties(uint32_t param_1,uint32_t param_2,float param_3,float *param_4,int *param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/RoofRenderer/SetVertexProperties/NormalSet'.",
+      "rvas": {
+        "retail_167": "0x007EA410",
+        "steam_167": "0x007EB880",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35120,
       "name": "RoofHeight_SampleWithFloorFallback",
       "cpp_identifier": "RoofHeight_SampleWithFloorFallback",
@@ -123353,6 +125089,48 @@
       "rvas": {
         "retail_167": "0x007EACF0",
         "steam_167": "0x007EC160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35133,
+      "name": "RoofRenderManager_GetRoofs",
+      "cpp_identifier": "RoofRenderManager_GetRoofs",
+      "kind": "function",
+      "signature": "void RoofRenderManager_GetRoofs(uint32_t *param_1,uint32_t param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'LotRenderer/RoofRenderManager/GetRoofs'.",
+      "rvas": {
+        "retail_167": "0x007EB570",
+        "steam_167": "0x007EC9E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35137,
+      "name": "RoofRenderManager_AddIciclesForRoof",
+      "cpp_identifier": "RoofRenderManager_AddIciclesForRoof",
+      "kind": "function",
+      "signature": "void RoofRenderManager_AddIciclesForRoof(int *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/RoofRenderManager/AddIciclesForRoof/roofOutlines'.",
+      "rvas": {
+        "retail_167": "0x007EB950",
+        "steam_167": "0x007ECDC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35138,
+      "name": "RoofRenderManager_AddHolidayLightsForRoof",
+      "cpp_identifier": "RoofRenderManager_AddHolidayLightsForRoof",
+      "kind": "function",
+      "signature": "void RoofRenderManager_AddHolidayLightsForRoof(int *param_1,uint8_t param_2,int param_3,uint8_t param_4)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/RoofRenderManager/AddHolidayLightsForRoof/roofOutline'.",
+      "rvas": {
+        "retail_167": "0x007EC410",
+        "steam_167": "0x007ED880",
         "ea_169": null,
         "origin_169": null
       }
@@ -123633,6 +125411,34 @@
       "rvas": {
         "retail_167": "0x007FA880",
         "steam_167": "0x007FBDA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35399,
+      "name": "DiagonalGablePagodaRoofType_ComputeGridElevation",
+      "cpp_identifier": "DiagonalGablePagodaRoofType_ComputeGridElevation",
+      "kind": "function",
+      "signature": "void DiagonalGablePagodaRoofType_ComputeGridElevation(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/DiagonalGablePagodaRoofType/ComputeGridElevation/curveHeights'.",
+      "rvas": {
+        "retail_167": "0x00801200",
+        "steam_167": "0x008024F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35400,
+      "name": "DiagonalTallGablePagodaRoofType_ComputeGridElevation",
+      "cpp_identifier": "DiagonalTallGablePagodaRoofType_ComputeGridElevation",
+      "kind": "function",
+      "signature": "void DiagonalTallGablePagodaRoofType_ComputeGridElevation(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Lot/DiagonalTallGablePagodaRoofType/ComputeGridElevation/curveHeights'.",
+      "rvas": {
+        "retail_167": "0x00801410",
+        "steam_167": "0x00802700",
         "ea_169": null,
         "origin_169": null
       }
@@ -124394,6 +126200,20 @@
       }
     },
     {
+      "id": 35884,
+      "name": "Terrain_BlendMap_UpdateCallbacks",
+      "cpp_identifier": "Terrain_BlendMap_UpdateCallbacks",
+      "kind": "function",
+      "signature": "void Terrain_BlendMap_UpdateCallbacks(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Terrain/BlendMap/UpdateCallbacks'.",
+      "rvas": {
+        "retail_167": "0x00821050",
+        "steam_167": "0x008226E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35889,
       "name": "LayerMap_Alloc",
       "cpp_identifier": "LayerMap_Alloc",
@@ -125150,6 +126970,20 @@
       }
     },
     {
+      "id": 36167,
+      "name": "WallCutawayManager_RemoveForbiddenVertices",
+      "cpp_identifier": "WallCutawayManager_RemoveForbiddenVertices",
+      "kind": "function",
+      "signature": "void WallCutawayManager_RemoveForbiddenVertices(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'LotRenderer/WallCutawayManager/RemoveForbiddenVertices'.",
+      "rvas": {
+        "retail_167": "0x008337F0",
+        "steam_167": "0x00834DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36170,
       "name": "WallCutaway_CommitEndpointTransitions",
       "cpp_identifier": "WallCutaway_CommitEndpointTransitions",
@@ -125794,6 +127628,20 @@
       }
     },
     {
+      "id": 36670,
+      "name": "WallRenderManager_MergeMessages",
+      "cpp_identifier": "WallRenderManager_MergeMessages",
+      "kind": "function",
+      "signature": "void WallRenderManager_MergeMessages(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'LotRenderer/WallRenderManager/MergeMessages'.",
+      "rvas": {
+        "retail_167": "0x00851B30",
+        "steam_167": "0x00852040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36672,
       "name": "ConstructionEventQueue_AppendRetainedRecord",
       "cpp_identifier": "ConstructionEventQueue_AppendRetainedRecord",
@@ -125831,6 +127679,20 @@
       "rvas": {
         "retail_167": "0x00852590",
         "steam_167": "0x00852AA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36711,
+      "name": "WallRenderManager_RefreshWalls",
+      "cpp_identifier": "WallRenderManager_RefreshWalls",
+      "kind": "function",
+      "signature": "void WallRenderManager_RefreshWalls(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'LotRenderer/WallRenderManager/RefreshWalls'.",
+      "rvas": {
+        "retail_167": "0x00855890",
+        "steam_167": "0x00855DA0",
         "ea_169": null,
         "origin_169": null
       }
@@ -126452,6 +128314,20 @@
       }
     },
     {
+      "id": 37003,
+      "name": "WorldManager_LoadSaveLogEvent",
+      "cpp_identifier": "WorldManager_LoadSaveLogEvent",
+      "kind": "function",
+      "signature": "void WorldManager_LoadSaveLogEvent(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'World/WorldManager/LoadSaveLogEvent/FileName'.",
+      "rvas": {
+        "retail_167": "0x00867CE0",
+        "steam_167": "0x00867EA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37004,
       "name": "LotSpatialIndex_GetOrCreateBucket",
       "cpp_identifier": "LotSpatialIndex_GetOrCreateBucket",
@@ -126783,6 +128659,20 @@
       "rvas": {
         "retail_167": "0x00879A80",
         "steam_167": "0x00879BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37179,
+      "name": "WorldRenderManager_UpdateFloorGridsAndRefreshWalls",
+      "cpp_identifier": "WorldRenderManager_UpdateFloorGridsAndRefreshWalls",
+      "kind": "function",
+      "signature": "void WorldRenderManager_UpdateFloorGridsAndRefreshWalls(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'World/WorldRenderManager/UpdateFloorGridsAndRefreshWalls/roomIds'.",
+      "rvas": {
+        "retail_167": "0x0087CFF0",
+        "steam_167": "0x0087D080",
         "ea_169": null,
         "origin_169": null
       }
@@ -127889,6 +129779,20 @@
       "rvas": {
         "retail_167": "0x008905A0",
         "steam_167": "0x00890640",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37591,
+      "name": "CTCatalog_GetFeaturedItemListFiltered",
+      "cpp_identifier": "CTCatalog_GetFeaturedItemListFiltered",
+      "kind": "function",
+      "signature": "void CTCatalog_GetFeaturedItemListFiltered(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int *param_5,uint32_t param_6)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/CTCatalog/GetFeaturedItemListFiltered/scoredItems'.",
+      "rvas": {
+        "retail_167": "0x00890670",
+        "steam_167": "0x00890710",
         "ea_169": null,
         "origin_169": null
       }
@@ -129770,6 +131674,20 @@
       }
     },
     {
+      "id": 37943,
+      "name": "BlueprintHelper_ReadPresetsBlueprintInfo",
+      "cpp_identifier": "BlueprintHelper_ReadPresetsBlueprintInfo",
+      "kind": "function",
+      "signature": "char BlueprintHelper_ReadPresetsBlueprintInfo(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'BlueprintHelper/ReadPresetsBlueprintInfo/PatternInfo'.",
+      "rvas": {
+        "retail_167": "0x008A3180",
+        "steam_167": "0x008A3200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37949,
       "name": "BlueprintHelper_GetObjectPresetPatternDesignModeData",
       "cpp_identifier": "BlueprintHelper_GetObjectPresetPatternDesignModeData",
@@ -129919,6 +131837,20 @@
       "rvas": {
         "retail_167": "0x008AB760",
         "steam_167": "0x008AB8B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38000,
+      "name": "DeckFoundationPlacementHelper_RemoveTileParts",
+      "cpp_identifier": "DeckFoundationPlacementHelper_RemoveTileParts",
+      "kind": "function",
+      "signature": "uint32_t DeckFoundationPlacementHelper_RemoveTileParts(int param_1,int param_2,char *param_3,char *param_4,int param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'Scratch/DeckFoundationPlacementHelper/RemoveTileParts/TileCorners'.",
+      "rvas": {
+        "retail_167": "0x008ABFC0",
+        "steam_167": "0x008AC110",
         "ea_169": null,
         "origin_169": null
       }
@@ -130540,6 +132472,104 @@
       }
     },
     {
+      "id": 38450,
+      "name": "UserToolDebug_ShowWallAndFenceInfo",
+      "cpp_identifier": "UserToolDebug_ShowWallAndFenceInfo",
+      "kind": "function",
+      "signature": "void UserToolDebug_ShowWallAndFenceInfo(char param_1,char *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/ShowWallAndFenceInfo/tempString'.",
+      "rvas": {
+        "retail_167": "0x008D7540",
+        "steam_167": "0x008D75A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38451,
+      "name": "UserToolDebug_AddBooleanInfo",
+      "cpp_identifier": "UserToolDebug_AddBooleanInfo",
+      "kind": "function",
+      "signature": "void UserToolDebug_AddBooleanInfo(uint32_t param_1,char param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/AddBooleanInfo/tempString'.",
+      "rvas": {
+        "retail_167": "0x008D78D0",
+        "steam_167": "0x008D7930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38452,
+      "name": "UserToolDebug_AddFloatInfo",
+      "cpp_identifier": "UserToolDebug_AddFloatInfo",
+      "kind": "function",
+      "signature": "void UserToolDebug_AddFloatInfo(uint32_t param_1,float param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/AddFloatInfo/tempString'.",
+      "rvas": {
+        "retail_167": "0x008D7970",
+        "steam_167": "0x008D79D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38453,
+      "name": "UserToolDebug_AddTextInfo",
+      "cpp_identifier": "UserToolDebug_AddTextInfo",
+      "kind": "function",
+      "signature": "void UserToolDebug_AddTextInfo(uint32_t param_1,uint32_t *param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/AddTextInfo/tempString'.",
+      "rvas": {
+        "retail_167": "0x008D7A10",
+        "steam_167": "0x008D7A70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38454,
+      "name": "UserToolDebug_ShowFloorInfo",
+      "cpp_identifier": "UserToolDebug_ShowFloorInfo",
+      "kind": "function",
+      "signature": "void UserToolDebug_ShowFloorInfo(float *param_1,char param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/ShowFloorInfo/tempString'.",
+      "rvas": {
+        "retail_167": "0x008D7AB0",
+        "steam_167": "0x008D7B10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38455,
+      "name": "UserToolDebug_ShowObjectInfo",
+      "cpp_identifier": "UserToolDebug_ShowObjectInfo",
+      "kind": "function",
+      "signature": "void UserToolDebug_ShowObjectInfo(uint32_t ****param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/ShowObjectInfo/tempString'.",
+      "rvas": {
+        "retail_167": "0x008D7FF0",
+        "steam_167": "0x008D8050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38456,
+      "name": "UserToolDebug_OnMove",
+      "cpp_identifier": "UserToolDebug_OnMove",
+      "kind": "function",
+      "signature": "uint32_t UserToolDebug_OnMove(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolDebug/OnMove/displayString'.",
+      "rvas": {
+        "retail_167": "0x008D8240",
+        "steam_167": "0x008D82A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38466,
       "name": "LotConstructionCursor_UpdateHeightAndLevelBounds",
       "cpp_identifier": "LotConstructionCursor_UpdateHeightAndLevelBounds",
@@ -130563,6 +132593,20 @@
       "rvas": {
         "retail_167": "0x008D8EF0",
         "steam_167": "0x008D8F90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38479,
+      "name": "DeckFoundation_MayEraseQuadrilateral",
+      "cpp_identifier": "DeckFoundation_MayEraseQuadrilateral",
+      "kind": "function",
+      "signature": "uint8_t DeckFoundation_MayEraseQuadrilateral(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/DeckFoundation/MayEraseQuadrilateral/WallList'.",
+      "rvas": {
+        "retail_167": "0x008D96A0",
+        "steam_167": "0x008D9740",
         "ea_169": null,
         "origin_169": null
       }
@@ -131758,6 +133802,20 @@
       }
     },
     {
+      "id": 38965,
+      "name": "UserToolObject_IsObjectOnAtticWall",
+      "cpp_identifier": "UserToolObject_IsObjectOnAtticWall",
+      "kind": "function",
+      "signature": "uint32_t UserToolObject_IsObjectOnAtticWall(int param_1,uint32_t param_2)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolObject/IsObjectOnAtticWall/wallsRequired'.",
+      "rvas": {
+        "retail_167": "0x00902000",
+        "steam_167": "0x00902100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38966,
       "name": "ObjectPlacementTool_CompletePlacement",
       "cpp_identifier": "ObjectPlacementTool_CompletePlacement",
@@ -132220,6 +134278,20 @@
       }
     },
     {
+      "id": 39124,
+      "name": "UserToolSledgeHammer_SetSelectedFences",
+      "cpp_identifier": "UserToolSledgeHammer_SetSelectedFences",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_SetSelectedFences(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolSledgeHammer/SetSelectedFences/addSet'.",
+      "rvas": {
+        "retail_167": "0x00914310",
+        "steam_167": "0x00914420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39129,
       "name": "UserToolSledgeHammer_GatherFloorsAndWallsOfCurvedPools",
       "cpp_identifier": "UserToolSledgeHammer_GatherFloorsAndWallsOfCurvedPools",
@@ -132234,6 +134306,62 @@
       }
     },
     {
+      "id": 39131,
+      "name": "UserToolSledgeHammer_SetSelectedFloorTiles",
+      "cpp_identifier": "UserToolSledgeHammer_SetSelectedFloorTiles",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_SetSelectedFloorTiles(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolSledgeHammer/SetSelectedFloorTiles/addSet'.",
+      "rvas": {
+        "retail_167": "0x009154B0",
+        "steam_167": "0x009155C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39132,
+      "name": "UserToolSledgeHammer_SetSelectedWalls",
+      "cpp_identifier": "UserToolSledgeHammer_SetSelectedWalls",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_SetSelectedWalls(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolSledgeHammer/SetSelectedWalls/addSet'.",
+      "rvas": {
+        "retail_167": "0x009155D0",
+        "steam_167": "0x009156E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39133,
+      "name": "UserToolSledgeHammer_SetSelectedObjects",
+      "cpp_identifier": "UserToolSledgeHammer_SetSelectedObjects",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_SetSelectedObjects(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolSledgeHammer/SetSelectedObjects/addSet'.",
+      "rvas": {
+        "retail_167": "0x009156F0",
+        "steam_167": "0x00915800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39138,
+      "name": "UserToolSledgeHammer_SetSelectedModularStairs",
+      "cpp_identifier": "UserToolSledgeHammer_SetSelectedModularStairs",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_SetSelectedModularStairs(uint32_t param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolSledgeHammer/SetSelectedModularStairs/addSet'.",
+      "rvas": {
+        "retail_167": "0x00915BA0",
+        "steam_167": "0x00915CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39142,
       "name": "UserToolSledgeHammer_GrowDemolitionRegion",
       "cpp_identifier": "UserToolSledgeHammer_GrowDemolitionRegion",
@@ -132243,6 +134371,20 @@
       "rvas": {
         "retail_167": "0x00916580",
         "steam_167": "0x00916690",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39143,
+      "name": "UserToolSledgeHammer_SetRoofHighlights",
+      "cpp_identifier": "UserToolSledgeHammer_SetRoofHighlights",
+      "kind": "function",
+      "signature": "void UserToolSledgeHammer_SetRoofHighlights(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UserToolSledgeHammer/SetRoofHighlights'.",
+      "rvas": {
+        "retail_167": "0x00916A10",
+        "steam_167": "0x00916B20",
         "ea_169": null,
         "origin_169": null
       }
@@ -132836,6 +134978,20 @@
       }
     },
     {
+      "id": 39373,
+      "name": "UndoableFloorElevation_UpdateWaterElevation",
+      "cpp_identifier": "UndoableFloorElevation_UpdateWaterElevation",
+      "kind": "function",
+      "signature": "void UndoableFloorElevation_UpdateWaterElevation(char *param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UndoableFloorElevation/UpdateWaterElevation/editedVertices'.",
+      "rvas": {
+        "retail_167": "0x00921EC0",
+        "steam_167": "0x00921D10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39377,
       "name": "UndoableFloorElevation_Apply",
       "cpp_identifier": "UndoableFloorElevation_Apply",
@@ -133368,6 +135524,20 @@
       }
     },
     {
+      "id": 39533,
+      "name": "UndoableRoof_UpdateRoofObjects",
+      "cpp_identifier": "UndoableRoof_UpdateRoofObjects",
+      "kind": "function",
+      "signature": "void UndoableRoof_UpdateRoofObjects(int param_1)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/UndoableRoof/UpdateRoofObjects'.",
+      "rvas": {
+        "retail_167": "0x00929E20",
+        "steam_167": "0x009298C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39546,
       "name": "UserToolUndoableRoofPattern_Construct",
       "cpp_identifier": "UserToolUndoableRoofPattern_Construct",
@@ -133802,6 +135972,20 @@
       }
     },
     {
+      "id": 39696,
+      "name": "WallDrag_UndoableWallDrag_AddWall",
+      "cpp_identifier": "WallDrag_UndoableWallDrag_AddWall",
+      "kind": "function",
+      "signature": "uint32_t WallDrag_UndoableWallDrag_AddWall(int *param_1,float *param_2,uint32_t param_3,char param_4,uint32_t param_5)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UserTool/WallDrag/UndoableWallDrag/AddWall'.",
+      "rvas": {
+        "retail_167": "0x00933E20",
+        "steam_167": "0x00933B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39717,
       "name": "UserToolUndoableWallpaper_Construct",
       "cpp_identifier": "UserToolUndoableWallpaper_Construct",
@@ -134222,6 +136406,20 @@
       }
     },
     {
+      "id": 39948,
+      "name": "UserToolWorldObject_TryDrop_TestIntersectionAgainstObject",
+      "cpp_identifier": "UserToolWorldObject_TryDrop_TestIntersectionAgainstObject",
+      "kind": "function",
+      "signature": "uint32_t UserToolWorldObject_TryDrop_TestIntersectionAgainstObject(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'World/UserToolWorldObject/TryDrop/TestIntersectionAgainstObject/polyVerts'.",
+      "rvas": {
+        "retail_167": "0x009444F0",
+        "steam_167": "0x009442B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39973,
       "name": "UserToolWorldTreeClusterHelper_Construct",
       "cpp_identifier": "UserToolWorldTreeClusterHelper_Construct",
@@ -134581,6 +136779,20 @@
       "rvas": {
         "retail_167": "0x0094C550",
         "steam_167": "0x0094C3B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40079,
+      "name": "ThumbnailManager_SaveGameMemoryDB",
+      "cpp_identifier": "ThumbnailManager_SaveGameMemoryDB",
+      "kind": "function",
+      "signature": "uint32_t ThumbnailManager_SaveGameMemoryDB(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UI/ThumbnailManager/SaveGameMemoryDB'.",
+      "rvas": {
+        "retail_167": "0x0094D170",
+        "steam_167": "0x0094CFD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -135127,6 +137339,20 @@
       "rvas": {
         "retail_167": "0x0095F400",
         "steam_167": "0x0095F2C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40233,
+      "name": "ThumbnailManager_StartPregeneration",
+      "cpp_identifier": "ThumbnailManager_StartPregeneration",
+      "kind": "function",
+      "signature": "void ThumbnailManager_StartPregeneration(void)",
+      "comment": "Wave 77-79: Globally-unique slash tag 'UI/ThumbnailManager/StartPregeneration/products'.",
+      "rvas": {
+        "retail_167": "0x00960940",
+        "steam_167": "0x00960800",
         "ea_169": null,
         "origin_169": null
       }
