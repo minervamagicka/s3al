@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 30u;
+inline constexpr uint32_t kDatabaseRevision = 31u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16588,6 +16588,36 @@ inline constexpr uint32_t jpeg_read_scanlines = 3886u;
 // RVAs: retail_167=0x00021660, steam_167=0x00021680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_start_decompress = 3887u;
 
+// [function] jpeg_init_destination | void jpeg_init_destination(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdatadst init_destination (0x1000 buffer)
+// RVAs: retail_167=0x00021740, steam_167=0x00021760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_init_destination = 3888u;
+
+// [function] jpeg_term_destination | void jpeg_term_destination(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdatadst term_destination flush 0x1000
+// RVAs: retail_167=0x000217C0, steam_167=0x000217E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_term_destination = 3890u;
+
+// [function] jpeg_skip_input_data | void jpeg_skip_input_data(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdatasrc skip_input_data
+// RVAs: retail_167=0x000218D0, steam_167=0x000218F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_skip_input_data = 3894u;
+
+// [function] jpeg_start_input_pass | void jpeg_start_input_pass(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c start_input_pass
+// RVAs: retail_167=0x00021980, steam_167=0x000219A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_start_input_pass = 3896u;
+
+// [function] jpeg_per_scan_setup | uint32_t jpeg_per_scan_setup(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c per_scan_setup
+// RVAs: retail_167=0x000219E0, steam_167=0x00021A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_per_scan_setup = 3897u;
+
+// [function] jpeg_finish_input_pass | void jpeg_finish_input_pass(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c finish_input_pass
+// RVAs: retail_167=0x000227B0, steam_167=0x000227D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_finish_input_pass = 3902u;
+
 // [function] jinit_d_coef_controller | void jinit_d_coef_controller(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression coefficient controller
 // RVAs: retail_167=0x00022800, steam_167=0x00022820, ea_169=unmapped, origin_169=unmapped
@@ -16633,6 +16663,21 @@ inline constexpr uint32_t jpeg_idct_start_pass = 3910u;
 // RVAs: retail_167=0x00023210, steam_167=0x00023230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_inverse_dct = 3911u;
 
+// [function] jpeg_make_d_derived_tbl | void jpeg_make_d_derived_tbl(int param_1,int param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c jpeg_make_d_derived_tbl
+// RVAs: retail_167=0x00023290, steam_167=0x000232B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_make_d_derived_tbl = 3912u;
+
+// [function] jpeg_fill_bit_buffer | uint32_t jpeg_fill_bit_buffer(uint32_t *param_1,uint32_t param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c jpeg_fill_bit_buffer
+// RVAs: retail_167=0x00023470, steam_167=0x00023490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_fill_bit_buffer = 3913u;
+
+// [function] jpeg_huff_decode | uint32_t jpeg_huff_decode(int param_1,int param_2,int param_3,int param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c jpeg_huff_decode
+// RVAs: retail_167=0x00023590, steam_167=0x000235B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_huff_decode = 3914u;
+
 // [function] jpeg_huff_decode_mcu | uint32_t jpeg_huff_decode_mcu(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdhuff.c: decode_mcu
 // RVAs: retail_167=0x00023700, steam_167=0x00023720, ea_169=unmapped, origin_169=unmapped
@@ -16653,6 +16698,11 @@ inline constexpr uint32_t jinit_huff_decoder = 3918u;
 // RVAs: retail_167=0x000248E0, steam_167=0x00024900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_d_main_controller = 3935u;
 
+// [function] jpeg_consume_input_start_pass | uint32_t jpeg_consume_input_start_pass(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdinput.c start_input_pass helper
+// RVAs: retail_167=0x000265E0, steam_167=0x00026600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_consume_input_start_pass = 3954u;
+
 // [function] jpeg_use_merged_upsample | void jpeg_use_merged_upsample(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: checks if merged YCbCr->RGB upsampling applies
 // RVAs: retail_167=0x00026660, steam_167=0x00026680, ea_169=unmapped, origin_169=unmapped
@@ -16662,6 +16712,11 @@ inline constexpr uint32_t jpeg_use_merged_upsample = 3955u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: builds sample range-limit lookup table
 // RVAs: retail_167=0x00026890, steam_167=0x000268B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_prepare_range_limit_table = 3956u;
+
+// [function] jpeg_master_selection | void jpeg_master_selection(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdmaster.c master_selection
+// RVAs: retail_167=0x00026930, steam_167=0x00026950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_master_selection = 3957u;
 
 // [function] jpeg_prepare_for_output_pass | void jpeg_prepare_for_output_pass(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: master_decompress prepare_for_output_pass callback
@@ -16687,6 +16742,11 @@ inline constexpr uint32_t jinit_merged_upsampler = 3967u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes progressive Huffman decoder
 // RVAs: retail_167=0x00028030, steam_167=0x00028050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_phuff_decoder = 3974u;
+
+// [function] jpeg_consume_data_dummy | void jpeg_consume_data_dummy(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int param_5,int *param_6,int param_7)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jdpostct.c post_process_data / consume
+// RVAs: retail_167=0x000280A0, steam_167=0x000280C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_consume_data_dummy = 3975u;
 
 // [function] jinit_d_post_controller | void jinit_d_post_controller(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: initializes decompression post-processing controller
@@ -16813,6 +16873,16 @@ inline constexpr uint32_t jpeg_idct_1x1 = 4002u;
 // RVAs: retail_167=0x0002C810, steam_167=0x0002C830, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jpeg_get_small = 4003u;
 
+// [function] jpeg_read_backing_store | void jpeg_read_backing_store(int *param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jmemansi.c read_backing_store (fseek+fread)
+// RVAs: retail_167=0x0002C840, steam_167=0x0002C860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_read_backing_store = 4006u;
+
+// [function] jpeg_write_backing_store | void jpeg_write_backing_store(int *param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jmemansi.c write_backing_store (fseek+fwrite)
+// RVAs: retail_167=0x0002C8B0, steam_167=0x0002C8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_write_backing_store = 4007u;
+
 // [function] jpeg_mem_init | void * jpeg_mem_init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg: jmemnobs.c returns DEFAULT_MAX_MEM (10,000,000)
 // RVAs: retail_167=0x0002C990, steam_167=0x0002C9B0, ea_169=unmapped, origin_169=unmapped
@@ -16908,6 +16978,21 @@ inline constexpr uint32_t jinit_1pass_quantizer = 4050u;
 // RVAs: retail_167=0x000301D0, steam_167=0x000301F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t jinit_2pass_quantizer = 4073u;
 
+// [function] jpeg_jdiv_round_up | int jpeg_jdiv_round_up(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jutils.c jdiv_round_up
+// RVAs: retail_167=0x00030320, steam_167=0x00030340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_jdiv_round_up = 4074u;
+
+// [function] jpeg_jcopy_block_row | void jpeg_jcopy_block_row(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jutils.c jcopy_block_row (memcpy count*128)
+// RVAs: retail_167=0x000303A0, steam_167=0x000303C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_jcopy_block_row = 4077u;
+
+// [function] jpeg_jzero_far | void jpeg_jzero_far(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IJG libjpeg jutils.c jzero_far (memset 0)
+// RVAs: retail_167=0x000303C0, steam_167=0x000303E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t jpeg_jzero_far = 4078u;
+
 // [function] zlib_adler32 | uint32_t __cdecl zlib_adler32(uint32_t adler, const uint8_t *buf, uint32_t len)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3: Adler-32 rolling checksum (BASE = 65521 / 0xFFF1)
 // RVAs: retail_167=0x000303E0, steam_167=0x00030400, ea_169=unmapped, origin_169=unmapped
@@ -16918,10 +17003,45 @@ inline constexpr uint32_t zlib_adler32 = 4079u;
 // RVAs: retail_167=0x00030520, steam_167=0x00030540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_crc32 = 4080u;
 
+// [function] zlib_flush_pending | void zlib_flush_pending(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c flush_pending
+// RVAs: retail_167=0x00030690, steam_167=0x000306B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_flush_pending = 4082u;
+
 // [function] zlib_longest_match | uint32_t zlib_longest_match(int *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c: longest_match()
 // RVAs: retail_167=0x000306E0, steam_167=0x00030700, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_longest_match = 4083u;
+
+// [function] zlib_deflateEnd | uint32_t zlib_deflateEnd(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c deflateEnd (checks Z_OK/Z_DATA_ERROR, frees state buffers)
+// RVAs: retail_167=0x00030960, steam_167=0x00030980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_deflateEnd = 4084u;
+
+// [function] zlib_lm_init | void zlib_lm_init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c lm_init (resets longest-match hash table and config)
+// RVAs: retail_167=0x00030A20, steam_167=0x00030A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_lm_init = 4085u;
+
+// [function] zlib_fill_window | void zlib_fill_window(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c fill_window (sliding window shift & read_buf)
+// RVAs: retail_167=0x00030C20, steam_167=0x00030C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_fill_window = 4087u;
+
+// [function] zlib_deflate_stored | uint8_t zlib_deflate_stored(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c deflate_stored
+// RVAs: retail_167=0x00030D80, steam_167=0x00030DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_deflate_stored = 4088u;
+
+// [function] zlib_deflate_fast | uint8_t zlib_deflate_fast(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c deflate_fast
+// RVAs: retail_167=0x00031280, steam_167=0x000312A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_deflate_fast = 4089u;
+
+// [function] zlib_deflateReset | uint32_t zlib_deflateReset(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c deflateReset (calls _tr_init + lm_init)
+// RVAs: retail_167=0x000316C0, steam_167=0x000316E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_deflateReset = 4090u;
 
 // [function] zlib_deflateInit2_ | uint32_t zlib_deflateInit2(int param_1,uint32_t param_2,int param_3,int param_4,int param_5,uint32_t param_6,char *param_7,int param_8)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 deflate.c: deflateInit2_()
@@ -17018,6 +17138,11 @@ inline constexpr uint32_t zlib_inflate_trees_fixed = 4108u;
 // RVAs: retail_167=0x00033CB0, steam_167=0x00033CD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_inflate_flush = 4109u;
 
+// [function] png_sig_cmp | uint32_t png_sig_cmp(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng png.c png_sig_cmp (compares against 8-byte PNG signature)
+// RVAs: retail_167=0x00033DA0, steam_167=0x00033DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_sig_cmp = 4110u;
+
 // [function] png_reset_crc | void png_reset_crc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: resets png_ptr->crc (+0x110) via zlib_crc32(0,0,0)
 // RVAs: retail_167=0x00033F00, steam_167=0x00033F20, ea_169=unmapped, origin_169=unmapped
@@ -17027,6 +17152,21 @@ inline constexpr uint32_t png_reset_crc = 4114u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: updates png_ptr->crc via zlib_crc32
 // RVAs: retail_167=0x00033F20, steam_167=0x00033F40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_calculate_crc = 4115u;
+
+// [function] png_free_data_all | void png_free_data_all(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng png.c png_info_destroy / free info_struct arrays
+// RVAs: retail_167=0x00033F70, steam_167=0x00033F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_free_data_all = 4116u;
+
+// [function] png_create_info_struct | int png_create_info_struct(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng png.c png_create_info_struct (allocates 0xB8-byte png_info)
+// RVAs: retail_167=0x00034050, steam_167=0x00034070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_create_info_struct = 4118u;
+
+// [function] png_format_chunk_error | void png_format_chunk_error(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngerror.c png_chunk_error helper formatting 4-byte chunk name
+// RVAs: retail_167=0x00034090, steam_167=0x000340B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_format_chunk_error = 4119u;
 
 // [function] png_error | void png_error(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: invokes error_fn (+0x40), prints to stderr, longjmp(png_ptr,1)
@@ -17038,6 +17178,21 @@ inline constexpr uint32_t png_error = 4121u;
 // RVAs: retail_167=0x00034190, steam_167=0x000341B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_warning = 4122u;
 
+// [function] png_get_x_pixels_per_meter | uint32_t png_get_x_pixels_per_meter(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngget.c png_get_x_pixels_per_meter (checks PNG_INFO_pHYs 0x80 & unit==1)
+// RVAs: retail_167=0x00034240, steam_167=0x00034260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_get_x_pixels_per_meter = 4124u;
+
+// [function] png_get_text_count | uint32_t png_get_text_count(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngget.c png_get_text (returns num_text, fills text_ptr)
+// RVAs: retail_167=0x00034270, steam_167=0x00034290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_get_text_count = 4125u;
+
+// [function] png_get_tRNS | uint32_t png_get_tRNS(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4,int *param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngget.c png_get_tRNS (checks PNG_INFO_tRNS 0x10)
+// RVAs: retail_167=0x000342B0, steam_167=0x000342D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_get_tRNS = 4126u;
+
 // [function] png_create_read_struct_2 | int png_create_read_struct_2(char *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00034330, steam_167=0x00034350, ea_169=unmapped, origin_169=unmapped
@@ -17048,10 +17203,35 @@ inline constexpr uint32_t png_create_read_struct_2 = 4127u;
 // RVAs: retail_167=0x00034490, steam_167=0x000344B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_read_info = 4128u;
 
+// [function] png_read_update_info | void png_read_update_info(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngread.c png_read_update_info
+// RVAs: retail_167=0x00035050, steam_167=0x00035070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_read_update_info = 4129u;
+
 // [function] png_read_row | void png_read_row(int param_1,int param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00035080, steam_167=0x000350A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_read_row = 4130u;
+
+// [function] png_write_rows | void png_write_rows(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwrite.c png_write_rows
+// RVAs: retail_167=0x00035550, steam_167=0x00035570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_rows = 4131u;
+
+// [function] png_write_destroy | void png_write_destroy(uint32_t *param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwrite.c / pngread.c destroy_read_struct helper
+// RVAs: retail_167=0x000355B0, steam_167=0x000355D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_destroy = 4132u;
+
+// [function] png_destroy_read_struct | void png_destroy_read_struct(int *param_1,int *param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngread.c png_destroy_read_struct
+// RVAs: retail_167=0x00035800, steam_167=0x00035820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_destroy_read_struct = 4133u;
+
+// [function] png_write_info | void png_write_info(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwrite.c png_write_info (writes PNG sig, IHDR, gAMA, sRGB, cHRM, PLTE, tRNS, bKGD, pHYs)
+// RVAs: retail_167=0x000358A0, steam_167=0x000358C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_info = 4134u;
 
 // [function] png_write_end | void png_write_end(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17067,6 +17247,36 @@ inline constexpr uint32_t png_set_filter_heuristics = 4139u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00036330, steam_167=0x00036350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_create_write_struct_2 = 4140u;
+
+// [function] png_create_struct_2 | int png_create_struct_2(int param_1,void *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_create_struct_2
+// RVAs: retail_167=0x00036540, steam_167=0x00036560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_create_struct_2 = 4143u;
+
+// [function] png_destroy_struct_2 | void png_destroy_struct_2(int param_1,void *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_destroy_struct_2
+// RVAs: retail_167=0x000365A0, steam_167=0x000365C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_destroy_struct_2 = 4144u;
+
+// [function] png_memcpy_check | void png_memcpy_check(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_memcpy_check
+// RVAs: retail_167=0x00036610, steam_167=0x00036630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_memcpy_check = 4146u;
+
+// [function] png_memset_check | void png_memset_check(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_memset_check
+// RVAs: retail_167=0x00036630, steam_167=0x00036650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_memset_check = 4147u;
+
+// [function] png_malloc | int png_malloc(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_malloc
+// RVAs: retail_167=0x000366A0, steam_167=0x000366C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_malloc = 4150u;
+
+// [function] png_free | void png_free(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngmem.c png_free
+// RVAs: retail_167=0x000366E0, steam_167=0x00036700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_free = 4151u;
 
 // [function] png_read_data | void png_read_data(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17087,6 +17297,11 @@ inline constexpr uint32_t png_set_read_fn = 4154u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00036800, steam_167=0x00036820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_rgb_to_gray = 4158u;
+
+// [function] png_read_transform_info | void png_read_transform_info(int param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngrtran.c png_read_transform_info
+// RVAs: retail_167=0x00036900, steam_167=0x00036920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_read_transform_info = 4159u;
 
 // [function] png_do_unpack | void png_do_unpack(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngrtran.c: PNG_PACK (0x04) called by png_do_read_transformations
@@ -17172,6 +17387,11 @@ inline constexpr uint32_t png_crc_read = 4177u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003B680, steam_167=0x0003B6A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_read_filter_row = 4182u;
+
+// [function] png_init_read_transformations | void png_init_read_transformations(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngrtran.c png_init_read_transformations
+// RVAs: retail_167=0x0003B880, steam_167=0x0003B8A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_init_read_transformations = 4183u;
 
 // [function] png_crc_finish | uint32_t png_crc_finish(int param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17268,10 +17488,20 @@ inline constexpr uint32_t png_handle_unknown = 4201u;
 // RVAs: retail_167=0x0003DA80, steam_167=0x0003DAA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_read_finish_row = 4202u;
 
+// [function] png_set_cHRM_fixed_or_double | void png_set_cHRM_fixed_or_double(int param_1,int param_2,double param_3,double param_4,double param_5,double param_6,double param_7,double param_8,double param_9,double param_10)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngset.c png_set_cHRM
+// RVAs: retail_167=0x0003DDE0, steam_167=0x0003DE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_cHRM_fixed_or_double = 4204u;
+
 // [function] png_read_start_row | void png_read_start_row(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,char param_5,uint8_t param_6,uint8_t param_7,uint8_t param_8,uint8_t param_9)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003DE90, steam_167=0x0003DEB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_read_start_row = 4207u;
+
+// [function] png_set_pHYs_or_oFFs | void png_set_pHYs_or_oFFs(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint8_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngset.c sets flag 0x80 at info+8 (pHYs)
+// RVAs: retail_167=0x0003E0A0, steam_167=0x0003E0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_set_pHYs_or_oFFs = 4210u;
 
 // [function] png_do_invert | void png_do_invert(int param_1,uint8_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngrtran.c: PNG_INVERT_MONO (0x20) called by png_do_read_transformations
@@ -17318,6 +17548,11 @@ inline constexpr uint32_t png_set_write_fn = 4229u;
 // RVAs: retail_167=0x0003F120, steam_167=0x0003F140, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_write_chunk_start = 4236u;
 
+// [function] png_write_sig | void png_write_sig(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwutil.c png_write_sig (writes 8-byte PNG signature)
+// RVAs: retail_167=0x0003F1F0, steam_167=0x0003F210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_sig = 4239u;
+
 // [function] png_set_PLTE | void png_set_PLTE(int param_1,int param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x0003F220, steam_167=0x0003F240, ea_169=unmapped, origin_169=unmapped
@@ -17353,10 +17588,20 @@ inline constexpr uint32_t png_set_pCAL = 4245u;
 // RVAs: retail_167=0x000400D0, steam_167=0x000400F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_IHDR = 4254u;
 
+// [function] png_write_IEND | void png_write_IEND(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwutil.c png_write_IEND (sets PNG_HAVE_IEND 0x04)
+// RVAs: retail_167=0x00040470, steam_167=0x00040490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_IEND = 4255u;
+
 // [function] png_write_chunk_end | void png_write_chunk_end(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng: writes big-endian png_ptr->crc (+0x110) and clears in-chunk flag
 // RVAs: retail_167=0x000404A0, steam_167=0x000404C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_write_chunk_end = 4256u;
+
+// [function] png_write_gAMA | void png_write_gAMA(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] libpng pngwutil.c png_write_gAMA
+// RVAs: retail_167=0x000404F0, steam_167=0x00040510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t png_write_gAMA = 4257u;
 
 // [function] png_set_sRGB | void png_set_sRGB(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
@@ -17397,6 +17642,16 @@ inline constexpr uint32_t png_set_pHYs = 4264u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Statically linked zlib 1.1.3 / libpng
 // RVAs: retail_167=0x00040EE0, steam_167=0x00040F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t png_set_tIME = 4265u;
+
+// [function] zlib_tr_init | void zlib_tr_init(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 trees.c _tr_init
+// RVAs: retail_167=0x00042FF0, steam_167=0x00043010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_tr_init = 4280u;
+
+// [function] zlib_tr_flush_block | void zlib_tr_flush_block(int param_1,int param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] zlib 1.1.3 trees.c _tr_flush_block
+// RVAs: retail_167=0x00043640, steam_167=0x00043660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t zlib_tr_flush_block = 4286u;
 
 // [function] ImageDecoder_ConvertFrameToPixels | bool __thiscall ImageDecoder_ConvertFrameToPixels(pointer frame, pointer data, uint rowPitch)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44328,6 +44583,11 @@ inline constexpr uint32_t g_array_insert_vals = 44064u;
 // RVAs: retail_167=0x00A45620, steam_167=0x00A45330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_error_free = 44066u;
 
+// [function] g_set_error | void g_set_error(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint8_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gerror.c g_set_error
+// RVAs: retail_167=0x00A45660, steam_167=0x00A45370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_set_error = 44067u;
+
 // [function] mono_g_file_get_contents_impl | uint32_t mono_g_file_get_contents_impl(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gfile.c: reads file contents asserting filename != NULL
 // RVAs: retail_167=0x00A457A0, steam_167=0x00A454B0, ea_169=unmapped, origin_169=unmapped
@@ -44378,10 +44638,25 @@ inline constexpr uint32_t g_str_equal = 44085u;
 // RVAs: retail_167=0x00A46110, steam_167=0x00A45E20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_str_hash = 44086u;
 
+// [function] g_hash_table_new | uint32_t * g_hash_table_new(void *param_1,void *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib ghashtable.c g_hash_table_new
+// RVAs: retail_167=0x00A46140, steam_167=0x00A45E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_new = 44087u;
+
 // [function] g_hash_table_new_full | void * __cdecl g_hash_table_new_full(void *hash_func, void *key_equal_func, void *key_destroy_func, void *value_destroy_func)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A461C0, steam_167=0x00A45ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_hash_table_new_full = 44088u;
+
+// [function] eglib_g_hash_table_lookup | uint32_t eglib_g_hash_table_lookup(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib ghashtable.c g_hash_table_lookup
+// RVAs: retail_167=0x00A461F0, steam_167=0x00A45F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t eglib_g_hash_table_lookup = 44089u;
+
+// [function] g_hash_table_insert_or_replace | void g_hash_table_insert_or_replace(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib ghashtable.c insert/replace wrapper
+// RVAs: retail_167=0x00A46220, steam_167=0x00A45F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_hash_table_insert_or_replace = 44090u;
 
 // [function] j_g_free | void j_g_free(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to g_free (0x00970C30)
@@ -44407,6 +44682,11 @@ inline constexpr uint32_t g_list_reverse = 44094u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c: g_list_append()
 // RVAs: retail_167=0x00A46310, steam_167=0x00A46020, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_list_append = 44095u;
+
+// [function] g_list_remove | int * g_list_remove(int *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib glist.c g_list_remove
+// RVAs: retail_167=0x00A46360, steam_167=0x00A46070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_list_remove = 44096u;
 
 // [function] mono_g_markup_parse_context_free | void mono_g_markup_parse_context_free(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: frees GMarkupParseContext
@@ -44523,6 +44803,11 @@ inline constexpr uint32_t g_ptr_array_set_size = 44131u;
 // RVAs: retail_167=0x00A477D0, steam_167=0x00A474E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_ptr_array_add = 44132u;
 
+// [function] g_ptr_array_contains | uint32_t g_ptr_array_contains(uint32_t *param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gptrarray.c checks if pointer exists in array
+// RVAs: retail_167=0x00A47820, steam_167=0x00A47530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_ptr_array_contains = 44133u;
+
 // [function] g_ptr_array_sort | void __cdecl g_ptr_array_sort(void *array, void *compare_func)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A47850, steam_167=0x00A47560, ea_169=unmapped, origin_169=unmapped
@@ -44572,6 +44857,11 @@ inline constexpr uint32_t g_slist_find = 44143u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c: g_slist_remove()
 // RVAs: retail_167=0x00A479E0, steam_167=0x00A476F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_slist_remove = 44144u;
+
+// [function] g_slist_append | uint32_t * g_slist_append(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gslist.c g_slist_append
+// RVAs: retail_167=0x00A47AD0, steam_167=0x00A477E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_slist_append = 44146u;
 
 // [function] g_strdup_vprintf | uint32_t g_strdup_vprintf(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstr.c: g_strdup_vprintf()
@@ -44643,6 +44933,11 @@ inline constexpr uint32_t g_strdup = 44164u;
 // RVAs: retail_167=0x00A483A0, steam_167=0x00A480B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_ascii_xdigit_value = 44165u;
 
+// [function] g_string_new | int * g_string_new(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gstring.c g_string_new
+// RVAs: retail_167=0x00A485F0, steam_167=0x00A48300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_string_new = 44167u;
+
 // [function] g_string_free | char * __cdecl g_string_free(void *string, int free_segment)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A48680, steam_167=0x00A48390, ea_169=unmapped, origin_169=unmapped
@@ -44673,35 +44968,230 @@ inline constexpr uint32_t mono_g_string_append_vprintf = 44173u;
 // RVAs: retail_167=0x00A488C0, steam_167=0x00A485D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_string_printf = 44174u;
 
+// [function] g_unichar_isspace | bool g_unichar_isspace(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gunicode.c char table bit 0x40 check
+// RVAs: retail_167=0x00A48940, steam_167=0x00A48650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_unichar_isspace = 44175u;
+
 // [function] mono_g_utf16_to_utf8 | int mono_g_utf16_to_utf8(int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gunicode.c: converts UTF-16 checking surrogate pairs
 // RVAs: retail_167=0x00A48C50, steam_167=0x00A48960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t mono_g_utf16_to_utf8 = 44179u;
+
+// [function] g_utf8_to_utf16 | int g_utf8_to_utf16(int param_1,int param_2,uint32_t param_3,int *param_4,int *param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib gutf8.c g_utf8_to_utf16
+// RVAs: retail_167=0x00A48DA0, steam_167=0x00A48AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t g_utf8_to_utf16 = 44180u;
 
 // [function] GC_adj_bytes_allocd | uint32_t GC_adj_bytes_allocd(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: computes adjusted bytes allocated using GC_non_gc_bytes
 // RVAs: retail_167=0x00A49BF0, steam_167=0x00A49900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_adj_bytes_allocd = 44192u;
 
+// [function] GC_should_collect | uint32_t GC_should_collect(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC alloc.c GC_should_collect
+// RVAs: retail_167=0x00A49C40, steam_167=0x00A49950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_should_collect = 44193u;
+
 // [function] GC_finish_collection | void GC_finish_collection(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: finalizes collection cycle, calls GC_finalize & GC_min_bytes_allocd, resets GC_non_gc_bytes baseline
 // RVAs: retail_167=0x00A49D40, steam_167=0x00A49A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_finish_collection = 44194u;
+
+// [function] GC_expand_hp_inner | uint32_t GC_expand_hp_inner(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC alloc.c GC_expand_hp_inner
+// RVAs: retail_167=0x00A49F70, steam_167=0x00A49C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_expand_hp_inner = 44198u;
+
+// [function] GC_try_to_collect_inner_start | uint32_t GC_try_to_collect_inner_start(void *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC alloc.c GC_try_to_collect_inner start/reclaim
+// RVAs: retail_167=0x00A4A200, steam_167=0x00A49F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_try_to_collect_inner_start = 44199u;
+
+// [function] GC_try_to_collect_inner | uint32_t GC_try_to_collect_inner(void *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC alloc.c GC_try_to_collect_inner
+// RVAs: retail_167=0x00A4A2A0, steam_167=0x00A49FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_try_to_collect_inner = 44200u;
+
+// [function] GC_collect_a_little | void GC_collect_a_little(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC alloc.c GC_collect_a_little
+// RVAs: retail_167=0x00A4A610, steam_167=0x00A4A320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_collect_a_little = 44201u;
+
+// [function] GC_apply_to_all_blocks_obj | void GC_apply_to_all_blocks_obj(uint32_t param_1,void *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC allchblk/alloc.c block object iterator
+// RVAs: retail_167=0x00A4A640, steam_167=0x00A4A350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_apply_to_all_blocks_obj = 44202u;
+
+// [function] GC_sync_dirty_bits | void GC_sync_dirty_bits(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c copies dirty bits to grungy
+// RVAs: retail_167=0x00A4A740, steam_167=0x00A4A450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_sync_dirty_bits = 44204u;
+
+// [function] GC_page_was_ever_dirty | void GC_page_was_ever_dirty(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c updates grungy dirty bit
+// RVAs: retail_167=0x00A4A780, steam_167=0x00A4A490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_page_was_ever_dirty = 44205u;
+
+// [function] GC_page_was_dirty_set | void GC_page_was_dirty_set(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c updates dirty bit
+// RVAs: retail_167=0x00A4A7F0, steam_167=0x00A4A500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_page_was_dirty_set = 44206u;
+
+// [function] GC_next_dirty_page | int GC_next_dirty_page(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c scans dirty/grungy bitmaps
+// RVAs: retail_167=0x00A4A850, steam_167=0x00A4A560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_next_dirty_page = 44207u;
+
+// [function] GC_count_dirty_pages_in_range | int GC_count_dirty_pages_in_range(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c counts dirty pages in range
+// RVAs: retail_167=0x00A4A940, steam_167=0x00A4A650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_count_dirty_pages_in_range = 44208u;
+
+// [function] GC_count_dirty_pages | int GC_count_dirty_pages(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c counts dirty pages across all heap sects
+// RVAs: retail_167=0x00A4A990, steam_167=0x00A4A6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_count_dirty_pages = 44209u;
+
+// [function] GC_dirty_init | void GC_dirty_init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c allocates 0x2000-byte dirty/grungy bitmaps
+// RVAs: retail_167=0x00A4A9E0, steam_167=0x00A4A6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_dirty_init = 44210u;
+
+// [function] GC_read_dirty | void GC_read_dirty(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c swaps dirty/grungy bitmaps & updates rate
+// RVAs: retail_167=0x00A4AAB0, steam_167=0x00A4A7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_read_dirty = 44211u;
+
+// [function] GC_add_roots_excluding | void GC_add_roots_excluding(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark_rts.c add_roots with exclusion ranges
+// RVAs: retail_167=0x00A4AB60, steam_167=0x00A4A870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_add_roots_excluding = 44212u;
 
 // [function] GC_print_finalization_stats | void GC_print_finalization_stats(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: counts GC_finalize_now list and emits finalization stats
 // RVAs: retail_167=0x00A4B7B0, steam_167=0x00A4B4C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_print_finalization_stats = 44217u;
 
+// [function] GC_scratch_alloc | int GC_scratch_alloc(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_scratch_alloc (0x40000 chunks)
+// RVAs: retail_167=0x00A4B810, steam_167=0x00A4B520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_scratch_alloc = 44218u;
+
+// [function] GC_init_headers | void GC_init_headers(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_init_headers
+// RVAs: retail_167=0x00A4B8B0, steam_167=0x00A4B5C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_init_headers = 44219u;
+
+// [function] GC_get_index | uint32_t GC_get_index(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_get_index (bottom_index lookup/alloc)
+// RVAs: retail_167=0x00A4B920, steam_167=0x00A4B630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_get_index = 44220u;
+
+// [function] GC_install_header | void GC_install_header(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_install_header
+// RVAs: retail_167=0x00A4B9D0, steam_167=0x00A4B6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_install_header = 44221u;
+
+// [function] GC_install_counts | uint32_t GC_install_counts(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_install_counts
+// RVAs: retail_167=0x00A4BA30, steam_167=0x00A4B740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_install_counts = 44222u;
+
+// [function] GC_remove_header | void GC_remove_header(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_remove_header
+// RVAs: retail_167=0x00A4BAC0, steam_167=0x00A4B7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_remove_header = 44223u;
+
+// [function] GC_remove_counts | void GC_remove_counts(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_remove_counts
+// RVAs: retail_167=0x00A4BB00, steam_167=0x00A4B810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_remove_counts = 44224u;
+
+// [function] GC_apply_to_all_blocks | void GC_apply_to_all_blocks(void *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_apply_to_all_blocks
+// RVAs: retail_167=0x00A4BB40, steam_167=0x00A4B850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_apply_to_all_blocks = 44225u;
+
+// [function] GC_next_used_block | int GC_next_used_block(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_next_used_block
+// RVAs: retail_167=0x00A4BBC0, steam_167=0x00A4B8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_next_used_block = 44226u;
+
+// [function] GC_prev_block | int GC_prev_block(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_prev_block
+// RVAs: retail_167=0x00A4BC70, steam_167=0x00A4B980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_prev_block = 44227u;
+
 // [function] Pool_AllocateSecondaryHeadTable
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A4BD40, steam_167=0x00A4BA50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Pool_AllocateSecondaryHeadTable = 44228u;
 
+// [function] GC_alloc_large_and_clear | int GC_alloc_large_and_clear(int param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC malloc.c GC_alloc_large_and_clear
+// RVAs: retail_167=0x00A4BE40, steam_167=0x00A4BB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_alloc_large_and_clear = 44229u;
+
+// [function] GC_generic_malloc_inner | uint32_t * GC_generic_malloc_inner(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC malloc.c GC_generic_malloc_inner
+// RVAs: retail_167=0x00A4BEA0, steam_167=0x00A4BBB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_generic_malloc_inner = 44230u;
+
+// [function] GC_mark_in_progress | bool GC_mark_in_progress(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c checks GC_mark_state != MS_NONE
+// RVAs: retail_167=0x00A4C350, steam_167=0x00A4C060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_mark_in_progress = 44233u;
+
+// [function] GC_clear_hdr_marks | void GC_clear_hdr_marks(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c clears mark bits at hdr+0x1c
+// RVAs: retail_167=0x00A4C360, steam_167=0x00A4C070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_hdr_marks = 44234u;
+
+// [function] GC_clear_hdr_free_list_marks | void GC_clear_hdr_free_list_marks(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c clears 0x80 bytes at hdr+0x9c
+// RVAs: retail_167=0x00A4C380, steam_167=0x00A4C090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_hdr_free_list_marks = 44235u;
+
+// [function] GC_clear_mark_bit_for_block | void GC_clear_mark_bit_for_block(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c clears mark bit for block
+// RVAs: retail_167=0x00A4C3E0, steam_167=0x00A4C0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_mark_bit_for_block = 44237u;
+
+// [function] GC_get_hdr_mark_bits | uint32_t GC_get_hdr_mark_bits(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c reads hdr mark word at +0x1c
+// RVAs: retail_167=0x00A4C520, steam_167=0x00A4C230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_get_hdr_mark_bits = 44240u;
+
+// [function] GC_clear_marks | void GC_clear_marks(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c GC_clear_marks (MS_INVALID=5)
+// RVAs: retail_167=0x00A4C560, steam_167=0x00A4C270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_marks = 44241u;
+
+// [function] GC_initiate_gc | int GC_initiate_gc(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC mark.c GC_initiate_gc
+// RVAs: retail_167=0x00A4C680, steam_167=0x00A4C390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_initiate_gc = 44246u;
+
 // [function] GC_mark_some | uint32_t GC_mark_some(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: 'GC_mark_some: bad state'
 // RVAs: retail_167=0x00A4D560, steam_167=0x00A4D270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_mark_some = 44261u;
+
+// [function] GC_clear_stack_inner | uint32_t GC_clear_stack_inner(uint32_t param_1,uint8_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC misc.c GC_clear_stack_inner
+// RVAs: retail_167=0x00A4DE70, steam_167=0x00A4DB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_clear_stack_inner = 44273u;
+
+// [function] GC_find_header_for_ptr | uint32_t GC_find_header_for_ptr(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC headers.c GC_find_header
+// RVAs: retail_167=0x00A4DF20, steam_167=0x00A4DC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_find_header_for_ptr = 44275u;
+
+// [function] GC_size | int GC_size(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC malloc.c GC_size (hdr->hb_sz * 4)
+// RVAs: retail_167=0x00A4DFF0, steam_167=0x00A4DD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_size = 44276u;
 
 // [function] GC_printf | void GC_printf(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: 'GC_printf clobbered stack'
@@ -44728,6 +45218,26 @@ inline constexpr uint32_t Pool_BuildAndPublishClassHead = 44295u;
 // RVAs: retail_167=0x00A4EBF0, steam_167=0x00A4E900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_register_displacement = 44297u;
 
+// [function] GC_get_page_size | void GC_get_page_size(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c GetSystemInfo page size
+// RVAs: retail_167=0x00A4EDC0, steam_167=0x00A4EAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_get_page_size = 44299u;
+
+// [function] GC_set_gww_dirty | void GC_set_gww_dirty(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c enables GWW dirty flag
+// RVAs: retail_167=0x00A4F290, steam_167=0x00A4EFA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_set_gww_dirty = 44311u;
+
+// [function] GC_is_page_dirty_table1 | uint32_t GC_is_page_dirty_table1(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c tests dirty bitmap 0x1228714
+// RVAs: retail_167=0x00A4F460, steam_167=0x00A4F170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_is_page_dirty_table1 = 44312u;
+
+// [function] GC_is_page_dirty_table2 | uint32_t GC_is_page_dirty_table2(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC os_dep.c tests dirty bitmap 0x122c714
+// RVAs: retail_167=0x00A4F4B0, steam_167=0x00A4F1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_is_page_dirty_table2 = 44313u;
+
 // [function] GC_same_obj_check | void GC_same_obj_check(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: 'GC_same_obj test failed'
 // RVAs: retail_167=0x00A4F500, steam_167=0x00A4F210, ea_169=unmapped, origin_169=unmapped
@@ -44742,6 +45252,11 @@ inline constexpr uint32_t GC_is_valid_displacement_check = 44315u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC: 'GC_is_visible test failed'
 // RVAs: retail_167=0x00A4F560, steam_167=0x00A4F270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GC_is_visible_check = 44316u;
+
+// [function] GC_print_block_list | void GC_print_block_list(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Boehm GC reclaim.c prints block stats via GC_apply_to_all_blocks
+// RVAs: retail_167=0x00A50580, steam_167=0x00A50290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GC_print_block_list = 44334u;
 
 // [function] Pool_RefillClassFromSecondaryList
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -48983,6 +49498,11 @@ inline constexpr uint32_t lua_setfenv = 47925u;
 // RVAs: retail_167=0x00B4B460, steam_167=0x00B4AB10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_call = 47926u;
 
+// [function] lua_f_call | void lua_f_call(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lapi.c f_call wrapper for lua_pcall
+// RVAs: retail_167=0x00B4B4A0, steam_167=0x00B4AB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_f_call = 47927u;
+
 // [function] lua_pcall | int __cdecl lua_pcall(void *L, int nargs, int nresults, int errfunc)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Embedded Lua 5.1 C API
 // RVAs: retail_167=0x00B4B4C0, steam_167=0x00B4AB70, ea_169=unmapped, origin_169=unmapped
@@ -49233,55 +49753,330 @@ inline constexpr uint32_t RAD_ParseHttpUrl = 47984u;
 // RVAs: retail_167=0x00B4D3B0, steam_167=0x00B4CA60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t read_debug_error = 47986u;
 
+// [function] RAD_HeaderLookup | int RAD_HeaderLookup(int *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK case-insensitive HTTP header lookup
+// RVAs: retail_167=0x00B4F020, steam_167=0x00B4E6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HeaderLookup = 48003u;
+
+// [function] RAD_StrRChr | char * RAD_StrRChr(char *param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK reverse char search helper
+// RVAs: retail_167=0x00B4F060, steam_167=0x00B4E6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_StrRChr = 48004u;
+
+// [function] RAD_StrStripChar | void RAD_StrStripChar(char *param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK in-place strip char from string
+// RVAs: retail_167=0x00B4F0A0, steam_167=0x00B4E730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_StrStripChar = 48005u;
+
+// [function] RAD_LogPrintf | void RAD_LogPrintf(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK masked callback printf
+// RVAs: retail_167=0x00B4F0F0, steam_167=0x00B4E780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_LogPrintf = 48006u;
+
+// [function] RAD_HexDigitValue | uint8_t RAD_HexDigitValue(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK hex char to nibble helper
+// RVAs: retail_167=0x00B4F150, steam_167=0x00B4E7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_HexDigitValue = 48007u;
+
+// [function] RAD_File_Close | void RAD_File_Close(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE close
+// RVAs: retail_167=0x00B4F330, steam_167=0x00B4E9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Close = 48011u;
+
+// [function] RAD_File_Read | uint32_t RAD_File_Read(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE read
+// RVAs: retail_167=0x00B4F360, steam_167=0x00B4E9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Read = 48012u;
+
+// [function] RAD_File_Write | uint32_t RAD_File_Write(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE write
+// RVAs: retail_167=0x00B4F3F0, steam_167=0x00B4EA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Write = 48014u;
+
 // [function] LuaIO_read | int __cdecl LuaIO_read(void *L)
 // [verified: script binding table] Lua registration 'read' in LuaIO table (0x00D3E580)
 // RVAs: retail_167=0x00B4F4F0, steam_167=0x00B4EB80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaIO_read = 48015u;
+
+// [function] RAD_File_Eof | bool RAD_File_Eof(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE eof
+// RVAs: retail_167=0x00B4F5D0, steam_167=0x00B4EC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Eof = 48020u;
+
+// [function] RAD_File_GetSize | uint32_t RAD_File_GetSize(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE get size
+// RVAs: retail_167=0x00B4F620, steam_167=0x00B4ECB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_GetSize = 48021u;
+
+// [function] RAD_File_Error | uint32_t RAD_File_Error(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK virtual/FILE ferror
+// RVAs: retail_167=0x00B4F680, steam_167=0x00B4ED10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_Error = 48023u;
+
+// [function] RAD_File_StatW | uint32_t RAD_File_StatW(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK _wstat64i32 wrapper
+// RVAs: retail_167=0x00B4FB30, steam_167=0x00B4F1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_StatW = 48038u;
 
 // [function] RAD_CloseSocket | void RAD_CloseSocket(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Closes socket via WS2_32!closesocket and checks WSAGetLastError
 // RVAs: retail_167=0x00B4FBD0, steam_167=0x00B4F260, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RAD_CloseSocket = 48041u;
 
+// [function] RAD_File_SetAttributesW | void RAD_File_SetAttributesW(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] RAD SDK SetFileAttributesW wrapper
+// RVAs: retail_167=0x00B4FC20, steam_167=0x00B4F2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RAD_File_SetAttributesW = 48043u;
+
 // [function] ves_icall_System_Threading_Interlocked_Decrement_intRef | void ves_icall_System_Threading_Interlocked_Decrement_intRef(uint32_t param_1)
 // [verified: script binding table] Mono corlib internal call: System.Threading.Interlocked::Decrement(int&)
 // RVAs: retail_167=0x00B4FED0, steam_167=0x00B4F560, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_Threading_Interlocked_Decrement_intRef = 48053u;
+
+// [function] luaO_log2 | int luaO_log2(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lobject.c luaO_log2
+// RVAs: retail_167=0x00B50050, steam_167=0x00B4F6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_log2 = 48058u;
 
 // [function] luaO_rawequalObj | bool luaO_rawequalObj(double *param_1,double *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lobject.c luaO_rawequalObj()
 // RVAs: retail_167=0x00B50080, steam_167=0x00B4F710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaO_rawequalObj = 48059u;
 
+// [function] luaO_str2d | bool luaO_str2d(char *param_1,double *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lobject.c luaO_str2d (strtod + 0x hex strtoul)
+// RVAs: retail_167=0x00B500E0, steam_167=0x00B4F770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_str2d = 48060u;
+
 // [function] luaO_pushvfstring | int luaO_pushvfstring(int param_1,int param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lobject.c luaO_pushvfstring()
 // RVAs: retail_167=0x00B501E0, steam_167=0x00B4F870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaO_pushvfstring = 48062u;
+
+// [function] luaO_pushfstring | void luaO_pushfstring(uint32_t param_1,uint32_t param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lobject.c luaO_pushfstring
+// RVAs: retail_167=0x00B50490, steam_167=0x00B4FB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_pushfstring = 48063u;
+
+// [function] luaO_chunkid | void luaO_chunkid(uint32_t *param_1,char *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lobject.c luaO_chunkid ('=' / '@' / '...')
+// RVAs: retail_167=0x00B504B0, steam_167=0x00B4FB40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaO_chunkid = 48064u;
 
 // [function] luaD_throw_oom_or_err | void luaD_throw_oom_or_err(int param_1,uint32_t param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: pushes 'not enough memory' / 'error in error handling'
 // RVAs: retail_167=0x00B50610, steam_167=0x00B4FCA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_throw_oom_or_err = 48065u;
 
+// [function] luaD_rawrunprotected | uint32_t luaD_rawrunprotected(int param_1,void *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_rawrunprotected (setjmp3)
+// RVAs: retail_167=0x00B50690, steam_167=0x00B4FD20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_rawrunprotected = 48066u;
+
+// [function] luaD_correctstack | void luaD_correctstack(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c correctstack
+// RVAs: retail_167=0x00B506F0, steam_167=0x00B4FD80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_correctstack = 48067u;
+
+// [function] luaD_reallocstack | void luaD_reallocstack(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_reallocstack
+// RVAs: retail_167=0x00B50780, steam_167=0x00B4FE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_reallocstack = 48068u;
+
+// [function] luaD_reallocCI | void luaD_reallocCI(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_reallocCI
+// RVAs: retail_167=0x00B507E0, steam_167=0x00B4FE70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_reallocCI = 48069u;
+
+// [function] luaD_growstack_alt | void luaD_growstack_alt(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_growstack inlined realloc variant
+// RVAs: retail_167=0x00B50860, steam_167=0x00B4FEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_growstack_alt = 48070u;
+
+// [function] luaD_callhook | void luaD_callhook(int param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_callhook
+// RVAs: retail_167=0x00B50890, steam_167=0x00B4FF20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_callhook = 48071u;
+
+// [function] luaD_adjust_varargs | void luaD_adjust_varargs(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c adjust_varargs
+// RVAs: retail_167=0x00B50970, steam_167=0x00B50000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_adjust_varargs = 48072u;
+
+// [function] luaD_callrethooks | int luaD_callrethooks(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c callrethooks
+// RVAs: retail_167=0x00B50B50, steam_167=0x00B501E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_callrethooks = 48074u;
+
+// [function] luaD_poscall | int luaD_poscall(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_poscall
+// RVAs: retail_167=0x00B50BB0, steam_167=0x00B50240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_poscall = 48075u;
+
+// [function] luaD_seterrorobj_str | uint32_t luaD_seterrorobj_str(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c seterrorobj string helper
+// RVAs: retail_167=0x00B50C40, steam_167=0x00B502D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_seterrorobj_str = 48076u;
+
 // [function] lua_yield | uint32_t lua_yield(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: raises 'attempt to yield across metamethod/C-call boundary'
 // RVAs: retail_167=0x00B50CC0, steam_167=0x00B50350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_yield = 48077u;
+
+// [function] luaD_f_parser | void luaD_f_parser(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c f_parser (checks 0x1b bytecode signature)
+// RVAs: retail_167=0x00B50D00, steam_167=0x00B50390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_f_parser = 48078u;
+
+// [function] luaD_reset_callstack | void luaD_reset_callstack(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c reset stack/close upvals on panic
+// RVAs: retail_167=0x00B50DE0, steam_167=0x00B50470, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_reset_callstack = 48079u;
+
+// [function] luaD_throw | void luaD_throw(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_throw (longjmp / panic / exit(1))
+// RVAs: retail_167=0x00B50E50, steam_167=0x00B504E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_throw = 48080u;
+
+// [function] luaD_precall | uint32_t luaD_precall(int param_1,int *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_precall
+// RVAs: retail_167=0x00B50EE0, steam_167=0x00B50570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_precall = 48082u;
 
 // [function] luaD_call | void luaD_call(int param_1,uint32_t param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: invokes function checking 'C stack overflow'
 // RVAs: retail_167=0x00B510B0, steam_167=0x00B50740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_call = 48083u;
 
+// [function] luaD_resume | void luaD_resume(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c resume
+// RVAs: retail_167=0x00B51130, steam_167=0x00B507C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_resume = 48084u;
+
+// [function] luaD_pcall | int luaD_pcall(int param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c luaD_pcall
+// RVAs: retail_167=0x00B51230, steam_167=0x00B508C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaD_pcall = 48086u;
+
+// [function] luaS_stack_init | void luaS_stack_init(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstate.c stack_init
+// RVAs: retail_167=0x00B513A0, steam_167=0x00B50A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaS_stack_init = 48088u;
+
 // [function] luaD_growstack | void luaD_growstack(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldo.c: reallocates Lua stack ('not enough memory')
 // RVAs: retail_167=0x00B51420, steam_167=0x00B50AB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaD_growstack = 48089u;
 
+// [function] lua_close_state | void lua_close_state(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstate.c close_state
+// RVAs: retail_167=0x00B514A0, steam_167=0x00B50B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t lua_close_state = 48090u;
+
+// [function] luaE_newthread | int luaE_newthread(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstate.c luaE_newthread
+// RVAs: retail_167=0x00B51530, steam_167=0x00B50BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaE_newthread = 48091u;
+
+// [function] luaE_freethread | void luaE_freethread(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstate.c luaE_freethread
+// RVAs: retail_167=0x00B515C0, steam_167=0x00B50C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaE_freethread = 48092u;
+
 // [function] lua_newstate | uint32_t * lua_newstate(void *param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lstate.c lua_newstate() (allocates 0x178-byte LG)
 // RVAs: retail_167=0x00B51620, steam_167=0x00B50CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t lua_newstate = 48093u;
+
+// [function] luaC_fullgc | void luaC_fullgc(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c luaC_fullgc
+// RVAs: retail_167=0x00B51760, steam_167=0x00B50DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_fullgc = 48095u;
+
+// [function] luaC_reallymarkobject | void luaC_reallymarkobject(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c reallymarkobject
+// RVAs: retail_167=0x00B517C0, steam_167=0x00B50E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_reallymarkobject = 48096u;
+
+// [function] luaC_separateudata | int luaC_separateudata(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c luaC_separateudata
+// RVAs: retail_167=0x00B518A0, steam_167=0x00B50F30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_separateudata = 48097u;
+
+// [function] luaC_traversetable | uint32_t luaC_traversetable(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c traversetable (weak 'k'/'v' mode)
+// RVAs: retail_167=0x00B51940, steam_167=0x00B50FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_traversetable = 48098u;
+
+// [function] luaC_traverseproto | void luaC_traverseproto(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c traverseproto
+// RVAs: retail_167=0x00B51B00, steam_167=0x00B51190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_traverseproto = 48099u;
+
+// [function] luaC_traverseclosure | void luaC_traverseclosure(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c traverseclosure
+// RVAs: retail_167=0x00B51BE0, steam_167=0x00B51270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_traverseclosure = 48100u;
+
+// [function] luaC_traversestack | void luaC_traversestack(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c traversestack
+// RVAs: retail_167=0x00B51C80, steam_167=0x00B51310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_traversestack = 48101u;
+
+// [function] luaC_propagatemark | int luaC_propagatemark(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c propagatemark
+// RVAs: retail_167=0x00B51D70, steam_167=0x00B51400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_propagatemark = 48102u;
+
+// [function] luaC_cleartable | void luaC_cleartable(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c cleartable (weak tables)
+// RVAs: retail_167=0x00B51E70, steam_167=0x00B51500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_cleartable = 48103u;
+
+// [function] luaC_freeobj | void luaC_freeobj(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c freeobj
+// RVAs: retail_167=0x00B51F70, steam_167=0x00B51600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_freeobj = 48104u;
+
+// [function] luaC_sweeplist | int * luaC_sweeplist(int param_1,int *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c sweeplist
+// RVAs: retail_167=0x00B52010, steam_167=0x00B516A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_sweeplist = 48105u;
+
+// [function] luaC_checkSizes | void luaC_checkSizes(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c checkSizes
+// RVAs: retail_167=0x00B520A0, steam_167=0x00B51730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_checkSizes = 48106u;
+
+// [function] luaC_GCTM | void luaC_GCTM(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c GCTM (call __gc metamethod)
+// RVAs: retail_167=0x00B52110, steam_167=0x00B517A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_GCTM = 48107u;
+
+// [function] luaC_markroot | void luaC_markroot(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c markroot
+// RVAs: retail_167=0x00B521F0, steam_167=0x00B51880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_markroot = 48109u;
+
+// [function] luaC_markmt | void luaC_markmt(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c markmt
+// RVAs: retail_167=0x00B52240, steam_167=0x00B518D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_markmt = 48110u;
+
+// [function] luaC_remarkupvals | void luaC_remarkupvals(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c remarkupvals
+// RVAs: retail_167=0x00B52280, steam_167=0x00B51910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_remarkupvals = 48111u;
+
+// [function] luaC_atomic | void luaC_atomic(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c atomic
+// RVAs: retail_167=0x00B52330, steam_167=0x00B519C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_atomic = 48113u;
+
+// [function] luaC_singlestep | int luaC_singlestep(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c singlestep
+// RVAs: retail_167=0x00B524B0, steam_167=0x00B51B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_singlestep = 48114u;
 
 // [function] luaC_step | uint32_t luaC_step(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: lgc.c luaC_step() (GCthreshold <= totalbytes guard)
@@ -49298,6 +50093,16 @@ inline constexpr uint32_t luaC_barrierf = 48117u;
 // RVAs: retail_167=0x00B526E0, steam_167=0x00B51D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaC_barriert = 48118u;
 
+// [function] luaC_link | void luaC_link(int param_1,uint32_t *param_2,uint8_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c luaC_link
+// RVAs: retail_167=0x00B52700, steam_167=0x00B51D90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_link = 48119u;
+
+// [function] luaC_linkupval | void luaC_linkupval(int param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lgc.c luaC_linkupval
+// RVAs: retail_167=0x00B52730, steam_167=0x00B51DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaC_linkupval = 48120u;
+
 // [function] lua_getstack | uint32_t lua_getstack(int param_1,int param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c lua_getstack()
 // RVAs: retail_167=0x00B527E0, steam_167=0x00B51E70, ea_169=unmapped, origin_169=unmapped
@@ -49307,6 +50112,11 @@ inline constexpr uint32_t lua_getstack = 48122u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c: builds chunk source info ('=[C]', 'main', 'Lua')
 // RVAs: retail_167=0x00B52860, steam_167=0x00B51EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_typeerror_src = 48123u;
+
+// [function] luaG_checkcode_isopen | bool luaG_checkcode_isopen(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ldebug.c precheck/is_open_op
+// RVAs: retail_167=0x00B52970, steam_167=0x00B52000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaG_checkcode_isopen = 48125u;
 
 // [function] luaG_runerror | void luaG_runerror(uint32_t param_1,uint32_t param_2,uint8_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ldebug.c luaG_runerror()
@@ -49338,6 +50148,21 @@ inline constexpr uint32_t luaG_aritherror = 48139u;
 // RVAs: retail_167=0x00B534F0, steam_167=0x00B52B80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaG_ordererror = 48140u;
 
+// [function] luaT_gettm | int luaT_gettm(int param_1,uint8_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltm.c luaT_gettm
+// RVAs: retail_167=0x00B535B0, steam_167=0x00B52C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaT_gettm = 48142u;
+
+// [function] luaT_gettmbyobj | void * luaT_gettmbyobj(int param_1,int *param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltm.c luaT_gettmbyobj
+// RVAs: retail_167=0x00B535E0, steam_167=0x00B52C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaT_gettmbyobj = 48143u;
+
+// [function] luaV_tonumber | int * luaV_tonumber(int *param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c luaV_tonumber
+// RVAs: retail_167=0x00B53640, steam_167=0x00B52CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_tonumber = 48144u;
+
 // [function] luaV_gettable | void luaV_gettable(int param_1,int *param_2,uint32_t param_3,uint32_t *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c: table lookup metamethod loop ('loop in gettable')
 // RVAs: retail_167=0x00B538C0, steam_167=0x00B52F50, ea_169=unmapped, origin_169=unmapped
@@ -49347,6 +50172,21 @@ inline constexpr uint32_t luaV_gettable = 48149u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c: table assignment metamethod loop ('loop in settable')
 // RVAs: retail_167=0x00B539B0, steam_167=0x00B53040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaV_settable = 48150u;
+
+// [function] luaV_equalval | uint32_t luaV_equalval(uint32_t param_1,double *param_2,double *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c luaV_equalval
+// RVAs: retail_167=0x00B53C50, steam_167=0x00B532E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_equalval = 48154u;
+
+// [function] luaV_lessthan | uint32_t luaV_lessthan(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c luaV_lessthan
+// RVAs: retail_167=0x00B53CE0, steam_167=0x00B53370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_lessthan = 48155u;
+
+// [function] luaV_lessequal | bool luaV_lessequal(int param_1,double *param_2,double *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lvm.c luaV_lessequal
+// RVAs: retail_167=0x00B53D80, steam_167=0x00B53410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaV_lessequal = 48156u;
 
 // [function] luaH_hashnum | int luaH_hashnum(double param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: hashnum() double-to-node hash
@@ -49367,6 +50207,11 @@ inline constexpr uint32_t luaH_rehash = 48168u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4: ltable.c luaH_new()
 // RVAs: retail_167=0x00B558F0, steam_167=0x00B54F80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_new = 48169u;
+
+// [function] luaH_free | void luaH_free(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c luaH_free
+// RVAs: retail_167=0x00B55950, steam_167=0x00B54FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_free = 48170u;
 
 // [function] luaH_getnum | void * luaH_getnum(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: luaH_getnum()
@@ -49393,6 +50238,11 @@ inline constexpr uint32_t luaH_set = 48174u;
 // RVAs: retail_167=0x00B55BA0, steam_167=0x00B55230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_setnum = 48175u;
 
+// [function] luaH_unbound_search | uint32_t luaH_unbound_search(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c unbound_search
+// RVAs: retail_167=0x00B55BF0, steam_167=0x00B55280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_unbound_search = 48176u;
+
 // [function] luaH_getn | uint32_t luaH_getn(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: luaH_getn() boundary binary search
 // RVAs: retail_167=0x00B55C90, steam_167=0x00B55320, ea_169=unmapped, origin_169=unmapped
@@ -49402,6 +50252,11 @@ inline constexpr uint32_t luaH_getn = 48177u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c: inserts new key ('table index is nil'/'NaN')
 // RVAs: retail_167=0x00B55CF0, steam_167=0x00B55380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaH_newkey = 48178u;
+
+// [function] luaH_setstr | void luaH_setstr(uint32_t param_1,int param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 ltable.c luaH_setstr
+// RVAs: retail_167=0x00B55ED0, steam_167=0x00B55560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaH_setstr = 48179u;
 
 // [function] luaS_resize | void luaS_resize(int param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lstring.c: luaS_resize() stringtable resize
@@ -49442,6 +50297,36 @@ inline constexpr uint32_t luaF_findupval = 48190u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lfunc.c: unlinks and frees open UpVal
 // RVAs: retail_167=0x00B565F0, steam_167=0x00B55C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaF_freeupval = 48191u;
+
+// [function] luaF_close | void luaF_close(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lfunc.c luaF_close
+// RVAs: retail_167=0x00B56630, steam_167=0x00B55CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaF_close = 48192u;
+
+// [function] luaF_freeproto | void luaF_freeproto(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lfunc.c luaF_freeproto
+// RVAs: retail_167=0x00B56730, steam_167=0x00B55DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaF_freeproto = 48194u;
+
+// [function] luaF_freeclosure | void luaF_freeclosure(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lfunc.c luaF_freeclosure
+// RVAs: retail_167=0x00B567D0, steam_167=0x00B55E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaF_freeclosure = 48195u;
+
+// [function] luaF_getlocalname | int luaF_getlocalname(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lfunc.c luaF_getlocalname
+// RVAs: retail_167=0x00B56810, steam_167=0x00B55EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaF_getlocalname = 48196u;
+
+// [function] luaZ_fill | uint32_t luaZ_fill(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lzio.c luaZ_fill
+// RVAs: retail_167=0x00B56860, steam_167=0x00B55EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaZ_fill = 48197u;
+
+// [function] luaZ_openspace | uint32_t luaZ_openspace(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lzio.c luaZ_openspace
+// RVAs: retail_167=0x00B56990, steam_167=0x00B56020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaZ_openspace = 48200u;
 
 // [function] LuaMath_abs | int __cdecl LuaMath_abs(void *L)
 // [verified: script binding table] Lua registration 'abs' in LuaMath table (0x00D3DF70)
@@ -49928,6 +50813,21 @@ inline constexpr uint32_t LuaBase_type = 48330u;
 // RVAs: retail_167=0x00B5BBA0, steam_167=0x00B5B230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaBase_next = 48331u;
 
+// [function] LuaBase_pairs | uint32_t LuaBase_pairs(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lbaselib.c luaB_pairs
+// RVAs: retail_167=0x00B5BBE0, steam_167=0x00B5B270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_pairs = 48332u;
+
+// [function] LuaBase_ipairs_aux | uint8_t LuaBase_ipairs_aux(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lbaselib.c ipairsaux
+// RVAs: retail_167=0x00B5BC20, steam_167=0x00B5B2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_ipairs_aux = 48333u;
+
+// [function] LuaBase_ipairs | uint32_t LuaBase_ipairs(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lbaselib.c luaB_ipairs
+// RVAs: retail_167=0x00B5BC70, steam_167=0x00B5B300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaBase_ipairs = 48334u;
+
 // [function] LuaBase_loadstring | int __cdecl LuaBase_loadstring(void *L)
 // [verified: script binding table] Lua registration 'loadstring' in LuaBase table (0x00D3E958)
 // RVAs: retail_167=0x00B5BCB0, steam_167=0x00B5B340, ea_169=unmapped, origin_169=unmapped
@@ -49987,6 +50887,11 @@ inline constexpr uint32_t lua_base_newproxy = 48346u;
 // [verified: script binding table] Lua registration 'resume' in LuaCoroutine table (0x00D3EA20)
 // RVAs: retail_167=0x00B5C310, steam_167=0x00B5B9A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaCoroutine_resume = 48348u;
+
+// [function] LuaCoroutine_auxwrap | int LuaCoroutine_auxwrap(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lbaselib.c luaB_auxwrap
+// RVAs: retail_167=0x00B5C390, steam_167=0x00B5BA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaCoroutine_auxwrap = 48349u;
 
 // [function] LuaCoroutine_create | int __cdecl LuaCoroutine_create(void *L)
 // [verified: script binding table] Lua registration 'create' in LuaCoroutine table (0x00D3EA20)
@@ -50348,6 +51253,11 @@ inline constexpr uint32_t luaopen_bit = 48436u;
 // RVAs: retail_167=0x00B60F60, steam_167=0x00B605F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t luaM_toobig = 48449u;
 
+// [function] luaM_realloc_ | int luaM_realloc(int param_1,uint32_t param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lmem.c luaM_realloc_
+// RVAs: retail_167=0x00B60F80, steam_167=0x00B60610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t luaM_realloc = 48450u;
+
 // [function] luaU_LoadBlock | void luaU_LoadBlock(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Lua 5.1.4 lundump.c: reads block or raises 'unexpected end'
 // RVAs: retail_167=0x00B60FF0, steam_167=0x00B60680, ea_169=unmapped, origin_169=unmapped
@@ -50613,6 +51523,11 @@ inline constexpr uint32_t LuaSocket_inet_getpeername = 48590u;
 // RVAs: retail_167=0x00B66AA0, steam_167=0x00B66100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_inet_getsockname = 48591u;
 
+// [function] LuaSocket_udp_create_fd | void LuaSocket_udp_create_fd(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket usocket/udp create socket helper
+// RVAs: retail_167=0x00B66B30, steam_167=0x00B66190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_udp_create_fd = 48592u;
+
 // [function] LuaSocket_inet_aton | uint32_t LuaSocket_inet_aton(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 inet.c: parses '%u.%u.%u.%u%n'
 // RVAs: retail_167=0x00B66B50, steam_167=0x00B661B0, ea_169=unmapped, origin_169=unmapped
@@ -50622,6 +51537,16 @@ inline constexpr uint32_t LuaSocket_inet_aton = 48593u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 buffer.c: 'invalid receive pattern'
 // RVAs: retail_167=0x00B672F0, steam_167=0x00B66950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_buffer_receive = 48605u;
+
+// [function] LuaSocket_timeout_init | void LuaSocket_timeout_init(uint64_t *param_1,uint64_t param_2,uint64_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket timeout.c timeout_init
+// RVAs: retail_167=0x00B67460, steam_167=0x00B66AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_timeout_init = 48606u;
+
+// [function] LuaSocket_timeout_gettime_val | double LuaSocket_timeout_gettime_val(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket timeout.c timeout_gettime
+// RVAs: retail_167=0x00B67480, steam_167=0x00B66AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_timeout_gettime_val = 48607u;
 
 // [function] LuaSocket_open_timeout | int __cdecl LuaSocket_open_timeout(void *L)
 // [verified: script binding table] Lua registration 'timeout' in LuaSocket_open table (0x00D3F5F0)
@@ -50643,10 +51568,25 @@ inline constexpr uint32_t LuaSocket_timeout_gettime = 48610u;
 // RVAs: retail_167=0x00B675E0, steam_167=0x00B66C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_timeout_sleep = 48611u;
 
+// [function] LuaSocket_timeout_get | double LuaSocket_timeout_get(double *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket timeout.c timeout_get
+// RVAs: retail_167=0x00B67630, steam_167=0x00B66C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_timeout_get = 48612u;
+
+// [function] LuaSocket_timeout_markstart | void LuaSocket_timeout_markstart(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket timeout.c timeout_markstart
+// RVAs: retail_167=0x00B676C0, steam_167=0x00B66D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_timeout_markstart = 48613u;
+
 // [function] LuaSocket_except_newtry | int __cdecl LuaSocket_except_newtry(void *L)
 // [verified: script binding table] Lua registration 'newtry' in LuaSocket_except table (0x00DAED48)
 // RVAs: retail_167=0x00B677B0, steam_167=0x00B66E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_except_newtry = 48615u;
+
+// [function] LuaSocket_except_do_try | uint32_t LuaSocket_except_do_try(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket except.c do_try
+// RVAs: retail_167=0x00B67800, steam_167=0x00B66E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_except_do_try = 48616u;
 
 // [function] LuaSocket_except_protect | int __cdecl LuaSocket_except_protect(void *L)
 // [verified: script binding table] Lua registration 'protect' in LuaSocket_except table (0x00DAED48)
@@ -50682,6 +51622,21 @@ inline constexpr uint32_t LuaSocket_auxiliar_checkclass = 48625u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket 2.0.2 auxiliar.c: checks userdata group ('%.35s expected')
 // RVAs: retail_167=0x00B67BA0, steam_167=0x00B67200, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaSocket_auxiliar_checkgroup = 48626u;
+
+// [function] LuaSocket_socket_create | uint32_t LuaSocket_socket_create(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c socket_create
+// RVAs: retail_167=0x00B67E30, steam_167=0x00B67490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_create = 48631u;
+
+// [function] LuaSocket_socket_setnonblocking | void LuaSocket_socket_setnonblocking(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c socket_setnonblocking (FIONBIO 0x8004667e)
+// RVAs: retail_167=0x00B681D0, steam_167=0x00B67830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_setnonblocking = 48638u;
+
+// [function] LuaSocket_socket_gethostbyname | uint32_t LuaSocket_socket_gethostbyname(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c socket_gethostbyname
+// RVAs: retail_167=0x00B681F0, steam_167=0x00B67850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LuaSocket_socket_gethostbyname = 48639u;
 
 // [function] socket_destroy | void socket_destroy(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] LuaSocket wsocket.c: sets blocking mode via ioctlsocket(FIONBIO,0) then closesocket
