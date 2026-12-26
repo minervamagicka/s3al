@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 15u;
+inline constexpr uint32_t kDatabaseRevision = 16u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -17228,10 +17228,20 @@ inline constexpr uint32_t RefPack_DecodeOrQuerySize = 7237u;
 // RVAs: retail_167=0x000EC5D0, steam_167=0x000EC080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RefPack_HasPackedResourceHeader = 7238u;
 
+// [function] GameUtils_HasValidFilenameChars | bool GameUtils_HasValidFilenameChars(short param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_HasValidFilenameChars (callers=2)
+// RVAs: retail_167=0x000EC960, steam_167=0x000EC410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_HasValidFilenameChars = 7244u;
+
 // [function] Path_SplitWidePointers | void Path_SplitWidePointers(ushort * pathUnits, ushort * * rootPart, ushort * * filenamePart, ushort * * extensionPart)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000ECEF0, steam_167=0x000EC8D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Path_SplitWidePointers = 7252u;
+
+// [function] GameUtils_IsValidFilename | uint32_t GameUtils_IsValidFilename(uint16_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_IsValidFilename (callers=2)
+// RVAs: retail_167=0x000EE640, steam_167=0x000EE030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_IsValidFilename = 7295u;
 
 // [function] Ini_ReadSectionFormattedValue | int __cdecl Ini_ReadSectionFormattedValue(pointer ini, ushort * sectionUtf16, ushort * entryUtf16, ushort * formatUtf16, ...)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17273,10 +17283,20 @@ inline constexpr uint32_t ElapsedClock_SelectCounterScale = 7391u;
 // RVAs: retail_167=0x000F3620, steam_167=0x000F3220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ElapsedClock_StopAndAccumulate = 7392u;
 
+// [function] StopWatch_SetElapsedTimeStopwatch | void StopWatch_SetElapsedTimeStopwatch(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_StopWatch_SetElapsedTimeStopwatch (callers=1)
+// RVAs: retail_167=0x000F3770, steam_167=0x000F3370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StopWatch_SetElapsedTimeStopwatch = 7393u;
+
 // [function] ElapsedClock_ReadScaledTicks | float10 ElapsedClock_ReadScaledTicks(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000F37C0, steam_167=0x000F33C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ElapsedClock_ReadScaledTicks = 7394u;
+
+// [function] StopWatch_SetElapsedTimeFloatStopwatch | void StopWatch_SetElapsedTimeFloatStopwatch(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_StopWatch_SetElapsedTimeFloatStopwatch (callers=2)
+// RVAs: retail_167=0x000F3860, steam_167=0x000F3460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StopWatch_SetElapsedTimeFloatStopwatch = 7395u;
 
 // [function] ElapsedClock_ConstructAndOptionallyStart | void * ElapsedClock_ConstructAndOptionallyStart(void * this, uint clockMode, uchar startImmediately)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17492,6 +17512,11 @@ inline constexpr uint32_t UiWindowService_RecordVisualSubtree = 7936u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0010E990, steam_167=0x0010E5B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiEventType_GetCategoryMask = 7946u;
+
+// [function] UIManager_SetImageProperty | uint32_t UIManager_SetImageProperty(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UIManager_SetImagePropertyImpl (callers=1)
+// RVAs: retail_167=0x0010E9B0, steam_167=0x0010E5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIManager_SetImageProperty = 7947u;
 
 // [function] UiDrawContext_SelectRenderer | int __thiscall UiDrawContext_SelectRenderer(void * this, int param_1, undefined1 param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17767,6 +17792,11 @@ inline constexpr uint32_t WinComboBox_HandleMouseDown = 8252u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0011BE40, steam_167=0x0011B9C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WinComboBox_MeasureAutoSize = 8284u;
+
+// [function] j_WinComboBox_MeasureAutoSize
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to WinComboBox_MeasureAutoSize (0x0011BE40)
+// RVAs: retail_167=0x0011C0E0, steam_167=0x0011BC60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_WinComboBox_MeasureAutoSize = 8289u;
 
 // [function] WinComboBox_BeginModalNotification | undefined WinComboBox_BeginModalNotification(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18228,6 +18258,11 @@ inline constexpr uint32_t WinSlider_Create = 9086u;
 // RVAs: retail_167=0x0013B5A0, steam_167=0x0013B310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SliderDrawable_Create = 9087u;
 
+// [function] j_UiWindow_Shutdown | uint32_t j_UiWindow_Shutdown(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to UiWindow_Shutdown (0x00115B60)
+// RVAs: retail_167=0x0013B650, steam_167=0x0013B3C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_UiWindow_Shutdown = 9091u;
+
 // [function] WinSpinner_Construct | void * __thiscall WinSpinner_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by WinSpinner_Create ('UI/UTFWin/EA::UTFWinControls::WinSpinner')
 // RVAs: retail_167=0x0013CE70, steam_167=0x0013CBE0, ea_169=unmapped, origin_169=unmapped
@@ -18362,6 +18397,11 @@ inline constexpr uint32_t WinText_Create = 9228u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0013F310, steam_167=0x0013F080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiTextEdit_GetClassId = 9231u;
+
+// [function] j_ObjectField_ReadUInt32At88
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ObjectField_ReadUInt32At88 (0x00895370)
+// RVAs: retail_167=0x0013F350, steam_167=0x0013F0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ObjectField_ReadUInt32At88 = 9233u;
 
 // [function] NativeWindowBase_GetInheritedPropertyContext | bool __cdecl NativeWindowBase_GetInheritedPropertyContext(void * outContext, void * parentContext, undefined4 unusedDescriptorWord, undefined4 unusedAllocatorWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18668,6 +18708,11 @@ inline constexpr uint32_t AnimationSequenceController_Construct = 9877u;
 // RVAs: retail_167=0x00167AC0, steam_167=0x001676B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationSequenceController_StopAll = 9882u;
 
+// [function] j_AnimationSequenceController_StopAll
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to AnimationSequenceController_StopAll (0x00167AC0)
+// RVAs: retail_167=0x00167C30, steam_167=0x00167820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_AnimationSequenceController_StopAll = 9883u;
+
 // [function] AnimationSequenceController_ReplacePendingOrQueue | undefined4 AnimationSequenceController_ReplacePendingOrQueue(void * this, int * param_1, int param_2, int param_3, char param_4, uint param_5, int param_6, char param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00167C40, steam_167=0x00167830, ea_169=unmapped, origin_169=unmapped
@@ -18797,6 +18842,16 @@ inline constexpr uint32_t AnimationClipController_LoadResource = 9942u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_PhaseMatchedBlendController (Animation/PhaseMatchedBlendController)
 // RVAs: retail_167=0x0016A790, steam_167=0x0016A350, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PhaseMatchedBlendController_Construct = 9955u;
+
+// [function] Animation_CreateTransformController | void Animation_CreateTransformController(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Animation_CreateTransformController (callers=1)
+// RVAs: retail_167=0x0016BCD0, steam_167=0x0016B950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_CreateTransformController = 10006u;
+
+// [function] Animation_CreateTimeController | void Animation_CreateTimeController(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Animation_CreateTimeController (callers=1)
+// RVAs: retail_167=0x0016C9A0, steam_167=0x0016C650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_CreateTimeController = 10034u;
 
 // [function] ReadUInt16AndAccumulateStatus
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18963,6 +19018,11 @@ inline constexpr uint32_t Skeleton_ReadBoneTable = 10384u;
 // RVAs: retail_167=0x00177BE0, steam_167=0x001777A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ClipIkInfo_BindNamespaceEntity = 10411u;
 
+// [function] Animation_GetClipInstanceId | uint64_t Animation_GetClipInstanceId(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Animation_GetClipInstanceId (callers=4)
+// RVAs: retail_167=0x0017A7C0, steam_167=0x0017A400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Animation_GetClipInstanceId = 10462u;
+
 // [function] Resource_QueryBaseInterface | uint __thiscall Resource_QueryBaseInterface(void * this, int interfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0017A870, steam_167=0x0017A4B0, ea_169=unmapped, origin_169=unmapped
@@ -19048,10 +19108,105 @@ inline constexpr uint32_t TrackMaskResource_VSlot2 = 10542u;
 // RVAs: retail_167=0x001801E0, steam_167=0x0017FEB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ClipEventTable_GetLastRequiredEventIndex = 10596u;
 
+// [function] LookAt_SetTargetObjectId | void LookAt_SetTargetObjectId(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetTargetObjectIdImpl (callers=1)
+// RVAs: retail_167=0x00180370, steam_167=0x00180040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetTargetObjectId = 10603u;
+
+// [function] LookAt_SetTargetSlotNameHash | void LookAt_SetTargetSlotNameHash(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetTargetSlotNameHashImpl (callers=1)
+// RVAs: retail_167=0x001803A0, steam_167=0x00180070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetTargetSlotNameHash = 10604u;
+
+// [function] LookAt_SetLookTowardsSpeed | void LookAt_SetLookTowardsSpeed(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetLookTowardsSpeedImpl (callers=1)
+// RVAs: retail_167=0x001803C0, steam_167=0x00180090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetLookTowardsSpeed = 10605u;
+
+// [function] LookAt_SetLookAwaySpeed | void LookAt_SetLookAwaySpeed(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetLookAwaySpeedImpl (callers=1)
+// RVAs: retail_167=0x001803E0, steam_167=0x001800B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetLookAwaySpeed = 10606u;
+
+// [function] LookAt_SetIgnoreFrustum | void LookAt_SetIgnoreFrustum(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetIgnoreFrustumImpl (callers=1)
+// RVAs: retail_167=0x00180400, steam_167=0x001800D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetIgnoreFrustum = 10607u;
+
+// [function] LookAt_SetHoldJointLimits | void LookAt_SetHoldJointLimits(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetHoldJointLimitsImpl (callers=1)
+// RVAs: retail_167=0x00180430, steam_167=0x00180100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetHoldJointLimits = 10608u;
+
+// [function] LookAt_SetBlendInFrames | void LookAt_SetBlendInFrames(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetBlendInFramesImpl (callers=1)
+// RVAs: retail_167=0x00180450, steam_167=0x00180120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetBlendInFrames = 10609u;
+
+// [function] LookAt_SetRightTiltness | void LookAt_SetRightTiltness(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetRightTiltnessImpl (callers=1)
+// RVAs: retail_167=0x00180460, steam_167=0x00180130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetRightTiltness = 10610u;
+
+// [function] LookAt_SetTorsoThreshold | void LookAt_SetTorsoThreshold(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetTorsoThresholdImpl (callers=1)
+// RVAs: retail_167=0x00180480, steam_167=0x00180150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetTorsoThreshold = 10611u;
+
+// [function] LookAt_SetTorsoPercent | void LookAt_SetTorsoPercent(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetTorsoPercentImpl (callers=1)
+// RVAs: retail_167=0x001804A0, steam_167=0x00180170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetTorsoPercent = 10612u;
+
+// [function] LookAt_SetAttenuatorPitch | void LookAt_SetAttenuatorPitch(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetAttenuatorPitchImpl (callers=1)
+// RVAs: retail_167=0x001804C0, steam_167=0x00180190, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetAttenuatorPitch = 10613u;
+
+// [function] LookAt_SetAttenuatorYaw | void LookAt_SetAttenuatorYaw(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetAttenuatorYawImpl (callers=1)
+// RVAs: retail_167=0x001804E0, steam_167=0x001801B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetAttenuatorYaw = 10614u;
+
+// [function] LookAt_SetLookTowardsCurveRate | void LookAt_SetLookTowardsCurveRate(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetLookTowardsCurveRateImpl (callers=1)
+// RVAs: retail_167=0x00180500, steam_167=0x001801D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetLookTowardsCurveRate = 10615u;
+
+// [function] LookAt_SetEventHandler | void LookAt_SetEventHandler(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetEventHandlerImpl (callers=1)
+// RVAs: retail_167=0x00180520, steam_167=0x001801F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetEventHandler = 10616u;
+
+// [function] LookAt_DestroyLookAtTask | void LookAt_DestroyLookAtTask(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_DestroyLookAtTaskImpl (callers=2)
+// RVAs: retail_167=0x00180530, steam_167=0x00180200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_DestroyLookAtTask = 10617u;
+
 // [function] AnimationRenderState_GetWorldMatrices | undefined4 __fastcall AnimationRenderState_GetWorldMatrices(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0016C070, steam_167=0x00180420, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationRenderState_GetWorldMatrices = 10623u;
+
+// [function] LookAt_SetTargetOffsetVector | void LookAt_SetTargetOffsetVector(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_SetTargetOffsetVectorImpl (callers=1)
+// RVAs: retail_167=0x00180820, steam_167=0x00180510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_SetTargetOffsetVector = 10630u;
+
+// [function] LookAt_EnableLookAtTask | uint32_t LookAt_EnableLookAtTask(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_EnableLookAtTaskImpl (callers=1)
+// RVAs: retail_167=0x001810F0, steam_167=0x00180DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_EnableLookAtTask = 10642u;
+
+// [function] LookAt_StopLookAtTask | void LookAt_StopLookAtTask(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_StopLookAtTaskImpl (callers=1)
+// RVAs: retail_167=0x00181160, steam_167=0x00180E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_StopLookAtTask = 10643u;
+
+// [function] LookAt_FlushLookAtQueue | int LookAt_FlushLookAtQueue(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LookAt_FlushLookAtQueueImpl (callers=1)
+// RVAs: retail_167=0x00181420, steam_167=0x00181110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAt_FlushLookAtQueue = 10648u;
 
 // [function] SceneEntity_RequestPropOwnership | bool __thiscall SceneEntity_RequestPropOwnership(void * this, char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19308,6 +19463,31 @@ inline constexpr uint32_t ConsoleCommandManager_ParseText = 10827u;
 // RVAs: retail_167=0x0018AB80, steam_167=0x0018A820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConsoleCommandManager_ExecuteText = 10828u;
 
+// [function] DeviceConfig_ApplyOptions | void DeviceConfig_ApplyOptions(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_ApplyOptions (callers=1)
+// RVAs: retail_167=0x0018EBC0, steam_167=0x0018E7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_ApplyOptions = 10910u;
+
+// [function] DeviceConfig_SetOption | uint32_t DeviceConfig_SetOption(uint32_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_SetOption (callers=2)
+// RVAs: retail_167=0x0018F010, steam_167=0x0018EC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_SetOption = 10913u;
+
+// [function] DeviceConfig_GetOption | uint32_t DeviceConfig_GetOption(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_GetOption (callers=2)
+// RVAs: retail_167=0x0018F160, steam_167=0x0018ED70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_GetOption = 10914u;
+
+// [function] DeviceConfig_GetOptionDefault | uint32_t DeviceConfig_GetOptionDefault(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_GetOptionDefault (callers=1)
+// RVAs: retail_167=0x0018F1D0, steam_167=0x0018EDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_GetOptionDefault = 10915u;
+
+// [function] DeviceConfig_AuthenticateDisc | uint32_t DeviceConfig_AuthenticateDisc(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_AuthenticateDisc (callers=1)
+// RVAs: retail_167=0x00193630, steam_167=0x00192D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_AuthenticateDisc = 10979u;
+
 // [function] QueryableFactoriesService_InstallGlobals | undefined4 __fastcall QueryableFactoriesService_InstallGlobals(int service)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001938D0, steam_167=0x00192E20, ea_169=unmapped, origin_169=unmapped
@@ -19397,6 +19577,16 @@ inline constexpr uint32_t FrameDbService_DeletingDtor = 11008u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for FrameDbService (vt 0x00BD8C6C)
 // RVAs: retail_167=0x00194860, steam_167=0x00193D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FrameDbService_Construct = 11009u;
+
+// [function] GameUtils_SetGameTimeScale | void GameUtils_SetGameTimeScale(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_SetGameTimeScaleImpl (callers=2)
+// RVAs: retail_167=0x00194E70, steam_167=0x00194360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_SetGameTimeScale = 11025u;
+
+// [function] GameUtils_SetGameTimeSpeedLevel | void GameUtils_SetGameTimeSpeedLevel(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_SetGameTimeSpeedLevel (callers=1)
+// RVAs: retail_167=0x00194EA0, steam_167=0x00194390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_SetGameTimeSpeedLevel = 11026u;
 
 // [function] InstalledProducts_SelectHighestKnownFlag | int __fastcall InstalledProducts_SelectHighestKnownFlag(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19708,6 +19898,11 @@ inline constexpr uint32_t SaveGameMetadata_WriteResourcePayload = 11189u;
 // RVAs: retail_167=0x0019E850, steam_167=0x0019E050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SaveGameMetadataFactory_Register = 11190u;
 
+// [function] World_EnableObjectScreenCoverage | void * World_EnableObjectScreenCoverage(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_EnableObjectScreenCoverage (callers=3)
+// RVAs: retail_167=0x0019F2D0, steam_167=0x0019EAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_EnableObjectScreenCoverage = 11202u;
+
 // [function] Service_GetDescription | const char * __thiscall Service_GetDescription(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Returns service description string at [this+0xC]
 // RVAs: retail_167=0x0019F330, steam_167=0x0019EB40, ea_169=unmapped, origin_169=unmapped
@@ -19873,6 +20068,96 @@ inline constexpr uint32_t Int32Vector_AppendValue = 11340u;
 // RVAs: retail_167=0x001A5950, steam_167=0x001A5110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_CASUtils = 11342u;
 
+// [function] CASUtils_SimBuilderSaveUserOutfit | uint32_t * CASUtils_SimBuilderSaveUserOutfit(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSaveUserOutfitImpl (callers=1)
+// RVAs: retail_167=0x001A6350, steam_167=0x001A5B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSaveUserOutfit = 11343u;
+
+// [function] CASUtils_InitScene | void CASUtils_InitScene(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_InitSceneImpl (callers=1)
+// RVAs: retail_167=0x001A7970, steam_167=0x001A7130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_InitScene = 11347u;
+
+// [function] CASUtils_FrameBound | void CASUtils_FrameBound(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_FrameBoundImpl (callers=1)
+// RVAs: retail_167=0x001A7A10, steam_167=0x001A7210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_FrameBound = 11350u;
+
+// [function] CASUtils_SetupSimHeadScene | void CASUtils_SetupSimHeadScene(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SetupSimHeadSceneImpl (callers=1)
+// RVAs: retail_167=0x001A7AB0, steam_167=0x001A7270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SetupSimHeadScene = 11351u;
+
+// [function] CASUtils_SetCameraOrientation | void CASUtils_SetCameraOrientation(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SetCameraOrientationImpl (callers=1)
+// RVAs: retail_167=0x001A7B30, steam_167=0x001A72F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SetCameraOrientation = 11352u;
+
+// [function] CASUtils_SimBuilderFree | void CASUtils_SimBuilderFree(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderFreeImpl (callers=1)
+// RVAs: retail_167=0x001A9640, steam_167=0x001A8DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderFree = 11360u;
+
+// [function] CASUtils_CompoundBlendGetBlendInfo | int * CASUtils_CompoundBlendGetBlendInfo(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_CompoundBlendGetBlendInfoImpl (callers=1)
+// RVAs: retail_167=0x001A96F0, steam_167=0x001A8E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_CompoundBlendGetBlendInfo = 11361u;
+
+// [function] CASUtils_CreatePartSearch | void CASUtils_CreatePartSearch(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_CreatePartSearchImpl (callers=2)
+// RVAs: retail_167=0x001A98E0, steam_167=0x001A9030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_CreatePartSearch = 11363u;
+
+// [function] CASUtils_CreateKeySearch | void CASUtils_CreateKeySearch(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_CreateKeySearchImpl (callers=2)
+// RVAs: retail_167=0x001A9940, steam_167=0x001A9090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_CreateKeySearch = 11364u;
+
+// [function] CASUtils_TextSearchEndSearch | void CASUtils_TextSearchEndSearch(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchEndSearchImpl (callers=1)
+// RVAs: retail_167=0x001AAC70, steam_167=0x001AA430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchEndSearch = 11377u;
+
+// [function] CASUtils_TextSearchCountResults | int CASUtils_TextSearchCountResults(uint8_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchCountResultsImpl (callers=1)
+// RVAs: retail_167=0x001AACE0, steam_167=0x001AA4A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchCountResults = 11378u;
+
+// [function] CASUtils_TextSearchCountKeywordResults | int CASUtils_TextSearchCountKeywordResults(uint8_t param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchCountKeywordResultsImpl (callers=1)
+// RVAs: retail_167=0x001AAD30, steam_167=0x001AA4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchCountKeywordResults = 11379u;
+
+// [function] CASUtils_TextSearchLookupResult | uint32_t CASUtils_TextSearchLookupResult(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchLookupResultImpl (callers=1)
+// RVAs: retail_167=0x001AADE0, steam_167=0x001AA5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchLookupResult = 11381u;
+
+// [function] CASUtils_TextSearchStartSearch | uint32_t CASUtils_TextSearchStartSearch(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchStartSearchImpl (callers=1)
+// RVAs: retail_167=0x001AC710, steam_167=0x001ABED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchStartSearch = 11386u;
+
+// [function] CASUtils_TextSearchSearch | uint32_t CASUtils_TextSearchSearch(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchSearchImpl (callers=1)
+// RVAs: retail_167=0x001AC920, steam_167=0x001AC0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchSearch = 11388u;
+
+// [function] CASUtils_TextSearchAddKeyword | void CASUtils_TextSearchAddKeyword(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchAddKeywordImpl (callers=1)
+// RVAs: retail_167=0x001AD440, steam_167=0x001ACC00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchAddKeyword = 11402u;
+
+// [function] CASUtils_TextSearchCreate | void CASUtils_TextSearchCreate(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchCreateImpl (callers=1)
+// RVAs: retail_167=0x001AD9E0, steam_167=0x001AD1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchCreate = 11403u;
+
+// [function] CASUtils_TextSearchFree | void CASUtils_TextSearchFree(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_TextSearchFreeImpl (callers=1)
+// RVAs: retail_167=0x001ADAC0, steam_167=0x001AD280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_TextSearchFree = 11404u;
+
 // [function] GetNativeRegistrationTable_CASUtils | undefined __stdcall GetNativeRegistrationTable_CASUtils(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001ADCA0, steam_167=0x001AD460, ea_169=unmapped, origin_169=unmapped
@@ -19887,6 +20172,11 @@ inline constexpr uint32_t CASPartCacheService_Construct = 11425u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Atomic AddRef shared by refcounted engine services
 // RVAs: retail_167=0x00584B70, steam_167=0x001AE410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RefCountedService_AddRef = 11426u;
+
+// [function] j_CASPartCacheService_OpenCachePackage | uint32_t j_CASPartCacheService_OpenCachePackage(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to CASPartCacheService_OpenCachePackage (0x001AE9E0)
+// RVAs: retail_167=0x001AEC90, steam_167=0x001AE420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_CASPartCacheService_OpenCachePackage = 11427u;
 
 // [function] CASPartCacheService_Shutdown | void __thiscall CASPartCacheService_Shutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_CASPartCacheService
@@ -19917,6 +20207,16 @@ inline constexpr uint32_t CASPartDataResource_VSlot3 = 11445u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001A9510, steam_167=0x001AF160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StatePointerSlots_AssignVirtualLifetime = 11446u;
+
+// [function] CASUtils_PartDataNumPresets | int CASUtils_PartDataNumPresets(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_PartDataNumPresetsImpl (callers=6)
+// RVAs: retail_167=0x001AFB70, steam_167=0x001AF330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_PartDataNumPresets = 11453u;
+
+// [function] CASUtils_PartDataGetPresetId | uint32_t CASUtils_PartDataGetPresetId(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_PartDataGetPresetIdImpl (callers=2)
+// RVAs: retail_167=0x001AFCA0, steam_167=0x001AF460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_PartDataGetPresetId = 11455u;
 
 // [function] CASPartDataResource_VSlot6 | uint32_t CASPartDataResource_VSlot6(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for CASPartDataResource
@@ -20103,6 +20403,11 @@ inline constexpr uint32_t DesignModePresetResourceFactory_Register = 11782u;
 // RVAs: retail_167=0x001BEF10, steam_167=0x001BE670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignModePresetResource_VSlot3 = 11783u;
 
+// [function] CASUtils_DesignPresetCompare | uint32_t CASUtils_DesignPresetCompare(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_DesignPresetCompareImpl (callers=2)
+// RVAs: retail_167=0x001BEFD0, steam_167=0x001BE730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_DesignPresetCompare = 11788u;
+
 // [function] Stream_FinishSizedBlock | void __thiscall Stream_FinishSizedBlock(void * this, uint arg0)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001BF070, steam_167=0x001BE7D0, ea_169=unmapped, origin_169=unmapped
@@ -20197,6 +20502,11 @@ inline constexpr uint32_t FacialBlendResourceFactory_Register = 11934u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for FacialBlendResource
 // RVAs: retail_167=0x001C4BE0, steam_167=0x001C4440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FacialBlendResource_VSlot3 = 11935u;
+
+// [function] CASUtils_FacialBlendSupportsAgeGenderSpecies | uint32_t CASUtils_FacialBlendSupportsAgeGenderSpecies(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_FacialBlendSupportsAgeGenderSpeciesImpl (callers=2)
+// RVAs: retail_167=0x001C5180, steam_167=0x001C49B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_FacialBlendSupportsAgeGenderSpecies = 11947u;
 
 // [function] FacialBlendResource_VSlot6 | uint32_t FacialBlendResource_VSlot6(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for FacialBlendResource
@@ -20303,6 +20613,11 @@ inline constexpr uint32_t AnimationActor_GetSexParameterHash = 12054u;
 // RVAs: retail_167=0x001C9800, steam_167=0x001C8DD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationActor_GetSpeciesParameterHash = 12055u;
 
+// [function] CASUtils_SimBuilderGetSkinToneRampKey | uint32_t * CASUtils_SimBuilderGetSkinToneRampKey(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderGetSkinToneRampKeyImpl (callers=1)
+// RVAs: retail_167=0x001CA260, steam_167=0x001C9850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderGetSkinToneRampKey = 12082u;
+
 // [function] CasModelBuilder_BindTextureTag | undefined __thiscall CasModelBuilder_BindTextureTag(void * this, void * param_1, int param_2, uint param_3, uint param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001CF690, steam_167=0x001CEE90, ea_169=unmapped, origin_169=unmapped
@@ -20403,20 +20718,125 @@ inline constexpr uint32_t ResourceLookupTableFactory_VSlot13 = 12383u;
 // RVAs: retail_167=0x001E05C0, steam_167=0x001DFC90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceLookupTableFactory_VSlot15 = 12386u;
 
+// [function] CASUtils_SimBuilderSaveOutfit | void CASUtils_SimBuilderSaveOutfit(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSaveOutfitImpl (callers=1)
+// RVAs: retail_167=0x001E0600, steam_167=0x001DFCD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSaveOutfit = 12387u;
+
+// [function] CASUtils_SimBuilderSaveSkinTonePreset | void CASUtils_SimBuilderSaveSkinTonePreset(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSaveSkinTonePresetImpl (callers=1)
+// RVAs: retail_167=0x001E0620, steam_167=0x001DFCF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSaveSkinTonePreset = 12388u;
+
+// [function] CASUtils_SimBuilderSaveCompoundBlend | void CASUtils_SimBuilderSaveCompoundBlend(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSaveCompoundBlendImpl (callers=1)
+// RVAs: retail_167=0x001E0640, steam_167=0x001DFD10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSaveCompoundBlend = 12389u;
+
+// [function] CASUtils_SimBuilderSetHighlightMode | void CASUtils_SimBuilderSetHighlightMode(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSetHighlightModeImpl (callers=1)
+// RVAs: retail_167=0x001E09C0, steam_167=0x001E00A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSetHighlightMode = 12398u;
+
+// [function] CASUtils_SimBuilderGetBodyTypeAndRegionFromPickData | void CASUtils_SimBuilderGetBodyTypeAndRegionFromPickData(uint32_t param_1,uint32_t *param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderGetBodyTypeAndRegionFromPickDataImpl (callers=1)
+// RVAs: retail_167=0x001E0A80, steam_167=0x001E0160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderGetBodyTypeAndRegionFromPickData = 12401u;
+
+// [function] CASUtils_SimBuilderGetPickDataFromBodyTypeAndRegion | uint32_t CASUtils_SimBuilderGetPickDataFromBodyTypeAndRegion(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderGetPickDataFromBodyTypeAndRegionImpl (callers=1)
+// RVAs: retail_167=0x001E0A90, steam_167=0x001E0170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderGetPickDataFromBodyTypeAndRegion = 12402u;
+
 // [function] AnimationRig_SetCasFlagsAndDirtyState | undefined __thiscall AnimationRig_SetCasFlagsAndDirtyState(void * this, uint param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001E0B40, steam_167=0x001E0220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationRig_SetCasFlagsAndDirtyState = 12405u;
+
+// [function] CASUtils_SimBuilderSetHighlightIndex | void CASUtils_SimBuilderSetHighlightIndex(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSetHighlightIndexImpl (callers=1)
+// RVAs: retail_167=0x001E1590, steam_167=0x001E0CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSetHighlightIndex = 12418u;
+
+// [function] CASUtils_SimBuilderSetSelectionIndex | void CASUtils_SimBuilderSetSelectionIndex(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSetSelectionIndexImpl (callers=1)
+// RVAs: retail_167=0x001E15C0, steam_167=0x001E0CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSetSelectionIndex = 12419u;
+
+// [function] CASUtils_SimBuilderGetFacialBlend | double CASUtils_SimBuilderGetFacialBlend(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderGetFacialBlendImpl (callers=1)
+// RVAs: retail_167=0x001E1860, steam_167=0x001E0F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderGetFacialBlend = 12421u;
+
+// [function] CASUtils_SimBuilderAttachToSceneObject | void CASUtils_SimBuilderAttachToSceneObject(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderAttachToSceneObjectImpl (callers=1)
+// RVAs: retail_167=0x001E1990, steam_167=0x001E10B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderAttachToSceneObject = 12423u;
+
+// [function] CASUtils_SimBuilderGetBoneDelta | uint32_t CASUtils_SimBuilderGetBoneDelta(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderGetBoneDeltaImpl (callers=1)
+// RVAs: retail_167=0x001E2C40, steam_167=0x001E2420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderGetBoneDelta = 12432u;
+
+// [function] CASUtils_SimBuilderShareOutfit | uint8_t CASUtils_SimBuilderShareOutfit(int param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderShareOutfitImpl (callers=1)
+// RVAs: retail_167=0x001E2E10, steam_167=0x001E2660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderShareOutfit = 12436u;
+
+// [function] CASUtils_SimBuilderSetPartPreset | uint32_t CASUtils_SimBuilderSetPartPreset(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSetPartPresetImpl (callers=1)
+// RVAs: retail_167=0x001E2EF0, steam_167=0x001E2740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSetPartPreset = 12437u;
+
+// [function] CASUtils_SimBuilderCacheOutfit | uint32_t CASUtils_SimBuilderCacheOutfit(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderCacheOutfitImpl (callers=2)
+// RVAs: retail_167=0x001E31B0, steam_167=0x001E2A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderCacheOutfit = 12442u;
+
+// [function] CASUtils_SimBuilderGetPatternKey | void CASUtils_SimBuilderGetPatternKey(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderGetPatternKeyImpl (callers=2)
+// RVAs: retail_167=0x001E3490, steam_167=0x001E2D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderGetPatternKey = 12447u;
+
+// [function] CASUtils_SimBuilderSetPartCompositor | uint8_t CASUtils_SimBuilderSetPartCompositor(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,int param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderSetPartCompositorImpl (callers=1)
+// RVAs: retail_167=0x001E3870, steam_167=0x001E3140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderSetPartCompositor = 12452u;
 
 // [function] SimBuilder_SetFacialBlend | undefined4 __thiscall SimBuilder_SetFacialBlend(void * this, int * param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001E3980, steam_167=0x001E3250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimBuilder_SetFacialBlend = 12453u;
 
+// [function] CASUtils_SimBuilderUncachePart | void CASUtils_SimBuilderUncachePart(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderUncachePartImpl (callers=1)
+// RVAs: retail_167=0x001E3F70, steam_167=0x001E3840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderUncachePart = 12460u;
+
+// [function] CASUtils_SimBuilderRemovePart | void CASUtils_SimBuilderRemovePart(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderRemovePartImpl (callers=1)
+// RVAs: retail_167=0x001E4340, steam_167=0x001E3C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderRemovePart = 12464u;
+
+// [function] CASUtils_SimBuilderCachePart | uint32_t CASUtils_SimBuilderCachePart(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderCachePartImpl (callers=1)
+// RVAs: retail_167=0x001E4420, steam_167=0x001E3CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderCachePart = 12465u;
+
+// [function] CASUtils_SimBuilderCreate | void CASUtils_SimBuilderCreate(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderCreateImpl (callers=3)
+// RVAs: retail_167=0x001E4880, steam_167=0x001E4150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderCreate = 12467u;
+
 // [function] SimBuilder_ApplyOutfitAppearance | undefined __thiscall SimBuilder_ApplyOutfitAppearance(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001E4E80, steam_167=0x001E4750, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimBuilder_ApplyOutfitAppearance = 12469u;
+
+// [function] CASUtils_SimBuilderAddPart | uint32_t CASUtils_SimBuilderAddPart(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimBuilderAddPartImpl (callers=1)
+// RVAs: retail_167=0x001E5180, steam_167=0x001E4A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimBuilderAddPart = 12470u;
 
 // [function] SimOutfitResourceFactory_VSlot11
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[11] method for SimOutfitResourceFactory
@@ -20433,15 +20853,30 @@ inline constexpr uint32_t SimOutfitResourceFactory_Register = 12473u;
 // RVAs: retail_167=0x001E5540, steam_167=0x001E4E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimOutfitResource_VSlot3 = 12474u;
 
+// [function] CASUtils_SimOutfitSetPartPreset | void CASUtils_SimOutfitSetPartPreset(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimOutfitSetPartPresetImpl (callers=1)
+// RVAs: retail_167=0x001E5950, steam_167=0x001E5210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimOutfitSetPartPreset = 12487u;
+
 // [function] DbpfIndex_FindIterator | undefined DbpfIndex_FindIterator(void * this, undefined4 * param_1, uint * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0043B040, steam_167=0x001E5E20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DbpfIndex_FindIterator = 12513u;
 
+// [function] CASUtils_SimOutfitGetPartPreset | int * CASUtils_SimOutfitGetPartPreset(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimOutfitGetPartPresetImpl (callers=1)
+// RVAs: retail_167=0x001E67B0, steam_167=0x001E6370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimOutfitGetPartPreset = 12519u;
+
 // [function] SimOutfitResource_VSlot6 | uint32_t SimOutfitResource_VSlot6(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for SimOutfitResource
 // RVAs: retail_167=0x001E70F0, steam_167=0x001E6DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimOutfitResource_VSlot6 = 12533u;
+
+// [function] CASUtils_SimOutfitFreeUserOutfit | void CASUtils_SimOutfitFreeUserOutfit(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimOutfitFreeUserOutfitImpl (callers=1)
+// RVAs: retail_167=0x001E7A90, steam_167=0x001E7790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimOutfitFreeUserOutfit = 12545u;
 
 // [function] SimOutfitResourceFactory_VSlot7 | uint32_t SimOutfitResourceFactory_VSlot7(int *param_1,uint32_t *param_2,uint32_t param_3,int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[7] method for SimOutfitResourceFactory
@@ -20488,10 +20923,35 @@ inline constexpr uint32_t SimOutfit_ReadCachedRecord = 12581u;
 // RVAs: retail_167=0x001EC3F0, steam_167=0x001EC100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_Shutdown = 12594u;
 
+// [function] CASUtils_GetRigKey | uint32_t CASUtils_GetRigKey(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_GetRigKeyImpl (callers=5)
+// RVAs: retail_167=0x001ECDD0, steam_167=0x001ECAE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_GetRigKey = 12601u;
+
 // [function] SimService_Init | bool __thiscall SimService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_SimService
 // RVAs: retail_167=0x001ED590, steam_167=0x001ED250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimService_Init = 12622u;
+
+// [function] CASUtils_SimOutfitFree | void CASUtils_SimOutfitFree(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimOutfitFreeImpl (callers=2)
+// RVAs: retail_167=0x001EDDD0, steam_167=0x001EDA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimOutfitFree = 12633u;
+
+// [function] CASUtils_SimOutfitAddRef | void CASUtils_SimOutfitAddRef(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimOutfitAddRefImpl (callers=2)
+// RVAs: retail_167=0x001EE440, steam_167=0x001EE090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimOutfitAddRef = 12642u;
+
+// [function] CASUtils_SimOutfitUncache | uint32_t CASUtils_SimOutfitUncache(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SimOutfitUncacheImpl (callers=2)
+// RVAs: retail_167=0x001EE950, steam_167=0x001EE5A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SimOutfitUncache = 12650u;
+
+// [function] CASUtils_BuildSimForTCC | void CASUtils_BuildSimForTCC(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_BuildSimForTCCImpl (callers=1)
+// RVAs: retail_167=0x001EEF20, steam_167=0x001EEB70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_BuildSimForTCC = 12659u;
 
 // [function] SimService_ReadCachedOutfitRecords | undefined4 __stdcall SimService_ReadCachedOutfitRecords(void * param_1, void * param_2, uint param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -20623,10 +21083,25 @@ inline constexpr uint32_t SkinToneResourceFactory_Register = 12719u;
 // RVAs: retail_167=0x001F27A0, steam_167=0x001F2370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SkinToneResource_VSlot3 = 12720u;
 
+// [function] CASUtils_GetSkinToneRampKey | void CASUtils_GetSkinToneRampKey(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_GetSkinToneRampKeyImpl (callers=6)
+// RVAs: retail_167=0x001F27E0, steam_167=0x001F23B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_GetSkinToneRampKey = 12721u;
+
 // [function] FourWordRecords_CopyBackward | undefined __cdecl FourWordRecords_CopyBackward(int sourceBeginAddress, int sourceEndAddress, undefined4 * destinationEnd)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001C74B0, steam_167=0x001F23F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FourWordRecords_CopyBackward = 12723u;
+
+// [function] CASUtils_GetNumSkinColors | int CASUtils_GetNumSkinColors(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_GetNumSkinColorsImpl (callers=1)
+// RVAs: retail_167=0x001F2A10, steam_167=0x001F2620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_GetNumSkinColors = 12728u;
+
+// [function] CASUtils_GetSkinColorGenetic | uint32_t CASUtils_GetSkinColorGenetic(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_GetSkinColorGeneticImpl (callers=1)
+// RVAs: retail_167=0x001F2AC0, steam_167=0x001F26D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_GetSkinColorGenetic = 12729u;
 
 // [function] SkinToneResource_VSlot6 | uint32_t SkinToneResource_VSlot6(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[6] method for SkinToneResource
@@ -21313,6 +21788,26 @@ inline constexpr uint32_t LotRouting_ResolvePortalWorldPosition = 13977u;
 // RVAs: retail_167=0x00231F40, steam_167=0x00231720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_GetMainEntranceWorldPosition = 13987u;
 
+// [function] World_GetLotFrontDoor | uint64_t World_GetLotFrontDoor(int *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetLotFrontDoorImpl (callers=1)
+// RVAs: retail_167=0x00232020, steam_167=0x00231800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetLotFrontDoor = 13988u;
+
+// [function] World_SetLotFrontDoor | uint8_t World_SetLotFrontDoor(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetLotFrontDoorImpl (callers=2)
+// RVAs: retail_167=0x002320D0, steam_167=0x002318B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetLotFrontDoor = 13989u;
+
+// [function] World_LotIsEntranceFromTargetPoint | bool World_LotIsEntranceFromTargetPoint(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotIsEntranceFromTargetPointImpl (callers=2)
+// RVAs: retail_167=0x002321C0, steam_167=0x002319A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotIsEntranceFromTargetPoint = 13990u;
+
+// [function] World_LotGetEntraceTargetPoint | uint8_t World_LotGetEntraceTargetPoint(uint32_t param_1,uint32_t param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotGetEntraceTargetPointImpl (callers=1)
+// RVAs: retail_167=0x00232200, steam_167=0x002319E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotGetEntraceTargetPoint = 13991u;
+
 // [function] LotRouting_IsPortalLocationAdmitted | undefined1 __thiscall LotRouting_IsPortalLocationAdmitted(uint param_1, uint param_2, float * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00233F70, steam_167=0x00233750, ea_169=unmapped, origin_169=unmapped
@@ -21322,6 +21817,11 @@ inline constexpr uint32_t LotRouting_IsPortalLocationAdmitted = 14005u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002340C0, steam_167=0x002338A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PortalGraphSearch_TestEndpointReachability = 14006u;
+
+// [function] RouteManager_MarkRoomForUpdate | void RouteManager_MarkRoomForUpdate(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_MarkRoomForUpdate (callers=2)
+// RVAs: retail_167=0x00235E20, steam_167=0x00235600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_MarkRoomForUpdate = 14015u;
 
 // [function] LotRouteGraph_AddPortalLocationVariant | bool LotRouteGraph_AddPortalLocationVariant(void * this, void * lot, ulonglong unusedObjectId, void * portal, TS3WPortalXZLevel start, TS3WPortalXZLevel end, TS3WPortalXZLevel backStart, TS3WPortalXZLevel backEnd, ulonglong ags, bool alreadyLocal)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21367,6 +21867,11 @@ inline constexpr uint32_t LotRouting_EnsureComponentPortalAdjacency = 14043u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0023E0A0, steam_167=0x0023D880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_CollectAdmittedLotEdgeLocations = 14045u;
+
+// [function] World_GetConnectedRooms | bool World_GetConnectedRooms(int param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetConnectedRoomsImpl (callers=1)
+// RVAs: retail_167=0x0023E4D0, steam_167=0x0023DCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetConnectedRooms = 14047u;
 
 // [function] PortalGraphSearch_AppendNeighbors | uint PortalGraphSearch_AppendNeighbors(void * this, void * routeContext, void * lotGraph, uint nodeKey, void * outNodes, bool exclude)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21423,6 +21928,11 @@ inline constexpr uint32_t NeighborhoodPath_OffsetEligibleConstraintPairs = 14077
 // RVAs: retail_167=0x00242EC0, steam_167=0x002426B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NeighborhoodPath_AdjustCrossingMiddlePoints = 14079u;
 
+// [function] Route_GetObstructionAtWorldOrLotPoint | void Route_GetObstructionAtWorldOrLotPoint(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_GetObstructionAtWorldOrLotPoint (callers=4)
+// RVAs: retail_167=0x00243C30, steam_167=0x00243420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_GetObstructionAtWorldOrLotPoint = 14086u;
+
 // [function] PathFilter_TestSegmentVisibility | uint __thiscall PathFilter_TestSegmentVisibility(void * this, int * param_1, int * param_2, int param_3, float param_4, float param_5, int param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00244900, steam_167=0x00244080, ea_169=unmapped, origin_169=unmapped
@@ -21463,6 +21973,11 @@ inline constexpr uint32_t PortalPermissionCache_FindObjectRoomKey = 14144u;
 // RVAs: retail_167=0x0024FA00, steam_167=0x0024F1A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Portal_DeletingDtor = 14145u;
 
+// [function] World_ArePointsInSameBodyOfWater | bool World_ArePointsInSameBodyOfWater(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ArePointsInSameBodyOfWater (callers=2)
+// RVAs: retail_167=0x002515E0, steam_167=0x00250D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ArePointsInSameBodyOfWater = 14172u;
+
 // [function] LotRouteGoals_AppendWeightedLotEdgeDestinations | uint __thiscall LotRouteGoals_AppendWeightedLotEdgeDestinations(int param_1, void * param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00256510, steam_167=0x00255EE0, ea_169=unmapped, origin_169=unmapped
@@ -21497,6 +22012,11 @@ inline constexpr uint32_t NeighborhoodVisibility_TestWorldSegment = 14261u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002597E0, steam_167=0x00259390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t NeighborhoodVisibility_TestPlannerSegment = 14262u;
+
+// [function] World_ArePointsConnectedByLand | bool World_ArePointsConnectedByLand(uint32_t param_1,uint32_t param_2,uint32_t *param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ArePointsConnectedByLand (callers=2)
+// RVAs: retail_167=0x0025E3E0, steam_167=0x0025DF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ArePointsConnectedByLand = 14266u;
 
 // [function] RouteGraph_PlanAcrossLotsAndRegions | uint RouteGraph_PlanAcrossLotsAndRegions(void * this, uint * param_1, int * param_2, float * param_3, float param_4, int * param_5, int * param_6, undefined4 * param_7, uint * param_8, uint param_9, void * param_10, undefined * param_11, int * param_12)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21542,6 +22062,11 @@ inline constexpr uint32_t KDTreeFactory_VSlot14 = 14502u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_PhysicsService
 // RVAs: retail_167=0x00287150, steam_167=0x00286D90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PhysicsService_Shutdown = 14572u;
+
+// [function] j_PhysicsWorld_UpdateShape
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to PhysicsWorld_UpdateShape (0x002874F0)
+// RVAs: retail_167=0x00287570, steam_167=0x002871B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_PhysicsWorld_UpdateShape = 14574u;
 
 // [function] PhysicsService_DeletingDtor | void * __thiscall PhysicsService_DeletingDtor(void *this, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_PhysicsService
@@ -21772,6 +22297,11 @@ inline constexpr uint32_t GhostFixup_InitializeStyleAndFlags = 14887u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00296860, steam_167=0x00296540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GhostFixup_RebuildLodShaderOverrides = 14890u;
+
+// [function] CASUtils_SetPieMenuHeadScale | void CASUtils_SetPieMenuHeadScale(float param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SetPieMenuHeadScale (callers=1)
+// RVAs: retail_167=0x0029A190, steam_167=0x00299EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SetPieMenuHeadScale = 14956u;
 
 // [function] SimHeadIsolationModifier_ComputeFadeThresholds
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22067,6 +22597,11 @@ inline constexpr uint32_t RigCandidate_InitializeScaled = 15691u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002BDE80, steam_167=0x002BDD10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightSource_SetDimmerAboveThreshold = 15696u;
+
+// [function] World_SetLightingValues | void World_SetLightingValues(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetLightingValuesImpl (callers=1)
+// RVAs: retail_167=0x002C48D0, steam_167=0x002C4770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetLightingValues = 15775u;
 
 // [function] LightInterest_QuerySourceRoomRecord
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -22873,6 +23408,11 @@ inline constexpr uint32_t RenderObject_HandleNotification = 17038u;
 // RVAs: retail_167=0x00305A50, steam_167=0x00305B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SceneSpatialOwner_UpdateObjectCell = 17052u;
 
+// [function] World_DeleteSculptureMesh | void World_DeleteSculptureMesh(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DeleteSculptureMesh (callers=1)
+// RVAs: retail_167=0x00309850, steam_167=0x00309980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DeleteSculptureMesh = 17087u;
+
 // [function] ShaderSystem_SelectByNameAndDeclaration | void * __cdecl ShaderSystem_SelectByNameAndDeclaration(char * param_1, void * vertexDeclaration, int * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0030BB50, steam_167=0x0030BBF0, ea_169=unmapped, origin_169=unmapped
@@ -23558,6 +24098,26 @@ inline constexpr uint32_t GetNativeRegistrationTable_AutomationUtils = 18043u;
 // RVAs: retail_167=0x0033C720, steam_167=0x0033C650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_CacheManager = 18045u;
 
+// [function] CacheManager_ReadCachedData | uint32_t CacheManager_ReadCachedData(int *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CacheManager_ReadCachedData (callers=1)
+// RVAs: retail_167=0x0033C9E0, steam_167=0x0033C910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CacheManager_ReadCachedData = 18048u;
+
+// [function] CacheManager_ReadCachedDataAsStream | uint32_t CacheManager_ReadCachedDataAsStream(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CacheManager_ReadCachedDataAsStream (callers=1)
+// RVAs: retail_167=0x0033CB20, steam_167=0x0033CA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CacheManager_ReadCachedDataAsStream = 18049u;
+
+// [function] CacheManager_WriteCachedData | void CacheManager_WriteCachedData(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CacheManager_WriteCachedData (callers=1)
+// RVAs: retail_167=0x0033CC30, steam_167=0x0033CB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CacheManager_WriteCachedData = 18050u;
+
+// [function] CacheManager_WriteCachedDataFromStream | void CacheManager_WriteCachedDataFromStream(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CacheManager_WriteCachedDataFromStream (callers=1)
+// RVAs: retail_167=0x0033CD40, steam_167=0x0033CC70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CacheManager_WriteCachedDataFromStream = 18051u;
+
 // [function] GetNativeRegistrationTable_CacheManager | undefined __stdcall GetNativeRegistrationTable_CacheManager(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033CFE0, steam_167=0x0033CF10, ea_169=unmapped, origin_169=unmapped
@@ -23613,10 +24173,35 @@ inline constexpr uint32_t DebugDrawHostService_GetDependencies = 18089u;
 // RVAs: retail_167=0x003401B0, steam_167=0x00340090, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DebugDrawHostService_Register = 18090u;
 
+// [function] DebugDraw_DrawLine | void DebugDraw_DrawLine(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DebugDraw_DrawLine (callers=1)
+// RVAs: retail_167=0x00340290, steam_167=0x00340170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugDraw_DrawLine = 18092u;
+
+// [function] DebugDraw_DrawCircle | void DebugDraw_DrawCircle(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DebugDraw_DrawCircle (callers=1)
+// RVAs: retail_167=0x00340330, steam_167=0x00340210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugDraw_DrawCircle = 18093u;
+
+// [function] DebugDraw_RemoveTimedDebugDraw | uint32_t DebugDraw_RemoveTimedDebugDraw(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DebugDraw_RemoveTimedDebugDraw (callers=1)
+// RVAs: retail_167=0x00340B30, steam_167=0x00340A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugDraw_RemoveTimedDebugDraw = 18104u;
+
 // [function] DebugDrawHostService_SimUpdate | void __thiscall DebugDrawHostService_SimUpdate(void *this, float dt, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::SimUpdate (slot 8) in vt_DebugDrawHostService
 // RVAs: retail_167=0x00340B90, steam_167=0x00340A70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DebugDrawHostService_SimUpdate = 18105u;
+
+// [function] DebugDraw_DrawLineTimed | uint64_t DebugDraw_DrawLineTimed(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DebugDraw_DrawLineTimed (callers=2)
+// RVAs: retail_167=0x00340BE0, steam_167=0x00340AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugDraw_DrawLineTimed = 18106u;
+
+// [function] DebugDraw_DrawCircleTimed | uint64_t DebugDraw_DrawCircleTimed(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DebugDraw_DrawCircleTimed (callers=1)
+// RVAs: retail_167=0x00340CC0, steam_167=0x00340BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DebugDraw_DrawCircleTimed = 18107u;
 
 // [function] GetNativeRegistrationTable_DebugDraw | undefined __stdcall GetNativeRegistrationTable_DebugDraw(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -23793,6 +24378,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_Objects = 18192u;
 // RVAs: retail_167=0x00345D50, steam_167=0x00345B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_OnlineFeatures = 18200u;
 
+// [function] OnlineFeaturesHost_SetCookieValueByKey | void OnlineFeaturesHost_SetCookieValueByKey(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_SetCookieValueByKey (callers=5)
+// RVAs: retail_167=0x00346850, steam_167=0x00346650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_SetCookieValueByKey = 18229u;
+
 // [function] GetNativeRegistrationTable_OnlineFeatures | undefined __stdcall GetNativeRegistrationTable_OnlineFeatures(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00349770, steam_167=0x003495A0, ea_169=unmapped, origin_169=unmapped
@@ -23848,6 +24438,11 @@ inline constexpr uint32_t RadialRangeDestination_DeletingDtor = 18286u;
 // RVAs: retail_167=0x0034AA80, steam_167=0x0034A890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ContainsLocalPoint = 18288u;
 
+// [function] Route_SetFollower | void Route_SetFollower(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_SetFollower (callers=1)
+// RVAs: retail_167=0x0034B3A0, steam_167=0x0034B1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_SetFollower = 18307u;
+
 // [function] GetNativeDescriptorTypeName_RouteManager | char * __stdcall GetNativeDescriptorTypeName_RouteManager(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0034B4A0, steam_167=0x0034B2B0, ea_169=unmapped, origin_169=unmapped
@@ -23892,6 +24487,11 @@ inline constexpr uint32_t RouteScore_NormalizedFarDistance = 18337u;
 // [verified: script binding table] ScriptCore.Route::Route_GetOption
 // RVAs: retail_167=0x0034D250, steam_167=0x0034D040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IC_Route_GetOption = 18343u;
+
+// [function] RouteEvent_CreateRouteEvent | void RouteEvent_CreateRouteEvent(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteEvent_CreateRouteEvent (callers=5)
+// RVAs: retail_167=0x0034E5A0, steam_167=0x0034E390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteEvent_CreateRouteEvent = 18344u;
 
 // [function] SacsDriverType_QueryInterface | undefined1 * __thiscall SacsDriverType_QueryInterface(void * this, int requestedInterfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24003,15 +24603,60 @@ inline constexpr uint32_t RouteGoal_ExpandDestinations = 18410u;
 // RVAs: retail_167=0x00352650, steam_167=0x00352480, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteHost_ReadFollowerStartPose = 18413u;
 
+// [function] Route_IsPointRoutable | uint8_t Route_IsPointRoutable(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_IsPointRoutable (callers=1)
+// RVAs: retail_167=0x00352770, steam_167=0x003525A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_IsPointRoutable = 18414u;
+
+// [function] Route_UpdateRouteAnimationSpec | void Route_UpdateRouteAnimationSpec(uint32_t *param_1,int param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_UpdateRouteAnimationSpec (callers=2)
+// RVAs: retail_167=0x00352B80, steam_167=0x003529B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_UpdateRouteAnimationSpec = 18415u;
+
+// [function] Route_StopFollowingRoute | uint32_t Route_StopFollowingRoute(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_StopFollowingRoute (callers=1)
+// RVAs: retail_167=0x00353400, steam_167=0x00353230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_StopFollowingRoute = 18416u;
+
 // [function] Route_TryCopyDestinationPoint | undefined1 __thiscall Route_TryCopyDestinationPoint(void * this, void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003534A0, steam_167=0x003532D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Route_TryCopyDestinationPoint = 18417u;
 
+// [function] Route_GetSegmentStartPoint | uint32_t Route_GetSegmentStartPoint(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_GetSegmentStartPoint (callers=1)
+// RVAs: retail_167=0x003535A0, steam_167=0x003533D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_GetSegmentStartPoint = 18418u;
+
+// [function] Route_GetSegmentEndPoint | uint32_t Route_GetSegmentEndPoint(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_GetSegmentEndPoint (callers=1)
+// RVAs: retail_167=0x00353680, steam_167=0x003534B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_GetSegmentEndPoint = 18419u;
+
+// [function] Route_GetSegmentStartDirection | uint32_t Route_GetSegmentStartDirection(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_GetSegmentStartDirection (callers=1)
+// RVAs: retail_167=0x00353760, steam_167=0x00353590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_GetSegmentStartDirection = 18420u;
+
+// [function] Route_GetSegmentEndDirection | uint32_t Route_GetSegmentEndDirection(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_GetSegmentEndDirection (callers=1)
+// RVAs: retail_167=0x00353840, steam_167=0x00353670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_GetSegmentEndDirection = 18421u;
+
+// [function] Route_UpdateRouteAnimationSpecMult | void Route_UpdateRouteAnimationSpecMult(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_UpdateRouteAnimationSpecMult (callers=1)
+// RVAs: retail_167=0x00353E20, steam_167=0x00353C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_UpdateRouteAnimationSpecMult = 18424u;
+
 // [function] IC_Route_SetAGS | void __cdecl IC_Route_SetAGS(uint32_t routeHandle, uint32_t agsFlags)
 // [verified: script binding table] ScriptCore.Route::Route_SetAGS
 // RVAs: retail_167=0x00355790, steam_167=0x00355600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IC_Route_SetAGS = 18427u;
+
+// [function] Route_ResetCurrentPath | void Route_ResetCurrentPath(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_ResetCurrentPath (callers=5)
+// RVAs: retail_167=0x00356970, steam_167=0x00356840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_ResetCurrentPath = 18443u;
 
 // [function] IC_Route_ClearDestinationList | void __cdecl IC_Route_ClearDestinationList(uint32_t routeHandle)
 // [verified: script binding table] ScriptCore.Route::Route_ClearDestinationList
@@ -24022,6 +24667,21 @@ inline constexpr uint32_t IC_Route_ClearDestinationList = 18444u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003570C0, steam_167=0x00356F90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteGoal_Delete = 18445u;
+
+// [function] Route_BeginFollowingRouteAnimationSpec | uint8_t Route_BeginFollowingRouteAnimationSpec(int param_1,int param_2,int param_3,int param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_BeginFollowingRouteAnimationSpec (callers=1)
+// RVAs: retail_167=0x00357510, steam_167=0x003573E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_BeginFollowingRouteAnimationSpec = 18447u;
+
+// [function] Route_BeginFollowingRouteAnimationSpecMult | uint8_t Route_BeginFollowingRouteAnimationSpecMult(uint32_t param_1,uint8_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_BeginFollowingRouteAnimationSpecMult (callers=1)
+// RVAs: retail_167=0x00357590, steam_167=0x00357460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_BeginFollowingRouteAnimationSpecMult = 18448u;
+
+// [function] Route_ClearRoutePaths | void Route_ClearRoutePaths(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_ClearRoutePaths (callers=1)
+// RVAs: retail_167=0x003595A0, steam_167=0x00359510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_ClearRoutePaths = 18472u;
 
 // [function] PointDestination_ExpandCandidate | undefined4 PointDestination_ExpandCandidate(void * this, undefined4 param_1, void * param_2, undefined4 param_3, void * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24038,6 +24698,11 @@ inline constexpr uint32_t SlotArrayDestination_ExpandCandidates = 18474u;
 // RVAs: retail_167=0x0035BEF0, steam_167=0x0035BE60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RadialRangeDestination_ExpandCandidates = 18475u;
 
+// [function] Route_PopPath | uint32_t Route_PopPath(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_PopPath (callers=1)
+// RVAs: retail_167=0x0035D8F0, steam_167=0x0035D860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_PopPath = 18482u;
+
 // [function] RouteHost_BuildFollowerStartCandidate | int RouteHost_BuildFollowerStartCandidate(void * this, void * param_1, undefined4 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0035D9B0, steam_167=0x0035D920, ea_169=unmapped, origin_169=unmapped
@@ -24052,6 +24717,11 @@ inline constexpr uint32_t SlotGoals_ResizeWithUnitWeight = 18489u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00364350, steam_167=0x003642C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RouteHost_PlanFromExplicitStart = 18502u;
+
+// [function] Route_SubstitutePathsFromRoute | uint32_t Route_SubstitutePathsFromRoute(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_SubstitutePathsFromRoute (callers=1)
+// RVAs: retail_167=0x003644B0, steam_167=0x00364420, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_SubstitutePathsFromRoute = 18503u;
 
 // [function] IC_Route_Plan | void * __cdecl IC_Route_Plan(void *outPlanResult, uint32_t routeHandle)
 // [verified: script binding table] ScriptCore.Route::Route_Plan
@@ -24328,6 +24998,11 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_StreamHost = 18709u;
 // RVAs: retail_167=0x00374E80, steam_167=0x00374DC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t StreamHost_ResolveTaggedStreamAndCache = 18710u;
 
+// [function] StreamHost_CreateFromBuffer | int StreamHost_CreateFromBuffer(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_StreamHost_CreateFromBuffer (callers=4)
+// RVAs: retail_167=0x00374EC0, steam_167=0x00374E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamHost_CreateFromBuffer = 18711u;
+
 // [function] CloseStreamHandleAndInvalidateCache | undefined __stdcall DirectTargetOf_StreamHost_StreamHost_Close(uint param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00374EF0, steam_167=0x00374E30, ea_169=unmapped, origin_169=unmapped
@@ -24342,6 +25017,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_StreamHost = 18717u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00376980, steam_167=0x003766C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Swarm = 18720u;
+
+// [function] Swarm_SetEffectHeadlineTextureOverride | uint32_t Swarm_SetEffectHeadlineTextureOverride(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetEffectHeadlineTextureOverride (callers=1)
+// RVAs: retail_167=0x00376B80, steam_167=0x003768B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SetEffectHeadlineTextureOverride = 18723u;
 
 // [function] GetNativeRegistrationTable_VisualEffect | undefined __stdcall GetNativeRegistrationTable_VisualEffect(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24453,6 +25133,11 @@ inline constexpr uint32_t Sims3CustomButton_Create = 18808u;
 // RVAs: retail_167=0x0037F210, steam_167=0x0037EF70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3CustomDialog_Create = 18809u;
 
+// [function] UIManager_ToggleDebugLayoutNamesVisible | void UIManager_ToggleDebugLayoutNamesVisible(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UIManager_ToggleDebugLayoutNamesVisibleImpl (callers=1)
+// RVAs: retail_167=0x0037F410, steam_167=0x0037F130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIManager_ToggleDebugLayoutNamesVisible = 18811u;
+
 // [function] UiHost_ProcessWindowEvent | bool __thiscall UiHost_ProcessWindowEvent(void * this, void * windowInterface, void * eventMessage)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00380510, steam_167=0x003801E0, ea_169=unmapped, origin_169=unmapped
@@ -24498,10 +25183,25 @@ inline constexpr uint32_t GetNativeRegistrationTable_WeatherControl = 18838u;
 // RVAs: retail_167=0x00386570, steam_167=0x00386190, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_World = 18844u;
 
+// [function] World_GetNearestSwimmingPoint | uint32_t World_GetNearestSwimmingPoint(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetNearestSwimmingPoint (callers=1)
+// RVAs: retail_167=0x003889C0, steam_167=0x00388630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetNearestSwimmingPoint = 18846u;
+
+// [function] World_FindNearbyPointToSwimTo | uint32_t World_FindNearbyPointToSwimTo(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_FindNearbyPointToSwimTo (callers=1)
+// RVAs: retail_167=0x00388AC0, steam_167=0x00388730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_FindNearbyPointToSwimTo = 18848u;
+
 // [function] ResourceKeyQuad_Equals | bool __thiscall ResourceKeyQuad_Equals(pointer otherKeys)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003892B0, steam_167=0x00388F20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceKeyQuad_Equals = 18852u;
+
+// [function] World_WaitForDetailedLots | void World_WaitForDetailedLots(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_WaitForDetailedLots (callers=1)
+// RVAs: retail_167=0x003894A0, steam_167=0x00389100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_WaitForDetailedLots = 18858u;
 
 // [function] SimMsgCASFreeBuilder_DeletingDtor | void SimMsgCASFreeBuilder_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for SimMsgCASFreeBuilder
@@ -24517,6 +25217,11 @@ inline constexpr uint32_t SimMsgCASFreeBuilder_Create = 18866u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00389710, steam_167=0x00389370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DetailedLotMonitor_HasPendingLot = 18867u;
+
+// [function] World_CanSeePoint | uint32_t World_CanSeePoint(float *param_1,float *param_2,int param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_CanSeePointImpl (callers=1)
+// RVAs: retail_167=0x0038A5D0, steam_167=0x0038A230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_CanSeePoint = 18872u;
 
 // [function] IC_World_ObjectSetHiddenFlags | void __cdecl IC_World_ObjectSetHiddenFlags(uint64_t objectId, uint32_t hiddenFlags)
 // [verified: script binding table] ScriptCore.World::World_ObjectSetHiddenFlags
@@ -24567,6 +25272,11 @@ inline constexpr uint32_t World_StoreNamedCallbackForEvent = 18944u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00398970, steam_167=0x00398600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_World = 18947u;
+
+// [function] World_AddObjectToObjectManager | uint32_t World_AddObjectToObjectManager(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_AddObjectToObjectManagerImpl (callers=2)
+// RVAs: retail_167=0x00398CF0, steam_167=0x00398980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_AddObjectToObjectManager = 18957u;
 
 // [function] ObjectPlacement_AdmitCreatedOwner | undefined4 __cdecl ObjectPlacement_AdmitCreatedOwner(undefined4 param_1, undefined4 param_2, int param_3, int param_4, float param_5, float param_6, float param_7, undefined4 param_8, float param_9, float param_10, float param_11)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -24742,6 +25452,11 @@ inline constexpr uint32_t ShaderSystem_DeletingDtor = 19133u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003A1050, steam_167=0x003A0B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderTechnique_ResizePasses = 19138u;
+
+// [function] j_HashLowercasedCStringFNV1
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to HashLowercasedCStringFNV1 (0x003D00F0)
+// RVAs: retail_167=0x003A1220, steam_167=0x003A0CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_HashLowercasedCStringFNV1 = 19139u;
 
 // [function] ShaderSystem_Dtor | void __thiscall ShaderSystem_Dtor(void *this)
 // [verified: disassembly] Destructor for ShaderSystem_vtable
@@ -24973,6 +25688,11 @@ inline constexpr uint32_t SptTree_ReadLeafMeshSection = 19534u;
 // RVAs: retail_167=0x003C0290, steam_167=0x003C0050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_ParseTreeUserDataFields = 19544u;
 
+// [function] j_TreeRandom_NextGlobal
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to TreeRandom_NextGlobal (0x003C0C50)
+// RVAs: retail_167=0x003C0AA0, steam_167=0x003C0860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_TreeRandom_NextGlobal = 19553u;
+
 // [function] TreeRandom_UniformGlobal | float10 TreeRandom_UniformGlobal(float minimum, float maximum)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003C0B10, steam_167=0x003C08F0, ea_169=unmapped, origin_169=unmapped
@@ -25107,6 +25827,11 @@ inline constexpr uint32_t Hash_Fnv1CrtLowerUtf16Z = 19821u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D00F0, steam_167=0x003CFE70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HashLowercasedCStringFNV1 = 19824u;
+
+// [function] DeviceConfig_IsRegistryTelemetryEnabled | uint8_t ** DeviceConfig_IsRegistryTelemetryEnabled(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DeviceConfig_IsRegistryTelemetryEnabled (callers=1)
+// RVAs: retail_167=0x003D0720, steam_167=0x003D04A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DeviceConfig_IsRegistryTelemetryEnabled = 19837u;
 
 // [function] VariationWords_Lookup1999 | uint __cdecl VariationWords_Lookup1999(uint identity)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -25393,6 +26118,11 @@ inline constexpr uint32_t ResourceReferences_ResolveNarrowHandle = 19991u;
 // RVAs: retail_167=0x003D73F0, steam_167=0x003D71C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ReferenceStore_ReadResource = 19994u;
 
+// [function] j_ResourceReferences_RegisterKey
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ResourceReferences_RegisterKey (0x003D7070)
+// RVAs: retail_167=0x003D7460, steam_167=0x003D7230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ResourceReferences_RegisterKey = 19995u;
+
 // [function] ResourceReferences_ReadContextKey | undefined __thiscall ResourceReferences_ReadContextKey(void * param_1, undefined4 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003D7470, steam_167=0x003D7240, ea_169=unmapped, origin_169=unmapped
@@ -25578,6 +26308,11 @@ inline constexpr uint32_t XmlStreamAdapter_FindExactElement = 20133u;
 // RVAs: retail_167=0x003DBF00, steam_167=0x003DBC20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Service_AddRef = 20140u;
 
+// [function] World_SetMapTagStickToScreenBounds | void World_SetMapTagStickToScreenBounds(char param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetMapTagStickToScreenBoundsImpl (callers=3)
+// RVAs: retail_167=0x003DC0E0, steam_167=0x003DBE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetMapTagStickToScreenBounds = 20153u;
+
 // [function] BillboardEffect_Construct | void * __thiscall BillboardEffect_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor called by BillboardEffect_Create ('UI/UTFWin/Sims3::UI::BillboardEffect')
 // RVAs: retail_167=0x003DC820, steam_167=0x003DC540, ea_169=unmapped, origin_169=unmapped
@@ -25587,6 +26322,11 @@ inline constexpr uint32_t BillboardEffect_Construct = 20162u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::BillboardEffect'
 // RVAs: retail_167=0x003DC8E0, steam_167=0x003DC600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BillboardEffect_Create = 20164u;
+
+// [function] UIManager_AttachCameraFlashWinProc | void UIManager_AttachCameraFlashWinProc(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UIManager_AttachCameraFlashWinProcImpl (callers=1)
+// RVAs: retail_167=0x003DD520, steam_167=0x003DD260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIManager_AttachCameraFlashWinProc = 20183u;
 
 // [function] UICameraFlashRenderable_Create | uint32_t UICameraFlashRenderable_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs UI/CameraFlashRenderable (vt_UICameraFlashRenderable)
@@ -25608,6 +26348,11 @@ inline constexpr uint32_t CollectionsManagerService_Shutdown = 20199u;
 // RVAs: retail_167=0x003DEA40, steam_167=0x003DE710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CollectionsManagerService_Dtor = 20224u;
 
+// [function] UserToolUtils_ModifyCollectionInfo | uint32_t UserToolUtils_ModifyCollectionInfo(uint32_t param_1,uint32_t *param_2,uint32_t *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_ModifyCollectionInfoImpl (callers=1)
+// RVAs: retail_167=0x003DEB70, steam_167=0x003DE840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_ModifyCollectionInfo = 20226u;
+
 // [function] CollectionsManagerService_Construct | void * __thiscall CollectionsManagerService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for CollectionsManagerService (vt 0x00C1C058)
 // RVAs: retail_167=0x003DF110, steam_167=0x003DECF0, ea_169=unmapped, origin_169=unmapped
@@ -25618,6 +26363,11 @@ inline constexpr uint32_t CollectionsManagerService_Construct = 20235u;
 // RVAs: retail_167=0x003DF180, steam_167=0x003DED60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CollectionsManagerService_DeletingDtor = 20236u;
 
+// [function] UserToolUtils_GetCollectionPresetList | void UserToolUtils_GetCollectionPresetList(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_GetCollectionPresetListImpl (callers=1)
+// RVAs: retail_167=0x003DF600, steam_167=0x003DF1E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_GetCollectionPresetList = 20239u;
+
 // [function] CollectionsManagerService_Create | uint32_t CollectionsManagerService_Create(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates and registers CollectionsManagerService
 // RVAs: retail_167=0x003E0030, steam_167=0x003DFC10, ea_169=unmapped, origin_169=unmapped
@@ -25627,6 +26377,21 @@ inline constexpr uint32_t CollectionsManagerService_Create = 20247u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_CollectionsManagerService
 // RVAs: retail_167=0x003E00B0, steam_167=0x003DFC90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CollectionsManagerService_PreShutdown = 20248u;
+
+// [function] UserToolUtils_GetCollectionList | void UserToolUtils_GetCollectionList(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_GetCollectionListImpl (callers=1)
+// RVAs: retail_167=0x003E00C0, steam_167=0x003DFCA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_GetCollectionList = 20249u;
+
+// [function] UserToolUtils_CreateNewCollection | uint64_t UserToolUtils_CreateNewCollection(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_CreateNewCollectionImpl (callers=2)
+// RVAs: retail_167=0x003E0DA0, steam_167=0x003E0980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_CreateNewCollection = 20260u;
+
+// [function] UserToolUtils_DeleteCollection | void UserToolUtils_DeleteCollection(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_DeleteCollectionImpl (callers=2)
+// RVAs: retail_167=0x003E1040, steam_167=0x003E0C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_DeleteCollection = 20261u;
 
 // [function] CollectionsManagerService_Init | bool __thiscall CollectionsManagerService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_CollectionsManagerService
@@ -25697,6 +26462,11 @@ inline constexpr uint32_t Sims3CustomProxyControl_GetPropertyContext = 20281u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003E2DD0, steam_167=0x003E29B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiCustomControlFactory_Register = 20284u;
+
+// [function] UIManager_RegisterCustomControlDelegates | void UIManager_RegisterCustomControlDelegates(uint8_t param_1,uint16_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UIManager_RegisterCustomControlDelegatesImpl (callers=1)
+// RVAs: retail_167=0x003E33D0, steam_167=0x003E2FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIManager_RegisterCustomControlDelegates = 20294u;
 
 // [function] Sims3CustomProxyControl_Construct | void * __thiscall Sims3CustomProxyControl_Construct(void * this, uint typeIdentity)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -25833,6 +26603,11 @@ inline constexpr uint32_t CenterInParentLayout_Create = 20519u;
 // RVAs: retail_167=0x003E9D20, steam_167=0x003E9A40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HudLayout_Create = 20520u;
 
+// [function] UIManager_CullMapTagByPosition | void UIManager_CullMapTagByPosition(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UIManager_CullMapTagByPositionImpl (callers=1)
+// RVAs: retail_167=0x003E9F10, steam_167=0x003E9C30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UIManager_CullMapTagByPosition = 20525u;
+
 // [function] Stub_ReturnTrueAl | bool __cdecl Stub_ReturnTrueAl(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Shared no-op stub returning true (al = 1)
 // RVAs: retail_167=0x00113D50, steam_167=0x003EAEA0, ea_169=unmapped, origin_169=unmapped
@@ -25878,6 +26653,11 @@ inline constexpr uint32_t SerializationService_Shutdown = 20588u;
 // RVAs: retail_167=0x003ECE00, steam_167=0x003ECB10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SerializationService_Init = 20589u;
 
+// [function] World_UpdateMoodState | void World_UpdateMoodState(uint32_t param_1,char param_2,float param_3,float param_4,float param_5,int param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_UpdateMoodStateImpl (callers=1)
+// RVAs: retail_167=0x003EDDA0, steam_167=0x003EDAB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_UpdateMoodState = 20609u;
+
 // [function] DebugDebugUIMgrHook_Construct | void DebugDebugUIMgrHook_Construct(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_DebugDebugUIMgrHook (Debug/DebugUIMgrHook)
 // RVAs: retail_167=0x003EE360, steam_167=0x003EE0D0, ea_169=unmapped, origin_169=unmapped
@@ -25892,6 +26672,11 @@ inline constexpr uint32_t TriggerService_GetDependencies = 20641u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F0150, steam_167=0x003EFE10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiTriggerHooks_BuildAndDispatchWindowRecord = 20643u;
+
+// [function] GameUtils_InitSceneWindow | uint32_t GameUtils_InitSceneWindow(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_InitSceneWindowImpl (callers=2)
+// RVAs: retail_167=0x003F01A0, steam_167=0x003EFE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_InitSceneWindow = 20644u;
 
 // [function] TriggerService_Init | bool __thiscall TriggerService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_TriggerService
@@ -26673,6 +27458,11 @@ inline constexpr uint32_t SacsDriver_FindExistingActorWalker = 21050u;
 // RVAs: retail_167=0x00400010, steam_167=0x004004A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsDriver_FindParameterValue = 21051u;
 
+// [function] SACS_HasActor | bool SACS_HasActor(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SACS_HasActorImpl (callers=1)
+// RVAs: retail_167=0x004000C0, steam_167=0x00400550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACS_HasActor = 21055u;
+
 // [function] SacsDriver_CanPauseActor | bool __thiscall SacsDriver_CanPauseActor(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x004000E0, steam_167=0x00400570, ea_169=unmapped, origin_169=unmapped
@@ -26793,6 +27583,11 @@ inline constexpr uint32_t SacsDriver_AppendParameterValue = 21097u;
 // RVAs: retail_167=0x00401B00, steam_167=0x00401FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsDriver_FindOrCreateParameterValue = 21098u;
 
+// [function] SACS_SetParamString | void SACS_SetParamString(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SACS_SetParamStringImpl (callers=1)
+// RVAs: retail_167=0x00401B60, steam_167=0x00402010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACS_SetParamString = 21099u;
+
 // [function] SacsDriver_ReadHashOrDefinitionDefault | int __thiscall SacsDriver_ReadHashOrDefinitionDefault(void * this, int parameterKey, int missingDefault)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00401BA0, steam_167=0x00402050, ea_169=unmapped, origin_169=unmapped
@@ -26877,6 +27672,11 @@ inline constexpr uint32_t SacsDriver_CreateDefinedActorWalker = 21126u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00403C00, steam_167=0x004040B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SACS_LookupDestinationWalker_803c00 = 21127u;
+
+// [function] SACS_SetActor | void SACS_SetActor(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SACS_SetActorImpl (callers=2)
+// RVAs: retail_167=0x00403C60, steam_167=0x00404110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACS_SetActor = 21128u;
 
 // [function] SacsDriver_EnterActorState | undefined __thiscall SacsDriver_EnterActorState(int param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -26998,6 +27798,11 @@ inline constexpr uint32_t RoutingFootprint_ReadBase = 21200u;
 // RVAs: retail_167=0x00409570, steam_167=0x00409930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotFloorFootprint_BuildMaskPolygons = 21217u;
 
+// [function] World_IsWallVertexACorner | uint32_t World_IsWallVertexACorner(uint32_t param_1,uint32_t param_2,int param_3,int param_4,char param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_IsWallVertexACornerImpl (callers=1)
+// RVAs: retail_167=0x0040B310, steam_167=0x0040B6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_IsWallVertexACorner = 21228u;
+
 // [function] SlotPlacement_MatchesProductFlags | bool __thiscall SlotPlacement_MatchesProductFlags(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0040D4C0, steam_167=0x0040D840, ea_169=unmapped, origin_169=unmapped
@@ -27043,6 +27848,11 @@ inline constexpr uint32_t RoutingJob_DeletingDtor = 21386u;
 // RVAs: retail_167=0x0041AF00, steam_167=0x0041B2A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingJob_ExecuteAndAssembleSubpaths = 21398u;
 
+// [function] Route_SetLockKeys | void Route_SetLockKeys(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_SetLockKeys (callers=1)
+// RVAs: retail_167=0x0041CDB0, steam_167=0x0041D160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_SetLockKeys = 21410u;
+
 // [function] RoutingPath_GetFinalNodeEndpoint | undefined __thiscall RoutingPath_GetFinalNodeEndpoint(void * this, float * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0041D910, steam_167=0x0041DCB0, ea_169=unmapped, origin_169=unmapped
@@ -27057,6 +27867,11 @@ inline constexpr uint32_t PathLink_CanContinueToSuccessor = 21464u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0041F7A0, steam_167=0x0041FC30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectField_AddressB0 = 21473u;
+
+// [function] RouteManager_PlaceDestinationPoint | uint32_t RouteManager_PlaceDestinationPoint(uint32_t *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_PlaceDestinationPointImpl (callers=1)
+// RVAs: retail_167=0x00422510, steam_167=0x00422990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_PlaceDestinationPoint = 21519u;
 
 // [function] ObjectSlotResource_VSlot3 | void ObjectSlotResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for ObjectSlotResource
@@ -27088,6 +27903,11 @@ inline constexpr uint32_t ObjectSlotResourceFactory_VSlot14 = 21575u;
 // RVAs: retail_167=0x00428CF0, steam_167=0x004292D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingSystem_Get = 21579u;
 
+// [function] j_RoutingSystemService_Construct
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to RoutingSystemService_Construct (0x00435DC0)
+// RVAs: retail_167=0x00428D00, steam_167=0x004292E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_RoutingSystemService_Construct = 21580u;
+
 // [function] RoutingSystem_QueryHeightForLevel | float10 RoutingSystem_QueryHeightForLevel(void * param_1, float param_2, float param_3, int param_4, char param_5, char param_6)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00428E90, steam_167=0x00429470, ea_169=unmapped, origin_169=unmapped
@@ -27097,6 +27917,11 @@ inline constexpr uint32_t RoutingSystem_QueryHeightForLevel = 21586u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00429290, steam_167=0x00429890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_BuildTypedFootprintOwnerId = 21596u;
+
+// [function] RouteManager_RemovePrivateFootprint | uint32_t RouteManager_RemovePrivateFootprint(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_RemovePrivateFootprint (callers=2)
+// RVAs: retail_167=0x00429AC0, steam_167=0x0042A0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_RemovePrivateFootprint = 21604u;
 
 // [function] RoutingManager_FindMatchingPortalEndpoints | bool RoutingManager_FindMatchingPortalEndpoints(void * this, void * portals, ulonglong lotId, TS3WPortalXZLevel * start, TS3WPortalXZLevel * end, void * * outMatchIterator)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27142,6 +27967,11 @@ inline constexpr uint32_t RoutingManager_AddStairPortals = 21660u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00433230, steam_167=0x004336F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotRouting_RefreshLevelFootprints = 21680u;
+
+// [function] RouteManager_RemoveDiscourageFootprint | uint32_t RouteManager_RemoveDiscourageFootprint(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_RemoveDiscourageFootprint (callers=1)
+// RVAs: retail_167=0x004343A0, steam_167=0x00434860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_RemoveDiscourageFootprint = 21684u;
 
 // [function] RoutingSystemService_Init | bool __thiscall RoutingSystemService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_RoutingSystemService
@@ -27208,6 +28038,11 @@ inline constexpr uint32_t LocomotionSystemService_Init = 21952u;
 // RVAs: retail_167=0x00445D70, steam_167=0x00446840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AvoidanceBehaviour_DeletingDtor = 21953u;
 
+// [function] Route_GetPathDistanceRemaining | double Route_GetPathDistanceRemaining(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_GetPathDistanceRemaining (callers=3)
+// RVAs: retail_167=0x00447A30, steam_167=0x004484B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_GetPathDistanceRemaining = 21980u;
+
 // [function] AnimationController_SampleTotalMotionAndSpeed | float10 AnimationController_SampleTotalMotionAndSpeed(int * param_1, undefined4 * param_2, undefined4 * param_3, float * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00448810, steam_167=0x004492B0, ea_169=unmapped, origin_169=unmapped
@@ -27258,10 +28093,20 @@ inline constexpr uint32_t TS3W_AmbienceGlobalTick = 22199u;
 // RVAs: retail_167=0x004A38B0, steam_167=0x00461C50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsListener_OnControllerLoopedNoOp = 22207u;
 
+// [function] Audio_SetSoundProperty | void Audio_SetSoundProperty(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Audio_SetSoundPropertyImpl (callers=4)
+// RVAs: retail_167=0x00462E60, steam_167=0x004638F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_SetSoundProperty = 22254u;
+
 // [function] GetNativeDescriptorTypeName_Audio | char * __stdcall GetNativeDescriptorTypeName_Audio(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00463080, steam_167=0x00463B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Audio = 22255u;
+
+// [function] Audio_UpdateSoundArray | uint32_t Audio_UpdateSoundArray(int param_1,int param_2,int *param_3,int param_4,int *param_5,int param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Audio_UpdateSoundArrayImpl (callers=2)
+// RVAs: retail_167=0x00463D80, steam_167=0x00464810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_UpdateSoundArray = 22258u;
 
 // [function] GetNativeRegistrationTable_Audio | undefined __stdcall GetNativeRegistrationTable_Audio(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27287,6 +28132,11 @@ inline constexpr uint32_t Audio_HandleManagerEvent = 22296u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x004662C0, steam_167=0x00466CA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Audio_StoreSoundFinishedDelegate = 22301u;
+
+// [function] j_AudioFactories_Register
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to AudioFactories_Register (0x004BCE90)
+// RVAs: retail_167=0x00468460, steam_167=0x00468E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_AudioFactories_Register = 22333u;
 
 // [function] AudioService_Construct | void * __thiscall AudioService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for AudioService (vt 0x00C2A0B8)
@@ -27388,10 +28238,25 @@ inline constexpr uint32_t DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_Handl
 // RVAs: retail_167=0x004724D0, steam_167=0x00473030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_OnlineFeatures_OnlineFeaturesHost_HandlePromptForShareCredentialsResponse = 22565u;
 
+// [function] j_ves_icall_System_Environment_get_Platform
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ves_icall_System_Environment_get_Platform (0x00376990)
+// RVAs: retail_167=0x0047CF80, steam_167=0x0047DAF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ves_icall_System_Environment_get_Platform = 22749u;
+
 // [function] SIGSStartSimpleDownload_Construct | void SIGSStartSimpleDownload_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_SIGSStartSimpleDownload (SIGS/OnlineInformationManager/StartSimpleDownload)
 // RVAs: retail_167=0x00481830, steam_167=0x00482360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGSStartSimpleDownload_Construct = 22877u;
+
+// [function] DownloadContent_GetChallengeManifestEntry | uint32_t DownloadContent_GetChallengeManifestEntry(uint32_t param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_GetChallengeManifestEntry (callers=1)
+// RVAs: retail_167=0x00481950, steam_167=0x00482480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_GetChallengeManifestEntry = 22883u;
+
+// [function] DownloadContent_ManifestContainsChallengeGuid | uint32_t DownloadContent_ManifestContainsChallengeGuid(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_ManifestContainsChallengeGuid (callers=1)
+// RVAs: retail_167=0x00481A80, steam_167=0x004825B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_ManifestContainsChallengeGuid = 22884u;
 
 // [function] OnlineInformationService_Construct | void * __thiscall OnlineInformationService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for OnlineInformationService (vt 0x00C2DD0C)
@@ -27428,10 +28293,20 @@ inline constexpr uint32_t OnlineInformationService_Create = 22925u;
 // RVAs: retail_167=0x004827F0, steam_167=0x004832F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGSStartSimpleDownload_Create = 22927u;
 
+// [function] OnlineFeaturesHost_RequestStatusUpdate | uint32_t OnlineFeaturesHost_RequestStatusUpdate(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_RequestStatusUpdate (callers=2)
+// RVAs: retail_167=0x00482880, steam_167=0x00483380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_RequestStatusUpdate = 22928u;
+
 // [function] OnlineInformationService_Shutdown | void __thiscall OnlineInformationService_Shutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Shutdown (slot 6) in vt_OnlineInformationService
 // RVAs: retail_167=0x004838C0, steam_167=0x004843C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationService_Shutdown = 22956u;
+
+// [function] OnlineFeaturesHost_CheckConnectionURL | uint8_t OnlineFeaturesHost_CheckConnectionURL(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_CheckConnectionURL (callers=3)
+// RVAs: retail_167=0x00487410, steam_167=0x00487F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_CheckConnectionURL = 22997u;
 
 // [function] OnlineInformationManager_Init | void OnlineInformationManager_Init(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze/OnlineInformationManager initialization
@@ -27447,6 +28322,11 @@ inline constexpr uint32_t IntrusiveRefCount_IncrementMinus4_889AF0 = 23031u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_OnlineInformationService
 // RVAs: retail_167=0x00489DE0, steam_167=0x0048AA10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationService_Init = 23039u;
+
+// [function] OnlineFeaturesHost_GetStoreManifestFile | void OnlineFeaturesHost_GetStoreManifestFile(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_GetStoreManifestFile (callers=1)
+// RVAs: retail_167=0x0048D6D0, steam_167=0x0048E300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_GetStoreManifestFile = 23067u;
 
 // [function] TelemetryService_Register | void TelemetryService_Register(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates and registers TelemetryService
@@ -27472,6 +28352,11 @@ inline constexpr uint32_t TelemetryService_Shutdown = 23167u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_TelemetryService
 // RVAs: retail_167=0x004926B0, steam_167=0x00493210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TelemetryService_DeletingDtor = 23168u;
+
+// [function] OnlineFeaturesHost_LogTelemetryEvent | void OnlineFeaturesHost_LogTelemetryEvent(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_LogTelemetryEvent (callers=3)
+// RVAs: retail_167=0x00492A80, steam_167=0x004935E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesHost_LogTelemetryEvent = 23172u;
 
 // [function] AudioEmitter_UpdateSpatialProperties | undefined4 __fastcall AudioEmitter_UpdateSpatialProperties(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29448,6 +30333,11 @@ inline constexpr uint32_t AnimationComponent_GetDescriptor = 25723u;
 // RVAs: retail_167=0x0053C900, steam_167=0x0053DED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationComponent_DescriptorCallback4 = 25724u;
 
+// [function] SACS_SetClipInterruptible | void SACS_SetClipInterruptible(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SACS_SetClipInterruptibleImpl (callers=1)
+// RVAs: retail_167=0x0053CA20, steam_167=0x0053DFF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACS_SetClipInterruptible = 25732u;
+
 // [function] AnimationComponentInterface_StopAll | undefined AnimationComponentInterface_StopAll(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053CA90, steam_167=0x0053E060, ea_169=unmapped, origin_169=unmapped
@@ -29457,6 +30347,11 @@ inline constexpr uint32_t AnimationComponentInterface_StopAll = 25734u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0053CAD0, steam_167=0x0053E0A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationComponent_SetForce = 25735u;
+
+// [function] World_ObjectResetBindPose | void World_ObjectResetBindPose(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectResetBindPose (callers=4)
+// RVAs: retail_167=0x0053CBF0, steam_167=0x0053E1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectResetBindPose = 25740u;
 
 // [function] AnimationComponentRuntime_Construct | void * AnimationComponentRuntime_Construct(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29547,6 +30442,11 @@ inline constexpr uint32_t AudioComponent_DescriptorCallback4 = 25830u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00541F00, steam_167=0x005434D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ComponentDependency_HasTransform = 25831u;
+
+// [function] Audio_MuteAllObjectSounds | void Audio_MuteAllObjectSounds(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Audio_MuteAllObjectSoundsImpl (callers=1)
+// RVAs: retail_167=0x00541F90, steam_167=0x00543560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Audio_MuteAllObjectSounds = 25835u;
 
 // [function] ObjectSound_Deactivate | bool ObjectSound_Deactivate(void * this, uint unusedEventWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29653,6 +30553,31 @@ inline constexpr uint32_t ObjectSound_RegisterOwnerEventHandlers = 25865u;
 // RVAs: retail_167=0x00543630, steam_167=0x00544BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EffectComponent_GetDescriptor = 25866u;
 
+// [function] Swarm_StartVisualEffect | uint32_t Swarm_StartVisualEffect(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_StartVisualEffect (callers=10)
+// RVAs: retail_167=0x00543640, steam_167=0x00544BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_StartVisualEffect = 25867u;
+
+// [function] Swarm_StopVisualEffect | void Swarm_StopVisualEffect(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_StopVisualEffect (callers=9)
+// RVAs: retail_167=0x005436B0, steam_167=0x00544C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_StopVisualEffect = 25868u;
+
+// [function] Swarm_HasEffectStarted | uint8_t Swarm_HasEffectStarted(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_HasEffectStarted (callers=5)
+// RVAs: retail_167=0x00543720, steam_167=0x00544CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_HasEffectStarted = 25869u;
+
+// [function] Swarm_SetNeverHide | void Swarm_SetNeverHide(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetNeverHide (callers=1)
+// RVAs: retail_167=0x00543730, steam_167=0x00544CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SetNeverHide = 25870u;
+
+// [function] Swarm_SetPickOverriderId | void Swarm_SetPickOverriderId(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetPickOverriderId (callers=1)
+// RVAs: retail_167=0x00543790, steam_167=0x00544D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SetPickOverriderId = 25871u;
+
 // [function] EffectComponent_DescriptorCallback4
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[4] (DescriptorCallback4) for EffectComponent
 // RVAs: retail_167=0x00543AC0, steam_167=0x00545070, ea_169=unmapped, origin_169=unmapped
@@ -29667,6 +30592,16 @@ inline constexpr uint32_t Effect_OnVisualStateChanged = 25878u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for EffectComponent
 // RVAs: retail_167=0x00543F50, steam_167=0x005454D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EffectComponent_DeletingDtor = 25892u;
+
+// [function] Swarm_SetTargetObjectAndSlotOrBone | uint32_t Swarm_SetTargetObjectAndSlotOrBone(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,char param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetTargetObjectAndSlotOrBone (callers=1)
+// RVAs: retail_167=0x00544070, steam_167=0x005455F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SetTargetObjectAndSlotOrBone = 25895u;
+
+// [function] Swarm_SetAutoDestroy | void Swarm_SetAutoDestroy(int param_1,int *param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetAutoDestroy (callers=6)
+// RVAs: retail_167=0x005445A0, steam_167=0x00545AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Swarm_SetAutoDestroy = 25901u;
 
 // [function] EffectComponent_RegisterEvents
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for EffectComponent
@@ -29708,10 +30643,30 @@ inline constexpr uint32_t FootprintComponent_NextPolygonByRuntimeFlags = 25922u;
 // RVAs: retail_167=0x00546280, steam_167=0x00547780, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintPolygonVector_Clear = 25930u;
 
+// [function] RouteManager_FootprintHasLockKey | bool RouteManager_FootprintHasLockKey(uint32_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_FootprintHasLockKey (callers=1)
+// RVAs: retail_167=0x005462C0, steam_167=0x00547800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_FootprintHasLockKey = 25932u;
+
+// [function] RouteManager_FootprintRemoveLockKey | void RouteManager_FootprintRemoveLockKey(uint8_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_FootprintRemoveLockKey (callers=1)
+// RVAs: retail_167=0x00546490, steam_167=0x005479D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_FootprintRemoveLockKey = 25936u;
+
 // [function] FootprintComponent_ComputeResourceHash | undefined8 __thiscall FootprintComponent_ComputeResourceHash(void * this, uint param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00546890, steam_167=0x00547DD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FootprintComponent_ComputeResourceHash = 25941u;
+
+// [function] RouteManager_FootprintSetLockKeys | void RouteManager_FootprintSetLockKeys(int param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_FootprintSetLockKeys (callers=1)
+// RVAs: retail_167=0x00546A60, steam_167=0x00547FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_FootprintSetLockKeys = 25942u;
+
+// [function] RouteManager_FootprintAddLockKey | void RouteManager_FootprintAddLockKey(uint8_t param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_FootprintAddLockKey (callers=1)
+// RVAs: retail_167=0x00546B10, steam_167=0x00548050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_FootprintAddLockKey = 25943u;
 
 // [function] FootprintPolygonVector_CollectByFlagsAndLevel | bool FootprintPolygonVector_CollectByFlagsAndLevel(int * param_1, int * param_2, undefined4 * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29783,6 +30738,16 @@ inline constexpr uint32_t LightingComponent_ReadSavedResourceAndControls = 25964
 // RVAs: retail_167=0x00547CE0, steam_167=0x00549220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingComponent_QueueResourceKey = 25965u;
 
+// [function] World_LightGetDimmer | double World_LightGetDimmer(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LightGetDimmerImpl (callers=2)
+// RVAs: retail_167=0x005DE4E0, steam_167=0x005492F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LightGetDimmer = 25967u;
+
+// [function] World_LightSetDimmer | void World_LightSetDimmer(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LightSetDimmerImpl (callers=1)
+// RVAs: retail_167=0x00547DB0, steam_167=0x00549300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LightSetDimmer = 25968u;
+
 // [function] LightingComponent_DeletingDtor | uint32_t LightingComponent_DeletingDtor(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for LightingComponent
 // RVAs: retail_167=0x00547E80, steam_167=0x005493B0, ea_169=unmapped, origin_169=unmapped
@@ -29797,6 +30762,11 @@ inline constexpr uint32_t LightingComponent_InitializeResourceFromParameters = 2
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00547F20, steam_167=0x00549450, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingComponent_QueueResourceAndReplayControls = 25972u;
+
+// [function] World_LightSetColor | void World_LightSetColor(float param_1,float param_2,float param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LightSetColorImpl (callers=1)
+// RVAs: retail_167=0x00548190, steam_167=0x005496C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LightSetColor = 25978u;
 
 // [function] LightingComponent_RegisterEvents
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for LightingComponent
@@ -29832,6 +30802,11 @@ inline constexpr uint32_t ModelComponent_EnqueueSceneEntry = 25995u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00548B00, steam_167=0x0054A030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ModelComponent_PublishRenderFlagsOverride = 25997u;
+
+// [function] Objects_EnableDropShadow | void Objects_EnableDropShadow(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Objects_EnableDropShadow (callers=1)
+// RVAs: retail_167=0x00548BE0, steam_167=0x0054A110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_EnableDropShadow = 25999u;
 
 // [function] ModelComponent_SetRenderFlagsOverride | undefined __thiscall ModelComponent_SetRenderFlagsOverride(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29912,6 +30887,11 @@ inline constexpr uint32_t PhysicsComponent_GetDescriptor = 26053u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[4] (DescriptorCallback4) for PhysicsComponent
 // RVAs: retail_167=0x0054C430, steam_167=0x0054D9D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PhysicsComponent_DescriptorCallback4 = 26054u;
+
+// [function] Objects_SetVisibleForLOS | void Objects_SetVisibleForLOS(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Objects_SetVisibleForLOS (callers=1)
+// RVAs: retail_167=0x0054C4F0, steam_167=0x0054DAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Objects_SetVisibleForLOS = 26059u;
 
 // [function] Physics_OnVisualStateChanged | bool Physics_OnVisualStateChanged(void * object, char * summary3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30008,6 +30988,11 @@ inline constexpr uint32_t Sim_OnOpacityTransition = 26134u;
 // RVAs: retail_167=0x0054F3E0, steam_167=0x005509D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimComponent_LoadModelAndSetBoundsOverride = 26137u;
 
+// [function] CASUtils_SetBodyShapeInGameObject | void CASUtils_SetBodyShapeInGameObject(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_SetBodyShapeInGameObjectImpl (callers=1)
+// RVAs: retail_167=0x0054F610, steam_167=0x00550C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_SetBodyShapeInGameObject = 26139u;
+
 // [function] SimComponent_RegisterEvents
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for SimComponent
 // RVAs: retail_167=0x0054FB80, steam_167=0x00551130, ea_169=unmapped, origin_169=unmapped
@@ -30043,6 +31028,11 @@ inline constexpr uint32_t SlotComponent_FindFirstNameWord = 26165u;
 // RVAs: retail_167=0x00550200, steam_167=0x005517B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotComponent_FindBoneBindingByIdentifier = 26166u;
 
+// [function] Slots_GetContainedObject | int Slots_GetContainedObject(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Slots_GetContainedObjectImpl (callers=1)
+// RVAs: retail_167=0x005502E0, steam_167=0x00551890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Slots_GetContainedObject = 26169u;
+
 // [function] SlotComponent_SetFlagMaskByName | bool SlotComponent_SetFlagMaskByName(void * this, uint nameWord, uint mask, byte enabled)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00550350, steam_167=0x00551900, ea_169=unmapped, origin_169=unmapped
@@ -30062,6 +31052,11 @@ inline constexpr uint32_t SlotComponent_ClearRecordStorage = 26176u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00550950, steam_167=0x00551F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotComponent_FindFirstNameWordThunk = 26179u;
+
+// [function] j_SlotComponent_FindBoneBindingByIdentifier
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to SlotComponent_FindBoneBindingByIdentifier (0x00550200)
+// RVAs: retail_167=0x00550960, steam_167=0x00551F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_SlotComponent_FindBoneBindingByIdentifier = 26180u;
 
 // [function] SlotComponent_ProjectResource | void SlotComponent_ProjectResource(void * this, byte * resourcePayload, byte resetState)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30133,10 +31128,25 @@ inline constexpr uint32_t SteeringComponent_DescriptorCallback4 = 26218u;
 // RVAs: retail_167=0x00552050, steam_167=0x00553600, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SteeringComponent_DeletingDtor = 26219u;
 
+// [function] RouteManager_SetSteeringOption | void RouteManager_SetSteeringOption(uint32_t param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_SetSteeringOption (callers=1)
+// RVAs: retail_167=0x005520F0, steam_167=0x005536A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_SetSteeringOption = 26223u;
+
+// [function] RouteManager_SetTravellingEventInterval | void RouteManager_SetTravellingEventInterval(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_SetTravellingEventInterval (callers=1)
+// RVAs: retail_167=0x00552240, steam_167=0x005537F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_SetTravellingEventInterval = 26230u;
+
 // [function] Steering_SelectBodyClassId | int __cdecl Steering_SelectBodyClassId(undefined4 param_1, int param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00552260, steam_167=0x00553810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Steering_SelectBodyClassId = 26231u;
+
+// [function] RouteManager_ResetSteering | void RouteManager_ResetSteering(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_ResetSteering (callers=1)
+// RVAs: retail_167=0x005537B0, steam_167=0x00554D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_ResetSteering = 26276u;
 
 // [function] Steering_InitializeKindFromObjectParameters | undefined4 __thiscall Steering_InitializeKindFromObjectParameters(void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30148,10 +31158,25 @@ inline constexpr uint32_t Steering_InitializeKindFromObjectParameters = 26279u;
 // RVAs: retail_167=0x00554660, steam_167=0x00555C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Steering_InvokeManagedStairsCompleted = 26289u;
 
+// [function] RouteManager_SetCarSpeed | void RouteManager_SetCarSpeed(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_SetCarSpeed (callers=1)
+// RVAs: retail_167=0x00554820, steam_167=0x00555DF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_SetCarSpeed = 26290u;
+
+// [function] RouteManager_SetCarAcceleration | void RouteManager_SetCarAcceleration(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_SetCarAcceleration (callers=1)
+// RVAs: retail_167=0x005548B0, steam_167=0x00555E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_SetCarAcceleration = 26291u;
+
 // [function] Steering_BeginAnimatedStairs | uint Steering_BeginAnimatedStairs(void * this, void * request)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005549E0, steam_167=0x00555FB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Steering_BeginAnimatedStairs = 26294u;
+
+// [function] RouteManager_SetDebugIdentifier | void RouteManager_SetDebugIdentifier(char *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_RouteManager_SetDebugIdentifier (callers=1)
+// RVAs: retail_167=0x00554C00, steam_167=0x005561D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RouteManager_SetDebugIdentifier = 26297u;
 
 // [function] SteeringComponent_Construct | void * SteeringComponent_Construct(void * this, void * ownerObject)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30303,6 +31328,11 @@ inline constexpr uint32_t TransformComponent_OnObjectAttached = 26361u;
 // RVAs: retail_167=0x00558D90, steam_167=0x0055A360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransformComponent_AttachToSlotPoint = 26362u;
 
+// [function] Slots_DetachFromParent | uint8_t Slots_DetachFromParent(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Slots_DetachFromParentImpl (callers=5)
+// RVAs: retail_167=0x005595B0, steam_167=0x0055AB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Slots_DetachFromParent = 26363u;
+
 // [function] TransformContext_ResolveQueuedAttachments | undefined4 __fastcall TransformContext_ResolveQueuedAttachments(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005595D0, steam_167=0x0055ABA0, ea_169=unmapped, origin_169=unmapped
@@ -30388,6 +31418,11 @@ inline constexpr uint32_t TreeComponent_HasLeafDropPoints = 26397u;
 // RVAs: retail_167=0x0055A9A0, steam_167=0x0055C030, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TreeComponent_ReloadTemplateAndInitializePrimitives = 26403u;
 
+// [function] World_TreesWithinRadialRange | int World_TreesWithinRadialRange(uint32_t param_1,uint32_t param_2,float *param_3,float param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_TreesWithinRadialRangeImpl (callers=1)
+// RVAs: retail_167=0x0055AC90, steam_167=0x0055C320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_TreesWithinRadialRange = 26406u;
+
 // [function] TreeComponent_CombineCluster | undefined4 __thiscall TreeComponent_CombineCluster(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055B110, steam_167=0x0055C810, ea_169=unmapped, origin_169=unmapped
@@ -30453,6 +31488,16 @@ inline constexpr uint32_t VisualState_WriteSavedComponentState = 26452u;
 // RVAs: retail_167=0x0055DC50, steam_167=0x0055F290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VisualState_ReadVersionedComponentState = 26453u;
 
+// [function] World_ObjectPropagateFade | void World_ObjectPropagateFade(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectPropagateFade (callers=1)
+// RVAs: retail_167=0x0055DE40, steam_167=0x0055F480, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectPropagateFade = 26456u;
+
+// [function] World_ObjectSetNeverFade | void World_ObjectSetNeverFade(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetNeverFade (callers=1)
+// RVAs: retail_167=0x0055DE90, steam_167=0x0055F4D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetNeverFade = 26457u;
+
 // [function] VisualState_SetTintTransition | void VisualState_SetTintTransition(void * this, uint toRGB, float duration, uint fromRGB, byte explicitFrom)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055DEE0, steam_167=0x0055F520, ea_169=unmapped, origin_169=unmapped
@@ -30462,6 +31507,11 @@ inline constexpr uint32_t VisualState_SetTintTransition = 26458u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055DF40, steam_167=0x0055F580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VisualState_SetOpacityTransition = 26459u;
+
+// [function] World_ObjectSetMaterial | void World_ObjectSetMaterial(float param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetMaterial (callers=1)
+// RVAs: retail_167=0x0055E030, steam_167=0x0055F670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetMaterial = 26460u;
 
 // [function] ObjectLightRig_StoreCustomKeyAndNotify | undefined __thiscall ObjectLightRig_StoreCustomKeyAndNotify(void * this, int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30473,15 +31523,35 @@ inline constexpr uint32_t ObjectLightRig_StoreCustomKeyAndNotify = 26461u;
 // RVAs: retail_167=0x0055E0A0, steam_167=0x0055F6E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VisualState_SetGhostRequestAndNotify = 26462u;
 
+// [function] World_BurninateWindow | void World_BurninateWindow(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_BurninateWindowImpl (callers=1)
+// RVAs: retail_167=0x0055E0E0, steam_167=0x0055F720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_BurninateWindow = 26463u;
+
+// [function] World_ScratchObject | void World_ScratchObject(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ScratchObjectImpl (callers=1)
+// RVAs: retail_167=0x0055E100, steam_167=0x0055F740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ScratchObject = 26464u;
+
 // [function] Seasons_TestObjectSnowEnableBits | bool __thiscall Seasons_TestObjectSnowEnableBits(void *this,char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055E120, steam_167=0x0055F760, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_TestObjectSnowEnableBits = 26465u;
 
+// [function] World_ObjectSetSculptureType | void World_ObjectSetSculptureType(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetSculptureType (callers=1)
+// RVAs: retail_167=0x0055E140, steam_167=0x0055F780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetSculptureType = 26466u;
+
 // [function] RugComponent_NotifyLayerChanged | undefined RugComponent_NotifyLayerChanged(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055E170, steam_167=0x0055F7B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RugComponent_NotifyLayerChanged = 26467u;
+
+// [function] World_ObjectSetDoNotDrawModel | void World_ObjectSetDoNotDrawModel(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetDoNotDrawModel (callers=1)
+// RVAs: retail_167=0x0055E1D0, steam_167=0x0055F810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetDoNotDrawModel = 26468u;
 
 // [function] VisualState_EnqueueGeometryStateByGuid | void VisualState_EnqueueGeometryStateByGuid(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30502,6 +31572,21 @@ inline constexpr uint32_t SetVisualStateBaseVisibility = 26482u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055E690, steam_167=0x0055FCF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_PublishObjectSnowDisableState = 26485u;
+
+// [function] World_ObjectSetVisualOverride | void World_ObjectSetVisualOverride(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetVisualOverride (callers=1)
+// RVAs: retail_167=0x0055E840, steam_167=0x0055FEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetVisualOverride = 26486u;
+
+// [function] World_ObjectRemoveVisualOverride | void World_ObjectRemoveVisualOverride(uint16_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectRemoveVisualOverride (callers=1)
+// RVAs: retail_167=0x0055E860, steam_167=0x0055FEC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectRemoveVisualOverride = 26487u;
+
+// [function] World_ObjectSetGeometryVisibilityState | void World_ObjectSetGeometryVisibilityState(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetGeometryVisibilityState (callers=3)
+// RVAs: retail_167=0x0055E890, steam_167=0x0055FEF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetGeometryVisibilityState = 26488u;
 
 // [function] RefreshVisualStateParentVisibility
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30543,6 +31628,11 @@ inline constexpr uint32_t Seasons_SetObjectSnowDisableSource = 26509u;
 // RVAs: retail_167=0x0055F890, steam_167=0x00560EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t VisualState_PublishSelectedObjectCommands = 26510u;
 
+// [function] World_ObjectSetCurrentLotFlag | void World_ObjectSetCurrentLotFlag(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetCurrentLotFlag (callers=4)
+// RVAs: retail_167=0x0055F930, steam_167=0x00560F90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetCurrentLotFlag = 26511u;
+
 // [function] VisualState_HandleRegisteredObjectEvent | bool VisualState_HandleRegisteredObjectEvent(void * object, void * eventPayload)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0055FA20, steam_167=0x00561080, ea_169=unmapped, origin_169=unmapped
@@ -30562,6 +31652,11 @@ inline constexpr uint32_t VisualState_RegisterObjectEventListeners = 26520u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000DAC30, steam_167=0x005613E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Camera_SetProjectionMode = 26521u;
+
+// [function] Camera_GetLODInterestPosition | int Camera_GetLODInterestPosition(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_GetLODInterestPosition (callers=9)
+// RVAs: retail_167=0x0055FDA0, steam_167=0x00561400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_GetLODInterestPosition = 26523u;
 
 // [function] Camera_SetOrthographicWidth | undefined __thiscall Camera_SetOrthographicWidth(void * this, float param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30688,6 +31783,11 @@ inline constexpr uint32_t CameraService_GetDependencies = 26706u;
 // RVAs: retail_167=0x00569BF0, steam_167=0x0056B3B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraService_Shutdown = 26707u;
 
+// [function] Camera_LoadTuning | void Camera_LoadTuning(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_LoadTuning (callers=1)
+// RVAs: retail_167=0x00569DC0, steam_167=0x0056B580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_LoadTuning = 26711u;
+
 // [function] CameraManager_LoadRotationPreferences | void __fastcall CameraManager_LoadRotationPreferences(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00569F60, steam_167=0x0056B730, ea_169=unmapped, origin_169=unmapped
@@ -30723,6 +31823,16 @@ inline constexpr uint32_t CameraService_Init = 26743u;
 // RVAs: retail_167=0x0056AB50, steam_167=0x0056C2F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraService_SimUpdate = 26744u;
 
+// [function] Camera_SetControllerType | void Camera_SetControllerType(void *param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_SetControllerType (callers=6)
+// RVAs: retail_167=0x0056B060, steam_167=0x0056C800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_SetControllerType = 26753u;
+
+// [function] Camera_StartFlyThrough | void Camera_StartFlyThrough(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_StartFlyThrough (callers=1)
+// RVAs: retail_167=0x0056B230, steam_167=0x0056C9D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_StartFlyThrough = 26755u;
+
 // [function] CameraService_Update | void __thiscall CameraService_Update(void *this, float dt, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_CameraService
 // RVAs: retail_167=0x0056C430, steam_167=0x0056DBD0, ea_169=unmapped, origin_169=unmapped
@@ -30753,6 +31863,21 @@ inline constexpr uint32_t MainCamera_SetRotatingAndCapture = 26812u;
 // RVAs: retail_167=0x0056FF80, steam_167=0x005716B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MainCamera_EnableSkyPitchImmediate = 26813u;
 
+// [function] Camera_GetRegularZoomLimits | void Camera_GetRegularZoomLimits(uint32_t *param_1,uint32_t *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_GetRegularZoomLimits (callers=1)
+// RVAs: retail_167=0x0056FFE0, steam_167=0x00571710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_GetRegularZoomLimits = 26815u;
+
+// [function] Camera_SetGameEntryMode | void Camera_SetGameEntryMode(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_SetGameEntryMode (callers=1)
+// RVAs: retail_167=0x00570090, steam_167=0x005717C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_SetGameEntryMode = 26818u;
+
+// [function] Camera_SetTutorialMode | void Camera_SetTutorialMode(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_SetTutorialMode (callers=1)
+// RVAs: retail_167=0x005700A0, steam_167=0x005717D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_SetTutorialMode = 26819u;
+
 // [function] GameplayCamera_AdjustZoomRateNearBounds | float10 __thiscall GameplayCamera_AdjustZoomRateNearBounds (void *param_1,float inputZoomRate,float zoomDistance,float distanceFraction, float minimumZoom,float maximumZoom)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005700D0, steam_167=0x00571800, ea_169=unmapped, origin_169=unmapped
@@ -30762,6 +31887,11 @@ inline constexpr uint32_t GameplayCamera_AdjustZoomRateNearBounds = 26822u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00570240, steam_167=0x00571970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MainCamera_EvaluatePitchLimitsAtZoom = 26823u;
+
+// [function] Camera_SetOnStairs | void Camera_SetOnStairs(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_SetOnStairs (callers=1)
+// RVAs: retail_167=0x005704D0, steam_167=0x00571C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_SetOnStairs = 26826u;
 
 // [function] GameplayCamera_ApplyNativeTuning | void __thiscall GameplayCamera_ApplyNativeTuning(void *this,undefined4 *param_1,int param_2,undefined1 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30783,6 +31913,11 @@ inline constexpr uint32_t GameplayCamera_GetYawDegrees = 26835u;
 // RVAs: retail_167=0x00571480, steam_167=0x00572B70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GameplayCamera_QueryGroundHeight = 26845u;
 
+// [function] Camera_EnableHouseboatFollow | void Camera_EnableHouseboatFollow(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_EnableHouseboatFollow (callers=2)
+// RVAs: retail_167=0x00571C50, steam_167=0x00573340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_EnableHouseboatFollow = 26847u;
+
 // [function] MainCamera_Construct | undefined4 * __fastcall MainCamera_Construct(undefined4 *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00572450, steam_167=0x00573B40, ea_169=unmapped, origin_169=unmapped
@@ -30792,6 +31927,21 @@ inline constexpr uint32_t MainCamera_Construct = 26852u;
 // [verified: disassembly] Destructor for vt_CameraControllerMain
 // RVAs: retail_167=0x00572BF0, steam_167=0x005742E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraControllerMain_Dtor = 26858u;
+
+// [function] Camera_RequestLerpToZoomAndRotation | void Camera_RequestLerpToZoomAndRotation(float param_1,float param_2,float param_3,float param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_RequestLerpToZoomAndRotation (callers=6)
+// RVAs: retail_167=0x005732D0, steam_167=0x005749C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_RequestLerpToZoomAndRotation = 26862u;
+
+// [function] Camera_EnableMapViewMode | void Camera_EnableMapViewMode(uint32_t param_1,char param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_EnableMapViewMode (callers=2)
+// RVAs: retail_167=0x005739D0, steam_167=0x005750C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_EnableMapViewMode = 26864u;
+
+// [function] Camera_DisableMapViewMode | void Camera_DisableMapViewMode(uint32_t param_1,uint32_t param_2,uint32_t param_3,char param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_DisableMapViewMode (callers=2)
+// RVAs: retail_167=0x00573B60, steam_167=0x00575250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_DisableMapViewMode = 26865u;
 
 // [function] CameraControllerMain_DeletingDtor | void * __thiscall CameraControllerMain_DeletingDtor(void *this, uint32_t flags)
 // [verified: disassembly] Scalar deleting destructor in vt_CameraControllerMain
@@ -30813,6 +31963,16 @@ inline constexpr uint32_t GameplayCamera_CommitFramePose = 26879u;
 // RVAs: retail_167=0x005751E0, steam_167=0x005768D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MainCamera_ApplyObjectFollow = 26880u;
 
+// [function] Camera_TetherToLot | void Camera_TetherToLot(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_TetherToLot (callers=2)
+// RVAs: retail_167=0x005752C0, steam_167=0x005769B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_TetherToLot = 26881u;
+
+// [function] Camera_TetherToObject | void Camera_TetherToObject(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_TetherToObject (callers=1)
+// RVAs: retail_167=0x00575390, steam_167=0x00576A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_TetherToObject = 26882u;
+
 // [function] GameplayCamera_UpdateNativeFrame | void __thiscall GameplayCamera_UpdateNativeFrame(void *this,float deltaSeconds,char param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005758D0, steam_167=0x00576FC0, ea_169=unmapped, origin_169=unmapped
@@ -30822,6 +31982,11 @@ inline constexpr uint32_t GameplayCamera_UpdateNativeFrame = 26887u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00578B20, steam_167=0x0057A210, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MainCamera_EnableObjectFollowById = 26888u;
+
+// [function] Camera_Lock | void Camera_Lock(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Camera_Lock (callers=1)
+// RVAs: retail_167=0x00578BA0, steam_167=0x0057A290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Camera_Lock = 26889u;
 
 // [function] AlternateCamera_EnableObjectFollowById | undefined __thiscall AlternateCamera_EnableObjectFollowById(undefined4 objectIdLow, undefined4 objectIdHigh, undefined4 * offsetWords)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -30978,10 +32143,20 @@ inline constexpr uint32_t DownloadContent_AcquireTravelBinDatabase = 27487u;
 // RVAs: retail_167=0x001E6050, steam_167=0x005A32B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DbpfIndex_FindBucketNode = 27489u;
 
+// [function] DownloadContent_DeleteExportBinPackage | uint32_t DownloadContent_DeleteExportBinPackage(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_DeleteExportBinPackageImpl (callers=4)
+// RVAs: retail_167=0x005A3090, steam_167=0x005A4A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_DeleteExportBinPackage = 27520u;
+
 // [function] LibraryBin_FormatPackageRecord | undefined __stdcall LibraryBin_FormatPackageRecord(int * param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005A3230, steam_167=0x005A4BD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LibraryBin_FormatPackageRecord = 27521u;
+
+// [function] DownloadContent_HideExportBinPackage | uint32_t DownloadContent_HideExportBinPackage(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_HideExportBinPackageImpl (callers=1)
+// RVAs: retail_167=0x005A3D60, steam_167=0x005A5700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_HideExportBinPackage = 27532u;
 
 // [function] ExportBinService_Dtor | void __thiscall ExportBinService_Dtor(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by ExportBinService_DeletingDtor
@@ -31007,6 +32182,11 @@ inline constexpr uint32_t ExportBinService_DeletingDtor = 27547u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates and registers ExportBinService
 // RVAs: retail_167=0x005A48A0, steam_167=0x005A6240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExportBinService_Create = 27548u;
+
+// [function] DownloadContent_GetExportBinPackageNames | void DownloadContent_GetExportBinPackageNames(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_GetExportBinPackageNamesImpl (callers=1)
+// RVAs: retail_167=0x005A4920, steam_167=0x005A62C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_GetExportBinPackageNames = 27549u;
 
 // [function] LibraryBin_AddPackageAndClassifyProvenance | undefined4 __stdcall LibraryBin_AddPackageAndClassifyProvenance(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31153,6 +32333,11 @@ inline constexpr uint32_t Sims3Pack_ParseManifestXml = 27956u;
 // RVAs: retail_167=0x005C7D90, steam_167=0x005C95C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sims3Pack_OpenRead = 27957u;
 
+// [function] DownloadContent_SetSimSaveMode | void DownloadContent_SetSimSaveMode(uint16_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_SetSimSaveMode (callers=1)
+// RVAs: retail_167=0x005C8AC0, steam_167=0x005CA2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_SetSimSaveMode = 27961u;
+
 // [function] StoreSimSavedCallbackWord
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005C8AD0, steam_167=0x005CA300, ea_169=unmapped, origin_169=unmapped
@@ -31167,6 +32352,11 @@ inline constexpr uint32_t SimStorage_DeleteTravelResource = 27965u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005C8B80, steam_167=0x005CA3B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimStorage_CommitOpenDatabases = 27966u;
+
+// [function] DownloadContent_DeleteCustomSim | uint8_t DownloadContent_DeleteCustomSim(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_DeleteCustomSim (callers=1)
+// RVAs: retail_167=0x005C9900, steam_167=0x005CB1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_DeleteCustomSim = 27991u;
 
 // [function] SimStorage_OpenDatabaseSlot | bool SimStorage_OpenDatabaseSlot(void * this, void * slotDescriptor, bool appendName)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31187,6 +32377,11 @@ inline constexpr uint32_t SimStorage_ReplaceDatabaseSlotPath = 28002u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005CA420, steam_167=0x005CBF20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimStorage_ConfigureTravelAndExportPaths = 28003u;
+
+// [function] DownloadContent_SaveCustomSim | uint32_t DownloadContent_SaveCustomSim(int param_1,short *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_SaveCustomSim (callers=1)
+// RVAs: retail_167=0x005CA540, steam_167=0x005CC040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_SaveCustomSim = 28005u;
 
 // [function] SimStorage_WriteSimRecordAndDependencies | bool SimStorage_WriteSimRecordAndDependencies(void * this, void * simContent, void * database, void * context, uint flags, TravelNativeResourceKey * outfitKey, TravelNativeResourceKey * exportKey)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31598,6 +32793,11 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_IsLog
 // RVAs: retail_167=0x00622580, steam_167=0x00623C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_AppDomain_InternalGetContext = 29745u;
 
+// [function] SocialFeaturesHost_GetEntitlementName | uint32_t SocialFeaturesHost_GetEntitlementName(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEntitlementName (callers=1)
+// RVAs: retail_167=0x00622590, steam_167=0x00623C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEntitlementName = 29746u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_SetDevGiftToAccepted | undefined __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_SetDevGiftToAccepted(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006225C0, steam_167=0x00623C80, ea_169=unmapped, origin_169=unmapped
@@ -31638,15 +32838,40 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetSh
 // RVAs: retail_167=0x006226A0, steam_167=0x00623D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetShareToTwitter = 29754u;
 
+// [function] SocialFeaturesHost_GetRegCode | uint32_t SocialFeaturesHost_GetRegCode(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetRegCode (callers=1)
+// RVAs: retail_167=0x006226C0, steam_167=0x00623D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetRegCode = 29755u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetHighestRegCode | undefined __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetHighestRegCode(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006226F0, steam_167=0x00623DB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetHighestRegCode = 29756u;
 
+// [function] SocialFeaturesHost_GetLoginToken | uint32_t SocialFeaturesHost_GetLoginToken(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetLoginToken (callers=1)
+// RVAs: retail_167=0x00622710, steam_167=0x00623DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetLoginToken = 29757u;
+
+// [function] SocialFeaturesHost_GetBlazeLoginToken | uint32_t SocialFeaturesHost_GetBlazeLoginToken(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetBlazeLoginToken (callers=2)
+// RVAs: retail_167=0x00622740, steam_167=0x00623E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetBlazeLoginToken = 29758u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetCrossroadsTime | undefined __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetCrossroadsTime(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00622770, steam_167=0x00623E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetCrossroadsTime = 29759u;
+
+// [function] SocialFeaturesHost_GetFriends | uint32_t SocialFeaturesHost_GetFriends(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetFriends (callers=1)
+// RVAs: retail_167=0x00622790, steam_167=0x00623E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetFriends = 29760u;
+
+// [function] SocialFeaturesHost_SearchForFriend | uint32_t SocialFeaturesHost_SearchForFriend(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SearchForFriend (callers=1)
+// RVAs: retail_167=0x006227E0, steam_167=0x00623EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SearchForFriend = 29761u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetFriendCount | undefined4 __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetFriendCount(undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31658,15 +32883,275 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetFr
 // RVAs: retail_167=0x00622890, steam_167=0x00623F50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetNumberOfSearchResults = 29763u;
 
+// [function] SocialFeaturesHost_FriendsGetSearchResultCrossroadsName | uint32_t SocialFeaturesHost_FriendsGetSearchResultCrossroadsName(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetSearchResultCrossroadsName (callers=1)
+// RVAs: retail_167=0x006228B0, steam_167=0x00623F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetSearchResultCrossroadsName = 29764u;
+
+// [function] SocialFeaturesHost_FriendsGetSearchResultImageKey | uint32_t * SocialFeaturesHost_FriendsGetSearchResultImageKey(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetSearchResultImageKey (callers=1)
+// RVAs: retail_167=0x006228E0, steam_167=0x00623FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetSearchResultImageKey = 29765u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_FriendsGetSearchResultNucleusID | undefined8 __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_FriendsGetSearchResultNucleusID(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00622960, steam_167=0x00624020, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_FriendsGetSearchResultNucleusID = 29766u;
 
+// [function] SocialFeaturesHost_GetNumberOfFriends | uint32_t SocialFeaturesHost_GetNumberOfFriends(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfFriends (callers=1)
+// RVAs: retail_167=0x00622990, steam_167=0x00624050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfFriends = 29767u;
+
+// [function] SocialFeaturesHost_FriendsGetNucleusID | uint32_t SocialFeaturesHost_FriendsGetNucleusID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetNucleusID (callers=1)
+// RVAs: retail_167=0x006229D0, steam_167=0x00624090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetNucleusID = 29768u;
+
+// [function] SocialFeaturesHost_FriendsGetCrossroadsName | uint32_t SocialFeaturesHost_FriendsGetCrossroadsName(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetCrossroadsName (callers=1)
+// RVAs: retail_167=0x00622A20, steam_167=0x006240E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetCrossroadsName = 29769u;
+
+// [function] SocialFeaturesHost_FriendsGetCrossroadsDesc | uint32_t SocialFeaturesHost_FriendsGetCrossroadsDesc(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetCrossroadsDesc (callers=1)
+// RVAs: retail_167=0x00622A60, steam_167=0x00624120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetCrossroadsDesc = 29770u;
+
+// [function] SocialFeaturesHost_FriendsGetFriendImage | uint32_t * SocialFeaturesHost_FriendsGetFriendImage(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetFriendImage (callers=1)
+// RVAs: retail_167=0x00622AA0, steam_167=0x00624160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetFriendImage = 29771u;
+
+// [function] SocialFeaturesHost_FriendsGetFriendStatusID | uint32_t SocialFeaturesHost_FriendsGetFriendStatusID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetFriendStatusID (callers=1)
+// RVAs: retail_167=0x00622B30, steam_167=0x006241F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetFriendStatusID = 29772u;
+
+// [function] SocialFeaturesHost_FriendsGetFriendStatus | uint32_t SocialFeaturesHost_FriendsGetFriendStatus(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsGetFriendStatus (callers=1)
+// RVAs: retail_167=0x00622B70, steam_167=0x00624230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsGetFriendStatus = 29773u;
+
+// [function] SocialFeaturesHost_FriendsHaveFriendsChanged | uint32_t SocialFeaturesHost_FriendsHaveFriendsChanged(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_FriendsHaveFriendsChanged (callers=1)
+// RVAs: retail_167=0x00622BB0, steam_167=0x00624270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_FriendsHaveFriendsChanged = 29774u;
+
+// [function] SocialFeaturesHost_InviteToBeFriend | uint32_t SocialFeaturesHost_InviteToBeFriend(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_InviteToBeFriend (callers=1)
+// RVAs: retail_167=0x00622BF0, steam_167=0x006242B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_InviteToBeFriend = 29775u;
+
+// [function] SocialFeaturesHost_BlockFriend | uint32_t SocialFeaturesHost_BlockFriend(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_BlockFriend (callers=1)
+// RVAs: retail_167=0x00622C30, steam_167=0x006242F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_BlockFriend = 29776u;
+
+// [function] SocialFeaturesHost_UnblockFriend | uint32_t SocialFeaturesHost_UnblockFriend(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_UnblockFriend (callers=1)
+// RVAs: retail_167=0x00622C70, steam_167=0x00624330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_UnblockFriend = 29777u;
+
+// [function] SocialFeaturesHost_AcceptFriendInvite | uint32_t SocialFeaturesHost_AcceptFriendInvite(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_AcceptFriendInvite (callers=1)
+// RVAs: retail_167=0x00622CB0, steam_167=0x00624370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_AcceptFriendInvite = 29778u;
+
+// [function] SocialFeaturesHost_RejectFriendInvite | uint32_t SocialFeaturesHost_RejectFriendInvite(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_RejectFriendInvite (callers=1)
+// RVAs: retail_167=0x00622CF0, steam_167=0x006243B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_RejectFriendInvite = 29779u;
+
+// [function] SocialFeaturesHost_RemoveFriend | uint32_t SocialFeaturesHost_RemoveFriend(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_RemoveFriend (callers=1)
+// RVAs: retail_167=0x00622D30, steam_167=0x006243F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_RemoveFriend = 29780u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_HasFriends | undefined1 __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_HasFriends(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00622D70, steam_167=0x00624430, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_HasFriends = 29781u;
+
+// [function] SocialFeaturesHost_IsSubscribed | uint32_t SocialFeaturesHost_IsSubscribed(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_IsSubscribed (callers=1)
+// RVAs: retail_167=0x00622DA0, steam_167=0x00624460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_IsSubscribed = 29782u;
+
+// [function] SocialFeaturesHost_SetFriendSubscription | void SocialFeaturesHost_SetFriendSubscription(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SetFriendSubscription (callers=1)
+// RVAs: retail_167=0x00622DE0, steam_167=0x006244A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SetFriendSubscription = 29783u;
+
+// [function] SocialFeaturesHost_GetWall | uint32_t SocialFeaturesHost_GetWall(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWall (callers=1)
+// RVAs: retail_167=0x00622E20, steam_167=0x006244E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWall = 29784u;
+
+// [function] SocialFeaturesHost_GetWallPostComments | uint32_t SocialFeaturesHost_GetWallPostComments(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostComments (callers=1)
+// RVAs: retail_167=0x00622E70, steam_167=0x00624530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostComments = 29785u;
+
+// [function] SocialFeaturesHost_GetNumberOfWallPosts | uint32_t SocialFeaturesHost_GetNumberOfWallPosts(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfWallPosts (callers=1)
+// RVAs: retail_167=0x00622EC0, steam_167=0x00624580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfWallPosts = 29786u;
+
+// [function] SocialFeaturesHost_GetNumberOfGiftPosts | int SocialFeaturesHost_GetNumberOfGiftPosts(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfGiftPosts (callers=1)
+// RVAs: retail_167=0x00622F00, steam_167=0x006245C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfGiftPosts = 29787u;
+
+// [function] SocialFeaturesHost_GetWallPostNucleusID | uint32_t SocialFeaturesHost_GetWallPostNucleusID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostNucleusID (callers=1)
+// RVAs: retail_167=0x00622F40, steam_167=0x00624600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostNucleusID = 29788u;
+
+// [function] SocialFeaturesHost_GetWallPostXroadsID | uint32_t SocialFeaturesHost_GetWallPostXroadsID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostXroadsID (callers=1)
+// RVAs: retail_167=0x00622F90, steam_167=0x00624650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostXroadsID = 29789u;
+
+// [function] SocialFeaturesHost_GetWallPostType | uint32_t SocialFeaturesHost_GetWallPostType(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostType (callers=1)
+// RVAs: retail_167=0x00622FD0, steam_167=0x00624690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostType = 29790u;
+
+// [function] SocialFeaturesHost_GetWallPostText | uint32_t SocialFeaturesHost_GetWallPostText(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostText (callers=1)
+// RVAs: retail_167=0x00623010, steam_167=0x006246D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostText = 29791u;
+
+// [function] SocialFeaturesHost_GetWallPostAuthor | uint32_t SocialFeaturesHost_GetWallPostAuthor(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostAuthor (callers=1)
+// RVAs: retail_167=0x00623060, steam_167=0x00624720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostAuthor = 29792u;
+
+// [function] SocialFeaturesHost_GetWallPostAuthorImage | uint32_t * SocialFeaturesHost_GetWallPostAuthorImage(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostAuthorImage (callers=1)
+// RVAs: retail_167=0x006230B0, steam_167=0x00624770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostAuthorImage = 29793u;
+
+// [function] SocialFeaturesHost_GetWallPostImage | uint32_t * SocialFeaturesHost_GetWallPostImage(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostImage (callers=1)
+// RVAs: retail_167=0x00623140, steam_167=0x00624800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostImage = 29794u;
+
+// [function] SocialFeaturesHost_GetNumberOfLikes | uint32_t SocialFeaturesHost_GetNumberOfLikes(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfLikes (callers=1)
+// RVAs: retail_167=0x006231D0, steam_167=0x00624890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfLikes = 29795u;
+
+// [function] SocialFeaturesHost_GetWallPostIsPostToMyWall | uint32_t SocialFeaturesHost_GetWallPostIsPostToMyWall(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostIsPostToMyWall (callers=1)
+// RVAs: retail_167=0x00623210, steam_167=0x006248D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostIsPostToMyWall = 29796u;
+
+// [function] SocialFeaturesHost_GetWallPostUserLiked | uint32_t SocialFeaturesHost_GetWallPostUserLiked(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostUserLiked (callers=1)
+// RVAs: retail_167=0x00623250, steam_167=0x00624910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostUserLiked = 29797u;
+
+// [function] SocialFeaturesHost_GetWallPostPassportBroadcast | uint32_t SocialFeaturesHost_GetWallPostPassportBroadcast(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostPassportBroadcast (callers=1)
+// RVAs: retail_167=0x00623290, steam_167=0x00624950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostPassportBroadcast = 29798u;
+
+// [function] SocialFeaturesHost_GetWallPostTime | uint32_t SocialFeaturesHost_GetWallPostTime(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallPostTime (callers=1)
+// RVAs: retail_167=0x006232D0, steam_167=0x00624990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallPostTime = 29799u;
+
+// [function] SocialFeaturesHost_GetWallCommentTime | uint32_t SocialFeaturesHost_GetWallCommentTime(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetWallCommentTime (callers=1)
+// RVAs: retail_167=0x00623310, steam_167=0x006249D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetWallCommentTime = 29800u;
+
+// [function] SocialFeaturesHost_LikePost | uint32_t SocialFeaturesHost_LikePost(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_LikePost (callers=1)
+// RVAs: retail_167=0x00623360, steam_167=0x00624A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_LikePost = 29801u;
+
+// [function] SocialFeaturesHost_HidePost | uint32_t SocialFeaturesHost_HidePost(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_HidePost (callers=1)
+// RVAs: retail_167=0x006233B0, steam_167=0x00624A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_HidePost = 29802u;
+
+// [function] SocialFeaturesHost_DeletePost | uint32_t SocialFeaturesHost_DeletePost(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_DeletePost (callers=1)
+// RVAs: retail_167=0x00623400, steam_167=0x00624AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_DeletePost = 29803u;
+
+// [function] SocialFeaturesHost_LikeComment | uint32_t SocialFeaturesHost_LikeComment(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_LikeComment (callers=1)
+// RVAs: retail_167=0x00623450, steam_167=0x00624B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_LikeComment = 29804u;
+
+// [function] SocialFeaturesHost_GetNumberOfCommentLikes | uint32_t SocialFeaturesHost_GetNumberOfCommentLikes(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfCommentLikes (callers=1)
+// RVAs: retail_167=0x006234A0, steam_167=0x00624B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfCommentLikes = 29805u;
+
+// [function] SocialFeaturesHost_GetCommentUserLiked | uint32_t SocialFeaturesHost_GetCommentUserLiked(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetCommentUserLiked (callers=1)
+// RVAs: retail_167=0x006234F0, steam_167=0x00624BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetCommentUserLiked = 29806u;
+
+// [function] SocialFeaturesHost_DeleteComment | uint32_t SocialFeaturesHost_DeleteComment(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_DeleteComment (callers=1)
+// RVAs: retail_167=0x00623540, steam_167=0x00624C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_DeleteComment = 29807u;
+
+// [function] SocialFeaturesHost_GetNumberOfComments | uint32_t SocialFeaturesHost_GetNumberOfComments(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfComments (callers=1)
+// RVAs: retail_167=0x00623590, steam_167=0x00624C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfComments = 29808u;
+
+// [function] SocialFeaturesHost_GetCommentXroadsID | uint32_t SocialFeaturesHost_GetCommentXroadsID(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetCommentXroadsID (callers=1)
+// RVAs: retail_167=0x006235D0, steam_167=0x00624C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetCommentXroadsID = 29809u;
+
+// [function] SocialFeaturesHost_GetCommentNucleusID | uint32_t SocialFeaturesHost_GetCommentNucleusID(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetCommentNucleusID (callers=1)
+// RVAs: retail_167=0x00623620, steam_167=0x00624CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetCommentNucleusID = 29810u;
+
+// [function] SocialFeaturesHost_GetCommentText | uint32_t SocialFeaturesHost_GetCommentText(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetCommentText (callers=1)
+// RVAs: retail_167=0x00623670, steam_167=0x00624D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetCommentText = 29811u;
+
+// [function] SocialFeaturesHost_GetCommentAuthor | uint32_t SocialFeaturesHost_GetCommentAuthor(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetCommentAuthor (callers=1)
+// RVAs: retail_167=0x006236C0, steam_167=0x00624D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetCommentAuthor = 29812u;
+
+// [function] SocialFeaturesHost_GetCommentAuthorImage | uint32_t *SocialFeaturesHost_GetCommentAuthorImage(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetCommentAuthorImage (callers=1)
+// RVAs: retail_167=0x00623710, steam_167=0x00624DD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetCommentAuthorImage = 29813u;
+
+// [function] SocialFeaturesHost_SendPost | uint32_t SocialFeaturesHost_SendPost(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SendPost (callers=1)
+// RVAs: retail_167=0x006237B0, steam_167=0x00624E70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SendPost = 29814u;
+
+// [function] SocialFeaturesHost_SendPostImage | uint32_t SocialFeaturesHost_SendPostImage(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SendPostImage (callers=1)
+// RVAs: retail_167=0x00623810, steam_167=0x00624ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SendPostImage = 29815u;
+
+// [function] SocialFeaturesHost_SendComment | uint32_t SocialFeaturesHost_SendComment(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SendComment (callers=1)
+// RVAs: retail_167=0x006238B0, steam_167=0x00624F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SendComment = 29816u;
+
+// [function] SocialFeaturesHost_PostToSocial | uint32_t SocialFeaturesHost_PostToSocial(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_PostToSocial (callers=1)
+// RVAs: retail_167=0x00623920, steam_167=0x00624FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_PostToSocial = 29817u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_ClearOfflineTNSMessages | undefined __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_ClearOfflineTNSMessages(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31682,6 +33167,216 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetNu
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006239C0, steam_167=0x00625080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetOfflineTNSMessageId = 29820u;
+
+// [function] SocialFeaturesHost_GetGiftPostGiftName | uint32_t SocialFeaturesHost_GetGiftPostGiftName(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostGiftName (callers=1)
+// RVAs: retail_167=0x00623A70, steam_167=0x00625130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostGiftName = 29822u;
+
+// [function] SocialFeaturesHost_GetGiftPostGiftHALId | uint32_t SocialFeaturesHost_GetGiftPostGiftHALId(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostGiftHALId (callers=1)
+// RVAs: retail_167=0x00623AB0, steam_167=0x00625170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostGiftHALId = 29823u;
+
+// [function] SocialFeaturesHost_GetGiftPostObjectParams | uint32_t SocialFeaturesHost_GetGiftPostObjectParams(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostObjectParams (callers=1)
+// RVAs: retail_167=0x00623AF0, steam_167=0x006251B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostObjectParams = 29824u;
+
+// [function] SocialFeaturesHost_GetGiftPostImageKey | uint32_t SocialFeaturesHost_GetGiftPostImageKey(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostImageKey (callers=1)
+// RVAs: retail_167=0x00623B30, steam_167=0x006251F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostImageKey = 29825u;
+
+// [function] SocialFeaturesHost_GetGiftPostGiftRequiredEP | uint32_t SocialFeaturesHost_GetGiftPostGiftRequiredEP(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostGiftRequiredEP (callers=1)
+// RVAs: retail_167=0x00623B70, steam_167=0x00625230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostGiftRequiredEP = 29826u;
+
+// [function] SocialFeaturesHost_GetGiftPostGiftParam | uint32_t SocialFeaturesHost_GetGiftPostGiftParam(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostGiftParam (callers=1)
+// RVAs: retail_167=0x00623BC0, steam_167=0x00625280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostGiftParam = 29827u;
+
+// [function] SocialFeaturesHost_GetGiftPostGiftType | uint32_t SocialFeaturesHost_GetGiftPostGiftType(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostGiftType (callers=1)
+// RVAs: retail_167=0x00623C00, steam_167=0x006252C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostGiftType = 29828u;
+
+// [function] SocialFeaturesHost_GetGiftPostGiftAccepted | uint32_t SocialFeaturesHost_GetGiftPostGiftAccepted(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostGiftAccepted (callers=1)
+// RVAs: retail_167=0x00623C40, steam_167=0x00625300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostGiftAccepted = 29829u;
+
+// [function] SocialFeaturesHost_GetGiftPostIsSystemGift | uint32_t SocialFeaturesHost_GetGiftPostIsSystemGift(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostIsSystemGift (callers=1)
+// RVAs: retail_167=0x00623C80, steam_167=0x00625340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostIsSystemGift = 29830u;
+
+// [function] SocialFeaturesHost_GetGiftPostDefaultText | uint32_t SocialFeaturesHost_GetGiftPostDefaultText(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetGiftPostDefaultText (callers=1)
+// RVAs: retail_167=0x00623CC0, steam_167=0x00625380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetGiftPostDefaultText = 29831u;
+
+// [function] SocialFeaturesHost_MarkGiftPostAsAccepted | void SocialFeaturesHost_MarkGiftPostAsAccepted(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_MarkGiftPostAsAccepted (callers=1)
+// RVAs: retail_167=0x00623D00, steam_167=0x006253C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_MarkGiftPostAsAccepted = 29832u;
+
+// [function] SocialFeaturesHost_GetSystemPostsWall | uint32_t SocialFeaturesHost_GetSystemPostsWall(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemPostsWall (callers=1)
+// RVAs: retail_167=0x00623D40, steam_167=0x00625400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemPostsWall = 29833u;
+
+// [function] SocialFeaturesHost_GetNumberOfSystemWallPosts | uint32_t SocialFeaturesHost_GetNumberOfSystemWallPosts(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfSystemWallPosts (callers=1)
+// RVAs: retail_167=0x00623D90, steam_167=0x00625450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfSystemWallPosts = 29834u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostXroadsID | uint32_t SocialFeaturesHost_GetSystemWallPostXroadsID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostXroadsID (callers=1)
+// RVAs: retail_167=0x00623DD0, steam_167=0x00625490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostXroadsID = 29835u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostNucleusID | uint32_t SocialFeaturesHost_GetSystemWallPostNucleusID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostNucleusID (callers=1)
+// RVAs: retail_167=0x00623E10, steam_167=0x006254D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostNucleusID = 29836u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostType | uint32_t SocialFeaturesHost_GetSystemWallPostType(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostType (callers=1)
+// RVAs: retail_167=0x00623E60, steam_167=0x00625520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostType = 29837u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostText | uint32_t SocialFeaturesHost_GetSystemWallPostText(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostText (callers=1)
+// RVAs: retail_167=0x00623EA0, steam_167=0x00625560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostText = 29838u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostAuthor | uint32_t SocialFeaturesHost_GetSystemWallPostAuthor(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostAuthor (callers=1)
+// RVAs: retail_167=0x00623EF0, steam_167=0x006255B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostAuthor = 29839u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostAuthorImage | uint32_t * SocialFeaturesHost_GetSystemWallPostAuthorImage(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostAuthorImage (callers=1)
+// RVAs: retail_167=0x00623F40, steam_167=0x00625600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostAuthorImage = 29840u;
+
+// [function] SocialFeaturesHost_GetNumberOfSystemPostLikes | uint32_t SocialFeaturesHost_GetNumberOfSystemPostLikes(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfSystemPostLikes (callers=1)
+// RVAs: retail_167=0x00623FD0, steam_167=0x00625690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfSystemPostLikes = 29841u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostUserLiked | uint32_t SocialFeaturesHost_GetSystemWallPostUserLiked(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostUserLiked (callers=1)
+// RVAs: retail_167=0x00624010, steam_167=0x006256D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostUserLiked = 29842u;
+
+// [function] SocialFeaturesHost_GetSystemWallPostTime | uint32_t SocialFeaturesHost_GetSystemWallPostTime(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetSystemWallPostTime (callers=1)
+// RVAs: retail_167=0x00624050, steam_167=0x00625710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetSystemWallPostTime = 29843u;
+
+// [function] SocialFeaturesHost_LikeSystemPost | uint32_t SocialFeaturesHost_LikeSystemPost(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_LikeSystemPost (callers=1)
+// RVAs: retail_167=0x00624090, steam_167=0x00625750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_LikeSystemPost = 29844u;
+
+// [function] SocialFeaturesHost_GetProfile | uint32_t SocialFeaturesHost_GetProfile(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfile (callers=1)
+// RVAs: retail_167=0x006240E0, steam_167=0x006257A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfile = 29845u;
+
+// [function] SocialFeaturesHost_RefreshProfile | uint32_t SocialFeaturesHost_RefreshProfile(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_RefreshProfile (callers=1)
+// RVAs: retail_167=0x00624130, steam_167=0x006257F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_RefreshProfile = 29846u;
+
+// [function] SocialFeaturesHost_GetProfileImage | uint32_t * SocialFeaturesHost_GetProfileImage(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileImage (callers=1)
+// RVAs: retail_167=0x00624180, steam_167=0x00625840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileImage = 29847u;
+
+// [function] SocialFeaturesHost_GetProfileName | uint32_t SocialFeaturesHost_GetProfileName(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileName (callers=1)
+// RVAs: retail_167=0x00624200, steam_167=0x006258C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileName = 29848u;
+
+// [function] SocialFeaturesHost_GetProfileMyStatus | uint32_t SocialFeaturesHost_GetProfileMyStatus(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileMyStatus (callers=1)
+// RVAs: retail_167=0x00624240, steam_167=0x00625900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileMyStatus = 29849u;
+
+// [function] SocialFeaturesHost_GetProfileCrossroadsDesc | uint32_t SocialFeaturesHost_GetProfileCrossroadsDesc(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileCrossroadsDesc (callers=1)
+// RVAs: retail_167=0x00624280, steam_167=0x00625940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileCrossroadsDesc = 29850u;
+
+// [function] SocialFeaturesHost_GetProfileEntitlements | uint32_t SocialFeaturesHost_GetProfileEntitlements(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileEntitlements (callers=1)
+// RVAs: retail_167=0x006242C0, steam_167=0x00625980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileEntitlements = 29851u;
+
+// [function] SocialFeaturesHost_HasRegisteredProduct | bool SocialFeaturesHost_HasRegisteredProduct(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_HasRegisteredProduct (callers=1)
+// RVAs: retail_167=0x00624300, steam_167=0x006259C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_HasRegisteredProduct = 29852u;
+
+// [function] SocialFeaturesHost_GetLatestStatusUpdate | uint32_t SocialFeaturesHost_GetLatestStatusUpdate(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetLatestStatusUpdate (callers=1)
+// RVAs: retail_167=0x00624340, steam_167=0x00625A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetLatestStatusUpdate = 29853u;
+
+// [function] SocialFeaturesHost_GetLatestStatusUpdateText | uint32_t SocialFeaturesHost_GetLatestStatusUpdateText(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetLatestStatusUpdateText (callers=1)
+// RVAs: retail_167=0x00624380, steam_167=0x00625A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetLatestStatusUpdateText = 29854u;
+
+// [function] SocialFeaturesHost_SetProfileMyStatus | uint32_t SocialFeaturesHost_SetProfileMyStatus(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SetProfileMyStatus (callers=1)
+// RVAs: retail_167=0x006243C0, steam_167=0x00625A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SetProfileMyStatus = 29855u;
+
+// [function] SocialFeaturesHost_SetProfileCrossroadsDesc | uint32_t SocialFeaturesHost_SetProfileCrossroadsDesc(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_SetProfileCrossroadsDesc (callers=1)
+// RVAs: retail_167=0x00624400, steam_167=0x00625AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_SetProfileCrossroadsDesc = 29856u;
+
+// [function] SocialFeaturesHost_PostChallengeCompletion | uint32_t SocialFeaturesHost_PostChallengeCompletion(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_PostChallengeCompletion (callers=1)
+// RVAs: retail_167=0x00624440, steam_167=0x00625B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_PostChallengeCompletion = 29857u;
+
+// [function] SocialFeaturesHost_GetNumberOfProfileBadges | uint32_t SocialFeaturesHost_GetNumberOfProfileBadges(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfProfileBadges (callers=1)
+// RVAs: retail_167=0x00624480, steam_167=0x00625B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfProfileBadges = 29858u;
+
+// [function] SocialFeaturesHost_GetProfileBadgeNameIndex | uint32_t SocialFeaturesHost_GetProfileBadgeNameIndex(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileBadgeNameIndex (callers=1)
+// RVAs: retail_167=0x00624510, steam_167=0x00625BD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileBadgeNameIndex = 29860u;
+
+// [function] SocialFeaturesHost_GetProfileBadgeDescIndex | uint32_t SocialFeaturesHost_GetProfileBadgeDescIndex(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileBadgeDescIndex (callers=1)
+// RVAs: retail_167=0x006245B0, steam_167=0x00625C70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileBadgeDescIndex = 29862u;
+
+// [function] SocialFeaturesHost_GetProfileBadgeStartDateIndex | uint32_t SocialFeaturesHost_GetProfileBadgeStartDateIndex(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileBadgeStartDateIndex (callers=1)
+// RVAs: retail_167=0x00624680, steam_167=0x00625D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileBadgeStartDateIndex = 29864u;
+
+// [function] SocialFeaturesHost_GetRankImageKey | uint32_t * SocialFeaturesHost_GetRankImageKey(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetRankImageKey (callers=1)
+// RVAs: retail_167=0x006246F0, steam_167=0x00625DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetRankImageKey = 29865u;
+
+// [function] SocialFeaturesHost_GetRankDescription | int SocialFeaturesHost_GetRankDescription(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetRankDescription (callers=1)
+// RVAs: retail_167=0x00624770, steam_167=0x00625E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetRankDescription = 29866u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetBadgeStatistics | undefined4 __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetBadgeStatistics(undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31728,15 +33423,135 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetBa
 // RVAs: retail_167=0x00624950, steam_167=0x00626010, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetNumberOfBadges = 29875u;
 
+// [function] SocialFeaturesHost_GetBadgeID | uint32_t SocialFeaturesHost_GetBadgeID(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetBadgeID (callers=1)
+// RVAs: retail_167=0x00624980, steam_167=0x00626040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetBadgeID = 29876u;
+
+// [function] SocialFeaturesHost_GetBadgePoints | uint32_t SocialFeaturesHost_GetBadgePoints(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetBadgePoints (callers=1)
+// RVAs: retail_167=0x006249C0, steam_167=0x00626080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetBadgePoints = 29877u;
+
+// [function] SocialFeaturesHost_GetEarnedBadges | uint32_t SocialFeaturesHost_GetEarnedBadges(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadges (callers=1)
+// RVAs: retail_167=0x00624BB0, steam_167=0x00626270, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadges = 29884u;
+
+// [function] SocialFeaturesHost_GetNumberOfEarnedBadges | uint32_t SocialFeaturesHost_GetNumberOfEarnedBadges(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetNumberOfEarnedBadges (callers=1)
+// RVAs: retail_167=0x00624C00, steam_167=0x006262C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetNumberOfEarnedBadges = 29885u;
+
+// [function] SocialFeaturesHost_GetTotalNumberOfEarnedBadges | uint32_t SocialFeaturesHost_GetTotalNumberOfEarnedBadges(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetTotalNumberOfEarnedBadges (callers=1)
+// RVAs: retail_167=0x00624C40, steam_167=0x00626300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetTotalNumberOfEarnedBadges = 29886u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeID | uint32_t SocialFeaturesHost_GetEarnedBadgeID(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeID (callers=1)
+// RVAs: retail_167=0x00624C80, steam_167=0x00626340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeID = 29887u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeName | uint32_t SocialFeaturesHost_GetEarnedBadgeName(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeName (callers=1)
+// RVAs: retail_167=0x00624CD0, steam_167=0x00626390, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeName = 29888u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeDescription | uint32_t SocialFeaturesHost_GetEarnedBadgeDescription(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeDescription (callers=1)
+// RVAs: retail_167=0x00624D20, steam_167=0x006263E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeDescription = 29889u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeStartDate | uint32_t SocialFeaturesHost_GetEarnedBadgeStartDate(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeStartDate (callers=1)
+// RVAs: retail_167=0x00624D70, steam_167=0x00626430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeStartDate = 29890u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeEndDate | uint32_t SocialFeaturesHost_GetEarnedBadgeEndDate(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeEndDate (callers=1)
+// RVAs: retail_167=0x00624DE0, steam_167=0x006264A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeEndDate = 29891u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeEarnedDate | uint32_t SocialFeaturesHost_GetEarnedBadgeEarnedDate(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeEarnedDate (callers=1)
+// RVAs: retail_167=0x00624E50, steam_167=0x00626510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeEarnedDate = 29892u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeMedalType | uint32_t SocialFeaturesHost_GetEarnedBadgeMedalType(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeMedalType (callers=1)
+// RVAs: retail_167=0x00624EA0, steam_167=0x00626560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeMedalType = 29893u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgePoints | uint32_t SocialFeaturesHost_GetEarnedBadgePoints(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgePoints (callers=1)
+// RVAs: retail_167=0x00624EE0, steam_167=0x006265A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgePoints = 29894u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeCategories | uint32_t SocialFeaturesHost_GetEarnedBadgeCategories(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeCategories (callers=1)
+// RVAs: retail_167=0x00624F30, steam_167=0x006265F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeCategories = 29895u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsProfileViewable | uint32_t SocialFeaturesHost_GetPrivacySettingsIsProfileViewable(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsProfileViewable (callers=1)
+// RVAs: retail_167=0x00624F80, steam_167=0x00626640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsProfileViewable = 29896u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsWallActivityViewable | uint32_t SocialFeaturesHost_GetPrivacySettingsIsWallActivityViewable(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsWallActivityViewable (callers=1)
+// RVAs: retail_167=0x00624FC0, steam_167=0x00626680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsWallActivityViewable = 29897u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsFriendsListViewable | uint32_t SocialFeaturesHost_GetPrivacySettingsIsFriendsListViewable(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsFriendsListViewable (callers=1)
+// RVAs: retail_167=0x00625000, steam_167=0x006266C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsFriendsListViewable = 29898u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsPostAllowed | uint8_t SocialFeaturesHost_GetPrivacySettingsIsPostAllowed(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsPostAllowed (callers=1)
+// RVAs: retail_167=0x00625040, steam_167=0x00626700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsPostAllowed = 29899u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsReshareAllowed | uint8_t SocialFeaturesHost_GetPrivacySettingsIsReshareAllowed(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsReshareAllowed (callers=1)
+// RVAs: retail_167=0x00625080, steam_167=0x00626740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsReshareAllowed = 29900u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsFbTokenValid | uint32_t SocialFeaturesHost_GetPrivacySettingsIsFbTokenValid(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsFbTokenValid (callers=1)
+// RVAs: retail_167=0x006250C0, steam_167=0x00626780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsFbTokenValid = 29901u;
+
+// [function] SocialFeaturesHost_GetPrivacySettingsIsTwitterTokenValid | uint32_t SocialFeaturesHost_GetPrivacySettingsIsTwitterTokenValid(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPrivacySettingsIsTwitterTokenValid (callers=1)
+// RVAs: retail_167=0x006250F0, steam_167=0x006267B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPrivacySettingsIsTwitterTokenValid = 29902u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_HandlePassportUploadError | undefined __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_HandlePassportUploadError(undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00625120, steam_167=0x006267E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_HandlePassportUploadError = 29903u;
 
+// [function] SocialFeaturesHost_AcceptHostMySimInvite | void SocialFeaturesHost_AcceptHostMySimInvite(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_AcceptHostMySimInvite (callers=1)
+// RVAs: retail_167=0x00625180, steam_167=0x00626840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_AcceptHostMySimInvite = 29905u;
+
+// [function] SocialFeaturesHost_GetPassportSimResourceKey | uint32_t * SocialFeaturesHost_GetPassportSimResourceKey(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPassportSimResourceKey (callers=1)
+// RVAs: retail_167=0x006251B0, steam_167=0x00626870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPassportSimResourceKey = 29906u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportId | undefined4 __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportId(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00625200, steam_167=0x006268C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportId = 29907u;
+
+// [function] SocialFeaturesHost_GetPassportIdFromPost | uint32_t SocialFeaturesHost_GetPassportIdFromPost(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPassportIdFromPost (callers=1)
+// RVAs: retail_167=0x00625230, steam_167=0x006268F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPassportIdFromPost = 29908u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_IsPassportUploadOrDownloadActive | uint __stdcall DirectTargetOf_SocialFeatures_SocialFeaturesHost_IsPassportUploadOrDownloadActive(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31752,6 +33567,21 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_Cance
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006252D0, steam_167=0x00626990, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_ResetPassportSlot = 29911u;
+
+// [function] SocialFeaturesHost_GetPassportSimName | uint32_t SocialFeaturesHost_GetPassportSimName(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPassportSimName (callers=1)
+// RVAs: retail_167=0x00625300, steam_167=0x006269C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPassportSimName = 29912u;
+
+// [function] SocialFeaturesHost_GetPassportInviteeName | uint32_t SocialFeaturesHost_GetPassportInviteeName(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPassportInviteeName (callers=1)
+// RVAs: retail_167=0x00625330, steam_167=0x006269F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPassportInviteeName = 29913u;
+
+// [function] SocialFeaturesHost_GetPassportSimImage | uint32_t * SocialFeaturesHost_GetPassportSimImage(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPassportSimImage (callers=1)
+// RVAs: retail_167=0x00625360, steam_167=0x00626A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPassportSimImage = 29914u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportGuid | undefined8 __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportGuid(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31783,6 +33613,16 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPa
 // RVAs: retail_167=0x00625460, steam_167=0x00626B20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportGiftedItem = 29920u;
 
+// [function] SocialFeaturesHost_IsTiedToCurentSave | void SocialFeaturesHost_IsTiedToCurentSave(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_IsTiedToCurentSave (callers=1)
+// RVAs: retail_167=0x00625480, steam_167=0x00626B40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_IsTiedToCurentSave = 29921u;
+
+// [function] SocialFeaturesHost_RejectPassportInvite | void SocialFeaturesHost_RejectPassportInvite(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_RejectPassportInvite (callers=1)
+// RVAs: retail_167=0x006254B0, steam_167=0x00626B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_RejectPassportInvite = 29922u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_CompletePassportHosting | undefined __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_CompletePassportHosting(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006254E0, steam_167=0x00626BA0, ea_169=unmapped, origin_169=unmapped
@@ -31798,10 +33638,20 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPa
 // RVAs: retail_167=0x00625520, steam_167=0x00626BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetAvailableTravelSlot = 29925u;
 
+// [function] SocialFeaturesHost_IsPassportPostValid | void SocialFeaturesHost_IsPassportPostValid(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_IsPassportPostValid (callers=1)
+// RVAs: retail_167=0x00625540, steam_167=0x00626C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_IsPassportPostValid = 29926u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_SendPassportMessage | undefined __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_SendPassportMessage(int param_1, int param_2, undefined4 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00625570, steam_167=0x00626C30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_SendPassportMessage = 29927u;
+
+// [function] SocialFeaturesHost_ReplyToPassportMessage | void SocialFeaturesHost_ReplyToPassportMessage(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_ReplyToPassportMessage (callers=1)
+// RVAs: retail_167=0x006255A0, steam_167=0x00626C60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_ReplyToPassportMessage = 29928u;
 
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportMessageType | undefined __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportMessageType(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -31813,6 +33663,11 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPa
 // RVAs: retail_167=0x006255F0, steam_167=0x00626CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportMessageValue = 29930u;
 
+// [function] SocialFeaturesHost_GetPassportMessageText | void SocialFeaturesHost_GetPassportMessageText(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetPassportMessageText (callers=1)
+// RVAs: retail_167=0x00625610, steam_167=0x00626CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetPassportMessageText = 29931u;
+
 // [function] DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportMessageSenderId | undefined8 __cdecl DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPassportMessageSenderId(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00625630, steam_167=0x00626CF0, ea_169=unmapped, origin_169=unmapped
@@ -31822,6 +33677,41 @@ inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_GetPa
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00625650, steam_167=0x00626D10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_SocialFeatures_SocialFeaturesHost_DebugClearAllPassportState = 29933u;
+
+// [function] SocialFeaturesHost_GetEntitlementImageKey | uint32_t * SocialFeaturesHost_GetEntitlementImageKey(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEntitlementImageKey (callers=1)
+// RVAs: retail_167=0x00625670, steam_167=0x00626D30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEntitlementImageKey = 29934u;
+
+// [function] SocialFeaturesHost_GetProfileBadgeImageKey | uint32_t * SocialFeaturesHost_GetProfileBadgeImageKey(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileBadgeImageKey (callers=1)
+// RVAs: retail_167=0x006256F0, steam_167=0x00626DB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileBadgeImageKey = 29935u;
+
+// [function] SocialFeaturesHost_GetProfileBadgeImageKeyIndex | uint32_t * SocialFeaturesHost_GetProfileBadgeImageKeyIndex(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetProfileBadgeImageKeyIndex (callers=1)
+// RVAs: retail_167=0x006257A0, steam_167=0x00626E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetProfileBadgeImageKeyIndex = 29936u;
+
+// [function] SocialFeaturesHost_GetBadgeImageKey | uint32_t * SocialFeaturesHost_GetBadgeImageKey(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetBadgeImageKey (callers=1)
+// RVAs: retail_167=0x00625850, steam_167=0x00626F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetBadgeImageKey = 29937u;
+
+// [function] SocialFeaturesHost_GetBadgeGrayImageKey | uint32_t * SocialFeaturesHost_GetBadgeGrayImageKey(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetBadgeGrayImageKey (callers=1)
+// RVAs: retail_167=0x006258F0, steam_167=0x00626FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetBadgeGrayImageKey = 29938u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeImageKey | uint32_t * SocialFeaturesHost_GetEarnedBadgeImageKey(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeImageKey (callers=1)
+// RVAs: retail_167=0x00625990, steam_167=0x00627050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeImageKey = 29939u;
+
+// [function] SocialFeaturesHost_GetEarnedBadgeGrayImageKey | uint32_t * SocialFeaturesHost_GetEarnedBadgeGrayImageKey(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_SocialFeaturesHost_GetEarnedBadgeGrayImageKey (callers=1)
+// RVAs: retail_167=0x00625A40, steam_167=0x00627100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeGrayImageKey = 29940u;
 
 // [function] CrossroadsCacheDataThread_Run | uint32_t CrossroadsCacheDataThread_Run(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsCacheDataThread
@@ -31862,6 +33752,11 @@ inline constexpr uint32_t CrossroadsGetBadgeStatisticsThread_Run = 30105u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_OnlineEventListenerService
 // RVAs: retail_167=0x006362B0, steam_167=0x00637970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineEventListenerService_Init = 30181u;
+
+// [function] j_Nop_RetStub | void j_Nop_RetStub(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to Nop_RetStub (0x000B40C0)
+// RVAs: retail_167=0x00622230, steam_167=0x006379C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_Nop_RetStub = 30182u;
 
 // [function] OnlineEventListenerService_Update | void __thiscall OnlineEventListenerService_Update(void *this, float dt, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_OnlineEventListenerService
@@ -32008,20 +33903,55 @@ inline constexpr uint32_t LotLayerCollection_TestPackedCell = 30704u;
 // RVAs: retail_167=0x0065C980, steam_167=0x0065E0A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CurvedWallGeometry_UpdateLightingTexCoords = 30800u;
 
+// [function] World_DesignModeSwap_SetFlood | uint8_t World_DesignModeSwap_SetFlood(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_SetFloodImpl (callers=1)
+// RVAs: retail_167=0x0065E0A0, steam_167=0x0065F7C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_SetFlood = 30819u;
+
+// [function] World_DesignModeSwap_DisableSubmitOfUndoable | void World_DesignModeSwap_DisableSubmitOfUndoable(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_DisableSubmitOfUndoableImpl (callers=1)
+// RVAs: retail_167=0x0065E1A0, steam_167=0x0065F8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_DisableSubmitOfUndoable = 30823u;
+
+// [function] World_DesignModeSwap_SetSubsort | void World_DesignModeSwap_SetSubsort(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_SetSubsortImpl (callers=1)
+// RVAs: retail_167=0x0065E590, steam_167=0x0065FCB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_SetSubsort = 30832u;
+
 // [function] DesignModeSwap_UpdateRetainedObjectCommand | undefined __fastcall DesignModeSwap_UpdateRetainedObjectCommand(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0065E5B0, steam_167=0x0065FCD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignModeSwap_UpdateRetainedObjectCommand = 30833u;
+
+// [function] World_DesignModeSwap_SetSourceBuildBuy | uint32_t World_DesignModeSwap_SetSourceBuildBuy(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_SetSourceBuildBuyImpl (callers=1)
+// RVAs: retail_167=0x0065EFE0, steam_167=0x00660730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_SetSourceBuildBuy = 30842u;
+
+// [function] World_DesignModeSwap_SetSourceObject | uint32_t World_DesignModeSwap_SetSourceObject(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_SetSourceObjectImpl (callers=1)
+// RVAs: retail_167=0x0065F460, steam_167=0x00660BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_SetSourceObject = 30854u;
 
 // [function] DesignSwap_UploadPatternResource | undefined4 __thiscall DesignSwap_UploadPatternResource(void * this, undefined4 param_1, void * param_2, size_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0065F610, steam_167=0x00660D60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignSwap_UploadPatternResource = 30859u;
 
+// [function] World_DesignModeSwap_SetNewCompositor | uint32_t World_DesignModeSwap_SetNewCompositor(uint32_t param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_SetNewCompositorImpl (callers=1)
+// RVAs: retail_167=0x0065F7F0, steam_167=0x00660FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_SetNewCompositor = 30862u;
+
 // [function] DesignSwap_ReservePatternResource | undefined __thiscall DesignSwap_ReservePatternResource(void * this, uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0065FFA0, steam_167=0x00661770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DesignSwap_ReservePatternResource = 30865u;
+
+// [function] World_DesignModeSwap_StartMaterialBuild | uint32_t World_DesignModeSwap_StartMaterialBuild(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_StartMaterialBuildImpl (callers=1)
+// RVAs: retail_167=0x00660310, steam_167=0x00661AE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_StartMaterialBuild = 30869u;
 
 // [function] PatternContext_PrepareFromProductPreset | bool __cdecl PatternContext_PrepareFromProductPreset(int param_1, int * param_2, uint param_3, void * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32733,10 +34663,30 @@ inline constexpr uint32_t Seasons_DecayLotLeafDensity = 31926u;
 // RVAs: retail_167=0x00189A80, steam_167=0x006AB390, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CommandService_GetDependencies = 31931u;
 
+// [function] GameUtils_DeleteSaveFile | uint32_t GameUtils_DeleteSaveFile(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_DeleteSaveFileImpl (callers=1)
+// RVAs: retail_167=0x006A9AC0, steam_167=0x006AB490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_DeleteSaveFile = 31937u;
+
+// [function] GameUtils_RenameSaveFile | void GameUtils_RenameSaveFile(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_RenameSaveFileImpl (callers=1)
+// RVAs: retail_167=0x006A9B60, steam_167=0x006AB530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_RenameSaveFile = 31938u;
+
+// [function] GameUtils_IsSaveGameCorruptedByEP1 | bool GameUtils_IsSaveGameCorruptedByEP1(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_IsSaveGameCorruptedByEP1 (callers=2)
+// RVAs: retail_167=0x006A9CD0, steam_167=0x006AB6A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_IsSaveGameCorruptedByEP1 = 31942u;
+
 // [function] LoadSaveMetadata_OpenReadDatabase | undefined4 __thiscall LoadSaveMetadata_OpenReadDatabase(void * this, undefined4 * param_1, undefined4 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006A9E50, steam_167=0x006AB820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LoadSaveMetadata_OpenReadDatabase = 31944u;
+
+// [function] LoadSaveManager_GetLoadSaveFileInfoID | uint32_t LoadSaveManager_GetLoadSaveFileInfoID(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LoadSaveManager_GetLoadSaveFileInfoID_Impl (callers=2)
+// RVAs: retail_167=0x006AAB00, steam_167=0x006AC380, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LoadSaveManager_GetLoadSaveFileInfoID = 31958u;
 
 // [function] LoadSaveManager_Construct | void LoadSaveManager_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_LoadSaveManager (World/LoadSaveManager)
@@ -32753,6 +34703,16 @@ inline constexpr uint32_t LoadSaveManager_Create = 31979u;
 // RVAs: retail_167=0x006AD150, steam_167=0x006AEAC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LoadSave_ConfigureCurrentTravelDatabases = 31981u;
 
+// [function] GameUtils_IsValidSavegame | char GameUtils_IsValidSavegame(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_IsValidSavegame (callers=1)
+// RVAs: retail_167=0x006AD2A0, steam_167=0x006AEC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_IsValidSavegame = 31982u;
+
+// [function] GameUtils_FixSaveGameCorruptedByEP1 | uint32_t GameUtils_FixSaveGameCorruptedByEP1(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_FixSaveGameCorruptedByEP1 (callers=1)
+// RVAs: retail_167=0x006AD410, steam_167=0x006AED80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_FixSaveGameCorruptedByEP1 = 31983u;
+
 // [function] LoadSave_ResetCurrentGameDirectoryForTravelDatabases | undefined4 LoadSave_ResetCurrentGameDirectoryForTravelDatabases(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006AD630, steam_167=0x006AEFA0, ea_169=unmapped, origin_169=unmapped
@@ -32762,6 +34722,16 @@ inline constexpr uint32_t LoadSave_ResetCurrentGameDirectoryForTravelDatabases =
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006AD7F0, steam_167=0x006AF160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LoadSaveMetadata_WriteDatabase = 31986u;
+
+// [function] GameUtils_IsWorldInstalled | uint32_t GameUtils_IsWorldInstalled(int ****param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_IsWorldInstalled (callers=1)
+// RVAs: retail_167=0x006AE430, steam_167=0x006AFDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_IsWorldInstalled = 31992u;
+
+// [function] GameUtils_CopySaveFile | void GameUtils_CopySaveFile(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_CopySaveFileImpl (callers=1)
+// RVAs: retail_167=0x006AF470, steam_167=0x006B0DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_CopySaveFile = 31997u;
 
 // [function] LoadSaveManager_DispatchSave | uint LoadSaveManager_DispatchSave(void * this, undefined4 * param_1, char param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32783,6 +34753,11 @@ inline constexpr uint32_t Lot_SetDetailPriority = 32006u;
 // RVAs: retail_167=0x006B0080, steam_167=0x006B19F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWater_IsQuarterUnderWater = 32012u;
 
+// [function] World_SetUnchartedLot | void World_SetUnchartedLot(float param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetUnchartedLot (callers=1)
+// RVAs: retail_167=0x006B0330, steam_167=0x006B1CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetUnchartedLot = 32025u;
+
 // [function] Lot_IsCommercialDivingLot | undefined1 __fastcall Lot_IsCommercialDivingLot(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B0590, steam_167=0x006B1F00, ea_169=unmapped, origin_169=unmapped
@@ -32792,6 +34767,11 @@ inline constexpr uint32_t Lot_IsCommercialDivingLot = 32032u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B0830, steam_167=0x006B21A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectPickup_IsContextGateEnabled = 32038u;
+
+// [function] World_HasAnyRoofAtPos | uint32_t World_HasAnyRoofAtPos(uint32_t *param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasAnyRoofAtPosImpl (callers=1)
+// RVAs: retail_167=0x006B0AE0, steam_167=0x006B2450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasAnyRoofAtPos = 32048u;
 
 // [function] LotSettings_LoadToolTunables | undefined __thiscall LotSettings_LoadToolTunables(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32823,6 +34803,11 @@ inline constexpr uint32_t Lot_BuildLocalToWorldPoseMatrix = 32070u;
 // RVAs: retail_167=0x006B1610, steam_167=0x006B2F00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_BuildWorldToLocalPoseMatrix = 32071u;
 
+// [function] World_SetLotBuildBuyEnabledFlag | void World_SetLotBuildBuyEnabledFlag(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetLotBuildBuyEnabledFlag (callers=1)
+// RVAs: retail_167=0x006B1A40, steam_167=0x006B3330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetLotBuildBuyEnabledFlag = 32077u;
+
 // [function] Lot_GetLocalSeaLevel | float10 __fastcall Lot_GetLocalSeaLevel(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B1A90, steam_167=0x006B3380, ea_169=unmapped, origin_169=unmapped
@@ -32848,10 +34833,20 @@ inline constexpr uint32_t Lot_CompleteObjectAdmission = 32088u;
 // RVAs: retail_167=0x006B3030, steam_167=0x006B4920, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_LoadRoutingResources = 32090u;
 
+// [function] World_LotSetForceDoorVisibilityCheck | void World_LotSetForceDoorVisibilityCheck(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotSetForceDoorVisibilityCheckImpl (callers=1)
+// RVAs: retail_167=0x006B31B0, steam_167=0x006B4AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotSetForceDoorVisibilityCheck = 32092u;
+
 // [function] Lot_SendManagerMessage | void Lot_SendManagerMessage(void * this, uint messageId, void * message)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B32D0, steam_167=0x006B4BC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_SendManagerMessage = 32094u;
+
+// [function] World_IsPosInsideGreenhouse | uint8_t World_IsPosInsideGreenhouse(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_IsPosInsideGreenhouseImpl (callers=8)
+// RVAs: retail_167=0x006B39A0, steam_167=0x006B5290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_IsPosInsideGreenhouse = 32100u;
 
 // [function] Lot_ComputeEmptyLandWorth | int __fastcall Lot_ComputeEmptyLandWorth(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32873,10 +34868,20 @@ inline constexpr uint32_t FourWordRecords_CopyCount = 32116u;
 // RVAs: retail_167=0x002C8480, steam_167=0x006B5BA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FourWordRecords_CopyForwardAndWriteEnd = 32117u;
 
+// [function] World_FindPondRepresentativePositions | void World_FindPondRepresentativePositions(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_FindPondRepresentativePositions (callers=1)
+// RVAs: retail_167=0x006B48A0, steam_167=0x006B5FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_FindPondRepresentativePositions = 32127u;
+
 // [function] Lot_ImportLibraryObjectRecords | byte __thiscall Lot_ImportLibraryObjectRecords(void * this, void * resourceContext, undefined4 instanceLowWord, undefined4 instanceHighWord, void * objectIds, void * placement)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B48C0, steam_167=0x006B5FC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ImportLibraryObjectRecords = 32128u;
+
+// [function] World_LotSetHighlightColor | void World_LotSetHighlightColor(int param_1,int param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotSetHighlightColorImpl (callers=1)
+// RVAs: retail_167=0x006B5360, steam_167=0x006B6A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotSetHighlightColor = 32133u;
 
 // [function] Lot_RefreshFloorHeightBounds | undefined __fastcall Lot_RefreshFloorHeightBounds(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32888,10 +34893,20 @@ inline constexpr uint32_t Lot_RefreshFloorHeightBounds = 32136u;
 // RVAs: retail_167=0x006B59B0, steam_167=0x006B70B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_SelectObjectPhysicsContext = 32138u;
 
+// [function] World_LotSetVisibility | void World_LotSetVisibility(uint8_t param_1,uint8_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotSetVisibilityImpl (callers=1)
+// RVAs: retail_167=0x006B5A60, steam_167=0x006B7160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotSetVisibility = 32139u;
+
 // [function] Lot_SelectLevelByMidpointHeight | int Lot_SelectLevelByMidpointHeight(void * param_1, float * localPosition, char validateSurface)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006B5DC0, steam_167=0x006B74C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_SelectLevelByMidpointHeight = 32144u;
+
+// [function] World_DecayLeaves | void World_DecayLeaves(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DecayLeavesImpl (callers=1)
+// RVAs: retail_167=0x006B64B0, steam_167=0x006B7BB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DecayLeaves = 32146u;
 
 // [function] LotFloorFeatures_TestAny | bool __thiscall LotFloorFeatures_TestAny(char * location, byte requestedFlags, ushort requestedMask)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32978,6 +34993,11 @@ inline constexpr uint32_t DirectTargetOf_World_World_RestrictBuildBuyInBuildings
 // RVAs: retail_167=0x006B9A50, steam_167=0x006BB150, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ComputeHighestPointWorldHeight = 32182u;
 
+// [function] World_HasAnyRoofOrFloorAbovePos | void World_HasAnyRoofOrFloorAbovePos(uint32_t *param_1,uint32_t param_2,char param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasAnyRoofOrFloorAbovePosImpl (callers=3)
+// RVAs: retail_167=0x006BA0D0, steam_167=0x006BB7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasAnyRoofOrFloorAbovePos = 32184u;
+
 // [function] RoomIdRange_LowerBoundSigned16 | short * RoomIdRange_LowerBoundSigned16(short * begin, short * end, short * roomId, uchar comparisonState)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006BA600, steam_167=0x006BBC10, ea_169=unmapped, origin_169=unmapped
@@ -32998,6 +35018,11 @@ inline constexpr uint32_t LotFloorFeatures_SetTile = 32204u;
 // RVAs: retail_167=0x006BBCE0, steam_167=0x006BD270, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FourWordGrid_InitializeStorage = 32208u;
 
+// [function] j_LotMainEntrance_UpdateDisplayEffects
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to LotMainEntrance_UpdateDisplayEffects (0x006BAAB0)
+// RVAs: retail_167=0x006BC1A0, steam_167=0x006BD710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_LotMainEntrance_UpdateDisplayEffects = 32216u;
+
 // [function] Lot_GetCachedDisplayBounds | undefined __thiscall Lot_GetCachedDisplayBounds(void * this, undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006BC1B0, steam_167=0x006BD720, ea_169=unmapped, origin_169=unmapped
@@ -33007,6 +35032,31 @@ inline constexpr uint32_t Lot_GetCachedDisplayBounds = 32217u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006BD080, steam_167=0x006BE5F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_World_World_SetTestingCheatsEnabledImpl = 32222u;
+
+// [function] World_SetLotName | void World_SetLotName(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetLotName (callers=1)
+// RVAs: retail_167=0x006BD0C0, steam_167=0x006BE630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetLotName = 32223u;
+
+// [function] World_GetLotName | void World_GetLotName(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetLotName (callers=2)
+// RVAs: retail_167=0x006BD140, steam_167=0x006BE6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetLotName = 32224u;
+
+// [function] World_GetLotAddress | void World_GetLotAddress(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetLotAddress (callers=2)
+// RVAs: retail_167=0x006BD230, steam_167=0x006BE7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetLotAddress = 32226u;
+
+// [function] World_SetLotDescription | void World_SetLotDescription(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetLotDescription (callers=1)
+// RVAs: retail_167=0x006BD2A0, steam_167=0x006BE810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetLotDescription = 32227u;
+
+// [function] World_GetLotDescription | void World_GetLotDescription(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetLotDescription (callers=2)
+// RVAs: retail_167=0x006BD320, steam_167=0x006BE890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetLotDescription = 32228u;
 
 // [function] FourWordVector_InsertCopies | undefined __thiscall FourWordVector_InsertCopies(void * this, undefined4 * positionOrCopyCursor, uint countOrCapacity, undefined4 * sourceOrCopyOutput)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33023,6 +35073,11 @@ inline constexpr uint32_t Seasons_UpdateExteriorObjectRoofSnowAdmission = 32234u
 // RVAs: retail_167=0x006BF290, steam_167=0x006C01E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_ReleaseRetainedState = 32247u;
 
+// [function] World_DropLeavesFromTrees | void World_DropLeavesFromTrees(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DropLeavesFromTreesImpl (callers=1)
+// RVAs: retail_167=0x006BFBC0, steam_167=0x006C0B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DropLeavesFromTrees = 32253u;
+
 // [function] Seasons_CollectExteriorSnowCoverParts | void __thiscall Seasons_CollectExteriorSnowCoverParts(void *this,int *param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006BFE40, steam_167=0x006C0D90, ea_169=unmapped, origin_169=unmapped
@@ -33037,6 +35092,11 @@ inline constexpr uint32_t Lot_UpdateWallMountedObjectVisibility = 32255u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006C1020, steam_167=0x006C1EB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_DestroyMembers = 32267u;
+
+// [function] World_LotChangeDisplayLevel | void World_LotChangeDisplayLevel(char param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotChangeDisplayLevelImpl (callers=1)
+// RVAs: retail_167=0x006C1510, steam_167=0x006C23A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotChangeDisplayLevel = 32268u;
 
 // [function] Lot_UpdateObjectsAttachedToWall | void Lot_UpdateObjectsAttachedToWall(void * this, char * wallLocator6, byte firstUp, byte secondUp)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33243,6 +35303,11 @@ inline constexpr uint32_t TestFloorCellCornerHeightAgreement = 32393u;
 // RVAs: retail_167=0x006D0040, steam_167=0x006D0ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_HasLoadBearingRoomFloorSupport = 32394u;
 
+// [function] World_HasSolidFloor | uint32_t World_HasSolidFloor(int param_1,uint16_t *param_2,char param_3,char param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasSolidFloorImpl (callers=1)
+// RVAs: retail_167=0x006D0260, steam_167=0x006D10F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasSolidFloor = 32396u;
+
 // [function] Lot_TestCellBelowSea | uint __cdecl Lot_TestCellBelowSea(int * param_1, char * param_2, void * param_3, char param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006D0470, steam_167=0x006D1300, ea_169=unmapped, origin_169=unmapped
@@ -33262,6 +35327,11 @@ inline constexpr uint32_t Seasons_TileHasSnowBlockingObjects = 32403u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006D0D00, steam_167=0x006D1B90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_TestCellRegionAndCollectionAdmission = 32404u;
+
+// [function] World_HasPool | void World_HasPool(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasPoolImpl (callers=3)
+// RVAs: retail_167=0x006D0D70, steam_167=0x006D1C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasPool = 32405u;
 
 // [function] Lot_TestTerrainSurfaceAtCellPart | undefined4 __cdecl Lot_TestTerrainSurfaceAtCellPart(int * param_1, char * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33362,6 +35432,11 @@ inline constexpr uint32_t LotContentManagerService_Construct = 32470u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_LotContentManagerService
 // RVAs: retail_167=0x006D4D00, steam_167=0x006D5B80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotContentManagerService_DeletingDtor = 32471u;
+
+// [function] DownloadContent_DeleteLotContents | uint32_t DownloadContent_DeleteLotContents(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_DownloadContent_DeleteLotContentsImpl (callers=1)
+// RVAs: retail_167=0x006D4D20, steam_167=0x006D5BA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DownloadContent_DeleteLotContents = 32472u;
 
 // [function] LotContent_ExportHouseholdToTravelDatabase | undefined1 LotContent_ExportHouseholdToTravelDatabase(uint param_1, undefined4 param_2, undefined4 * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33868,6 +35943,16 @@ inline constexpr uint32_t Object_FindCatalogInfo = 33232u;
 // RVAs: retail_167=0x006FFDD0, steam_167=0x00701790, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Object_ReadSlotPlacementFlags = 33233u;
 
+// [function] World_SetObjectHighlight | void World_SetObjectHighlight(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetObjectHighlightImpl (callers=7)
+// RVAs: retail_167=0x00700160, steam_167=0x00701B20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetObjectHighlight = 33237u;
+
+// [function] World_GetInformationAboutRoom | void World_GetInformationAboutRoom(int param_1,float *param_2,float *param_3,int *param_4,uint32_t *param_5,uint8_t *param_6,uint32_t *param_7,uint32_t *param_8)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetInformationAboutRoomImpl (callers=1)
+// RVAs: retail_167=0x00700190, steam_167=0x00701B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetInformationAboutRoom = 33238u;
+
 // [function] Object_TestLocationFlag20 | uint Object_TestLocationFlag20(void * optionalObject)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007006C0, steam_167=0x00702080, ea_169=unmapped, origin_169=unmapped
@@ -33882,6 +35967,26 @@ inline constexpr uint32_t Object_IsLevelAboveFloorCutout = 33253u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007009F0, steam_167=0x00702360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Object_IsSpiralStaircaseWithoutFloorCutout = 33257u;
+
+// [function] World_ObjectSetPlacementMode | void World_ObjectSetPlacementMode(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectSetPlacementMode (callers=3)
+// RVAs: retail_167=0x00700AF0, steam_167=0x00702460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectSetPlacementMode = 33262u;
+
+// [function] World_ObjectGetPlacementMode | uint32_t World_ObjectGetPlacementMode(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectGetPlacementMode (callers=2)
+// RVAs: retail_167=0x00700B30, steam_167=0x007024A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectGetPlacementMode = 33263u;
+
+// [function] World_LotGetIsAutoRoofEnabled | uint32_t World_LotGetIsAutoRoofEnabled(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotGetIsAutoRoofEnabledImpl (callers=1)
+// RVAs: retail_167=0x00701720, steam_167=0x00703090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotGetIsAutoRoofEnabled = 33281u;
+
+// [function] World_LotAreRoofChangesAllowed | uint32_t World_LotAreRoofChangesAllowed(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotAreRoofChangesAllowedImpl (callers=1)
+// RVAs: retail_167=0x00701750, steam_167=0x007030C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotAreRoofChangesAllowed = 33282u;
 
 // [function] DirectTargetOf_World_World_GetRoofSlopeAngleImpl | undefined4 __stdcall DirectTargetOf_World_World_GetRoofSlopeAngleImpl(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33918,6 +36023,11 @@ inline constexpr uint32_t Lot_TestPlatformAtLocalXZLevel = 33345u;
 // RVAs: retail_167=0x007051D0, steam_167=0x00706A10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Lot_TestPlatformAtWorldXZLevel = 33346u;
 
+// [function] World_GetPercentageOfWallsCovered | double World_GetPercentageOfWallsCovered(int param_1,uint32_t param_2,int param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetPercentageOfWallsCoveredImpl (callers=1)
+// RVAs: retail_167=0x00706E90, steam_167=0x007086D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetPercentageOfWallsCovered = 33358u;
+
 // [function] ObjectPlacement_RegisterFloorCutout | undefined __cdecl ObjectPlacement_RegisterFloorCutout(void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00708180, steam_167=0x007099C0, ea_169=unmapped, origin_169=unmapped
@@ -33948,10 +36058,20 @@ inline constexpr uint32_t Footprint_BuildOwnerToLotXZMatrix = 33400u;
 // RVAs: retail_167=0x0070ACE0, steam_167=0x0070C4E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Object_RequiresWallLocator = 33420u;
 
+// [function] World_FindPointsOnRoofs | bool World_FindPointsOnRoofs(int param_1,uint32_t param_2,uint32_t *param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_FindPointsOnRoofs (callers=1)
+// RVAs: retail_167=0x0070B010, steam_167=0x0070C810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_FindPointsOnRoofs = 33423u;
+
 // [function] WorldObject_ApplyAuthoredWallAndFenceCutoutRows | undefined __cdecl WorldObject_ApplyAuthoredWallAndFenceCutoutRows(void * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0070BC60, steam_167=0x0070D460, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldObject_ApplyAuthoredWallAndFenceCutoutRows = 33434u;
+
+// [function] World_SetWallCutoutStateForObject | void World_SetWallCutoutStateForObject(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetWallCutoutStateForObjectImpl (callers=3)
+// RVAs: retail_167=0x0070C120, steam_167=0x0070D920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetWallCutoutStateForObject = 33435u;
 
 // [function] LotFgl_FindWithDepthRange | bool LotFgl_FindWithDepthRange(void * object, float startX, float startY, float startZ, int directionToSelect, int initialSearchDirection, uint facingMask, uint booleanConstraints, int requiredRoomId, int requiredPlatformRoomId, void * placementDelegate, float minDepth, float maxDepth, void * outPositionHandle, float * outYaw, int offsetScale, float * radiusOrigin, ulonglong * ignoredIds, uint ignoredCountRaw)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34017,6 +36137,11 @@ inline constexpr uint32_t ModularStairMap_Rehash = 33505u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00716530, steam_167=0x00717DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TryGetFirstMatchingStairHeight = 33516u;
+
+// [function] World_StairsGetFloorCoverExtents | uint32_t World_StairsGetFloorCoverExtents(uint32_t param_1,uint32_t param_2,uint8_t (*param_3) [16],uint8_t (*param_4) [16])
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_StairsGetFloorCoverExtents (callers=1)
+// RVAs: retail_167=0x007186E0, steam_167=0x00719F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_StairsGetFloorCoverExtents = 33542u;
 
 // [function] ModularStairs_WriteRailing | undefined __thiscall ModularStairs_WriteRailing(void * this, void * param_1, void * param_2, uint * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34113,10 +36238,60 @@ inline constexpr uint32_t ModularStairsRenderer_HandleMessage = 33717u;
 // RVAs: retail_167=0x007302A0, steam_167=0x007319C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProductPresets_GetGlobalOwner = 33724u;
 
+// [function] World_ObjectDesigner_SetDesignPresetCompositor | void World_ObjectDesigner_SetDesignPresetCompositor(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetDesignPresetCompositorImpl (callers=1)
+// RVAs: retail_167=0x00730310, steam_167=0x00731A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetDesignPresetCompositor = 33727u;
+
+// [function] World_ObjectDesigner_SetHairSwatchCompositor | void World_ObjectDesigner_SetHairSwatchCompositor(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetHairSwatchCompositorImpl (callers=1)
+// RVAs: retail_167=0x007303F0, steam_167=0x00731B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetHairSwatchCompositor = 33728u;
+
+// [function] World_ObjectDesigner_IsUserDesignPreset | uint32_t World_ObjectDesigner_IsUserDesignPreset(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_IsUserDesignPresetImpl (callers=1)
+// RVAs: retail_167=0x00730C50, steam_167=0x00732360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_IsUserDesignPreset = 33743u;
+
+// [function] World_ObjectDesigner_GetPresetContentCategory | uint32_t World_ObjectDesigner_GetPresetContentCategory(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetPresetContentCategoryImpl (callers=1)
+// RVAs: retail_167=0x00730CE0, steam_167=0x007323F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetPresetContentCategory = 33744u;
+
+// [function] World_ObjectDesigner_RemoveColorInfoPreset | void World_ObjectDesigner_RemoveColorInfoPreset(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_RemoveColorInfoPresetImpl (callers=1)
+// RVAs: retail_167=0x00730DC0, steam_167=0x007324D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_RemoveColorInfoPreset = 33746u;
+
+// [function] World_ObjectDesigner_IsUserColorInfoPreset | uint32_t World_ObjectDesigner_IsUserColorInfoPreset(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_IsUserColorInfoPresetImpl (callers=1)
+// RVAs: retail_167=0x00730DF0, steam_167=0x00732500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_IsUserColorInfoPreset = 33747u;
+
+// [function] World_ObjectDesigner_AddColorInfoPreset | void World_ObjectDesigner_AddColorInfoPreset(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_AddColorInfoPresetImpl (callers=1)
+// RVAs: retail_167=0x00730FC0, steam_167=0x007326D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_AddColorInfoPreset = 33748u;
+
+// [function] World_ObjectDesigner_GetDesignPresetIndexFromId | uint32_t World_ObjectDesigner_GetDesignPresetIndexFromId(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetDesignPresetIndexFromIdImpl (callers=1)
+// RVAs: retail_167=0x00731050, steam_167=0x00732760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetDesignPresetIndexFromId = 33749u;
+
+// [function] World_ObjectDesigner_GetDesignPresetIdFromIndex | uint32_t World_ObjectDesigner_GetDesignPresetIdFromIndex(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetDesignPresetIdFromIndexImpl (callers=1)
+// RVAs: retail_167=0x007310E0, steam_167=0x007327F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetDesignPresetIdFromIndex = 33750u;
+
 // [function] ProductPresets_GetDesignSubsort | uint __thiscall ProductPresets_GetDesignSubsort(uint presetId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00731170, steam_167=0x00732880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProductPresets_GetDesignSubsort = 33751u;
+
+// [function] World_ObjectDesigner_GetDesignPresetThumbnail | uint32_t World_ObjectDesigner_GetDesignPresetThumbnail(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetDesignPresetThumbnailImpl (callers=1)
+// RVAs: retail_167=0x00731250, steam_167=0x00732960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetDesignPresetThumbnail = 33753u;
 
 // [function] WorldGetCompositorPreviewImage_Construct | void WorldGetCompositorPreviewImage_Construct(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_WorldGetCompositorPreviewImage (World/ObjectDesignerService/GetCompositorPreviewImage)
@@ -34133,10 +36308,35 @@ inline constexpr uint32_t WorldGetCompositorPreviewImage_DeletingDtor = 33767u;
 // RVAs: retail_167=0x00731830, steam_167=0x00732EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ProductPresets_AcquireCollection = 33770u;
 
+// [function] World_ObjectDesigner_ClearObjectDesignPreset | void World_ObjectDesigner_ClearObjectDesignPreset(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_ClearObjectDesignPresetImpl (callers=1)
+// RVAs: retail_167=0x00731E30, steam_167=0x007334F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_ClearObjectDesignPreset = 33775u;
+
+// [function] World_ObjectDesigner_SetPresetInfo | void World_ObjectDesigner_SetPresetInfo(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetPresetInfoImpl (callers=1)
+// RVAs: retail_167=0x00731EA0, steam_167=0x00733560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetPresetInfo = 33776u;
+
 // [function] ObjectDesignerService_Init | bool __thiscall ObjectDesignerService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_ObjectDesignerService
 // RVAs: retail_167=0x00732230, steam_167=0x00733960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignerService_Init = 33786u;
+
+// [function] World_ObjectDesigner_GetPresetContentCategoryFromKey | uint32_t World_ObjectDesigner_GetPresetContentCategoryFromKey(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetPresetContentCategoryFromKeyImpl (callers=1)
+// RVAs: retail_167=0x00732710, steam_167=0x00733E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetPresetContentCategoryFromKey = 33789u;
+
+// [function] CASUtils_PartDataAddDesignPreset | int CASUtils_PartDataAddDesignPreset(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_PartDataAddDesignPresetImpl (callers=3)
+// RVAs: retail_167=0x007328E0, steam_167=0x00734010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_PartDataAddDesignPreset = 33790u;
+
+// [function] World_ObjectDesigner_GetDesignPresetIndexFromKeyAndId | uint32_t World_ObjectDesigner_GetDesignPresetIndexFromKeyAndId(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetDesignPresetIndexFromKeyAndIdImpl (callers=1)
+// RVAs: retail_167=0x00732B20, steam_167=0x00734250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetDesignPresetIndexFromKeyAndId = 33791u;
 
 // [function] UInt32PairMap_InsertUnique | void * __thiscall UInt32PairMap_InsertUnique(void * this, void * outIteratorAndInserted, uint * pair32, uint unusedWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34148,6 +36348,16 @@ inline constexpr uint32_t UInt32PairMap_InsertUnique = 33793u;
 // RVAs: retail_167=0x00732F40, steam_167=0x00734710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignerService_Shutdown = 33795u;
 
+// [function] World_ObjectDesigner_EndDesigning | void World_ObjectDesigner_EndDesigning(short *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_EndDesigningImpl (callers=1)
+// RVAs: retail_167=0x00733610, steam_167=0x00734DE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_EndDesigning = 33799u;
+
+// [function] World_ObjectDesigner_GetDesignPreset | uint8_t World_ObjectDesigner_GetDesignPreset(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetDesignPresetImpl (callers=2)
+// RVAs: retail_167=0x00733680, steam_167=0x00734E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetDesignPreset = 33800u;
+
 // [function] CompositorKeys_ChooseUnusedRandomInstance | uint * __thiscall CompositorKeys_ChooseUnusedRandomInstance(void * this, uint * param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00733C30, steam_167=0x00735400, ea_169=unmapped, origin_169=unmapped
@@ -34157,6 +36367,46 @@ inline constexpr uint32_t CompositorKeys_ChooseUnusedRandomInstance = 33801u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates World/ObjectDesignerService/GetCompositorPreviewImage and invokes constructor
 // RVAs: retail_167=0x00733D00, steam_167=0x007354D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldGetCompositorPreviewImage_Create = 33802u;
+
+// [function] World_ObjectDesigner_CreateLargePatternThumbnail | void World_ObjectDesigner_CreateLargePatternThumbnail(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_CreateLargePatternThumbnailImpl (callers=1)
+// RVAs: retail_167=0x00733F60, steam_167=0x00735730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_CreateLargePatternThumbnail = 33804u;
+
+// [function] World_ObjectDesigner_CreateDesignPresetThumbnail | void World_ObjectDesigner_CreateDesignPresetThumbnail(uint32_t param_1,int param_2,uint32_t param_3,int param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_CreateDesignPresetThumbnailImpl (callers=1)
+// RVAs: retail_167=0x00734100, steam_167=0x007358D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_CreateDesignPresetThumbnail = 33805u;
+
+// [function] World_ObjectDesigner_SetNewCompositor | void World_ObjectDesigner_SetNewCompositor(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetNewCompositorImpl (callers=1)
+// RVAs: retail_167=0x00734E50, steam_167=0x007366B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetNewCompositor = 33814u;
+
+// [function] World_ObjectDesigner_SetNewPattern | void World_ObjectDesigner_SetNewPattern(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetNewPatternImpl (callers=1)
+// RVAs: retail_167=0x00734F40, steam_167=0x007367A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetNewPattern = 33815u;
+
+// [function] World_ObjectDesigner_GetPatternKey | int * World_ObjectDesigner_GetPatternKey(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetPatternKeyImpl (callers=1)
+// RVAs: retail_167=0x00735FE0, steam_167=0x00737840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetPatternKey = 33823u;
+
+// [function] World_ObjectDesigner_SetThumbnailCompositor | void World_ObjectDesigner_SetThumbnailCompositor(int param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetThumbnailCompositorImpl (callers=1)
+// RVAs: retail_167=0x00736180, steam_167=0x007379E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetThumbnailCompositor = 33824u;
+
+// [function] World_ObjectDesigner_GetHairSwatchThumbnail | uint32_t World_ObjectDesigner_GetHairSwatchThumbnail(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetHairSwatchThumbnailImpl (callers=1)
+// RVAs: retail_167=0x007363C0, steam_167=0x00737C20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetHairSwatchThumbnail = 33825u;
+
+// [function] World_ObjectDesigner_GetPatternThumbnail
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_GetPatternThumbnailImpl (callers=1)
+// RVAs: retail_167=0x007367F0, steam_167=0x00738050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_GetPatternThumbnail = 33827u;
 
 // [function] ObjectDesignerService_Dtor | void __thiscall ObjectDesignerService_Dtor(void *this)
 // [verified: disassembly] Destructor for vt_ObjectDesignerService
@@ -34168,6 +36418,16 @@ inline constexpr uint32_t ObjectDesignerService_Dtor = 33829u;
 // RVAs: retail_167=0x00736F70, steam_167=0x007387D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignerService_GetDependencies = 33830u;
 
+// [function] World_DesignModeSwap_Release | void World_DesignModeSwap_Release(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_DesignModeSwap_ReleaseImpl (callers=1)
+// RVAs: retail_167=0x00737060, steam_167=0x007388E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_DesignModeSwap_Release = 33836u;
+
+// [function] World_ObjectDesigner_UpdateTexture | void World_ObjectDesigner_UpdateTexture(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_UpdateTextureImpl (callers=1)
+// RVAs: retail_167=0x007370C0, steam_167=0x00738940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_UpdateTexture = 33837u;
+
 // [function] ObjectDesignerService_Construct | void * __thiscall ObjectDesignerService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for ObjectDesignerService (vt 0x00C6CE88)
 // RVAs: retail_167=0x00737210, steam_167=0x00738A90, ea_169=unmapped, origin_169=unmapped
@@ -34178,10 +36438,35 @@ inline constexpr uint32_t ObjectDesignerService_Construct = 33838u;
 // RVAs: retail_167=0x00737760, steam_167=0x00738FE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignerService_DeletingDtor = 33839u;
 
+// [function] World_ObjectDesigner_SetPattern | uint32_t World_ObjectDesigner_SetPattern(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetPatternImpl (callers=2)
+// RVAs: retail_167=0x00737960, steam_167=0x007391E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetPattern = 33841u;
+
 // [function] MaterialSource_BindComponentAndResourceKey | undefined4 __thiscall MaterialSource_BindComponentAndResourceKey(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00737B60, steam_167=0x007393E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MaterialSource_BindComponentAndResourceKey = 33843u;
+
+// [function] World_ObjectDesigner_SetObject | uint32_t World_ObjectDesigner_SetObject(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetObjectImpl (callers=1)
+// RVAs: retail_167=0x00737EF0, steam_167=0x00739770, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetObject = 33846u;
+
+// [function] World_ObjectDesigner_AddDesignPreset | int World_ObjectDesigner_AddDesignPreset(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_AddDesignPresetImpl (callers=1)
+// RVAs: retail_167=0x00738240, steam_167=0x00739AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_AddDesignPreset = 33847u;
+
+// [function] World_ObjectDesigner_RemoveDesignPresetById | uint32_t World_ObjectDesigner_RemoveDesignPresetById(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_RemoveDesignPresetByIdImpl (callers=1)
+// RVAs: retail_167=0x00738440, steam_167=0x00739CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_RemoveDesignPresetById = 33848u;
+
+// [function] World_ObjectDesigner_SetBuildBuyProduct | uint32_t World_ObjectDesigner_SetBuildBuyProduct(int param_1,uint32_t param_2,uint32_t param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_SetBuildBuyProductImpl (callers=1)
+// RVAs: retail_167=0x007389C0, steam_167=0x0073A240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_SetBuildBuyProduct = 33850u;
 
 // [function] ObjectDesignerService_PreShutdown | void __thiscall ObjectDesignerService_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_ObjectDesignerService
@@ -34192,6 +36477,11 @@ inline constexpr uint32_t ObjectDesignerService_PreShutdown = 33852u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_ObjectDesignerService
 // RVAs: retail_167=0x007390E0, steam_167=0x0073A960, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignerService_Update = 33853u;
+
+// [function] World_ObjectDesigner_ShareDesignPreset | uint32_t World_ObjectDesigner_ShareDesignPreset(short *param_1,short *param_2,short *param_3,int param_4,uint32_t param_5,int param_6,uint32_t param_7,int param_8,uint32_t param_9,int param_10,uint32_t param_11,int param_12)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ObjectDesigner_ShareDesignPresetImpl (callers=1)
+// RVAs: retail_167=0x00739580, steam_167=0x0073AE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ObjectDesigner_ShareDesignPreset = 33855u;
 
 // [function] Placement_TestEqualYawAndSquaredUnitSeparation | bool Placement_TestEqualYawAndSquaredUnitSeparation(float yawA, float * positionA_XZ, float yawB, float * positionB_XZ, uint unusedWord, uchar expandedBand)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34313,6 +36603,11 @@ inline constexpr uint32_t FglCandidate_TestPlacementChain = 33937u;
 // RVAs: retail_167=0x007459B0, steam_167=0x007470C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotFgl_SearchCandidates = 33940u;
 
+// [function] World_GetInsideRoomsAtLevel | void World_GetInsideRoomsAtLevel(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetInsideRoomsAtLevelImpl (callers=5)
+// RVAs: retail_167=0x00747120, steam_167=0x00748830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetInsideRoomsAtLevel = 33962u;
+
 // [function] PartitionManager_DispatchSectionToProductGraphs | undefined __thiscall PartitionManager_DispatchSectionToProductGraphs(char * param_1, uint * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007471C0, steam_167=0x007488D0, ea_169=unmapped, origin_169=unmapped
@@ -34337,6 +36632,11 @@ inline constexpr uint32_t PartitionManager_CountIncidentEdges = 33985u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00749180, steam_167=0x0074A840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoomManager_WriteResources = 34010u;
+
+// [function] World_HasDiagonalWall | uint32_t World_HasDiagonalWall(uint16_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasDiagonalWallImpl (callers=5)
+// RVAs: retail_167=0x00749740, steam_167=0x0074AE00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasDiagonalWall = 34014u;
 
 // [function] WallPatternMap_ReleaseReference | undefined __thiscall WallPatternMap_ReleaseReference(void * this, uint * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34372,6 +36672,11 @@ inline constexpr uint32_t WallPresetSide_ResolveOrdinalKey = 34030u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0074A040, steam_167=0x0074B710, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallSpecularSide_ResolveOrdinalKey = 34031u;
+
+// [function] World_SetRoomStrobeDelay | void World_SetRoomStrobeDelay(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetRoomStrobeDelay (callers=1)
+// RVAs: retail_167=0x0074A110, steam_167=0x0074B7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetRoomStrobeDelay = 34033u;
 
 // [function] WallSide_ReadResourceKeys | undefined __thiscall WallSide_ReadResourceKeys(void * this, char * param_1, undefined4 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34568,6 +36873,11 @@ inline constexpr uint32_t PoolManager_WriteResource = 34376u;
 // RVAs: retail_167=0x00754A60, steam_167=0x0076A1E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolRoomObjectMap_LowerBoundSignedRoom = 34380u;
 
+// [function] World_GetPoolObjectIdForPoolBelowPosition | uint64_t World_GetPoolObjectIdForPoolBelowPosition(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetPoolObjectIdForPoolBelowPositionImpl (callers=1)
+// RVAs: retail_167=0x00768E50, steam_167=0x0076A340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetPoolObjectIdForPoolBelowPosition = 34385u;
+
 // [function] PoolRoomObjectMap_FindOrInsertSignedRoom | short * __thiscall PoolRoomObjectMap_FindOrInsertSignedRoom(void * this, short * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00769280, steam_167=0x0076A6A0, ea_169=unmapped, origin_169=unmapped
@@ -34577,6 +36887,11 @@ inline constexpr uint32_t PoolRoomObjectMap_FindOrInsertSignedRoom = 34389u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00769350, steam_167=0x0076A770, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PoolManager_ReadRoomObjectMap = 34390u;
+
+// [function] World_GetPoolRooms | uint32_t World_GetPoolRooms(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_GetPoolRoomsImpl (callers=1)
+// RVAs: retail_167=0x00769950, steam_167=0x0076AD70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_GetPoolRooms = 34392u;
 
 // [function] PoolManager_ReconcileRoomHelpers
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34698,15 +37013,40 @@ inline constexpr uint32_t RoadNetwork_DrawQuadClippedMeshTriangles = 34668u;
 // RVAs: retail_167=0x00786800, steam_167=0x00787F70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_DrawMaterialPassSets = 34705u;
 
+// [function] World_LotGetAutoRoofStyle | int World_LotGetAutoRoofStyle(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotGetAutoRoofStyleImpl (callers=7)
+// RVAs: retail_167=0x00794560, steam_167=0x00795CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotGetAutoRoofStyle = 34755u;
+
+// [function] World_LotGetDefaultAutoRoofStyle | void World_LotGetDefaultAutoRoofStyle(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotGetDefaultAutoRoofStyleImpl (callers=1)
+// RVAs: retail_167=0x00794570, steam_167=0x00795CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotGetDefaultAutoRoofStyle = 34756u;
+
 // [function] LotLevelComponent_HasNonzeroLevelEntryField
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00794690, steam_167=0x00795DF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotLevelComponent_HasNonzeroLevelEntryField = 34761u;
 
+// [function] World_LotShowRoof | void World_LotShowRoof(uint8_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotShowRoofImpl (callers=1)
+// RVAs: retail_167=0x00794B50, steam_167=0x00796320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotShowRoof = 34778u;
+
 // [function] RoofManager_TestPointCoverage | undefined4 __thiscall RoofManager_TestPointCoverage(undefined4 * param_1, LPCRITICAL_SECTION param_2, char param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00794BB0, steam_167=0x00796380, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofManager_TestPointCoverage = 34779u;
+
+// [function] World_LotSetHolidayHouseLights | void World_LotSetHolidayHouseLights(uint32_t param_1,uint8_t param_2,uint8_t param_3,float param_4,float param_5,float param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotSetHolidayHouseLightsImpl (callers=1)
+// RVAs: retail_167=0x00795150, steam_167=0x00796920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotSetHolidayHouseLights = 34782u;
+
+// [function] World_LotSetAutoRoofStyle | void World_LotSetAutoRoofStyle(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_LotSetAutoRoofStyleImpl (callers=5)
+// RVAs: retail_167=0x00795270, steam_167=0x00796A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_LotSetAutoRoofStyle = 34783u;
 
 // [function] RoofManager_WriteResource | undefined1 __thiscall RoofManager_WriteResource(void * this, void * param_1, void * param_2, undefined4 param_3, undefined4 param_4, undefined4 * param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -34767,6 +37107,11 @@ inline constexpr uint32_t RoofRenderer_BindLotRoofAndMaterial = 34938u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x007AA9B0, steam_167=0x007ABE40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofMansard_EmitCollarCells = 35004u;
+
+// [function] j_RoofMansard_EmitCollarCells
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to RoofMansard_EmitCollarCells (0x007AA9B0)
+// RVAs: retail_167=0x007AE5C0, steam_167=0x007AFA50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_RoofMansard_EmitCollarCells = 35014u;
 
 // [function] Seasons_TransformRoofOutlineEdge | void __thiscall Seasons_TransformRoofOutlineEdge (void *this,float *param_1,float *param_2,float *param_3,float *param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -35007,6 +37352,26 @@ inline constexpr uint32_t RugManager_RemoveAndRelayer = 35550u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0080E440, steam_167=0x0080FA50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotSeaLife_ReadRows = 35617u;
+
+// [function] World_SetMoonCycle | void World_SetMoonCycle(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetMoonCycleImpl (callers=1)
+// RVAs: retail_167=0x0080F4F0, steam_167=0x00810B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetMoonCycle = 35642u;
+
+// [function] World_SetMoonPhase | void World_SetMoonPhase(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetMoonPhaseImpl (callers=1)
+// RVAs: retail_167=0x0080F530, steam_167=0x00810B50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetMoonPhase = 35644u;
+
+// [function] World_ForceMoonCycle | void World_ForceMoonCycle(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ForceMoonCycleImpl (callers=1)
+// RVAs: retail_167=0x0080F550, steam_167=0x00810B70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ForceMoonCycle = 35645u;
+
+// [function] World_ForceMoonPhase | void World_ForceMoonPhase(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_ForceMoonPhaseImpl (callers=1)
+// RVAs: retail_167=0x0080F560, steam_167=0x00810B80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_ForceMoonPhase = 35646u;
 
 // [function] NameGuidMapsService_Dtor | void __thiscall NameGuidMapsService_Dtor(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by NameGuidMapsService_DeletingDtor
@@ -35508,6 +37873,11 @@ inline constexpr uint32_t LightingUpdates_StoreEnabledByte = 36868u;
 // RVAs: retail_167=0x0085F430, steam_167=0x0085F9D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightingUpdates_ReadEnabledByteOrOne = 36869u;
 
+// [function] World_BuildRoutingData | bool World_BuildRoutingData(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_BuildRoutingDataImpl (callers=2)
+// RVAs: retail_167=0x0085F450, steam_167=0x0085F9F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_BuildRoutingData = 36870u;
+
 // [function] WorldManager_SetLotLODFrozen | void WorldManager_SetLotLODFrozen(void * this, uchar enable)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0085F580, steam_167=0x0085FB20, ea_169=unmapped, origin_169=unmapped
@@ -35517,6 +37887,11 @@ inline constexpr uint32_t WorldManager_SetLotLODFrozen = 36877u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0085F590, steam_167=0x0085FB30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldManager_SetMapViewActiveLotMode = 36878u;
+
+// [function] World_SetVisualOverride | void World_SetVisualOverride(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetVisualOverrideImpl (callers=1)
+// RVAs: retail_167=0x0085F940, steam_167=0x0085FEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetVisualOverride = 36886u;
 
 // [function] LotDetailScores_PushHeap | void LotDetailScores_PushHeap(void * first, int top, int hole, void * value)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -35542,6 +37917,11 @@ inline constexpr uint32_t World_ReadFilenameInputWord = 36909u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008608F0, steam_167=0x00860EE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldPonds_FindFirstContainingIndex = 36914u;
+
+// [function] World_SetFocusLot | void World_SetFocusLot(int param_1,int param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetFocusLotImpl (callers=1)
+// RVAs: retail_167=0x008609D0, steam_167=0x00860FC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetFocusLot = 36917u;
 
 // [function] TS3W_QueryWorldGroundHeight | float10 __thiscall TS3W_QueryWorldGroundHeight (void *param_1,float gameX,float gameZ,undefined4 floorLevel,char tryLotFloor, char tryLotTerrain,undefined1 *outLotFloorHit,undefined1 *outLotTerrainHit)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -35578,6 +37958,11 @@ inline constexpr uint32_t World_ReleaseHeightmapJobCallback = 36941u;
 // RVAs: retail_167=0x00862B10, steam_167=0x00863040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldManager_SetActiveLot = 36944u;
 
+// [function] World_IsDarkLotRenderingEnabled | uint32_t World_IsDarkLotRenderingEnabled(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_IsDarkLotRenderingEnabled (callers=5)
+// RVAs: retail_167=0x00862C10, steam_167=0x00863140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_IsDarkLotRenderingEnabled = 36945u;
+
 // [function] World_EnsureHeightmapRelatedData | bool World_EnsureHeightmapRelatedData(void * this, bool keepLoaded)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00863370, steam_167=0x00863840, ea_169=unmapped, origin_169=unmapped
@@ -35607,6 +37992,11 @@ inline constexpr uint32_t WorldManager_HasPendingLotDetail = 37013u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00869EC0, steam_167=0x0086A080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldManager_ApplyImposterLotDetailRequests = 37014u;
+
+// [function] World_SetWallCutawayFocusPos | void World_SetWallCutawayFocusPos(float *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetWallCutawayFocusPosImpl (callers=1)
+// RVAs: retail_167=0x00869F50, steam_167=0x0086A110, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetWallCutawayFocusPos = 37015u;
 
 // [function] WorldSurface_TestLowerRegionGroundAdmission | bool __thiscall WorldSurface_TestLowerRegionGroundAdmission(void * this, float param_1, float param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -35668,10 +38058,25 @@ inline constexpr uint32_t ObjectGroupManager_WriteSavedGroup = 37071u;
 // RVAs: retail_167=0x00871160, steam_167=0x00871340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectManager_AdmitAndNotify = 37084u;
 
+// [function] World_SetGameObjTuningData | uint32_t World_SetGameObjTuningData(uint32_t *param_1,int param_2,int *param_3)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_SetGameObjTuningDataImpl (callers=1)
+// RVAs: retail_167=0x00871EE0, steam_167=0x008720C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_SetGameObjTuningData = 37097u;
+
+// [function] World_IsSimNearShoreline | uint32_t World_IsSimNearShoreline(uint32_t param_1,int param_2,uint8_t (*param_3) [16])
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_IsSimNearShoreline (callers=1)
+// RVAs: retail_167=0x008737A0, steam_167=0x00873980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_IsSimNearShoreline = 37115u;
+
 // [function] WorldPlacement_GenerateShorelineCandidateRecords
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008757F0, steam_167=0x00875920, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldPlacement_GenerateShorelineCandidateRecords = 37134u;
+
+// [function] World_FindGoodLocationForSpecialLotObject | uint32_t World_FindGoodLocationForSpecialLotObject(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,float *param_8)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_FindGoodLocationForSpecialLotObject (callers=1)
+// RVAs: retail_167=0x008795D0, steam_167=0x00879700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_FindGoodLocationForSpecialLotObject = 37156u;
 
 // [function] WorldPlacement_TestPositionAndRotation | uint __cdecl WorldPlacement_TestPositionAndRotation(void * param_1, uint * param_2, int param_3, float * param_4, float * param_5, uint param_6, void * param_7)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -35962,6 +38367,11 @@ inline constexpr uint32_t ProductCatalog_LookupRoofPattern = 37549u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0088EDE0, steam_167=0x0088EE80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CurvedPoolCatalog_LookupDescriptionProduct = 37550u;
+
+// [function] UserToolUtils_IncViewCountStoreFeaturedItem | uint32_t UserToolUtils_IncViewCountStoreFeaturedItem(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_IncViewCountStoreFeaturedItemImpl (callers=7)
+// RVAs: retail_167=0x0088F000, steam_167=0x0088F0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_IncViewCountStoreFeaturedItem = 37556u;
 
 // [function] CatalogToolProxies_FindByToolType | pointer __thiscall CatalogToolProxies_FindByToolType(uint toolType)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -36698,6 +39108,21 @@ inline constexpr uint32_t CurvedPoolTool_AdmitDescriptionProduct = 38428u;
 // RVAs: retail_167=0x008D86F0, steam_167=0x008D8790, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotConstructionCursor_UpdateHeightAndLevelBounds = 38466u;
 
+// [function] j_ObjectTool_UpdatePointerPlacement
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ObjectTool_UpdatePointerPlacement (0x00905FF0)
+// RVAs: retail_167=0x008DE4F0, steam_167=0x008DE600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ObjectTool_UpdatePointerPlacement = 38546u;
+
+// [function] j_UserToolObject_CommitPlacementWithSound
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to UserToolObject_CommitPlacementWithSound (0x00904700)
+// RVAs: retail_167=0x008DE560, steam_167=0x008DE670, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_UserToolObject_CommitPlacementWithSound = 38548u;
+
+// [function] j_HandTool_ResolvePlacementPoint
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to HandTool_ResolvePlacementPoint (0x008FFF00)
+// RVAs: retail_167=0x008DE570, steam_167=0x008DE680, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_HandTool_ResolvePlacementPoint = 38549u;
+
 // [function] FireplaceTool_TryPlaceChimney | undefined4 __thiscall FireplaceTool_TryPlaceChimney(int * param_1, undefined1[12] * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008E1FA0, steam_167=0x008E20B0, ea_169=unmapped, origin_169=unmapped
@@ -36813,6 +39238,21 @@ inline constexpr uint32_t LotPaintTool_OnLotMove = 38737u;
 // RVAs: retail_167=0x008EF2B0, steam_167=0x008EF360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolSettings_RegisterDebugTunables = 38742u;
 
+// [function] UserToolUtils_SetBuildModePriceScale | void UserToolUtils_SetBuildModePriceScale(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_SetBuildModePriceScaleImpl (callers=1)
+// RVAs: retail_167=0x008EF620, steam_167=0x008EF6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_SetBuildModePriceScale = 38750u;
+
+// [function] UserToolUtils_SetBuyModePriceScale | void UserToolUtils_SetBuyModePriceScale(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_SetBuyModePriceScaleImpl (callers=1)
+// RVAs: retail_167=0x008EF650, steam_167=0x008EF700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_SetBuyModePriceScale = 38752u;
+
+// [function] UserToolUtils_SetElectronicsPriceScale | void UserToolUtils_SetElectronicsPriceScale(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_SetElectronicsPriceScaleImpl (callers=1)
+// RVAs: retail_167=0x008EF680, steam_167=0x008EF730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_SetElectronicsPriceScale = 38754u;
+
 // [function] CatalogProduct_ComputeDisplayPrice | float10 __cdecl CatalogProduct_ComputeDisplayPrice(pointer product)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008EF6B0, steam_167=0x008EF760, ea_169=unmapped, origin_169=unmapped
@@ -36822,6 +39262,11 @@ inline constexpr uint32_t CatalogProduct_ComputeDisplayPrice = 38756u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008EF820, steam_167=0x008EF8D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolManager_ForwardLeftMousePress = 38759u;
+
+// [function] UserToolUtils_ForwardUserToolMouseEvent | void UserToolUtils_ForwardUserToolMouseEvent(uint32_t param_1,uint32_t param_2,int param_3,uint32_t param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_ForwardUserToolMouseEventImpl (callers=1)
+// RVAs: retail_167=0x008EF8E0, steam_167=0x008EF990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_ForwardUserToolMouseEvent = 38760u;
 
 // [function] UserToolManager_ForwardMouseMove | undefined __thiscall UserToolManager_ForwardMouseMove(void * this, float param_1, float param_2, byte param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -36833,6 +39278,11 @@ inline constexpr uint32_t UserToolManager_ForwardMouseMove = 38761u;
 // RVAs: retail_167=0x008EFA30, steam_167=0x008EFAE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolManager_ForwardFocusLost = 38762u;
 
+// [function] UserToolUtils_ToolInputGeneric | void UserToolUtils_ToolInputGeneric(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_ToolInputGenericImpl (callers=1)
+// RVAs: retail_167=0x008EFA80, steam_167=0x008EFB30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_ToolInputGeneric = 38763u;
+
 // [function] UserToolHost_QueueRetainedTool | undefined __thiscall UserToolHost_QueueRetainedTool(void * this, int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008EFD10, steam_167=0x008EFD60, ea_169=unmapped, origin_169=unmapped
@@ -36843,10 +39293,20 @@ inline constexpr uint32_t UserToolHost_QueueRetainedTool = 38767u;
 // RVAs: retail_167=0x008EFD60, steam_167=0x008EFDE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolHost_BindActiveTool = 38768u;
 
+// [function] UserToolUtils_ShutdownUserToolManager | void UserToolUtils_ShutdownUserToolManager(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_ShutdownUserToolManagerImpl (callers=2)
+// RVAs: retail_167=0x008EFEE0, steam_167=0x008EFF60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_ShutdownUserToolManager = 38770u;
+
 // [function] UserToolHost_SelectOrReuseTool | undefined __thiscall UserToolHost_SelectOrReuseTool(void * this, int param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008EFFC0, steam_167=0x008F0040, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolHost_SelectOrReuseTool = 38772u;
+
+// [function] UserToolUtils_ForwardUserToolTriggerEvent | void UserToolUtils_ForwardUserToolTriggerEvent(int param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_UserToolUtils_ForwardUserToolTriggerEventImpl (callers=1)
+// RVAs: retail_167=0x008F14D0, steam_167=0x008F1550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolUtils_ForwardUserToolTriggerEvent = 38776u;
 
 // [function] UserToolManager_InitializeDefaults | undefined4 * __fastcall UserToolManager_InitializeDefaults(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -36987,6 +39447,11 @@ inline constexpr uint32_t ObjectTool_DeletingDtor = 38986u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00907300, steam_167=0x00907400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectTool_ProcessPointerEvent = 38990u;
+
+// [function] j_UserTool_MarkReleased
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to UserTool_MarkReleased (0x008CE800)
+// RVAs: retail_167=0x00907A00, steam_167=0x00907B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_UserTool_MarkReleased = 38992u;
 
 // [function] RoofPitch_Construct | void * __thiscall RoofPitch_Construct(void * this, undefined4 param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37253,6 +39718,11 @@ inline constexpr uint32_t ObjectDesignCommand_Initialize = 39519u;
 // RVAs: retail_167=0x00929740, steam_167=0x009291B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectDesignCommand_RecordAndApplyValues = 39522u;
 
+// [function] j_ToolUndoable_Begin
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ToolUndoable_Begin (0x0091A870)
+// RVAs: retail_167=0x00928DE0, steam_167=0x0092B3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ToolUndoable_Begin = 39576u;
+
 // [function] TerrainSculptUndoable_SetUnitCost | void __thiscall TerrainSculptUndoable_SetUnitCost(float unitCost)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0092BE00, steam_167=0x0092BB40, ea_169=unmapped, origin_169=unmapped
@@ -37438,6 +39908,11 @@ inline constexpr uint32_t WallPlacement_ValidateWallAndStairs = 40010u;
 // RVAs: retail_167=0x00949790, steam_167=0x00949550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallPlacement_ValidateProduct = 40011u;
 
+// [function] ThumbnailManager_SetCallbacks | void ThumbnailManager_SetCallbacks(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_SetCallbacks (callers=1)
+// RVAs: retail_167=0x0094A930, steam_167=0x0094A6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_SetCallbacks = 40021u;
+
 // [function] ThumbnailManagerService_GetDependencies | const uint32_t * __thiscall ThumbnailManagerService_GetDependencies(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::GetDependencies (slot 11) in vt_ThumbnailManagerService
 // RVAs: retail_167=0x0094A980, steam_167=0x0094A740, ea_169=unmapped, origin_169=unmapped
@@ -37462,6 +39937,16 @@ inline constexpr uint32_t ResourceCallback_InvokeVirtual04 = 40033u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0094B580, steam_167=0x0094B2C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailCamera_InitializeSettings = 40035u;
+
+// [function] ThumbnailManager_SetHouseholdCamera | void ThumbnailManager_SetHouseholdCamera(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_SetHouseholdCamera (callers=1)
+// RVAs: retail_167=0x0094B770, steam_167=0x0094B4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_SetHouseholdCamera = 40038u;
+
+// [function] ThumbnailManager_SetLotView | void ThumbnailManager_SetLotView(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_SetLotView (callers=1)
+// RVAs: retail_167=0x0094B7B0, steam_167=0x0094B4F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_SetLotView = 40039u;
 
 // [function] ThumbnailCache_SelectPath | bool __thiscall ThumbnailCache_SelectPath(void * this, uint cacheKind, void * outPath)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37488,20 +39973,50 @@ inline constexpr uint32_t UIThumbnail_PublishObjectRequestKeys = 40067u;
 // RVAs: retail_167=0x0094C550, steam_167=0x0094C3B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManagerService_Shutdown = 40068u;
 
+// [function] LoadSaveManager_SaveWorld | void LoadSaveManager_SaveWorld(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_LoadSaveManager_SaveWorld (callers=2)
+// RVAs: retail_167=0x0094D250, steam_167=0x0094D0B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LoadSaveManager_SaveWorld = 40080u;
+
+// [function] ThumbnailManager_GenerateTravelSimThumbnail | uint32_t ThumbnailManager_GenerateTravelSimThumbnail(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GenerateTravelSimThumbnail (callers=1)
+// RVAs: retail_167=0x0094D5A0, steam_167=0x0094D3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GenerateTravelSimThumbnail = 40089u;
+
+// [function] ThumbnailManager_SetSceneObject | void ThumbnailManager_SetSceneObject(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_SetSceneObject (callers=1)
+// RVAs: retail_167=0x0094D750, steam_167=0x0094D550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_SetSceneObject = 40090u;
+
 // [function] ThumbnailManagerService_SimUpdate | void __thiscall ThumbnailManagerService_SimUpdate(void *this, float dt, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::SimUpdate (slot 8) in vt_ThumbnailManagerService
 // RVAs: retail_167=0x0094D8D0, steam_167=0x0094D6D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManagerService_SimUpdate = 40091u;
+
+// [function] ThumbnailManager_KeyExistsInDB | uint8_t ThumbnailManager_KeyExistsInDB(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_KeyExistsInDB (callers=4)
+// RVAs: retail_167=0x0094E5D0, steam_167=0x0094E3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_KeyExistsInDB = 40099u;
 
 // [function] ThumbnailCamera_FindByHash | undefined4 __thiscall ThumbnailCamera_FindByHash(void * this, undefined4 param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0094EF30, steam_167=0x0094ED30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailCamera_FindByHash = 40111u;
 
+// [function] ThumbnailManager_LookupBBPreviewBound | uint32_t ThumbnailManager_LookupBBPreviewBound(uint32_t param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_LookupBBPreviewBound (callers=1)
+// RVAs: retail_167=0x0094F0E0, steam_167=0x0094EEE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_LookupBBPreviewBound = 40113u;
+
 // [function] ThumbnailCamera_SelectSettingsForResourceKey | undefined4 __thiscall ThumbnailCamera_SelectSettingsForResourceKey(uint * param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00950170, steam_167=0x0094FEC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailCamera_SelectSettingsForResourceKey = 40123u;
+
+// [function] ThumbnailManager_AddDisplacement | void ThumbnailManager_AddDisplacement(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddDisplacement (callers=1)
+// RVAs: retail_167=0x00952480, steam_167=0x009521D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddDisplacement = 40154u;
 
 // [function] ThumbnailCameras_ReadIniSection | undefined4 __cdecl ThumbnailCameras_ReadIniSection(ushort * param_1, undefined4 param_2, undefined4 * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37517,6 +40032,26 @@ inline constexpr uint32_t ThumbnailSizes_ReadIniSection = 40161u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by ThumbnailManagerService_DeletingDtor
 // RVAs: retail_167=0x00954430, steam_167=0x009542E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManagerService_Dtor = 40171u;
+
+// [function] ThumbnailManager_AddRotation | void ThumbnailManager_AddRotation(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddRotation (callers=1)
+// RVAs: retail_167=0x00954730, steam_167=0x009545F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddRotation = 40176u;
+
+// [function] ThumbnailManager_AddNameSpace | void ThumbnailManager_AddNameSpace(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddNameSpace (callers=1)
+// RVAs: retail_167=0x00954790, steam_167=0x00954650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddNameSpace = 40177u;
+
+// [function] ThumbnailManager_AddOccultState | void ThumbnailManager_AddOccultState(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddOccultState (callers=1)
+// RVAs: retail_167=0x009547F0, steam_167=0x009546B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddOccultState = 40178u;
+
+// [function] ThumbnailManager_AddModel | void ThumbnailManager_AddModel(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddModel (callers=1)
+// RVAs: retail_167=0x00954850, steam_167=0x00954710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddModel = 40179u;
 
 // [function] ThumbnailScene_PrepareRequestModels | undefined4 __thiscall ThumbnailScene_PrepareRequestModels(int * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37558,6 +40093,26 @@ inline constexpr uint32_t ThumbnailManagerService_Construct = 40193u;
 // RVAs: retail_167=0x00958270, steam_167=0x00958130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManagerService_DeletingDtor = 40194u;
 
+// [function] ThumbnailManager_AddPose | void ThumbnailManager_AddPose(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddPose (callers=1)
+// RVAs: retail_167=0x00958290, steam_167=0x00958150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddPose = 40195u;
+
+// [function] ThumbnailManager_AddRig | void ThumbnailManager_AddRig(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddRig (callers=1)
+// RVAs: retail_167=0x00958360, steam_167=0x00958220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddRig = 40196u;
+
+// [function] ThumbnailManager_AddSimBuilder | void ThumbnailManager_AddSimBuilder(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddSimBuilder (callers=1)
+// RVAs: retail_167=0x00958490, steam_167=0x00958350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_AddSimBuilder = 40198u;
+
+// [function] ThumbnailManager_CloneObject | int64_t ThumbnailManager_CloneObject(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_CloneObject (callers=1)
+// RVAs: retail_167=0x009584F0, steam_167=0x009583B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_CloneObject = 40199u;
+
 // [function] ThumbnailManagerService_Init | bool __thiscall ThumbnailManagerService_Init(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_ThumbnailManagerService
 // RVAs: retail_167=0x00958650, steam_167=0x00958510, ea_169=unmapped, origin_169=unmapped
@@ -37578,10 +40133,65 @@ inline constexpr uint32_t ThumbnailRequest_AdvancePreparationAndRender = 40213u;
 // RVAs: retail_167=0x0095C970, steam_167=0x0095C830, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIThumbnail_AllocateImageAndPublishCommand = 40215u;
 
+// [function] ThumbnailManager_GenerateSculpture | uint8_t ThumbnailManager_GenerateSculpture(uint32_t *param_1,int *param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GenerateSculpture (callers=1)
+// RVAs: retail_167=0x0095E670, steam_167=0x0095E530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GenerateSculpture = 40223u;
+
+// [function] ThumbnailManager_GeneratePromPicture | uint8_t ThumbnailManager_GeneratePromPicture(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,int *param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GeneratePromPicture (callers=1)
+// RVAs: retail_167=0x0095E840, steam_167=0x0095E700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GeneratePromPicture = 40224u;
+
+// [function] ThumbnailManager_GenerateServoBotArenaPicture | uint8_t ThumbnailManager_GenerateServoBotArenaPicture(uint32_t param_1,uint32_t param_2,uint32_t param_3,int *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GenerateServoBotArenaPicture (callers=1)
+// RVAs: retail_167=0x0095EAA0, steam_167=0x0095E960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GenerateServoBotArenaPicture = 40225u;
+
+// [function] ThumbnailManager_GenerateThumbnailForSimsUsingObject | uint8_t ThumbnailManager_GenerateThumbnailForSimsUsingObject(uint32_t param_1,uint32_t param_2,uint32_t param_3,int *param_4)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GenerateThumbnailForSimsUsingObject (callers=1)
+// RVAs: retail_167=0x0095ECC0, steam_167=0x0095EB80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GenerateThumbnailForSimsUsingObject = 40226u;
+
+// [function] ThumbnailManager_GeneratePhotoBoothPicture | uint8_t ThumbnailManager_GeneratePhotoBoothPicture(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,int *param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GeneratePhotoBoothPicture (callers=1)
+// RVAs: retail_167=0x0095EEE0, steam_167=0x0095EDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GeneratePhotoBoothPicture = 40227u;
+
+// [function] ThumbnailManager_StitchPhotoboothPictures | uint8_t ThumbnailManager_StitchPhotoboothPictures(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_StitchPhotoboothPictures (callers=1)
+// RVAs: retail_167=0x0095F140, steam_167=0x0095F000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_StitchPhotoboothPictures = 40228u;
+
+// [function] ThumbnailManager_GenerateSelfPhotoPicture | uint8_t ThumbnailManager_GenerateSelfPhotoPicture(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,int *param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GenerateSelfPhotoPicture (callers=1)
+// RVAs: retail_167=0x0095F400, steam_167=0x0095F2C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_GenerateSelfPhotoPicture = 40229u;
+
+// [function] ThumbnailManager_InvalidateHouseholdThumbnail | void ThumbnailManager_InvalidateHouseholdThumbnail(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_InvalidateHouseholdThumbnail (callers=1)
+// RVAs: retail_167=0x00960EA0, steam_167=0x00960D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_InvalidateHouseholdThumbnail = 40236u;
+
+// [function] ThumbnailManager_InvalidateHouseholdSimThumbnail | void ThumbnailManager_InvalidateHouseholdSimThumbnail(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_InvalidateHouseholdSimThumbnail (callers=1)
+// RVAs: retail_167=0x00960F80, steam_167=0x00960E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_InvalidateHouseholdSimThumbnail = 40237u;
+
+// [function] ThumbnailManager_InvalidateLotThumbnailsForGroup | void ThumbnailManager_InvalidateLotThumbnailsForGroup(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_InvalidateLotThumbnailsForGroup (callers=2)
+// RVAs: retail_167=0x00961060, steam_167=0x00960F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_InvalidateLotThumbnailsForGroup = 40238u;
+
 // [function] ThumbnailManagerService_Update | void __thiscall ThumbnailManagerService_Update(void *this, float dt, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_ThumbnailManagerService
 // RVAs: retail_167=0x009617B0, steam_167=0x00961670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManagerService_Update = 40244u;
+
+// [function] ThumbnailManager_InvalidateLotThumbnails | void ThumbnailManager_InvalidateLotThumbnails(uint32_t param_1,uint32_t param_2)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_InvalidateLotThumbnails (callers=5)
+// RVAs: retail_167=0x00961850, steam_167=0x00961710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailManager_InvalidateLotThumbnails = 40245u;
 
 // [function] ThumbnailManagerService_PreShutdown | void __thiscall ThumbnailManagerService_PreShutdown(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::PreShutdown (slot 5) in vt_ThumbnailManagerService
@@ -37597,6 +40207,11 @@ inline constexpr uint32_t ThumbnailTarget_ClampRequestedDimensions = 40259u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x009621D0, steam_167=0x00962090, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailCamera_ApplyFixedPosition = 40260u;
+
+// [function] j_ThumbnailRenderer_RTT
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ThumbnailRenderer_RTT (0x00962340)
+// RVAs: retail_167=0x009623F0, steam_167=0x009622B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ThumbnailRenderer_RTT = 40263u;
 
 // [function] ThumbnailCamera_FitBounds | undefined __thiscall ThumbnailCamera_FitBounds(void * this, float * param_1, float * param_2, float param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37658,6 +40273,11 @@ inline constexpr uint32_t WeatherSettings_CopyPending = 40386u;
 // RVAs: retail_167=0x00969A00, steam_167=0x00969900, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WeatherSettings_PublishPending = 40387u;
 
+// [function] World_HasAnySnowAtPoint | uint32_t World_HasAnySnowAtPoint(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasAnySnowAtPoint (callers=3)
+// RVAs: retail_167=0x00969AA0, steam_167=0x009699A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasAnySnowAtPoint = 40389u;
+
 // [function] WeatherShader_PublishSettingsConstants | void WeatherShader_PublishSettingsConstants(PCWeatherSettings * settings, undefined4 suppressWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00969B30, steam_167=0x00969A30, ea_169=unmapped, origin_169=unmapped
@@ -37717,6 +40337,11 @@ inline constexpr uint32_t Seasons_IsSnowMeltedAtPoint = 40412u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0096DFF0, steam_167=0x0096DEF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Seasons_HasRainPuddleAtPoint = 40414u;
+
+// [function] World_HasFloorFeaturesWorldPos | uint32_t World_HasFloorFeaturesWorldPos(uint32_t *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_HasFloorFeaturesWorldPosImpl (callers=2)
+// RVAs: retail_167=0x0096E1A0, steam_167=0x0096E0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t World_HasFloorFeaturesWorldPos = 40415u;
 
 // [function] Seasons_QuerySnowPresenceAndDepth | float10 __thiscall Seasons_QuerySnowPresenceAndDepth(void *param_1,float *worldPoint,char *hasSnowOut)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37953,10 +40578,20 @@ inline constexpr uint32_t IC_TaskControl_ReleaseYieldingCall = 40759u;
 // RVAs: retail_167=0x00983C20, steam_167=0x00983820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IC_TaskControl_CanSaveYieldingCall = 40760u;
 
+// [function] j_IC_TaskControl_GetMethodChecksum
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to IC_TaskControl_GetMethodChecksum (0x00983A80)
+// RVAs: retail_167=0x00983C80, steam_167=0x00983880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_IC_TaskControl_GetMethodChecksum = 40761u;
+
 // [function] GetNativeDescriptorTypeName_TaskControl | char * __stdcall GetNativeDescriptorTypeName_TaskControl(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00983C90, steam_167=0x00983890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_TaskControl = 40762u;
+
+// [function] TaskControl_SaveNativeYieldObject | uint32_t TaskControl_SaveNativeYieldObject(int *param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_TaskControl_SaveNativeYieldObject (callers=1)
+// RVAs: retail_167=0x00983CA0, steam_167=0x009838A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TaskControl_SaveNativeYieldObject = 40763u;
 
 // [function] IC_TaskControl_LoadNativeYieldObject | uint32_t IC_TaskControl_LoadNativeYieldObject(uint32_t param_1)
 // [verified: script binding table] ScriptCore.TaskControl::TaskControl_LoadNativeYieldObject
@@ -37982,6 +40617,11 @@ inline constexpr uint32_t IC_TaskControl_SetTaskContext = 40774u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00984E80, steam_167=0x00984A50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_TaskControl = 40775u;
+
+// [function] j_GetOrCreateMethodBodyHeader
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to GetOrCreateMethodBodyHeader (0x00A85670)
+// RVAs: retail_167=0x0098A2D0, steam_167=0x00989EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GetOrCreateMethodBodyHeader = 41120u;
 
 // [function] g_array_free | char * __cdecl g_array_free(void *array, int free_segment)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -38047,6 +40687,11 @@ inline constexpr uint32_t g_str_hash = 44086u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A461C0, steam_167=0x00A45ED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t g_hash_table_new_full = 44088u;
+
+// [function] j_g_free | void j_g_free(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to g_free (0x00970C30)
+// RVAs: retail_167=0x00A46260, steam_167=0x00A45F70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_g_free = 44091u;
 
 // [function] mono_g_markup_parse_context_free | void mono_g_markup_parse_context_free(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] eglib/src/gmarkup.c: frees GMarkupParseContext
@@ -38263,6 +40908,11 @@ inline constexpr uint32_t GC_is_visible_check = 44316u;
 // RVAs: retail_167=0x00A50600, steam_167=0x00A50310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Pool_RefillClassFromSecondaryList = 44336u;
 
+// [function] j_ScriptHost_GC_push_other_roots | void j_ScriptHost_GC_push_other_roots(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ScriptHost_GC_push_other_roots (0x009719E0)
+// RVAs: retail_167=0x00A51640, steam_167=0x00A51350, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ScriptHost_GC_push_other_roots = 44349u;
+
 // [function] ves_icall_get_frame_info
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00A534C0, steam_167=0x00A531D0, ea_169=unmapped, origin_169=unmapped
@@ -38412,6 +41062,16 @@ inline constexpr uint32_t mono_assembly_load_with_partial_name_internal = 44524u
 // [verified: script binding table] Mono corlib internal call: System.GC::CollectionCount
 // RVAs: retail_167=0x00A69940, steam_167=0x00A69660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_GC_CollectionCount = 44537u;
+
+// [function] j_GC_disable | void j_GC_disable(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to GC_disable (0x00A4E2D0)
+// RVAs: retail_167=0x00A69980, steam_167=0x00A696A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GC_disable = 44540u;
+
+// [function] j_GC_enable | void j_GC_enable(void)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to GC_enable (0x00A4E2C0)
+// RVAs: retail_167=0x00A69990, steam_167=0x00A696B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_GC_enable = 44541u;
 
 // [function] mono_gc_pending_finalizers | bool __cdecl mono_gc_pending_finalizers(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -41703,6 +44363,11 @@ inline constexpr uint32_t DirectTargetOf_GameUtils_GameUtils_GetGenericString = 
 // RVAs: retail_167=0x00AC3730, steam_167=0x00AC35D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DirectTargetOf_GameUtils_GameUtils_GetModFilesName = 46099u;
 
+// [function] GameUtils_CreateWorldFileSearch | void GameUtils_CreateWorldFileSearch(uint32_t param_1)
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_GameUtils_CreateWorldFileSearchImpl (callers=1)
+// RVAs: retail_167=0x00AC3A40, steam_167=0x00AC38E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameUtils_CreateWorldFileSearch = 46104u;
+
 // [function] DirectTargetOf_GameUtils_GameUtils_SetGenericString | undefined1 __cdecl DirectTargetOf_GameUtils_GameUtils_SetGenericString(undefined4 param_1, undefined1 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AC4CE0, steam_167=0x00AC4B80, ea_169=unmapped, origin_169=unmapped
@@ -42027,6 +44692,11 @@ inline constexpr uint32_t AudioDsp_SndPlayer1_Process = 46961u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Audio DSP 'SndPlayer1' initializer
 // RVAs: retail_167=0x00B01FF0, steam_167=0x00B01340, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_SndPlayer1_Init = 46962u;
+
+// [function] j_memcpy_alt
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to j_memcpy (0x00B7F286)
+// RVAs: retail_167=0x00B02310, steam_167=0x00B01660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_memcpy_alt = 46964u;
 
 // [function] HeightMap_GetSamplePayload | void * HeightMap_GetSamplePayload(void * this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -44462,6 +47132,11 @@ inline constexpr uint32_t j_1 = 49160u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00B80590, steam_167=0x00B7FBB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimdMasks_InitializeXyzKeepMask = 49170u;
+
+// [function] j_ElapsedClock_InitializeCalibrationScales
+// [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ElapsedClock_InitializeCalibrationScales (0x000F3160)
+// RVAs: retail_167=0x00B80A30, steam_167=0x00B80050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t j_ElapsedClock_InitializeCalibrationScales = 49207u;
 
 // [function] Seasons_InitializeTreeSnowFallback | void Seasons_InitializeTreeSnowFallback(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
