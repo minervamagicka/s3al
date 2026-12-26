@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "db_revision": 72,
+  "db_revision": 73,
   "description": "Master Sims 3 Address Library (s3al) symbol & RVA registry. All offsets are RVAs relative to ImageBase (0x00400000).",
   "addresses": [
     {
@@ -44846,6 +44846,20 @@
       }
     },
     {
+      "id": 3279,
+      "name": "RwFileSystem_FindFirstFile",
+      "cpp_identifier": "RwFileSystem_FindFirstFile",
+      "kind": "function",
+      "signature": "int * RwFileSystem_FindFirstFile(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Converts a UTF-8 path (CP_UTF8 = 0xfde9) via MultiByteToWideChar, opens a search handle with FindFirstFileW, and allocates a 0x10-byte wrapper via RwFileSystem_Manager_Allocate.",
+      "rvas": {
+        "retail_167": "0x000041B0",
+        "steam_167": "0x000041C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 3286,
       "name": "RwFileSystemManager_InitLogicalDrives",
       "cpp_identifier": "RwFileSystemManager_InitLogicalDrives",
@@ -48341,6 +48355,20 @@
       "rvas": {
         "retail_167": "0x00012EC0",
         "steam_167": "0x00012EE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 3699,
+      "name": "IMEMsgData_BuildCandidateList",
+      "cpp_identifier": "IMEMsgData_BuildCandidateList",
+      "kind": "function",
+      "signature": "void IMEMsgData_BuildCandidateList(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by EAApp_IME_GetCandidateList next to IMEMsgData_ReadComposition; resizes the pointer array with DwordVector_Resize, null-terminates each 16-byte eastl string16 via eastl_String16_PushBack(0), and writes the raw pointer list and coun",
+      "rvas": {
+        "retail_167": "0x000130C0",
+        "steam_167": "0x000130E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -57418,6 +57446,20 @@
       }
     },
     {
+      "id": 4528,
+      "name": "EAText_ResolveLineBreakCategory",
+      "cpp_identifier": "EAText_ResolveLineBreakCategory",
+      "kind": "function",
+      "signature": "uint32_t EAText_ResolveLineBreakCategory(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Calls EAText_GetLineBreakCategory and normalizes break categories 0x1c/0x20 to 0x1d and 0x21-0x24 to 0xb (AL) for EAText_LineBreakIterator_GetNextLineBreak and FontServerProxy_GetNextBreak.",
+      "rvas": {
+        "retail_167": "0x00050360",
+        "steam_167": "0x00050280",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 4529,
       "name": "EAText_IsCharCategory",
       "cpp_identifier": "EAText_IsCharCategory",
@@ -57511,6 +57553,20 @@
       "rvas": {
         "retail_167": "0x00051560",
         "steam_167": "0x00051480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 4540,
+      "name": "EAText_LineBreakIterator_GetPrevLineBreak",
+      "cpp_identifier": "EAText_LineBreakIterator_GetPrevLineBreak",
+      "kind": "function",
+      "signature": "int EAText_LineBreakIterator_GetPrevLineBreak(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Located right after EAText_WordBreakIterator_GetPrevWordBreak (0x00051510) and EAText_SentenceBreakIterator_GetPrevSentenceBreak (0x00051560), and called by FontServerProxy_GetPrevBreak; resets via EAText_TextRunIterator_SetPosition(0), sca",
+      "rvas": {
+        "retail_167": "0x000515B0",
+        "steam_167": "0x000514D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -65020,6 +65076,20 @@
       }
     },
     {
+      "id": 5461,
+      "name": "T2K_Kern_Delete",
+      "cpp_identifier": "T2K_Kern_Delete",
+      "kind": "function",
+      "signature": "void T2K_Kern_Delete(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by T2K_Sfnt_Delete directly before T2K_KernSubTable0_New; loops nTables at offset +6 freeing table[i] at offset +0xc, then frees the array, auxiliary pointer, and kern struct via T2K_MemHandler_Free.",
+      "rvas": {
+        "retail_167": "0x00097190",
+        "steam_167": "0x000972D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 5462,
       "name": "T2K_KernSubTable0_New",
       "cpp_identifier": "T2K_KernSubTable0_New",
@@ -65631,6 +65701,20 @@
       "rvas": {
         "retail_167": "0x0009B4E0",
         "steam_167": "0x0009B5F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 5516,
+      "name": "Int16HashTable_HasNoSmallPrimeFactors",
+      "cpp_identifier": "Int16HashTable_HasNoSmallPrimeFactors",
+      "kind": "function",
+      "signature": "uint32_t Int16HashTable_HasNoSmallPrimeFactors(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called twice by Int16HashTable_Create to reject sizes divisible by 2, 3, 5, 7, 11 (> 11), or 13 (> 13).",
+      "rvas": {
+        "retail_167": "0x0009B5B0",
+        "steam_167": "0x0009B6C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -72916,6 +73000,20 @@
       }
     },
     {
+      "id": 6465,
+      "name": "Expat_XmlInitEncoding",
+      "cpp_identifier": "Expat_XmlInitEncoding",
+      "kind": "function",
+      "signature": "uint32_t Expat_XmlInitEncoding(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Exact upstream Expat xmltok.c XmlInitEncoding called from Expat_parserInit and referenced by Expat_initializeEncoding; resolves Expat_getEncodingIndex and installs Expat_initScanProlog, Expat_initScanContent, and Expat_utf8_updatePosition.",
+      "rvas": {
+        "retail_167": "0x000CC5E0",
+        "steam_167": "0x000CC1D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 6466,
       "name": "Expat_findEncoding",
       "cpp_identifier": "Expat_findEncoding",
@@ -72967,6 +73065,20 @@
       "rvas": {
         "retail_167": "0x000CC740",
         "steam_167": "0x000CC330",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6471,
+      "name": "Expat_XmlInitEncodingNS",
+      "cpp_identifier": "Expat_XmlInitEncodingNS",
+      "kind": "function",
+      "signature": "uint32_t Expat_XmlInitEncodingNS(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Exact upstream Expat xmltok.c XmlInitEncodingNS referenced by Expat_initializeEncoding; resolves Expat_getEncodingIndex and installs Expat_initScanPrologNS, Expat_initScanContentNS, and Expat_utf8_updatePosition.",
+      "rvas": {
+        "retail_167": "0x000CC770",
+        "steam_167": "0x000CC360",
         "ea_169": null,
         "origin_169": null
       }
@@ -73583,6 +73695,20 @@
       "rvas": {
         "retail_167": "0x000D1160",
         "steam_167": "0x000D1080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 6579,
+      "name": "EASTL_find_last_not_of",
+      "cpp_identifier": "EASTL_find_last_not_of",
+      "kind": "function",
+      "signature": "int EASTL_find_last_not_of(int param_1,int param_2,char *param_3,char *param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by EASTL_basic_string_find_last_not_of; scans backward over [param_2, param_1) returning the first position whose preceding char is not in [param_3, param_4).",
+      "rvas": {
+        "retail_167": "0x000D21E0",
+        "steam_167": "0x000D2100",
         "ea_169": null,
         "origin_169": null
       }
@@ -78399,6 +78525,20 @@
       "rvas": {
         "retail_167": "0x000E7260",
         "steam_167": "0x000E6D10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 7139,
+      "name": "GeneralAllocatorDebug_IsAddressTracked",
+      "cpp_identifier": "GeneralAllocatorDebug_IsAddressTracked",
+      "kind": "function",
+      "signature": "uint32_t GeneralAllocatorDebug_IsAddressTracked(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by GeneralAllocatorDebug_GetDebugData; checks flag +0x688/+0x538 and searches the hash table at +0x68c (bucket count +0x694, key (param_1 >> 3) % count, next at node[2]).",
+      "rvas": {
+        "retail_167": "0x000E7320",
+        "steam_167": "0x000E6DD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -96520,6 +96660,20 @@
       }
     },
     {
+      "id": 9526,
+      "name": "UTFWin_SerCollection_Destruct",
+      "cpp_identifier": "UTFWin_SerCollection_Destruct",
+      "kind": "function",
+      "signature": "void UTFWin_SerCollection_Destruct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Non-deleting destructor called by UTFWin_SerCollection_DeletingDtor; sets vtable 0x00fc1d88, calls UiLayout_ReleaseRootReferences, frees member buffers and two hash tables, and restores base vtable 0x00fbb830.",
+      "rvas": {
+        "retail_167": "0x00149E10",
+        "steam_167": "0x00149B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 9528,
       "name": "UTFWin_SerCollection_Construct",
       "cpp_identifier": "UTFWin_SerCollection_Construct",
@@ -106754,6 +106908,20 @@
       }
     },
     {
+      "id": 11199,
+      "name": "ScreenCoverageSet_Init",
+      "cpp_identifier": "ScreenCoverageSet_Init",
+      "kind": "function",
+      "signature": "uint32_t ScreenCoverageSet_Init(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Immediately precedes ScreenCoverageSet_Update and follows eastl_Vector_UInt64_Reserve; performs guarded one-time initialization reserving 0x80 uint64 entries under DualModeLock.",
+      "rvas": {
+        "retail_167": "0x0019EF80",
+        "steam_167": "0x0019E780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11202,
       "name": "World_EnableObjectScreenCoverage",
       "cpp_identifier": "World_EnableObjectScreenCoverage",
@@ -107967,6 +108135,20 @@
       "rvas": {
         "retail_167": "0x001A7E90",
         "steam_167": "0x001A7650",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11355,
+      "name": "CASUtils_PartSearch_GetCurrent",
+      "cpp_identifier": "CASUtils_PartSearch_GetCurrent",
+      "kind": "function",
+      "signature": "uint32_t CASUtils_PartSearch_GetCurrent(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Immediately precedes IC_CASUtils_PartSearchGetCurrentImpl; zeroes the 0x48-byte output struct via j_memset and populates it via CASUtils_GetCASPartInfo when the iterator is valid and not at end.",
+      "rvas": {
+        "retail_167": "0x001A7FF0",
+        "steam_167": "0x001A77B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -109652,6 +109834,20 @@
       }
     },
     {
+      "id": 11647,
+      "name": "eastl_vector_map_u32_insert",
+      "cpp_identifier": "eastl_vector_map_u32_insert",
+      "kind": "function",
+      "signature": "uint32_t * eastl_vector_map_u32_insert(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Searches sorted uint32 pair vector via EASTL_LowerBoundPairU32 and inserts via eastl_vector_pair_u32_insert if absent, returning a (iterator, inserted) pair; called by eastl_vector_map_u32_get_or_insert.",
+      "rvas": {
+        "retail_167": "0x001B8CD0",
+        "steam_167": "0x001B8230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11648,
       "name": "eastl_string_AppendSprintfVaList",
       "cpp_identifier": "eastl_string_AppendSprintfVaList",
@@ -109834,6 +110030,20 @@
       }
     },
     {
+      "id": 11694,
+      "name": "ComplateDetails_HandleStepsStartElement",
+      "cpp_identifier": "ComplateDetails_HandleStepsStartElement",
+      "kind": "function",
+      "signature": "uint32_t ComplateDetails_HandleStepsStartElement(uint32_t *param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ComplateDetails_Adj24_StartElement; invokes ComplateSteps_Construct and dispatches FNV1-lowercased XML attribute pairs via HashLowercasedBufferFNV1 to virtual slot +0xc on member +0x1c-0x28.",
+      "rvas": {
+        "retail_167": "0x001BB400",
+        "steam_167": "0x001BAB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 11698,
       "name": "ComplateDests_Construct",
       "cpp_identifier": "ComplateDests_Construct",
@@ -109843,6 +110053,20 @@
       "rvas": {
         "retail_167": "0x001BB7F0",
         "steam_167": "0x001BAF30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11701,
+      "name": "ComplateDetails_HandleDestsStartElement",
+      "cpp_identifier": "ComplateDetails_HandleDestsStartElement",
+      "kind": "function",
+      "signature": "uint32_t ComplateDetails_HandleDestsStartElement(uint32_t *param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ComplateDetails_Adj24_StartElement; invokes ComplateDests_Construct and dispatches FNV1-lowercased XML attribute pairs via HashLowercasedBufferFNV1 to virtual slot +0xc on member +0x5c-0x28.",
+      "rvas": {
+        "retail_167": "0x001BBAE0",
+        "steam_167": "0x001BB220",
         "ea_169": null,
         "origin_169": null
       }
@@ -109997,6 +110221,20 @@
       "rvas": {
         "retail_167": "0x001BD350",
         "steam_167": "0x001BCAC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11735,
+      "name": "TCDependencyResource_WriteToStream",
+      "cpp_identifier": "TCDependencyResource_WriteToStream",
+      "kind": "function",
+      "signature": "uint32_t TCDependencyResource_WriteToStream(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by TCDependencyResourceFactory_WriteResource: writes version 4, entry count (stride 0x1c), per-entry counts, and resource key TGIs via Stream_WriteResourceKeyTGI.",
+      "rvas": {
+        "retail_167": "0x001BD470",
+        "steam_167": "0x001BCBE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -110641,6 +110879,20 @@
       "rvas": {
         "retail_167": "0x001C0060",
         "steam_167": "0x001BF800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 11820,
+      "name": "Preset_ReadBinaryOrTextCString",
+      "cpp_identifier": "Preset_ReadBinaryOrTextCString",
+      "kind": "function",
+      "signature": "void Preset_ReadBinaryOrTextCString(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Computes C-string length with crt_strlen and forwards pointer and length to Preset_ReadBinaryOrTextBuffer.",
+      "rvas": {
+        "retail_167": "0x001C0090",
+        "steam_167": "0x001BF830",
         "ea_169": null,
         "origin_169": null
       }
@@ -111654,6 +111906,20 @@
       }
     },
     {
+      "id": 12087,
+      "name": "SubstitutedMaterialDefResource_Create",
+      "cpp_identifier": "SubstitutedMaterialDefResource_Create",
+      "kind": "function",
+      "signature": "void SubstitutedMaterialDefResource_Create(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Allocates 0x40 bytes (align 8) via EAAllocator_Memalign, constructs via SubstitutedMaterialDefResource_Construct, stores into *this, and invokes slot 0; called by RoofRenderer_BindLotRoofAndMaterial.",
+      "rvas": {
+        "retail_167": "0x001CA6A0",
+        "steam_167": "0x001C9CB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12097,
       "name": "Vector16_Fill",
       "cpp_identifier": "Vector16_Fill",
@@ -112461,6 +112727,20 @@
       "rvas": {
         "retail_167": "0x001DCC80",
         "steam_167": "0x001DC350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 12355,
+      "name": "ModelBuilder_PartRecord_IntroSortLoop",
+      "cpp_identifier": "ModelBuilder_PartRecord_IntroSortLoop",
+      "kind": "function",
+      "signature": "void ModelBuilder_PartRecord_IntroSortLoop(int *param_1,int param_2,int param_3,uint32_t param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ModelBuilder_SortParts with depth limit 2*log2(n); performs recursive median-of-three partitioning over 0x74-byte PartRecord elements (threshold < 0x1d) with fallback to ModelBuilder_PartRecord_PartialSort when depth reaches 0.",
+      "rvas": {
+        "retail_167": "0x001DEE40",
+        "steam_167": "0x001DE510",
         "ea_169": null,
         "origin_169": null
       }
@@ -116596,6 +116876,20 @@
       }
     },
     {
+      "id": 12986,
+      "name": "Stream_WriteUInt32ArrayChecked",
+      "cpp_identifier": "Stream_WriteUInt32ArrayChecked",
+      "kind": "function",
+      "signature": "void Stream_WriteUInt32ArrayChecked(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Writes a uint32 array via Stream_WriteUInt32ArrayByByteOrder using stream at +0x8 and byte order at +0x10, then calls StreamReader_AccumulateStatus.",
+      "rvas": {
+        "retail_167": "0x001FE9F0",
+        "steam_167": "0x001FE420",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 12993,
       "name": "TextureCompositorResource_VSlot3",
       "cpp_identifier": "TextureCompositorResource_VSlot3",
@@ -116619,6 +116913,20 @@
       "rvas": {
         "retail_167": "0x001FEB90",
         "steam_167": "0x001FE5C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13009,
+      "name": "CAS_PooledStrMap_GrowPool",
+      "cpp_identifier": "CAS_PooledStrMap_GrowPool",
+      "kind": "function",
+      "signature": "void CAS_PooledStrMap_GrowPool(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Doubles pool capacity capped at 0x1ff, allocates stride-0x20 slab via GeneralAllocator_Memalign, and links blocks via PoolAllocator_LinkBlock; called by CAS_PooledStrMap_Insert.",
+      "rvas": {
+        "retail_167": "0x001F4EF0",
+        "steam_167": "0x001FF2A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -116857,6 +117165,20 @@
       "rvas": {
         "retail_167": "0x0065BA10",
         "steam_167": "0x002009D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13063,
+      "name": "CompositorProperties_ReleaseInternedValue",
+      "cpp_identifier": "CompositorProperties_ReleaseInternedValue",
+      "kind": "function",
+      "signature": "int CompositorProperties_ReleaseInternedValue(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by TextureCompositorResource_Load and CompositorProperties_SetBool/SetResourceKey/SetUInt32; locks 0x00fe76c0 via DualModeLock_AcquireUntilTick, looks up the entry via UInt32PairMap_Find, decrements its high-24-bit refcount, and call",
+      "rvas": {
+        "retail_167": "0x00201040",
+        "steam_167": "0x00200B60",
         "ea_169": null,
         "origin_169": null
       }
@@ -117221,6 +117543,48 @@
       "rvas": {
         "retail_167": "0x00206F10",
         "steam_167": "0x00206970",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13137,
+      "name": "SavedModelSharedSteps_Intern",
+      "cpp_identifier": "SavedModelSharedSteps_Intern",
+      "kind": "function",
+      "signature": "uint32_t SavedModelSharedSteps_Intern(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by SavedModelSharedSteps_Read under lock 0x00fe76c0; computes a CRC24 hash (seed 0xb704ce), linearly probes 24-bit IDs in 1..0xfffffe on collision, increments the refcount at +0x18, and returns the interned ID.",
+      "rvas": {
+        "retail_167": "0x00206FC0",
+        "steam_167": "0x00206A20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13140,
+      "name": "SavedModelSharedSteps_Release",
+      "cpp_identifier": "SavedModelSharedSteps_Release",
+      "kind": "function",
+      "signature": "int SavedModelSharedSteps_Release(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by SavedModelSharedSteps_Clear (and TextureCompositorResource_Clear helper) under lock 0x00fe76c0; looks up the ID via UInt32HashTable_Find and decrements the refcount at +0x18, erasing the node when it reaches 1.",
+      "rvas": {
+        "retail_167": "0x002071A0",
+        "steam_167": "0x00206C00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13141,
+      "name": "TextureCompositorResource_Clear",
+      "cpp_identifier": "TextureCompositorResource_Clear",
+      "kind": "function",
+      "signature": "void TextureCompositorResource_Clear(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by TextureCompositorResource_Load; releases each shared step ID in +0x5c/+0x60 via s3al_fn_13140, frees the non-inline buffer with GeneralAllocator_Free, and releases the compositor handle at +0x48..+0x4c via MaterialTextureComposito",
+      "rvas": {
+        "retail_167": "0x00207220",
+        "steam_167": "0x00206C80",
         "ea_169": null,
         "origin_169": null
       }
@@ -120432,6 +120796,20 @@
       }
     },
     {
+      "id": 13610,
+      "name": "AStarGraphNode_Create",
+      "cpp_identifier": "AStarGraphNode_Create",
+      "kind": "function",
+      "signature": "uint32_t AStarGraphNode_Create(uint32_t *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Allocates 0x40 bytes via AStarGraphNode_Alloc, constructs via AStarGraphNode_ctor, assigns the refcounted pointer to *param_1, and releases the temporary ref.",
+      "rvas": {
+        "retail_167": "0x0021C2D0",
+        "steam_167": "0x0021BB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13611,
       "name": "AStarNodeTable_HashTable_Insert",
       "cpp_identifier": "AStarNodeTable_HashTable_Insert",
@@ -120908,6 +121286,20 @@
       }
     },
     {
+      "id": 13760,
+      "name": "ObjectFootprint_Adj4_DeletingDtor",
+      "cpp_identifier": "ObjectFootprint_Adj4_DeletingDtor",
+      "kind": "function",
+      "signature": "int ObjectFootprint_Adj4_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjust-by-4 scalar deleting destructor thunk that calls ObjectFootprint_Destruct and frees (this - 4) via Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00225670",
+        "steam_167": "0x00224E20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 13764,
       "name": "FootprintIface_FEBBC0_DeletingDtor",
       "cpp_identifier": "FootprintIface_FEBBC0_DeletingDtor",
@@ -121267,6 +121659,20 @@
       "rvas": {
         "retail_167": "0x00202210",
         "steam_167": "0x002290E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 13905,
+      "name": "PickCandidateMap_GetOrInsert",
+      "cpp_identifier": "PickCandidateMap_GetOrInsert",
+      "kind": "function",
+      "signature": "int PickCandidateMap_GetOrInsert(uint32_t *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Looks up key via PickCandidateMap_FindIterator, inserts a zero-initialized entry via PickCandidateMap_InsertFirst when not found, and returns node + 4.",
+      "rvas": {
+        "retail_167": "0x0022A080",
+        "steam_167": "0x00229950",
         "ea_169": null,
         "origin_169": null
       }
@@ -123848,6 +124254,20 @@
       }
     },
     {
+      "id": 14524,
+      "name": "Physics_Realm_Destruct",
+      "cpp_identifier": "Physics_Realm_Destruct",
+      "kind": "function",
+      "signature": "void Physics_Realm_Destruct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Releases refcounted member +0x4, destroys *this via Realm_DestroyGroup, frees +0x8 via Memory_FreeIfNonNull, and tail-calls vtable slot +0x8; called by PhysicsService_Shutdown.",
+      "rvas": {
+        "retail_167": "0x00282730",
+        "steam_167": "0x00282360",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14527,
       "name": "CapsuleShape_SetDimensions",
       "cpp_identifier": "CapsuleShape_SetDimensions",
@@ -125780,6 +126200,20 @@
       }
     },
     {
+      "id": 14875,
+      "name": "GammaBlit_Init",
+      "cpp_identifier": "GammaBlit_Init",
+      "kind": "function",
+      "signature": "void GammaBlit_Init(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Renderer_SceneManager_Construct; registers a GraphicsDevice_Get callback, calls GammaBlit_InitShaderParams, and sets global initialization flag DAT_01159988 to 1.",
+      "rvas": {
+        "retail_167": "0x002949D0",
+        "steam_167": "0x002946A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 14877,
       "name": "GenieFixupLOD_Construct",
       "cpp_identifier": "GenieFixupLOD_Construct",
@@ -125929,6 +126363,20 @@
       "rvas": {
         "retail_167": "0x00296860",
         "steam_167": "0x00296540",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 14891,
+      "name": "IndexBuffer_GetMinMaxIndex",
+      "cpp_identifier": "IndexBuffer_GetMinMaxIndex",
+      "kind": "function",
+      "signature": "void IndexBuffer_GetMinMaxIndex(uint32_t *param_1,uint32_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Locks 16-bit index buffer via IndexBuffer_Lock, scans triangle indices to compute min and max values, unlocks via IndexBuffer_Unlock, and outputs both bounds.",
+      "rvas": {
+        "retail_167": "0x00296C30",
+        "steam_167": "0x00296910",
         "ea_169": null,
         "origin_169": null
       }
@@ -126424,6 +126872,20 @@
       }
     },
     {
+      "id": 15097,
+      "name": "RoomLighting_ReleaseResources",
+      "cpp_identifier": "RoomLighting_ReleaseResources",
+      "kind": "function",
+      "signature": "void RoomLighting_ReleaseResources(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by LightingSolver_ReleaseResources and LightingSolver_RefreshRoomAtlasTiles; clears vectors, calls RoomLighting_UnlockTextures(0), releases member interfaces via vtable+8, and frees allocated buffers with Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x002A1940",
+        "steam_167": "0x002A17F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 15103,
       "name": "LightingRoom_CollectWalls",
       "cpp_identifier": "LightingRoom_CollectWalls",
@@ -126839,6 +127301,20 @@
       "rvas": {
         "retail_167": "0x002A9390",
         "steam_167": "0x002A91B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15253,
+      "name": "LightingSolver_AllocLightMapTextures",
+      "cpp_identifier": "LightingSolver_AllocLightMapTextures",
+      "kind": "function",
+      "signature": "void LightingSolver_AllocLightMapTextures(int param_1,uint32_t param_2,char param_3,uint32_t param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Rounds dimensions up with LightingSolver_RoundUpPow2Size and allocates missing lightmap targets via LightMapTexture_Alloc; called by LightingSolver_Construct.",
+      "rvas": {
+        "retail_167": "0x002A94A0",
+        "steam_167": "0x002A92C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -127413,6 +127889,20 @@
       "rvas": {
         "retail_167": "0x002B1DC0",
         "steam_167": "0x002B1C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 15475,
+      "name": "Texture_ClearCubeMap",
+      "cpp_identifier": "Texture_ClearCubeMap",
+      "kind": "function",
+      "signature": "void Texture_ClearCubeMap(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called 4 times by Lighting_LightProbe_CreateResources; locks all 6 faces of each mip level with Texture_LockCubeRect, fills rows with 0x77777777 via j_memset, and unlocks with Texture_UnlockRect.",
+      "rvas": {
+        "retail_167": "0x002B1E60",
+        "steam_167": "0x002B1CE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -131282,6 +131772,20 @@
       }
     },
     {
+      "id": 16334,
+      "name": "ModelLOD_MaterialSubMap_DoInsertValue",
+      "cpp_identifier": "ModelLOD_MaterialSubMap_DoInsertValue",
+      "kind": "function",
+      "signature": "void ModelLOD_MaterialSubMap_DoInsertValue(int *param_1,int param_2,uint32_t *param_3,char param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: EASTL rbtree node insertion helper (EASTL/allocator.h): allocates a 0x18-byte node with EAAllocator_AllocTagged, copies key and refcounted value, calls EASTL_RBTreeInsert, and is called by ModelLOD_MaterialSubMap_DoInsertKey and InsertWithH",
+      "rvas": {
+        "retail_167": "0x002DAD50",
+        "steam_167": "0x002DB060",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16335,
       "name": "ModelLODMaterialSubResource_Construct",
       "cpp_identifier": "ModelLODMaterialSubResource_Construct",
@@ -132696,6 +133200,20 @@
       }
     },
     {
+      "id": 16623,
+      "name": "Renderer_ClearViewport",
+      "cpp_identifier": "Renderer_ClearViewport",
+      "kind": "function",
+      "signature": "void Renderer_ClearViewport(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Renderer_DrawMainPass; fetches device via GraphicsDevice_Get and calls Device_Clear with flags 7 (color+depth+stencil) or 6 (depth+stencil) depending on flags at +0x29e/+0x29f/+0x25c.",
+      "rvas": {
+        "retail_167": "0x002E91C0",
+        "steam_167": "0x002E9390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16624,
       "name": "SceneRenderer_SetBasementView",
       "cpp_identifier": "SceneRenderer_SetBasementView",
@@ -132719,6 +133237,20 @@
       "rvas": {
         "retail_167": "0x002E9300",
         "steam_167": "0x002E94D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16632,
+      "name": "JobPtr_Assign",
+      "cpp_identifier": "JobPtr_Assign",
+      "kind": "function",
+      "signature": "void JobPtr_Assign(int param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Intrusive smart-pointer assignment for Job* that calls Job_AddReference on the new pointer and Job_Release on the replaced pointer.",
+      "rvas": {
+        "retail_167": "0x002E9370",
+        "steam_167": "0x002E9540",
         "ea_169": null,
         "origin_169": null
       }
@@ -133438,6 +133970,20 @@
       }
     },
     {
+      "id": 16846,
+      "name": "SceneObject_SetTransformAndMarkDirty",
+      "cpp_identifier": "SceneObject_SetTransformAndMarkDirty",
+      "kind": "function",
+      "signature": "void SceneObject_SetTransformAndMarkDirty(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Applies transform via SceneObject_SetTransform and marks the object dirty via SceneObject_QueueDirtyOnce.",
+      "rvas": {
+        "retail_167": "0x002FA170",
+        "steam_167": "0x002FA430",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16858,
       "name": "Renderer_SceneNode_Construct",
       "cpp_identifier": "Renderer_SceneNode_Construct",
@@ -134124,6 +134670,20 @@
       }
     },
     {
+      "id": 16987,
+      "name": "SceneObjMgr_SetModel",
+      "cpp_identifier": "SceneObjMgr_SetModel",
+      "kind": "function",
+      "signature": "uint32_t SceneObjMgr_SetModel(uint32_t param_1,uint32_t param_2,int *param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Looks up scene object via SceneObjMgr_FindObject, queries interface 0x17f1d88, and calls SceneModel_SetModel (releasing param_3 on failure); called by RenderObject_HandleNotification.",
+      "rvas": {
+        "retail_167": "0x002FFEC0",
+        "steam_167": "0x00300150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 16989,
       "name": "SceneManager_SetMaterialHashByGuid",
       "cpp_identifier": "SceneManager_SetMaterialHashByGuid",
@@ -134147,6 +134707,20 @@
       "rvas": {
         "retail_167": "0x003000C0",
         "steam_167": "0x00300350",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 16992,
+      "name": "SceneObjMgr_BindAnimationSource",
+      "cpp_identifier": "SceneObjMgr_BindAnimationSource",
+      "kind": "function",
+      "signature": "uint32_t SceneObjMgr_BindAnimationSource(uint32_t param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Looks up scene object via SceneObjMgr_FindObject, queries interface 0x17f1d88, and binds animation via SceneAnimation_BindSource; called by RenderObject_HandleNotification.",
+      "rvas": {
+        "retail_167": "0x00300170",
+        "steam_167": "0x00300400",
         "ea_169": null,
         "origin_169": null
       }
@@ -136588,6 +137162,20 @@
       }
     },
     {
+      "id": 17449,
+      "name": "Renderer_cResourceManager_DeletingDtor",
+      "cpp_identifier": "Renderer_cResourceManager_DeletingDtor",
+      "kind": "function",
+      "signature": "void Renderer_cResourceManager_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Scalar deleting destructor calling Renderer_cResourceManager_Destruct and Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x003210F0",
+        "steam_167": "0x00321150",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17451,
       "name": "SwarmRenderer_ProcessDrawList",
       "cpp_identifier": "SwarmRenderer_ProcessDrawList",
@@ -138660,6 +139248,34 @@
       }
     },
     {
+      "id": 17804,
+      "name": "eastl_string16_left",
+      "cpp_identifier": "eastl_string16_left",
+      "kind": "function",
+      "signature": "uint32_t eastl_string16_left(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Returns prefix of length param_2 via EASTL_String16_ConstructFromRange when shorter than current length, or copies via eastl_string16_CopyConstruct otherwise.",
+      "rvas": {
+        "retail_167": "0x00330410",
+        "steam_167": "0x003304F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17805,
+      "name": "eastl_string16_right",
+      "cpp_identifier": "eastl_string16_right",
+      "kind": "function",
+      "signature": "uint32_t eastl_string16_right(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Returns suffix of length param_2 via EASTL_String16_ConstructFromRange when shorter than current length, or copies via eastl_string16_CopyConstruct otherwise; called by BrowserWin_AddToHistory.",
+      "rvas": {
+        "retail_167": "0x00330470",
+        "steam_167": "0x00330550",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 17808,
       "name": "ResourceSystem_Preloader_Construct",
       "cpp_identifier": "ResourceSystem_Preloader_Construct",
@@ -139565,6 +140181,20 @@
       "rvas": {
         "retail_167": "0x00339330",
         "steam_167": "0x00339320",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 17976,
+      "name": "CatalogWire_ReadString",
+      "cpp_identifier": "CatalogWire_ReadString",
+      "kind": "function",
+      "signature": "uint32_t CatalogWire_ReadString(uint32_t param_1,int *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Decodes a 7-bit LEB128 length prefix via Stream_ReadByte, calls eastl_string_Resize, and reads the string bytes via Stream_ReadByte; adjacent to CatalogWire_ReadWideString.",
+      "rvas": {
+        "retail_167": "0x003394A0",
+        "steam_167": "0x003393F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -143182,6 +143812,20 @@
       }
     },
     {
+      "id": 18451,
+      "name": "RouteManager_IsSlotUnobstructed",
+      "cpp_identifier": "RouteManager_IsSlotUnobstructed",
+      "kind": "function",
+      "signature": "uint32_t RouteManager_IsSlotUnobstructed(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint8_t param_6)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by IC_RouteManager_IsSlotUnobstructed; constructs default RoutingOptions (INT_MAX, FLT_MAX), forwards the slot query to s3al_fn_18428, and destroys the options with RoutingOptions_Destruct.",
+      "rvas": {
+        "retail_167": "0x00358500",
+        "steam_167": "0x003583D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 18452,
       "name": "Routing_Destination_Create",
       "cpp_identifier": "Routing_Destination_Create",
@@ -143471,6 +144115,20 @@
       "rvas": {
         "retail_167": "0x00360290",
         "steam_167": "0x00360200",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 18493,
+      "name": "Route_DeletingDtor",
+      "cpp_identifier": "Route_DeletingDtor",
+      "kind": "function",
+      "signature": "void Route_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Scalar deleting destructor calling Route_Destruct and Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x003603E0",
+        "steam_167": "0x00360350",
         "ea_169": null,
         "origin_169": null
       }
@@ -147508,6 +148166,20 @@
       }
     },
     {
+      "id": 19057,
+      "name": "Shader_ShaderSetList_Clear",
+      "cpp_identifier": "Shader_ShaderSetList_Clear",
+      "kind": "function",
+      "signature": "void Shader_ShaderSetList_Clear(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ShaderSystem_AllocateDatabases and Shader_ShaderSetList_Destruct; releases and frees member vectors, calls Shader_ShaderArray_Destruct, and releases the interface pointer at +0x08.",
+      "rvas": {
+        "retail_167": "0x0039BF60",
+        "steam_167": "0x0039BB90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19061,
       "name": "Shader_ShaderSetList_Construct",
       "cpp_identifier": "Shader_ShaderSetList_Construct",
@@ -148091,6 +148763,20 @@
       "rvas": {
         "retail_167": "0x003A92F0",
         "steam_167": "0x003A8DB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19205,
+      "name": "SpeedTree_BranchInfo_Parse",
+      "cpp_identifier": "SpeedTree_BranchInfo_Parse",
+      "kind": "function",
+      "signature": "void SpeedTree_BranchInfo_Parse(int *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to SpeedTree_BranchInfo_Construct and SpeedTree_AllocBranchInfo; reads SpeedTree .spt tags 6000..0x1778 via SptCursor_ReadWordLE and populates 8 CBezierSpline fields spaced by 0x14b0 via SptCursor_ReadBezierSpline.",
+      "rvas": {
+        "retail_167": "0x003A94F0",
+        "steam_167": "0x003A8FB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -151022,6 +151708,20 @@
       }
     },
     {
+      "id": 19770,
+      "name": "EAIO_MakeAbsolutePathW",
+      "cpp_identifier": "EAIO_MakeAbsolutePathW",
+      "kind": "function",
+      "signature": "void EAIO_MakeAbsolutePathW(int *param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ResourceConfig_LoadResourceCfg and EAIO_NormalizeDirectoryPath; resolves a non-empty relative wide path against param_2 via EAIO_GetFullPathW and assigns the result back using eastl_string16_AssignCStr.",
+      "rvas": {
+        "retail_167": "0x003CD1C0",
+        "steam_167": "0x003CCFC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19771,
       "name": "EAIO_NormalizeDirectoryPath",
       "cpp_identifier": "EAIO_NormalizeDirectoryPath",
@@ -151246,6 +151946,20 @@
       }
     },
     {
+      "id": 19796,
+      "name": "Netbios_GetAdapterMacAddress",
+      "cpp_identifier": "Netbios_GetAdapterMacAddress",
+      "kind": "function",
+      "signature": "uint32_t Netbios_GetAdapterMacAddress(uint8_t param_1,uint32_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Resets LAN adapter (NCB command 0x32) and queries adapter status (NCB command 0x33, callname '*') via j_Netbios, writing the 6-byte MAC address into param_2.",
+      "rvas": {
+        "retail_167": "0x003CED20",
+        "steam_167": "0x003CEB20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 19800,
       "name": "CameraManager_GetActiveCamera",
       "cpp_identifier": "CameraManager_GetActiveCamera",
@@ -151325,6 +152039,20 @@
       "rvas": {
         "retail_167": "0x003CFAC0",
         "steam_167": "0x003CF8C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 19811,
+      "name": "GUID_NextTimestamp",
+      "cpp_identifier": "GUID_NextTimestamp",
+      "kind": "function",
+      "signature": "uint64_t GUID_NextTimestamp(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by GUID_Generate; scales Timer_Now() by 1/10 via crt_aulldvrm, adds epoch offset _DAT_011d990c:_DAT_011d9908, and maintains monotonicity using _DAT_011d98fc:_DAT_011d98f8 and sequence counter _DAT_011d98f0.",
+      "rvas": {
+        "retail_167": "0x003CFB30",
+        "steam_167": "0x003CF930",
         "ea_169": null,
         "origin_169": null
       }
@@ -153990,6 +154718,20 @@
       }
     },
     {
+      "id": 20139,
+      "name": "UTFWin_ReleaseTexture",
+      "cpp_identifier": "UTFWin_ReleaseTexture",
+      "kind": "function",
+      "signature": "void UTFWin_ReleaseTexture(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Releases texture pointer at +0x4 directly via vtable slot +0x8 when Device_IsOwnerThread returns true, otherwise queues deferred release via UTFWin_QueuePendingTexture.",
+      "rvas": {
+        "retail_167": "0x003DBEC0",
+        "steam_167": "0x003DBBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20140,
       "name": "Service_AddRef",
       "cpp_identifier": "Service_AddRef",
@@ -154643,6 +155385,20 @@
       "rvas": {
         "retail_167": "0x003E1040",
         "steam_167": "0x003E0C20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 20262,
+      "name": "CollectionsManager_DeleteCollectionsByGuid",
+      "cpp_identifier": "CollectionsManager_DeleteCollectionsByGuid",
+      "kind": "function",
+      "signature": "void CollectionsManager_DeleteCollectionsByGuid(int param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Placed among CollectionsManager_* methods; scans the 0x90-byte entry vector at [in_ECX+0x34, in_ECX+0x38) for flag 0x100 entries matching each input 128-bit GUID via UInt128_Equal and deletes them with UserToolUtils_DeleteCollection.",
+      "rvas": {
+        "retail_167": "0x003E1190",
+        "steam_167": "0x003E0D70",
         "ea_169": null,
         "origin_169": null
       }
@@ -159660,6 +160416,20 @@
       }
     },
     {
+      "id": 20930,
+      "name": "SacsSystemService_DestroySingleton",
+      "cpp_identifier": "SacsSystemService_DestroySingleton",
+      "kind": "function",
+      "signature": "void SacsSystemService_DestroySingleton(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Calls SacsSystemService_Teardown, frees buffers at offsets +0x2c, +0x1c, +0x0 and the singleton struct via Memory_FreeIfNonNull, and nulls _DAT_011d9d40.",
+      "rvas": {
+        "retail_167": "0x003FCC70",
+        "steam_167": "0x003FD0D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 20931,
       "name": "SacsManager_RegisterSettingsAndDriverType",
       "cpp_identifier": "SacsManager_RegisterSettingsAndDriverType",
@@ -162572,6 +163342,20 @@
       }
     },
     {
+      "id": 21227,
+      "name": "WallGraph_IsVertexCorner",
+      "cpp_identifier": "WallGraph_IsVertexCorner",
+      "kind": "function",
+      "signature": "uint32_t WallGraph_IsVertexCorner(int param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by World_IsWallVertexACorner; looks up vertex via WallGraph_FindVertexForCompactLocation and inspects incident edges via WallHalfEdge_ReadOppositeVertex.",
+      "rvas": {
+        "retail_167": "0x0040B1C0",
+        "steam_167": "0x0040B580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 21228,
       "name": "World_IsWallVertexACorner",
       "cpp_identifier": "World_IsWallVertexACorner",
@@ -163323,6 +164107,20 @@
       "rvas": {
         "retail_167": "0x0041C830",
         "steam_167": "0x0041CBE0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21404,
+      "name": "RoutingOptions_DeletingDtor",
+      "cpp_identifier": "RoutingOptions_DeletingDtor",
+      "kind": "function",
+      "signature": "void RoutingOptions_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Scalar deleting destructor calling RoutingOptions_Destruct and Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0041C900",
+        "steam_167": "0x0041CCB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -164261,6 +165059,20 @@
       "rvas": {
         "retail_167": "0x00429F90",
         "steam_167": "0x0042A590",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 21609,
+      "name": "FootprintResource_Create",
+      "cpp_identifier": "FootprintResource_Create",
+      "kind": "function",
+      "signature": "void FootprintResource_Create(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Allocates 0x60 bytes aligned to 8 via EAAllocator_Memalign, constructs a FootprintResource via FootprintResource_Construct into *this, and invokes vtable slot 0; called by RouteManager_AddDiscourageFootprint.",
+      "rvas": {
+        "retail_167": "0x00429FC0",
+        "steam_167": "0x0042A5C0",
         "ea_169": null,
         "origin_169": null
       }
@@ -165750,6 +166562,20 @@
       }
     },
     {
+      "id": 22048,
+      "name": "AnimatedSimBody_ScalarDeletingDtor",
+      "cpp_identifier": "AnimatedSimBody_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void AnimatedSimBody_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling AnimatedSimBody_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00451C90",
+        "steam_167": "0x004526E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22055,
       "name": "Animation_TimeScaleController_Destruct",
       "cpp_identifier": "Animation_TimeScaleController_Destruct",
@@ -166002,6 +166828,20 @@
       }
     },
     {
+      "id": 22115,
+      "name": "SteeringBody_ScalarDeletingDtor",
+      "cpp_identifier": "SteeringBody_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SteeringBody_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling SteeringBody_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00457C80",
+        "steam_167": "0x004585B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22119,
       "name": "VehicleBody_GetType",
       "cpp_identifier": "VehicleBody_GetType",
@@ -166109,6 +166949,20 @@
       "rvas": {
         "retail_167": "0x004597D0",
         "steam_167": "0x0045A100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22138,
+      "name": "VehicleBody_ScalarDeletingDtor",
+      "cpp_identifier": "VehicleBody_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void VehicleBody_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling VehicleBody_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00459930",
+        "steam_167": "0x0045A260",
         "ea_169": null,
         "origin_169": null
       }
@@ -166921,6 +167775,20 @@
       "rvas": {
         "retail_167": "0x00469690",
         "steam_167": "0x0046A080",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22370,
+      "name": "AudioCustomUserPlayer_Adj8_ScalarDeletingDtor",
+      "cpp_identifier": "AudioCustomUserPlayer_Adj8_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "int AudioCustomUserPlayer_Adj8_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: This-adjustor (-8) scalar deleting destructor calling AudioCustomUserPlayer_Destruct, freeing (this - 8) via Memory_FreeIfNonNull when (param_1 & 1) != 0, and returning (this - 8).",
+      "rvas": {
+        "retail_167": "0x00469780",
+        "steam_167": "0x0046A170",
         "ea_169": null,
         "origin_169": null
       }
@@ -168144,6 +169012,20 @@
       }
     },
     {
+      "id": 22625,
+      "name": "DownloadInfo_RemoveFileIfExists",
+      "cpp_identifier": "DownloadInfo_RemoveFileIfExists",
+      "kind": "function",
+      "signature": "void DownloadInfo_RemoveFileIfExists(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Checks EAIO_FileExistsW on the wide path at this+0x268 and deletes it via EAIO_FileRemoveW if present; adjacent to DownloadInfo_MoveTempFileWithRetry.",
+      "rvas": {
+        "retail_167": "0x00474C70",
+        "steam_167": "0x00475900",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 22627,
       "name": "DownloadInfo_MoveTempFileWithRetry",
       "cpp_identifier": "DownloadInfo_MoveTempFileWithRetry",
@@ -168867,6 +169749,20 @@
       "rvas": {
         "retail_167": "0x00481080",
         "steam_167": "0x00481BA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 22853,
+      "name": "SIGS_InstallationInfo_ScalarDeletingDtor",
+      "cpp_identifier": "SIGS_InstallationInfo_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void SIGS_InstallationInfo_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling SIGS_InstallationInfo_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00481130",
+        "steam_167": "0x00481C50",
         "ea_169": null,
         "origin_169": null
       }
@@ -172022,6 +172918,20 @@
       }
     },
     {
+      "id": 23457,
+      "name": "EmitterSndPlayer_ScalarDeletingDtor",
+      "cpp_identifier": "EmitterSndPlayer_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void EmitterSndPlayer_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling EmitterSndPlayer_Construct (acting as the destructor here) followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004A1CF0",
+        "steam_167": "0x004A29D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23460,
       "name": "VoiceContainer_Alloc",
       "cpp_identifier": "VoiceContainer_Alloc",
@@ -172073,6 +172983,20 @@
       "rvas": {
         "retail_167": "0x004A32E0",
         "steam_167": "0x004A3D90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 23478,
+      "name": "AudioGroup_ScalarDeletingDtor",
+      "cpp_identifier": "AudioGroup_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void AudioGroup_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling AudioGroup_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004A3350",
+        "steam_167": "0x004A3E00",
         "ea_169": null,
         "origin_169": null
       }
@@ -173660,6 +174584,20 @@
       }
     },
     {
+      "id": 23857,
+      "name": "AudioBinarySampleData_ScalarDeletingDtor",
+      "cpp_identifier": "AudioBinarySampleData_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void AudioBinarySampleData_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Scalar deleting destructor that releases this[10] via MemoryBacking_ReleaseReference, resets the vtable pointer, and conditionally frees this via Memory_FreeIfNonNull; immediately follows AudioBinarySampleData_Construct.",
+      "rvas": {
+        "retail_167": "0x004B3850",
+        "steam_167": "0x004B4610",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 23860,
       "name": "AudioSystem_Update",
       "cpp_identifier": "AudioSystem_Update",
@@ -174005,6 +174943,20 @@
       "rvas": {
         "retail_167": "0x004BF220",
         "steam_167": "0x004C0720",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24037,
+      "name": "AudioSystem_ScalarDeletingDtor",
+      "cpp_identifier": "AudioSystem_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void AudioSystem_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling AudioSystem_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004BFA30",
+        "steam_167": "0x004C0F30",
         "ea_169": null,
         "origin_169": null
       }
@@ -177286,6 +178238,20 @@
       }
     },
     {
+      "id": 24432,
+      "name": "Swarm_MetaParticlesDesc_ScalarDeletingDtor",
+      "cpp_identifier": "Swarm_MetaParticlesDesc_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Swarm_MetaParticlesDesc_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling Swarm_MetaParticlesDesc_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004DDC30",
+        "steam_167": "0x004DF000",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24435,
       "name": "ArgScript_MetaParticleEffect_Construct",
       "cpp_identifier": "ArgScript_MetaParticleEffect_Construct",
@@ -177547,6 +178513,20 @@
       "rvas": {
         "retail_167": "0x004DFAC0",
         "steam_167": "0x004E0E90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24460,
+      "name": "ArgScriptCommand_ScalarDeletingDtor",
+      "cpp_identifier": "ArgScriptCommand_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void ArgScriptCommand_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling ArgScriptCommand_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004EB2E0",
+        "steam_167": "0x004E0FC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -178420,6 +179400,20 @@
       }
     },
     {
+      "id": 24588,
+      "name": "Swarm_ParticlesDesc_ScalarDeletingDtor",
+      "cpp_identifier": "Swarm_ParticlesDesc_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Swarm_ParticlesDesc_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling Swarm_ParticlesDesc_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004EDA60",
+        "steam_167": "0x004EED40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24589,
       "name": "ArgScript_ParticleEffect_Construct",
       "cpp_identifier": "ArgScript_ParticleEffect_Construct",
@@ -179218,6 +180212,20 @@
       }
     },
     {
+      "id": 24670,
+      "name": "Swarm_ParticlesEffect_ScalarDeletingDtor",
+      "cpp_identifier": "Swarm_ParticlesEffect_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Swarm_ParticlesEffect_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling Swarm_ParticlesEffect_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x004FCF40",
+        "steam_167": "0x004FE2F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24671,
       "name": "Swarm_ParticlesEffect_Stop",
       "cpp_identifier": "Swarm_ParticlesEffect_Stop",
@@ -179890,6 +180898,20 @@
       }
     },
     {
+      "id": 24747,
+      "name": "Swarm_RibbonEffect_ScalarDeletingDtor",
+      "cpp_identifier": "Swarm_RibbonEffect_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Swarm_RibbonEffect_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling Swarm_RibbonEffect_Destruct followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00506B10",
+        "steam_167": "0x00507EC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 24750,
       "name": "RibbonEffect_Alloc",
       "cpp_identifier": "RibbonEffect_Alloc",
@@ -179927,6 +180949,20 @@
       "rvas": {
         "retail_167": "0x00508110",
         "steam_167": "0x00509450",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 24757,
+      "name": "Stream_WriteUInt32PairVector",
+      "cpp_identifier": "Stream_WriteUInt32PairVector",
+      "kind": "function",
+      "signature": "uint32_t Stream_WriteUInt32PairVector(uint32_t param_1,int *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Serializes a vector of 8-byte uint32 pairs by writing the element count via Stream_WriteUInt32 and each pair's two dwords via Stream_WriteUInt32ByByteOrder; adjacent to Stream_WriteStride12Vector and Stream_WriteStride8Vector.",
+      "rvas": {
+        "retail_167": "0x00508500",
+        "steam_167": "0x00509840",
         "ea_169": null,
         "origin_169": null
       }
@@ -183091,6 +184127,20 @@
       "rvas": {
         "retail_167": "0x00525AC0",
         "steam_167": "0x00527110",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 25345,
+      "name": "Swarm_Sims3DecalManager_ScalarDeletingDtor",
+      "cpp_identifier": "Swarm_Sims3DecalManager_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void Swarm_Sims3DecalManager_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor calling Swarm_Sims3DecalManager_Construct (acting as the destructor here) followed by Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x00525B20",
+        "steam_167": "0x00527170",
         "ea_169": null,
         "origin_169": null
       }
@@ -191230,6 +192280,20 @@
       }
     },
     {
+      "id": 26517,
+      "name": "VisualStateComponent_UpdateInheritedSnowDisableState",
+      "cpp_identifier": "VisualStateComponent_UpdateInheritedSnowDisableState",
+      "kind": "function",
+      "signature": "void VisualStateComponent_UpdateInheritedSnowDisableState(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Queries the parent object's VisualState component via Object_GetComponentByMask to update inherited snow-disable bit 0x40000 against mask 0x1e0000, calling Seasons_PublishObjectSnowDisableState(1) on state change.",
+      "rvas": {
+        "retail_167": "0x0055FB70",
+        "steam_167": "0x005611D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26520,
       "name": "VisualState_RegisterObjectEventListeners",
       "cpp_identifier": "VisualState_RegisterObjectEventListeners",
@@ -193274,6 +194338,20 @@
       }
     },
     {
+      "id": 26866,
+      "name": "MainCamera_UpdateMapViewModeByDistance",
+      "cpp_identifier": "MainCamera_UpdateMapViewModeByDistance",
+      "kind": "function",
+      "signature": "uint8_t MainCamera_UpdateMapViewModeByDistance(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Computes camera-to-target distance and invokes Camera_DisableMapViewMode or Camera_EnableMapViewMode against thresholds at this+0x8e8 and this+0x8ec; called by CameraControllerMain_RequestLerpToPositionAndTarget and GameplayCamera_UpdateNat",
+      "rvas": {
+        "retail_167": "0x00573D00",
+        "steam_167": "0x005753F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 26867,
       "name": "MainCamera_ClearFollowTarget",
       "cpp_identifier": "MainCamera_ClearFollowTarget",
@@ -193521,6 +194599,20 @@
       "rvas": {
         "retail_167": "0x00578BA0",
         "steam_167": "0x0057A290",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 26899,
+      "name": "AlternateCamera_GetFollowTargetPosition",
+      "cpp_identifier": "AlternateCamera_GetFollowTargetPosition",
+      "kind": "function",
+      "signature": "uint32_t AlternateCamera_GetFollowTargetPosition(float *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Retrieves the followed object's Transform component via Object_GetComponentByMask, calls TransformComponent_GetWorldMatrix, and transforms local offset this+0x670..0x678 into world space; called by AlternateCamera_EnableObjectFollowById.",
+      "rvas": {
+        "retail_167": "0x00579690",
+        "steam_167": "0x0057AD80",
         "ea_169": null,
         "origin_169": null
       }
@@ -197474,6 +198566,20 @@
       }
     },
     {
+      "id": 27747,
+      "name": "DownloadContent_Manifest_WriteHandlersToString",
+      "cpp_identifier": "DownloadContent_Manifest_WriteHandlersToString",
+      "kind": "function",
+      "signature": "uint32_t DownloadContent_Manifest_WriteHandlersToString(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Creates an in-memory stream, calls DownloadContent_Manifest_WriteHandlersToStream, and copies the written byte range into an eastl::string8 via eastl_String8_AssignRange.",
+      "rvas": {
+        "retail_167": "0x005B2C90",
+        "steam_167": "0x005B4580",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27748,
       "name": "DownloadContent_ManifestHouseholdMember_Construct",
       "cpp_identifier": "DownloadContent_ManifestHouseholdMember_Construct",
@@ -198328,6 +199434,20 @@
       }
     },
     {
+      "id": 27904,
+      "name": "Sims3Pack_PackagedFileVector_PopBack",
+      "cpp_identifier": "Sims3Pack_PackagedFileVector_PopBack",
+      "kind": "function",
+      "signature": "void Sims3Pack_PackagedFileVector_PopBack(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Decrements the vector end pointer at in_ECX+4 by element stride 0x868 (0x21a dwords, matching Sims3Pack_PackagedFileVector_Clear) and invokes the element virtual destructor (0).",
+      "rvas": {
+        "retail_167": "0x005C43E0",
+        "steam_167": "0x005C5C10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 27906,
       "name": "Sims3PackEntryStream_Construct",
       "cpp_identifier": "Sims3PackEntryStream_Construct",
@@ -198449,6 +199569,20 @@
       "rvas": {
         "retail_167": "0x005C4790",
         "steam_167": "0x005C5FC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27920,
+      "name": "Sims3Pack_PackagedFileVector_Clear",
+      "cpp_identifier": "Sims3Pack_PackagedFileVector_Clear",
+      "kind": "function",
+      "signature": "void Sims3Pack_PackagedFileVector_Clear(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Immediately follows Sims3Pack_PackagedFileVector_Destruct; invokes virtual destructor (0) on each element of stride 0x21a dwords (0x868 bytes) from *in_ECX to in_ECX[1] and resets in_ECX[1] = *in_ECX.",
+      "rvas": {
+        "retail_167": "0x005C47D0",
+        "steam_167": "0x005C6000",
         "ea_169": null,
         "origin_169": null
       }
@@ -198617,6 +199751,20 @@
       "rvas": {
         "retail_167": "0x005C68A0",
         "steam_167": "0x005C80D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27949,
+      "name": "DownloadContent_ManifestMetaData_ScalarDeletingDtor",
+      "cpp_identifier": "DownloadContent_ManifestMetaData_ScalarDeletingDtor",
+      "kind": "function",
+      "signature": "void DownloadContent_ManifestMetaData_ScalarDeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: MSVC scalar deleting destructor that sets vtable 0x0105100c, calls DownloadContent_ManifestMetaData_Destruct, and calls Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x005C6C30",
+        "steam_167": "0x005C8460",
         "ea_169": null,
         "origin_169": null
       }
@@ -198939,6 +200087,20 @@
       "rvas": {
         "retail_167": "0x005C9A00",
         "steam_167": "0x005CB4A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 27997,
+      "name": "SimStorage_SaveCompositorToDatabase",
+      "cpp_identifier": "SimStorage_SaveCompositorToDatabase",
+      "kind": "function",
+      "signature": "void SimStorage_SaveCompositorToDatabase(int *param_1,int param_2,int param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called twice by SimStorage_SaveOutfitParts and tagged with 'Scratch/SimStorage/SaveCompositorToDatabase/FabricKeys'; appends the compositor's 16-byte resource key and queries ResourceMan_GetManager for key 0x2269ed1.",
+      "rvas": {
+        "retail_167": "0x005C9BC0",
+        "steam_167": "0x005CB660",
         "ea_169": null,
         "origin_169": null
       }
@@ -200666,6 +201828,20 @@
       }
     },
     {
+      "id": 28439,
+      "name": "InGameAdService_FlushTrackedCells",
+      "cpp_identifier": "InGameAdService_FlushTrackedCells",
+      "kind": "function",
+      "signature": "void InGameAdService_FlushTrackedCells(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by InGameAdService_Shutdown; when InGameAdService_Get flag +0x4c2 is set, iterates the 0x4b8-byte cell entries at +0xb0..+0xb4 and reports entries with non-zero float counters at +0x46c/+0x470 via rad_track_cell.",
+      "rvas": {
+        "retail_167": "0x005E2D70",
+        "steam_167": "0x005E4520",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28443,
       "name": "RADSDK_AdGeometry_ClipVerts",
       "cpp_identifier": "RADSDK_AdGeometry_ClipVerts",
@@ -200941,6 +202117,20 @@
       "rvas": {
         "retail_167": "0x005E53A0",
         "steam_167": "0x005E6B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28502,
+      "name": "BrowserViewNotification_GetInstance",
+      "cpp_identifier": "BrowserViewNotification_GetInstance",
+      "kind": "function",
+      "signature": "void * BrowserViewNotification_GetInstance(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Function-local static singleton accessor guarded by _DAT_011eb204 & 1 that calls BrowserViewNotification_Construct, registers BrowserWinView_AtExitCleanup via crt_atexit, and returns &DAT_011eb1f4.",
+      "rvas": {
+        "retail_167": "0x005E5410",
+        "steam_167": "0x005E6BC0",
         "ea_169": null,
         "origin_169": null
       }
@@ -202430,6 +203620,20 @@
       }
     },
     {
+      "id": 28794,
+      "name": "EAWebKit_EastlString8_AppendFill",
+      "cpp_identifier": "EAWebKit_EastlString8_AppendFill",
+      "kind": "function",
+      "signature": "void EAWebKit_EastlString8_AppendFill(int *param_1,uint8_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: EASTL basic_string<char>::append(size_type, char) in EAWebKit, growing capacity via EAWebKit_EastlString8_SetCapacity before filling with j_memset.",
+      "rvas": {
+        "retail_167": "0x005F15D0",
+        "steam_167": "0x005F2DF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 28808,
       "name": "SIGS_BuildNetworkErrorMessage",
       "cpp_identifier": "SIGS_BuildNetworkErrorMessage",
@@ -202915,6 +204119,48 @@
       "rvas": {
         "retail_167": "0x005F6C50",
         "steam_167": "0x005F8340",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28914,
+      "name": "gsoap_out_byte",
+      "cpp_identifier": "gsoap_out_byte",
+      "kind": "function",
+      "signature": "void gsoap_out_byte(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Generated gSOAP serializer wrapper called by gsoap_putelement next to gsoap_out_bool; forwards directly to gSOAP_soap_outbyte with type ID 3.",
+      "rvas": {
+        "retail_167": "0x005F6DB0",
+        "steam_167": "0x005F84A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28915,
+      "name": "gsoap_out_int",
+      "cpp_identifier": "gsoap_out_int",
+      "kind": "function",
+      "signature": "void gsoap_out_int(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Generated gSOAP serializer wrapper called by gsoap_putelement next to gsoap_out_bool; forwards directly to gSOAP_soap_outint with type ID 1.",
+      "rvas": {
+        "retail_167": "0x005F6DE0",
+        "steam_167": "0x005F84D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 28916,
+      "name": "gsoap_out_LONG64",
+      "cpp_identifier": "gsoap_out_LONG64",
+      "kind": "function",
+      "signature": "void gsoap_out_LONG64(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Generated gSOAP serializer wrapper called by gsoap_putelement next to gsoap_out_bool; forwards directly to soap_outLONG64 with type ID 0xc.",
+      "rvas": {
+        "retail_167": "0x005F6E10",
+        "steam_167": "0x005F8500",
         "ea_169": null,
         "origin_169": null
       }
@@ -205328,6 +206574,20 @@
       }
     },
     {
+      "id": 29487,
+      "name": "gSOAP_soap_match_tag",
+      "cpp_identifier": "gSOAP_soap_match_tag",
+      "kind": "function",
+      "signature": "uint32_t gSOAP_soap_match_tag(int param_1,char *param_2,uint8_t *param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Upstream gSOAP soap_match_tag called by gsoap_peek_element using callee gSOAP_soap_tag_cmp; scans the namespace table at param_1 + 0x5c matching tag prefix against piVar10[1].",
+      "rvas": {
+        "retail_167": "0x0060F6D0",
+        "steam_167": "0x00610DC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 29488,
       "name": "gSOAP_tcp_strerror",
       "cpp_identifier": "gSOAP_tcp_strerror",
@@ -205365,6 +206625,20 @@
       "rvas": {
         "retail_167": "0x0060FFE0",
         "steam_167": "0x006116D0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29491,
+      "name": "gSOAP_soap_embed",
+      "cpp_identifier": "gSOAP_soap_embed",
+      "kind": "function",
+      "signature": "int gSOAP_soap_embed(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Matches upstream stdsoap2.c soap_embed verbatim, checking version != 1, calling pointer/array lookup, checking soap_is_embedded and soap_is_single, and setting the two-pass mark bits (+0x14/+0x15) based on omode flag 0x08 (SOAP_IO_LENGTH).",
+      "rvas": {
+        "retail_167": "0x006101A0",
+        "steam_167": "0x00611890",
         "ea_169": null,
         "origin_169": null
       }
@@ -206135,6 +207409,20 @@
       "rvas": {
         "retail_167": "0x00618950",
         "steam_167": "0x0061A040",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 29576,
+      "name": "gSOAP_soap_element_id",
+      "cpp_identifier": "gSOAP_soap_element_id",
+      "kind": "function",
+      "signature": "int gSOAP_soap_element_id(int param_1,uint32_t param_2,int param_3,int param_4,int param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by gSOAP_outstring; matches upstream stdsoap2.c soap_element_id verbatim via its 7 ordered callees (soap_element_null, soap_pointer_lookup, soap_array_pointer_lookup, soap_is_embedded, soap_element_ref, soap_is_single, soap_set_embed",
+      "rvas": {
+        "retail_167": "0x006189E0",
+        "steam_167": "0x0061A0D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -212524,6 +213812,20 @@
       }
     },
     {
+      "id": 30286,
+      "name": "Crossroads_PassportManager_Destruct",
+      "cpp_identifier": "Crossroads_PassportManager_Destruct",
+      "kind": "function",
+      "signature": "void Crossroads_PassportManager_Destruct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Frees PassportManager fields and 6-entry array and calls DualModeLock_Destruct; called by Crossroads_SocialFeaturesManager_Destruct and situated among Crossroads_PassportManager methods.",
+      "rvas": {
+        "retail_167": "0x0063BD40",
+        "steam_167": "0x0063D410",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30289,
       "name": "Crossroads_PassportManager_EndSimUpload",
       "cpp_identifier": "Crossroads_PassportManager_EndSimUpload",
@@ -212673,6 +213975,20 @@
       "rvas": {
         "retail_167": "0x0063E0F0",
         "steam_167": "0x0063F7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30303,
+      "name": "ProfileManager_Construct",
+      "cpp_identifier": "ProfileManager_Construct",
+      "kind": "function",
+      "signature": "void ProfileManager_Construct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Crossroads_SocialFeaturesManager_Init immediately before ProfileManager_FindOnlineProfile and ProfileManager_AddOnlineProfile; zeroes the first two fields and initializes the member mutex via EAThread_Mutex_Construct(0, 1).",
+      "rvas": {
+        "retail_167": "0x0063E410",
+        "steam_167": "0x0063FAE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -213728,6 +215044,20 @@
       }
     },
     {
+      "id": 30449,
+      "name": "BalconyDetector_ContainsTile",
+      "cpp_identifier": "BalconyDetector_ContainsTile",
+      "kind": "function",
+      "signature": "uint32_t BalconyDetector_ContainsTile(char *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Lazily calls BalconyDetector_CollectTiles for the requested level and searches the level's UInt32Set entries via UInt32Set_FindIterator for the packed tile coordinate.",
+      "rvas": {
+        "retail_167": "0x00643D50",
+        "steam_167": "0x006455F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 30451,
       "name": "Lot_BalconyDetector_Construct",
       "cpp_identifier": "Lot_BalconyDetector_Construct",
@@ -213849,6 +215179,20 @@
       "rvas": {
         "retail_167": "0x00646970",
         "steam_167": "0x00648230",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30500,
+      "name": "Job_SubmitWaitAndRelease",
+      "cpp_identifier": "Job_SubmitWaitAndRelease",
+      "kind": "function",
+      "signature": "void Job_SubmitWaitAndRelease(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Checks JobManager availability via JobManager_Get, submits the job with Job_Submit, blocks with Job_WaitUntilTerminal, and releases it with Job_Release.",
+      "rvas": {
+        "retail_167": "0x00647320",
+        "steam_167": "0x00648BE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -214787,6 +216131,20 @@
       "rvas": {
         "retail_167": "0x0065B310",
         "steam_167": "0x0065CA90",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 30793,
+      "name": "UInt32PairMap_CopyConstruct",
+      "cpp_identifier": "UInt32PairMap_CopyConstruct",
+      "kind": "function",
+      "signature": "uint32_t * UInt32PairMap_CopyConstruct(uint32_t *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Copy constructor for UInt32PairMap; copies header fields, assigns empty bucket table 0x114d900 when empty, or allocates buckets with UInt32PairMap_AllocBuckets and clones bucket node chains.",
+      "rvas": {
+        "retail_167": "0x0065BE20",
+        "steam_167": "0x0065D540",
         "ea_169": null,
         "origin_169": null
       }
@@ -217732,6 +219090,20 @@
       }
     },
     {
+      "id": 31547,
+      "name": "U64PairMap_GetOrInsert",
+      "cpp_identifier": "U64PairMap_GetOrInsert",
+      "kind": "function",
+      "signature": "int U64PairMap_GetOrInsert(uint32_t *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Looks up a 64-bit key via ScriptHost_HandleMapLookup, inserts a default entry via U64PairMap_InsertUnique when absent, and returns a pointer to the value slot at node+8.",
+      "rvas": {
+        "retail_167": "0x0068F250",
+        "steam_167": "0x00690C60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31549,
       "name": "FloorKeyMap_Find",
       "cpp_identifier": "FloorKeyMap_Find",
@@ -218180,6 +219552,20 @@
       }
     },
     {
+      "id": 31633,
+      "name": "ByteTileGrid_GetMutableCellPointer",
+      "cpp_identifier": "ByteTileGrid_GetMutableCellPointer",
+      "kind": "function",
+      "signature": "int ByteTileGrid_GetMutableCellPointer(uint32_t param_1,uint32_t param_2,int param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Unpacks a uniform 4x4 block (flag 0x8000) via ByteVector_ResizeZeroed and j_memset when needed and returns a mutable pointer to the requested cell byte.",
+      "rvas": {
+        "retail_167": "0x00694DF0",
+        "steam_167": "0x00696800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 31635,
       "name": "ByteTileGrid_ImportFlatBytes",
       "cpp_identifier": "ByteTileGrid_ImportFlatBytes",
@@ -218483,6 +219869,20 @@
       "rvas": {
         "retail_167": "0x0069AC70",
         "steam_167": "0x0069C680",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31685,
+      "name": "FloorPattern_Equals",
+      "cpp_identifier": "FloorPattern_Equals",
+      "kind": "function",
+      "signature": "uint32_t FloorPattern_Equals(int param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to FloorPattern_HasAssignedRenderKey; compares ResourceKeyQuad_Equals(+0x10), scalar/flag fields (+0x50, +0x58, +0x5c, +0xa2 bits 0-1), and ResourceKey_Equals(+0x70).",
+      "rvas": {
+        "retail_167": "0x0069ACE0",
+        "steam_167": "0x0069C6F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -218917,6 +220317,20 @@
       "rvas": {
         "retail_167": "0x006A3F10",
         "steam_167": "0x006A58F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 31834,
+      "name": "LotRenderer_FloorRenderManager_SetLevelRange",
+      "cpp_identifier": "LotRenderer_FloorRenderManager_SetLevelRange",
+      "kind": "function",
+      "signature": "void LotRenderer_FloorRenderManager_SetLevelRange(int param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called directly by LotRenderer_SetLevelRange; updates the level-indexed FloorRenderer deque and calls RoomGrid_FillLevelRange, LotRenderer_FloorRenderManager_AddFloorRenderer, and Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x006A3F90",
+        "steam_167": "0x006A5970",
         "ea_169": null,
         "origin_169": null
       }
@@ -220728,6 +222142,20 @@
       }
     },
     {
+      "id": 32101,
+      "name": "Lot_IsTilePartInsideGreenhouse",
+      "cpp_identifier": "Lot_IsTilePartInsideGreenhouse",
+      "kind": "function",
+      "signature": "uint32_t Lot_IsTilePartInsideGreenhouse(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Locks the lot section at +0xf0, checks +0x31c, calls TilePart_GetLocalSamplePoint and World_IsPosInsideGreenhouse; adjacent to Lot_GetTileGreenhouseQuarterMask.",
+      "rvas": {
+        "retail_167": "0x006B3A00",
+        "steam_167": "0x006B52F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32102,
       "name": "Lot_GetTileGreenhouseQuarterMask",
       "cpp_identifier": "Lot_GetTileGreenhouseQuarterMask",
@@ -221218,6 +222646,20 @@
       }
     },
     {
+      "id": 32175,
+      "name": "Lot_GetDisplayCenterPosition",
+      "cpp_identifier": "Lot_GetDisplayCenterPosition",
+      "kind": "function",
+      "signature": "void Lot_GetDisplayCenterPosition(float *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Calls Lot_GetCenterPosition and, when the houseboat flag at +0x444 is set, transforms the point using Lot_GetHouseboatDisplayTransform; called by CameraControllerMain_FocusOnLot.",
+      "rvas": {
+        "retail_167": "0x006B84A0",
+        "steam_167": "0x006B9BA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32179,
       "name": "DirectTargetOf_World_World_EnableBuyDebugModeImpl",
       "cpp_identifier": "DirectTargetOf_World_World_EnableBuyDebugModeImpl",
@@ -221661,6 +223103,20 @@
       "rvas": {
         "retail_167": "0x006C1510",
         "steam_167": "0x006C23A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32269,
+      "name": "Lot_BuildOutlineVertices",
+      "cpp_identifier": "Lot_BuildOutlineVertices",
+      "kind": "function",
+      "signature": "void Lot_BuildOutlineVertices(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by WorldManager_DrawLotOutline on Lot (+0x174/+0x178 dims); builds translation/yaw matrix via Matrix4x4_BuildTranslationAndYaw and resizes a 16-byte vertex vector to (width+depth)*2+1 before populating perimeter outline vertices.",
+      "rvas": {
+        "retail_167": "0x006C1550",
+        "steam_167": "0x006C23E0",
         "ea_169": null,
         "origin_169": null
       }
@@ -222926,6 +224382,20 @@
       }
     },
     {
+      "id": 32446,
+      "name": "LotCompositors_Destruct",
+      "cpp_identifier": "LotCompositors_Destruct",
+      "kind": "function",
+      "signature": "void LotCompositors_Destruct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Destructor called by Lot_DestroySubManagers and LotDataLayers_ReadSavedResources; releases member at +0x40, clears and frees LotCompositors resource map buckets via LotCompositors_FreeResourceMapBuckets and Memory_FreeIfNonNull.",
+      "rvas": {
+        "retail_167": "0x006D3B80",
+        "steam_167": "0x006D4A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 32447,
       "name": "LotCompositors_ReadResource",
       "cpp_identifier": "LotCompositors_ReadResource",
@@ -223705,6 +225175,20 @@
       "rvas": {
         "retail_167": "0x006DDAB0",
         "steam_167": "0x006DE990",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32651,
+      "name": "LotLODCreator_TryPackAtlas",
+      "cpp_identifier": "LotLODCreator_TryPackAtlas",
+      "kind": "function",
+      "signature": "uint32_t LotLODCreator_TryPackAtlas(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by LotLODCreator_PackAtlas; constructs a Services_PageSpaceAllocator_Page_Construct instance sized to param_2/param_3 and attempts to pack all 0x1c-byte rect entries, freeing temporary buffers on both success and failure.",
+      "rvas": {
+        "retail_167": "0x006DDDB0",
+        "steam_167": "0x006DEC90",
         "ea_169": null,
         "origin_169": null
       }
@@ -224993,6 +226477,34 @@
       "rvas": {
         "retail_167": "0x006F5930",
         "steam_167": "0x006F72F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32970,
+      "name": "TerrainLotDrawRecord_InsertionSort",
+      "cpp_identifier": "TerrainLotDrawRecord_InsertionSort",
+      "kind": "function",
+      "signature": "void TerrainLotDrawRecord_InsertionSort(int param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Guarded insertion sort over 0x24-byte records using TerrainLotDrawRecord_CopyConstruct and TerrainLotDrawRecord_CopyAssign; called by TerrainLotDrawRecord_QuickSort.",
+      "rvas": {
+        "retail_167": "0x006F59D0",
+        "steam_167": "0x006F7390",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 32971,
+      "name": "TerrainLotDrawRecord_UnguardedInsertionSort",
+      "cpp_identifier": "TerrainLotDrawRecord_UnguardedInsertionSort",
+      "kind": "function",
+      "signature": "void TerrainLotDrawRecord_UnguardedInsertionSort(int param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Unguarded insertion sort loop over 0x24-byte records using TerrainLotDrawRecord_CopyConstruct and TerrainLotDrawRecord_CopyAssign; called by TerrainLotDrawRecord_QuickSort on param_1+0x3f0..param_2.",
+      "rvas": {
+        "retail_167": "0x006F5A90",
+        "steam_167": "0x006F7450",
         "ea_169": null,
         "origin_169": null
       }
@@ -227196,6 +228708,20 @@
       }
     },
     {
+      "id": 33504,
+      "name": "ObjectSlotResource_CreateAndAssign",
+      "cpp_identifier": "ObjectSlotResource_CreateAndAssign",
+      "kind": "function",
+      "signature": "void ObjectSlotResource_CreateAndAssign(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Allocates 0x70 bytes via EAAllocator_Memalign, initializes with ObjectSlotResource_Construct, stores into *this, and AddRefs; called by PoolManager_CreateSlotsForPoolRoomObject.",
+      "rvas": {
+        "retail_167": "0x00715F80",
+        "steam_167": "0x00717780",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33505,
       "name": "ModularStairMap_Rehash",
       "cpp_identifier": "ModularStairMap_Rehash",
@@ -227560,6 +229086,20 @@
       }
     },
     {
+      "id": 33615,
+      "name": "ModularStairsRenderer_SetTintOpacity",
+      "cpp_identifier": "ModularStairsRenderer_SetTintOpacity",
+      "kind": "function",
+      "signature": "void ModularStairsRenderer_SetTintOpacity(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to ModularStairsRenderer_ComputeStepPlacement; calls LoadPump_ReadFrameServiceGlobal and forwards param_1 to SceneObject_SetTintOpacity for each non-null step scene object.",
+      "rvas": {
+        "retail_167": "0x00723670",
+        "steam_167": "0x00724FA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33623,
       "name": "Services_RTPool_ClearHashTable",
       "cpp_identifier": "Services_RTPool_ClearHashTable",
@@ -227840,6 +229380,20 @@
       }
     },
     {
+      "id": 33740,
+      "name": "ObjectDesignerService_UpdatePreviewTexture",
+      "cpp_identifier": "ObjectDesignerService_UpdatePreviewTexture",
+      "kind": "function",
+      "signature": "void ObjectDesignerService_UpdatePreviewTexture(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ObjectDesignerService_Update: acquires DualModeLock, fetches the world object texture, resizes the target texture at +0x2dc, and copies pixels via Texture_LockRect, Graphics_CopyPitched2D, and Texture_UnlockRect.",
+      "rvas": {
+        "retail_167": "0x00730920",
+        "steam_167": "0x00732030",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33741,
       "name": "ObjectDesignerService_GetPresetCount",
       "cpp_identifier": "ObjectDesignerService_GetPresetCount",
@@ -228031,6 +229585,20 @@
       "rvas": {
         "retail_167": "0x007316E0",
         "steam_167": "0x00732DA0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 33764,
+      "name": "WorldGetCompositorPreviewImage_ReleaseTexture",
+      "cpp_identifier": "WorldGetCompositorPreviewImage_ReleaseTexture",
+      "kind": "function",
+      "signature": "void WorldGetCompositorPreviewImage_ReleaseTexture(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to WorldGetCompositorPreviewImage_Release; releases the texture at +4 immediately when Device_IsOwnerThread is true or defers via UTFWin_QueuePendingTexture.",
+      "rvas": {
+        "retail_167": "0x00731720",
+        "steam_167": "0x00732DE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -229114,6 +230682,20 @@
       }
     },
     {
+      "id": 33911,
+      "name": "j_SlotPlacement_ValidateAttachmentCandidate",
+      "cpp_identifier": "j_SlotPlacement_ValidateAttachmentCandidate",
+      "kind": "function",
+      "signature": "void j_SlotPlacement_ValidateAttachmentCandidate(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Forwards all 8 arguments directly to SlotPlacement_ValidateAttachmentCandidate (called from HandTool_ValidateSlotPlacementAndFloor).",
+      "rvas": {
+        "retail_167": "0x0073F700",
+        "steam_167": "0x00740F60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 33912,
       "name": "WallEdgeSet_InsertUnique",
       "cpp_identifier": "WallEdgeSet_InsertUnique",
@@ -229982,6 +231564,20 @@
       }
     },
     {
+      "id": 34095,
+      "name": "World_PartitionManager_DeletingDtor",
+      "cpp_identifier": "World_PartitionManager_DeletingDtor",
+      "kind": "function",
+      "signature": "void World_PartitionManager_DeletingDtor(uint8_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Calls World_PartitionManager_Destruct and frees the instance via Memory_FreeIfNonNull when (param_1 & 1) != 0.",
+      "rvas": {
+        "retail_167": "0x0074F970",
+        "steam_167": "0x00750FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34096,
       "name": "PartitionState_ReadCountedUInt16Vector",
       "cpp_identifier": "PartitionState_ReadCountedUInt16Vector",
@@ -230369,6 +231965,20 @@
       "rvas": {
         "retail_167": "0x007578A0",
         "steam_167": "0x00759190",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34196,
+      "name": "FourWordVector_ResizeZeroed",
+      "cpp_identifier": "FourWordVector_ResizeZeroed",
+      "kind": "function",
+      "signature": "void FourWordVector_ResizeZeroed(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Resizes a 16-byte-element vector by inserting zeroed elements via FourWordVector_InsertCopies or truncating via FourWordRecords_CopyForward.",
+      "rvas": {
+        "retail_167": "0x0075AB70",
+        "steam_167": "0x0075C4D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -231060,6 +232670,20 @@
       }
     },
     {
+      "id": 34342,
+      "name": "PoolGeometry_DrawBatchCallback",
+      "cpp_identifier": "PoolGeometry_DrawBatchCallback",
+      "kind": "function",
+      "signature": "void PoolGeometry_DrawBatchCallback(int param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Callback passed to ShaderSet_Draw from PoolGeometry_Draw that unpacks two arguments from param_1 and invokes PoolGeometry_DrawBatch.",
+      "rvas": {
+        "retail_167": "0x007663E0",
+        "steam_167": "0x00767AD0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 34347,
       "name": "PoolGeometry_Construct",
       "cpp_identifier": "PoolGeometry_Construct",
@@ -231727,6 +233351,20 @@
       "rvas": {
         "retail_167": "0x0076E650",
         "steam_167": "0x0076FA70",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34424,
+      "name": "Lot_PuddlePossibilityTilePartSet_Clear",
+      "cpp_identifier": "Lot_PuddlePossibilityTilePartSet_Clear",
+      "kind": "function",
+      "signature": "void Lot_PuddlePossibilityTilePartSet_Clear(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to Lot_PuddlePossibilityTilePartSet_Reset and called by Lot_DestroySubManagers; clears entries with HashChainsNext4_DestroyRange and frees nodes with HashChainsNext4_FreeNodes.",
+      "rvas": {
+        "retail_167": "0x0076E690",
+        "steam_167": "0x0076FAB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -233463,6 +235101,20 @@
       "rvas": {
         "retail_167": "0x007995E0",
         "steam_167": "0x0079AC10",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 34835,
+      "name": "RoofManager_ImportResources",
+      "cpp_identifier": "RoofManager_ImportResources",
+      "kind": "function",
+      "signature": "uint8_t RoofManager_ImportResources(uint32_t param_1,uint32_t *param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Lot_ImportDataLayers: reads roof records with ProductCatalog_LookupRoofPattern and LookupRoofStyle, transforms points with GridTransform2D_TransformPoint, and builds roofs via RoofManager_ConstructAndPublishRoof.",
+      "rvas": {
+        "retail_167": "0x00799A20",
+        "steam_167": "0x0079B050",
         "ea_169": null,
         "origin_169": null
       }
@@ -235414,6 +237066,34 @@
       }
     },
     {
+      "id": 35525,
+      "name": "ByteRect_Union",
+      "cpp_identifier": "ByteRect_Union",
+      "kind": "function",
+      "signature": "void ByteRect_Union(uint8_t *param_1,uint8_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Computes the unsigned axis-aligned bounding-box union of two 4-byte (minX, minY, maxX, maxY) rectangles into this, returning the non-empty operand when either has zero width or height (called by RugManager_RemoveAndRelayer on the rect at +0",
+      "rvas": {
+        "retail_167": "0x00808540",
+        "steam_167": "0x00809BB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35526,
+      "name": "ByteRect_Intersects",
+      "cpp_identifier": "ByteRect_Intersects",
+      "kind": "function",
+      "signature": "uint32_t ByteRect_Intersects(uint8_t *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Returns 1 if two unsigned 4-byte (minX, minY, maxX, maxY) rectangles strictly overlap on both axes (*param_1 < this[2] && *this < param_1[2] && param_1[1] < this[3] && this[1] < param_1[3]), called by RugManager_RemoveAndRelayer on the rect",
+      "rvas": {
+        "retail_167": "0x008085E0",
+        "steam_167": "0x00809C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35527,
       "name": "RugRecord_WriteCompactFields",
       "cpp_identifier": "RugRecord_WriteCompactFields",
@@ -235647,6 +237327,34 @@
       "rvas": {
         "retail_167": "0x008099A0",
         "steam_167": "0x0080AF80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35556,
+      "name": "Sea_InitTextureBindings",
+      "cpp_identifier": "Sea_InitTextureBindings",
+      "kind": "function",
+      "signature": "void Sea_InitTextureBindings(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Sea_Init to request water shader texture bindings including 'Level1NormalMap', 'Level2NormalMap', 'Level3NormalMap', and 'WaterColorTexture' via ShaderTextureBinding_RequestWithTemporaryHandle and RequestAndPublish.",
+      "rvas": {
+        "retail_167": "0x00809A70",
+        "steam_167": "0x0080B050",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35557,
+      "name": "Sea_InitShaderParameters",
+      "cpp_identifier": "Sea_InitShaderParameters",
+      "kind": "function",
+      "signature": "void Sea_InitShaderParameters(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Sea_Init to register water shader parameters including 'Level12WorldScaleUV', 'Level12TimeScale', 'Level12NormalScale', 'WaterAngles', and 'WaterColorTint' via ShaderParameterRegistry_RegisterNamedRow.",
+      "rvas": {
+        "retail_167": "0x00809B50",
+        "steam_167": "0x0080B130",
         "ea_169": null,
         "origin_169": null
       }
@@ -236492,6 +238200,20 @@
       }
     },
     {
+      "id": 35772,
+      "name": "Lot_StiltedFoundationChanges_Destruct",
+      "cpp_identifier": "Lot_StiltedFoundationChanges_Destruct",
+      "kind": "function",
+      "signature": "void Lot_StiltedFoundationChanges_Destruct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Only caller is Lot_StiltedFoundationChanges_DeletingDtor; frees both hash tables via HashChainsNext12_FreeNodes and Memory_FreeIfNonNull (when bucket capacity > 1) and frees *this.",
+      "rvas": {
+        "retail_167": "0x0081A290",
+        "steam_167": "0x0081B7C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35781,
       "name": "Lot_StiltedFoundationChanges_DefaultConstruct",
       "cpp_identifier": "Lot_StiltedFoundationChanges_DefaultConstruct",
@@ -237010,6 +238732,20 @@
       }
     },
     {
+      "id": 35890,
+      "name": "LayerMap_Destruct",
+      "cpp_identifier": "LayerMap_Destruct",
+      "kind": "function",
+      "signature": "void LayerMap_Destruct(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to LayerMap_ClearLayer and LayerMap_Alloc; destroys and frees TerrainBlendLayer pointers in both vectors via TerrainBlendLayer_ClearTiles and frees the vector buffers.",
+      "rvas": {
+        "retail_167": "0x008217D0",
+        "steam_167": "0x00822E60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 35896,
       "name": "TerrainBlend_AppendLayersThroughIndex",
       "cpp_identifier": "TerrainBlend_AppendLayersThroughIndex",
@@ -237243,6 +238979,20 @@
       "rvas": {
         "retail_167": "0x00823E90",
         "steam_167": "0x008254E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 35931,
+      "name": "TerrainData_CompositeCoarseTile",
+      "cpp_identifier": "TerrainData_CompositeCoarseTile",
+      "kind": "function",
+      "signature": "uint8_t TerrainData_CompositeCoarseTile(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by TerrainData_CreateCompositedTexture; fetches the coarse tile record via Terrain_FindCoarseTileRecord, lazily allocates the compositor via TerrainCompositor_Alloc, and runs the TerrainCompositor sub-callee s3al_fn_35965.",
+      "rvas": {
+        "retail_167": "0x008240A0",
+        "steam_167": "0x008256F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -237766,6 +239516,20 @@
       }
     },
     {
+      "id": 36060,
+      "name": "TerrainLightProbe_Release",
+      "cpp_identifier": "TerrainLightProbe_Release",
+      "kind": "function",
+      "signature": "void TerrainLightProbe_Release(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by TerrainLightProbe_Init and adjacent to TerrainLightProbe_ReleaseTexture; recycles handle slot, releases interface at +0xc, and calls Graphics_UnregisterResetOwner.",
+      "rvas": {
+        "retail_167": "0x0082E740",
+        "steam_167": "0x0082FC40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36061,
       "name": "TerrainLightProbe_ReleaseTexture",
       "cpp_identifier": "TerrainLightProbe_ReleaseTexture",
@@ -238116,6 +239880,20 @@
       }
     },
     {
+      "id": 36113,
+      "name": "PackedNormalMap_GenerateFromHeightMap",
+      "cpp_identifier": "PackedNormalMap_GenerateFromHeightMap",
+      "kind": "function",
+      "signature": "void PackedNormalMap_GenerateFromHeightMap(int param_1,int param_2,uint16_t *param_3,int param_4,uint32_t param_5,int param_6,float *param_7)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by PackedNormalMap_Alloc to generate packed normal map vectors from a ushort heightfield using finite-difference gradients scaled by float[3] param_7.",
+      "rvas": {
+        "retail_167": "0x00830FF0",
+        "steam_167": "0x00832480",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36118,
       "name": "SpanShape_NextLocation",
       "cpp_identifier": "SpanShape_NextLocation",
@@ -238321,6 +240099,20 @@
       "rvas": {
         "retail_167": "0x008348E0",
         "steam_167": "0x00835EB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 36176,
+      "name": "WallCutouts_CopyDXTBlocksToAtlas",
+      "cpp_identifier": "WallCutouts_CopyDXTBlocksToAtlas",
+      "kind": "function",
+      "signature": "void WallCutouts_CopyDXTBlocksToAtlas(int *param_1,int *param_2,uint32_t param_3,uint32_t param_4,char param_5)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by WallCutouts_CreateAtlasTexture to copy 4x4 compressed DXT color blocks (optionally skipping 8-byte alpha blocks when param_5 is nonzero) into a texture atlas at pixel offset (param_3, param_4).",
+      "rvas": {
+        "retail_167": "0x00834F90",
+        "steam_167": "0x00836560",
         "ea_169": null,
         "origin_169": null
       }
@@ -240608,6 +242400,20 @@
       }
     },
     {
+      "id": 36960,
+      "name": "WorldManager_DestroyAllAutoEffects",
+      "cpp_identifier": "WorldManager_DestroyAllAutoEffects",
+      "kind": "function",
+      "signature": "void WorldManager_DestroyAllAutoEffects(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by WorldManager_Shutdown (near World_DestroyAutoEffect): iterates the map at +0x3c0, verifies _g_CompBit_Effect via Object_GetComponentByMask, destroys each object with ObjectService_DestroyById, and frees nodes with MapChainsNext8_F",
+      "rvas": {
+        "retail_167": "0x00863A00",
+        "steam_167": "0x00863ED0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 36972,
       "name": "WorldManager_OnMessage",
       "cpp_identifier": "WorldManager_OnMessage",
@@ -242470,6 +244276,20 @@
       }
     },
     {
+      "id": 37368,
+      "name": "PlacementLocation_RefreshYaw",
+      "cpp_identifier": "PlacementLocation_RefreshYaw",
+      "kind": "function",
+      "signature": "void PlacementLocation_RefreshYaw(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by PlacementLocation_ReadYawWithRefresh; resolves the lot via WorldManager_FindLotByIdTyped, checks Lot_ContainsLocalCoords, quantizes yaw to 2*pi/1000 radians via s3al_fn_37361 into +0x28, and clears dirty flag bit 0x10 at +0x2c.",
+      "rvas": {
+        "retail_167": "0x00889450",
+        "steam_167": "0x00889500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37369,
       "name": "ObjectLocation_CopyXZLevel",
       "cpp_identifier": "ObjectLocation_CopyXZLevel",
@@ -243025,6 +244845,20 @@
       "rvas": {
         "retail_167": "0x0088E460",
         "steam_167": "0x0088E500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37534,
+      "name": "ProductCatalog_Shutdown",
+      "cpp_identifier": "ProductCatalog_Shutdown",
+      "kind": "function",
+      "signature": "void ProductCatalog_Shutdown(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Calls ProductCatalog_Clear, zeroes _DAT_011ee034, and clears the initialized flag at this+4 when called from WorldService_Shutdown.",
+      "rvas": {
+        "retail_167": "0x0088E690",
+        "steam_167": "0x0088E730",
         "ea_169": null,
         "origin_169": null
       }
@@ -244556,6 +246390,20 @@
       }
     },
     {
+      "id": 37708,
+      "name": "RailingProduct_GetDefaultPresetId",
+      "cpp_identifier": "RailingProduct_GetDefaultPresetId",
+      "kind": "function",
+      "signature": "uint32_t RailingProduct_GetDefaultPresetId(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Sandwiched between RailingProduct_IsPresetIndexOutOfRange and RailingProduct_CountPresets and called by World_ObjectDesigner_GetDefaultPresetId and IC_World_ObjectDesigner_GetDefaultPresetIdImpl; returns element 0's +4 preset ID or 0xffffff",
+      "rvas": {
+        "retail_167": "0x00895F30",
+        "steam_167": "0x00895FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37710,
       "name": "RailingProduct_CountPresets",
       "cpp_identifier": "RailingProduct_CountPresets",
@@ -245060,6 +246908,34 @@
       }
     },
     {
+      "id": 37760,
+      "name": "ObjectProduct_GetAuthoredPresetCount",
+      "cpp_identifier": "ObjectProduct_GetAuthoredPresetCount",
+      "kind": "function",
+      "signature": "int ObjectProduct_GetAuthoredPresetCount(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Adjacent to ObjectProduct_ReadFirstPresetString and ObjectDesigner_GetDefaultPresetId and called by CASUtils_PartDataAddDesignPreset; returns the preset vector count (stride 8) at +0x104..+0x108 immediately preceding ObjectProduct_IsUserPre",
+      "rvas": {
+        "retail_167": "0x00897B80",
+        "steam_167": "0x00897C40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37761,
+      "name": "ObjectProduct_IsUserPreset",
+      "cpp_identifier": "ObjectProduct_IsUserPreset",
+      "kind": "function",
+      "signature": "bool ObjectProduct_IsUserPreset(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called directly by CASUtils_PartDataIsUserPreset and located directly after ObjectProduct_GetAuthoredPresetCount; returns true when param_1 is >= the preset count at +0x104..+0x108 (stride 8).",
+      "rvas": {
+        "retail_167": "0x00897B90",
+        "steam_167": "0x00897C50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37762,
       "name": "ObjectDesigner_GetDefaultPresetId",
       "cpp_identifier": "ObjectDesigner_GetDefaultPresetId",
@@ -245293,6 +247169,20 @@
       "rvas": {
         "retail_167": "0x00899950",
         "steam_167": "0x00899A30",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 37792,
+      "name": "Product_GetAuthoredPresetCount",
+      "cpp_identifier": "Product_GetAuthoredPresetCount",
+      "kind": "function",
+      "signature": "int Product_GetAuthoredPresetCount(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Located directly before Product_IsUserPreset and Product_GetDefaultPresetId and called by CASUtils_PartDataAddDesignPreset; returns the preset vector count (stride 0x14) at +0xc0..+0xc4.",
+      "rvas": {
+        "retail_167": "0x008999B0",
+        "steam_167": "0x00899AD0",
         "ea_169": null,
         "origin_169": null
       }
@@ -246096,6 +247986,20 @@
       }
     },
     {
+      "id": 37913,
+      "name": "BlueprintHelper_TransformLocalTile",
+      "cpp_identifier": "BlueprintHelper_TransformLocalTile",
+      "kind": "function",
+      "signature": "void BlueprintHelper_TransformLocalTile(float *param_1,float param_2,float param_3,int param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Neighbor of BlueprintHelper_TransformLocalPoint called by BlueprintHelper_ReadFloorsBlueprintInfo; transforms local tile coordinates (param_2, param_3, param_4) by 90-degree rotation enum at +0x84 with -1.0 cell adjustment on inverted axes.",
+      "rvas": {
+        "retail_167": "0x0089FE60",
+        "steam_167": "0x0089FFC0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 37918,
       "name": "UserToolUndoableObject_ObjectCreationParams_Construct",
       "cpp_identifier": "UserToolUndoableObject_ObjectCreationParams_Construct",
@@ -246558,6 +248462,20 @@
       }
     },
     {
+      "id": 38032,
+      "name": "PatternCatalog_GetPatternPrice",
+      "cpp_identifier": "PatternCatalog_GetPatternPrice",
+      "kind": "function",
+      "signature": "double PatternCatalog_GetPatternPrice(int *param_1,char param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Looks up a pattern product via PatternCatalog_LookupBankProduct(1, key, 1), computes price with CatalogProduct_ComputeDisplayPrice, and applies a 0.8 multiplier when param_2 is nonzero.",
+      "rvas": {
+        "retail_167": "0x008B0E60",
+        "steam_167": "0x008B0FB0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38035,
       "name": "FloorPatternPlacementHelper_Update",
       "cpp_identifier": "FloorPatternPlacementHelper_Update",
@@ -246726,6 +248644,20 @@
       }
     },
     {
+      "id": 38160,
+      "name": "RoofManager_MakeRoofSupportedFloor",
+      "cpp_identifier": "RoofManager_MakeRoofSupportedFloor",
+      "kind": "function",
+      "signature": "void RoofManager_MakeRoofSupportedFloor(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by RoofManager_DoAutoRoof; checks RoofType_HasFixedSlope, fetches the roof via RoofManager_GetRoof, checks vslot 0x18, and invokes s3al_fn_38138 (UserTool/MakeRoofSupportedFloor/UndoableFloorElevation).",
+      "rvas": {
+        "retail_167": "0x008C0930",
+        "steam_167": "0x008C0A80",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38162,
       "name": "UserToolAddDiagonalGableWallLocators_Create",
       "cpp_identifier": "UserToolAddDiagonalGableWallLocators_Create",
@@ -246777,6 +248709,20 @@
       "rvas": {
         "retail_167": "0x008C4790",
         "steam_167": "0x008C48E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38200,
+      "name": "RoofManager_MakeRoofWalls",
+      "cpp_identifier": "RoofManager_MakeRoofWalls",
+      "kind": "function",
+      "signature": "void RoofManager_MakeRoofWalls(uint32_t param_1,uint32_t param_2,int param_3,uint32_t *param_4,uint32_t *param_5,uint32_t param_6,uint32_t param_7,int param_8,uint32_t param_9)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by RoofManager_DoAutoRoof; dispatches roof type codes to orthogonal/diagonal gable and shed wall builders including MakeDiagonalGableWalls_Alloc and MakeDiagonalShedWalls_Alloc.",
+      "rvas": {
+        "retail_167": "0x008C4C10",
+        "steam_167": "0x008C4D60",
         "ea_169": null,
         "origin_169": null
       }
@@ -246903,6 +248849,20 @@
       "rvas": {
         "retail_167": "0x008CA4D0",
         "steam_167": "0x008CA4F0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38254,
+      "name": "SlotCandidates_CollectInTileRadius",
+      "cpp_identifier": "SlotCandidates_CollectInTileRadius",
+      "kind": "function",
+      "signature": "void SlotCandidates_CollectInTileRadius(uint32_t param_1,float *param_2,int param_3,uint32_t param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by HandTool_FindPointedSlotCandidate: collects objects within a square tile radius via Lot_CollectObjectsWithinRect, resolves world position, and gathers slots with SlotCandidates_CollectFromHost.",
+      "rvas": {
+        "retail_167": "0x008CA840",
+        "steam_167": "0x008CA860",
         "ea_169": null,
         "origin_169": null
       }
@@ -247547,6 +249507,20 @@
       "rvas": {
         "retail_167": "0x008D3FC0",
         "steam_167": "0x008D4010",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38413,
+      "name": "CurvedPoolTool_PrepareDefaultPatterns",
+      "cpp_identifier": "CurvedPoolTool_PrepareDefaultPatterns",
+      "kind": "function",
+      "signature": "void CurvedPoolTool_PrepareDefaultPatterns(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by CurvedPoolTool_AdmitDescriptionProduct: looks up the curved pool description product and prepares pattern contexts from bank products using Product_GetDefaultPresetId and PatternContext_PrepareFromBankProduct.",
+      "rvas": {
+        "retail_167": "0x008D4F60",
+        "steam_167": "0x008D5000",
         "ea_169": null,
         "origin_169": null
       }
@@ -249596,6 +251570,20 @@
       }
     },
     {
+      "id": 38699,
+      "name": "UserToolLot_MarkPressed",
+      "cpp_identifier": "UserToolLot_MarkPressed",
+      "kind": "function",
+      "signature": "uint32_t UserToolLot_MarkPressed(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Calls UserTool_MarkPressed and virtual slots +0x58/+0x5c gated by this+0x35; called by UserToolWallDrag_MarkPressed and adjacent to UserToolLot_OnMove and UserToolLot_Construct.",
+      "rvas": {
+        "retail_167": "0x008ED6F0",
+        "steam_167": "0x008ED830",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 38701,
       "name": "UserToolLot_OnMove",
       "cpp_identifier": "UserToolLot_OnMove",
@@ -250529,6 +252517,20 @@
       "rvas": {
         "retail_167": "0x008FA570",
         "steam_167": "0x008FA620",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 38863,
+      "name": "Object_SetVisible",
+      "cpp_identifier": "Object_SetVisible",
+      "kind": "function",
+      "signature": "void Object_SetVisible(int param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Fetches the object's VisualState component via Object_GetComponentByMask(_g_CompBit_VisualState) and calls VisualState_SetOpacityTransition with 0.0f or 1.0f (0x3f800000) and zero duration; called by UserToolElevatorIndicator_Alloc and adja",
+      "rvas": {
+        "retail_167": "0x008FA870",
+        "steam_167": "0x008FA920",
         "ea_169": null,
         "origin_169": null
       }
@@ -253390,6 +255392,34 @@
       }
     },
     {
+      "id": 39378,
+      "name": "UndoableFloorElevation_SetElevationAndUpdateWater",
+      "cpp_identifier": "UndoableFloorElevation_SetElevationAndUpdateWater",
+      "kind": "function",
+      "signature": "void UndoableFloorElevation_SetElevationAndUpdateWater(char *param_1,float param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Guards on whether the floor vertex elevation differs from param_2, then calls UndoableFloorElevation_SetElevationAt and UndoableFloorElevation_UpdateWaterElevation; called by BasementExcavation_ApplyOneVertex.",
+      "rvas": {
+        "retail_167": "0x00922870",
+        "steam_167": "0x009226C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39379,
+      "name": "UndoableFloorElevation_ApplyAndUpdateWater",
+      "cpp_identifier": "UndoableFloorElevation_ApplyAndUpdateWater",
+      "kind": "function",
+      "signature": "void UndoableFloorElevation_ApplyAndUpdateWater(char *param_1,float param_2,uint32_t param_3,uint32_t param_4,uint32_t *param_5,uint32_t param_6,uint32_t param_7,float param_8)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Guards on whether the floor vertex elevation differs from param_2 (or flag bit 0x12 is clear), then calls UndoableFloorElevation_Apply and UndoableFloorElevation_UpdateWaterElevation; called by ToolFlattenLot_Flatten.",
+      "rvas": {
+        "retail_167": "0x009228E0",
+        "steam_167": "0x00922730",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 39387,
       "name": "UserToolUndoableFloorPattern_Construct",
       "cpp_identifier": "UserToolUndoableFloorPattern_Construct",
@@ -255233,6 +257263,20 @@
       "rvas": {
         "retail_167": "0x00933E20",
         "steam_167": "0x00933B50",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 39707,
+      "name": "PatternCatalog_GetBankProductDisplayPrice",
+      "cpp_identifier": "PatternCatalog_GetBankProductDisplayPrice",
+      "kind": "function",
+      "signature": "double PatternCatalog_GetBankProductDisplayPrice(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Looks up a bank product via PatternCatalog_LookupBankProduct(2, param_1, 1) and returns its display price via CatalogPrice_ForwardDisplayPrice when non-null.",
+      "rvas": {
+        "retail_167": "0x00937F70",
+        "steam_167": "0x00937CB0",
         "ea_169": null,
         "origin_169": null
       }
@@ -257548,6 +259592,20 @@
       }
     },
     {
+      "id": 40152,
+      "name": "EASTL_FixedVector_Size32_Assign",
+      "cpp_identifier": "EASTL_FixedVector_Size32_Assign",
+      "kind": "function",
+      "signature": "void EASTL_FixedVector_Size32_Assign(int param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: EASTL fixed_vector<T>::assign(first, last) for 32-byte elements (>>5 / *0x20 stride), reallocating via EAAllocator_AllocTagged callee s3al_fn_27079, guarding inline buffer in_ECX[4] before Memory_FreeIfNonNull, and copying tail elements via",
+      "rvas": {
+        "retail_167": "0x009523B0",
+        "steam_167": "0x00952100",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40153,
       "name": "ThumbnailExportNotifier_DeletingDtor",
       "cpp_identifier": "ThumbnailExportNotifier_DeletingDtor",
@@ -258794,6 +260852,20 @@
       }
     },
     {
+      "id": 40330,
+      "name": "PrecipitationCell_AddSceneObjects",
+      "cpp_identifier": "PrecipitationCell_AddSceneObjects",
+      "kind": "function",
+      "signature": "void PrecipitationCell_AddSceneObjects(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Paired directly after PrecipitationCell_RemoveSceneObjects (0x00965990) and called by Seasons_UpdatePrecipitationCells; guarded by *(in_ECX + 0x44) == 0, iterates scene objects at +0x08..+0x0c and adds unattached ones (*(obj + 0x30) == 0) v",
+      "rvas": {
+        "retail_167": "0x009659E0",
+        "steam_167": "0x009658A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40340,
       "name": "Weather_PrecipitationManager_ReleaseCells",
       "cpp_identifier": "Weather_PrecipitationManager_ReleaseCells",
@@ -258915,6 +260987,20 @@
       "rvas": {
         "retail_167": "0x00967960",
         "steam_167": "0x00967860",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40353,
+      "name": "Seasons_IsGroundSplashExpired",
+      "cpp_identifier": "Seasons_IsGroundSplashExpired",
+      "kind": "function",
+      "signature": "uint32_t Seasons_IsGroundSplashExpired(int param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Callback passed by Seasons_CleanupGroundSplashes: returns 0 only while the splash object exists with _g_CompBit_Effect and Swarm_HasEffectStarted is true, otherwise 1 (expired/removable).",
+      "rvas": {
+        "retail_167": "0x00967A20",
+        "steam_167": "0x00967920",
         "ea_169": null,
         "origin_169": null
       }
@@ -259956,6 +262042,20 @@
       }
     },
     {
+      "id": 40499,
+      "name": "j_GC_free",
+      "cpp_identifier": "j_GC_free",
+      "kind": "function",
+      "signature": "void j_GC_free(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Direct forwarding thunk to GC_free(param_1), called from IC_TaskControl_SetTaskContext.",
+      "rvas": {
+        "retail_167": "0x00971670",
+        "steam_167": "0x009714C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40502,
       "name": "MonoScriptHost_GrowHeapCallback",
       "cpp_identifier": "MonoScriptHost_GrowHeapCallback",
@@ -260362,6 +262462,48 @@
       }
     },
     {
+      "id": 40634,
+      "name": "Int8FieldPairs_Insert",
+      "cpp_identifier": "Int8FieldPairs_Insert",
+      "kind": "function",
+      "signature": "uint32_t * Int8FieldPairs_Insert(uint32_t *param_1,char *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Binary-searches with EnumFieldCache_LowerBoundInt8Pair and inserts via eastl_vector_pair_u32_insert if absent; called by Int8FieldPairs_GetValueSlot and mirrors UInt8FieldPairs_Insert.",
+      "rvas": {
+        "retail_167": "0x009774D0",
+        "steam_167": "0x00977250",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40635,
+      "name": "UInt16FieldPairs_Insert",
+      "cpp_identifier": "UInt16FieldPairs_Insert",
+      "kind": "function",
+      "signature": "uint32_t * UInt16FieldPairs_Insert(uint32_t *param_1,uint16_t *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Binary-searches with EnumFieldCache_LowerBoundUInt16Pair and inserts via eastl_vector_pair_u32_insert if absent; called by UInt16FieldPairs_GetValueSlot and mirrors UInt8FieldPairs_Insert.",
+      "rvas": {
+        "retail_167": "0x00977590",
+        "steam_167": "0x009772B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40636,
+      "name": "Int16FieldPairs_Insert",
+      "cpp_identifier": "Int16FieldPairs_Insert",
+      "kind": "function",
+      "signature": "uint32_t * Int16FieldPairs_Insert(uint32_t *param_1,short *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Binary-searches with EnumFieldCache_LowerBoundInt16Pair and inserts via eastl_vector_pair_u32_insert if absent; called by Int16FieldPairs_GetValueSlot and mirrors UInt8FieldPairs_Insert.",
+      "rvas": {
+        "retail_167": "0x009775F0",
+        "steam_167": "0x00977310",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 40637,
       "name": "eastl_vector_pair_u32_insert",
       "cpp_identifier": "eastl_vector_pair_u32_insert",
@@ -260371,6 +262513,20 @@
       "rvas": {
         "retail_167": "0x00977530",
         "steam_167": "0x00977370",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 40638,
+      "name": "Int32FieldPairs_Insert",
+      "cpp_identifier": "Int32FieldPairs_Insert",
+      "kind": "function",
+      "signature": "uint32_t * Int32FieldPairs_Insert(uint32_t *param_1,int *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Binary-searches with EnumFieldCache_LowerBoundInt32Pair and inserts via eastl_vector_pair_u32_insert if absent; called by Int32FieldPairs_GetValueSlot and mirrors UInt8FieldPairs_Insert.",
+      "rvas": {
+        "retail_167": "0x00977650",
+        "steam_167": "0x009773D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -261454,6 +263610,20 @@
       }
     },
     {
+      "id": 41116,
+      "name": "ScriptHost_VerifyMethodChecksum",
+      "cpp_identifier": "ScriptHost_VerifyMethodChecksum",
+      "kind": "function",
+      "signature": "uint32_t ScriptHost_VerifyMethodChecksum(int param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Validates a method checksum via j_IC_TaskControl_GetMethodChecksum and zeroes runtime method fields at +0x24/+0x28/+0x2c via mono_interp_get_runtime_method on failure or mismatch; called by MonoScriptHost_BindDefaultEqualsMethods.",
+      "rvas": {
+        "retail_167": "0x0098A170",
+        "steam_167": "0x00989D40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 41117,
       "name": "ScriptHost_LoadMethodILString",
       "cpp_identifier": "ScriptHost_LoadMethodILString",
@@ -261561,6 +263731,20 @@
       "rvas": {
         "retail_167": "0x009A5B50",
         "steam_167": "0x009A5910",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41549,
+      "name": "System_Math_Abs_SByte_InitCache",
+      "cpp_identifier": "System_Math_Abs_SByte_InitCache",
+      "kind": "function",
+      "signature": "void System_Math_Abs_SByte_InitCache(uint32_t param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Cache initializer passed as the 4th callback to s3al_fn_41149 in MonoScriptHost_RegisterAotMethods for System_Math_Abs_SByte (hash 0x459fc0c3, checksum 0x6a713a11), resolving one IL string and two runtime method slots.",
+      "rvas": {
+        "retail_167": "0x009AE5F0",
+        "steam_167": "0x009AE3B0",
         "ea_169": null,
         "origin_169": null
       }
@@ -261687,6 +263871,20 @@
       "rvas": {
         "retail_167": "0x009AF990",
         "steam_167": "0x009AF750",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 41633,
+      "name": "System_IO_StringReader_Read",
+      "cpp_identifier": "System_IO_StringReader_Read",
+      "kind": "function",
+      "signature": "void System_IO_StringReader_Read(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t *param_4,int param_5)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Exact Mono System.IO.StringReader.Read() AOT implementation: invokes disposal check helper s3al_fn_41579, advances nextChar (+0x8) while less than sourceLength (+0xc), returns UTF-16 char at source (+0x4) + 8 + pos*2, or -1 (0xffffffff) at ",
+      "rvas": {
+        "retail_167": "0x009B13E0",
+        "steam_167": "0x009B11A0",
         "ea_169": null,
         "origin_169": null
       }
@@ -262023,6 +264221,20 @@
       "rvas": {
         "retail_167": "0x009C2BB0",
         "steam_167": "0x009C2930",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 42149,
+      "name": "System_IO_StringReader_Peek",
+      "cpp_identifier": "System_IO_StringReader_Peek",
+      "kind": "function",
+      "signature": "void System_IO_StringReader_Peek(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t *param_4,int param_5)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Exact Mono System.IO.StringReader.Peek() AOT implementation paired with 0x009B13E0: invokes disposal check helper s3al_fn_41579, returns UTF-16 char at source (+0x4) + 8 + nextChar*2 without advancing nextChar (+0x8) while less than sourceL",
+      "rvas": {
+        "retail_167": "0x009CA950",
+        "steam_167": "0x009CA6F0",
         "ea_169": null,
         "origin_169": null
       }
@@ -268608,6 +270820,20 @@
       }
     },
     {
+      "id": 44567,
+      "name": "mono_unload_interface_ids",
+      "cpp_identifier": "mono_unload_interface_ids",
+      "kind": "function",
+      "signature": "void mono_unload_interface_ids(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Mono metadata/class.c mono_unload_interface_ids positioned right before mono_class_get_interface_id (0x00A6A4C0) and called by mono_image_close with image->interface_bitset (*(param_1 + 0x318)); locks mono_loader_lock, updates global bitset",
+      "rvas": {
+        "retail_167": "0x00A6A4A0",
+        "steam_167": "0x00A6A1C0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44568,
       "name": "mono_class_get_interface_id",
       "cpp_identifier": "mono_class_get_interface_id",
@@ -269770,6 +271996,20 @@
       }
     },
     {
+      "id": 44666,
+      "name": "mono_decimal_add_192",
+      "cpp_identifier": "mono_decimal_add_192",
+      "kind": "function",
+      "signature": "void mono_decimal_add_192(uint32_t param_1,int param_2,uint32_t param_3,int param_4,uint32_t param_5,int param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,int param_12,uint32_t *param_13,uint32_t *param_14,int *param_15)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: 192-bit addition of three 64-bit limb pairs in Mono decimal.c, called by mono_decimal_div_step and immediately preceding 0x00A72890:mono_decimal_sub_192.",
+      "rvas": {
+        "retail_167": "0x00A727F0",
+        "steam_167": "0x00A72500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 44667,
       "name": "mono_decimal_sub_192",
       "cpp_identifier": "mono_decimal_sub_192",
@@ -269779,6 +272019,20 @@
       "rvas": {
         "retail_167": "0x00A72890",
         "steam_167": "0x00A725A0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 44668,
+      "name": "mono_decimal_mult_96x96",
+      "cpp_identifier": "mono_decimal_mult_96x96",
+      "kind": "function",
+      "signature": "void mono_decimal_mult_96x96(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: 96x96-bit partial-product multiplier using crt_allmul, called by ves_icall_System_Decimal_decimalMult and located between mono_decimal_sub_192 and mono_decimal_mult_128x32.",
+      "rvas": {
+        "retail_167": "0x00A72940",
+        "steam_167": "0x00A72650",
         "ea_169": null,
         "origin_169": null
       }
@@ -278268,6 +280522,20 @@
       }
     },
     {
+      "id": 45323,
+      "name": "cominterop_get_native_wrapper_adjusted",
+      "cpp_identifier": "cominterop_get_native_wrapper_adjusted",
+      "kind": "function",
+      "signature": "uint32_t cominterop_get_native_wrapper_adjusted(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Matches Mono cominterop.c helper called by mono_cominterop_get_native_wrapper: builds adjusted cominterop_method_signature, shifts marshal specs, calls mono_marshal_emit_native_wrapper, and registers via mono_mb_create_method.",
+      "rvas": {
+        "retail_167": "0x00A96E30",
+        "steam_167": "0x00A96B20",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45324,
       "name": "mono_cominterop_get_native_wrapper",
       "cpp_identifier": "mono_cominterop_get_native_wrapper",
@@ -280102,6 +282370,20 @@
       }
     },
     {
+      "id": 45486,
+      "name": "mono_install_compile_method",
+      "cpp_identifier": "mono_install_compile_method",
+      "kind": "function",
+      "signature": "void mono_install_compile_method(void *param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Sets the global Mono compile-method callback (_DAT_01196b54) with a non-null fallback; called by mono_interp_init with &mono_interp_compile_method next to 0x00AA0CB0:mono_install_remoting_trampoline.",
+      "rvas": {
+        "retail_167": "0x00AA0C90",
+        "steam_167": "0x00AA09B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 45487,
       "name": "mono_install_remoting_trampoline",
       "cpp_identifier": "mono_install_remoting_trampoline",
@@ -280139,6 +282421,20 @@
       "rvas": {
         "retail_167": "0x00AA0CE0",
         "steam_167": "0x00AA0A00",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45490,
+      "name": "mono_runtime_free_method",
+      "cpp_identifier": "mono_runtime_free_method",
+      "kind": "function",
+      "signature": "void mono_runtime_free_method(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Upstream Mono mono_runtime_free_method: invokes optional callback _DAT_011f55c4(domain, method) and calls mono_free_method(method) (called by mono_delegate_free_ftnptr).",
+      "rvas": {
+        "retail_167": "0x00AA0D00",
+        "steam_167": "0x00AA0A20",
         "ea_169": null,
         "origin_169": null
       }
@@ -283513,6 +285809,20 @@
       "rvas": {
         "retail_167": "0x00AB6440",
         "steam_167": "0x00AB6140",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 45774,
+      "name": "mono_is_ecma_key",
+      "cpp_identifier": "mono_is_ecma_key",
+      "kind": "function",
+      "signature": "uint32_t mono_is_ecma_key(int param_1,int param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Verifies a 16-byte buffer matches the ECMA public key (0x04 at byte 8, all other bytes zero); called by mono_image_encode_public_key immediately after 0x00AB6440:mono_is_security_manager_active.",
+      "rvas": {
+        "retail_167": "0x00AB6450",
+        "steam_167": "0x00AB6150",
         "ea_169": null,
         "origin_169": null
       }
@@ -287998,6 +290308,20 @@
       }
     },
     {
+      "id": 46219,
+      "name": "AppLoadingScreen_AdvanceCallback",
+      "cpp_identifier": "AppLoadingScreen_AdvanceCallback",
+      "kind": "function",
+      "signature": "void AppLoadingScreen_AdvanceCallback(uint32_t param_1,int *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Callback adapter that queries window interface (0x95947678, 0xfc7cb481) and wraps AppLoadingScreen_Advance between vtable +0x0 and +0x4 calls.",
+      "rvas": {
+        "retail_167": "0x00AC8610",
+        "steam_167": "0x00AC84B0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46220,
       "name": "UIBoxedUint64_Create",
       "cpp_identifier": "UIBoxedUint64_Create",
@@ -288259,6 +290583,20 @@
       "rvas": {
         "retail_167": "0x00ACB340",
         "steam_167": "0x00ACAB40",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46260,
+      "name": "eastl_String16_SprintfIfEmpty",
+      "cpp_identifier": "eastl_String16_SprintfIfEmpty",
+      "kind": "function",
+      "signature": "void eastl_String16_SprintfIfEmpty(int *param_1,uint32_t param_2,uint8_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Checks whether an eastl::string16 is empty (*param_1 == param_1[1]) before formatting into it via eastl_String16_AppendSprintfVaList (called four times from App_StartupFlags).",
+      "rvas": {
+        "retail_167": "0x00ACB520",
+        "steam_167": "0x00ACAD20",
         "ea_169": null,
         "origin_169": null
       }
@@ -289505,6 +291843,20 @@
       "rvas": {
         "retail_167": "0x00AE4DD0",
         "steam_167": "0x00AE3FF0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 46504,
+      "name": "EALayer3_ParseCompactHeader",
+      "cpp_identifier": "EALayer3_ParseCompactHeader",
+      "kind": "function",
+      "signature": "uint32_t EALayer3_ParseCompactHeader(uint32_t param_1)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Unpacks the 8-bit EALayer3 compact frame header (version, sample-rate index, channel mode, mode extension) and looks up the sample rate from 0x010fd74c; called by EALayer3_DecodeCompactFrame.",
+      "rvas": {
+        "retail_167": "0x00AE4F30",
+        "steam_167": "0x00AE4150",
         "ea_169": null,
         "origin_169": null
       }
@@ -293360,6 +295712,20 @@
       }
     },
     {
+      "id": 46968,
+      "name": "Snd9_PanToChannelGains",
+      "cpp_identifier": "Snd9_PanToChannelGains",
+      "kind": "function",
+      "signature": "void Snd9_PanToChannelGains(uint32_t param_1,float *param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by AudioDsp_Snd9_UpdateVoicePan; converts the high byte of param_1 (pan) via per-speaker tables at DAT_0120bcc0 scaled by 1/255.0f (0.003921569) into float gains for DAT_0120be0f channels and zeroes param_2[5].",
+      "rvas": {
+        "retail_167": "0x00B024B0",
+        "steam_167": "0x00B01800",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 46970,
       "name": "Snd9_CentsToPitchRatio",
       "cpp_identifier": "Snd9_CentsToPitchRatio",
@@ -293677,6 +296043,20 @@
       "rvas": {
         "retail_167": "0x00B03B10",
         "steam_167": "0x00B02E60",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47014,
+      "name": "Snd9_InvokeCallbackList",
+      "cpp_identifier": "Snd9_InvokeCallbackList",
+      "kind": "function",
+      "signature": "void Snd9_InvokeCallbackList(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by AudioDsp_Snd9Service_Process; iterates the singly linked list at _DAT_0120c278 invoking callback node[2](node[3]) for each entry.",
+      "rvas": {
+        "retail_167": "0x00B03B90",
+        "steam_167": "0x00B02EE0",
         "ea_169": null,
         "origin_169": null
       }
@@ -295796,6 +298176,20 @@
       }
     },
     {
+      "id": 47414,
+      "name": "ImaAdpcm_DecodeSamplesHighFirst",
+      "cpp_identifier": "ImaAdpcm_DecodeSamplesHighFirst",
+      "kind": "function",
+      "signature": "uint8_t * ImaAdpcm_DecodeSamplesHighFirst(uint16_t *param_1,int param_2,uint32_t param_3,uint8_t *param_4)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Decodes high nibble (*param_4 >> 4) then low nibble (& 0x0f) via ImaAdpcm_DecodeSample with output stride param_3, matching siblings ImaAdpcm_EncodeSamplesHighFirst and ImaAdpcm_EncodeSamplesLowFirst.",
+      "rvas": {
+        "retail_167": "0x00B22540",
+        "steam_167": "0x00B21160",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 47415,
       "name": "AudioDecoder_ImaAdpcm_DecodeNibbles",
       "cpp_identifier": "AudioDecoder_ImaAdpcm_DecodeNibbles",
@@ -296365,6 +298759,20 @@
       "rvas": {
         "retail_167": "0x00B23940",
         "steam_167": "0x00B22570",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 47469,
+      "name": "Flv_ReadUInt16BE",
+      "cpp_identifier": "Flv_ReadUInt16BE",
+      "kind": "function",
+      "signature": "uint32_t Flv_ReadUInt16BE(int *param_1,uint32_t *param_2,uint16_t *param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by Flv_Amf0_SkipValue and placed right before Flv_ReadUInt24BE/Flv_ReadUInt32BE/Flv_ReadBe64; reads and byte-swaps a 16-bit big-endian integer from the cursor.",
+      "rvas": {
+        "retail_167": "0x00B23A20",
+        "steam_167": "0x00B22650",
         "ea_169": null,
         "origin_169": null
       }
@@ -304247,6 +306655,20 @@
       "rvas": {
         "retail_167": "0x00B56180",
         "steam_167": "0x00B55810",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 48184,
+      "name": "lua_newlstr",
+      "cpp_identifier": "lua_newlstr",
+      "kind": "function",
+      "signature": "uint32_t * lua_newlstr(uint32_t param_1,uint32_t param_2)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Exact Lua 5.1 lstring.c static newlstr implementation: checks length via luaM_toobig, allocates via luaM_realloc_, initializes TString header (tt=4, reserved=0, white mark), copies bytes via j_memcpy, null-terminates, chains into strt, and ",
+      "rvas": {
+        "retail_167": "0x00B56240",
+        "steam_167": "0x00B558D0",
         "ea_169": null,
         "origin_169": null
       }
@@ -312652,6 +315074,20 @@
       }
     },
     {
+      "id": 48820,
+      "name": "DirtySDK_HttpManagerCallback",
+      "cpp_identifier": "DirtySDK_HttpManagerCallback",
+      "kind": "function",
+      "signature": "void DirtySDK_HttpManagerCallback(int param_1,uint32_t param_2,uint32_t param_3)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Called by ProtoHttpManager_CreateAndConfigure right next to DirtySDK_HttpManager_ResizePool and DirtySDK_ProtoHttpManager_Free; stores the two callback function pointers at offsets +0x08 and +0x0c of the HttpManager ref, matching DirtySDK H",
+      "rvas": {
+        "retail_167": "0x00B74EA0",
+        "steam_167": "0x00B74500",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 48822,
       "name": "DirtySDK_ProtoHttpManager_Free",
       "cpp_identifier": "DirtySDK_ProtoHttpManager_Free",
@@ -314948,6 +317384,20 @@
       }
     },
     {
+      "id": 49016,
+      "name": "crt_atexit_register_UnlockFinally",
+      "cpp_identifier": "crt_atexit_register_UnlockFinally",
+      "kind": "function",
+      "signature": "void crt_atexit_register_UnlockFinally(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: SEH finally unlock funclet at the tail of crt_atexit_register (0x00B7F2DC..0x00B7F381) that calls j__unlock(8) (_EXIT_LOCK1).",
+      "rvas": {
+        "retail_167": "0x00B7F378",
+        "steam_167": "0x00B7E998",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
       "id": 49017,
       "name": "crt_atexit",
       "cpp_identifier": "crt_atexit",
@@ -315783,6 +318233,20 @@
       "rvas": {
         "retail_167": "0x00B7FE0C",
         "steam_167": "0x00B7F42C",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 49083,
+      "name": "crt_has_sse2",
+      "cpp_identifier": "crt_has_sse2",
+      "kind": "function",
+      "signature": "uint32_t crt_has_sse2(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Checks CPUID availability via EFLAGS bit 0x200000 and calls crt_has_osfxsr_set to determine _DAT_01235374 inside crt_sse2_available_init.",
+      "rvas": {
+        "retail_167": "0x00B7FE5C",
+        "steam_167": "0x00B7F47C",
         "ea_169": null,
         "origin_169": null
       }
@@ -319731,6 +322195,20 @@
       "rvas": {
         "retail_167": "0x00B94CC0",
         "steam_167": "0x00B942E0",
+        "ea_169": null,
+        "origin_169": null
+      }
+    },
+    {
+      "id": 51198,
+      "name": "GluTess_AtExitCleanup",
+      "cpp_identifier": "GluTess_AtExitCleanup",
+      "kind": "function",
+      "signature": "void GluTess_AtExitCleanup(void)",
+      "comment": "Wave 116: parallel re-awakened sandwiched tail, leaf-orchestrators & bridges: Registered via crt_atexit in StaticInit_GluTess; calls FreeLibrary on _DAT_011edec4 at process exit, matching the *AtExitCleanup convention of neighbor WallRenderManager_ShaderVariantAtExitCleanup.",
+      "rvas": {
+        "retail_167": "0x00B94D00",
+        "steam_167": "0x00B94320",
         "ea_169": null,
         "origin_169": null
       }
