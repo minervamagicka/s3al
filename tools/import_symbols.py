@@ -26,7 +26,24 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
     by_name: dict[str, dict] = {
         entry["name"]: entry for entry in addresses if entry.get("name")
     }
+    known_count = len(addresses)
     max_id = max((int(entry["id"]) for entry in addresses), default=0)
+
+    # Symbols are matched by name, so one name at two addresses (e.g. overloads) is ambiguous.
+    rvas_by_name: dict[str, set[int]] = {}
+    for sym in incoming_symbols:
+        name = sym["name"].strip()
+        rvas_by_name.setdefault(name, set()).add(parse_u32(sym["rva"], f"{name}.rva"))
+    ambiguous = [
+        f"  {name}: {', '.join(f'0x{rva:08X}' for rva in sorted(rvas))}"
+        for name, rvas in rvas_by_name.items()
+        if len(rvas) > 1
+    ]
+    if ambiguous:
+        raise ValueError(
+            "Same name at more than one address; give each symbol a unique name:\n"
+            + "\n".join(ambiguous)
+        )
 
     added = 0
     updated = 0
@@ -66,6 +83,26 @@ def merge_ghidra_export(addresses_path: Path, export_path: Path, bump_revision: 
             addresses.append(new_entry)
             by_name[name] = new_entry
             added += 1
+
+    # A new name at an address that already has an ID is most likely a rename, not a new symbol.
+    owners = {
+        parse_u32(entry.get("rvas", {}).get(version_key), f"id[{entry['id']}].rvas"): entry
+        for entry in addresses[:known_count]
+    }
+    owners.pop(0, None)  # unmapped
+    renamed = []
+    for entry in addresses[known_count:]:
+        rva_hex = entry["rvas"][version_key]
+        owner = owners.get(int(rva_hex, 16))
+        if owner is not None:
+            renamed.append(
+                f"  {rva_hex}: ID {owner['id']} {owner.get('name', '')!r} -> {entry['name']!r}"
+            )
+    if renamed:
+        raise ValueError(
+            f"Address already has an ID for {version_key}; if the symbol was renamed, "
+            "change its name in addresses.json first:\n" + "\n".join(renamed)
+        )
 
     if (added > 0 or updated > 0) and bump_revision:
         db["db_revision"] = int(db.get("db_revision", 1)) + 1

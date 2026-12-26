@@ -113,6 +113,7 @@ def build_database(
 
     # 1. Build VersionRecords
     version_keys: list[str] = []
+    image_sizes: list[int] = []
     seen_version_ids: set[int] = set()
     version_records_bytes = bytearray()
 
@@ -128,6 +129,7 @@ def build_database(
 
         tds = parse_u32(v.get("time_date_stamp", 0), f"{key}.time_date_stamp")
         size_img = parse_u32(v.get("size_of_image", 0), f"{key}.size_of_image")
+        image_sizes.append(size_img)
         ep_rva = parse_u32(v.get("entry_point_rva", 0), f"{key}.entry_point_rva")
         img_base = parse_u32(v.get("default_image_base", "0x00400000"), f"{key}.default_image_base")
         key_off = strings.add(key)
@@ -170,6 +172,12 @@ def build_database(
             parse_u32(rvas_dict.get(vkey), f"id[{entry_id}].rvas.{vkey}")
             for vkey in version_keys
         ]
+        for vkey, rva, size_img in zip(version_keys, rva_row, image_sizes):
+            if size_img and rva >= size_img:  # size is 0 until the build is fingerprinted
+                raise ValueError(
+                    f"id[{entry_id}].rvas.{vkey} 0x{rva:08X} is outside the image "
+                    f"(size 0x{size_img:08X}); expected an RVA, not an absolute address"
+                )
 
         normalized_entries.append(
             {
@@ -282,8 +290,8 @@ def generate_ids_header(
         if entry["signature"]:
             doc_parts.append(f"| {entry['signature']}")
         lines.append(f"// {' '.join(doc_parts)}")
-        if entry["comment"]:
-            lines.append(f"// {entry['comment']}")
+        for comment_line in entry["comment"].splitlines():
+            lines.append(f"// {comment_line}".rstrip())
         coverage = ", ".join(
             f"{vkey}={'0x' + format(rva, '08X') if rva else 'unmapped'}"
             for vkey, rva in zip(version_keys, entry["rvas"])
