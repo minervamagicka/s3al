@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 42u;
+inline constexpr uint32_t kDatabaseRevision = 43u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -16308,6 +16308,21 @@ inline constexpr uint32_t ArgScriptCmd_Setv3_ParseLine = 3610u;
 // RVAs: retail_167=0x0000F960, steam_167=0x0000FA40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ArgScriptCmd_Setv4_ParseLine = 3611u;
 
+// [function] ArgScriptParser_Destruct | void ArgScriptParser_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs ArgScriptParser (vtable 0x00B9B248), releasing its internal buffers and invoked by deleting dtor slot s0 0x0000FE90.
+// RVAs: retail_167=0x0000F9E0, steam_167=0x0000FAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScriptParser_Destruct = 3612u;
+
+// [function] ArgScriptParser_Construct | void ArgScriptParser_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs ArgScriptParser, sets vtable 0x00B9B248 with type id 0x8ba83acb, and initializes its containers under 'Services/ArgScript/'.
+// RVAs: retail_167=0x0000FC80, steam_167=0x0000FD60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScriptParser_Construct = 3614u;
+
+// [function] ArgScriptParser_DeletingDtor | void ArgScriptParser_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_ArgScriptParser.
+// RVAs: retail_167=0x0000FE90, steam_167=0x0000FF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ArgScriptParser_DeletingDtor = 3615u;
+
 // [function] UInt32Field5C_Get | uint __thiscall UInt32Field5C_Get(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00010500, steam_167=0x000105D0, ea_169=unmapped, origin_169=unmapped
@@ -17683,10 +17698,25 @@ inline constexpr uint32_t zlib_tr_init = 4280u;
 // RVAs: retail_167=0x00043640, steam_167=0x00043660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t zlib_tr_flush_block = 4286u;
 
+// [function] ImageDecoder_Construct | void ImageDecoder_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs ImageDecoder (vtable 0x00B9FA90), zeroing stream/state fields.
+// RVAs: retail_167=0x000439B0, steam_167=0x000439D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_Construct = 4291u;
+
 // [function] ImageDecoder_ConvertFrameToPixels | bool __thiscall ImageDecoder_ConvertFrameToPixels(pointer frame, pointer data, uint rowPitch)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00043AA0, steam_167=0x00043AC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ImageDecoder_ConvertFrameToPixels = 4296u;
+
+// [function] ImageDecoder_Destruct | void ImageDecoder_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs ImageDecoder (vtable 0x00B9FA90), closing and releasing the inner stream pointer at +0x04.
+// RVAs: retail_167=0x00043C20, steam_167=0x00043C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_Destruct = 4303u;
+
+// [function] ImageDecoder_DeletingDtor | void ImageDecoder_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot s0) for ImageDecoder (vtable 0x00B9FA90) that releases +0x04 and frees this when (param_1 & 1).
+// RVAs: retail_167=0x00043F60, steam_167=0x00043F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ImageDecoder_DeletingDtor = 4309u;
 
 // [function] ImageSurface_BitsPerPixelForFormat | uint __stdcall ImageSurface_BitsPerPixelForFormat(uint format)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -17752,6 +17782,11 @@ inline constexpr uint32_t EAText_Font_DeletingDtor = 4604u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: '.bmpFont', '.polygonFont'
 // RVAs: retail_167=0x000558B0, steam_167=0x00055730, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_LoadFontFile = 4611u;
+
+// [function] MemoryStream_Destruct | void MemoryStream_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for MemoryStream (vtable 0x00BB6C00) releasing its MemoryBacking reference and restoring IStream vtable 0x00faaa04.
+// RVAs: retail_167=0x00055B30, steam_167=0x000559D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_Destruct = 4621u;
 
 // [function] EAText_FontServer_Destruct | void EAText_FontServer_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor for EAText_FontServer (vtable 0x00BAAAC8)
@@ -17888,10 +17923,25 @@ inline constexpr uint32_t UTFXml_ParseCData = 5092u;
 // RVAs: retail_167=0x00071E50, steam_167=0x00071F60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXml_ParseDeclaration = 5094u;
 
+// [function] XMLWriter_Construct | void XMLWriter_Construct(uint8_t param_1,uint32_t param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for XMLWriter (vtable 0x00BAE684) called by XMLWriter_Create to initialize state, indentation, and stream pointer fields.
+// RVAs: retail_167=0x00071F00, steam_167=0x00072010, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_Construct = 5095u;
+
+// [function] XMLWriter_Destruct | void XMLWriter_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for XMLWriter (vtable 0x00BAE684) called by XMLWriter_DeletingDtor to release the underlying stream via slot +8.
+// RVAs: retail_167=0x00071F40, steam_167=0x00072050, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t XMLWriter_Destruct = 5096u;
+
 // [function] InputMan_DetectXInputController | void InputMan_DetectXInputController(int param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] UTF-16LE refs: 'Controller', 'XInput Controller', 'xbox'
 // RVAs: retail_167=0x0009BD20, steam_167=0x0009BE30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputMan_DetectXInputController = 5533u;
+
+// [function] InputMan_Destruct | void InputMan_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for InputMan (vtable 0x00BB1E90) called by deleting dtor 0x0009CF10 to release device/handler state.
+// RVAs: retail_167=0x0009C3A0, steam_167=0x0009C4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_Destruct = 5550u;
 
 // [function] InputMan_TriggerMap_Construct | void InputMan_TriggerMap_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for InputMan_TriggerMap (vtable 0x00BB1F80, EASTL tag 'Services/InputMan/Input/Manager/TriggerMap/{Entries,Groups}')
@@ -18038,6 +18088,11 @@ inline constexpr uint32_t DbpfIndex_InsertFirstRecord = 5890u;
 // RVAs: retail_167=0x000ABCA0, steam_167=0x000ABAD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PackedFile_IndexCompressed_AllocEntry = 5895u;
 
+// [function] DBPF_IndexMap_DeletingDtor | void DBPF_IndexMap_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_DBPF_IndexMap.
+// RVAs: retail_167=0x000ABFC0, steam_167=0x000ABDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DBPF_IndexMap_DeletingDtor = 5900u;
+
 // [function] DbpfIndex_FindExactRecord | undefined4 * DbpfIndex_FindExactRecord(void * this, undefined4 * key)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000AC020, steam_167=0x000ABE50, ea_169=unmapped, origin_169=unmapped
@@ -18138,6 +18193,51 @@ inline constexpr uint32_t ResourceMan_Construct = 6081u;
 // RVAs: retail_167=0x000B3770, steam_167=0x000B35A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_DeletingDtor = 6082u;
 
+// [function] UTFXML_DomNode_Destruct | void UTFXML_DomNode_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs UTFXML_DomNode (vtable 0x00BB4028), freeing child list nodes at +0x24 and name buffer at +0x08.
+// RVAs: retail_167=0x000B47A0, steam_167=0x000B4560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomNode_Destruct = 6117u;
+
+// [function] UTFXML_DomDocument_Construct | void UTFXML_DomDocument_Construct(uint32_t param_1,uint32_t param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomDocument (vtable 0x00BB405C) by calling the DomNode base constructor with node type 1.
+// RVAs: retail_167=0x000B4960, steam_167=0x000B4720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomDocument_Construct = 6121u;
+
+// [function] UTFXML_DomComment_Construct | void UTFXML_DomComment_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomComment (vtable 0x00BB4078) by calling the DomNode base constructor with node type 4.
+// RVAs: retail_167=0x000B4990, steam_167=0x000B4750, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomComment_Construct = 6122u;
+
+// [function] UTFXML_DomCharacterData_Construct | void UTFXML_DomCharacterData_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint8_t param_5)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomCharacterData (vtable 0x00BB4094) by calling the DomNode base constructor with node type 5 and two trailing flag bytes.
+// RVAs: retail_167=0x000B49C0, steam_167=0x000B4780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomCharacterData_Construct = 6123u;
+
+// [function] UTFXML_DomEntityRef_Construct | void UTFXML_DomEntityRef_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomEntityRef (vtable 0x00BB40B0) by calling the DomNode base constructor with node type 8.
+// RVAs: retail_167=0x000B4A00, steam_167=0x000B47C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomEntityRef_Construct = 6124u;
+
+// [function] UTFXML_DomDeclaration_Construct | void UTFXML_DomDeclaration_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomDeclaration (vtable 0x00BB40CC) by calling the DomNode base constructor with the supplied node type.
+// RVAs: retail_167=0x000B4A30, steam_167=0x000B4810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomDeclaration_Construct = 6126u;
+
+// [function] UTFXML_DomPrologue_Construct | void UTFXML_DomPrologue_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UTFXML_DomPrologue (vtable 0x00BB4104) with node name 'xml' and tag 'Services/UTFXML/DomPrologue'.
+// RVAs: retail_167=0x000B4C40, steam_167=0x000B4A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomPrologue_Construct = 6131u;
+
+// [function] UTFXML_DomPrologue_Destruct | void UTFXML_DomPrologue_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs UTFXML_DomPrologue (called by deleting dtor 0x000B4DA0), freeing its three string buffers at +0x38, +0x50, and +0x68.
+// RVAs: retail_167=0x000B4D30, steam_167=0x000B4AF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomPrologue_Destruct = 6132u;
+
+// [function] UTFXML_DomPrologue_DeletingDtor | void UTFXML_DomPrologue_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UTFXML_DomPrologue.
+// RVAs: retail_167=0x000B4DA0, steam_167=0x000B4B60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomPrologue_DeletingDtor = 6133u;
+
 // [function] UTFXML_DomProcessingInstruction_Construct | void UTFXML_DomProcessingInstruction_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for UTFXML_DomProcessingInstruction (vtable 0x00BB4150, EASTL tag 'Services/UTFXML/DomProcessingInstruction')
 // RVAs: retail_167=0x000B4DC0, steam_167=0x000B4B80, ea_169=unmapped, origin_169=unmapped
@@ -18147,6 +18247,16 @@ inline constexpr uint32_t UTFXML_DomProcessingInstruction_Construct = 6134u;
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_UTFXML_DomProcessingInstruction.
 // RVAs: retail_167=0x000B4E40, steam_167=0x000B4C00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_DomProcessingInstruction_DeletingDtor = 6135u;
+
+// [function] UTFXML_DomNode_CopyConstruct | void UTFXML_DomNode_CopyConstruct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Copy-constructs UTFXML_DomNode (vtable 0x00BB4028) from another node, copying node type, name, allocator, parent, and EASTL list header.
+// RVAs: retail_167=0x000B4E80, steam_167=0x000B4C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomNode_CopyConstruct = 6136u;
+
+// [function] UTFXML_DomPrologue_CopyConstruct | void UTFXML_DomPrologue_CopyConstruct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Copy-constructs UTFXML_DomPrologue (vtable 0x00BB4104) for Clone slot s1 0x000B5020 ('Services/UTFXML/DomPrologue').
+// RVAs: retail_167=0x000B4F80, steam_167=0x000B4D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_DomPrologue_CopyConstruct = 6139u;
 
 // [function] UTFXML_DomProcessingInstruction_CopyOrInit | void UTFXML_DomProcessingInstruction_CopyOrInit(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Writes vt_UTFXML_DomProcessingInstruction
@@ -18193,6 +18303,31 @@ inline constexpr uint32_t XmlParser_CreateWithOptionalNamespaceSeparator = 6289u
 // RVAs: retail_167=0x000C03A0, steam_167=0x000BFF90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t XmlParser_CreateWithoutNamespace = 6290u;
 
+// [function] MemoryStream_Construct | void MemoryStream_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Default constructor for MemoryStream (vtable 0x00BB6C00) initializing base buffer fields and zeroing members 0x0b..0x0d.
+// RVAs: retail_167=0x000CE040, steam_167=0x000CDC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_Construct = 6503u;
+
+// [function] MemoryStream_DeletingDtor | void MemoryStream_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot 0) for MemoryStream (vtable 0x00BB6C00) releasing its MemoryBacking reference and conditionally freeing.
+// RVAs: retail_167=0x000CE070, steam_167=0x000CDC40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MemoryStream_DeletingDtor = 6504u;
+
+// [function] EACallstack_DWARF2File_Destruct | void EACallstack_DWARF2File_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs EACallstack_DWARF2File (vtable 0x00BB6C3C), releasing memory backings and closing active debug streams.
+// RVAs: retail_167=0x000CE460, steam_167=0x000CE240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_DWARF2File_Destruct = 6510u;
+
+// [function] EACallstack_DWARF2File_Construct | void EACallstack_DWARF2File_Construct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs EACallstack_DWARF2File (vtable 0x00BB6C3C), initializing its EASTL fixed_string path and DWARF reader fields.
+// RVAs: retail_167=0x000CE620, steam_167=0x000CE490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_DWARF2File_Construct = 6515u;
+
+// [function] EACallstack_DWARF2File_DeletingDtor | void EACallstack_DWARF2File_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_EACallstack_DWARF2File.
+// RVAs: retail_167=0x000CE760, steam_167=0x000CE5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_DWARF2File_DeletingDtor = 6516u;
+
 // [function] EACallStack_EntryCache_Construct | void EACallStack_EntryCache_Construct(void)
 // Wave 72: Constructor initializing vt_EACallStack_EntryCache (0x00BB6CC4).
 // RVAs: retail_167=0x000CEAC0, steam_167=0x000CE930, ea_169=unmapped, origin_169=unmapped
@@ -18237,6 +18372,36 @@ inline constexpr uint32_t EACallstack_MapFileGCC3_Destruct = 6616u;
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_EACallstack_MapFileGCC3.
 // RVAs: retail_167=0x000D3880, steam_167=0x000D37B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_MapFileGCC3_DeletingDtor = 6624u;
+
+// [function] EACallstack_MapFileMSVC_Destruct | void EACallstack_MapFileMSVC_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs EACallstack_MapFileMSVC (vtable 0x00BB75AC), freeing symbol arrays and EASTL fixed_string buffer.
+// RVAs: retail_167=0x000D41C0, steam_167=0x000D40F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_MapFileMSVC_Destruct = 6637u;
+
+// [function] EACallstack_MapFileMSVC_Construct | void EACallstack_MapFileMSVC_Construct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs EACallstack_MapFileMSVC (vtable 0x00BB75AC) under tag 'Services/EACallStack/EACallstack/MapFileMSVC'.
+// RVAs: retail_167=0x000D4A00, steam_167=0x000D4930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_MapFileMSVC_Construct = 6639u;
+
+// [function] EACallstack_MapFileMSVC_DeletingDtor | void EACallstack_MapFileMSVC_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_EACallstack_MapFileMSVC.
+// RVAs: retail_167=0x000D4B70, steam_167=0x000D4AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_MapFileMSVC_DeletingDtor = 6640u;
+
+// [function] EACallstack_PDBFileWin32_Destruct | void EACallstack_PDBFileWin32_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs EACallstack_PDBFileWin32 (vtable 0x00BB7694), calling SymCleanup and CloseHandle on the dbghelp handle.
+// RVAs: retail_167=0x000D4DF0, steam_167=0x000D4D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_PDBFileWin32_Destruct = 6646u;
+
+// [function] EACallstack_PDBFileWin32_Construct | void EACallstack_PDBFileWin32_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs EACallstack_PDBFileWin32 (vtable 0x00BB7694), initializing the fixed_string path and creating the event handle via CreateEventA.
+// RVAs: retail_167=0x000D4E50, steam_167=0x000D4DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_PDBFileWin32_Construct = 6647u;
+
+// [function] EACallstack_PDBFileWin32_DeletingDtor | void EACallstack_PDBFileWin32_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_EACallstack_PDBFileWin32.
+// RVAs: retail_167=0x000D4EB0, steam_167=0x000D4E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EACallstack_PDBFileWin32_DeletingDtor = 6648u;
 
 // [function] EAProfiler_ProfileHelperTable_Destruct | void EAProfiler_ProfileHelperTable_Destruct(void)
 // Wave 72: Destructor writing vt_EAProfiler_ProfileHelperTable (0x00BB76E4).
@@ -18373,6 +18538,16 @@ inline constexpr uint32_t FileReadStream_GetAvailable = 6818u;
 // RVAs: retail_167=0x000DBB40, steam_167=0x000DB970, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FileReadStream_Construct = 6822u;
 
+// [function] FileReadStream_Destruct | void FileReadStream_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for FileReadStream (vtable 0x00BB9338) closing the file handle if valid and restoring IStream vtable 0x00faaa04.
+// RVAs: retail_167=0x000DBBA0, steam_167=0x000DB9D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FileReadStream_Destruct = 6823u;
+
+// [function] FileReadStream_DeletingDtor | void FileReadStream_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot 0) for FileReadStream (vtable 0x00BB9338) closing the file handle and conditionally freeing.
+// RVAs: retail_167=0x000DBBF0, steam_167=0x000DBA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FileReadStream_DeletingDtor = 6824u;
+
 // [function] EAIO_FileExistsW | uint32_t EAIO_FileExistsW(short *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Checks wide file path via KERNEL32!GetFileAttributesW
 // RVAs: retail_167=0x000DBD70, steam_167=0x000DBBA0, ea_169=unmapped, origin_169=unmapped
@@ -18457,6 +18632,21 @@ inline constexpr uint32_t Stream_WriteUInt32 = 6879u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000DE100, steam_167=0x000DDD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Stream_WriteUInt64ArrayByByteOrder = 6884u;
+
+// [function] StreamBuffer_Construct | void StreamBuffer_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for EAIO StreamBuffer (vtable 0x00BB947C) configuring read/write buffer sizes, stream, and ICoreAllocator pointer.
+// RVAs: retail_167=0x000DEB20, steam_167=0x000DE780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamBuffer_Construct = 6907u;
+
+// [function] StreamBuffer_Destruct | void StreamBuffer_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for EAIO StreamBuffer (vtable 0x00BB947C) flushing/releasing the inner stream and freeing read/write buffers via its allocator.
+// RVAs: retail_167=0x000DEB90, steam_167=0x000DE7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamBuffer_Destruct = 6908u;
+
+// [function] StreamBuffer_DeletingDtor | void StreamBuffer_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_StreamBuffer.
+// RVAs: retail_167=0x000DEC10, steam_167=0x000DE870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StreamBuffer_DeletingDtor = 6909u;
 
 // [function] MemoryBacking_ReleaseReference
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -18903,6 +19093,11 @@ inline constexpr uint32_t AnimationCurve_Create = 7792u;
 // RVAs: retail_167=0x00105600, steam_167=0x001053D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationPath2D_Create = 7793u;
 
+// [function] CursorManager_Construct | void CursorManager_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CursorManager (vtable 0x00BBB288), called from UIService_Init with default cursor ID 0x1002 and EASTL fixed_vector stack.
+// RVAs: retail_167=0x00105A60, steam_167=0x00105870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CursorManager_Construct = 7806u;
+
 // [function] UiRect_ContainsPointHalfOpen | undefined4 __thiscall UiRect_ContainsPointHalfOpen(void * this, float param_1, float param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00105DA0, steam_167=0x00105B90, ea_169=unmapped, origin_169=unmapped
@@ -19152,6 +19347,16 @@ inline constexpr uint32_t UiEffect_DispatchCompletion = 8130u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001176F0, steam_167=0x001172E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiEffect_HandleTimelineEvent = 8135u;
+
+// [function] UiEffect_Construct | void UiEffect_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs UiEffect (vtable 0x00BBBFF0), called by FadeEffect_Construct and GlideEffect_Construct as their shared base constructor.
+// RVAs: retail_167=0x00117DF0, steam_167=0x001179E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiEffect_Construct = 8137u;
+
+// [function] UiEffect_DeletingDtor | void UiEffect_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 2 scalar deleting destructor of vt_UiEffect.
+// RVAs: retail_167=0x00117ED0, steam_167=0x00117AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiEffect_DeletingDtor = 8140u;
 
 // [function] WinButton_QueryInterface | void * __thiscall WinButton_QueryInterface(void * this, uint interfaceId)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -19453,6 +19658,16 @@ inline constexpr uint32_t FadeEffect_Construct = 8442u;
 // RVAs: retail_167=0x00122A40, steam_167=0x00122510, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UiFade_ApplyShadeAlpha = 8443u;
 
+// [function] FadeEffect_DeletingDtor_Adj16 | uint32_t * FadeEffect_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -16 (in_ECX - 4) and writing vt_FadeEffect, 0x00BBD758, and 0x00BBD708.
+// RVAs: retail_167=0x00122AD0, steam_167=0x001225A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FadeEffect_DeletingDtor_Adj16 = 8445u;
+
+// [function] FadeEffect_DeletingDtor_Adj4 | uint32_t * FadeEffect_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -4 (in_ECX - 1) and writing vt_FadeEffect, 0x00BBD758, and 0x00BBD708.
+// RVAs: retail_167=0x00122AE0, steam_167=0x001225B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FadeEffect_DeletingDtor_Adj4 = 8446u;
+
 // [function] FadeEffect_Create | uint32_t * FadeEffect_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::FadeEffect'
 // RVAs: retail_167=0x00122B20, steam_167=0x001225F0, ea_169=unmapped, origin_169=unmapped
@@ -19618,6 +19833,21 @@ inline constexpr uint32_t ImageCursorProvider_DeletingDtor = 8793u;
 // RVAs: retail_167=0x00132D00, steam_167=0x001328C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ImageCursorProvider_Create = 8794u;
 
+// [function] InflateEffect_DeletingDtor_Adj16 | uint32_t * InflateEffect_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -16 (in_ECX - 4) and writing vt_InflateEffect and its secondary vtables.
+// RVAs: retail_167=0x00132E00, steam_167=0x001329C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InflateEffect_DeletingDtor_Adj16 = 8802u;
+
+// [function] InflateEffect_DeletingDtor_Adj112 | uint32_t * InflateEffect_DeletingDtor_Adj112(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -112 (in_ECX - 0x1c) and writing vt_InflateEffect and its secondary vtables.
+// RVAs: retail_167=0x00132E20, steam_167=0x001329E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InflateEffect_DeletingDtor_Adj112 = 8804u;
+
+// [function] InflateEffect_DeletingDtor_Adj4 | uint32_t * InflateEffect_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -4 (in_ECX - 1) and writing vt_InflateEffect and its secondary vtables.
+// RVAs: retail_167=0x00132E40, steam_167=0x00132A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InflateEffect_DeletingDtor_Adj4 = 8807u;
+
 // [function] InflateEffect_DeletingDtor | void InflateEffect_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_InflateEffect.
 // RVAs: retail_167=0x00132EF0, steam_167=0x00132AC0, ea_169=unmapped, origin_169=unmapped
@@ -19703,6 +19933,21 @@ inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_DeletingDtor = 8888u;
 // RVAs: retail_167=0x00134950, steam_167=0x00134590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UIEAUTFWinControlsWinMessageBox_Create = 8889u;
 
+// [function] ModulateEffect_DeletingDtor_Adj4 | uint32_t * ModulateEffect_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -4 (in_ECX - 1) and writing vt_ModulateEffect and its secondary vtables.
+// RVAs: retail_167=0x00134C00, steam_167=0x001347C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModulateEffect_DeletingDtor_Adj4 = 8899u;
+
+// [function] ModulateEffect_DeletingDtor_Adj16 | uint32_t * ModulateEffect_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -16 (in_ECX - 4) and writing vt_ModulateEffect and its secondary vtables.
+// RVAs: retail_167=0x00134C30, steam_167=0x001347F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModulateEffect_DeletingDtor_Adj16 = 8902u;
+
+// [function] ModulateEffect_DeletingDtor_Adj112 | uint32_t * ModulateEffect_DeletingDtor_Adj112(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -112 (in_ECX - 0x1c) and writing vt_ModulateEffect and its secondary vtables.
+// RVAs: retail_167=0x00134C50, steam_167=0x00134800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ModulateEffect_DeletingDtor_Adj112 = 8903u;
+
 // [function] ModulateEffect_DeletingDtor | void ModulateEffect_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_ModulateEffect.
 // RVAs: retail_167=0x00134C90, steam_167=0x00134840, ea_169=unmapped, origin_169=unmapped
@@ -19762,6 +20007,21 @@ inline constexpr uint32_t PerspectiveEffect_Create = 8953u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/EA::UTFWinControls::RelativeNavigator'
 // RVAs: retail_167=0x00135A00, steam_167=0x00135660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RelativeNavigator_Create = 8959u;
+
+// [function] EAUTFWinControlsRotateEffect_DeletingDtor_Adj112 | uint32_t * EAUTFWinControlsRotateEffect_DeletingDtor_Adj112(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -112 (in_ECX - 0x1c) and writing vt_EAUTFWinControlsRotateEffect and its secondary vtables.
+// RVAs: retail_167=0x00135B40, steam_167=0x001357A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAUTFWinControlsRotateEffect_DeletingDtor_Adj112 = 8968u;
+
+// [function] EAUTFWinControlsRotateEffect_DeletingDtor_Adj4 | uint32_t * EAUTFWinControlsRotateEffect_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -4 (in_ECX - 1) and writing vt_EAUTFWinControlsRotateEffect and its secondary vtables.
+// RVAs: retail_167=0x00135B50, steam_167=0x001357C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAUTFWinControlsRotateEffect_DeletingDtor_Adj4 = 8970u;
+
+// [function] EAUTFWinControlsRotateEffect_DeletingDtor_Adj16 | uint32_t * EAUTFWinControlsRotateEffect_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -16 (in_ECX - 4) and writing vt_EAUTFWinControlsRotateEffect and its secondary vtables.
+// RVAs: retail_167=0x00135B60, steam_167=0x001357E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAUTFWinControlsRotateEffect_DeletingDtor_Adj16 = 8972u;
 
 // [function] EAUTFWinControlsRotateEffect_DeletingDtor | void EAUTFWinControlsRotateEffect_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_EAUTFWinControlsRotateEffect.
@@ -20383,6 +20643,11 @@ inline constexpr uint32_t HitMaskResource_Release = 9489u;
 // RVAs: retail_167=0x001491D0, steam_167=0x00148EB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ReturnFalse_Pop36 = 9491u;
 
+// [function] HitMaskResourceFactory_Construct | void HitMaskResourceFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the factory vtable 0x00BC1B08 with atomic refcount 0; called solely by UI_RegisterResourceFactories and hosts HitMaskResource_Create.
+// RVAs: retail_167=0x00149240, steam_167=0x00148F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HitMaskResourceFactory_Construct = 9494u;
+
 // [function] HitMaskResource_Construct | void HitMaskResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_HitMaskResource (UI/UTFWin/HitMaskResource)
 // RVAs: retail_167=0x00149270, steam_167=0x00148F40, ea_169=unmapped, origin_169=unmapped
@@ -20858,6 +21123,11 @@ inline constexpr uint32_t OrientEvalNode_Rotor_Destruct = 9984u;
 // RVAs: retail_167=0x0016B190, steam_167=0x0016AE00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OrientEvalNode_Rotor_DeletingDtor = 9987u;
 
+// [function] TransformController_DeletingDtor_Adj12 | uint32_t * TransformController_DeletingDtor_Adj12(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -12 (in_ECX - 3) and writing vt_TransformController, 0x00BC2D90, and 0x00BC2D8C.
+// RVAs: retail_167=0x0016BBD0, steam_167=0x0016B850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TransformController_DeletingDtor_Adj12 = 10004u;
+
 // [function] Animation_CreateTransformController | void Animation_CreateTransformController(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Animation_CreateTransformController (callers=1)
 // RVAs: retail_167=0x0016BCD0, steam_167=0x0016B950, ea_169=unmapped, origin_169=unmapped
@@ -20877,6 +21147,11 @@ inline constexpr uint32_t TransitionController_Construct = 10015u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for TransitionController
 // RVAs: retail_167=0x0016C680, steam_167=0x0016C2E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TransitionController_DeletingDtor = 10026u;
+
+// [function] TimeController_DeletingDtor_Adj12 | uint32_t * TimeController_DeletingDtor_Adj12(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -12 (in_ECX - 3) and writing vt_TimeController, 0x00BC2E68, and 0x00BC2E64.
+// RVAs: retail_167=0x0016C8A0, steam_167=0x0016C550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TimeController_DeletingDtor_Adj12 = 10032u;
 
 // [function] Animation_CreateTimeController | void Animation_CreateTimeController(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Animation_CreateTimeController (callers=1)
@@ -20963,6 +21238,11 @@ inline constexpr uint32_t AnimationSuppressEventsController_Construct = 10139u;
 // RVAs: retail_167=0x0016FEE0, steam_167=0x0016FD20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationSuppressEventsController_DeletingDtor = 10142u;
 
+// [function] AnimationHoldPoseController_DeletingDtor_Adj12 | uint32_t * AnimationHoldPoseController_DeletingDtor_Adj12(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -12 (in_ECX - 3) for AnimationHoldPoseController (slot s3 is AnimationHoldPoseController_DeletingDtor).
+// RVAs: retail_167=0x00170020, steam_167=0x0016FE60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationHoldPoseController_DeletingDtor_Adj12 = 10149u;
+
 // [function] AnimationHoldPoseController_Construct | void * AnimationHoldPoseController_Construct(void * this, undefined4 param_1, int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00170030, steam_167=0x0016FE70, ea_169=unmapped, origin_169=unmapped
@@ -21003,6 +21283,16 @@ inline constexpr uint32_t AnimationSystemService_Register = 10170u;
 // RVAs: retail_167=0x00170F70, steam_167=0x00170E70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sequence_Construct = 10210u;
 
+// [function] NullController_Construct | void NullController_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs NullController by calling AnimController_ctor and installing vtables 0x00fc35b0, 0x00fc35a4, and 0x00fc35a0; called exclusively by NullController_Alloc.
+// RVAs: retail_167=0x00171040, steam_167=0x00170F40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NullController_Construct = 10214u;
+
+// [function] NullController_DeletingDtor | void NullController_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor at s0 of vt_NullController (0x00BC35B0); restores NullController vtables, calls AnimationController_DestroyBase, and frees when (param_1 & 1) != 0.
+// RVAs: retail_167=0x001710A0, steam_167=0x00170FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NullController_DeletingDtor = 10217u;
+
 // [function] TransformController_Construct | uint32_t * TransformController_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for TransformController (vtable 0x00BC2D98, EASTL tag 'Animation/TransformController/BoneMap')
 // RVAs: retail_167=0x00171130, steam_167=0x00171030, ea_169=unmapped, origin_169=unmapped
@@ -21012,6 +21302,16 @@ inline constexpr uint32_t TransformController_Construct = 10219u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for TimeController (vtable 0x00BC2E70, EASTL tag 'Animation/TimeController/BoneMap')
 // RVAs: retail_167=0x001711F0, steam_167=0x001710F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TimeController_Construct = 10223u;
+
+// [function] AnimationSequenceControllerFactory_DeletingDtor | void AnimationSequenceControllerFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for the AnimationSequenceController factory vtable 0x00BC3588, whose s0 calls AnimationSequenceController_Construct and which unregisters type 0x67c5cab via s3al_fn_9837.
+// RVAs: retail_167=0x00171760, steam_167=0x00171660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimationSequenceControllerFactory_DeletingDtor = 10252u;
+
+// [function] NullControllerFactory_DeletingDtor | void NullControllerFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for the NullController factory vtable 0x00BC3598, whose s0 constructs vt_NullController (0x00fc35b0) and which unregisters type 0x74a5f9d via s3al_fn_9837.
+// RVAs: retail_167=0x001717C0, steam_167=0x001716C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t NullControllerFactory_DeletingDtor = 10254u;
 
 // [function] AnimationManager_GetConfiguredFallbackClip | int __fastcall AnimationManager_GetConfiguredFallbackClip(int animationManager)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21148,6 +21448,11 @@ inline constexpr uint32_t Animation_GetClipInstanceId = 10462u;
 // RVAs: retail_167=0x0017A870, steam_167=0x0017A4B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Resource_QueryBaseInterface = 10464u;
 
+// [function] ClipResourceFactory_Construct | void ClipResourceFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs ClipResourceFactory via TypedFactory_ctor(0x6b20c4f3, 0x6b20c4f3) and installs vtable 0x00fc40c0; called by AnimationFactories_Register.
+// RVAs: retail_167=0x0017A8A0, steam_167=0x0017A4E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ClipResourceFactory_Construct = 10465u;
+
 // [function] ClipResource_VSlot3 | void ClipResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for ClipResource
 // RVAs: retail_167=0x0017A8C0, steam_167=0x0017A500, ea_169=unmapped, origin_169=unmapped
@@ -21162,6 +21467,11 @@ inline constexpr uint32_t ClipResource_InitIkInfo = 10467u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0017AA50, steam_167=0x0017A690, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimationClipResource_GetFlags = 10469u;
+
+// [function] ClipResourceFactory_DeletingDtor | void ClipResourceFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor at s0 of vt_ClipResourceFactory (0x00BC40C0); installs 0x00fc40c0, calls s3al_fn_17767, and frees via s3al_fn_7099 when (param_1 & 1) != 0.
+// RVAs: retail_167=0x0017AA70, steam_167=0x0017A6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ClipResourceFactory_DeletingDtor = 10471u;
 
 // [function] AnimationClipResource_GetDuration | float10 AnimationClipResource_GetDuration(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -21218,10 +21528,20 @@ inline constexpr uint32_t CASPoseObject_Construct = 10494u;
 // RVAs: retail_167=0x0017B410, steam_167=0x0017B110, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASPoseObject_Create = 10498u;
 
+// [function] RigResourceFactory_Construct | void RigResourceFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs RigResourceFactory via TypedFactory_ctor(0x8eaf13de, 0x81d94df4) and installs vtable 0x00fc4298; called by AnimationFactories_Register.
+// RVAs: retail_167=0x0017B630, steam_167=0x0017B300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RigResourceFactory_Construct = 10502u;
+
 // [function] RigResource_VSlot3 | void RigResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for RigResource
 // RVAs: retail_167=0x0017B650, steam_167=0x0017B320, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RigResource_VSlot3 = 10503u;
+
+// [function] RigResourceFactory_DeletingDtor | void RigResourceFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor at s0 of vt_RigResourceFactory (0x00BC4298); installs 0x00fc4298, calls s3al_fn_17767, and frees via s3al_fn_7099 when (param_1 & 1) != 0.
+// RVAs: retail_167=0x0017B8C0, steam_167=0x0017B590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RigResourceFactory_DeletingDtor = 10508u;
 
 // [function] Animation_JointIndexCollection_Construct | void Animation_JointIndexCollection_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Animation_JointIndexCollection.
@@ -22498,6 +22818,16 @@ inline constexpr uint32_t Object_GetModelComponent = 11344u;
 // RVAs: retail_167=0x001A7970, steam_167=0x001A7130, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_InitScene = 11347u;
 
+// [function] CASUtils_Construct | void CASUtils_Construct(uint32_t *param_1,uint32_t param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CASUtils native wrapper (vtable 0x00BDF704), called by IC_CASUtils_FrameAllImpl and IC_CASUtils_FrameHeadImpl.
+// RVAs: retail_167=0x001A79C0, steam_167=0x001A7180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_Construct = 11348u;
+
+// [function] CASUtils_DeletingDtor | void CASUtils_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot s0) for CASUtils (vtable 0x00BDF704), releasing the inner pointer at +0x18.
+// RVAs: retail_167=0x001A7A70, steam_167=0x001A71D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CASUtils_DeletingDtor = 11349u;
+
 // [function] CASUtils_FrameBound | void CASUtils_FrameBound(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_CASUtils_FrameBoundImpl (callers=1)
 // RVAs: retail_167=0x001A7A10, steam_167=0x001A7210, ea_169=unmapped, origin_169=unmapped
@@ -22753,6 +23083,11 @@ inline constexpr uint32_t CASPartResourceFactory_VSlot15 = 11545u;
 // RVAs: retail_167=0x001B5C60, steam_167=0x001B5250, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ColorInfoFactories_Register = 11546u;
 
+// [function] ColorInfoResource_Construct | void ColorInfoResource_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs ColorInfoResource (vtable 0x00BE300C), initializing mColors and mFabrics fields ('CAS/ColorInfoResource/mColors', 'CAS/ColorInfoResource/mFabrics').
+// RVAs: retail_167=0x001B6110, steam_167=0x001B56F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ColorInfoResource_Construct = 11559u;
+
 // [function] ColorInfoResourceFactory_VSlot13
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for ColorInfoResourceFactory
 // RVAs: retail_167=0x001B64A0, steam_167=0x001B5970, ea_169=unmapped, origin_169=unmapped
@@ -22772,6 +23107,11 @@ inline constexpr uint32_t CASColorInfoResourceFactory_VSlot13 = 11570u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for ObjectColorInfoResourceFactory
 // RVAs: retail_167=0x001B6530, steam_167=0x001B5A00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ObjectColorInfoResourceFactory_VSlot13 = 11571u;
+
+// [function] ColorInfoResource_DeletingDtor | void ColorInfoResource_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot s2) for ColorInfoResource (vtable 0x00BE300C), freeing the mColors/mFabrics buffers and resetting the base vtable.
+// RVAs: retail_167=0x001B6560, steam_167=0x001B5A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ColorInfoResource_DeletingDtor = 11572u;
 
 // [function] ColorInfoResource_Save | uint32_t ColorInfoResource_Save(void)
 // Wave 77-79: Globally-unique slash tag 'CAS/ColorInfoResource/Save'.
@@ -22917,6 +23257,11 @@ inline constexpr uint32_t CAS_CompositorCache_DeletingDtor = 11727u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for TCDependencyResource
 // RVAs: retail_167=0x001BD2F0, steam_167=0x001BCA60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TCDependencyResource_VSlot3 = 11730u;
+
+// [function] TCDependencyResourceFactory_Construct | void TCDependencyResourceFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TCDependencyResourceFactory via TypedFactory_ctor(0x3d843c2, 0x3d843c2) and installs vtable 0x00fe36d8 (s13 is TCDependencyResourceFactory_CreateResource).
+// RVAs: retail_167=0x001BD330, steam_167=0x001BCAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TCDependencyResourceFactory_Construct = 11731u;
 
 // [function] TCDependencyResource_Construct | void TCDependencyResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs TCDependencyResource (IResource refcount init -> TCDependencyResource subobject vtables)
@@ -23082,6 +23427,11 @@ inline constexpr uint32_t ComplateNative_BuildPrograms = 11823u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'CAS/Complate'
 // RVAs: retail_167=0x001C0F40, steam_167=0x001C06F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Complate_Alloc = 11862u;
+
+// [function] DesignModePresetResource_Construct | void DesignModePresetResource_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs DesignModePresetResource (vtable 0x00BE3C84) with allocator tags 'CAS/DesignModePresetResource/Values' and 'CAS/DesignModePresetResource/Patterns'.
+// RVAs: retail_167=0x001C0FF0, steam_167=0x001C0820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DesignModePresetResource_Construct = 11864u;
 
 // [function] DesignModePresetResource_InitValueCache | void DesignModePresetResource_InitValueCache(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes CAS/DesignModePresetResource/ValueCache
@@ -24128,6 +24478,11 @@ inline constexpr uint32_t CompositorFabricOp_ConstructPackedFields = 12908u;
 // RVAs: retail_167=0x001FBB20, steam_167=0x001FB540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CompositorFabricOp_Destruct = 12914u;
 
+// [function] HSVToRGBOp_DeletingDtor | void HSVToRGBOp_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_HSVToRGBOp (0x00BE73A8); releases in_ECX[0x14], calls base destructor s3al_fn_12901, and frees if param_1 & 1.
+// RVAs: retail_167=0x001FBC30, steam_167=0x001FB650, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HSVToRGBOp_DeletingDtor = 12915u;
+
 // [function] CompositorFabricOp_DeletingDtor | void CompositorFabricOp_DeletingDtor(uint8_t param_1)
 // Wave 75: Zero-unnamed scalar deleting destructor calling CompositorFabricOp destructor.
 // RVAs: retail_167=0x001FBCB0, steam_167=0x001FB6D0, ea_169=unmapped, origin_169=unmapped
@@ -24202,6 +24557,16 @@ inline constexpr uint32_t SavedModelKeyAdapter_ReadContextKey = 13014u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates & constructs CAS/TextureCompositorResource/BlitOp (vt_CASBlitOp)
 // RVAs: retail_167=0x001FFC20, steam_167=0x001FF6A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASBlitOp_Create = 13021u;
+
+// [function] CompositorClearOp_Construct | void CompositorClearOp_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor writer for vt_CompositorClearOp (0x00BE7840); calls CompositorClearOp_ConstructPackedFields and installs the vtable pointer.
+// RVAs: retail_167=0x002008D0, steam_167=0x00200360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorClearOp_Construct = 13041u;
+
+// [function] CompositorClearOp_DeletingDtor | void CompositorClearOp_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor writer for vt_CompositorClearOp (0x00BE7840); calls base destructor s3al_fn_12894 and frees if param_1 & 1.
+// RVAs: retail_167=0x00200940, steam_167=0x002003D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CompositorClearOp_DeletingDtor = 13044u;
 
 // [function] TextureCompositorResourceFactory_Construct | void TextureCompositorResourceFactory_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for TextureCompositorResourceFactory (vtable 0x00BE7894, EASTL tag 'CAS/TextureCompositorResourceFactory')
@@ -24883,6 +25248,11 @@ inline constexpr uint32_t LotWallFootprint_Construct = 13782u;
 // RVAs: retail_167=0x00225940, steam_167=0x00225120, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWallFootprint_DeletingDtor = 13784u;
 
+// [function] FootprintMember_Construct | void FootprintMember_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_FootprintMember (0x00BED018); installs both primary vtable and secondary vt_FootprintMemberIface at in_ECX[1].
+// RVAs: retail_167=0x002269B0, steam_167=0x002261F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t FootprintMember_Construct = 13818u;
+
 // [function] RoutingSearchPath_Destruct | void RoutingSearchPath_Destruct(void)
 // Wave 73: Destructor tearing down vt_RoutingSearchPath.
 // RVAs: retail_167=0x00226B40, steam_167=0x00226380, ea_169=unmapped, origin_169=unmapped
@@ -25333,6 +25703,11 @@ inline constexpr uint32_t KDTreeFactory_VSlot14 = 14502u;
 // RVAs: retail_167=0x00282260, steam_167=0x00281E40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LooseQuadTree_ReinsertFromWrapper = 14517u;
 
+// [function] Physics_BoxShape_Construct | void Physics_BoxShape_Construct(uint32_t *param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_Physics_BoxShape (0x00BF0C54); calls PhysShape_ctor, installs vtable, and copies the four-dword extents vector.
+// RVAs: retail_167=0x00282370, steam_167=0x00281FA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Physics_BoxShape_Construct = 14519u;
+
 // [function] Physics_Realm_Construct | void Physics_Realm_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Physics_Realm.
 // RVAs: retail_167=0x00282680, steam_167=0x002822B0, ea_169=unmapped, origin_169=unmapped
@@ -25387,6 +25762,11 @@ inline constexpr uint32_t PhysicsService_DeletingDtor = 14575u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_PhysicsService
 // RVAs: retail_167=0x002876D0, steam_167=0x00287310, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PhysicsService_Init = 14577u;
+
+// [function] AlienFixupLOD_DeletingDtor | void AlienFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_AlienFixupLOD (0x00BF0FFC); releases in_ECX[3], restores base vtable 0x00fa2b80, and frees if param_1 & 1.
+// RVAs: retail_167=0x002877F0, steam_167=0x00287400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AlienFixupLOD_DeletingDtor = 14579u;
 
 // [function] Renderer_AnimatedTexture_Construct | void Renderer_AnimatedTexture_Construct(void)
 // Wave 72: Constructor initializing vt_Renderer_AnimatedTexture (0x00BF106C).
@@ -25463,6 +25843,11 @@ inline constexpr uint32_t AnimatedTextureManagerService_Shutdown = 14610u;
 // RVAs: retail_167=0x002883E0, steam_167=0x00287FF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimatedTextureResource_VSlot3 = 14611u;
 
+// [function] AnimatedTextureResource_DeletingDtor_Adj28 | uint32_t * AnimatedTextureResource_DeletingDtor_Adj28(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_AnimatedTextureResource_Adj28 (0x00BF1184); adjusts ECX by -0x28, calls Renderer_AnimatedTexture_Destruct, and frees if param_1 & 1.
+// RVAs: retail_167=0x00288440, steam_167=0x00288040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AnimatedTextureResource_DeletingDtor_Adj28 = 14613u;
+
 // [function] AnimatedTextureResource_VSlot2 | void AnimatedTextureResource_VSlot2(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[2] method for AnimatedTextureResource
 // RVAs: retail_167=0x00288450, steam_167=0x00288050, ea_169=unmapped, origin_169=unmapped
@@ -25537,6 +25922,11 @@ inline constexpr uint32_t CounterCutout_BindMaterialParameters = 14718u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tags 'Renderer/DisplayList/{BinList,ActiveObjectMask,TransformCache}'
 // RVAs: retail_167=0x0028E930, steam_167=0x0028E540, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DisplayList_InitBins = 14723u;
+
+// [function] DistantTerrainFixupLOD_Construct | void DistantTerrainFixupLOD_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_DistantTerrainFixupLOD (0x00BF1A64); zeroes refcount on base vtable 0x00ff0fdc and installs the vtable pointer.
+// RVAs: retail_167=0x0028E9F0, steam_167=0x0028E600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DistantTerrainFixupLOD_Construct = 14725u;
 
 // [function] GeometryStates_FindRequestedOrFirst | GeometryState20 * GeometryStates_FindRequestedOrFirst(uint requestedHash, GeometryState20 * records, int signedCount)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -25672,6 +26062,16 @@ inline constexpr uint32_t InteriorShadow_CreateVertexFormat = 14821u;
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Renderer_ExteriorBlobShadowManager.
 // RVAs: retail_167=0x00292C90, steam_167=0x00292790, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Renderer_ExteriorBlobShadowManager_Construct = 14828u;
+
+// [function] GenieFixupLOD_Construct | void GenieFixupLOD_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor writer for vt_GenieFixupLOD (0x00BF3930); initializes base refcount fields, installs vtable, sets enabled flag byte to 1, and clears in_ECX[3].
+// RVAs: retail_167=0x00294A30, steam_167=0x00294700, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GenieFixupLOD_Construct = 14877u;
+
+// [function] GenieFixupLOD_DeletingDtor | void GenieFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor writer for vt_GenieFixupLOD (0x00BF3930); releases in_ECX[3], restores base vtable 0x00fa2b80, and frees if param_1 & 1.
+// RVAs: retail_167=0x00294A60, steam_167=0x00294730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GenieFixupLOD_DeletingDtor = 14878u;
 
 // [function] GhostFixup_InitializeStyleAndFlags | void __thiscall GhostFixup_InitializeStyleAndFlags(uint ghostType, uint ageGenderSpeciesFlags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -26068,6 +26468,11 @@ inline constexpr uint32_t RigCandidate_InitializeScaled = 15691u;
 // RVAs: retail_167=0x002BDE80, steam_167=0x002BDD10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightSource_SetDimmerAboveThreshold = 15696u;
 
+// [function] LightSource_DeletingDtor | void LightSource_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Sole writer of vt_LightSource (0x00BF52D0), inherited as slot 0 by all nine light subclasses; calls LightProfileReporter_Init and s3al_fn_15751 before freeing if param_1 & 1.
+// RVAs: retail_167=0x002C1CF0, steam_167=0x002C12E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightSource_DeletingDtor = 15732u;
+
 // [function] GlobalLightSettings_UpdateTunablesFromIni | void GlobalLightSettings_UpdateTunablesFromIni(uint32_t param_1,int param_2,int *param_3)
 // Wave 77-79: Globally-unique slash tag 'GlobalLightSettings/UpdateTunablesFromIni'.
 // RVAs: retail_167=0x002C31E0, steam_167=0x002C3080, ea_169=unmapped, origin_169=unmapped
@@ -26152,6 +26557,16 @@ inline constexpr uint32_t LightInterest_RefreshPairedSourceRoomState = 15879u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002C7E50, steam_167=0x002C7CF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LightInterest_RefreshBoundRoomRecord = 15880u;
+
+// [function] LightEmitterNode_Construct | void LightEmitterNode_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the LightEmitterNode vtable (0x00BF6A04) with node type 2, called solely by LightUpdateTree_NewLightEmitterNode.
+// RVAs: retail_167=0x002C81A0, steam_167=0x002C8000, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightEmitterNode_Construct = 15886u;
+
+// [function] LightOccluderNode_Construct | void LightOccluderNode_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the LightOccluderNode vtable (0x00BF6A18) with node type 4, called solely by LightUpdateTree_NewOccluderNode.
+// RVAs: retail_167=0x002C8320, steam_167=0x002C8180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LightOccluderNode_Construct = 15889u;
 
 // [function] Renderer_LineSet_InitVertices | void Renderer_LineSet_InitVertices(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Initializes Renderer/LineSet/Vertices
@@ -26318,6 +26733,11 @@ inline constexpr uint32_t MeshPoolBoneMask_Construct = 16075u;
 // RVAs: retail_167=0x002CFFC0, steam_167=0x002CFD60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GraphicsDevice_DrawMeshBinding = 16077u;
 
+// [function] MeteorShadowFixupLOD_Construct | void MeteorShadowFixupLOD_Construct(uint32_t *param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the MeteorShadowFixupLOD vtable (0x00BF709C) over base 0x00ff0fdc and copies 7 parameter dwords.
+// RVAs: retail_167=0x002D01A0, steam_167=0x002CFF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MeteorShadowFixupLOD_Construct = 16083u;
+
 // [function] ModelResource_Destruct | void ModelResource_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Destruct for ModelResource (primary vtable vt_ModelResource at 0x00BF7104)
 // RVAs: retail_167=0x002D0600, steam_167=0x002D03A0, ea_169=unmapped, origin_169=unmapped
@@ -26412,6 +26832,11 @@ inline constexpr uint32_t MaterialSetInterface_AcquireByHash = 16246u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00709680, steam_167=0x002D8BD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UInt32Range_LowerBound = 16248u;
+
+// [function] MaterialSetResource_MaterialSetInterface_DeletingDtor | uint32_t * MaterialSetResource_MaterialSetInterface_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk at offset +0x40 for the MaterialSetInterface secondary subobject of MaterialSetResource (writes vt_MaterialSetResource and 0x00BF7720).
+// RVAs: retail_167=0x002D8970, steam_167=0x002D8CA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MaterialSetResource_MaterialSetInterface_DeletingDtor = 16252u;
 
 // [function] ModelLODMaterialSubResource_DeletingDtor | void ModelLODMaterialSubResource_DeletingDtor(uint8_t param_1)
 // Wave 75: Zero-unnamed scalar deleting destructor calling ModelLODMaterialSubResource destructor.
@@ -26843,6 +27268,11 @@ inline constexpr uint32_t RenderSystemService_DeletingDtor = 16515u;
 // RVAs: retail_167=0x002E3940, steam_167=0x002E3D20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RenderSystem_ClearTargetFlag17E = 16516u;
 
+// [function] RoadFixupLOD_Construct | void RoadFixupLOD_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the RoadFixupLOD vtable (0x00BF8E4C) over FixupLOD base 0x00ff0fdc.
+// RVAs: retail_167=0x002E3A50, steam_167=0x002E3E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoadFixupLOD_Construct = 16521u;
+
 // [function] SceneNode_Construct | uint32_t SceneNode_Construct(int param_1,int *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructs Renderer/Scene/SceneNode
 // RVAs: retail_167=0x002E3BC0, steam_167=0x002E3FA0, ea_169=unmapped, origin_169=unmapped
@@ -27142,6 +27572,11 @@ inline constexpr uint32_t LotRoomSeedTree_FindGuidNode = 16946u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x002FE070, steam_167=0x002FE300, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TexCompFixupLOD_Initialize = 16952u;
+
+// [function] CutoutFixupLOD_Construct | void CutoutFixupLOD_Construct(uint32_t *param_1,uint32_t *param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the CutoutFixupLOD vtable (0x00BFAFA8) over FixupLOD base 0x00ff0fdc, called by RenderMessage_ApplySurfaceCutout.
+// RVAs: retail_167=0x002FE0D0, steam_167=0x002FE360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CutoutFixupLOD_Construct = 16953u;
 
 // [function] RenderMessage_ApplySurfaceCutout | undefined4 __thiscall RenderMessage_ApplySurfaceCutout(void * this, uint param_1, int * param_2, undefined4 * param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -27533,6 +27968,11 @@ inline constexpr uint32_t Flora_PrepareSpeciesGeometryAndBillboardAtlas = 17272u
 // RVAs: retail_167=0x00318260, steam_167=0x00318290, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Flora_InitializeSpeciesGeometry = 17273u;
 
+// [function] StiltedFoundationFixupLOD_Construct | void StiltedFoundationFixupLOD_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the StiltedFoundationFixupLOD vtable (0x00BFCFF4) over FixupLOD base 0x00ff0fdc.
+// RVAs: retail_167=0x003185F0, steam_167=0x00318620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t StiltedFoundationFixupLOD_Construct = 17275u;
+
 // [function] ModelProxy_Alloc | uint32_t ModelProxy_Alloc(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/SwarmRenderer/ModelProxy'
 // RVAs: retail_167=0x0031AB50, steam_167=0x0031AB80, ea_169=unmapped, origin_169=unmapped
@@ -27618,6 +28058,16 @@ inline constexpr uint32_t Swarm_ResourcesBase_DeletingDtor = 17448u;
 // RVAs: retail_167=0x00321280, steam_167=0x003212E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SwarmRenderer_ProcessDrawList = 17451u;
 
+// [function] TanFixupLOD_Construct | void TanFixupLOD_Construct(uint32_t *param_1,uint8_t param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the TanFixupLOD vtable (0x00BFDAF4) over FixupLOD base 0x00ff0fdc with 9 parameter dwords and a rand() seed.
+// RVAs: retail_167=0x00322180, steam_167=0x003221E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TanFixupLOD_Construct = 17454u;
+
+// [function] TanFixupLOD_DeletingDtor | void TanFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for TanFixupLOD (0x00BFDAF4), releasing member at +0x0c and freeing if flag bit 0 is set.
+// RVAs: retail_167=0x003221D0, steam_167=0x00322230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TanFixupLOD_DeletingDtor = 17455u;
+
 // [function] TexCompFixupLOD_Apply | undefined4 __thiscall TexCompFixupLOD_Apply(void * this, int * param_1, undefined4 * param_2, undefined4 param_3, undefined4 * param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003227B0, steam_167=0x00322810, ea_169=unmapped, origin_169=unmapped
@@ -27663,6 +28113,16 @@ inline constexpr uint32_t TextureProxy_SubmitKey = 17471u;
 // RVAs: retail_167=0x00323070, steam_167=0x003230D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TextureProxy_SubmitDdsName = 17476u;
 
+// [function] RendererTexCompositor_Resource_DeletingDtor | uint32_t * RendererTexCompositor_Resource_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Adjusting deleting destructor thunk (this - 0x28) for the Resource sub-vtable 0x00BFDD54 of RendererTexCompositor; calls Texture_Destruct and Object_ResetBaseVtable.
+// RVAs: retail_167=0x00323150, steam_167=0x003231C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RendererTexCompositor_Resource_DeletingDtor = 17481u;
+
+// [function] RendererTexCompositor_Texture_DeletingDtor | uint32_t * RendererTexCompositor_Texture_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Adjusting deleting destructor thunk (this - 0x30) for the Texture sub-vtable 0x00BFDD3C of RendererTexCompositor; calls Texture_Destruct and Object_ResetBaseVtable.
+// RVAs: retail_167=0x00323160, steam_167=0x003231D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RendererTexCompositor_Texture_DeletingDtor = 17482u;
+
 // [function] RendererTexCompositor_DeletingDtor | void RendererTexCompositor_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC DeletingDtor for RendererTexCompositor (primary vtable vt_RendererTexCompositor at 0x00BFDD64)
 // RVAs: retail_167=0x00323170, steam_167=0x003231E0, ea_169=unmapped, origin_169=unmapped
@@ -27698,10 +28158,50 @@ inline constexpr uint32_t UTFWinService_Create = 17508u;
 // RVAs: retail_167=0x003248D0, steam_167=0x00324930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFWinService_Init = 17510u;
 
+// [function] VampireFixupLOD_Construct | void VampireFixupLOD_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the VampireFixupLOD vtable (0x00BFE0D4) over FixupLOD base 0x00ff0fdc.
+// RVAs: retail_167=0x00324A00, steam_167=0x00324A60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VampireFixupLOD_Construct = 17515u;
+
+// [function] VampireFixupLOD_DeletingDtor | void VampireFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for VampireFixupLOD (0x00BFE0D4), releasing member at +0x0c and freeing if flag bit 0 is set.
+// RVAs: retail_167=0x00324A30, steam_167=0x00324A90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VampireFixupLOD_DeletingDtor = 17516u;
+
+// [function] ThermalSimFixupLOD_Construct | void ThermalSimFixupLOD_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the ThermalSimFixupLOD vtable (0x00BFE0F4) over FixupLOD base 0x00ff0fdc.
+// RVAs: retail_167=0x00324A70, steam_167=0x00324AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThermalSimFixupLOD_Construct = 17517u;
+
+// [function] ThermalSimFixupLOD_DeletingDtor | void ThermalSimFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for ThermalSimFixupLOD (0x00BFE0F4), releasing member at +0x0c and freeing if flag bit 0 is set.
+// RVAs: retail_167=0x00324AA0, steam_167=0x00324B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThermalSimFixupLOD_DeletingDtor = 17518u;
+
+// [function] VideoFixupLOD_DeletingDtor | void VideoFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for VideoFixupLOD (0x00BFE18C), releasing the video texture interface at +0x08.
+// RVAs: retail_167=0x00325430, steam_167=0x00325490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VideoFixupLOD_DeletingDtor = 17526u;
+
+// [function] VideoFixupLOD_Construct | void VideoFixupLOD_Construct(int *param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the VideoFixupLOD vtable (0x00BFE18C) over FixupLOD base 0x00ff0fdc and add-refs the passed texture interface.
+// RVAs: retail_167=0x00325490, steam_167=0x003254F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VideoFixupLOD_Construct = 17528u;
+
 // [function] Renderer_WaterReflectionManager_Construct | void Renderer_WaterReflectionManager_Construct(void)
 // Wave 81: engine ctors (Anim/CAS/Render/Light): Slash-tagged constructor for Renderer_WaterReflectionManager.
 // RVAs: retail_167=0x00325BB0, steam_167=0x00325C10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Renderer_WaterReflectionManager_Construct = 17538u;
+
+// [function] WerewolfFixupLOD_Construct | void WerewolfFixupLOD_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the WerewolfFixupLOD vtable (0x00BFE210) over FixupLOD base 0x00ff0fdc.
+// RVAs: retail_167=0x00325E80, steam_167=0x00325EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WerewolfFixupLOD_Construct = 17544u;
+
+// [function] WerewolfFixupLOD_DeletingDtor | void WerewolfFixupLOD_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for WerewolfFixupLOD (0x00BFE210), releasing member at +0x0c and freeing if flag bit 0 is set.
+// RVAs: retail_167=0x00325EB0, steam_167=0x00325F10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WerewolfFixupLOD_DeletingDtor = 17545u;
 
 // [function] RcolContext_MaterializeTaggedBlock | undefined4 __thiscall RcolContext_MaterializeTaggedBlock(void * this, uint combinedIndexOrExtent)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28118,10 +28618,25 @@ inline constexpr uint32_t AssemblyManifestResource_Load = 18032u;
 // RVAs: retail_167=0x0033C020, steam_167=0x0033BF50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CharBuffer_Alloc = 18035u;
 
+// [function] AutomationUtilsNativeDescriptor_Destruct | void AutomationUtilsNativeDescriptor_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys the AutomationUtils native script descriptor (vtable 0x00C00580), releasing owned sub-objects and clearing singleton _DAT_011d4e3c.
+// RVAs: retail_167=0x0033C1D0, steam_167=0x0033C100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AutomationUtilsNativeDescriptor_Destruct = 18038u;
+
 // [function] GetNativeDescriptorTypeName_AutomationUtils | char * __stdcall GetNativeDescriptorTypeName_AutomationUtils(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0033C230, steam_167=0x0033C160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_AutomationUtils = 18039u;
+
+// [function] AutomationUtilsNativeDescriptor_Construct | void AutomationUtilsNativeDescriptor_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the AutomationUtils native script descriptor (vtable 0x00C00580), initializing singleton _DAT_011d4e3c and allocating two 0x84-byte helper objects.
+// RVAs: retail_167=0x0033C400, steam_167=0x0033C330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AutomationUtilsNativeDescriptor_Construct = 18040u;
+
+// [function] AutomationUtilsNativeDescriptor_DeletingDtor | void AutomationUtilsNativeDescriptor_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_AutomationUtilsNativeDescriptor.
+// RVAs: retail_167=0x0033C480, steam_167=0x0033C3B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AutomationUtilsNativeDescriptor_DeletingDtor = 18041u;
 
 // [function] GetNativeRegistrationTable_AutomationUtils | undefined __stdcall GetNativeRegistrationTable_AutomationUtils(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28298,6 +28813,21 @@ inline constexpr uint32_t GetNativeRegistrationTable_DeviceConfig = 18121u;
 // RVAs: retail_167=0x003419B0, steam_167=0x00341810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_EAText = 18122u;
 
+// [function] EATextScriptHost_MessageListener_DeletingDtor | uint32_t * EATextScriptHost_MessageListener_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk at offset +0x04 for the message-listener subobject of EATextScriptHost (0x00C01F0C/0x00C01F14), unregistering from ScriptMessageServer_Get.
+// RVAs: retail_167=0x00341A10, steam_167=0x00341870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextScriptHost_MessageListener_DeletingDtor = 18123u;
+
+// [function] EATextScriptHost_DeletingDtor | void EATextScriptHost_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for EATextScriptHost (0x00C01F14), unregistering listener 0xf0707d65 from ScriptMessageServer_Get and clearing the singleton pointer.
+// RVAs: retail_167=0x00341A20, steam_167=0x00341880, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextScriptHost_DeletingDtor = 18124u;
+
+// [function] EATextScriptHost_Construct | void EATextScriptHost_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs EATextScriptHost (0x00C01F14/0x00C01F0C) and registers listener 0xf0707d65 with ScriptMessageServer_Get.
+// RVAs: retail_167=0x00341E20, steam_167=0x00341C80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATextScriptHost_Construct = 18126u;
+
 // [function] GetNativeRegistrationTable_EAText | undefined __stdcall GetNativeRegistrationTable_EAText(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00341E80, steam_167=0x00341CE0, ea_169=unmapped, origin_169=unmapped
@@ -28307,6 +28837,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_EAText = 18127u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00341F10, steam_167=0x00341D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_EATrace = 18130u;
+
+// [function] EATraceNativeDescriptor_DeletingDtor | void EATraceNativeDescriptor_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for the EATrace native script descriptor (vtable 0x00C02190); clears _DAT_011d4f18 and DAT_011d4f70 and resets base vtable 0x00fdf6c0.
+// RVAs: retail_167=0x00342060, steam_167=0x00341EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EATraceNativeDescriptor_DeletingDtor = 18133u;
 
 // [function] UiScriptWindowProcedure_Destruct | void UiScriptWindowProcedure_Destruct(void)
 // Wave 73: Destructor tearing down vt_UiScriptWindowProcedure.
@@ -28438,6 +28973,16 @@ inline constexpr uint32_t GetNativeRegistrationTable_LocalizedStringService = 18
 // RVAs: retail_167=0x00343AC0, steam_167=0x003438C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_LookAtMgr = 18180u;
 
+// [function] LookAtMgrScriptHost_MessageListener_DeletingDtor | uint32_t * LookAtMgrScriptHost_MessageListener_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk at offset +0x04 for the message-listener subobject of LookAtMgrScriptHost (0x00C02DD0/0x00C02DD8).
+// RVAs: retail_167=0x00343AD0, steam_167=0x003438D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAtMgrScriptHost_MessageListener_DeletingDtor = 18181u;
+
+// [function] LookAtMgrScriptHost_DeletingDtor | void LookAtMgrScriptHost_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for LookAtMgrScriptHost (0x00C02DD8), unregistering listener 0xaf7b0957 from ScriptMessageServer_Get and clearing the singleton pointer.
+// RVAs: retail_167=0x00343C00, steam_167=0x00343A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LookAtMgrScriptHost_DeletingDtor = 18184u;
+
 // [function] GetNativeRegistrationTable_LookAtTask | undefined __stdcall GetNativeRegistrationTable_LookAtTask(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00344B00, steam_167=0x00344900, ea_169=unmapped, origin_169=unmapped
@@ -28468,10 +29013,25 @@ inline constexpr uint32_t GetNativeRegistrationTable_Objects = 18192u;
 // RVAs: retail_167=0x00345D50, steam_167=0x00345B60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_OnlineFeatures = 18200u;
 
+// [function] OnlineFeaturesNativeDescriptor_Construct | void OnlineFeaturesNativeDescriptor_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the OnlineFeatures native script descriptor (vtable 0x00C03A74) and registers its listener with ScriptMessageServer_Get.
+// RVAs: retail_167=0x00345F60, steam_167=0x00345D70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesNativeDescriptor_Construct = 18209u;
+
+// [function] OnlineFeaturesNativeDescriptor_Destruct | void OnlineFeaturesNativeDescriptor_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys the OnlineFeatures native script descriptor (vtable 0x00C03A74), unregistering its message listener and releasing _DAT_011d5000.
+// RVAs: retail_167=0x00346650, steam_167=0x00346450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesNativeDescriptor_Destruct = 18224u;
+
 // [function] OnlineFeaturesHost_SetCookieValueByKey | void OnlineFeaturesHost_SetCookieValueByKey(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_OnlineFeaturesHost_SetCookieValueByKey (callers=5)
 // RVAs: retail_167=0x00346850, steam_167=0x00346650, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineFeaturesHost_SetCookieValueByKey = 18229u;
+
+// [function] OnlineFeaturesNativeDescriptor_DeletingDtor | void OnlineFeaturesNativeDescriptor_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_OnlineFeaturesNativeDescriptor.
+// RVAs: retail_167=0x00346920, steam_167=0x00346720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t OnlineFeaturesNativeDescriptor_DeletingDtor = 18231u;
 
 // [function] ThreadJobManager_InitCancelObject | void ThreadJobManager_InitCancelObject(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/ThreadJobManager/mpCancelObject
@@ -28823,6 +29383,16 @@ inline constexpr uint32_t SlotArrayDestination_ExpandCandidates = 18474u;
 // RVAs: retail_167=0x0035BEF0, steam_167=0x0035BE60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RadialRangeDestination_ExpandCandidates = 18475u;
 
+// [function] Route_Construct | void Route_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs a Route instance (vtable 0x00C0583C) with tags Routing/RouteGoal/mWeightedSlots, mSlotWeights, Routing/Host, and mRoutingPaths; called by IC_Route_CreateRoute.
+// RVAs: retail_167=0x0035D540, steam_167=0x0035D4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_Construct = 18478u;
+
+// [function] Route_Destruct | void Route_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys a Route instance (vtable 0x00C0583C), freeing buffers at offsets 0x76/0x77 dwords and cleaning up the linked list at offset 0x38 dwords.
+// RVAs: retail_167=0x0035D6D0, steam_167=0x0035D640, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_Destruct = 18481u;
+
 // [function] Route_PopPath | uint32_t Route_PopPath(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Route_PopPath (callers=1)
 // RVAs: retail_167=0x0035D8F0, steam_167=0x0035D860, ea_169=unmapped, origin_169=unmapped
@@ -28842,6 +29412,11 @@ inline constexpr uint32_t ObjectFootprint_Alloc = 18484u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0035FEC0, steam_167=0x0035FE30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SlotGoals_ResizeWithUnitWeight = 18489u;
+
+// [function] Route_CopyConstruct | void Route_CopyConstruct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Copy-constructs a Route instance (vtable 0x00C0583C) from another Route; called by IC_Route_CreateRouteWithSameGoal and IC_Route_Clone.
+// RVAs: retail_167=0x00360400, steam_167=0x00360370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Route_CopyConstruct = 18494u;
 
 // [function] RouteHost_PlanFromExplicitStart | int * RouteHost_PlanFromExplicitStart(void * this, int * param_1, float * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -28883,6 +29458,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_Route = 18512u;
 // RVAs: retail_167=0x00366F00, steam_167=0x00366E70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetSACSDescriptorTypeName = 18513u;
 
+// [function] SACSNativeDescriptor_Destruct | void SACSNativeDescriptor_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys the SACS native script descriptor (vtable 0x00C07DA8), unregistering and freeing _DAT_011d5bb8 and clearing _DAT_011d5bb4.
+// RVAs: retail_167=0x00366F10, steam_167=0x00366E80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACSNativeDescriptor_Destruct = 18514u;
+
 // [function] SACS_BridgeWatchConstructor_767220 | void * __thiscall SACS_BridgeWatchConstructor_767220(void * this, undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00367220, steam_167=0x00367190, ea_169=unmapped, origin_169=unmapped
@@ -28897,6 +29477,11 @@ inline constexpr uint32_t SACS_BridgeWatchDestructor_767290 = 18517u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003672D0, steam_167=0x00367240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ConstructSACSNativeDescriptor = 18518u;
+
+// [function] SACSNativeDescriptor_DeletingDtor | void SACSNativeDescriptor_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_SACSNativeDescriptor.
+// RVAs: retail_167=0x00367350, steam_167=0x003672C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SACSNativeDescriptor_DeletingDtor = 18519u;
 
 // [function] SacsDriver_CreateForComponent | undefined4 __cdecl SacsDriver_CreateForComponent(void * component, int * machine, int priority, char releaseMachineArgument)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29012,6 +29597,11 @@ inline constexpr uint32_t ScriptService_Shutdown = 18624u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Update (slot 7) in vt_ScriptService
 // RVAs: retail_167=0x0036B3F0, steam_167=0x0036B330, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptService_Update = 18625u;
+
+// [function] ScriptService_MessageListener_DeletingDtor | uint32_t * ScriptService_MessageListener_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk at offset +0x10 for the message-listener subobject of ScriptService (writes vt_ScriptService and 0x00C08C54).
+// RVAs: retail_167=0x0036B4C0, steam_167=0x0036B400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptService_MessageListener_DeletingDtor = 18627u;
 
 // [function] ScriptService_DeletingDtor | void * __thiscall ScriptService_DeletingDtor(void *this, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_ScriptService
@@ -29133,6 +29723,21 @@ inline constexpr uint32_t GetNativeRegistrationTable_Slots = 18695u;
 // RVAs: retail_167=0x0036FE90, steam_167=0x0036FDD0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_SocialFeatures = 18696u;
 
+// [function] SocialFeaturesScriptHost_Construct | void SocialFeaturesScriptHost_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs SocialFeaturesScriptHost (0x00C09C6C/0x01009c64) and hooks its listener into ScriptMessageServer_Get.
+// RVAs: retail_167=0x00371020, steam_167=0x00370F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesScriptHost_Construct = 18698u;
+
+// [function] SocialFeaturesScriptHost_Destruct | void SocialFeaturesScriptHost_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructs SocialFeaturesScriptHost (0x00C09C6C/0x01009c64), unregistering its message listener and clearing singleton globals.
+// RVAs: retail_167=0x003710B0, steam_167=0x00370FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesScriptHost_Destruct = 18700u;
+
+// [function] SocialFeaturesScriptHost_DeletingDtor | void SocialFeaturesScriptHost_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_SocialFeaturesScriptHost.
+// RVAs: retail_167=0x003711C0, steam_167=0x00371100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SocialFeaturesScriptHost_DeletingDtor = 18702u;
+
 // [function] GetNativeRegistrationTable_SocialFeatures | undefined __stdcall GetNativeRegistrationTable_SocialFeatures(undefined4 * param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00374A70, steam_167=0x003749B0, ea_169=unmapped, origin_169=unmapped
@@ -29183,6 +29788,11 @@ inline constexpr uint32_t GetNativeRegistrationTable_StreamHost = 18717u;
 // RVAs: retail_167=0x00376980, steam_167=0x003766C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Swarm = 18720u;
 
+// [function] SwarmScriptHost_MessageListener_DeletingDtor | uint32_t * SwarmScriptHost_MessageListener_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk at offset +0x04 for the message-listener subobject of SwarmScriptHost (0x00C0DD54).
+// RVAs: retail_167=0x003769A0, steam_167=0x003766D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SwarmScriptHost_MessageListener_DeletingDtor = 18721u;
+
 // [function] Swarm_SetEffectHeadlineTextureOverride | uint32_t Swarm_SetEffectHeadlineTextureOverride(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_Swarm_SetEffectHeadlineTextureOverride (callers=1)
 // RVAs: retail_167=0x00376B80, steam_167=0x003768B0, ea_169=unmapped, origin_169=unmapped
@@ -29203,6 +29813,16 @@ inline constexpr uint32_t GetNativeDescriptorTypeName_ThumbnailManager = 18730u;
 // RVAs: retail_167=0x00377C70, steam_167=0x003779B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ScriptThumbnailNotifier_Construct = 18732u;
 
+// [function] ScriptThumbnailNotifier_DeletingDtor_Adj36 | uint32_t * ScriptThumbnailNotifier_DeletingDtor_Adj36(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -9 dwords (-0x24) to vt_ScriptThumbnailNotifier; s7 of vtable 0x00C0E214 is ScriptThumbnailNotifier_DeletingDtor.
+// RVAs: retail_167=0x00377CF0, steam_167=0x00377A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptThumbnailNotifier_DeletingDtor_Adj36 = 18734u;
+
+// [function] ScriptThumbnailNotifier_DeletingDtor_Adj32 | uint32_t * ScriptThumbnailNotifier_DeletingDtor_Adj32(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -8 dwords (-0x20) to vt_ScriptThumbnailNotifier; s4 of vtable 0x00C0E220 is ScriptThumbnailNotifier_DeletingDtor.
+// RVAs: retail_167=0x00377D00, steam_167=0x00377A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ScriptThumbnailNotifier_DeletingDtor_Adj32 = 18735u;
+
 // [function] ScriptThumbnailNotifier_DeletingDtor | void ScriptThumbnailNotifier_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for ScriptThumbnailNotifier
 // RVAs: retail_167=0x00377D10, steam_167=0x00377A50, ea_169=unmapped, origin_169=unmapped
@@ -29217,6 +29837,16 @@ inline constexpr uint32_t UIThumbnail_InitializeRequestDescriptor = 18741u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003794E0, steam_167=0x00379230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeRegistrationTable_ThumbnailManager = 18742u;
+
+// [function] Sims3CustomButtonFactory_Destruct | void Sims3CustomButtonFactory_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for factory vtable 0x00C0EEA8 (s4 Sims3CustomButton_Create) that calls s3al_fn_7166 and resets base vtable 0x00fbb830.
+// RVAs: retail_167=0x003794F0, steam_167=0x00379240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3CustomButtonFactory_Destruct = 18743u;
+
+// [function] Sims3CustomButtonFactory_DeletingDtor | void Sims3CustomButtonFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for factory vtable 0x00C0EEA8 (s4 Sims3CustomButton_Create) that calls s3al_fn_7166, resets base vtable 0x00fbb830, and frees self when param_1 & 1.
+// RVAs: retail_167=0x00379530, steam_167=0x00379280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Sims3CustomButtonFactory_DeletingDtor = 18745u;
 
 // [function] UiDrawable_QueryPrimaryInterface | void * __cdecl UiDrawable_QueryPrimaryInterface(void * object)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -29443,10 +30073,25 @@ inline constexpr uint32_t World_FindNearbyPointToSwimTo = 18848u;
 // RVAs: retail_167=0x003892B0, steam_167=0x00388F20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceKeyQuad_Equals = 18852u;
 
+// [function] UserToolRemoveAllRoofs_DeletingDtor | void UserToolRemoveAllRoofs_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for vtable 0x00C11910, whose s1 contains string 'UserTool/UserToolRemoveAllRoofs/RoofUndoable'.
+// RVAs: retail_167=0x00389470, steam_167=0x003890D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRemoveAllRoofs_DeletingDtor = 18857u;
+
 // [function] World_WaitForDetailedLots | void World_WaitForDetailedLots(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_WaitForDetailedLots (callers=1)
 // RVAs: retail_167=0x003894A0, steam_167=0x00389100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t World_WaitForDetailedLots = 18858u;
+
+// [function] DetailedLotMonitor_DeletingDtor_Adj8 | uint32_t * DetailedLotMonitor_DeletingDtor_Adj8(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -2 dwords (-8) to DetailedLotMonitor primary vtable 0x00C11984 (s9 DetailedLotMonitor_HasPendingLot).
+// RVAs: retail_167=0x00389540, steam_167=0x003891A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DetailedLotMonitor_DeletingDtor_Adj8 = 18860u;
+
+// [function] DetailedLotMonitor_DeletingDtor_Adj12 | uint32_t * DetailedLotMonitor_DeletingDtor_Adj12(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -3 dwords (-12) to DetailedLotMonitor primary vtable 0x00C11984 (s1 DetailedLotMonitor_PollLoadedLots).
+// RVAs: retail_167=0x00389550, steam_167=0x003891B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DetailedLotMonitor_DeletingDtor_Adj12 = 18861u;
 
 // [function] SimMsgCASFreeBuilder_DeletingDtor | void SimMsgCASFreeBuilder_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[0] DeletingDtor for SimMsgCASFreeBuilder
@@ -29462,6 +30107,11 @@ inline constexpr uint32_t SimMsgCASFreeBuilder_Create = 18866u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00389710, steam_167=0x00389370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DetailedLotMonitor_HasPendingLot = 18867u;
+
+// [function] DetailedLotMonitor_DeletingDtor | void DetailedLotMonitor_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for DetailedLotMonitor tearing down vtables 0x00C11984, 0x00C11978, and 0x00C11968 and releasing offset +0x24.
+// RVAs: retail_167=0x00389770, steam_167=0x003893D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DetailedLotMonitor_DeletingDtor = 18868u;
 
 // [function] World_CanSeePoint | uint32_t World_CanSeePoint(float *param_1,float *param_2,int param_3,int param_4)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_World_CanSeePointImpl (callers=1)
@@ -29577,6 +30227,16 @@ inline constexpr uint32_t ShaderBytecode_HasGpuObject = 18994u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00399BE0, steam_167=0x00399810, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ShaderBytecode_CreatePixelObject = 18995u;
+
+// [function] ShaderBytecode_DeletingDtor | void ShaderBytecode_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for ShaderBytecode vtable 0x00C16898 freeing the bytecode buffer at offset +8 via GeneralAllocator_Free.
+// RVAs: retail_167=0x00399C40, steam_167=0x00399870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderBytecode_DeletingDtor = 18996u;
+
+// [function] ShaderBytecode_Construct | void ShaderBytecode_Construct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Copy constructor for ShaderBytecode vtable 0x00C16898 called by VertexShader_Alloc and PixelShader_Alloc.
+// RVAs: retail_167=0x00399C80, steam_167=0x003998B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ShaderBytecode_Construct = 18997u;
 
 // [function] VertexShader_DeletingDtor | void * __thiscall VertexShader_DeletingDtor(void *this, uint32_t flags)
 // [verified: disassembly] Scalar deleting destructor in VertexShader_vtable
@@ -30177,6 +30837,11 @@ inline constexpr uint32_t Sims3WebKitCookie_DeletingDtor = 19681u;
 // Wave 74: Exclusive slot 3 scalar deleting destructor of vt_Services_CsvFile.
 // RVAs: retail_167=0x003C9060, steam_167=0x003C8EF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Services_CsvFile_DeletingDtor = 19689u;
+
+// [function] Services_CsvFile_Adj8_DeletingDtor | void Services_CsvFile_Adj8_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 4 scalar deleting destructor of vt_Services_CsvFile_Adj8.
+// RVAs: retail_167=0x003C9070, steam_167=0x003C8F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Services_CsvFile_Adj8_DeletingDtor = 19690u;
 
 // [function] HttpClient_InitResponseStream | int * HttpClient_InitResponseStream(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/HttpClient/mpResponseStream
@@ -31093,6 +31758,16 @@ inline constexpr uint32_t Sims3CustomProxyControl_Create = 20299u;
 // RVAs: retail_167=0x00A788F0, steam_167=0x003E3EB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ves_icall_System_IO_InotifyWatcher_AddWatch = 20305u;
 
+// [function] GlowModulateEffect_DeletingDtor_Adj4 | uint32_t * GlowModulateEffect_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -1 dword (-4) to vt_GlowModulateEffect; s8 of vtable 0x00C1CA78 is GlowModulateEffect_DeletingDtor.
+// RVAs: retail_167=0x003E4410, steam_167=0x003E3FD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GlowModulateEffect_DeletingDtor_Adj4 = 20310u;
+
+// [function] GlowModulateEffect_DeletingDtor_Adj16 | uint32_t * GlowModulateEffect_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -4 dwords (-16) to vt_GlowModulateEffect; s28 of vtable 0x00C1CA28 is GlowModulateEffect_DeletingDtor.
+// RVAs: retail_167=0x003E4430, steam_167=0x003E3FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GlowModulateEffect_DeletingDtor_Adj16 = 20312u;
+
 // [function] GlowModulateEffect_Create | uint32_t * GlowModulateEffect_Create(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::GlowModulateEffect'
 // RVAs: retail_167=0x003E4470, steam_167=0x003E4030, ea_169=unmapped, origin_169=unmapped
@@ -31102,6 +31777,16 @@ inline constexpr uint32_t GlowModulateEffect_Create = 20315u;
 // Wave 73: Scalar deleting destructor for vt_GlowModulateEffect.
 // RVAs: retail_167=0x003E44C0, steam_167=0x003E4080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GlowModulateEffect_DeletingDtor = 20316u;
+
+// [function] GrowEffect_DeletingDtor_Adj4 | uint32_t * GrowEffect_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -1 dword (-4) to vt_GrowEffect; s8 of vtable 0x00C1CC18 is GrowEffect_DeletingDtor.
+// RVAs: retail_167=0x003E4600, steam_167=0x003E41F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GrowEffect_DeletingDtor_Adj4 = 20325u;
+
+// [function] GrowEffect_DeletingDtor_Adj16 | uint32_t * GrowEffect_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -4 dwords (-16) to vt_GrowEffect; s28 of vtable 0x00C1CBC8 is GrowEffect_DeletingDtor.
+// RVAs: retail_167=0x003E4620, steam_167=0x003E4210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GrowEffect_DeletingDtor_Adj16 = 20327u;
 
 // [function] GrowEffect_Construct | void GrowEffect_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for GrowEffect (primary vtable vt_GrowEffect at 0x00C1CC30)
@@ -31128,6 +31813,11 @@ inline constexpr uint32_t HeadlineManagerService_Shutdown = 20336u;
 // RVAs: retail_167=0x003E48B0, steam_167=0x003E44A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HeadlineManagerService_GetDependencies = 20337u;
 
+// [function] HeadlineManagerService_DeletingDtor_Adj16 | uint32_t * HeadlineManagerService_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -4 dwords (-16) to vt_HeadlineManagerService; s6 of vtable 0x00C1CD64 is HeadlineManagerService_DeletingDtor.
+// RVAs: retail_167=0x003E48C0, steam_167=0x003E44B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HeadlineManagerService_DeletingDtor_Adj16 = 20338u;
+
 // [function] HeadlineManagerService_DeletingDtor | void * __thiscall HeadlineManagerService_DeletingDtor(void *this, uint32_t flags)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::DeletingDtor (slot 2) in vt_HeadlineManagerService
 // RVAs: retail_167=0x003E48D0, steam_167=0x003E44C0, ea_169=unmapped, origin_169=unmapped
@@ -31152,6 +31842,11 @@ inline constexpr uint32_t IconButton_DeletingDtor_Adj4 = 20348u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] EA class factory tagged 'UI/UTFWin/Sims3::UI::IconButton'
 // RVAs: retail_167=0x003E50E0, steam_167=0x003E4CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IconButton_Create = 20353u;
+
+// [function] IconDrawable_DeletingDtor_Adj4 | uint32_t * IconDrawable_DeletingDtor_Adj4(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor thunk adjusting this by -4 (in_ECX - 1) and writing vt_IconDrawable before tearing down base vtable 0x00BBC4E8.
+// RVAs: retail_167=0x003E5400, steam_167=0x003E4FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t IconDrawable_DeletingDtor_Adj4 = 20369u;
 
 // [function] IconDrawable_DeletingDtor | void IconDrawable_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_IconDrawable.
@@ -31213,6 +31908,11 @@ inline constexpr uint32_t UITextureResource_VSlot3 = 20438u;
 // RVAs: retail_167=0x003E78A0, steam_167=0x003E74B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UILayoutFactory_VSlot15 = 20442u;
 
+// [function] UITextureResource_DeletingDtor_Adj8 | uint32_t * UITextureResource_DeletingDtor_Adj8(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor thunk adjusting ECX by -2 dwords (-8) to UITextureResource primary vtable 0x00C1D81C written by UITextureResource_FromImage.
+// RVAs: retail_167=0x003E79E0, steam_167=0x003E75F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UITextureResource_DeletingDtor_Adj8 = 20447u;
+
 // [function] DDSStream_Alloc | void DDSStream_Alloc(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/Texture/DDSStream'
 // RVAs: retail_167=0x003E7A50, steam_167=0x003E7660, ea_169=unmapped, origin_169=unmapped
@@ -31222,6 +31922,16 @@ inline constexpr uint32_t DDSStream_Alloc = 20450u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UI/Texture'
 // RVAs: retail_167=0x003E7BD0, steam_167=0x003E77E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UITexture_Alloc = 20451u;
+
+// [function] UiHostedLayout_Construct | void UiHostedLayout_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for UiHostedLayout vtable 0x00C1D894 calling UiHostedLayout_Initialize, called by IC_UIManager_LoadLayoutImpl.
+// RVAs: retail_167=0x003E7F20, steam_167=0x003E7B30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiHostedLayout_Construct = 20455u;
+
+// [function] UITextureResource_DeletingDtor | void UITextureResource_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for UITextureResource vtables 0x00C1D81C/0x00C1D804 destroying the owned object at offset +0x40.
+// RVAs: retail_167=0x003E8110, steam_167=0x003E7D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UITextureResource_DeletingDtor = 20458u;
 
 // [function] UILayoutFactory_VSlot5
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[5] method for UILayoutFactory
@@ -31257,6 +31967,16 @@ inline constexpr uint32_t UTFWinImage_Alloc = 20477u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[0] method for UILayoutFactory
 // RVAs: retail_167=0x003E8F60, steam_167=0x003E8C90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UILayoutFactory_VSlot0 = 20480u;
+
+// [function] UiHostedLayout_Destruct | void UiHostedLayout_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for UiHostedLayout vtable 0x00C1D894 unlinking list pointers at +0xa8/+0xac and removing entry from _DAT_011668cc.
+// RVAs: retail_167=0x003E8F80, steam_167=0x003E8CB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiHostedLayout_Destruct = 20481u;
+
+// [function] UiHostedLayout_DeletingDtor | void UiHostedLayout_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 1 scalar deleting destructor of vt_UiHostedLayout.
+// RVAs: retail_167=0x003E9170, steam_167=0x003E8EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UiHostedLayout_DeletingDtor = 20484u;
 
 // [function] StringBinder_InitStringBuffer | uint32_t StringBinder_InitStringBuffer(uint32_t param_1,void *param_2,int *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates UI/StringBinder/mpStringBuffer
@@ -31753,6 +32473,11 @@ inline constexpr uint32_t Sacs_ClipPattern_Destruct = 20841u;
 // RVAs: retail_167=0x003F6F20, steam_167=0x003F7660, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Sacs_ClipPattern_DeletingDtor = 20851u;
 
+// [function] SacsCreatePropNode_DeletingDtor | void SacsCreatePropNode_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for SacsCreatePropNode vtable 0x00C20068 releasing sub-objects at +0x50 and +0x54.
+// RVAs: retail_167=0x003F6F70, steam_167=0x003F76B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsCreatePropNode_DeletingDtor = 20853u;
+
 // [function] JazzDecisionNode_ReadTargets
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003F6FC0, steam_167=0x003F7700, ea_169=unmapped, origin_169=unmapped
@@ -31978,6 +32703,11 @@ inline constexpr uint32_t SacsParameterDefinition_Delete = 20954u;
 // RVAs: retail_167=0x003FD5B0, steam_167=0x003FD9F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsState_SetOneShotFlag = 20955u;
 
+// [function] SacsState_DeletingDtor | void SacsState_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for SacsState (vtable 0x00C2044C); releases sub-object at in_ECX[0xe], frees buffers in_ECX[0xb] and in_ECX[0xf], and resets base vtable.
+// RVAs: retail_167=0x003FD5F0, steam_167=0x003FDA30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsState_DeletingDtor = 20956u;
+
 // [function] SacsState_ApplyAuthoredFlagMask | undefined __thiscall SacsState_ApplyAuthoredFlagMask(void * this, uint param_1, uint param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003FD650, steam_167=0x003FDA90, ea_169=unmapped, origin_169=unmapped
@@ -32002,6 +32732,11 @@ inline constexpr uint32_t JazzMachine_ResourceType = 20965u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[16] method for SacsStateFactory
 // RVAs: retail_167=0x003FDAB0, steam_167=0x003FDE90, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsStateFactory_VSlot16 = 20966u;
+
+// [function] SacsState_Construct | void SacsState_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs a SacsState object (vtable 0x00C2044C), evidenced by allocator tag SACS/State/mTransitions.
+// RVAs: retail_167=0x003FDAC0, steam_167=0x003FDEA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsState_Construct = 20967u;
 
 // [function] SacsStateFactory_VSlot13
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive IResourceFactory vtable[13] method for SacsStateFactory
@@ -32177,6 +32912,11 @@ inline constexpr uint32_t WordToWordSetMap_InsertUnique = 21020u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x003FF380, steam_167=0x003FF8C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SacsBranchMap_FindOrCreateDecisionSet = 21021u;
+
+// [function] SacsSelectNodeBase_Construct | void SacsSelectNodeBase_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs a SacsSelectNodeBase instance (vtable 0x00C20D80), evidenced by tag SACS/SelectNodeBase/mTargets and callers SacsSelectOnParameterNodeFactory_VSlot13 and SacsSelectOnDestinationNodeFactory_VSlot13.
+// RVAs: retail_167=0x003FF660, steam_167=0x003FF9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SacsSelectNodeBase_Construct = 21022u;
 
 // [function] SacsBranchNode_ReadMatchGroups
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -32638,6 +33378,11 @@ inline constexpr uint32_t RoutingFootprint_WriteBase = 21199u;
 // RVAs: retail_167=0x004072E0, steam_167=0x004077A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoutingFootprint_ReadBase = 21200u;
 
+// [function] Footprint_Destruct | void Footprint_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Base destructor for Footprint (vtable 0x00C215F0); tears down member containers at in_ECX[9..10] and decrements refcount on in_ECX[8].
+// RVAs: retail_167=0x004075E0, steam_167=0x00407AA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Footprint_Destruct = 21204u;
+
 // [function] LotFloorFootprint_Destruct | void LotFloorFootprint_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys LotFloorFootprint (writes vt_LotFloorFootprint -> base vtable)
 // RVAs: retail_167=0x00407840, steam_167=0x00407D00, ea_169=unmapped, origin_169=unmapped
@@ -32657,6 +33402,16 @@ inline constexpr uint32_t World_IsWallVertexACorner = 21228u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destroys LotWallFootprint (writes vt_LotWallFootprint -> base vtable)
 // RVAs: retail_167=0x0040B420, steam_167=0x0040B7E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotWallFootprint_Destruct = 21229u;
+
+// [function] ObjectFootprint_Destruct | void ObjectFootprint_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys ObjectFootprint, tearing down vtable 0x00BEC8D0 through intermediate base 0x01021B20 and Footprint base 0x010215F0; called by FootprintIface_FEB970_DeletingDtor.
+// RVAs: retail_167=0x0040BF90, steam_167=0x0040C2E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectFootprint_Destruct = 21240u;
+
+// [function] ObjectFootprint_Construct | void ObjectFootprint_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs ObjectFootprint (type 3) via Footprint_MidCtor and installs vtable 0x00BEC8D0; called by Routing_ObjectFootprint_Construct and ObjectFootprint_Alloc.
+// RVAs: retail_167=0x0040C430, steam_167=0x0040C780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ObjectFootprint_Construct = 21248u;
 
 // [function] SlotPlacement_MatchesProductFlags | bool __thiscall SlotPlacement_MatchesProductFlags(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -33103,6 +33858,11 @@ inline constexpr uint32_t AnimatedStairsBody_Transition = 22061u;
 // RVAs: retail_167=0x00454B90, steam_167=0x004555E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AnimatedStairsBody_Begin = 22064u;
 
+// [function] VehicleBody_Destruct | void VehicleBody_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys VehicleBody (vtable 0x00C28830), unregistering in_ECX[0x32] via in_ECX[5] slot 0x78 and freeing string/container buffers.
+// RVAs: retail_167=0x00458F60, steam_167=0x00459890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t VehicleBody_Destruct = 22131u;
+
 // [function] VehicleBody_Construct | void VehicleBody_Construct(uint32_t param_1,uint32_t param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for VehicleBody (vtable 0x00C287C8, EASTL tag 'Locomotion/VehicleBody/{Cruise,Decelerate}')
 // RVAs: retail_167=0x004597D0, steam_167=0x0045A100, ea_169=unmapped, origin_169=unmapped
@@ -33468,6 +34228,11 @@ inline constexpr uint32_t SIGS_ExchangeError_Construct = 22743u;
 // RVAs: retail_167=0x0047CF80, steam_167=0x0047DAF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_ves_icall_System_Environment_get_Platform = 22749u;
 
+// [function] SIGS_InstallWaitJob_DeletingDtor | void SIGS_InstallWaitJob_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_SIGS_InstallWaitJob.
+// RVAs: retail_167=0x0047DDF0, steam_167=0x0047E8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_InstallWaitJob_DeletingDtor = 22774u;
+
 // [function] SIGS_InstallWaitJob_Construct | void SIGS_InstallWaitJob_Construct(int *param_1)
 // Wave 82: engine ctors (Route/Shader/Audio/SIGS/Swarm): Slash-tagged constructor for SIGS_InstallWaitJob.
 // RVAs: retail_167=0x0047DE30, steam_167=0x0047E930, ea_169=unmapped, origin_169=unmapped
@@ -33673,6 +34438,16 @@ inline constexpr uint32_t SIGS_FolderManager_Destruct = 23009u;
 // RVAs: retail_167=0x00487CE0, steam_167=0x00488910, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SIGS_FolderManager_DeletingDtor = 23010u;
 
+// [function] TSLHost_FolderManager_Construct | void TSLHost_FolderManager_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs base SIGS_FolderManager_Construct(0,0,1), installs vt_TSLHost_FolderManager (0x00C2E948) and secondary vtable 0x00C2E944, and stores the global pointer at 0x011DA734.
+// RVAs: retail_167=0x00487D00, steam_167=0x00488930, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TSLHost_FolderManager_Construct = 23011u;
+
+// [function] TSLHost_FolderManager_DeletingDtor | void TSLHost_FolderManager_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for vt_TSLHost_FolderManager (0x00C2E948) that clears 0x011DA734, calls SIGS_FolderManager_Destruct, and conditionally frees.
+// RVAs: retail_167=0x00487D70, steam_167=0x004889A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TSLHost_FolderManager_DeletingDtor = 23014u;
+
 // [function] SIGS_KeyMapToProxy_Construct | void SIGS_KeyMapToProxy_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for SIGS_KeyMapToProxy (vtable 0x00C2B77C, EASTL tag 'SIGS/KeyMapToProxy/mKeyMap')
 // RVAs: retail_167=0x00487DB0, steam_167=0x004889E0, ea_169=unmapped, origin_169=unmapped
@@ -33703,10 +34478,25 @@ inline constexpr uint32_t OnlineInformationManager_HandleDownload_Exchange = 230
 // RVAs: retail_167=0x00489810, steam_167=0x0048A440, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationManager_HandleDownload_Store = 23027u;
 
+// [function] CsvFile_Construct | void CsvFile_Construct(short *param_1,uint32_t *param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CsvFile base object (vtable 0x00C2F220) with allocator tags Services/CsvFile/mFilename, mCryptoAux, and mColumnLabelMap.
+// RVAs: retail_167=0x00489980, steam_167=0x0048A5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_Construct = 23028u;
+
 // [function] IntrusiveRefCount_IncrementMinus4_889AF0 | int __fastcall IntrusiveRefCount_IncrementMinus4_889AF0(int interfacePointer)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00489AF0, steam_167=0x0048A720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t IntrusiveRefCount_IncrementMinus4_889AF0 = 23031u;
+
+// [function] CsvFile_Destruct | void CsvFile_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys CsvFile base object (vtable 0x00C2F220), releasing the refcounted pointer at in_ECX[0x13] and clearing its column label hash map.
+// RVAs: retail_167=0x00489B00, steam_167=0x0048A730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_Destruct = 23032u;
+
+// [function] CsvFile_DeletingDtor | void CsvFile_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_CsvFile.
+// RVAs: retail_167=0x00489BB0, steam_167=0x0048A7E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_DeletingDtor = 23033u;
 
 // [function] SIGS_CsvValueDatabase_Construct | void SIGS_CsvValueDatabase_Construct(uint32_t param_1,uint32_t *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for SIGS_CsvValueDatabase (vtable 0x00C2F298, EASTL tag 'Services/CsvFile/{mValueDatabase,mCachedKey}')
@@ -33722,6 +34512,11 @@ inline constexpr uint32_t SIGS_CsvValueDatabase_DeletingDtor = 23038u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_OnlineInformationService
 // RVAs: retail_167=0x00489DE0, steam_167=0x0048AA10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t OnlineInformationService_Init = 23039u;
+
+// [function] CsvFile_CopyConstruct | void CsvFile_CopyConstruct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Copy-constructs CsvFile base object (vtable 0x00C2F220) copying string/map fields at +0x0c/+0x1c/+0x2c and incrementing refcount at +0x4c; called by SIGS_CsvValueDatabase_ConstructFromParam.
+// RVAs: retail_167=0x0048A070, steam_167=0x0048ACA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_CopyConstruct = 23040u;
 
 // [function] OnlineInformationManager_DownloadChallengeManifest | uint32_t OnlineInformationManager_DownloadChallengeManifest(uint32_t param_1,void *param_2,void *param_3,void *param_4,int param_5,void *param_6,void *param_7,uint32_t param_8,int *param_9,void *param_10,void *param_11)
 // Wave 77-79: Globally-unique slash tag 'SIGS/OnlineInformationManager/DownloadChallengeManifest/webServicesUrl'.
@@ -33827,6 +34622,11 @@ inline constexpr uint32_t MsImaAdcPCM_Alloc = 23295u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/AVIParser chunk & chunk-buffer
 // RVAs: retail_167=0x0049ADE0, steam_167=0x0049B8F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AVIParser_AllocChunkBuffer = 23298u;
+
+// [function] SIGS_VideoFrameResampler_DeletingDtor | void SIGS_VideoFrameResampler_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for vt_SIGS_VideoFrameResampler (0x00C32120); frees in_ECX[2] and conditionally frees this when (param_1 & 1) != 0.
+// RVAs: retail_167=0x0049C180, steam_167=0x0049CC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SIGS_VideoFrameResampler_DeletingDtor = 23310u;
 
 // [function] VideoConverter_CreateDecoder | uint32_t VideoConverter_CreateDecoder(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocates SIGS/VideoConverter OutputFile & MovieDecoder
@@ -34102,6 +34902,11 @@ inline constexpr uint32_t AudioInstrumentBankFactory_VSlot9 = 23967u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/Playlist'
 // RVAs: retail_167=0x004B9A80, steam_167=0x004BACF0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Playlist_Alloc = 23972u;
+
+// [function] AudioSubmix_Construct | void AudioSubmix_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs an AudioSubmix instance (vtable 0x00C3BF28) with tag Audio/Submix; called by AudioSubmix_Alloc.
+// RVAs: retail_167=0x004BA9C0, steam_167=0x004BBF00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioSubmix_Construct = 23993u;
 
 // [function] AudioSubmix_Alloc | uint32_t AudioSubmix_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Audio/Submix'
@@ -37038,6 +37843,11 @@ inline constexpr uint32_t SimComponent_LoadModelAndSetBoundsOverride = 26137u;
 // RVAs: retail_167=0x0054F610, steam_167=0x00550C00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CASUtils_SetBodyShapeInGameObject = 26139u;
 
+// [function] SimComponent_Destruct | void SimComponent_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for vt_SimComponent (0x00C45088); posts render message 0x732f79fd and calls SimService_Get.
+// RVAs: retail_167=0x0054FA30, steam_167=0x00550FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimComponent_Destruct = 26141u;
+
 // [function] SimComponent_RegisterEvents
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] ComponentDescriptor[1] (RegisterEvents) for SimComponent
 // RVAs: retail_167=0x0054FB80, steam_167=0x00551130, ea_169=unmapped, origin_169=unmapped
@@ -37853,6 +38663,11 @@ inline constexpr uint32_t CameraPoseLerp_Construct = 26584u;
 // RVAs: retail_167=0x005627B0, steam_167=0x00563E50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraPoseLerp_Begin = 26591u;
 
+// [function] CameraController_Destruct | void CameraController_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Non-deleting destructor for vt_CameraController (0x00C45C10); releases in_ECX[0xd] and resets base vtables 0x0102bba4 and 0x00fa2b80.
+// RVAs: retail_167=0x00562B60, steam_167=0x00564200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraController_Destruct = 26603u;
+
 // [function] CameraInput_CollectRateAndImpulse | void __thiscall CameraInput_CollectRateAndImpulse(void *this,float *rateOutput,float *impulseOutput)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00562C90, steam_167=0x00564330, ea_169=unmapped, origin_169=unmapped
@@ -37867,6 +38682,11 @@ inline constexpr uint32_t CameraPoseLerp_TickCubicEaseOut = 26608u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x005635C0, steam_167=0x00564C60, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CameraController_ConstructInputSubscription = 26612u;
+
+// [function] CameraController_DeletingDtor | void CameraController_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor in slot 2 of vt_CameraController (0x00C45C10); releases in_ECX[0xd], resets base vtables, and conditionally frees this when (param_1 & 1) != 0.
+// RVAs: retail_167=0x00563630, steam_167=0x00564CD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraController_DeletingDtor = 26613u;
 
 // [function] MainCamera_SetInputEnabled | void __thiscall MainCamera_SetInputEnabled(void *this,char param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -37927,6 +38747,11 @@ inline constexpr uint32_t CameraManager_LoadRotationPreferences = 26714u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0056A080, steam_167=0x0056B850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WorldCamera_GetScreenQueryCamera = 26716u;
+
+// [function] CameraService_DeletingDtor_Adj16 | uint32_t * CameraService_DeletingDtor_Adj16(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Adjustor (-0x10) deleting destructor in slot 0 of vt_CameraService_Adj16 (0x00C460EC); restores vt_CameraService, clears _DAT_011ea400, calls Object_ResetBaseVtable, and conditionally frees the adjusted pointer.
+// RVAs: retail_167=0x0056A0C0, steam_167=0x0056B890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CameraService_DeletingDtor_Adj16 = 26717u;
 
 // [function] CameraService_Construct | void * __thiscall CameraService_Construct(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for CameraService (vt 0x00C460F4)
@@ -38358,6 +39183,11 @@ inline constexpr uint32_t Crypto_VerifySignature = 27330u;
 // RVAs: retail_167=0x00594DC0, steam_167=0x00596590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DatabaseProtectedPackage_Alloc = 27338u;
 
+// [function] DatabaseProtectedPackage_RefCounted_DeletingDtor | uint32_t * DatabaseProtectedPackage_RefCounted_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable (+0x04) deleting-dtor thunk for DatabaseProtectedPackage: adjusts ECX by -4, restores vt_DatabaseProtectedPackage and 0x01049d94, frees buffer, calls PackedFileProvider_Destruct, and conditionally frees via s3al_fn_7099.
+// RVAs: retail_167=0x00594E50, steam_167=0x00596620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DatabaseProtectedPackage_RefCounted_DeletingDtor = 27339u;
+
 // [function] DatabaseProtectedPackage_DeletingDtor | void DatabaseProtectedPackage_DeletingDtor(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Scalar deleting destructor for DatabaseProtectedPackage (vtable 0x00C49DA8)
 // RVAs: retail_167=0x00594E60, steam_167=0x00596630, ea_169=unmapped, origin_169=unmapped
@@ -38577,6 +39407,11 @@ inline constexpr uint32_t LibraryBin_AddPackageAndClassifyProvenance = 27554u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] IService::Init (slot 4) in vt_ExportBinService
 // RVAs: retail_167=0x005A5930, steam_167=0x005A72D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ExportBinService_Init = 27558u;
+
+// [function] ExportResourceFactory_DeletingDtor | void ExportResourceFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for ExportResourceFactory (slot 0 of vtable 0x00C4C3B0 with s7 ExportResourceFactory_CreateResource and s13 BaseExportResource_Create): resets vptr to 0x0104c3b0, calls s3al_fn_17767, and conditionally frees via s
+// RVAs: retail_167=0x005A5BD0, steam_167=0x005A7570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ExportResourceFactory_DeletingDtor = 27565u;
 
 // [function] BaseExportResource_Construct | void BaseExportResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor installing vt_BaseExportResource (ResourceSystem/BaseExportResource)
@@ -38828,6 +39663,11 @@ inline constexpr uint32_t DownloadContent_ExportProductPreset = 27880u;
 // RVAs: retail_167=0x005C34A0, steam_167=0x005C4C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SimExportCallbackHandler_Construct = 27889u;
 
+// [function] SimExportCallbackHandler_Destruct | void SimExportCallbackHandler_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys SimExportCallbackHandler (vtable 0x00C50868), freeing string/vector buffers and releasing in_ECX[10].
+// RVAs: retail_167=0x005C3560, steam_167=0x005C4D40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t SimExportCallbackHandler_Destruct = 27891u;
+
 // [function] DwordVector_ResizePreservingPrefix | undefined __thiscall DwordVector_ResizePreservingPrefix(void * this, uint requestedCount, undefined4 * defaultValue)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0082A4E0, steam_167=0x005C5280, ea_169=unmapped, origin_169=unmapped
@@ -39032,6 +39872,11 @@ inline constexpr uint32_t BackupFilesList_RebuildList = 28080u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for CsvFile_ValueDbReader (vtable 0x00C525C8, EASTL tag 'Services/CsvFile/mValueDatabase')
 // RVAs: retail_167=0x005D3B90, steam_167=0x005D55E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CsvFile_ValueDbReader_Construct = 28085u;
+
+// [function] CsvFile_ValueDbReader_RefCounted_DeletingDtor | uint32_t * CsvFile_ValueDbReader_RefCounted_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable (+0x08) deleting-dtor thunk for CsvFile_ValueDbReader: adjusts ECX by -8, restores vt_CsvFile_ValueDbReader and 0x010525b8, tears down intrusive list members, and conditionally frees via Memory_FreeIfNonNull.
+// RVAs: retail_167=0x005D3C10, steam_167=0x005D5660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CsvFile_ValueDbReader_RefCounted_DeletingDtor = 28086u;
 
 // [function] CsvFile_ValueDbReader_DeletingDtor | void CsvFile_ValueDbReader_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_CsvFile_ValueDbReader.
@@ -39283,6 +40128,16 @@ inline constexpr uint32_t InGameAdService_Create = 28464u;
 // RVAs: retail_167=0x0033E750, steam_167=0x005E6220, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Vector16_EraseRange = 28485u;
 
+// [function] InGameAdFactory_Construct | void InGameAdFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for InGameAdFactory (called by RendererAndSlotFactories_Register): calls TextureFactory_Ctor, installs vtable 0x01054920, and sets resource type id 0x8ffb80f6.
+// RVAs: retail_167=0x005E5150, steam_167=0x005E6900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InGameAdFactory_Construct = 28492u;
+
+// [function] InGameAdFactory_DeletingDtor | void InGameAdFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for InGameAdFactory (slot 0 of vtable 0x00C54920): restores vtable 0x01054920, calls TextureFactory_Destruct, and conditionally frees via s3al_fn_7099.
+// RVAs: retail_167=0x005E5170, steam_167=0x005E6920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InGameAdFactory_DeletingDtor = 28493u;
+
 // [function] InGameAd_Create | uint32_t * InGameAd_Create(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Renderer/TextureResource/InGameAd'
 // RVAs: retail_167=0x005E51A0, steam_167=0x005E6950, ea_169=unmapped, origin_169=unmapped
@@ -39383,10 +40238,25 @@ inline constexpr uint32_t Sims3WebKitAllocator_Create = 28661u;
 // RVAs: retail_167=0x005EDD00, steam_167=0x005EF3F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SSLCertificate_Alloc = 28664u;
 
+// [function] TextWrapperGlyphProxy_Destruct | void TextWrapperGlyphProxy_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys the TextWrapper glyph proxy (vtable 0x00C560DC), tearing down and freeing any owned 0x128-byte EAText_GlyphTextureMap and clearing _DAT_011eb3e8.
+// RVAs: retail_167=0x005EF620, steam_167=0x005F0D80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextWrapperGlyphProxy_Destruct = 28735u;
+
 // [function] GetNativeDescriptorTypeName_Field4 | undefined4 __fastcall GetNativeDescriptorTypeName_Field4(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x001360C0, steam_167=0x005F0DE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GetNativeDescriptorTypeName_Field4 = 28736u;
+
+// [function] TextWrapperGlyphProxy_Construct | void TextWrapperGlyphProxy_Construct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs the TextWrapper glyph proxy (vtable 0x00C560DC) with tag 'TextWrapper: Glyph Proxy', allocating an EAText_GlyphTextureMap if none is supplied.
+// RVAs: retail_167=0x005EFA70, steam_167=0x005F11C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextWrapperGlyphProxy_Construct = 28748u;
+
+// [function] TextWrapperGlyphProxy_DeletingDtor | void TextWrapperGlyphProxy_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_TextWrapperGlyphProxy.
+// RVAs: retail_167=0x005EFB40, steam_167=0x005F1290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TextWrapperGlyphProxy_DeletingDtor = 28749u;
 
 // [function] FontServerProxy_Destruct | void FontServerProxy_Destruct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor for FontServerProxy (vtable 0x00C561E8)
@@ -39473,6 +40343,11 @@ inline constexpr uint32_t AccountManager_AddEntitlementData = 29620u;
 // RVAs: retail_167=0x0061A1A0, steam_167=0x0061B870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Crossroads_BadgeManager_AddBadge = 29631u;
 
+// [function] BlazeWalBuildBlazeFriendsListThread_Construct | void BlazeWalBuildBlazeFriendsListThread_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs BlazeWalBuildBlazeFriendsListThread and installs primary vtable 0x00C59B7C and secondary vtable 0x00C59B78.
+// RVAs: retail_167=0x0061A740, steam_167=0x0061BE10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalBuildBlazeFriendsListThread_Construct = 29637u;
+
 // [function] BlazeWalQueryMessages_Construct | void BlazeWalQueryMessages_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,uint32_t param_12,uint32_t param_13,uint32_t param_14,uint32_t param_15,uint32_t param_16,char *param_17,char *param_18,char *param_19,uint32_t param_20,uint32_t param_21,uint32_t param_22)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for BlazeWalQueryMessages (vtable 0x00C59BC8, EASTL tag 'SIGS/Crossroads/BlazeWalQueryMessages')
 // RVAs: retail_167=0x0061A7F0, steam_167=0x0061BEC0, ea_169=unmapped, origin_169=unmapped
@@ -39483,10 +40358,20 @@ inline constexpr uint32_t BlazeWalQueryMessages_Construct = 29640u;
 // RVAs: retail_167=0x0061AA10, steam_167=0x0061C0E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BlazeWalQueryMessages_Destruct = 29641u;
 
+// [function] BlazeWalStartPassportDownloadThread_Construct | void BlazeWalStartPassportDownloadThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs BlazeWalStartPassportDownloadThread (called by PassportManager_AcceptHostMySimInvite) and installs vtable 0x00C59BD4/0x00C59BD0.
+// RVAs: retail_167=0x0061AA70, steam_167=0x0061C140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalStartPassportDownloadThread_Construct = 29642u;
+
 // [function] PassportStartSimUpload_Construct | void PassportStartSimUpload_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,char *param_10,char *param_11,char *param_12,uint32_t param_13,uint32_t param_14,uint32_t param_15,uint32_t param_16)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for PassportStartSimUpload (vtable 0x00C59C24, EASTL tag 'SIGS/Crossroads/PassportManager/StartSimUpload')
 // RVAs: retail_167=0x0061AB10, steam_167=0x0061C1E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PassportStartSimUpload_Construct = 29644u;
+
+// [function] BlazeWalPassportRejectInviteThread_Construct | void BlazeWalPassportRejectInviteThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs BlazeWalPassportRejectInviteThread (called by PassportManager_RejectPassportInvite) and installs vtable 0x00C59C48/0x00C59C44.
+// RVAs: retail_167=0x0061ADC0, steam_167=0x0061C490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalPassportRejectInviteThread_Construct = 29647u;
 
 // [function] BlazeWalQueryMessages_DeletingDtor | uint32_t * BlazeWalQueryMessages_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 2 scalar deleting destructor of vt_BlazeWalQueryMessages.
@@ -39498,20 +40383,50 @@ inline constexpr uint32_t BlazeWalQueryMessages_DeletingDtor = 29672u;
 // RVAs: retail_167=0x0061B0B0, steam_167=0x0061C780, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BlazeWal_QueryMessages = 29675u;
 
+// [function] BlazeWalQueryMessagesThread_DeletingDtor | void BlazeWalQueryMessagesThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for BlazeWalQueryMessagesThread (vtable 0x00C59B58); frees buffer in_ECX[5] and calls thread base destructor s3al_fn_23175.
+// RVAs: retail_167=0x0061B140, steam_167=0x0061C810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalQueryMessagesThread_DeletingDtor = 29676u;
+
 // [function] BlazeWal_PurgeMessage | void BlazeWal_PurgeMessage(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze WAL /messaging/purgeMessages single message request
 // RVAs: retail_167=0x0061B180, steam_167=0x0061C850, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BlazeWal_PurgeMessage = 29677u;
+
+// [function] BlazeWalPurgeMessageThread_DeletingDtor | void BlazeWalPurgeMessageThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for BlazeWalPurgeMessageThread (vtable 0x00C59B64); frees buffer in_ECX[5] and calls thread base destructor s3al_fn_23175.
+// RVAs: retail_167=0x0061B220, steam_167=0x0061C8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalPurgeMessageThread_DeletingDtor = 29678u;
 
 // [function] BlazeWal_PurgeAllMessages | void BlazeWal_PurgeAllMessages(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Blaze WAL /messaging/purgeMessages flag=0 request
 // RVAs: retail_167=0x0061B260, steam_167=0x0061C930, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BlazeWal_PurgeAllMessages = 29679u;
 
+// [function] BlazeWalPurgeAllMessagesThread_DeletingDtor | void BlazeWalPurgeAllMessagesThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor for BlazeWalPurgeAllMessagesThread (vtable 0x00C59B70); frees buffer in_ECX[5] and calls thread base destructor s3al_fn_23175.
+// RVAs: retail_167=0x0061B2F0, steam_167=0x0061C9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalPurgeAllMessagesThread_DeletingDtor = 29680u;
+
+// [function] BlazeWalBuildBlazeFriendsListThread_DeletingDtor | void BlazeWalBuildBlazeFriendsListThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for BlazeWalBuildBlazeFriendsListThread resetting vtable 0x00C59B7C/0x00C59B78 and freeing when param_1 & 1.
+// RVAs: retail_167=0x0061B330, steam_167=0x0061CA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalBuildBlazeFriendsListThread_DeletingDtor = 29681u;
+
+// [function] BlazeWalStartPassportDownloadThread_DeletingDtor | void BlazeWalStartPassportDownloadThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for BlazeWalStartPassportDownloadThread resetting vtable 0x00C59BD4/0x00C59BD0 and freeing when param_1 & 1.
+// RVAs: retail_167=0x0061B400, steam_167=0x0061CAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalStartPassportDownloadThread_DeletingDtor = 29685u;
+
 // [function] PassportStartSimUpload_DeletingDtor | void PassportStartSimUpload_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_PassportStartSimUpload.
 // RVAs: retail_167=0x0061B460, steam_167=0x0061CB30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t PassportStartSimUpload_DeletingDtor = 29687u;
+
+// [function] BlazeWalPassportRejectInviteThread_DeletingDtor | void BlazeWalPassportRejectInviteThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for BlazeWalPassportRejectInviteThread resetting vtable 0x00C59C48/0x00C59C44 and freeing when param_1 & 1.
+// RVAs: retail_167=0x0061B510, steam_167=0x0061CBE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BlazeWalPassportRejectInviteThread_DeletingDtor = 29690u;
 
 // [function] BlazeWal_LookupUsers | void BlazeWal_LookupUsers(uint8_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] BlazeWALJobs.cpp: /usersessions/lookupUsers request
@@ -40593,6 +41508,36 @@ inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeImageKey = 29939u;
 // RVAs: retail_167=0x00625A40, steam_167=0x00627100, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t SocialFeaturesHost_GetEarnedBadgeGrayImageKey = 29940u;
 
+// [function] CrossroadsInviteToBeFriendThread_Construct | void CrossroadsInviteToBeFriendThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CrossroadsInviteToBeFriendThread (called by InviteToBeFriends_Alloc) and installs vtable 0x00C5B0C0/0x00C5B0BC.
+// RVAs: retail_167=0x00626760, steam_167=0x00627E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsInviteToBeFriendThread_Construct = 29950u;
+
+// [function] CrossroadsBlockFriendThread_Construct | void CrossroadsBlockFriendThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CrossroadsBlockFriendThread (called by BlockFriend_Alloc) and installs vtable 0x00C5B0CC/0x00C5B0C8.
+// RVAs: retail_167=0x006267A0, steam_167=0x00627E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsBlockFriendThread_Construct = 29951u;
+
+// [function] CrossroadsUnblockFriendThread_Construct | void CrossroadsUnblockFriendThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CrossroadsUnblockFriendThread (called by UnblockFriend_Alloc) and installs vtable 0x00C5B0D8/0x00C5B0D4.
+// RVAs: retail_167=0x006267E0, steam_167=0x00627EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsUnblockFriendThread_Construct = 29952u;
+
+// [function] CrossroadsAcceptFriendInviteThread_Construct | void CrossroadsAcceptFriendInviteThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CrossroadsAcceptFriendInviteThread (called by Crossroads_AcceptFriendInvite) and installs vtable 0x00C5B0E4/0x00C5B0E0.
+// RVAs: retail_167=0x00626820, steam_167=0x00627EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsAcceptFriendInviteThread_Construct = 29953u;
+
+// [function] CrossroadsRejectFriendInviteThread_Construct | void CrossroadsRejectFriendInviteThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs CrossroadsRejectFriendInviteThread (called by Crossroads_RejectFriendInvite) and installs vtable 0x00C5B0F0/0x00C5B0EC.
+// RVAs: retail_167=0x00626860, steam_167=0x00627F20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRejectFriendInviteThread_Construct = 29954u;
+
+// [function] CrossroadsRemoveFriendThread_Construct | void CrossroadsRemoveFriendThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsRemoveFriendThread called by Crossroads_RemoveFriend; writes vtables 0x0105b0fc/0x0105b0f8 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x006268A0, steam_167=0x00627F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRemoveFriendThread_Construct = 29955u;
+
 // [function] CTBlazeFriendsListChanged_Construct | void CTBlazeFriendsListChanged_Construct(char *param_1,uint32_t param_2,uint8_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for CTBlazeFriendsListChanged (vtable 0x00C5B144, EASTL tag 'SIGS/Crossroads/CTBlazeFriendsListChanged/Run')
 // RVAs: retail_167=0x00626930, steam_167=0x00627FF0, ea_169=unmapped, origin_169=unmapped
@@ -40608,10 +41553,60 @@ inline constexpr uint32_t Crossroads_SendPost_Construct = 29962u;
 // RVAs: retail_167=0x00626C30, steam_167=0x006282F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CrossroadsSendComment_Construct = 29963u;
 
+// [function] CrossroadsLikePostThread_Construct | void CrossroadsLikePostThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsLikePostThread writing vtables 0x0105b258/0x0105b254 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00626DF0, steam_167=0x006284B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsLikePostThread_Construct = 29965u;
+
+// [function] CrossroadsHidePostThread_Construct | void CrossroadsHidePostThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsHidePostThread writing vtables 0x0105b264/0x0105b260 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00626E30, steam_167=0x006284F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsHidePostThread_Construct = 29966u;
+
+// [function] CrossroadsLikeCommentThread_Construct | void CrossroadsLikeCommentThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsLikeCommentThread called by LikeComment_Alloc; writes vtables 0x0105b270/0x0105b26c after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00626E70, steam_167=0x00628530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsLikeCommentThread_Construct = 29967u;
+
+// [function] CrossroadsLikeSystemPostThread_Construct | void CrossroadsLikeSystemPostThread_Construct(uint32_t param_1,uint32_t param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsLikeSystemPostThread called by LikeSystemPost_Alloc; writes vtables 0x0105b27c/0x0105b278 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00626EC0, steam_167=0x00628580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsLikeSystemPostThread_Construct = 29968u;
+
+// [function] CrossroadsDeletePostThread_Construct | void CrossroadsDeletePostThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsDeletePostThread called by Wall_DeletePost; writes vtables 0x0105b288/0x0105b284 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00626F00, steam_167=0x006285C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsDeletePostThread_Construct = 29969u;
+
+// [function] CrossroadsExpirePostThread_Construct | void CrossroadsExpirePostThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsExpirePostThread called by Wall_DeletePost; writes vtables 0x0105b294/0x0105b290 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00626F40, steam_167=0x00628600, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsExpirePostThread_Construct = 29970u;
+
+// [function] CrossroadsRemoveHelpWantedThread_Construct | void CrossroadsRemoveHelpWantedThread_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsRemoveHelpWantedThread writing vtables 0x0105b2e8/0x0105b2e4 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x006270F0, steam_167=0x006287B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRemoveHelpWantedThread_Construct = 29977u;
+
+// [function] CrossroadsRemovePassportPostThread_Construct | void CrossroadsRemovePassportPostThread_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsRemovePassportPostThread writing vtables 0x0105b2f4/0x0105b2f0 after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00627120, steam_167=0x006287E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRemovePassportPostThread_Construct = 29978u;
+
+// [function] CrossroadsHideHelpWantedThread_Construct | void CrossroadsHideHelpWantedThread_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsHideHelpWantedThread writing vtables 0x0105b300/0x0105b2fc after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x00627150, steam_167=0x00628810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsHideHelpWantedThread_Construct = 29979u;
+
 // [function] Crossroads_PostChallengeCompletion | void Crossroads_PostChallengeCompletion(char *param_1)
 // Wave 77-79: Globally-unique slash tag 'SIGS/Crossroads/PostChallengeCompletion/m_guid'.
 // RVAs: retail_167=0x00627180, steam_167=0x00628840, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Crossroads_PostChallengeCompletion = 29980u;
+
+// [function] CrossroadsSocialPostThread_Construct | void CrossroadsSocialPostThread_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 86: parallel Steam-matched vtables & writers: Primary constructor for CrossroadsSocialPostThread writing vtables 0x0105b360/0x0105b35c after base ctor s3al_fn_23178.
+// RVAs: retail_167=0x006272F0, steam_167=0x006289B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsSocialPostThread_Construct = 29983u;
 
 // [function] CrossroadsSendGiftPost_Construct | void CrossroadsSendGiftPost_Construct(uint32_t param_1,char *param_2,char *param_3,char *param_4,char *param_5,char *param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10,uint32_t param_11,uint32_t param_12)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for CrossroadsSendGiftPost (vtable 0x00C5B3A0, EASTL tag 'SIGS/Crossroads/CrossroadsSendGiftPost')
@@ -40628,6 +41623,36 @@ inline constexpr uint32_t CrossroadsSendGiftPost_Destruct = 29986u;
 // RVAs: retail_167=0x006275C0, steam_167=0x00628C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CrossroadsSendGiftPost_DeletingDtor = 29988u;
 
+// [function] CrossroadsInviteToBeFriendThread_DeletingDtor | void CrossroadsInviteToBeFriendThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsInviteToBeFriendThread resetting vtable 0x00C5B0C0/0x00C5B0BC and freeing when flag bit 0 is set.
+// RVAs: retail_167=0x006279C0, steam_167=0x00629080, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsInviteToBeFriendThread_DeletingDtor = 30035u;
+
+// [function] CrossroadsBlockFriendThread_DeletingDtor | void CrossroadsBlockFriendThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsBlockFriendThread resetting vtable 0x00C5B0CC/0x00C5B0C8 and freeing when flag bit 0 is set.
+// RVAs: retail_167=0x00627A10, steam_167=0x006290D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsBlockFriendThread_DeletingDtor = 30036u;
+
+// [function] CrossroadsUnblockFriendThread_DeletingDtor | void CrossroadsUnblockFriendThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsUnblockFriendThread resetting vtable 0x00C5B0D8/0x00C5B0D4 and freeing when flag bit 0 is set.
+// RVAs: retail_167=0x00627A60, steam_167=0x00629120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsUnblockFriendThread_DeletingDtor = 30037u;
+
+// [function] CrossroadsAcceptFriendInviteThread_DeletingDtor | void CrossroadsAcceptFriendInviteThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsAcceptFriendInviteThread resetting vtable 0x00C5B0E4/0x00C5B0E0 and freeing when flag bit 0 is set.
+// RVAs: retail_167=0x00627AB0, steam_167=0x00629170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsAcceptFriendInviteThread_DeletingDtor = 30038u;
+
+// [function] CrossroadsRejectFriendInviteThread_DeletingDtor | void CrossroadsRejectFriendInviteThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsRejectFriendInviteThread resetting vtable 0x00C5B0F0/0x00C5B0EC and freeing when flag bit 0 is set.
+// RVAs: retail_167=0x00627B00, steam_167=0x006291C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRejectFriendInviteThread_DeletingDtor = 30039u;
+
+// [function] CrossroadsRemoveFriendThread_DeletingDtor | void CrossroadsRemoveFriendThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsRemoveFriendThread writing vtables 0x0105b0fc/0x0105b0f8 and conditionally freeing this.
+// RVAs: retail_167=0x00627B50, steam_167=0x00629210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRemoveFriendThread_DeletingDtor = 30040u;
+
 // [function] CTBlazeFriendsListChanged_DeletingDtor | void CTBlazeFriendsListChanged_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_CTBlazeFriendsListChanged.
 // RVAs: retail_167=0x00627BF0, steam_167=0x006292B0, ea_169=unmapped, origin_169=unmapped
@@ -40637,6 +41662,56 @@ inline constexpr uint32_t CTBlazeFriendsListChanged_DeletingDtor = 30042u;
 // Wave 73: Scalar deleting destructor for vt_CrossroadsSendComment.
 // RVAs: retail_167=0x00627D40, steam_167=0x00629400, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t CrossroadsSendComment_DeletingDtor = 30047u;
+
+// [function] CrossroadsLikePostThread_DeletingDtor | void CrossroadsLikePostThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsLikePostThread writing vtables 0x0105b258/0x0105b254 and conditionally freeing this.
+// RVAs: retail_167=0x00627DF0, steam_167=0x006294B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsLikePostThread_DeletingDtor = 30049u;
+
+// [function] CrossroadsHidePostThread_DeletingDtor | void CrossroadsHidePostThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsHidePostThread writing vtables 0x0105b264/0x0105b260 and conditionally freeing this.
+// RVAs: retail_167=0x00627E40, steam_167=0x00629500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsHidePostThread_DeletingDtor = 30050u;
+
+// [function] CrossroadsLikeCommentThread_DeletingDtor | void CrossroadsLikeCommentThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsLikeCommentThread writing vtables 0x0105b270/0x0105b26c and conditionally freeing this.
+// RVAs: retail_167=0x00627E90, steam_167=0x00629550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsLikeCommentThread_DeletingDtor = 30051u;
+
+// [function] CrossroadsLikeSystemPostThread_DeletingDtor | void CrossroadsLikeSystemPostThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsLikeSystemPostThread writing vtables 0x0105b27c/0x0105b278 and conditionally freeing this.
+// RVAs: retail_167=0x00627EE0, steam_167=0x006295A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsLikeSystemPostThread_DeletingDtor = 30052u;
+
+// [function] CrossroadsDeletePostThread_DeletingDtor | void CrossroadsDeletePostThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsDeletePostThread writing vtables 0x0105b288/0x0105b284 and conditionally freeing this.
+// RVAs: retail_167=0x00627F10, steam_167=0x006295D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsDeletePostThread_DeletingDtor = 30053u;
+
+// [function] CrossroadsExpirePostThread_DeletingDtor | void CrossroadsExpirePostThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsExpirePostThread writing vtables 0x0105b294/0x0105b290 and conditionally freeing this.
+// RVAs: retail_167=0x00627F60, steam_167=0x00629620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsExpirePostThread_DeletingDtor = 30054u;
+
+// [function] CrossroadsRemoveHelpWantedThread_DeletingDtor | void CrossroadsRemoveHelpWantedThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsRemoveHelpWantedThread writing vtables 0x0105b2e8/0x0105b2e4 and conditionally freeing this.
+// RVAs: retail_167=0x006280F0, steam_167=0x006297B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRemoveHelpWantedThread_DeletingDtor = 30061u;
+
+// [function] CrossroadsRemovePassportPostThread_DeletingDtor | void CrossroadsRemovePassportPostThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsRemovePassportPostThread writing vtables 0x0105b2f4/0x0105b2f0 and conditionally freeing this.
+// RVAs: retail_167=0x00628120, steam_167=0x006297E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsRemovePassportPostThread_DeletingDtor = 30062u;
+
+// [function] CrossroadsHideHelpWantedThread_DeletingDtor | void CrossroadsHideHelpWantedThread_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsHideHelpWantedThread writing vtables 0x0105b300/0x0105b2fc and conditionally freeing this.
+// RVAs: retail_167=0x00628150, steam_167=0x00629810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsHideHelpWantedThread_DeletingDtor = 30063u;
+
+// [function] CrossroadsSocialPostThread_DeletingDtor | void CrossroadsSocialPostThread_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for CrossroadsSocialPostThread writing vtables 0x0105b360/0x0105b35c and conditionally freeing this.
+// RVAs: retail_167=0x00628240, steam_167=0x00629900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t CrossroadsSocialPostThread_DeletingDtor = 30067u;
 
 // [function] CrossroadsCacheDataThread_Run | uint32_t CrossroadsCacheDataThread_Run(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] CrossroadsJobs.cpp: CrossroadsCacheDataThread
@@ -42178,6 +43253,16 @@ inline constexpr uint32_t HeightMap_ReleaseDerivedCacheEntries = 31880u;
 // RVAs: retail_167=0x006A6DD0, steam_167=0x006A87E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HeightMap_DeletingDestructor = 31881u;
 
+// [function] HolidayLightsLODCreator_Construct | void HolidayLightsLODCreator_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for HolidayLightsLODCreator called by HolidayLightsLODCreator_Alloc and LotImposter_InitializeCreatorsAndAtlasKeys; writes vtable 0x010650e8.
+// RVAs: retail_167=0x006A6FD0, steam_167=0x006A89E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HolidayLightsLODCreator_Construct = 31885u;
+
+// [function] HolidayLightsLODCreator_DeletingDtor | void HolidayLightsLODCreator_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for HolidayLightsLODCreator clearing fields, reverting to base vtable 0x01052f8c, and conditionally freeing this.
+// RVAs: retail_167=0x006A6FF0, steam_167=0x006A8A00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t HolidayLightsLODCreator_DeletingDtor = 31886u;
+
 // [function] LotLayer_Construct | void LotLayer_Construct(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for LotLayer (vtable 0x00C651F8, EASTL tag 'Lot/Layer/References')
 // RVAs: retail_167=0x006A79B0, steam_167=0x006A9370, ea_169=unmapped, origin_169=unmapped
@@ -43242,6 +44327,16 @@ inline constexpr uint32_t BindLotRendererToLot = 32759u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x006E5360, steam_167=0x006E6C20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InitializeLotRenderer = 32770u;
+
+// [function] LotRenderer_Destruct | void LotRenderer_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destroys LotRenderer (vtable 0x00C69F3C), releasing owned room/fog sub-objects at offsets 0xf7, 0xd8, 0xd7, and 0xa9 dwords.
+// RVAs: retail_167=0x006E59C0, steam_167=0x006E7280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotRenderer_Destruct = 32773u;
+
+// [function] LotRenderer_DeletingDtor | void LotRenderer_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_LotRenderer.
+// RVAs: retail_167=0x006E5F20, steam_167=0x006E7A40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotRenderer_DeletingDtor = 32780u;
 
 // [function] DrawObjectPlacementFootprints_Alloc | uint32_t DrawObjectPlacementFootprints_Alloc(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'Lot/LotRenderer/DrawObjectPlacementFootprints'
@@ -44793,6 +45888,16 @@ inline constexpr uint32_t RE_WaterGeometry_Read = 34265u;
 // RVAs: retail_167=0x007616E0, steam_167=0x00762E30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WaterLevel_Alloc = 34269u;
 
+// [function] PondLODCreator_Construct | void PondLODCreator_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for vt_PondLODCreator (0x00C6F22C); called by LotImposter_InitializeCreatorsAndAtlasKeys and slot 3 uses "World/PondLODCreator/WaterBodiesScratch".
+// RVAs: retail_167=0x007624C0, steam_167=0x00763C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PondLODCreator_Construct = 34280u;
+
+// [function] PondLODCreator_DeletingDtor | void PondLODCreator_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor (slot 0) for vt_PondLODCreator (0x00C6F22C); frees member buffer at +0x10 and chains to base vtable 0x01052F8C.
+// RVAs: retail_167=0x007628E0, steam_167=0x00764030, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t PondLODCreator_DeletingDtor = 34284u;
+
 // [function] LotPonds_WriteScriptInfo | undefined __thiscall LotPonds_WriteScriptInfo(void * this, undefined4 * param_1, void * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00762ED0, steam_167=0x00764620, ea_169=unmapped, origin_169=unmapped
@@ -45093,6 +46198,16 @@ inline constexpr uint32_t RoadNetwork_BuildTrimmedRoadBridgeList = 34707u;
 // RVAs: retail_167=0x00787950, steam_167=0x007890C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoadNetwork_DirtyChunks = 34709u;
 
+// [function] RoofLODCreator_Construct | void RoofLODCreator_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for vt_RoofLODCreator (0x00C70924); called by LotImposter_InitializeCreatorsAndAtlasKeys and slot 3 uses "World/Roof/LODCreator".
+// RVAs: retail_167=0x00789090, steam_167=0x0078A800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofLODCreator_Construct = 34716u;
+
+// [function] RoofLODCreator_DeletingDtor | void RoofLODCreator_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor (slot 0) for vt_RoofLODCreator (0x00C70924); clears fields +0x04/+0x08 and chains to base vtable 0x01052F8C.
+// RVAs: retail_167=0x0078EE70, steam_167=0x007905E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t RoofLODCreator_DeletingDtor = 34731u;
+
 // [function] RoofRenderCamera_Alloc | uint32_t RoofRenderCamera_Alloc(int param_1,int param_2,uint32_t param_3,int *param_4,int param_5)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/RoofLODCreator/RoofRenderCamera'
 // RVAs: retail_167=0x0078FB60, steam_167=0x007912D0, ea_169=unmapped, origin_169=unmapped
@@ -45208,10 +46323,25 @@ inline constexpr uint32_t BaseRoofRenderer_SetupModelBuilder = 34918u;
 // RVAs: retail_167=0x0079CEE0, steam_167=0x0079E4A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderer_SetSceneMembership = 34920u;
 
+// [function] BaseRoofRenderer_Construct | void BaseRoofRenderer_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Base constructor for vt_BaseRoofRenderer (0x00C72218) setting primary/secondary vtables and initializing fields before derived roof renderer ctors.
+// RVAs: retail_167=0x0079E1A0, steam_167=0x0079F760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BaseRoofRenderer_Construct = 34936u;
+
+// [function] BaseRoofRenderer_Destruct | void BaseRoofRenderer_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Base destructor for vt_BaseRoofRenderer (0x00C72218); releases resources at +0x30/+0x34 and unregisters callback at +0x40.
+// RVAs: retail_167=0x0079E210, steam_167=0x0079F7D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BaseRoofRenderer_Destruct = 34937u;
+
 // [function] RoofRenderer_BindLotRoofAndMaterial | uint __thiscall RoofRenderer_BindLotRoofAndMaterial(void * this, int param_1, undefined4 * param_2, undefined4 param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0079E390, steam_167=0x0079F950, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RoofRenderer_BindLotRoofAndMaterial = 34938u;
+
+// [function] BaseRoofRenderer_DeletingDtor | void BaseRoofRenderer_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_BaseRoofRenderer.
+// RVAs: retail_167=0x007A0180, steam_167=0x007A1740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t BaseRoofRenderer_DeletingDtor = 34973u;
 
 // [function] RoofRenderData_Construct | void RoofRenderData_Construct(uint8_t param_1,int *param_2)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for RoofRenderData.
@@ -45367,6 +46497,16 @@ inline constexpr uint32_t HalfHippedRoofType_Construct = 35336u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for DiagonalHalfHippedRoofType (vtable 0x00C73C60, EASTL tag 'Lot/RoofTypes/DiagonalHalfHipped')
 // RVAs: retail_167=0x007F9A00, steam_167=0x007FAED0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DiagonalHalfHippedRoofType_Construct = 35337u;
+
+// [function] DiagonalGablePagodaRoofType_Construct | void DiagonalGablePagodaRoofType_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01074118 after constructing the base roof type for DiagonalGablePagodaRoofType.
+// RVAs: retail_167=0x007FA410, steam_167=0x007FB8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DiagonalGablePagodaRoofType_Construct = 35353u;
+
+// [function] DiagonalTallGablePagodaRoofType_Construct | void DiagonalTallGablePagodaRoofType_Construct(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01074190 after calling base constructor s3al_fn_35339 for DiagonalTallGablePagodaRoofType.
+// RVAs: retail_167=0x007FA440, steam_167=0x007FB920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DiagonalTallGablePagodaRoofType_Construct = 35354u;
 
 // [function] HalfHippedRoofType_DeletingDtor | void HalfHippedRoofType_DeletingDtor(uint8_t param_1)
 // Wave 73: Scalar deleting destructor for vt_HalfHippedRoofType.
@@ -46027,6 +47167,11 @@ inline constexpr uint32_t WallSide_PrepareVerticalProfiles = 36221u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00838910, steam_167=0x00839E20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WallCutout_ComputePieceUCoordinates = 36250u;
+
+// [function] WallVertexPiece_Construct | void WallVertexPiece_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for WallVertexPiece (vtable 0x00C78288) called by WallVertexPiece_Alloc with 'LotRenderer/WallGeometry/WallPiece/*' tags.
+// RVAs: retail_167=0x00838C10, steam_167=0x0083A160, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WallVertexPiece_Construct = 36253u;
 
 // [function] RoofCandidates_AssignRange | undefined __thiscall RoofCandidates_AssignRange(void * this, int * param_1, int * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -46832,6 +47977,11 @@ inline constexpr uint32_t LocationComponent_PreLeavingConfiguration = 37379u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00889670, steam_167=0x00889720, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LocationComponent_PostReachingConfiguration = 37380u;
+
+// [function] LocationComponent_Construct | void LocationComponent_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x0107BC78 and initializes location component fields; called only by LocationComponent_Create.
+// RVAs: retail_167=0x008896B0, steam_167=0x00889760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LocationComponent_Construct = 37382u;
 
 // [function] LocationComponent_ReadSavedFields | byte __thiscall LocationComponent_ReadSavedFields(void * this, void * reader, void * descriptor)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -47938,6 +49088,21 @@ inline constexpr uint32_t CatalogPrice_ForwardDisplayPrice = 38298u;
 // RVAs: retail_167=0x008D04A0, steam_167=0x008D0500, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t BuildBuy_PlayKeyedSound = 38328u;
 
+// [function] UserToolBasement_Construct | void UserToolBasement_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x0107F7D0 and initializes UserToolBasement fields after calling base constructor s3al_fn_38711.
+// RVAs: retail_167=0x008D0800, steam_167=0x008D0850, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolBasement_Construct = 38338u;
+
+// [function] UserToolBasement_Destruct | void UserToolBasement_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x0107F7D0 and releases basement tool sub-objects; called by deleting destructor 0x008D0900.
+// RVAs: retail_167=0x008D08A0, steam_167=0x008D08F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolBasement_Destruct = 38339u;
+
+// [function] UserToolBasement_DeletingDtor | void UserToolBasement_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UserToolBasement.
+// RVAs: retail_167=0x008D0900, steam_167=0x008D0950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolBasement_DeletingDtor = 38340u;
+
 // [function] UserToolUndoableBasement_Alloc | void UserToolUndoableBasement_Alloc(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/Basement/UserToolUndoableBasement'
 // RVAs: retail_167=0x008D0AB0, steam_167=0x008D0B00, ea_169=unmapped, origin_169=unmapped
@@ -48073,6 +49238,21 @@ inline constexpr uint32_t DeckFoundation_CreateUndoable = 38474u;
 // RVAs: retail_167=0x008D96A0, steam_167=0x008D9740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DeckFoundation_MayEraseQuadrilateral = 38479u;
 
+// [function] UserToolDeckFoundation_Construct | void UserToolDeckFoundation_Construct(int param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for UserToolDeckFoundation (vtable 0x00C80920) tagged 'UserTool/DeckFoundation' and 'Lot/tPatterDesignModeData'.
+// RVAs: retail_167=0x008D9B00, steam_167=0x008D9C10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolDeckFoundation_Construct = 38481u;
+
+// [function] UserToolDeckFoundation_Destruct | void UserToolDeckFoundation_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for UserToolDeckFoundation (vtable 0x00C80920) called by deleting dtor 0x008DA4A0.
+// RVAs: retail_167=0x008DA2D0, steam_167=0x008DA3E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolDeckFoundation_Destruct = 38486u;
+
+// [function] UserToolDeckFoundation_DeletingDtor | void UserToolDeckFoundation_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UserToolDeckFoundation.
+// RVAs: retail_167=0x008DA4A0, steam_167=0x008DA5B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolDeckFoundation_DeletingDtor = 38487u;
+
 // [function] Object_StartEffectComponent | void Object_StartEffectComponent(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Gets EffectComponent and calls Swarm_StartVisualEffect
 // RVAs: retail_167=0x008DB910, steam_167=0x008DBA20, ea_169=unmapped, origin_169=unmapped
@@ -48103,10 +49283,25 @@ inline constexpr uint32_t SetHighlightStateForStiltedFoundationsMsgData_Construc
 // RVAs: retail_167=0x008DCCA0, steam_167=0x008DCDB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolEyeDropper_BuildDisplayInfo = 38534u;
 
+// [function] UserToolEyeDropper_Construct | void UserToolEyeDropper_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01080CC0 and initializes UserToolEyeDropper fields after calling base constructor s3al_fn_38390.
+// RVAs: retail_167=0x008DCE00, steam_167=0x008DCF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolEyeDropper_Construct = 38535u;
+
+// [function] UserToolEyeDropper_Destruct | void UserToolEyeDropper_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01080CC0 and releases eyedropper tool references; called by deleting destructor 0x008DE440.
+// RVAs: retail_167=0x008DDB10, steam_167=0x008DDC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolEyeDropper_Destruct = 38540u;
+
 // [function] UserToolEyeDropper_OnRelease | uint32_t UserToolEyeDropper_OnRelease(void *param_1,int *param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'UserTool/UserToolEyeDropper/OnRelease/PresetInfo'
 // RVAs: retail_167=0x008DDCF0, steam_167=0x008DDE00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolEyeDropper_OnRelease = 38542u;
+
+// [function] UserToolEyeDropper_DeletingDtor | void UserToolEyeDropper_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UserToolEyeDropper.
+// RVAs: retail_167=0x008DE440, steam_167=0x008DE550, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolEyeDropper_DeletingDtor = 38544u;
 
 // [function] j_ObjectTool_UpdatePointerPlacement
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Pure E9 tail-call jump thunk to ObjectTool_UpdatePointerPlacement (0x00905FF0)
@@ -48158,6 +49353,16 @@ inline constexpr uint32_t ModifyExistingFireplace_NewUndoableFireplace = 38589u;
 // RVAs: retail_167=0x008E1FA0, steam_167=0x008E20B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t FireplaceTool_TryPlaceChimney = 38594u;
 
+// [function] ToolFlattenLot_Construct | void ToolFlattenLot_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01081250 and initializes flag fields for ToolFlattenLot after calling base constructor s3al_fn_38390.
+// RVAs: retail_167=0x008E3910, steam_167=0x008E3A20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ToolFlattenLot_Construct = 38598u;
+
+// [function] ToolFlattenLot_DeletingDtor | void ToolFlattenLot_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01081250, calls base destructor s3al_fn_18853, and conditionally frees this.
+// RVAs: retail_167=0x008E3960, steam_167=0x008E3A70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ToolFlattenLot_DeletingDtor = 38599u;
+
 // [function] ToolFlattenLot_OnPress | bool __thiscall ToolFlattenLot_OnPress(uint pressWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008E3C20, steam_167=0x008E3D30, ea_169=unmapped, origin_169=unmapped
@@ -48187,6 +49392,11 @@ inline constexpr uint32_t ProductSort_ConstructOrdering = 38627u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/UserToolMessageHandler'
 // RVAs: retail_167=0x008E6BC0, steam_167=0x008E6D10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolMessageHandler_Create = 38639u;
+
+// [function] UserToolMessageHandler_Destruct | void UserToolMessageHandler_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for UserToolMessageHandler (vtable 0x00C81558) called by UserToolMessageHandler_DeletingDtor to unregister script message listeners.
+// RVAs: retail_167=0x008E6CC0, steam_167=0x008E6E10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolMessageHandler_Destruct = 38640u;
 
 // [function] UserToolMessageHandler_DeletingDtor | void UserToolMessageHandler_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 2 scalar deleting destructor of vt_UserToolMessageHandler.
@@ -48302,6 +49512,21 @@ inline constexpr uint32_t LotPaintTool_OnLotClick = 38736u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x008EEFA0, steam_167=0x008EF050, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LotPaintTool_OnLotMove = 38737u;
+
+// [function] LotPaintTool_Construct | void LotPaintTool_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01083230 and secondary interface vtables for LotPaintTool after calling base constructors s3al_fn_39156 and s3al_fn_38711.
+// RVAs: retail_167=0x008EF0F0, steam_167=0x008EF1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotPaintTool_Construct = 38738u;
+
+// [function] LotPaintTool_Destruct | void LotPaintTool_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01083230 and releases lot paint tool resources; called by deleting destructor 0x008EF290.
+// RVAs: retail_167=0x008EF1F0, steam_167=0x008EF2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotPaintTool_Destruct = 38740u;
+
+// [function] LotPaintTool_DeletingDtor | void LotPaintTool_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_LotPaintTool.
+// RVAs: retail_167=0x008EF290, steam_167=0x008EF340, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t LotPaintTool_DeletingDtor = 38741u;
 
 // [function] UserToolSettings_RegisterDebugTunables | undefined __fastcall UserToolSettings_RegisterDebugTunables(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -48578,15 +49803,50 @@ inline constexpr uint32_t ObjectTool_ProcessPointerEvent = 38990u;
 // RVAs: retail_167=0x00907A00, steam_167=0x00907B00, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t j_UserTool_MarkReleased = 38992u;
 
+// [function] UserToolRemoveAllRoofs_Construct | void UserToolRemoveAllRoofs_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for vtable 0x00C11910 called by IC_World_LotRemoveAllRoofsImpl; s1 contains 'UserTool/UserToolRemoveAllRoofs/RoofUndoable'.
+// RVAs: retail_167=0x00909B00, steam_167=0x00909BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRemoveAllRoofs_Construct = 39010u;
+
 // [function] UserToolRoof_DoesTileHaveObjectIntersectingRoof | uint8_t UserToolRoof_DoesTileHaveObjectIntersectingRoof(int param_1,uint32_t param_2,int *param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] tag 'World/UserToolRoof/DoesTileHaveObjectIntersectingRoof'
 // RVAs: retail_167=0x0090B600, steam_167=0x0090B6F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolRoof_DoesTileHaveObjectIntersectingRoof = 39031u;
 
+// [function] UserToolRoof_Construct | void UserToolRoof_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01084A50 and initializes roof tool fields after calling base constructor s3al_fn_38711.
+// RVAs: retail_167=0x0090CC60, steam_167=0x0090CDA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoof_Construct = 39044u;
+
+// [function] UserToolRoof_Destruct | void UserToolRoof_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01084A50 and releases roof tool resources; called by deleting destructor 0x0090D040.
+// RVAs: retail_167=0x0090CD70, steam_167=0x0090CEB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoof_Destruct = 39045u;
+
+// [function] UserToolRoof_DeletingDtor | void UserToolRoof_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UserToolRoof.
+// RVAs: retail_167=0x0090D040, steam_167=0x0090D180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoof_DeletingDtor = 39047u;
+
+// [function] UserToolRoofPattern_Construct | void UserToolRoofPattern_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01084B58 and zeroes undoable state for UserToolRoofPattern after calling base constructor s3al_fn_38390.
+// RVAs: retail_167=0x0090E5D0, steam_167=0x0090E710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoofPattern_Construct = 39053u;
+
 // [function] UndoableRoofPattern_Alloc | uint32_t UndoableRoofPattern_Alloc(uint32_t param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/RoofPattern/UndoableRoofPattern'
 // RVAs: retail_167=0x0090E600, steam_167=0x0090E740, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UndoableRoofPattern_Alloc = 39054u;
+
+// [function] UserToolRoofPattern_Destruct | void UserToolRoofPattern_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01084B58 and releases active undoable roof pattern object; called by deleting destructor 0x0090E840.
+// RVAs: retail_167=0x0090E7C0, steam_167=0x0090E900, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoofPattern_Destruct = 39057u;
+
+// [function] UserToolRoofPattern_DeletingDtor | void UserToolRoofPattern_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UserToolRoofPattern.
+// RVAs: retail_167=0x0090E840, steam_167=0x0090E980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolRoofPattern_DeletingDtor = 39058u;
 
 // [function] UndoableRoofPitch_Alloc | uint8_t UndoableRoofPitch_Alloc(int param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Allocator tag 'UserTool/Roof/UndoableRoofPitch'
@@ -48807,6 +50067,21 @@ inline constexpr uint32_t TerrainSculptTool_ApplyTimedStamp = 39187u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0091A400, steam_167=0x0091A580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t TerrainSculptTool_OnLotClick = 39190u;
+
+// [function] TerrainSculptTool_Construct | void TerrainSculptTool_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01085CD0 and secondary interface vtables for TerrainSculptTool after calling base constructors s3al_fn_39156 and s3al_fn_38711.
+// RVAs: retail_167=0x0091A690, steam_167=0x0091A810, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainSculptTool_Construct = 39192u;
+
+// [function] TerrainSculptTool_Destruct | void TerrainSculptTool_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01085CD0 and releases terrain sculpt tool resources; called by deleting destructor 0x0091A830.
+// RVAs: retail_167=0x0091A770, steam_167=0x0091A8F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainSculptTool_Destruct = 39194u;
+
+// [function] TerrainSculptTool_DeletingDtor | void TerrainSculptTool_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_TerrainSculptTool.
+// RVAs: retail_167=0x0091A830, steam_167=0x0091A9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TerrainSculptTool_DeletingDtor = 39196u;
 
 // [function] ToolUndoable_Begin | bool __thiscall ToolUndoable_Begin(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -49378,6 +50653,26 @@ inline constexpr uint32_t WallTool_DragWithCostSound = 39774u;
 // RVAs: retail_167=0x0093CAE0, steam_167=0x0093C880, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UserToolWall_CreatePlacementHelper = 39793u;
 
+// [function] UserToolWallDrag_Construct | void UserToolWallDrag_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for UserToolWallDrag (vtable 0x00C88848) called by UserToolWallDrag_Alloc with allocator tag 'UserTool/WallDrag'.
+// RVAs: retail_167=0x0093D1B0, steam_167=0x0093CF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWallDrag_Construct = 39796u;
+
+// [function] UserToolWallDrag_Destruct | void UserToolWallDrag_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for UserToolWallDrag (vtable 0x00C88848) called by deleting dtor 0x0093E410.
+// RVAs: retail_167=0x0093D470, steam_167=0x0093D220, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWallDrag_Destruct = 39801u;
+
+// [function] UserToolWallDrag_DeletingDtor | void UserToolWallDrag_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_UserToolWallDrag.
+// RVAs: retail_167=0x0093E410, steam_167=0x0093E1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWallDrag_DeletingDtor = 39808u;
+
+// [function] UserToolWallpaper_Destruct | void UserToolWallpaper_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for UserToolWallpaper (vtable 0x00C88950) called by deleting dtor 0x0093F7A0.
+// RVAs: retail_167=0x0093F400, steam_167=0x0093F1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UserToolWallpaper_Destruct = 39832u;
+
 // [function] WaterTool_OnLotMoveRetainPoint | bool __thiscall WaterTool_OnLotMoveRetainPoint(pointer lot, LotPaintPoint * point)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0093F930, steam_167=0x0093F6D0, ea_169=unmapped, origin_169=unmapped
@@ -49413,10 +50708,25 @@ inline constexpr uint32_t WaterTool_OnLotClick = 39850u;
 // RVAs: retail_167=0x00940480, steam_167=0x00940230, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WaterTool_UpdateRetainedPoint = 39851u;
 
+// [function] WaterTool_Construct | void WaterTool_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01088B78 and secondary interface vtables for WaterTool after calling base constructors s3al_fn_39156 and s3al_fn_38711.
+// RVAs: retail_167=0x009404E0, steam_167=0x00940290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WaterTool_Construct = 39852u;
+
+// [function] WaterTool_Destruct | void WaterTool_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x01088B78 and releases water tool resources; called by deleting destructor 0x00940680.
+// RVAs: retail_167=0x009405C0, steam_167=0x00940370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WaterTool_Destruct = 39854u;
+
 // [function] WaterTool_TickRetainedPoint | void __thiscall WaterTool_TickRetainedPoint(uint ignoredTickWord)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00940660, steam_167=0x00940410, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WaterTool_TickRetainedPoint = 39855u;
+
+// [function] WaterTool_DeletingDtor | void WaterTool_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_WaterTool.
+// RVAs: retail_167=0x00940680, steam_167=0x00940430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WaterTool_DeletingDtor = 39856u;
 
 // [function] UserToolWorldLotOperations_LotInfo_Construct | void UserToolWorldLotOperations_LotInfo_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Constructor for UserToolWorldLotOperations_LotInfo (vtable 0x00C88DB0, EASTL tag 'World/UserToolWorldLotOperations/LotInfo/mLotName')
@@ -49593,6 +50903,11 @@ inline constexpr uint32_t ThumbnailManager_SaveGameMemoryDB = 40079u;
 // RVAs: retail_167=0x0094D250, steam_167=0x0094D0B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LoadSaveManager_SaveWorld = 40080u;
 
+// [function] ThumbnailPatternLODFixup_Construct | void ThumbnailPatternLODFixup_Construct(uint32_t *param_1,uint32_t param_2)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x01089644 and initializes refcount and key/param fields for ThumbnailPatternLODFixup.
+// RVAs: retail_167=0x0094D3D0, steam_167=0x0094D1D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailPatternLODFixup_Construct = 40084u;
+
 // [function] ThumbnailManager_GenerateTravelSimThumbnail | uint32_t ThumbnailManager_GenerateTravelSimThumbnail(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_GenerateTravelSimThumbnail (callers=1)
 // RVAs: retail_167=0x0094D5A0, steam_167=0x0094D3A0, ea_169=unmapped, origin_169=unmapped
@@ -49628,6 +50943,11 @@ inline constexpr uint32_t ThumbnailCamera_FindByHash = 40111u;
 // RVAs: retail_167=0x0094F0E0, steam_167=0x0094EEE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailManager_LookupBBPreviewBound = 40113u;
 
+// [function] ThumbnailExportNotifier_Destruct | void ThumbnailExportNotifier_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for ThumbnailExportNotifier (vtable 0x00C898C4) deleting its critical section and vector buffers before restoring base vtable 0x00ff4a78.
+// RVAs: retail_167=0x0094FA50, steam_167=0x0094F7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailExportNotifier_Destruct = 40120u;
+
 // [function] ThumbnailManager_InProgressRequest_Construct | void ThumbnailManager_InProgressRequest_Construct(void)
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Slash-tagged constructor for ThumbnailManager_InProgressRequest.
 // RVAs: retail_167=0x0094FAC0, steam_167=0x0094F810, ea_169=unmapped, origin_169=unmapped
@@ -49637,6 +50957,11 @@ inline constexpr uint32_t ThumbnailManager_InProgressRequest_Construct = 40121u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00950170, steam_167=0x0094FEC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailCamera_SelectSettingsForResourceKey = 40123u;
+
+// [function] ThumbnailExportNotifier_DeletingDtor | void ThumbnailExportNotifier_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Exclusive slot 0 scalar deleting destructor of vt_ThumbnailExportNotifier.
+// RVAs: retail_167=0x00952460, steam_167=0x009521B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailExportNotifier_DeletingDtor = 40153u;
 
 // [function] ThumbnailManager_AddDisplacement | void ThumbnailManager_AddDisplacement(uint32_t *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Native C++ engine method invoked by ScriptCore bridge IC_ThumbnailManager_AddDisplacement (callers=1)
@@ -49848,10 +51173,25 @@ inline constexpr uint32_t j_ThumbnailRenderer_RTT = 40263u;
 // RVAs: retail_167=0x009624B0, steam_167=0x00962370, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailCamera_FitBounds = 40266u;
 
+// [function] ThumbnailResourceFactory_Construct | void ThumbnailResourceFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Installs vtable 0x0108A894 and initializes refcount for ThumbnailResourceFactory; called by ThumbnailManagerService_Init.
+// RVAs: retail_167=0x00964270, steam_167=0x00964130, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailResourceFactory_Construct = 40294u;
+
+// [function] ThumbnailValidationResourceFactory_Construct | void ThumbnailValidationResourceFactory_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Calls TypedFactory_ctor(0x32c83095, 0x541f381c) and installs vtable 0x0108A8C8; called by ThumbnailManagerService_Init.
+// RVAs: retail_167=0x00964290, steam_167=0x00964150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailValidationResourceFactory_Construct = 40295u;
+
 // [function] ThumbnailValidationResource_VSlot3 | void ThumbnailValidationResource_VSlot3(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Exclusive vtable[3] method for ThumbnailValidationResource
 // RVAs: retail_167=0x009642B0, steam_167=0x00964170, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ThumbnailValidationResource_VSlot3 = 40296u;
+
+// [function] ThumbnailValidationResourceFactory_DeletingDtor | void ThumbnailValidationResourceFactory_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Resets vtable to 0x0108A8C8, calls base destructor s3al_fn_17767, and conditionally frees this.
+// RVAs: retail_167=0x009642F0, steam_167=0x009641B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ThumbnailValidationResourceFactory_DeletingDtor = 40297u;
 
 // [function] ThumbnailValidationResource_Construct | void ThumbnailValidationResource_Construct(void)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] MSVC Construct for ThumbnailValidationResource (primary vtable vt_ThumbnailValidationResource at 0x00C8A90C)
@@ -50172,6 +51512,11 @@ inline constexpr uint32_t MonoScriptHost_GetEnumSimpleName = 40699u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x0097CEA0, steam_167=0x0097CA10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MonoScriptHost_GetEnumSimpleHash = 40700u;
+
+// [function] MonoScriptHost_Destruct | void MonoScriptHost_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Destructor for MonoScriptHost (primary vtable 0x00C8C858) called by MonoScriptHost_DeletingDtor to tear down image/handle/class/method/enum caches.
+// RVAs: retail_167=0x0097CF50, steam_167=0x0097CAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MonoScriptHost_Destruct = 40701u;
 
 // [function] MonoScriptHost_DeletingDtor | int MonoScriptHost_DeletingDtor(uint8_t param_1)
 // Wave 74: Exclusive slot 0 scalar deleting destructor of vt_MonoScriptHost.
@@ -54798,6 +56143,16 @@ inline constexpr uint32_t DirectTargetOf_GameUtils_GameUtils_GetModFilesName = 4
 // RVAs: retail_167=0x00AC3A40, steam_167=0x00AC38E0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GameUtils_CreateWorldFileSearch = 46104u;
 
+// [function] GameHost_Construct | void ** GameHost_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructor for GameHost (vtable 0x00CF345C) carrying tag 'Services/GameHost' and build metadata strings.
+// RVAs: retail_167=0x00AC3DB0, steam_167=0x00AC3C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameHost_Construct = 46105u;
+
+// [function] GameHost_DeletingDtor | void GameHost_DeletingDtor(void)
+// Wave 86: parallel Steam-matched vtables & writers: Deleting destructor (slot 0) for GameHost (vtable 0x00CF345C) tearing down the global map and restoring base vtable 0x00fdf6c0.
+// RVAs: retail_167=0x00AC4C20, steam_167=0x00AC4AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GameHost_DeletingDtor = 46106u;
+
 // [function] DirectTargetOf_GameUtils_GameUtils_SetGenericString | undefined1 __cdecl DirectTargetOf_GameUtils_GameUtils_SetGenericString(undefined4 param_1, undefined1 * param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x00AC4CE0, steam_167=0x00AC4B80, ea_169=unmapped, origin_169=unmapped
@@ -55153,10 +56508,55 @@ inline constexpr uint32_t Audio_ScanForTagOrRiffHeader = 46995u;
 // RVAs: retail_167=0x001422A0, steam_167=0x00B1D820, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t HeightMap_GetSamplePayload = 47336u;
 
+// [function] MovieEncoder_Avi_Construct | void MovieEncoder_Avi_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs MovieEncoder_Avi by installing vtable 0x0112da58, storing the allocator at +0x10, and zeroing encoder buffer fields including +0x6c checked in slot 2 ('MovieEncoder_Avi: Allocator is NULL - unable to free compression buffer.').
+// RVAs: retail_167=0x00B20470, steam_167=0x00B1F060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t MovieEncoder_Avi_Construct = 47348u;
+
 // [function] AudioEncoder_Pcm_EncodeSamples | void AudioEncoder_Pcm_EncodeSamples(int *param_1)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] AudioEncoder_Pcm: checks sampling parameters
 // RVAs: retail_167=0x00B22060, steam_167=0x00B20C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t AudioEncoder_Pcm_EncodeSamples = 47405u;
+
+// [function] AudioDecoder_FlvImaAdpcm_DeletingDtor | void AudioDecoder_FlvImaAdpcm_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for AudioDecoder_FlvImaAdpcm (vtable 0x0112defc), tearing down via DualModeLock_Destruct and resetting to base vtable 0x0113971c.
+// RVAs: retail_167=0x00B22E90, steam_167=0x00B21AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDecoder_FlvImaAdpcm_DeletingDtor = 47446u;
+
+// [function] AudioDecoder_MsImaAdpcm_DeletingDtor | void AudioDecoder_MsImaAdpcm_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for AudioDecoder_MsImaAdpcm (vtable 0x0112df10), tearing down via DualModeLock_Destruct and resetting to base vtable 0x0113971c.
+// RVAs: retail_167=0x00B230F0, steam_167=0x00B21D20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioDecoder_MsImaAdpcm_DeletingDtor = 47450u;
+
+// [function] AudioEncoder_MsImaAdpcm_Construct | void AudioEncoder_MsImaAdpcm_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs AudioEncoder_MsImaAdpcm by installing vtable 0x0112e020, zeroing codec/buffer fields, and storing param_1 at offset +0x28.
+// RVAs: retail_167=0x00B233F0, steam_167=0x00B22020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_MsImaAdpcm_Construct = 47456u;
+
+// [function] AudioEncoder_FlvImaAdpcm_Construct | void AudioEncoder_FlvImaAdpcm_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs AudioEncoder_FlvImaAdpcm (called from VideoConverter_CreateEncoders) by installing vtable 0x0112e0c8 and zeroing codec/buffer fields.
+// RVAs: retail_167=0x00B23810, steam_167=0x00B22440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t AudioEncoder_FlvImaAdpcm_Construct = 47463u;
+
+// [function] Snd_CEAXABLKDecf_Construct | void Snd_CEAXABLKDecf_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs Snd::CEAXABLKDecf by installing vtable 0x01139650, calling s3al_fn_6999(0, 1), and zeroing decoder buffer and state fields.
+// RVAs: retail_167=0x00B2A850, steam_167=0x00B29F00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEAXABLKDecf_Construct = 47520u;
+
+// [function] Snd_CEALayer3DecF_Construct | void Snd_CEALayer3DecF_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs Snd::CEALayer3DecF by installing vtable 0x0113963c, calling s3al_fn_6999(0, 1), and zeroing decoder buffer and state fields.
+// RVAs: retail_167=0x00B2AE00, steam_167=0x00B2A4B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEALayer3DecF_Construct = 47528u;
+
+// [function] Snd_CEALayer3DecF_DeletingDtor | void Snd_CEALayer3DecF_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for Snd::CEALayer3DecF (vtable 0x0113963c), calling DualModeLock_Destruct and resetting to base vtable 0x0113971c.
+// RVAs: retail_167=0x00B2AE60, steam_167=0x00B2A510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEALayer3DecF_DeletingDtor = 47529u;
+
+// [function] Snd_CEAXABLKDecf_DeletingDtor | void Snd_CEAXABLKDecf_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for Snd::CEAXABLKDecf (vtable 0x01139650), calling DualModeLock_Destruct and resetting to base vtable 0x0113971c.
+// RVAs: retail_167=0x00B2AED0, steam_167=0x00B2A580, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Snd_CEAXABLKDecf_DeletingDtor = 47531u;
 
 // [function] rad_start_session
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
@@ -57133,6 +58533,11 @@ inline constexpr uint32_t luaopen_radfs = 48399u;
 // RVAs: retail_167=0x00B5F610, steam_167=0x00B5ECA0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_ParseNode = 48400u;
 
+// [function] TiXmlDocument_DeletingDtor | void TiXmlDocument_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for TiXmlDocument (vtable 0x0113f3d0), freeing errorDesc at +0x34 if not nullrep 0x121e758 and delegating to TiXmlNode destructor.
+// RVAs: retail_167=0x00B5F790, steam_167=0x00B5EE20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_DeletingDtor = 48402u;
+
 // [function] LuaRADCrypt_md5_start | int __cdecl LuaRADCrypt_md5_start(void *L)
 // [verified: script binding table] Lua registration 'md5_start' in LuaRADCrypt table (0x00D3F4D0)
 // RVAs: retail_167=0x00B5F850, steam_167=0x00B5EEE0, ea_169=unmapped, origin_169=unmapped
@@ -57363,10 +58768,25 @@ inline constexpr uint32_t LuaXML_WriteOpenTag = 48479u;
 // RVAs: retail_167=0x00B62260, steam_167=0x00B618B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_WriteEscapedChar = 48486u;
 
+// [function] TiXmlNode_Construct | void TiXmlNode_Construct(uint32_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlNode (tinyxml.cpp) by installing vtable 0x0113fa20, storing NodeType param_1 at +0x14, setting row/col to -1, and initializing value to nullrep 0x121e758.
+// RVAs: retail_167=0x00B623A0, steam_167=0x00B619F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlNode_Construct = 48487u;
+
+// [function] TiXmlNode_Destruct | void TiXmlNode_Destruct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Non-deleting destructor for TiXmlNode (tinyxml.cpp, vtable 0x0113fa20), deleting the firstChild/next linked list, freeing value if not nullrep 0x121e758, and resetting to TiXmlBase vtable 0x0113f9e8.
+// RVAs: retail_167=0x00B623E0, steam_167=0x00B61A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlNode_Destruct = 48488u;
+
 // [function] LuaXML_WriteElement | void LuaXML_WriteElement(uint32_t param_1,int param_2)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<%s ... />' or '</%s>'
 // RVAs: retail_167=0x00B625F0, steam_167=0x00B61C40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_WriteElement = 48492u;
+
+// [function] TiXmlDocument_Construct | void TiXmlDocument_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlDocument (tinyxml.cpp) by installing vtable 0x0113f3d0, initializing node type 0, tabsize 4 at +0x38, empty TiXmlString nullrep 0x121e758 fields, and clearing error state.
+// RVAs: retail_167=0x00B627F0, steam_167=0x00B61E40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDocument_Construct = 48494u;
 
 // [function] LuaXML_WriteAttribute | void LuaXML_WriteAttribute(int param_1,uint32_t param_2,int param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: formats %s='%s' or %s="%s"
@@ -57377,6 +58797,46 @@ inline constexpr uint32_t LuaXML_WriteAttribute = 48497u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML writer: emits '<?xml version="%s" encoding="%s" ...?>'
 // RVAs: retail_167=0x00B62B80, steam_167=0x00B621D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t LuaXML_WriteDeclaration = 48500u;
+
+// [function] TiXmlComment_Construct | void TiXmlComment_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlComment (tinyxml.cpp) by setting NodeType 2 (COMMENT) at +0x14 and installing vtable 0x0113fa88.
+// RVAs: retail_167=0x00B62E50, steam_167=0x00B624A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlComment_Construct = 48505u;
+
+// [function] TiXmlComment_DeletingDtor | void TiXmlComment_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for TiXmlComment (vtable 0x0113fa88), calling TiXmlNode destructor and freeing via allocator callback or free().
+// RVAs: retail_167=0x00B62E90, steam_167=0x00B624E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlComment_DeletingDtor = 48506u;
+
+// [function] TiXmlText_Construct | void TiXmlText_Construct(char *param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlText (tinyxml.cpp) by setting NodeType 4 (TEXT) at +0x14, installing vtable 0x0113fba0, assigning the text string value, and initializing cdata to false at +0x2c.
+// RVAs: retail_167=0x00B62EE0, steam_167=0x00B62530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlText_Construct = 48507u;
+
+// [function] TiXmlText_DeletingDtor | void TiXmlText_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for TiXmlText (vtable 0x0113fba0), calling TiXmlNode destructor and freeing via allocator callback or free().
+// RVAs: retail_167=0x00B62F50, steam_167=0x00B625A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlText_DeletingDtor = 48508u;
+
+// [function] TiXmlDeclaration_Construct | void TiXmlDeclaration_Construct(void)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlDeclaration (tinyxml.cpp) by setting NodeType 5 (DECLARATION) at +0x14, installing vtable 0x0113fae0, and initializing version/encoding/standalone strings to nullrep 0x121e758.
+// RVAs: retail_167=0x00B62FA0, steam_167=0x00B625F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDeclaration_Construct = 48509u;
+
+// [function] TiXmlDeclaration_DeletingDtor | void TiXmlDeclaration_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for TiXmlDeclaration (vtable 0x0113fae0), freeing version/encoding/standalone TiXmlString fields at +0x2c/+0x30/+0x34 and calling TiXmlNode destructor.
+// RVAs: retail_167=0x00B62FE0, steam_167=0x00B62630, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlDeclaration_DeletingDtor = 48510u;
+
+// [function] TiXmlElement_Construct | void TiXmlElement_Construct(char *param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Constructs TiXmlElement (tinyxml.cpp) by setting NodeType 1 (ELEMENT) at +0x14, installing vtable 0x0113fc30, and initializing the circular TiXmlAttributeSet sentinel (vtable 0x0113fa08) at +0x2c.
+// RVAs: retail_167=0x00B63130, steam_167=0x00B62790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlElement_Construct = 48515u;
+
+// [function] TiXmlElement_DeletingDtor | void TiXmlElement_DeletingDtor(uint8_t param_1)
+// Wave 86: parallel Steam-matched vtables & writers: Scalar deleting destructor for TiXmlElement (vtable 0x0113fc30), clearing attributes, freeing sentinel name/value strings if not nullrep 0x121e758, and calling TiXmlNode destructor.
+// RVAs: retail_167=0x00B63460, steam_167=0x00B62AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t TiXmlElement_DeletingDtor = 48521u;
 
 // [function] LuaXML_ParseDeclaration | char * LuaXML_ParseDeclaration(uint32_t param_1,int param_2,uint32_t param_3)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] XML parser: parses '<?xml version encoding standalone' header
@@ -62482,5 +63942,990 @@ inline constexpr uint32_t vt_Routing_RouteGoal = 51995u;
 // Wave 84: gameplay ctors (World/Terrain/UserTool): Steam-matched vtable written last by World_ObjectSaveInfo_Construct.
 // RVAs: retail_167=0x00C7ADA8, steam_167=0x00C79D68, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t vt_World_ObjectSaveInfo = 51996u;
+
+// [vtable] vt_ICoreAllocator
+// Wave 86: parallel Steam-matched vtables & writers: Pure-virtual EA ICoreAllocator base interface (s1/s2 purecall Alloc overloads, s3 purecall Free, s4/s5 forwarding thunks) restored by GeneralAllocator wrappers.
+// RVAs: retail_167=0x00B98FD4, steam_167=0x00B97FD4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ICoreAllocator = 51997u;
+
+// [vtable] vt_ArgScriptParser
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for ArgScriptParser, anchored by named slot s3 ArgScriptParser_InitBuiltins and writer string 'Services/ArgScript/'.
+// RVAs: retail_167=0x00B9B248, steam_167=0x00B9A240, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ArgScriptParser = 51998u;
+
+// [vtable] vt_ImageDecoder
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for ImageDecoder, anchored by named slot s5 ImageDecoder_ConvertFrameToPixels and extension check in slot s2.
+// RVAs: retail_167=0x00B9FA90, steam_167=0x00B9EA88, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ImageDecoder = 51999u;
+
+// [vtable] vt_EAText_GlyphCache
+// Wave 86: parallel Steam-matched vtables & writers: Abstract base vtable for EAText_GlyphCache, anchored by slots EAText_GlyphCache_AddPage/ClearPage and EATextGlyphCache_Dtor.
+// RVAs: retail_167=0x00BA3178, steam_167=0x00BA2170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EAText_GlyphCache = 52000u;
+
+// [vtable] vt_IStream
+// Wave 86: parallel Steam-matched vtables & writers: Pure-virtual EAIO IStream base interface (s1..s12 purecalls) inherited by FileReadStream (0x00BB9338) and MemoryStream (0x00BB6C00).
+// RVAs: retail_167=0x00BAAA04, steam_167=0x00BA99FC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_IStream = 52001u;
+
+// [vtable] vt_DBPF_IndexCompressed
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for DBPF_IndexCompressed, anchored by sole writer DBPF_IndexCompressed_AllocTables and 'ResourceSystem/ResourceMan/PackedFile/IndexCompressed/*' tags.
+// RVAs: retail_167=0x00BB3850, steam_167=0x00BB2840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DBPF_IndexCompressed = 52002u;
+
+// [vtable] vt_DBPF_IndexMap
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for DBPF_IndexMap, anchored by DBPF_IndexMap_A ('ResourceSystem/ResourceMan/PackedFile/IndexMap') and slot s8 DBPF_IndexMap_B.
+// RVAs: retail_167=0x00BB3920, steam_167=0x00BB2910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DBPF_IndexMap = 52003u;
+
+// [vtable] vt_UTFXML_DomDocument
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for UTFXML_DomDocument, anchored by Clone slot s1 0x000B5130 tag 'Services/UTFXML/DomDocument'.
+// RVAs: retail_167=0x00BB405C, steam_167=0x00BB304C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFXML_DomDocument = 52004u;
+
+// [vtable] vt_UTFXML_DomComment
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for UTFXML_DomComment, anchored by Clone slot s1 0x000B51F0 tag 'Services/UTFXML/DomComment'.
+// RVAs: retail_167=0x00BB4078, steam_167=0x00BB3068, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFXML_DomComment = 52005u;
+
+// [vtable] vt_UTFXML_DomCharacterData
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for UTFXML_DomCharacterData, anchored by Clone slot s1 0x000B4F30 tag 'Services/UTFXML/DomCharacterData'.
+// RVAs: retail_167=0x00BB4094, steam_167=0x00BB3084, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFXML_DomCharacterData = 52006u;
+
+// [vtable] vt_UTFXML_DomEntityRef
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for UTFXML_DomEntityRef, anchored by Clone slot s1 0x000B5230 tag 'Services/UTFXML/DomEntityRef'.
+// RVAs: retail_167=0x00BB40B0, steam_167=0x00BB30A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFXML_DomEntityRef = 52007u;
+
+// [vtable] vt_UTFXML_DomDeclaration
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for UTFXML_DomDeclaration, anchored by Clone slot s1 0x000B5270 tag 'Services/UTFXML/DomDeclaration'.
+// RVAs: retail_167=0x00BB40CC, steam_167=0x00BB30BC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFXML_DomDeclaration = 52008u;
+
+// [vtable] vt_UTFXML_DomPrologue
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for UTFXML_DomPrologue, anchored by writer 0x000B4C40 and Clone slot s1 0x000B5020 tag 'Services/UTFXML/DomPrologue'.
+// RVAs: retail_167=0x00BB4104, steam_167=0x00BB30F4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UTFXML_DomPrologue = 52009u;
+
+// [vtable] vt_MemoryStream
+// Wave 86: parallel Steam-matched vtables & writers: EAIO MemoryStream vtable returning type ID 0x347223d2 (slot 3) with MemoryBacking_ReleaseReference dtor and kAccessFlagReadWrite/kStateSuccess/Flush stubs.
+// RVAs: retail_167=0x00BB6C00, steam_167=0x00BB5BCC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_MemoryStream = 52010u;
+
+// [vtable] vt_EACallstack_DWARF2File
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for EACallstack_DWARF2File, anchored by type ID 0x061b670f in slot s1 and DWARF sections '.debug_aranges'/'.debug_info'/'.debug_abbrev' in slot s3.
+// RVAs: retail_167=0x00BB6C3C, steam_167=0x00BB5C08, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EACallstack_DWARF2File = 52011u;
+
+// [vtable] vt_EACallstack_MapFileMSVC
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for EACallstack_MapFileMSVC, anchored by writer 0x000D4A00 string 'Services/EACallStack/EACallstack/MapFileMSVC' and type ID 0x061b6705.
+// RVAs: retail_167=0x00BB75AC, steam_167=0x00BB6574, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EACallstack_MapFileMSVC = 52012u;
+
+// [vtable] vt_EACallstack_PDBFileWin32
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for EACallstack_PDBFileWin32, anchored by type ID 0x061b65e2, CreateEventA in constructor, and SymCleanup/CloseHandle in destructor/slot s4.
+// RVAs: retail_167=0x00BB7694, steam_167=0x00BB665C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EACallstack_PDBFileWin32 = 52013u;
+
+// [vtable] vt_FileReadStream
+// Wave 86: parallel Steam-matched vtables & writers: Identified from named writer FileReadStream_Construct (0x000DBB40) and FileReadStream_*/FileStream_* stream method slots.
+// RVAs: retail_167=0x00BB9338, steam_167=0x00BB8300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_FileReadStream = 52014u;
+
+// [vtable] vt_StreamBuffer
+// Wave 86: parallel Steam-matched vtables & writers: EAIO StreamBuffer vtable returning type ID 0x12ea45bc (slot 3), buffering an IStream* with read/write buffers allocated via ICoreAllocator*.
+// RVAs: retail_167=0x00BB947C, steam_167=0x00BB8458, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_StreamBuffer = 52015u;
+
+// [vtable] vt_CursorManager
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for CursorManager, anchored by UIService_Init caller, default cursor ID 0x1002, and slot s3 calling CursorManager_Apply.
+// RVAs: retail_167=0x00BBB288, steam_167=0x00BBA230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CursorManager = 52016u;
+
+// [vtable] vt_UiEffect
+// Wave 86: parallel Steam-matched vtables & writers: Base vtable for UiEffect, anchored by named slot s6 UiEffect_HandleTimelineEvent and FadeEffect_Construct/GlideEffect_Construct callers.
+// RVAs: retail_167=0x00BBBFF0, steam_167=0x00BBAF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UiEffect = 52017u;
+
+// [vtable] vt_WinButton_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinButton at offset +0x250 (592), written by WinButton_DeletingDtor_Adj592 with s3 adjusting this by -0x250.
+// RVAs: retail_167=0x00BBC278, steam_167=0x00BBB1B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinButton_Adj592 = 52018u;
+
+// [vtable] vt_WinButton_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinButton at offset +0x4, written by WinButton_DeletingDtor_Adj4 with s3 adjusting this by -4.
+// RVAs: retail_167=0x00BBC2F0, steam_167=0x00BBB230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinButton_Adj4 = 52019u;
+
+// [vtable] vt_FadeEffect_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of FadeEffect at offset +0x10 (16); writer 0x00122AD0 restores vt_FadeEffect at in_ECX - 4 and s28 is FadeEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBD708, steam_167=0x00BBC6E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_FadeEffect_Adj16 = 52020u;
+
+// [vtable] vt_FadeEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of FadeEffect at offset +0x4; writer 0x00122AE0 restores vt_FadeEffect at in_ECX - 1 and s8 is FadeEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBD758, steam_167=0x00BBC730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_FadeEffect_Adj4 = 52021u;
+
+// [vtable] vt_FrameDrawable
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable of FrameDrawable; written by InitializeFrameDrawable and slot s4 is FrameDrawable_Draw.
+// RVAs: retail_167=0x00BBD968, steam_167=0x00BBC940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_FrameDrawable = 52022u;
+
+// [vtable] vt_InflateEffect_Adj112
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of InflateEffect at offset +0x70 (112); writer 0x00132E20 restores vt_InflateEffect at in_ECX - 0x1c.
+// RVAs: retail_167=0x00BBE85C, steam_167=0x00BBD87C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_InflateEffect_Adj112 = 52023u;
+
+// [vtable] vt_InflateEffect_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of InflateEffect at offset +0x10 (16); writer 0x00132E00 restores vt_InflateEffect at in_ECX - 4 and s28 is InflateEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBE878, steam_167=0x00BBD898, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_InflateEffect_Adj16 = 52024u;
+
+// [vtable] vt_InflateEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of InflateEffect at offset +0x4; writer 0x00132E40 restores vt_InflateEffect at in_ECX - 1 and s8 is InflateEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBE8C8, steam_167=0x00BBD8E8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_InflateEffect_Adj4 = 52025u;
+
+// [vtable] vt_ModulateEffect_Adj112
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of ModulateEffect at offset +0x70 (112); writer 0x00134C50 restores vt_ModulateEffect at in_ECX - 0x1c.
+// RVAs: retail_167=0x00BBF090, steam_167=0x00BBE020, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ModulateEffect_Adj112 = 52026u;
+
+// [vtable] vt_ModulateEffect_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of ModulateEffect at offset +0x10 (16); writer 0x00134C30 restores vt_ModulateEffect at in_ECX - 4 and s28 is ModulateEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBF0B0, steam_167=0x00BBE040, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ModulateEffect_Adj16 = 52027u;
+
+// [vtable] vt_ModulateEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of ModulateEffect at offset +0x4; writer 0x00134C00 restores vt_ModulateEffect at in_ECX - 1 and s8 is ModulateEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBF100, steam_167=0x00BBE090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ModulateEffect_Adj4 = 52028u;
+
+// [vtable] vt_EAUTFWinControlsRotateEffect_Adj112
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of EAUTFWinControlsRotateEffect at offset +0x70 (112); writer 0x00135B40 restores vt_EAUTFWinControlsRotateEffect at in_ECX - 0x1c.
+// RVAs: retail_167=0x00BBF76C, steam_167=0x00BBE70C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EAUTFWinControlsRotateEffect_Adj112 = 52029u;
+
+// [vtable] vt_EAUTFWinControlsRotateEffect_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of EAUTFWinControlsRotateEffect at offset +0x10 (16); writer 0x00135B60 restores vt_EAUTFWinControlsRotateEffect at in_ECX - 4 and s28 is EAUTFWinControlsRotateEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBF790, steam_167=0x00BBE730, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EAUTFWinControlsRotateEffect_Adj16 = 52030u;
+
+// [vtable] vt_EAUTFWinControlsRotateEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of EAUTFWinControlsRotateEffect at offset +0x4; writer 0x00135B50 restores vt_EAUTFWinControlsRotateEffect at in_ECX - 1 and s8 is EAUTFWinControlsRotateEffect_DeletingDtor.
+// RVAs: retail_167=0x00BBF7E0, steam_167=0x00BBE780, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EAUTFWinControlsRotateEffect_Adj4 = 52031u;
+
+// [vtable] vt_WinScrollbar_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinScrollbar at offset +0x250 (592), written by WinScrollbar_DeletingDtor with s3 adjusting this by -0x250.
+// RVAs: retail_167=0x00BBFA38, steam_167=0x00BBE9D8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinScrollbar_Adj592 = 52032u;
+
+// [vtable] vt_WinScrollbar_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinScrollbar at offset +0x4, written by WinScrollbar_DeletingDtor_Adj4 with s3 adjusting this by -4.
+// RVAs: retail_167=0x00BBFAA0, steam_167=0x00BBEA40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinScrollbar_Adj4 = 52033u;
+
+// [vtable] vt_WinSlider_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinSlider at offset +0x250 (592), written by WinSlider_DeletingDtor_Adj592 with s3 adjusting this by -0x250.
+// RVAs: retail_167=0x00BBFE20, steam_167=0x00BBEE28, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinSlider_Adj592 = 52034u;
+
+// [vtable] vt_WinSlider_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinSlider at offset +0x4, written by WinSlider_DeletingDtor_Adj4 with s3 adjusting this by -4.
+// RVAs: retail_167=0x00BBFE60, steam_167=0x00BBEE68, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinSlider_Adj4 = 52035u;
+
+// [vtable] vt_WinSpinner_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinSpinner at offset +0x250 (592), written by WinSpinner_DeletingDtor_Adj592 with s3 adjusting this by -0x250.
+// RVAs: retail_167=0x00BC0228, steam_167=0x00BBF230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinSpinner_Adj592 = 52036u;
+
+// [vtable] vt_WinSpinner_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinSpinner at offset +0x4, written by WinSpinner_DeletingDtor_Adj4 with s3 adjusting this by -4.
+// RVAs: retail_167=0x00BC0280, steam_167=0x00BBF288, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinSpinner_Adj4 = 52037u;
+
+// [vtable] vt_WinText_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinText at offset +0x250 (592), written by WinText_DeletingDtor_Adj592 with s3 adjusting this by -0x250.
+// RVAs: retail_167=0x00BC0980, steam_167=0x00BBF920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinText_Adj592 = 52038u;
+
+// [vtable] vt_WinText_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of WinText at offset +0x4, written by WinText_DeletingDtor_Adj4 with s3 adjusting this by -4.
+// RVAs: retail_167=0x00BC09C8, steam_167=0x00BBF968, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WinText_Adj4 = 52039u;
+
+// [vtable] vt_HitMaskResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: Resource factory vtable registered by UI_RegisterResourceFactories with s7 HitMaskResource_Create, s19 HitMaskResource_DeletingDtor, and s20 HitMaskResource_Release.
+// RVAs: retail_167=0x00BC1B08, steam_167=0x00BC0AA8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_HitMaskResourceFactory = 52040u;
+
+// [vtable] vt_TransformController_Adj12
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of TransformController at offset +0x0c (12); writer 0x0016BBD0 restores vt_TransformController at in_ECX - 3 and s3 is TransformController_DeletingDtor.
+// RVAs: retail_167=0x00BC2D8C, steam_167=0x00BC1D0C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TransformController_Adj12 = 52041u;
+
+// [vtable] vt_TimeController_Adj12
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of TimeController at offset +0x0c (12); writer 0x0016C8A0 restores vt_TimeController at in_ECX - 3 and s3 is TimeController_DeletingDtor.
+// RVAs: retail_167=0x00BC2E64, steam_167=0x00BC1DE4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TimeController_Adj12 = 52042u;
+
+// [vtable] vt_AnimationHoldPoseController_Adj12
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable of AnimationHoldPoseController at offset +0x0c (12); s3 is AnimationHoldPoseController_DeletingDtor and writer 0x00170020 adjusts this by -3 dwords.
+// RVAs: retail_167=0x00BC31D4, steam_167=0x00BC216C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AnimationHoldPoseController_Adj12 = 52043u;
+
+// [vtable] vt_AnimationSequenceControllerFactory
+// Wave 86: parallel Steam-matched vtables & writers: 2-slot factory vtable (s0 allocates 0x70 tagged Animation/Controller and calls AnimationSequenceController_Construct, s1 unregisters type 0x67c5cab).
+// RVAs: retail_167=0x00BC3588, steam_167=0x00BC2520, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AnimationSequenceControllerFactory = 52044u;
+
+// [vtable] vt_NullControllerFactory
+// Wave 86: parallel Steam-matched vtables & writers: 2-slot factory vtable (s0 allocates 0x28 tagged Animation/Controller and constructs vt_NullController 0x00fc35b0, s1 unregisters type 0x74a5f9d).
+// RVAs: retail_167=0x00BC3598, steam_167=0x00BC2530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_NullControllerFactory = 52045u;
+
+// [vtable] vt_NullController
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable of NullController; constructed by 0x00171040 (called solely by NullController_Alloc) and destroyed by 0x001710A0 via AnimationController_DestroyBase.
+// RVAs: retail_167=0x00BC35B0, steam_167=0x00BC2548, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_NullController = 52046u;
+
+// [vtable] vt_ClipResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: TypedFactory vtable for CLIP resource type 0x6b20c4f3; s13 is ClipResourceFactory_CreateResource and ctor is called by AnimationFactories_Register.
+// RVAs: retail_167=0x00BC40C0, steam_167=0x00BC3058, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ClipResourceFactory = 52047u;
+
+// [vtable] vt_RigResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: TypedFactory vtable for RIG resource type 0x8eaf13de; s13 is RigResourceFactory_CreateResource and ctor is called by AnimationFactories_Register.
+// RVAs: retail_167=0x00BC4298, steam_167=0x00BC3230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RigResourceFactory = 52048u;
+
+// [vtable] vt_CASUtils
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for CASUtils native script wrapper, anchored by GetNativeDescriptorTypeName_CASUtils and GetNativeRegistrationTable_CASUtils slots.
+// RVAs: retail_167=0x00BDF704, steam_167=0x00BDE6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CASUtils = 52049u;
+
+// [vtable] vt_ColorInfoResource
+// Wave 86: parallel Steam-matched vtables & writers: Base vtable for ColorInfoResource, anchored by 'CAS/ColorInfoResource/mColors' and 'CAS/ColorInfoResource/mFabrics' tags and shared deleting dtor 0x001B6560.
+// RVAs: retail_167=0x00BE300C, steam_167=0x00BE1F84, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ColorInfoResource = 52050u;
+
+// [vtable] vt_TCDependencyResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: TypedFactory vtable for resource type 0x3d843c2; s13 is TCDependencyResourceFactory_CreateResource.
+// RVAs: retail_167=0x00BE36D8, steam_167=0x00BE2658, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TCDependencyResourceFactory = 52051u;
+
+// [vtable] vt_HSVToRGBOp
+// Wave 86: parallel Steam-matched vtables & writers: Texture compositor op vtable identified by named slot s5 HSVToRGBOpTexture_Alloc and deleting dtor writer 0x001FBC30.
+// RVAs: retail_167=0x00BE73A8, steam_167=0x00BE6330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_HSVToRGBOp = 52052u;
+
+// [vtable] vt_OccluderVizVertexFormat_Adj8
+// Wave 86: parallel Steam-matched vtables & writers: Secondary (+8) vtable of OccluderVizVertexFormat whose sole writer is OccluderVizVertexFormat_DeletingDtor_Adj8 (0x0021A6E0).
+// RVAs: retail_167=0x00BEA5E8, steam_167=0x00BE9568, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_OccluderVizVertexFormat_Adj8 = 52053u;
+
+// [vtable] vt_AStarStartNode
+// Wave 86: parallel Steam-matched vtables & writers: AStar start node vtable written by AStarStartNode_ctor (0x0021F3D0); shares an ICF-merged deleting dtor AStarGoalNode_DeletingDtor at s0.
+// RVAs: retail_167=0x00BEBC50, steam_167=0x00BEABD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AStarStartNode = 52054u;
+
+// [vtable] vt_ObjectFootprint
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for ObjectFootprint; constructed via Footprint_MidCtor(3) by callers Routing_ObjectFootprint_Construct and ObjectFootprint_Alloc.
+// RVAs: retail_167=0x00BEC8D0, steam_167=0x00BEB848, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ObjectFootprint = 52055u;
+
+// [vtable] vt_FootprintMember
+// Wave 86: parallel Steam-matched vtables & writers: FootprintMember primary vtable with named FootprintMember_* slots and constructor 0x002269B0 installing vt_FootprintMemberIface at offset +4.
+// RVAs: retail_167=0x00BED018, steam_167=0x00BEBF90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_FootprintMember = 52056u;
+
+// [vtable] vt_Physics_BoxShape
+// Wave 86: parallel Steam-matched vtables & writers: Physics box shape vtable derived from PhysShape; slot s2 (0x00283550) allocates 0x70 bytes tagged 'Physics/BoxShape'.
+// RVAs: retail_167=0x00BF0C54, steam_167=0x00BEFBD4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Physics_BoxShape = 52057u;
+
+// [vtable] vt_AlienFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: AlienFixupLOD vtable whose slot s4 references 'IsAlien' and slot s6 formats 'AlienFixupLOD (enabled = %d)'.
+// RVAs: retail_167=0x00BF0FFC, steam_167=0x00BEFF8C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AlienFixupLOD = 52058u;
+
+// [vtable] vt_AnimatedTextureResource_Adj28
+// Wave 86: parallel Steam-matched vtables & writers: Secondary (+0x28) vtable of AnimatedTextureResource written by 0x00288440 alongside vt_AnimatedTextureResource and carrying AnimatedTextureResource_VSlot2/3.
+// RVAs: retail_167=0x00BF1184, steam_167=0x00BF010C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AnimatedTextureResource_Adj28 = 52059u;
+
+// [vtable] vt_DistantTerrainFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: DistantTerrainFixupLOD vtable whose slot s4 references 'IsDistantTerrain'/'DistantTerrain' and slot s6 logs 'DistantTerrainFixupLOD'.
+// RVAs: retail_167=0x00BF1A64, steam_167=0x00BF09EC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DistantTerrainFixupLOD = 52060u;
+
+// [vtable] vt_GenieFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: GenieFixupLOD vtable whose slot s4 references 'IsGenie' and slot s6 formats 'GenieFixupLOD (enabled = %d)'.
+// RVAs: retail_167=0x00BF3930, steam_167=0x00BF28B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_GenieFixupLOD = 52061u;
+
+// [vtable] vt_LightSource
+// Wave 86: parallel Steam-matched vtables & writers: Abstract LightSource base vtable with purecall slots s4/s9/s13/s17/s18 whose deleting dtor 0x002C1CF0 is shared by subclasses calling LightSource_ReplaceColor3ReplicateRed.
+// RVAs: retail_167=0x00BF52D0, steam_167=0x00BF4250, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LightSource = 52062u;
+
+// [vtable] vt_LightEmitterNode
+// Wave 86: parallel Steam-matched vtables & writers: Single writer 0x002C81A0 is called solely by LightUpdateTree_NewLightEmitterNode and sets node type 2 over base 0x00ff69c8.
+// RVAs: retail_167=0x00BF6A04, steam_167=0x00BF5984, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LightEmitterNode = 52063u;
+
+// [vtable] vt_LightOccluderNode
+// Wave 86: parallel Steam-matched vtables & writers: Single writer 0x002C8320 is called solely by LightUpdateTree_NewOccluderNode and sets node type 4 over base 0x00ff69c8.
+// RVAs: retail_167=0x00BF6A18, steam_167=0x00BF5998, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LightOccluderNode = 52064u;
+
+// [vtable] vt_MeteorShadowFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s4 references 'MeteorShadowAnimationData'/'MeteorShadow' and s6 passes a 20-byte string matching 'MeteorShadowFixupLOD'.
+// RVAs: retail_167=0x00BF709C, steam_167=0x00BF602C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_MeteorShadowFixupLOD = 52065u;
+
+// [vtable] vt_MaterialSetResource_MaterialSetInterface
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at +0x40 of MaterialSetResource exposing MaterialSetInterface_AcquireDefault/AcquireByHash; writer 0x002D8970 sets vt_MaterialSetResource at this-0x40.
+// RVAs: retail_167=0x00BF7720, steam_167=0x00BF66B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_MaterialSetResource_MaterialSetInterface = 52066u;
+
+// [vtable] vt_RenderSystem
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for RenderSystem service; constructed by RenderSystem_ctor (tags Renderer/RenderSystem/RenderingJobs, CondemnedResources, GlobalShaderSettings) with RenderSystemService_* slots.
+// RVAs: retail_167=0x00BF8DC8, steam_167=0x00BF7D7C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RenderSystem = 52067u;
+
+// [vtable] vt_RoadFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s4 references 'roads'/'roadsMask' and s6 passes a 12-byte string matching 'RoadFixupLOD'.
+// RVAs: retail_167=0x00BF8E4C, steam_167=0x00BF7E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RoadFixupLOD = 52068u;
+
+// [vtable] vt_CutoutFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s6 formats 'CutoutFixupLOD Origin: (%f, %f, %f), Key: %s'.
+// RVAs: retail_167=0x00BFAFA8, steam_167=0x00BF9F5C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CutoutFixupLOD = 52069u;
+
+// [vtable] vt_StiltedFoundationFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s6 logs 'StiltedFoundationFixupLOD' and s4 references 'StiltedFoundationTopHeight'.
+// RVAs: retail_167=0x00BFCFF4, steam_167=0x00BFBF9C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_StiltedFoundationFixupLOD = 52070u;
+
+// [vtable] vt_SwarmRenderer
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for SwarmRenderer; written by SwarmRenderer_FreeParticleSetIDs (tags Renderer/SwarmRenderer/TextureParticuleSets, ModelParticleSets, SingleModels) and Swarm_ResourcesBase_ReleaseMaps.
+// RVAs: retail_167=0x00BFD888, steam_167=0x00BFC820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SwarmRenderer = 52071u;
+
+// [vtable] vt_TanFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s6 formats 'TanFixupLOD (enabled = %d)' and s4 references 'IsTan'/'tanColorData1'.
+// RVAs: retail_167=0x00BFDAF4, steam_167=0x00BFCA8C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TanFixupLOD = 52072u;
+
+// [vtable] vt_RendererTexCompositor_Texture
+// Wave 86: parallel Steam-matched vtables & writers: Secondary Texture sub-vtable (+0x30) of RendererTexCompositor with Texture_CacheSizeBytes (s2), Texture_CreateD3D (s4), and RendererTexCompositor_DeletingDtor (s12).
+// RVAs: retail_167=0x00BFDD3C, steam_167=0x00BFCCD4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RendererTexCompositor_Texture = 52073u;
+
+// [vtable] vt_RendererTexCompositor_Resource
+// Wave 86: parallel Steam-matched vtables & writers: Secondary Resource sub-vtable (+0x28) of RendererTexCompositor with ResourceOwner_LockAndUnlinkResource (s1) and ResourceRef_GetPackedCount (s8).
+// RVAs: retail_167=0x00BFDD54, steam_167=0x00BFCCEC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RendererTexCompositor_Resource = 52074u;
+
+// [vtable] vt_VampireFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s6 formats 'VampireFixupLOD (enabled = %d)' and s4 references 'IsVampire'.
+// RVAs: retail_167=0x00BFE0D4, steam_167=0x00BFD06C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_VampireFixupLOD = 52075u;
+
+// [vtable] vt_ThermalSimFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s4 references 'ChestHeight'/'ThermalSimRamp' and s6 passes an 18-byte string matching 'ThermalSimFixupLOD'.
+// RVAs: retail_167=0x00BFE0F4, steam_167=0x00BFD08C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ThermalSimFixupLOD = 52076u;
+
+// [vtable] vt_VideoFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s6 outputs 'VideoFixupLOD' and s4 references 'DiffuseMap'.
+// RVAs: retail_167=0x00BFE18C, steam_167=0x00BFD124, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_VideoFixupLOD = 52077u;
+
+// [vtable] vt_WerewolfFixupLOD
+// Wave 86: parallel Steam-matched vtables & writers: FixupLOD subclass (base 0x00ff0fdc) whose s6 formats 'WerewolfFixupLOD (enabled = %d)' and s4 references 'IsWerewolf'.
+// RVAs: retail_167=0x00BFE210, steam_167=0x00BFD1A8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WerewolfFixupLOD = 52078u;
+
+// [vtable] vt_AutomationUtilsNativeDescriptor
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for AutomationUtils native script descriptor (base 0x00fdf6c0) with GetNativeDescriptorTypeName_AutomationUtils (s3) and GetNativeRegistrationTable_AutomationUtils (s4).
+// RVAs: retail_167=0x00C00580, steam_167=0x00BFF510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AutomationUtilsNativeDescriptor = 52079u;
+
+// [vtable] vt_EATextScriptHost_MessageListener
+// Wave 86: parallel Steam-matched vtables & writers: Secondary message-listener vtable at +0x04 of EATextScriptHost (paired with 0x00C01F14, slots GetNativeDescriptorTypeName_EAText/GetNativeRegistrationTable_EAText).
+// RVAs: retail_167=0x00C01F0C, steam_167=0x00C00E9C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EATextScriptHost_MessageListener = 52080u;
+
+// [vtable] vt_EATextScriptHost
+// Wave 86: parallel Steam-matched vtables & writers: Primary native script host vtable exposing GetNativeDescriptorTypeName_EAText and GetNativeRegistrationTable_EAText, registering message listener 0xf0707d65.
+// RVAs: retail_167=0x00C01F14, steam_167=0x00C00EA4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EATextScriptHost = 52081u;
+
+// [vtable] vt_EATraceNativeDescriptor
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for EATrace native script descriptor (base 0x00fdf6c0) with GetNativeRegistrationTable_EATrace (s4).
+// RVAs: retail_167=0x00C02190, steam_167=0x00C01120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_EATraceNativeDescriptor = 52082u;
+
+// [vtable] vt_LookAtMgrScriptHost_MessageListener
+// Wave 86: parallel Steam-matched vtables & writers: Secondary message-listener vtable at +0x04 of LookAtMgrScriptHost (paired with 0x00C02DD8, slots GetNativeDescriptorTypeName_LookAtMgr/GetNativeRegistrationTable_LookAtTask).
+// RVAs: retail_167=0x00C02DD0, steam_167=0x00C01D60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LookAtMgrScriptHost_MessageListener = 52083u;
+
+// [vtable] vt_LookAtMgrScriptHost
+// Wave 86: parallel Steam-matched vtables & writers: Primary native script host vtable exposing GetNativeDescriptorTypeName_LookAtMgr and GetNativeRegistrationTable_LookAtTask, registering message listener 0xaf7b0957.
+// RVAs: retail_167=0x00C02DD8, steam_167=0x00C01D68, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LookAtMgrScriptHost = 52084u;
+
+// [vtable] vt_OnlineFeaturesNativeDescriptor
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for OnlineFeatures native script descriptor (base 0x00fdf6c0) with GetNativeDescriptorTypeName_OnlineFeatures (s3) and GetNativeRegistrationTable_OnlineFeatures (s4).
+// RVAs: retail_167=0x00C03A74, steam_167=0x00C02A04, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_OnlineFeaturesNativeDescriptor = 52085u;
+
+// [vtable] vt_RouteDestination
+// Wave 86: parallel Steam-matched vtables & writers: Abstract RouteDestination base vtable (pure virtual slots s3/s4/s6/s7, type ID 0x7216a38) written by RadialRangeDestination_DeletingDtor and SlotArrayDestination_DeletingDtor.
+// RVAs: retail_167=0x00C051B8, steam_167=0x00C04148, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RouteDestination = 52086u;
+
+// [vtable] vt_Route
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for Route; written by constructors called from IC_Route_CreateRoute and IC_Route_Clone (tags Routing/RouteGoal/mRoutingPaths, mWeightedSlots) with Route_FireObstacleEvent (s0), Route_AddRef (s4), and Route_Release (s5).
+// RVAs: retail_167=0x00C0583C, steam_167=0x00C047CC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Route = 52087u;
+
+// [vtable] vt_SACSNativeDescriptor
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for SACS native script descriptor; written by ConstructSACSNativeDescriptor with GetSACSDescriptorTypeName (s3) and GetNativeRegistrationTable_SACS (s4).
+// RVAs: retail_167=0x00C07DA8, steam_167=0x00C06D38, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SACSNativeDescriptor = 52088u;
+
+// [vtable] vt_SACS_BridgeWatch
+// Wave 86: parallel Steam-matched vtables & writers: Vtable written exclusively by SACS_BridgeWatchConstructor_767220 and SACS_BridgeWatchDestructor_767290.
+// RVAs: retail_167=0x00C07DFC, steam_167=0x00C06D8C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SACS_BridgeWatch = 52089u;
+
+// [vtable] vt_ScriptService_MessageListener
+// Wave 86: parallel Steam-matched vtables & writers: Secondary message-listener vtable at +0x10 of ScriptService; writer 0x0036B4C0 sets vt_ScriptService at this-0x10 and s1 toggles GameClock pause flags.
+// RVAs: retail_167=0x00C08C54, steam_167=0x00C07BE4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ScriptService_MessageListener = 52090u;
+
+// [vtable] vt_SocialFeaturesScriptHost
+// Wave 86: parallel Steam-matched vtables & writers: Primary native script host vtable exposing GetNativeDescriptorTypeName_SocialFeatures and GetNativeRegistrationTable_SocialFeatures.
+// RVAs: retail_167=0x00C09C6C, steam_167=0x00C08C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SocialFeaturesScriptHost = 52091u;
+
+// [vtable] vt_SwarmScriptHost_MessageListener
+// Wave 86: parallel Steam-matched vtables & writers: Secondary message-listener vtable at +0x04 of SwarmScriptHost (slots expose GetNativeDescriptorTypeName_Swarm and GetNativeRegistrationTable_VisualEffect).
+// RVAs: retail_167=0x00C0DD54, steam_167=0x00C0CCEC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SwarmScriptHost_MessageListener = 52092u;
+
+// [vtable] vt_ScriptThumbnailNotifier_Adj36
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +0x24 (36) of ScriptThumbnailNotifier; writer 0x00377CF0 adjusts ECX by -9 dwords to vt_ScriptThumbnailNotifier.
+// RVAs: retail_167=0x00C0E214, steam_167=0x00C0D1AC, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ScriptThumbnailNotifier_Adj36 = 52093u;
+
+// [vtable] vt_ScriptThumbnailNotifier_Adj32
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +0x20 (32) of ScriptThumbnailNotifier; writer 0x00377D00 adjusts ECX by -8 dwords to vt_ScriptThumbnailNotifier.
+// RVAs: retail_167=0x00C0E220, steam_167=0x00C0D1B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ScriptThumbnailNotifier_Adj32 = 52094u;
+
+// [vtable] vt_Sims3CustomButtonFactory
+// Wave 86: parallel Steam-matched vtables & writers: Factory vtable whose s4 is Sims3CustomButton_Create and s3 returns type ID 0x3aa4138.
+// RVAs: retail_167=0x00C0EEA8, steam_167=0x00C0DE40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Sims3CustomButtonFactory = 52095u;
+
+// [vtable] vt_Sims3CustomButton_Adj736
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +0x2e0 (736) of Sims3CustomButton; writer is Sims3CustomButton_DeletingDtor_Adj736 and s3 adjusts ECX by -0x2e0.
+// RVAs: retail_167=0x00C0F344, steam_167=0x00C0E2E4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Sims3CustomButton_Adj736 = 52096u;
+
+// [vtable] vt_Sims3CustomButton_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +0x250 (592) of Sims3CustomButton; writer is Sims3CustomButton_DeletingDtor and s3 adjusts ECX by -0x250.
+// RVAs: retail_167=0x00C0F360, steam_167=0x00C0E300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Sims3CustomButton_Adj592 = 52097u;
+
+// [vtable] vt_Sims3CustomButton_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +4 of Sims3CustomButton; writer is Sims3CustomButton_DeletingDtor_Adj4 and s3 adjusts ECX by -4.
+// RVAs: retail_167=0x00C0F3D8, steam_167=0x00C0E378, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Sims3CustomButton_Adj4 = 52098u;
+
+// [vtable] vt_UserToolRemoveAllRoofs
+// Wave 86: parallel Steam-matched vtables & writers: UserToolRemoveAllRoofs vtable; s1 contains 'UserTool/UserToolRemoveAllRoofs/RoofUndoable' and writer 0x00909B00 is called by IC_World_LotRemoveAllRoofsImpl.
+// RVAs: retail_167=0x00C11910, steam_167=0x00C10890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolRemoveAllRoofs = 52099u;
+
+// [vtable] vt_DetailedLotMonitor_Adj12
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +12 of DetailedLotMonitor; s1 is DetailedLotMonitor_PollLoadedLots and writer 0x00389550 adjusts ECX by -3 dwords to 0x00C11984.
+// RVAs: retail_167=0x00C11968, steam_167=0x00C108E8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DetailedLotMonitor_Adj12 = 52100u;
+
+// [vtable] vt_DetailedLotMonitor_Adj8
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +8 of DetailedLotMonitor; s9 is DetailedLotMonitor_HasPendingLot and writer 0x00389540 adjusts ECX by -2 dwords to 0x00C11984.
+// RVAs: retail_167=0x00C11978, steam_167=0x00C108F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DetailedLotMonitor_Adj8 = 52101u;
+
+// [vtable] vt_DetailedLotMonitor
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable of DetailedLotMonitor written by World_WaitForDetailedLots; s6 is DetailedLotMonitor_HasPendingLot.
+// RVAs: retail_167=0x00C11984, steam_167=0x00C10904, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DetailedLotMonitor = 52102u;
+
+// [vtable] vt_ShaderBytecode
+// Wave 86: parallel Steam-matched vtables & writers: ShaderBytecode vtable with s8 ShaderBytecode_HasGpuObject, s9 ShaderBytecode_CreateVertexObject, and writer 0x00399C80 called by VertexShader_Alloc and PixelShader_Alloc.
+// RVAs: retail_167=0x00C16898, steam_167=0x00C15818, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ShaderBytecode = 52103u;
+
+// [vtable] vt_Services_CsvFile_Adj8
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +8 of Services_CsvFile; s2 is Services_CsvFile_DeletingDtor and s3 adjusts ECX by -8.
+// RVAs: retail_167=0x00C185CC, steam_167=0x00C17554, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Services_CsvFile_Adj8 = 52104u;
+
+// [vtable] vt_GlowModulateEffect_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +16 (0x10) of GlowModulateEffect; writer 0x003E4430 adjusts ECX by -4 dwords to vt_GlowModulateEffect.
+// RVAs: retail_167=0x00C1CA28, steam_167=0x00C1B9B8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_GlowModulateEffect_Adj16 = 52105u;
+
+// [vtable] vt_GlowModulateEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +4 of GlowModulateEffect; writer 0x003E4410 adjusts ECX by -1 dword to vt_GlowModulateEffect.
+// RVAs: retail_167=0x00C1CA78, steam_167=0x00C1BA08, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_GlowModulateEffect_Adj4 = 52106u;
+
+// [vtable] vt_GrowEffect_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +16 (0x10) of GrowEffect; writer 0x003E4620 adjusts ECX by -4 dwords to vt_GrowEffect.
+// RVAs: retail_167=0x00C1CBC8, steam_167=0x00C1BB58, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_GrowEffect_Adj16 = 52107u;
+
+// [vtable] vt_GrowEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +4 of GrowEffect; writer 0x003E4600 adjusts ECX by -1 dword to vt_GrowEffect.
+// RVAs: retail_167=0x00C1CC18, steam_167=0x00C1BBA8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_GrowEffect_Adj4 = 52108u;
+
+// [vtable] vt_HeadlineManagerService_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +16 (0x10) of HeadlineManagerService; writer 0x003E48C0 adjusts ECX by -4 dwords to vt_HeadlineManagerService.
+// RVAs: retail_167=0x00C1CD64, steam_167=0x00C1BCF4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_HeadlineManagerService_Adj16 = 52109u;
+
+// [vtable] vt_IconButton_Adj592
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +0x250 (592) of IconButton; s2 is IconButton_DeletingDtor and s3 adjusts ECX by -0x250.
+// RVAs: retail_167=0x00C1CE60, steam_167=0x00C1BDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_IconButton_Adj592 = 52110u;
+
+// [vtable] vt_IconButton_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +4 of IconButton; s2 is IconButton_DeletingDtor_Adj4 and s3 adjusts ECX by -4.
+// RVAs: retail_167=0x00C1CED8, steam_167=0x00C1BE68, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_IconButton_Adj4 = 52111u;
+
+// [vtable] vt_IconDrawable_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +4 of IconDrawable; writer 0x003E5400 adjusts ECX by -1 dword to vt_IconDrawable.
+// RVAs: retail_167=0x00C1D130, steam_167=0x00C1C0C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_IconDrawable_Adj4 = 52112u;
+
+// [vtable] vt_UITextureResource_Adj8
+// Wave 86: parallel Steam-matched vtables & writers: Secondary vtable at offset +8 of UITextureResource; writer 0x003E79E0 adjusts ECX by -2 dwords to 0x00C1D81C.
+// RVAs: retail_167=0x00C1D804, steam_167=0x00C1C794, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UITextureResource_Adj8 = 52113u;
+
+// [vtable] vt_UiHostedLayout
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable of UiHostedLayout; s2 is UiHostedLayout_Shutdown, s4 calls UiHostedLayout_DestroyRoots, and writer 0x003E7F20 calls UiHostedLayout_Initialize.
+// RVAs: retail_167=0x00C1D894, steam_167=0x00C1C824, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UiHostedLayout = 52114u;
+
+// [vtable] vt_Window
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for Window (referenced as Window_vtable in 0x003E6220 with secondary 0x0101f938), with Window_DeletingDtor (s2) and UiWindow_DrawSelf (s9).
+// RVAs: retail_167=0x00C1FA60, steam_167=0x00C1EA20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Window = 52115u;
+
+// [vtable] vt_SacsCreatePropNode
+// Wave 86: parallel Steam-matched vtables & writers: SacsCreatePropNode vtable with s9 SacsCreatePropNode_ExecutePreload and s10 SacsCreatePropNode_Execute.
+// RVAs: retail_167=0x00C20068, steam_167=0x00C1F028, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SacsCreatePropNode = 52116u;
+
+// [vtable] vt_SacsState
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for SacsState; constructed by 0x003FDAC0 with allocator tag SACS/State/mTransitions.
+// RVAs: retail_167=0x00C2044C, steam_167=0x00C1F414, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SacsState = 52117u;
+
+// [vtable] vt_SacsRandomNode
+// Wave 86: parallel Steam-matched vtables & writers: SacsRandomNode vtable with s2 SacsRandomNode_Delete, s6 SacsRandomNode_ReadOutcomes, s7 SacsRandomNode_ClearOutcomeSetNodes, and s9 SacsRandomNode_ChooseAndAdmitChildren.
+// RVAs: retail_167=0x00C20D00, steam_167=0x00C1FCC8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SacsRandomNode = 52118u;
+
+// [vtable] vt_SacsSelectNodeBase
+// Wave 86: parallel Steam-matched vtables & writers: Abstract base vtable for SacsSelectNodeBase (purecalls s14/s17/s19); constructed by 0x003FF660 with tag SACS/SelectNodeBase/mTargets.
+// RVAs: retail_167=0x00C20D80, steam_167=0x00C1FD68, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SacsSelectNodeBase = 52119u;
+
+// [vtable] vt_SIGS_InstallWaitJob
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for SIGS_InstallWaitJob; written by SIGS_InstallWaitJob_Construct with tag SIGS/InstallWaitJob.
+// RVAs: retail_167=0x00C2CB48, steam_167=0x00C2BB18, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SIGS_InstallWaitJob = 52120u;
+
+// [vtable] vt_TSLHost_FolderManager
+// Wave 86: parallel Steam-matched vtables & writers: Derives from SIGS_FolderManager (0x00487D00/0x00487D70) and overrides slot 1 (0x00487D50) using allocator tag 'Scratch/TSLHost/FolderManager/fullpath'.
+// RVAs: retail_167=0x00C2E948, steam_167=0x00C2D920, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TSLHost_FolderManager = 52121u;
+
+// [vtable] vt_CsvFile
+// Wave 86: parallel Steam-matched vtables & writers: Abstract base vtable for CsvFile (s1-s10 purecall); constructed by 0x00489980 with tags Services/CsvFile/mFilename, mCryptoAux, and mColumnLabelMap.
+// RVAs: retail_167=0x00C2F220, steam_167=0x00C2E1F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CsvFile = 52122u;
+
+// [vtable] vt_SIGS_VideoFrameResampler
+// Wave 86: parallel Steam-matched vtables & writers: Base vtable with purecalls at s3/s4, filter string 'SIGS/VideoFrameResampler/filter' in s1 (0x0049B110), and derived writers VideoFrameResamplerARGB32_Destruct and SIGS_VideoFrameResamplerYV12_Destruct.
+// RVAs: retail_167=0x00C32120, steam_167=0x00C31100, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SIGS_VideoFrameResampler = 52123u;
+
+// [vtable] vt_AudioSubmix
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for AudioSubmix; constructed by 0x004BA9C0 (caller AudioSubmix_Alloc) with tag Audio/Submix.
+// RVAs: retail_167=0x00C3BF28, steam_167=0x00C3AF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AudioSubmix = 52124u;
+
+// [vtable] vt_DecalEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary (+4) vtable of DecalEffect paired with vt_DecalEffect in 0x004C8FE0; contains s0 DecalEffect_DeletingDtor_Adj4 and s1 DecalEffect_DeletingDtor.
+// RVAs: retail_167=0x00C3D3E4, steam_167=0x00C3C3D4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DecalEffect_Adj4 = 52125u;
+
+// [vtable] vt_SequenceEffect_Adj4
+// Wave 86: parallel Steam-matched vtables & writers: Secondary (+4) vtable of SequenceEffect matching the 19-slot layout of 0x00C3CF2C; contains s0 SequenceEffect_DeletingDtor_Adj4 and s1 SequenceEffect_DeletingDtor.
+// RVAs: retail_167=0x00C41824, steam_167=0x00C4080C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SequenceEffect_Adj4 = 52126u;
+
+// [vtable] vt_SimComponent
+// Wave 86: parallel Steam-matched vtables & writers: Component vtable with named slots SimComponent_ReadOutfitReferences (s2) and SimComponent_WriteOutfitReferences (s3), and writer 0x0054FA30 calling SimService_Get.
+// RVAs: retail_167=0x00C45088, steam_167=0x00C44070, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_SimComponent = 52127u;
+
+// [vtable] vt_CameraController
+// Wave 86: parallel Steam-matched vtables & writers: Abstract base vtable with purecalls at s7/s8, named writer CameraController_ConstructInputSubscription, and derived writer CameraControllerFlyThrough_Destruct.
+// RVAs: retail_167=0x00C45C10, steam_167=0x00C44BF8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CameraController = 52128u;
+
+// [vtable] vt_CameraService_Adj16
+// Wave 86: parallel Steam-matched vtables & writers: Secondary (+0x10) vtable of CameraService paired with vt_CameraService in writer 0x0056A0C0; hosts CameraService_DeletingDtor, Init, Shutdown, Update, SimUpdate, and GetDependencies slots.
+// RVAs: retail_167=0x00C460EC, steam_167=0x00C450D4, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CameraService_Adj16 = 52129u;
+
+// [vtable] vt_DatabaseProtectedPackage_RefCounted
+// Wave 86: parallel Steam-matched vtables & writers: Secondary ref-counted interface vtable (+0x04) of DatabaseProtectedPackage: s0 AddAtomicReference, s1 atomic release, s2 deleting-dtor thunk 0x00594E50 restoring vt_DatabaseProtectedPackage, s3 cast checking 0x226a25b and -0x11c0ae92.
+// RVAs: retail_167=0x00C49D94, steam_167=0x00C48D8C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DatabaseProtectedPackage_RefCounted = 52130u;
+
+// [vtable] vt_ExportResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: Resource factory vtable anchored by s7 ExportResourceFactory_CreateResource, s13 BaseExportResource_Create, s14 TypedFactory_NewIfType, and s9 checking type 0x4f88964.
+// RVAs: retail_167=0x00C4C3B0, steam_167=0x00C4B3A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ExportResourceFactory = 52131u;
+
+// [vtable] vt_CsvFile_ValueDbReader_RefCounted
+// Wave 86: parallel Steam-matched vtables & writers: Secondary ref-counted interface vtable (+0x08) of CsvFile_ValueDbReader: s0 IntrusiveRefCount_IncrementMinus4_889AF0, s1 IntrusiveRefCount_ReleaseMinus4_7C9620, s2 deleting-dtor thunk 0x005D3C10 restoring vt_CsvFile_ValueDbReader, s3 cast c
+// RVAs: retail_167=0x00C525B8, steam_167=0x00C51590, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CsvFile_ValueDbReader_RefCounted = 52132u;
+
+// [vtable] vt_InGameAdFactory
+// Wave 86: parallel Steam-matched vtables & writers: InGameAd TypedFactory vtable anchored by s13 InGameAd_Create, s7 TypedFactory_CreateResource, TextureFactory_Ctor/Destruct, type id 0x8ffb80f6, and caller RendererAndSlotFactories_Register.
+// RVAs: retail_167=0x00C54920, steam_167=0x00C53838, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_InGameAdFactory = 52133u;
+
+// [vtable] vt_TextWrapperGlyphProxy
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for TextWrapper glyph proxy; constructed by 0x005EFA70 with tag 'TextWrapper: Glyph Proxy' wrapping EAText_GlyphTextureMap.
+// RVAs: retail_167=0x00C560DC, steam_167=0x00C5507C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TextWrapperGlyphProxy = 52134u;
+
+// [vtable] vt_BlazeWalQueryMessagesThread
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for BlazeWalQueryMessagesThread; written by BlazeWal_QueryMessages (tag SIGS/Crossroads/BlazeWalQueryMessages) with BlazeWalQueryMessagesThread_Run (s1).
+// RVAs: retail_167=0x00C59B58, steam_167=0x00C58AF8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BlazeWalQueryMessagesThread = 52135u;
+
+// [vtable] vt_BlazeWalPurgeMessageThread
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for BlazeWalPurgeMessageThread; written by BlazeWal_PurgeMessage (tag SIGS/Crossroads/BlazeWalPurgeMessage) with BlazeWalPurgeMessageThread_Run (s1).
+// RVAs: retail_167=0x00C59B64, steam_167=0x00C58B04, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BlazeWalPurgeMessageThread = 52136u;
+
+// [vtable] vt_BlazeWalPurgeAllMessagesThread
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for BlazeWalPurgeAllMessagesThread; written by BlazeWal_PurgeAllMessages (tag SIGS/Crossroads/BlazeWalPurgeAllMessages) with BlazeWalPurgeAllMessagesThread_Run (s1).
+// RVAs: retail_167=0x00C59B70, steam_167=0x00C58B10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BlazeWalPurgeAllMessagesThread = 52137u;
+
+// [vtable] vt_BlazeWalBuildBlazeFriendsListThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for BlazeWalBuildBlazeFriendsListThread anchored by named slot s1 BlazeWalBuildBlazeFriendsListThread_Run.
+// RVAs: retail_167=0x00C59B7C, steam_167=0x00C58B1C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BlazeWalBuildBlazeFriendsListThread = 52138u;
+
+// [vtable] vt_BlazeWalStartPassportDownloadThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for BlazeWalStartPassportDownloadThread anchored by named slot s1 BlazeWalStartPassportDownloadThread_Run and caller PassportManager_AcceptHostMySimInvite.
+// RVAs: retail_167=0x00C59BD4, steam_167=0x00C58B74, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BlazeWalStartPassportDownloadThread = 52139u;
+
+// [vtable] vt_BlazeWalPassportRejectInviteThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for BlazeWalPassportRejectInviteThread anchored by named slot s1 BlazeWalPassportRejectInviteThread_Run and caller PassportManager_RejectPassportInvite.
+// RVAs: retail_167=0x00C59C48, steam_167=0x00C58BE8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BlazeWalPassportRejectInviteThread = 52140u;
+
+// [vtable] vt_CrossroadsInviteToBeFriendThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for CrossroadsInviteToBeFriendThread anchored by s1 string 'CrossroadsInviteToBeFriendThread' and caller InviteToBeFriends_Alloc.
+// RVAs: retail_167=0x00C5B0C0, steam_167=0x00C5A060, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsInviteToBeFriendThread = 52141u;
+
+// [vtable] vt_CrossroadsBlockFriendThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for CrossroadsBlockFriendThread anchored by s1 string 'CrossroadsBlockFriendThread' and caller BlockFriend_Alloc.
+// RVAs: retail_167=0x00C5B0CC, steam_167=0x00C5A06C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsBlockFriendThread = 52142u;
+
+// [vtable] vt_CrossroadsUnblockFriendThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for CrossroadsUnblockFriendThread anchored by s1 string 'CrossroadsUnblockFriendThread' and caller UnblockFriend_Alloc.
+// RVAs: retail_167=0x00C5B0D8, steam_167=0x00C5A078, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsUnblockFriendThread = 52143u;
+
+// [vtable] vt_CrossroadsAcceptFriendInviteThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for CrossroadsAcceptFriendInviteThread anchored by s1 string 'CrossroadsAcceptFriendInviteThread' and caller Crossroads_AcceptFriendInvite.
+// RVAs: retail_167=0x00C5B0E4, steam_167=0x00C5A084, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsAcceptFriendInviteThread = 52144u;
+
+// [vtable] vt_CrossroadsRejectFriendInviteThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable for CrossroadsRejectFriendInviteThread anchored by s1 string 'CrossroadsRejectFriendInviteThread' and caller Crossroads_RejectFriendInvite.
+// RVAs: retail_167=0x00C5B0F0, steam_167=0x00C5A090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsRejectFriendInviteThread = 52145u;
+
+// [vtable] vt_CrossroadsRemoveFriendThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062BC20 logs 'CrossroadsRemoveFriendThreadThread' and calls '%s/main/crossroaduser/friend/REMOVE?friendUserId=%I64d', constructed from Crossroads_RemoveFriend.
+// RVAs: retail_167=0x00C5B0FC, steam_167=0x00C5A09C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsRemoveFriendThread = 52146u;
+
+// [vtable] vt_CrossroadsLikePostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062DE20 calls endpoint '%s/main/post/%I64d/like?wallUserId=%I64d'.
+// RVAs: retail_167=0x00C5B258, steam_167=0x00C5A1F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsLikePostThread = 52147u;
+
+// [vtable] vt_CrossroadsHidePostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062E0B0 calls endpoint '%s/main/post/%I64d/hide'.
+// RVAs: retail_167=0x00C5B264, steam_167=0x00C5A204, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsHidePostThread = 52148u;
+
+// [vtable] vt_CrossroadsLikeCommentThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062E330 calls endpoint '%s/main/post/comment/%I64d/like?wallUserId=%I64d', constructed from LikeComment_Alloc.
+// RVAs: retail_167=0x00C5B270, steam_167=0x00C5A210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsLikeCommentThread = 52149u;
+
+// [vtable] vt_CrossroadsLikeSystemPostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062E5D0 calls endpoint '%s/main/post/system/%I64d/like?wallUserId=%I64d', constructed from LikeSystemPost_Alloc.
+// RVAs: retail_167=0x00C5B27C, steam_167=0x00C5A21C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsLikeSystemPostThread = 52150u;
+
+// [vtable] vt_CrossroadsDeletePostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062E840 logs 'CrossroadsDeletePostThread' and calls '%s/main/post/%I64d', constructed from Wall_DeletePost.
+// RVAs: retail_167=0x00C5B288, steam_167=0x00C5A228, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsDeletePostThread = 52151u;
+
+// [vtable] vt_CrossroadsExpirePostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x0062EA60 logs 'CrossroadsExpirePostThread' and calls '%s/main/post/%I64d/expire', constructed from Wall_DeletePost.
+// RVAs: retail_167=0x00C5B294, steam_167=0x00C5A234, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsExpirePostThread = 52152u;
+
+// [vtable] vt_CrossroadsRemoveHelpWantedThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x00631060 logs 'CrossroadsRemoveHelpWantedThread' and calls '%s/main/post/hwa/%I64d/expire'.
+// RVAs: retail_167=0x00C5B2E8, steam_167=0x00C5A288, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsRemoveHelpWantedThread = 52153u;
+
+// [vtable] vt_CrossroadsRemovePassportPostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x00631180 logs 'CrossroadsRemovePassportPostThread' and calls '%s/main/post/%I64d/hide'.
+// RVAs: retail_167=0x00C5B2F4, steam_167=0x00C5A294, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsRemovePassportPostThread = 52154u;
+
+// [vtable] vt_CrossroadsHideHelpWantedThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x006312A0 logs 'CrossroadsHideHelpWantedThread' and calls '%s/main/post/%I64d/hide'.
+// RVAs: retail_167=0x00C5B300, steam_167=0x00C5A2A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsHideHelpWantedThread = 52155u;
+
+// [vtable] vt_CrossroadsSocialPostThread
+// Wave 86: parallel Steam-matched vtables & writers: Primary vtable whose Run slot 0x006321F0 calls endpoints '%s/main/post/social/fb/%I64d/POST' and '%s/main/post/social/twitter/%I64d/POST'.
+// RVAs: retail_167=0x00C5B360, steam_167=0x00C5A300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_CrossroadsSocialPostThread = 52156u;
+
+// [vtable] vt_HolidayLightsLODCreator
+// Wave 86: parallel Steam-matched vtables & writers: Vtable constructed by 0x006A6FD0 from HolidayLightsLODCreator_Alloc and LotImposter_InitializeCreatorsAndAtlasKeys.
+// RVAs: retail_167=0x00C650E8, steam_167=0x00C64098, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_HolidayLightsLODCreator = 52157u;
+
+// [vtable] vt_LotRenderer
+// Wave 86: parallel Steam-matched vtables & writers: Vtable for LotRenderer; written by InitializeLotRenderer with tags LotRenderer/SunnyRooms, mLightableRooms, and mFogOfExploration*Rooms.
+// RVAs: retail_167=0x00C69F3C, steam_167=0x00C68F04, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LotRenderer = 52158u;
+
+// [vtable] vt_PondLODCreator
+// Wave 86: parallel Steam-matched vtables & writers: Slot 3 (0x00762C70) references string "World/PondLODCreator/WaterBodiesScratch"; ctor 0x007624C0 is called by LotImposter_InitializeCreatorsAndAtlasKeys.
+// RVAs: retail_167=0x00C6F22C, steam_167=0x00C6E20C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_PondLODCreator = 52159u;
+
+// [vtable] vt_RoofLODCreator
+// Wave 86: parallel Steam-matched vtables & writers: Slot 3 (0x0078FF30) references string "World/Roof/LODCreator"; ctor 0x00789090 is called by LotImposter_InitializeCreatorsAndAtlasKeys.
+// RVAs: retail_167=0x00C70924, steam_167=0x00C6F8F8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_RoofLODCreator = 52160u;
+
+// [vtable] vt_BaseRoofRenderer
+// Wave 86: parallel Steam-matched vtables & writers: Abstract base (slot 9 j__purecall, 30 writers) containing BaseRoofRenderer_SetupModelBuilder (s3) and BaseRoofRenderer_SmoothSnowNormals (s11).
+// RVAs: retail_167=0x00C72218, steam_167=0x00C711D8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_BaseRoofRenderer = 52161u;
+
+// [vtable] vt_DiagonalGablePagodaRoofType
+// Wave 86: parallel Steam-matched vtables & writers: Slot 8 is DiagonalGablePagodaRoofType_ComputeGridElevation and slot 3 returns true (diagonal).
+// RVAs: retail_167=0x00C74118, steam_167=0x00C730D8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DiagonalGablePagodaRoofType = 52162u;
+
+// [vtable] vt_DiagonalTallGablePagodaRoofType
+// Wave 86: parallel Steam-matched vtables & writers: Slot 8 is DiagonalTallGablePagodaRoofType_ComputeGridElevation and slot 3 returns true (diagonal).
+// RVAs: retail_167=0x00C74190, steam_167=0x00C73150, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_DiagonalTallGablePagodaRoofType = 52163u;
+
+// [vtable] vt_WallVertexPiece
+// Wave 86: parallel Steam-matched vtables & writers: Identified from ctor 0x00838C10 called by WallVertexPiece_Alloc with 'LotRenderer/WallGeometry/WallPiece/*' strings.
+// RVAs: retail_167=0x00C78288, steam_167=0x00C77238, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WallVertexPiece = 52164u;
+
+// [vtable] vt_LocationComponent
+// Wave 86: parallel Steam-matched vtables & writers: Slot 2 is LocationComponent_ReadSavedFields and writer 0x008896B0 is called only by LocationComponent_Create.
+// RVAs: retail_167=0x00C7BC78, steam_167=0x00C7AC3C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LocationComponent = 52165u;
+
+// [vtable] vt_UserToolBasement
+// Wave 86: parallel Steam-matched vtables & writers: Slot 1 references 'UserTool/UserToolBasement/UserToolBasementIndicator' and 'UserTool/Basement/BasementUndoable', with BasementTool slots 23-24.
+// RVAs: retail_167=0x00C7F7D0, steam_167=0x00C7E7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolBasement = 52166u;
+
+// [vtable] vt_UserToolDeckFoundation
+// Wave 86: parallel Steam-matched vtables & writers: Identified from ctor 0x008D9B00 tag 'UserTool/DeckFoundation' and slot 1 tag 'UserTool/DeckFoundation/DeckFoundationUndoable'.
+// RVAs: retail_167=0x00C80920, steam_167=0x00C7F8E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolDeckFoundation = 52167u;
+
+// [vtable] vt_UserToolEyeDropper
+// Wave 86: parallel Steam-matched vtables & writers: Slot 4 is UserToolEyeDropper_OnRelease on a 22-slot UserTool vtable with no derived writers.
+// RVAs: retail_167=0x00C80CC0, steam_167=0x00C7FC90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolEyeDropper = 52168u;
+
+// [vtable] vt_ToolFlattenLot
+// Wave 86: parallel Steam-matched vtables & writers: Slot 1 is ToolFlattenLot_OnPress on a 22-slot UserTool vtable.
+// RVAs: retail_167=0x00C81250, steam_167=0x00C80218, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ToolFlattenLot = 52169u;
+
+// [vtable] vt_LotPaintTool
+// Wave 86: parallel Steam-matched vtables & writers: Slots 6 and 7 are LotPaintTool_AddSample and LotPaintTool_RemoveSample on the 8-slot terrain brush tool interface.
+// RVAs: retail_167=0x00C83230, steam_167=0x00C821D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_LotPaintTool = 52170u;
+
+// [vtable] vt_UserToolRoof
+// Wave 86: parallel Steam-matched vtables & writers: Slot 1 references 'UserTool/Roof/UndoableRoof', 'UserTool/Roof/UndoableWallPre', and 'UserTool/Roof/UndoableWallPost'.
+// RVAs: retail_167=0x00C84A50, steam_167=0x00C83A10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolRoof = 52171u;
+
+// [vtable] vt_UserToolRoofPattern
+// Wave 86: parallel Steam-matched vtables & writers: Slot 1 is UndoableRoofPattern_Alloc on a 22-slot UserTool vtable.
+// RVAs: retail_167=0x00C84B58, steam_167=0x00C83B18, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolRoofPattern = 52172u;
+
+// [vtable] vt_TerrainSculptTool
+// Wave 86: parallel Steam-matched vtables & writers: Slots 2-4 are TerrainSculptTool_RaiseSample, LowerSample, and SmoothSample on the 8-slot terrain brush tool interface.
+// RVAs: retail_167=0x00C85CD0, steam_167=0x00C84C90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TerrainSculptTool = 52173u;
+
+// [vtable] vt_UserToolWallDrag
+// Wave 86: parallel Steam-matched vtables & writers: Identified from ctor 0x0093D1B0 called by UserToolWallDrag_Alloc with allocator tag 'UserTool/WallDrag'.
+// RVAs: retail_167=0x00C88848, steam_167=0x00C87808, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_UserToolWallDrag = 52174u;
+
+// [vtable] vt_WaterTool
+// Wave 86: parallel Steam-matched vtables & writers: Slot 5 is WaterTool_DigSample on the 8-slot terrain brush tool interface.
+// RVAs: retail_167=0x00C88B78, steam_167=0x00C87B38, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_WaterTool = 52175u;
+
+// [vtable] vt_ThumbnailPatternLODFixup
+// Wave 86: parallel Steam-matched vtables & writers: Slot 6 references string 'ThumbnailPatternLODFixup (should not appear in render pick)'.
+// RVAs: retail_167=0x00C89644, steam_167=0x00C88604, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ThumbnailPatternLODFixup = 52176u;
+
+// [vtable] vt_ThumbnailExportNotifier
+// Wave 86: parallel Steam-matched vtables & writers: Identified from ctors 0x0094F9E0/0x00961900/0x00961DD0 carrying tags 'Scratch/DownloadContent/ThumbnailExportNotifier/keys' and 'thumbResList'.
+// RVAs: retail_167=0x00C898C4, steam_167=0x00C88884, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ThumbnailExportNotifier = 52177u;
+
+// [vtable] vt_ThumbnailResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: Slot 7 references 'UI/Thumbnails/ThumbnailResourceFactory/ThumbnailResource' and writer is called by ThumbnailManagerService_Init.
+// RVAs: retail_167=0x00C8A894, steam_167=0x00C89854, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ThumbnailResourceFactory = 52178u;
+
+// [vtable] vt_ThumbnailValidationResourceFactory
+// Wave 86: parallel Steam-matched vtables & writers: Slot 13 is ThumbnailValidationResource_Alloc on a TypedFactory vtable constructed by ThumbnailManagerService_Init.
+// RVAs: retail_167=0x00C8A8C8, steam_167=0x00C89888, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_ThumbnailValidationResourceFactory = 52179u;
+
+// [vtable] vt_GameHost
+// Wave 86: parallel Steam-matched vtables & writers: Identified from ctor 0x00AC3DB0 tag 'Services/GameHost' and native registration slots for GameUtils.
+// RVAs: retail_167=0x00CF345C, steam_167=0x00CF241C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_GameHost = 52180u;
+
+// [vtable] vt_MovieEncoder_Avi
+// Wave 86: parallel Steam-matched vtables & writers: AVI movie encoder vtable; slot 2 logs 'MovieEncoder_Avi: Allocator is NULL - unable to free compression buffer.' and slot 1 references 'Stopwatch'.
+// RVAs: retail_167=0x00D2DA58, steam_167=0x00D2C960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_MovieEncoder_Avi = 52181u;
+
+// [vtable] vt_AudioDecoder_FlvImaAdpcm
+// Wave 86: parallel Steam-matched vtables & writers: FLV IMA ADPCM audio decoder vtable derived from base 0x0113971c; slot 1 allocates 'AudioDecoder_FlvImaAdpcm internal codec.' and 'AudioDecoder_FlvImaAdpcm sample buffer.'.
+// RVAs: retail_167=0x00D2DEFC, steam_167=0x00D2CE1C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AudioDecoder_FlvImaAdpcm = 52182u;
+
+// [vtable] vt_AudioDecoder_MsImaAdpcm
+// Wave 86: parallel Steam-matched vtables & writers: MS IMA ADPCM audio decoder vtable derived from base 0x0113971c; slot 1 allocates 'AudioDecoder_MsImaAdpcm internal codec.' and 'AudioDecoder_MsImaAdpcm sample buffer.'.
+// RVAs: retail_167=0x00D2DF10, steam_167=0x00D2CE30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AudioDecoder_MsImaAdpcm = 52183u;
+
+// [vtable] vt_AudioEncoder_MsImaAdpcm
+// Wave 86: parallel Steam-matched vtables & writers: MS IMA ADPCM audio encoder vtable; slot 1 allocates 'AudioEncoder_MsImaAdpcm internal codec.' and 'AudioEncoder_MsImaAdpcm encode buffer.'.
+// RVAs: retail_167=0x00D2E020, steam_167=0x00D2CF40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AudioEncoder_MsImaAdpcm = 52184u;
+
+// [vtable] vt_AudioEncoder_FlvImaAdpcm
+// Wave 86: parallel Steam-matched vtables & writers: FLV IMA ADPCM audio encoder vtable; slot 1 allocates 'AudioEncoder_FlvImaAdpcm internal codec.' and 'AudioEncoder_FlvImaAdpcm encode buffer.'.
+// RVAs: retail_167=0x00D2E0C8, steam_167=0x00D2CFE8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_AudioEncoder_FlvImaAdpcm = 52185u;
+
+// [vtable] vt_Snd_CEALayer3DecF
+// Wave 86: parallel Steam-matched vtables & writers: Snd::CEALayer3DecF audio decoder vtable derived from base 0x0113971c; slot 1 allocates 'Snd::CEALayer3DecF object' and 'Snd::CEALayer3DecF decoder buffer'.
+// RVAs: retail_167=0x00D3963C, steam_167=0x00D3855C, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Snd_CEALayer3DecF = 52186u;
+
+// [vtable] vt_Snd_CEAXABLKDecf
+// Wave 86: parallel Steam-matched vtables & writers: Snd::CEAXABLKDecf audio decoder vtable derived from base 0x0113971c; slot 1 allocates 'Snd::CEAXABLKDecf object' and 'Snd::CEAXABLKDecf decoder buffer'.
+// RVAs: retail_167=0x00D39650, steam_167=0x00D38570, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_Snd_CEAXABLKDecf = 52187u;
+
+// [vtable] vt_TiXmlDocument
+// Wave 86: parallel Steam-matched vtables & writers: TinyXML TiXmlDocument vtable (NodeType 0); constructor sets tabsize 4 and errorDesc nullrep 0x121e758, and slot 1 prints child nodes recursively with fprintf.
+// RVAs: retail_167=0x00D3F3D0, steam_167=0x00D3E2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TiXmlDocument = 52188u;
+
+// [vtable] vt_TiXmlNode
+// Wave 86: parallel Steam-matched vtables & writers: TinyXML TiXmlNode abstract base vtable (tinyxml.h); Print/Parse slots 1-2 are purecall, ctor takes NodeType at +0x14, and dtor frees the child list and resets to TiXmlBase 0x0113f9e8.
+// RVAs: retail_167=0x00D3FA20, steam_167=0x00D3E940, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TiXmlNode = 52189u;
+
+// [vtable] vt_TiXmlComment
+// Wave 86: parallel Steam-matched vtables & writers: TinyXML TiXmlComment vtable (NodeType 2); slot 1 is LuaXML_WriteComment (Print).
+// RVAs: retail_167=0x00D3FA88, steam_167=0x00D3E9A8, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TiXmlComment = 52190u;
+
+// [vtable] vt_TiXmlDeclaration
+// Wave 86: parallel Steam-matched vtables & writers: TinyXML TiXmlDeclaration vtable (NodeType 5); slot 2 is LuaXML_ParseDeclaration, slot 17 is LuaXML_WriteDeclaration, and dtor frees 3 TiXmlString fields (version/encoding/standalone).
+// RVAs: retail_167=0x00D3FAE0, steam_167=0x00D3EA00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TiXmlDeclaration = 52191u;
+
+// [vtable] vt_TiXmlText
+// Wave 86: parallel Steam-matched vtables & writers: TinyXML TiXmlText vtable (NodeType 4); slot 1 escapes text via LuaXML_WriteEscapedChar when cdata (+0x2c) is false, and slot 2 parses CDATA ending with ']]>'.
+// RVAs: retail_167=0x00D3FBA0, steam_167=0x00D3EAC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TiXmlText = 52192u;
+
+// [vtable] vt_TiXmlElement
+// Wave 86: parallel Steam-matched vtables & writers: TinyXML TiXmlElement vtable (NodeType 1); ctor initializes TiXmlAttributeSet sentinel (vtable 0x0113fa08), slot 1 is LuaXML_WriteElement, and slot 2 parses closing '</' tags.
+// RVAs: retail_167=0x00D3FC30, steam_167=0x00D3EB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t vt_TiXmlElement = 52193u;
 
 }  // namespace s3al::id
