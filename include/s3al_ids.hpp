@@ -6,7 +6,7 @@
 
 namespace s3al::id {
 
-inline constexpr uint32_t kDatabaseRevision = 60u;
+inline constexpr uint32_t kDatabaseRevision = 61u;
 
 // [function] ExeEntryPoint | int __stdcall WinMainCRTStartup(void)
 // Unpacked CRT startup entry point (on EA/Origin 1.69, PE AddressOfEntryPoint is the .ooa unpacker stub; real CRT OEP is populated from memory dump).
@@ -22318,6 +22318,11 @@ inline constexpr uint32_t T2K_Delete = 5370u;
 // RVAs: retail_167=0x0008CE30, steam_167=0x0008CF40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_GetGlyphIndex = 5371u;
 
+// [function] T2K_Delete_sfnt_OffsetTable | void T2K_Delete_sfnt_OffsetTable(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c Delete_sfnt_OffsetTable: frees the SFNT table directory array (+0x10) and header struct via s3al_fn_5505; called by T2K_IsOTFFont and T2K_IsTTFFont.
+// RVAs: retail_167=0x00097580, steam_167=0x0008E980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Delete_sfnt_OffsetTable = 5382u;
+
 // [function] T2K_SBIT_ReadBigGlyphMetrics | void T2K_SBIT_ReadBigGlyphMetrics(uint16_t *param_1)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called exclusively for EBDT imageFormat cases 6 and 7 (big glyph metrics) in 0x00090F30 to read metrics from InputStream.
 // RVAs: retail_167=0x0008E870, steam_167=0x0008E9B0, ea_169=unmapped, origin_169=unmapped
@@ -22548,10 +22553,85 @@ inline constexpr uint32_t T2K_InputStream_Delete = 5447u;
 // RVAs: retail_167=0x00096410, steam_167=0x00096550, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_InputStream_NewFromMemory = 5449u;
 
+// [function] T2K_Cmap_GetGlyphIndexFormat4 | uint32_t T2K_Cmap_GetGlyphIndexFormat4(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: TrueType cmap Format 4 glyph-index lookup in T2K: reads BE16 segCountX2 at subtable+6 and binary-searches the endCount array at subtable+14 with stride 2.
+// RVAs: retail_167=0x00096FE0, steam_167=0x00097120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Cmap_GetGlyphIndexFormat4 = 5459u;
+
+// [function] T2K_Cmap_GetGlyphIndexFormat6 | uint16_t T2K_Cmap_GetGlyphIndexFormat6(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: TrueType cmap Format 6 trimmed-table glyph-index lookup in T2K: subtracts BE16 firstCode, bounds-checks against BE16 entryCount, and returns BE16 glyphIdArray entry.
+// RVAs: retail_167=0x00097120, steam_167=0x00097260, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Cmap_GetGlyphIndexFormat6 = 5460u;
+
+// [function] T2K_KernSubTable0_New | uint32_t * T2K_KernSubTable0_New(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Reads a TrueType kern format 0 subtable via T2K_InputStream_ReadInt16/ReadInt32 (nPairs, searchRange, entrySelector, rangeShift, and leftRight+value pair records).
+// RVAs: retail_167=0x000971F0, steam_167=0x00097330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_KernSubTable0_New = 5462u;
+
+// [function] T2K_KernSubTable0_Lookup | uint16_t T2K_KernSubTable0_Lookup(uint16_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Binary-searches sorted 8-byte TrueType kern format-0 pairs by packed (leftGlyph << 16 | rightGlyph) key and returns the 16-bit kerning value; called by EAText_OutlineFont_LookupKerning.
+// RVAs: retail_167=0x00097280, steam_167=0x000973C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_KernSubTable0_Lookup = 5463u;
+
+// [function] T2K_New_kernSubTable | uint32_t * T2K_New_kernSubTable(uint32_t param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c New_kernSubTable: reads either version-0 (16-bit coverage/length) or Apple version-1 (32-bit length) kern subtable header and loads format-0 pairs via s3al_fn_5462.
+// RVAs: retail_167=0x000972D0, steam_167=0x00097410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New_kernSubTable = 5464u;
+
+// [function] T2K_New_kernClass | uint32_t * T2K_New_kernClass(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c New_kernClass: reads TrueType/Apple kern table version and nTables via T2K_InputStream_ReadInt16/32 and calls New_kernSubTable (s3al_fn_5464) for each subtable.
+// RVAs: retail_167=0x00097360, steam_167=0x000974A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New_kernClass = 5465u;
+
+// [function] T2K_Delete_kernClass | void T2K_Delete_kernClass(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c Delete_kernClass: frees format-0 pair arrays, each kern subtable, the subtable pointer array, and the kernClass object via s3al_fn_5505.
+// RVAs: retail_167=0x00097400, steam_167=0x00097540, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Delete_kernClass = 5466u;
+
 // [function] EAText_OutlineFont_LookupKerning | void EAText_OutlineFont_LookupKerning(int param_1,uint32_t param_2,uint32_t param_3,uint16_t *param_4,uint16_t *param_5)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Looks up a format-0 kerning pair in the font table at param_1+0x74 via binary search s3al_fn_5463; called by EAText_OutlineFont_GetKerning.
 // RVAs: retail_167=0x00097480, steam_167=0x000975C0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAText_OutlineFont_LookupKerning = 5467u;
+
+// [function] T2K_New_sfnt_OffsetTable | uint32_t * T2K_New_sfnt_OffsetTable(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c New_sfnt_OffsetTable: allocates 0x14-byte header, reads version/numTables/searchRange/entrySelector/rangeShift, and reads 16-byte SFNT table directory entries; called by T2K_IsOTFFont and T2K_IsTTFFont.
+// RVAs: retail_167=0x000974D0, steam_167=0x00097610, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New_sfnt_OffsetTable = 5468u;
+
+// [function] T2K_New_hheaTable | uint32_t * T2K_New_hheaTable(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c New_hheaTable: allocates 0x28-byte struct (mem + 4-byte version + 16 16-bit fields) and reads sequential fields from T2K_InputStream; called twice from New_sfntClass (0x00099C50) for hhea/vhea.
+// RVAs: retail_167=0x000975B0, steam_167=0x000976C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New_hheaTable = 5469u;
+
+// [function] T2K_Hmtx_CreateEmpty | uint32_t * T2K_Hmtx_CreateEmpty(uint32_t param_1,int param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K TrueType New_hmtxEmptyClass: allocates 0x14-byte hmtx struct with two int16 arrays of length param_2 and errors with 0x2729 if param_2 < 1 or param_3 < 1.
+// RVAs: retail_167=0x00097680, steam_167=0x00097790, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Hmtx_CreateEmpty = 5470u;
+
+// [function] T2K_Mtx_Read | int T2K_Mtx_Read(uint32_t param_1,uint32_t param_2,int param_3,int param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Reads TrueType hmtx/vmtx metric arrays from T2K_InputStream (numMetrics advance+lsb pairs, then repeats last advance for remaining glyphs); called twice by 0x00099C50.
+// RVAs: retail_167=0x000976F0, steam_167=0x00097800, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Mtx_Read = 5471u;
+
+// [function] T2K_TTCHeader_New | uint32_t * T2K_TTCHeader_New(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Parses a TrueType Collection header after checking magic 0x74746366 ('ttcf'), reading version, numFonts, and the offset table via T2K_InputStream_ReadInt32.
+// RVAs: retail_167=0x00097780, steam_167=0x00097890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_TTCHeader_New = 5472u;
+
+// [function] T2K_Head_Create | uint32_t * T2K_Head_Create(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K TrueType New_headClass: allocates 0x3c-byte head table struct and parses version, fontRevision, checksum, magicNumber, flags, unitsPerEm, timestamps, and bounds via T2K_InputStream_ReadInt32/16.
+// RVAs: retail_167=0x00097800, steam_167=0x00097910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Head_Create = 5473u;
+
+// [function] T2K_New_maxpClass | uint32_t * T2K_New_maxpClass(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c New_maxpClass, allocating 0x24 bytes, reading version and numGlyphs via T2K_InputStream_ReadInt32/ReadInt16, and reading remaining fields when version==0x10000.
+// RVAs: retail_167=0x000978E0, steam_167=0x000979F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New_maxpClass = 5474u;
+
+// [function] T2K_New_locaClass | uint32_t * T2K_New_locaClass(uint32_t param_1,int param_2,short param_3,int param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K truetype.c New_locaClass, allocating 0x10 bytes and reading short (*2) or long glyph offset array based on indexToLocFormat (param_3 == 0 or 1).
+// RVAs: retail_167=0x000979F0, steam_167=0x00097B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_New_locaClass = 5475u;
 
 // [function] T2K_Loca_GetGlyphOffset | int T2K_Loca_GetGlyphOffset(int param_1,int *param_2,int param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called exclusively by T2K_SFNT_GetGlyphSubStream for glyph index param_1 and param_1+1; seeks into the SFNT loca table via T2K_InputStream_Seek, branches on indexToLocFormat at param_1+0xc, and calls T2K longjmp error handler s3al_fn_5499 o
@@ -22563,20 +22643,150 @@ inline constexpr uint32_t T2K_Loca_GetGlyphOffset = 5477u;
 // RVAs: retail_167=0x00097CB0, steam_167=0x00097DC0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_Glyph_ReadFromGlyf = 5478u;
 
+// [function] T2K_GetUPEM | uint16_t T2K_GetUPEM(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K sfnt.c GetUPEM: caches unitsPerEm at +0x1c with default 0x800 (2048), reading from font subtables or the head table field at +0x50/+0x16.
+// RVAs: retail_167=0x00098870, steam_167=0x00098980, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_GetUPEM = 5479u;
+
+// [function] T2K_GetTableDirEntry | int * T2K_GetTableDirEntry(int *param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K sfnt.c table directory lookup iterating numTables at (*param_1+8) and 16-byte entries at (*param_1+0x10) matching tag; called by T2K_IsOTFFont and T2K_IsTTFFont.
+// RVAs: retail_167=0x000988E0, steam_167=0x000989F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_GetTableDirEntry = 5480u;
+
 // [function] T2K_ReadNameTableString | void T2K_ReadNameTableString(int *param_1,short param_2,short param_3,uint32_t *param_4,uint32_t *param_5)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by T2K_SetNameString; searches the sfnt directory table for tag 0x6e616d65 ('name'), opens a T2K_InputStream_NewSubStream, and reads the matching name record into the output pointers.
 // RVAs: retail_167=0x00098920, steam_167=0x00098A30, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_ReadNameTableString = 5481u;
+
+// [function] T2K_GetNumGlyphs | uint32_t T2K_GetNumGlyphs(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches T2K sfnt.c GetNumGlyphs, checking subtable glyph counts then maxp->numGlyphs at (*(+0x54)+8) clamped by loca->n-1 at (*(+0x58)+8).
+// RVAs: retail_167=0x00098CB0, steam_167=0x00098DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_GetNumGlyphs = 5482u;
 
 // [function] T2K_Font_LoadGlyph | int T2K_Font_LoadGlyph(int param_1,int param_2,uint32_t param_3,uint16_t *param_4,uint16_t *param_5)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Top-level T2K glyph loader dispatching to CFF_LoadGlyph, Type1_LoadGlyph, format 0x7d2, or the 'glyf' table (0x676c7966) via s3al_fn_5478, then writing the glyph index to offset 0x76.
 // RVAs: retail_167=0x00098D00, steam_167=0x00098E10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_Font_LoadGlyph = 5483u;
 
+// [function] T2K_Sfnt_GetGlyphIndexCached | uint16_t T2K_Sfnt_GetGlyphIndexCached(int param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K sfnt cached glyph-index lookup using a 251-slot (0xfb, 0x3ec bytes) direct-mapped cache at +0x14/+0x18 and falling back to the callback at +0xc.
+// RVAs: retail_167=0x000990C0, steam_167=0x000991D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Sfnt_GetGlyphIndexCached = 5486u;
+
+// [function] T2K_Sfnt_Delete | void T2K_Sfnt_Delete(int *param_1,int *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K Delete_sfntClass called by EAText_OutlineFont_Close: sets up setjmp error guard on mem at +0xe8 and frees owned sfnt tables and buffers.
+// RVAs: retail_167=0x000995B0, steam_167=0x000996C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Sfnt_Delete = 5489u;
+
+// [function] T2K_Cmap_LookupFormat2 | short T2K_Cmap_LookupFormat2(uint16_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K TrueType cmap format 2 lookup indexing the 256-entry subHeaderKeys table (+0x200 offset to subHeaders) and dispatched when cmap format == 2 by T2K_Cmap_GetGlyphIndex.
+// RVAs: retail_167=0x00099850, steam_167=0x00099960, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Cmap_LookupFormat2 = 5491u;
+
+// [function] T2K_Cmap_GetGlyphIndex | uint16_t T2K_Cmap_GetGlyphIndex(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K cmap glyph-index dispatcher switching on cmap format at +0x1a (0, 2, 4, 6, 9999) and calling the corresponding format lookup routine including T2K_Cmap_LookupFormat2.
+// RVAs: retail_167=0x00099970, steam_167=0x00099A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Cmap_GetGlyphIndex = 5492u;
+
 // [function] T2K_Cmap_Create | uint32_t * T2K_Cmap_Create(uint32_t param_1,short param_2,short param_3,uint32_t param_4)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Allocates and reads a TrueType cmap table (0x38-byte header, version and table count via T2K_InputStream_ReadInt16, and count 8-byte encoding records) given preferred platform/encoding shorts.
 // RVAs: retail_167=0x00099A00, steam_167=0x00099B10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t T2K_Cmap_Create = 5493u;
+
+// [function] T2K_Sfnt_LoadCmap | void T2K_Sfnt_LoadCmap(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K sfnt lazy cmap loader: locates the 'cmap' (0x636d6170) table, opens a substream via T2K_InputStream_NewSubStream, invokes T2K_Cmap_Create, and stores it at +0x70.
+// RVAs: retail_167=0x0009A6E0, steam_167=0x0009A7F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Sfnt_LoadCmap = 5495u;
+
+// [function] T2K_Sfnt_GetGlyphIndex | uint32_t T2K_Sfnt_GetGlyphIndex(int param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K sfnt glyph-index resolver called by T2K_GetGlyphIndex, checking font sub-objects (+0x20) before falling back to cmap.
+// RVAs: retail_167=0x0009A760, steam_167=0x0009A870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Sfnt_GetGlyphIndex = 5496u;
+
+// [function] T2K_Sfnt_IsDigitGlyph | bool T2K_Sfnt_IsDigitGlyph(int param_1,uint16_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K sfnt digit-glyph predicate checking whether a glyph index maps to ASCII '0'-'9' (offset - 0x30U < 10) across font formats or loads cmap via T2K_Sfnt_LoadCmap to compare the 10 cached digit glyphs at +0x22.
+// RVAs: retail_167=0x0009A7C0, steam_167=0x0009A8D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Sfnt_IsDigitGlyph = 5497u;
+
+// [function] T2K_MemHandler_Error | void T2K_MemHandler_Error(int param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_Error: stamps tsiMemObject+0xa8 with 0x5500aaff and calls longjmp on the context at +0x10 with the error code.
+// RVAs: retail_167=0x0009AD10, steam_167=0x0009AE20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_Error = 5499u;
+
+// [function] T2K_MemHandler_New | uint32_t * T2K_MemHandler_New(uint32_t *param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_NewMemhandler: allocates 0xb0-byte tsiMemObject stamped with 0xab1500ff, 0xaa005501, 0xa5a55a5a and a pointer tracking array of size param_2*4.
+// RVAs: retail_167=0x0009AD40, steam_167=0x0009AE50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_New = 5500u;
+
+// [function] T2K_MemHandler_Delete | void T2K_MemHandler_Delete(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_DeleteMemhandler: frees all non-null tracked pointers in base[0..maxPointers-1], the array, and the tsiMemObject; called by T2K_Delete and T2K_RenderGlyph.
+// RVAs: retail_167=0x0009AE60, steam_167=0x0009AF70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_Delete = 5502u;
+
+// [function] T2K_MemHandler_Alloc | uint32_t * T2K_MemHandler_Alloc(int param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_AllocMem: allocates size+0x12 with header magic 0xaa53c5aa and tail guards 0x5a/0xf0, tracks pointer in base array, and longjmps 0x2718/0x271c on error.
+// RVAs: retail_167=0x0009AEB0, steam_167=0x0009AFC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_Alloc = 5503u;
+
+// [function] T2K_MemHandler_ReAlloc | int * T2K_MemHandler_ReAlloc(int param_1,int param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_ReAllocMem: verifies header magic 0xaa53c5aa and tail guards 0x5a/0xf0, longjmps 0x2719/0x271d on error, and reallocs size+0x12 updating the tracking slot.
+// RVAs: retail_167=0x0009AF80, steam_167=0x0009B090, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_ReAlloc = 5504u;
+
+// [function] T2K_MemHandler_Free | void T2K_MemHandler_Free(int param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_DeAllocMem: verifies header magic 0xaa53c5aa and tail guards 0x5a/0xf0 and checks pointer table slot match, longjumping 0x2719/0x271f on corruption.
+// RVAs: retail_167=0x0009B090, steam_167=0x0009B1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_Free = 5505u;
+
+// [function] T2K_MemHandler_FastAllocN | uint32_t T2K_MemHandler_FastAllocN(int param_1,uint32_t param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K tsi_FastAllocN: reuses one of 7 cached fast-memory slots at +0x50/+0x6c/+0x88, growing via Alloc when too small or allocating directly if occupied.
+// RVAs: retail_167=0x0009B120, steam_167=0x0009B230, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_FastAllocN = 5506u;
+
+// [function] T2K_MemHandler_FreeFastBlocks | void T2K_MemHandler_FreeFastBlocks(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Frees all 7 cached T2K fast-memory slots at +0x50, clearing sizes (+0x6c) and marking free flags (+0x88) to 1; called by T2K_Delete.
+// RVAs: retail_167=0x0009B180, steam_167=0x0009B290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_MemHandler_FreeFastBlocks = 5507u;
+
+// [function] T2K_Util_FixMul | int T2K_Util_FixMul(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K util_FixMul: signed 16.16 fixed-point multiplication splitting operands into 16-bit high/low halves.
+// RVAs: retail_167=0x0009B1E0, steam_167=0x0009B2F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Util_FixMul = 5509u;
+
+// [function] T2K_Util_FixMul26Dot6 | int T2K_Util_FixMul26Dot6(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K util_FixMul26Dot6: signed fixed-point multiply returning (a * b) >> 6 (26.6 fixed-point scaling).
+// RVAs: retail_167=0x0009B250, steam_167=0x0009B360, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Util_FixMul26Dot6 = 5510u;
+
+// [function] T2K_Util_ShortFracMul | int T2K_Util_ShortFracMul(uint32_t param_1,uint16_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K util_ShortFracMul: multiplies signed 32-bit value by signed F2Dot14 short with 0x2000 rounding and >>14 shift; called by TT_Current_Ratio.
+// RVAs: retail_167=0x0009B2C0, steam_167=0x0009B3D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Util_ShortFracMul = 5511u;
+
+// [function] T2K_Util_FixDiv | int T2K_Util_FixDiv(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Upstream T2K util_FixDiv: signed 16.16 fixed-point division shifting the remainder up by 16 bits with overflow right-shift scaling.
+// RVAs: retail_167=0x0009B320, steam_167=0x0009B430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Util_FixDiv = 5512u;
+
+// [function] T2K_Util_FixSinFirstQuadrant | int T2K_Util_FixSinFirstQuadrant(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Clamps a 16.16 degree angle to [0, 0x5a0000] (0..90 deg) and evaluates a fixed-point polynomial returning Q16 sine (0xb507 at 45 deg, 0x10000 at 90 deg).
+// RVAs: retail_167=0x0009B380, steam_167=0x0009B490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Util_FixSinFirstQuadrant = 5513u;
+
+// [function] T2K_Math_Hypot | int T2K_Math_Hypot(int param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: T2K integer/fixed-point Euclidean distance (hypot) using Newton-Raphson iterations, called by TrueType VM instructions TT_Ins_SPVTL and TT_Ins_SDPVTL.
+// RVAs: retail_167=0x0009B420, steam_167=0x0009B530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_Math_Hypot = 5514u;
+
+// [function] T2K_IntersectLines | void T2K_IntersectLines(short param_1,short param_2,short param_3,short param_4,short param_5,short param_6,short param_7,short param_8,short *param_9,short *param_10)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Computes 2D fixed-point line-line intersection using determinant and FixDiv/FixMul helpers (s3al_fn_5512/s3al_fn_5509), falling back to midpoint when parallel.
+// RVAs: retail_167=0x0009B4E0, steam_167=0x0009B5F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t T2K_IntersectLines = 5515u;
+
+// [function] Int16HashTable_Create | uint32_t * Int16HashTable_Create(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Allocates a 0x30-byte Int16HashTable header adjacent to Int16HashTable_Find/Insert, picks table size using prime filter s3al_fn_5516, and fills buckets with 0xffff/0xffff.
+// RVAs: retail_167=0x0009B650, steam_167=0x0009B760, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Int16HashTable_Create = 5517u;
 
 // [function] Int16HashTable_Find | uint32_t Int16HashTable_Find(int param_1,uint16_t param_2,uint16_t *param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Open-addressed linear-probing lookup in a uint16-to-uint16 hash table with sentinel (0xffff, -1), immediately preceding Int16HashTable_FindByString and Int16HashTable_Insert.
@@ -22683,6 +22893,31 @@ inline constexpr uint32_t InputMan_DeletingDtor = 5557u;
 // RVAs: retail_167=0x0009D050, steam_167=0x0009D160, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputMan_TriggerEntry_Less = 5560u;
 
+// [function] InputMan_TriggerMap_InsertionSort | void InputMan_TriggerMap_InsertionSort(uint32_t *param_1,uint32_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL insertion_sort specialization for 20-byte InputMan_TriggerMap entries, called by InputMan_TriggerMap_Sort (0x0009E9D0).
+// RVAs: retail_167=0x0009D300, steam_167=0x0009D410, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_InsertionSort = 5569u;
+
+// [function] InputMan_TriggerMap_InsertionSortSimple | void InputMan_TriggerMap_InsertionSortSimple(uint32_t *param_1,uint32_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL unguarded insertion_sort_simple specialization for the tail of 20-byte InputMan_TriggerMap entries, called by InputMan_TriggerMap_Sort (0x0009E9D0).
+// RVAs: retail_167=0x0009D3F0, steam_167=0x0009D500, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_InsertionSortSimple = 5570u;
+
+// [function] InputMan_TriggerMap_Median | uint32_t * InputMan_TriggerMap_Median(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL median-of-three comparator specialization for 20-byte InputMan_TriggerMap entries, called by InputMan_TriggerMap_QuickSortLoop (0x0009E910).
+// RVAs: retail_167=0x0009D4C0, steam_167=0x0009D5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_Median = 5571u;
+
+// [function] InputMan_TriggerMap_PromoteHeap | void InputMan_TriggerMap_PromoteHeap(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL promote_heap sift-up helper (parent = (hole-1)>>1) specialized for 20-byte InputMan_TriggerMap entries.
+// RVAs: retail_167=0x0009D5E0, steam_167=0x0009D6F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_PromoteHeap = 5572u;
+
+// [function] EASTL_AdjustHeap_Stride20 | void EASTL_AdjustHeap_Stride20(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5,uint32_t param_6)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL adjust_heap for 0x14-byte elements comparing uint32/uint16 fields, called by EASTL_PopHeap_Stride20 and EASTL_MakeHeap_Stride20.
+// RVAs: retail_167=0x0009D7F0, steam_167=0x0009D8C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_AdjustHeap_Stride20 = 5579u;
+
 // [function] EASTL_PopHeap_Stride20 | void EASTL_PopHeap_Stride20(uint32_t *param_1,int param_2,uint32_t param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Performs heap pop (moves front 20-byte element to end-1 and sifts down via s3al_fn_5579) for EASTL_SortHeap_Stride20.
 // RVAs: retail_167=0x0009D8F0, steam_167=0x0009D9C0, ea_169=unmapped, origin_169=unmapped
@@ -22718,6 +22953,21 @@ inline constexpr uint32_t InputMan_TriggerMap_Destruct = 5596u;
 // RVAs: retail_167=0x0009E570, steam_167=0x0009E640, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t InputMan_TriggerMap_DeletingDtor = 5597u;
 
+// [function] InputMan_TriggerMap_QuickSortLoop | int InputMan_TriggerMap_QuickSortLoop(int param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL quick_sort_loop introsort helper with 0x1c (28) threshold, median-of-three pivot, and heapsort fallback at depth 0 for 20-byte InputMan_TriggerMap entries.
+// RVAs: retail_167=0x0009E910, steam_167=0x0009EB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_QuickSortLoop = 5603u;
+
+// [function] InputMan_TriggerMap_Sort | void InputMan_TriggerMap_Sort(int param_1,int param_2,uint32_t param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL introsort entry point for 20-byte InputMan_TriggerMap entries: computes 2*log2(n)-2 depth limit and runs QuickSortLoop then InsertionSort/InsertionSortSimple.
+// RVAs: retail_167=0x0009E9D0, steam_167=0x0009EC20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_Sort = 5604u;
+
+// [function] InputMan_TriggerMap_PushBack | void InputMan_TriggerMap_PushBack(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Appends a 20-byte trigger entry to the EASTL vector inside InputMan::TriggerMap (growing via s3al_fn_5602 when full) and sets the dirty flag at +0x34; called by InputMan_TriggerMap_Read.
+// RVAs: retail_167=0x0009EB90, steam_167=0x0009EDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t InputMan_TriggerMap_PushBack = 5607u;
+
 // [function] InputMan_TriggerMap_Read | uint32_t InputMan_TriggerMap_Read(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Called by TriggerMapFactory_ReadIfType; reads uint32 entry count and deserializes each trigger entry's fields via Stream_ReadUInt32 and Stream_ReadUInt16.
 // RVAs: retail_167=0x0009ED30, steam_167=0x0009EF80, ea_169=unmapped, origin_169=unmapped
@@ -22743,10 +22993,30 @@ inline constexpr uint32_t Bytes_CompareCaseFolded = 5613u;
 // RVAs: retail_167=0x000D2E90, steam_167=0x000A0890, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStackAllocator_CoreFreeCallback = 5639u;
 
+// [function] EAStackAllocator_Malloc | int EAStackAllocator_Malloc(int param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: 8-byte aligned linear allocation fast-path calling EAStackAllocator_AllocateNewBlock on overflow and advancing cursor (+0xc) and top (+0x10).
+// RVAs: retail_167=0x000A0840, steam_167=0x000A0A80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStackAllocator_Malloc = 5649u;
+
 // [function] EAStackAllocator_AllocCopyString16 | void EAStackAllocator_AllocCopyString16(short *param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Allocates an 8-byte-aligned block from EAStackAllocator (falling back to EAStackAllocator_AllocateNewBlock) and copies a null-terminated UTF-16 string into it.
 // RVAs: retail_167=0x000A0C40, steam_167=0x000A0E80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAStackAllocator_AllocCopyString16 = 5656u;
+
+// [function] EASTL_String16HashTable_AllocateBuckets | int EASTL_String16HashTable_AllocateBuckets(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL hashtable bucket allocator backed by EAStackAllocator_AllocateNewBlock, zeroing n*4 bytes and writing the 0xffffffff sentinel slot at buckets[n].
+// RVAs: retail_167=0x000A0CB0, steam_167=0x000A0EF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String16HashTable_AllocateBuckets = 5657u;
+
+// [function] EASTL_String16HashTable_Rehash | void EASTL_String16HashTable_Rehash(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL hashtable rehash for UTF-16 string keys using FNV-1a (0x811c9dc5 / 0x1000193) after allocating buckets via s3al_fn_5657.
+// RVAs: retail_167=0x000A0D10, steam_167=0x000A0F50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String16HashTable_Rehash = 5658u;
+
+// [function] EASTL_String16HashTable_DoFindNode | uint32_t * EASTL_String16HashTable_DoFindNode(uint32_t *param_1,uint32_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL hashtable DoFindNode walking mpNext (+8) chains and comparing null-terminated UTF-16 strings at *node and *param_2.
+// RVAs: retail_167=0x000A0DB0, steam_167=0x000A0FF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_String16HashTable_DoFindNode = 5659u;
 
 // [function] DualModeScopedLock_Construct | void DualModeScopedLock_Construct(uint32_t param_1)
 // Wave 95: parallel sandwiched & multi-caller zero-unnamed-callee leaf helpers: Stores lock pointer param_1 into *this and acquires it via DualModeLock_AcquireUntilTick; called by AsyncLoader_JobDecompress and ThumbnailRequest_AdvancePreparationAndRender.
@@ -23098,10 +23368,25 @@ inline constexpr uint32_t DBPF_IndexCompressed_FindEntry = 5851u;
 // RVAs: retail_167=0x000AA850, steam_167=0x000AA570, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexMap_EraseNode = 5854u;
 
+// [function] EASTL_RBTree_EraseNode | void EASTL_RBTree_EraseNode(uint32_t *param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL rbtree erase(iterator) decrementing mnSize (+0x14), advancing via EASTL_RBTreeIncrement, unlinking with EASTL_RBTreeErase, and freeing the node via Memory_FreeIfNonNull.
+// RVAs: retail_167=0x000A4210, steam_167=0x000AA5E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTree_EraseNode = 5855u;
+
 // [function] DBPF_IndexMap_Rehash | void DBPF_IndexMap_Rehash(uint32_t param_1)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL hashtable rehash called by DbpfIndex_InsertFirstRecord; allocates (n + 1) * 4 buckets with 0xffffffff sentinel and rehashes nodes using (node[3] ^ node[0]) % newCount via next link node[8].
 // RVAs: retail_167=0x000AA9D0, steam_167=0x000AA730, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DBPF_IndexMap_Rehash = 5858u;
+
+// [function] EASTL_MakeHeap_Stride4 | void EASTL_MakeHeap_Stride4(int param_1,int param_2,uint32_t param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Implements eastl::make_heap over 4-byte elements using shift (last - first) >> 2, matching sibling EASTL_MakeHeap_Stride16/Stride20 naming.
+// RVAs: retail_167=0x000AAB00, steam_167=0x000AA860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_MakeHeap_Stride4 = 5860u;
+
+// [function] EASTL_SortHeap_Stride4 | void EASTL_SortHeap_Stride4(uint32_t *param_1,int param_2,uint32_t param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Implements eastl::sort_heap over 4-byte elements by repeatedly moving *first to *(last-1) and sifting via adjust_heap (s3al_fn_5848).
+// RVAs: retail_167=0x000AAB50, steam_167=0x000AA8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_SortHeap_Stride4 = 5861u;
 
 // [function] EASTL_MakeHeap_Stride16 | void EASTL_MakeHeap_Stride16(int param_1,int param_2,uint32_t param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Exact EASTL make_heap over 0x10-byte elements invoking sift-down s3al_fn_5850.
@@ -23157,6 +23442,16 @@ inline constexpr uint32_t DBPF_IndexCompressed_Destruct = 5874u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Frees RB-tree nodes at this+0x14 via s3al_fn_15084, resets sentinel at this+0x0c and count at this+0x1c; called from DBPF_PackedFile_Commit.
 // RVAs: retail_167=0x000AB300, steam_167=0x000AB070, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceMan_PackedFile_HoleTable_Reset = 5876u;
+
+// [function] EASTL_RBTree_InsertUniqueInt32 | uint32_t * EASTL_RBTree_InsertUniqueInt32(uint32_t *param_1,int *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Implements eastl::rbtree::DoInsertKey for unique 32-bit int keys returning pair<iterator, bool>, calling EASTL_RBTreeDecrement before comparing duplicate keys.
+// RVAs: retail_167=0x000AB430, steam_167=0x000AB1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_RBTree_InsertUniqueInt32 = 5879u;
+
+// [function] EASTL_PartialSort_Ptr | void EASTL_PartialSort_Ptr(int *param_1,int *param_2,int *param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL partial_sort over 4-byte pointer elements comparing uint32 at +0x10 using make_heap (s3al_fn_5860), adjust_heap (s3al_fn_5848), and sort_heap (s3al_fn_5861).
+// RVAs: retail_167=0x000AB510, steam_167=0x000AB280, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_PartialSort_Ptr = 5881u;
 
 // [function] EASTL_GetPartition_Stride8 | void EASTL_GetPartition_Stride8(int *param_1,int *param_2,int *param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called by EASTL_IntrosortLoop_Stride8; performs Hoare partitioning over stride-8 elements comparing *(uint *)(*elem+8) against the pivot.
@@ -23352,6 +23647,31 @@ inline constexpr uint32_t ResourceKey_UnguardedInsertionSort = 5985u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): EASTL adjacent_find over 16-byte ResourceKey range returning the first element equal on all four dwords to the following element, or param_2.
 // RVAs: retail_167=0x000AF7D0, steam_167=0x000AF670, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ResourceKey_AdjacentFind = 5986u;
+
+// [function] ResourceKey_MedianOfThree | uint32_t * ResourceKey_MedianOfThree(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL median-of-three selector on 16-byte ResourceKey pointers using the 4-dword comparator ([0],[1],[3],[2]).
+// RVAs: retail_167=0x000AF810, steam_167=0x000AF6B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_MedianOfThree = 5987u;
+
+// [function] ResourceKey_PromoteHeap | void ResourceKey_PromoteHeap(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL promote_heap on 16-byte ResourceKey elements, sifting up from holeIndex to topIndex using the 4-dword ResourceKey comparator ([0],[1],[3],[2]).
+// RVAs: retail_167=0x000AF900, steam_167=0x000AF7A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_PromoteHeap = 5988u;
+
+// [function] ResourceKey_Unique | int * ResourceKey_Unique(uint32_t param_1,int *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL unique on 16-byte ResourceKey elements, calling ResourceKey_AdjacentFind and compacting consecutive duplicate 4-dword keys.
+// RVAs: retail_167=0x000AF9A0, steam_167=0x000AF840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_Unique = 5989u;
+
+// [function] ResourceKey_AdjustHeap | void ResourceKey_AdjustHeap(int param_1,uint32_t param_2,int param_3,int param_4,uint32_t param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL adjust_heap on 16-byte ResourceKey elements, sifting down larger children (2*holeIndex+2); called by ResourceKey_MakeHeap, ResourceKey_SortHeap, and ResourceKey_PartialSort.
+// RVAs: retail_167=0x000AFA10, steam_167=0x000AF8B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_AdjustHeap = 5990u;
+
+// [function] ResourceKey_Partition | void ResourceKey_Partition(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL Hoare partition on 16-byte ResourceKey ranges around pivot *param_3 using the 4-dword comparator ([0],[1],[3],[2]).
+// RVAs: retail_167=0x000AFAD0, steam_167=0x000AF970, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t ResourceKey_Partition = 5991u;
 
 // [function] ResourceKey_MakeHeap | void ResourceKey_MakeHeap(int param_1,int param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Builds a max-heap over 16-byte ResourceKey elements by calling sift-down s3al_fn_5990 from (n-2)/2 down to 0; called by ResourceKey_PartialSort.
@@ -23793,6 +24113,11 @@ inline constexpr uint32_t UTFXML_XmlReader_PushInputBuffer = 6178u;
 // RVAs: retail_167=0x000B6EB0, steam_167=0x000B6C70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlReader_ResolveNamespaces = 6179u;
 
+// [function] EASTL_StringHashTable_Insert | int * EASTL_StringHashTable_Insert(uint32_t param_1,uint32_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Inserts a string key into the EASTL hash table adjacent to EASTL_StringHashTable_Find using FNV-1a hash (0x811c9dc5, prime 0x1000193), duplicate check, and HashGrowth_SelectPrimeCapacity.
+// RVAs: retail_167=0x000B70F0, steam_167=0x000B6E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_StringHashTable_Insert = 6182u;
+
 // [function] UTFXML_XmlReader_ParseReference | bool UTFXML_XmlReader_ParseReference(void)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Called by UTFXML_XmlReader_ParseElement and UTFXML_XmlReader_Read; branches on '#' (0x23) for numeric character references, otherwise parses an entity name via UTFXML_XmlReader_ParseEntityRef and looks it up with EASTL_StringHashTable_Find.
 // RVAs: retail_167=0x000B7360, steam_167=0x000B7090, ea_169=unmapped, origin_169=unmapped
@@ -23842,6 +24167,26 @@ inline constexpr uint32_t UTFXML_XmlTokenBuffer_Clear = 6196u;
 // Wave 89: parallel string-anchored engine/UI/CAS/Renderer/SACS/Audio: Grows the linked UTFXML token buffer (doubling from 0x2000 bytes) using tag 'Services/UTFXML/XmlTokenBuffer' and copies existing token bytes.
 // RVAs: retail_167=0x000B8A30, steam_167=0x000B8620, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFXML_XmlTokenBuffer_ExpandBuffer = 6197u;
+
+// [function] UTFXML_XmlTokenBuffer_Append4Bytes | void UTFXML_XmlTokenBuffer_Append4Bytes(uint8_t param_1,uint8_t param_2,uint8_t param_3,uint8_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: UTFXML XmlTokenBuffer helper appending 4 bytes after calling UTFXML_XmlTokenBuffer_ExpandBuffer(4) when capacity is exceeded.
+// RVAs: retail_167=0x000B8C30, steam_167=0x000B8820, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlTokenBuffer_Append4Bytes = 6202u;
+
+// [function] UTFXML_XmlTokenBuffer_AppendUTF8 | void UTFXML_XmlTokenBuffer_AppendUTF8(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Encodes a Unicode code point as 1-to-4-byte UTF-8 into the buffer via UTFXML_XmlTokenBuffer_ExpandBuffer; called by UTFXML_XmlReader_ParseCharRef and UTFXML_XmlReader_ParseName.
+// RVAs: retail_167=0x000B8C80, steam_167=0x000B8870, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXML_XmlTokenBuffer_AppendUTF8 = 6203u;
+
+// [function] UTFXml_XmlWriter_Construct | void UTFXml_XmlWriter_Construct(uint8_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Constructs UTFXml::XmlWriter, storing vtable, allocator (+4), mbFormatPretty (+8), indentSpaces=2 (+0x18), lineEnd=1 (+0x1c), and null output stream (+0x20).
+// RVAs: retail_167=0x000B8DA0, steam_167=0x000B8990, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_Construct = 6204u;
+
+// [function] UTFXml_XmlWriter_SetOutputStream | void UTFXml_XmlWriter_SetOutputStream(int *param_1,uint8_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Sets UTFXml::XmlWriter output stream at +0x20 with AddRef/Release vtable calls (+4/+8) and updates mbFormatPretty at +8.
+// RVAs: retail_167=0x000B8DE0, steam_167=0x000B89D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFXml_XmlWriter_SetOutputStream = 6205u;
 
 // [function] UTFXml_XmlWriter_WriteEncodedLength | uint32_t UTFXml_XmlWriter_WriteEncodedLength(char *param_1,int param_2)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Encodes and writes param_2 bytes (or strlen when param_2 == -1) via UTFXML_WriteEncoded while tracking byte count at this+0x10 for UTFXml_XmlWriter.
@@ -23988,6 +24333,91 @@ inline constexpr uint32_t Expat_XML_GetCurrentLineNumber = 6234u;
 // RVAs: retail_167=0x000B9B00, steam_167=0x000B96F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XML_GetCurrentColumnNumber = 6235u;
 
+// [function] Expat_storeRawNames | uint32_t Expat_storeRawNames(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c storeRawNames: walks tagStack at parser+0x16c, reallocating tag->buf via parser+0x10 when needed and memcpying tag->rawName to preserve open tag names.
+// RVAs: retail_167=0x000B9B50, steam_167=0x000B9740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_storeRawNames = 6236u;
+
+// [function] Expat_addBinding | uint32_t Expat_addBinding(int *param_1,int param_2,short *param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c addBinding: checks XML_ERROR_UNDECLARING_PREFIX (0x1c), allocates a 0x1c-byte BINDING with (len + EXPAND_SPARE=0x18) * 2 UTF-16 URI buffer.
+// RVAs: retail_167=0x000B9C40, steam_167=0x000B9830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_addBinding = 6238u;
+
+// [function] Expat_processInternalEntity | int Expat_processInternalEntity(int param_1,uint8_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c processInternalEntity: pops/allocates 0x18-byte OPEN_INTERNAL_ENTITY from freeInternalEntities (+0x130), pushes onto openInternalEntities (+0x12c), marks entity open (+0x20), and records startTagLevel (+0x138).
+// RVAs: retail_167=0x000B9EC0, steam_167=0x000B9AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_processInternalEntity = 6240u;
+
+// [function] Expat_normalizeLines | void Expat_normalizeLines(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c normalizeLines: in-place UTF-16 CRLF/CR to LF normalization called by reportProcessingInstruction (0x000BC780) and 0x000BC8A0.
+// RVAs: retail_167=0x000B9FF0, steam_167=0x000B9BE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normalizeLines = 6241u;
+
+// [function] Expat_reportDefault | void Expat_reportDefault(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c reportDefault: invokes defaultHandler (+0x50), converting via enc+0x40 and updating eventPtr/eventEndPtr or openInternalEntities pointers when conversion is required.
+// RVAs: retail_167=0x000BA050, steam_167=0x000B9C40, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_reportDefault = 6242u;
+
+// [function] Expat_defineAttribute | uint32_t Expat_defineAttribute(int param_1,char param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c defineAttribute: checks/grows ELEMENT_TYPE defaultAtts (+0x14, stride 0xc, count +0xc, alloc +0x10) and records idAtt (+0x8), called by Expat_doProlog.
+// RVAs: retail_167=0x000BA100, steam_167=0x000B9CF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_defineAttribute = 6243u;
+
+// [function] Expat_normalizePublicId | void Expat_normalizePublicId(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c normalizePublicId: collapses UTF-16 LF/CR/space runs to single spaces and trims trailing space, called by Expat_doProlog.
+// RVAs: retail_167=0x000BA1D0, steam_167=0x000B9DC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normalizePublicId = 6244u;
+
+// [function] Expat_hash | uint32_t Expat_hash(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat hash helper used by lookup (0x000BA260): hashes NUL-terminated UTF-16 key with multiplier 0xf4243.
+// RVAs: retail_167=0x000BA230, steam_167=0x000B9E20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_hash = 6245u;
+
+// [function] Expat_lookup | uint32_t Expat_lookup(uint16_t *param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c lookup: initializes HASH_TABLE power=6/size=0x40 (0x100-byte table via mem->malloc_fcn) and probes using Expat_hash (0x000BA230).
+// RVAs: retail_167=0x000BA260, steam_167=0x000B9E50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_lookup = 6246u;
+
+// [function] Expat_poolClear | void Expat_poolClear(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c poolClear: moves STRING_POOL blocks (+0x00) onto freeBlocks (+0x04) and clears blocks/end/ptr/start (+0x00..+0x10).
+// RVAs: retail_167=0x000BA550, steam_167=0x000BA140, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_poolClear = 6247u;
+
+// [function] Expat_poolDestroy | void Expat_poolDestroy(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c poolDestroy: frees STRING_POOL blocks (+0x00) and freeBlocks (+0x04) via mem->free_fcn (+0x14+0x8), called by Expat_XML_ParserFree.
+// RVAs: retail_167=0x000BA590, steam_167=0x000BA180, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_poolDestroy = 6248u;
+
+// [function] Expat_poolGrow | uint32_t Expat_poolGrow(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c poolGrow: promotes or swaps block from STRING_POOL freeBlocks (+0x04), copying existing UTF-16 data with memcpy and updating start/ptr/end.
+// RVAs: retail_167=0x000BA5D0, steam_167=0x000BA1C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_poolGrow = 6249u;
+
+// [function] Expat_nextScaffoldPart | int Expat_nextScaffoldPart(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c nextScaffoldPart: allocates DTD scaffIndex (+0xb8) sized by groupSize*4 (+0x1d4) and initializes/doubles 28-byte CONTENT_SCAFFOLD array (+0xa4, 0x380 initial bytes for 32 entries).
+// RVAs: retail_167=0x000BA740, steam_167=0x000BA330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_nextScaffoldPart = 6250u;
+
+// [function] Expat_build_node | void Expat_build_node(int param_1,int param_2,int *param_3,int *param_4,int *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmlparse.c build_node converting DTD CONTENT_SCAFFOLD nodes (stride 0x1c) into XML_Content nodes (stride 0x14) and copying UTF-16 names for XML_CTYPE_NAME (4).
+// RVAs: retail_167=0x000BA860, steam_167=0x000BA450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_build_node = 6251u;
+
+// [function] Expat_build_model | int Expat_build_model(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c build_model: allocates (dtd->contentStringLen + dtd->scaffCount * 10) * 2 bytes (sizeof(XML_Content)=20) and delegates to build_node (s3al_fn_6251).
+// RVAs: retail_167=0x000BA970, steam_167=0x000BA560, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_build_model = 6252u;
+
+// [function] Expat_XML_ParseBuffer | uint32_t Expat_XML_ParseBuffer(int param_1,int param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c XML_ParseBuffer: checks XML_FINISHED (0x24) and XML_SUSPENDED (0x21), updates bufferEnd/parseEndPtr/ps_finalBuffer, and invokes parser->processor at +0x118; called by Expat_XML_Parse.
+// RVAs: retail_167=0x000BA9E0, steam_167=0x000BA5D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XML_ParseBuffer = 6253u;
+
+// [function] Expat_doCdataSection | uint8_t Expat_doCdataSection(uint32_t *param_1,uint32_t param_2,uint32_t *param_3,char param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c doCdataSection: invokes encoding->scanners[2] at +0x8 and dispatches characterDataHandler (+0x3c) or reportDefault (s3al_fn_6242).
+// RVAs: retail_167=0x000BAAE0, steam_167=0x000BA6D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_doCdataSection = 6254u;
+
 // [function] Expat_doIgnoreSection | uint8_t Expat_doIgnoreSection(int param_1,int *param_2,uint32_t param_3,int *param_4,char param_5)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat doIgnoreSection in xmlparse.c: invokes encoding ignoreSectionTok (+0x0c) and handles XML_TOK_IGNORE_SECT (0x2a) and partial/invalid tokens.
 // RVAs: retail_167=0x000BADF0, steam_167=0x000BA9E0, ea_169=unmapped, origin_169=unmapped
@@ -24023,6 +24453,11 @@ inline constexpr uint32_t Expat_poolCopyString = 6262u;
 // RVAs: retail_167=0x000BB770, steam_167=0x000BB360, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_poolAppendString = 6263u;
 
+// [function] Expat_getElementType | int * Expat_getElementType(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c getElementType: appends name to dtd->pool (offset 0x164), null-terminates, calls lookup with sizeof(ELEMENT_TYPE)=0x18, discards on duplicate or finishes pool and calls setElementTypePrefix.
+// RVAs: retail_167=0x000BB800, steam_167=0x000BB3F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_getElementType = 6265u;
+
 // [function] Expat_XML_ParserFree | void Expat_XML_ParserFree(int param_1)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Exact upstream Expat XML_ParserFree: frees parser internal lists via s3al_fn_6222/s3al_fn_6248, destroys DTD via Expat_dtdDestroy, and frees the parser struct via callback at +0x14; called by XmlCursor_Destruct and XmlParser_Create*.
 // RVAs: retail_167=0x000BB890, steam_167=0x000BB480, ea_169=unmapped, origin_169=unmapped
@@ -24032,6 +24467,46 @@ inline constexpr uint32_t Expat_XML_ParserFree = 6266u;
 // Wave 103: parallel 100%-named-caller non-leaf functions: Expat XML_Parse implementation checking m_parsingStatus (1=PARSING, 2=FINISHED->error 0x24, 3=SUSPENDED->error 0x21) and invoking m_processor on final zero-length buffer.
 // RVAs: retail_167=0x000BBA00, steam_167=0x000BB5F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XML_Parse = 6267u;
+
+// [function] Expat_cdataSectionProcessor | int Expat_cdataSectionProcessor(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c cdataSectionProcessor: calls doCdataSection (s3al_fn_6254), then transitions processor (+0x118) based on parentParser (+0x1dc) to externalEntityContentProcessor or doContent.
+// RVAs: retail_167=0x000BBB30, steam_167=0x000BB720, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_cdataSectionProcessor = 6268u;
+
+// [function] Expat_processXmlDecl | char Expat_processXmlDecl(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c processXmlDecl: returns XML_ERROR_XML_DECL (0x1e) or XML_ERROR_TEXT_DECL (0x1f) on failure and invokes xmlDeclHandler (+0x8c) or reportDefault on success.
+// RVAs: retail_167=0x000BBC40, steam_167=0x000BB830, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_processXmlDecl = 6270u;
+
+// [function] Expat_appendAttributeValue | int Expat_appendAttributeValue(int param_1,int param_2,uint32_t param_3,int param_4,uint32_t param_5,int param_6)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmlparse.c appendAttributeValue called by Expat_storeAttributeValue: tokenizes attribute values via encoding scanner (+0x10) and appends characters using Expat_poolAppend.
+// RVAs: retail_167=0x000BBE80, steam_167=0x000BBA70, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_appendAttributeValue = 6271u;
+
+// [function] Expat_reportProcessingInstruction | uint32_t Expat_reportProcessingInstruction(int param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmlparse.c reportProcessingInstruction: falls back to reportDefault (0x000BA050) if handler (+0x40) is null, otherwise appends PI target/data via Expat_poolAppend.
+// RVAs: retail_167=0x000BC780, steam_167=0x000BC370, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_reportProcessingInstruction = 6273u;
+
+// [function] Expat_reportComment | uint32_t Expat_reportComment(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmlparse.c reportComment: strips the 4-char '<!--' prefix into the temp pool and invokes commentHandler (+0x44) or falls back to defaultHandler (+0x50).
+// RVAs: retail_167=0x000BC8A0, steam_167=0x000BC490, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_reportComment = 6274u;
+
+// [function] Expat_getAttributeId | uint32_t * Expat_getAttributeId(int param_1,uint32_t param_2,uint32_t param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmlparse.c getAttributeId: frames the attribute name with NUL bytes in dtd->pool (+0x58..+0x60) and looks up the 0xc-byte ATTRIBUTE_ID entry.
+// RVAs: retail_167=0x000BC940, steam_167=0x000BC530, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_getAttributeId = 6275u;
+
+// [function] Expat_setContext | uint32_t Expat_setContext(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmlparse.c setContext called by XmlParser_CreateWithoutNamespace: splits context string on 0x0c ('\f') and marks matching entity entries open (+0x20 = 1).
+// RVAs: retail_167=0x000BCB50, steam_167=0x000BC740, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_setContext = 6276u;
+
+// [function] Expat_epilogProcessor | uint32_t Expat_epilogProcessor(int param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmlparse.c epilogProcessor: installs itself at parser+0x118, runs the prolog tokenizer (encoding+0x90), and dispatches PI/comment/default tokens.
+// RVAs: retail_167=0x000BCDD0, steam_167=0x000BC9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_epilogProcessor = 6277u;
 
 // [function] Expat_storeAttributeValue | int Expat_storeAttributeValue(uint32_t param_1,uint32_t param_2,int param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat storeAttributeValue in xmlparse.c: calls s3al_fn_6271, trims trailing space when non-CDATA, and appends NUL terminator.
@@ -24283,6 +24758,21 @@ inline constexpr uint32_t expat_xmlrole_prolog0 = 6339u;
 // RVAs: retail_167=0x000C1D00, steam_167=0x000C18F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlPrologStateInit = 6340u;
 
+// [function] Expat_utf8_isInvalid2 | uint32_t Expat_utf8_isInvalid2(uint32_t param_1,uint8_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c utf8_isInvalid2: returns 1 when lead byte < 0xc2 or continuation byte does not match 10xxxxxx.
+// RVAs: retail_167=0x000C1E40, steam_167=0x000C1A30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_utf8_isInvalid2 = 6345u;
+
+// [function] Expat_utf8_isInvalid3 | uint32_t Expat_utf8_isInvalid3(uint32_t param_1,char *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c utf8_isInvalid3, rejecting 3-byte UTF-8 noncharacters (0xEF 0xBF 0xBE/0xBF), overlong 0xE0 (<0xA0), and UTF-16 surrogates 0xED (>0x9F).
+// RVAs: retail_167=0x000C1E60, steam_167=0x000C1A50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_utf8_isInvalid3 = 6346u;
+
+// [function] Expat_utf8_isInvalid4 | uint32_t Expat_utf8_isInvalid4(uint32_t param_1,char *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c utf8_isInvalid4, validating 4-byte UTF-8 continuation bytes, rejecting overlong 0xF0 sequences (<0x90) and code points above U+10FFFF (0xF4 >0x8F).
+// RVAs: retail_167=0x000C1EE0, steam_167=0x000C1AD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_utf8_isInvalid4 = 6347u;
+
 // [function] Expat_normal_scanComment | uint32_t Expat_normal_scanComment(uint8_t *param_1,uint32_t *param_2)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat normal_scanComment in xmltok_impl.c: checks leading '-' (0x2d) and scans comment bytes using BT_LEAD2/3/4 and encoding +0x164.
 // RVAs: retail_167=0x000C1F50, steam_167=0x000C1B40, ea_169=unmapped, origin_169=unmapped
@@ -24328,10 +24818,115 @@ inline constexpr uint32_t Expat_normal_scanHexCharRef = 6355u;
 // RVAs: retail_167=0x000C2A90, steam_167=0x000C2680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_normal_scanCharRef = 6356u;
 
+// [function] Expat_normal_scanRef | uint32_t Expat_normal_scanRef(uint8_t *param_1,uint32_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c scanRef for normal UTF-8 encoding between Expat_normal_scanCharRef and Expat_normal_scanLt, checking BT_LEAD2/3/4 with isNmstrt callbacks at offsets 0x158/0x15c/0x160.
+// RVAs: retail_167=0x000C2B00, steam_167=0x000C26F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_scanRef = 6357u;
+
 // [function] Expat_normal_scanLt | uint32_t Expat_normal_scanLt(uint32_t *param_1)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Matches Expat xmltok_impl.c PREFIX(scanLt): returns XML_TOK_PARTIAL (-1) at end, handles BT_LEAD2/3/4 (cases 5-7) with XML_TOK_PARTIAL_CHAR (-2) and enc name callbacks, BT_QUEST (0xf), and calls Expat_normal_scanPi/scanCdataSection/scanComm
 // RVAs: retail_167=0x000C3230, steam_167=0x000C2E20, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_normal_scanLt = 6359u;
+
+// [function] Expat_normal_entityValueTok | uint32_t Expat_normal_entityValueTok(int param_1,uint8_t *param_2,uint8_t *param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_entityValueTok: scans entity value via enc+0x4c table without rejecting BT_LT (2), calling s3al_fn_6357 (scanRef) on BT_AMP (3) and returning 6/7 on BT_CR (9).
+// RVAs: retail_167=0x000C4730, steam_167=0x000C4320, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_entityValueTok = 6367u;
+
+// [function] Expat_normal_ignoreSectionTok | uint32_t Expat_normal_ignoreSectionTok(int param_1,uint8_t *param_2,uint8_t *param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_ignoreSectionTok: tracks nested '<![ ' (0x21, 0x5b) depth in iStack_4 and returns 0 (XML_TOK_INVALID) on BT_NONXML/BT_MALFORM/BT_TRAIL (0/1/8).
+// RVAs: retail_167=0x000C4860, steam_167=0x000C4450, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_ignoreSectionTok = 6368u;
+
+// [function] Expat_normal_isPublicId | uint32_t Expat_normal_isPublicId(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_isPublicId: validates [param_2+1, param_3-1) via enc+0x4c table, allowing '$' (0x24) and '@' (0x40) while rejecting tab (9) in BT_S (0x15).
+// RVAs: retail_167=0x000C49F0, steam_167=0x000C45E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_isPublicId = 6369u;
+
+// [function] Expat_normal_getAtts | int Expat_normal_getAtts(int param_1,uint8_t *param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_getAtts: parses attribute entries up to param_3 via enc+0x4c table, writing normalized flag at param_4+3 (0 for ASCII, 1 for BT_LEAD2/3).
+// RVAs: retail_167=0x000C4AA0, steam_167=0x000C4690, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_getAtts = 6370u;
+
+// [function] Expat_normal_predefinedEntityName | uint32_t Expat_normal_predefinedEntityName(uint32_t param_1,char *param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_predefinedEntityName: maps 'gt'->0x3e, 'lt'->0x3c, 'amp'->0x26, 'apos'->0x27, 'quot'->0x22, returning 0 otherwise.
+// RVAs: retail_167=0x000C4D20, steam_167=0x000C4910, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_predefinedEntityName = 6371u;
+
+// [function] Expat_normal_sameName | uint32_t Expat_normal_sameName(int param_1,uint8_t *param_2,uint8_t *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_sameName: compares two encoded XML names via enc+0x4c table handling 2/3/4-byte lead cases 5/6/7.
+// RVAs: retail_167=0x000C4DC0, steam_167=0x000C49B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_sameName = 6372u;
+
+// [function] Expat_normal_nameMatchesAscii | bool Expat_normal_nameMatchesAscii(uint32_t param_1,char *param_2,char *param_3,char *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_nameMatchesAscii: compares byte range [param_2, param_3) against NUL-terminated ASCII string param_4.
+// RVAs: retail_167=0x000C4ED0, steam_167=0x000C4AC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_nameMatchesAscii = 6373u;
+
+// [function] Expat_normal_nameLength | int Expat_normal_nameLength(int param_1,uint8_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_nameLength: advances pointer across XML name character classes in enc+0x4c (including lead cases 5/6/7) and returns byte length.
+// RVAs: retail_167=0x000C4F10, steam_167=0x000C4B00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_nameLength = 6374u;
+
+// [function] Expat_normal_skipS | void Expat_normal_skipS(int param_1,uint8_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_skipS: skips whitespace bytes whose enc+0x4c class is 9 (BT_CR), 10 (BT_LF), or 0x15 (BT_S).
+// RVAs: retail_167=0x000C4FA0, steam_167=0x000C4B90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_skipS = 6375u;
+
+// [function] Expat_normal_updatePosition | void Expat_normal_updatePosition(int param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c normal_updatePosition: updates lineNumber (*param_4) and columnNumber (param_4[1]) across BT_LEAD2/3/4, BT_CR (with optional BT_LF), and BT_LF.
+// RVAs: retail_167=0x000C4FD0, steam_167=0x000C4BC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_normal_updatePosition = 6376u;
+
+// [function] Expat_utf8_toUtf8 | void Expat_utf8_toUtf8(uint32_t param_1,uint32_t *param_2,uint8_t *param_3,uint32_t *param_4,int param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c utf8_toUtf8: trims source limit backward over UTF-8 continuation bytes ((b & 0xc0) == 0x80) when destination is smaller, then copies bytes.
+// RVAs: retail_167=0x000C5060, steam_167=0x000C4C50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_utf8_toUtf8 = 6377u;
+
+// [function] Expat_utf8_toUtf16 | void Expat_utf8_toUtf16(int param_1,uint32_t *param_2,uint8_t *param_3,int *param_4,uint16_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c utf8_toUtf16: decodes UTF-8 2-byte (case 5) and 3-byte (case 6) sequences classified by enc+0x4c into ushort UTF-16 output.
+// RVAs: retail_167=0x000C50D0, steam_167=0x000C4CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_utf8_toUtf16 = 6378u;
+
+// [function] Expat_latin1_toUtf8 | void Expat_latin1_toUtf8(uint32_t param_1,int *param_2,int param_3,int *param_4,uint8_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c latin1_toUtf8: copies ASCII bytes and encodes bytes >= 0x80 as 2-byte UTF-8 using (b >> 6) | 0xc0 and (b & 0x3f) | 0x80.
+// RVAs: retail_167=0x000C5210, steam_167=0x000C4E00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_latin1_toUtf8 = 6379u;
+
+// [function] Expat_latin1_toUtf16 | void Expat_latin1_toUtf16(uint32_t param_1,int *param_2,int param_3,int *param_4,uint16_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c latin1_toUtf16: zero-extends each source byte to a 16-bit ushort code unit.
+// RVAs: retail_167=0x000C5270, steam_167=0x000C4E60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_latin1_toUtf16 = 6380u;
+
+// [function] Expat_ascii_toUtf8 | void Expat_ascii_toUtf8(uint32_t param_1,int *param_2,int param_3,int *param_4,uint8_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c ascii_toUtf8: copies bytes verbatim from *param_2 to *param_4 until either buffer reaches its limit.
+// RVAs: retail_167=0x000C52B0, steam_167=0x000C4EA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_ascii_toUtf8 = 6381u;
+
+// [function] Expat_unicode_byte_type | uint32_t Expat_unicode_byte_type(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c unicode_byte_type: classifies UTF-16 (hi, lo) returning 7 (BT_LEAD4) for 0xd8..0xdb, 8 (BT_TRAIL) for 0xdc..0xdf, 0 for 0xfffe/0xffff, else 0x1d.
+// RVAs: retail_167=0x000C52F0, steam_167=0x000C4EE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_unicode_byte_type = 6382u;
+
+// [function] Expat_little2_toUtf8 | void Expat_little2_toUtf8(uint32_t param_1,uint32_t *param_2,uint8_t *param_3,int *param_4,uint8_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_toUtf8 converting UTF-16LE byte pairs into 1-, 2-, or 3-byte UTF-8 sequences.
+// RVAs: retail_167=0x000C5370, steam_167=0x000C4F60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_toUtf8 = 6383u;
+
+// [function] Expat_little2_toUtf16 | void Expat_little2_toUtf16(uint32_t param_1,int *param_2,int param_3,int *param_4,uint16_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c little2_toUtf16: copies 16-bit code units while checking ((*(fromLim - 1) & 0xf8) == 0xd8) to avoid splitting a trailing surrogate pair.
+// RVAs: retail_167=0x000C55B0, steam_167=0x000C51A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_toUtf16 = 6384u;
+
+// [function] Expat_big2_toUtf8 | void Expat_big2_toUtf8(uint32_t param_1,uint32_t *param_2,uint8_t *param_3,int *param_4,uint8_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c big2_toUtf8, converting big-endian UTF-16 code units (ASCII when high byte 0 and low byte <=0x7f, else multi-byte UTF-8 0xE0/0xF0) into output buffer.
+// RVAs: retail_167=0x000C5610, steam_167=0x000C5200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_toUtf8 = 6385u;
+
+// [function] Expat_big2_toUtf16 | void Expat_big2_toUtf16(uint32_t param_1,int *param_2,int param_3,int *param_4,uint16_t *param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c big2_toUtf16, byte-swapping big-endian UTF-16 pairs via CONCAT11(p[0],p[1]) and backing off on trailing high surrogate (0xD8 mask).
+// RVAs: retail_167=0x000C5850, steam_167=0x000C5440, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_toUtf16 = 6386u;
 
 // [function] Expat_little2_scanComment | uint32_t Expat_little2_scanComment(uint32_t *param_1)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat little2_scanComment in xmltok_impl.c: UTF-16LE comment scanner checking ptr[1]==0 && *ptr=='-' with non-ASCII helper s3al_fn_6382.
@@ -24378,6 +24973,11 @@ inline constexpr uint32_t Expat_little2_scanHexCharRef = 6394u;
 // RVAs: retail_167=0x000C6360, steam_167=0x000C5F50, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_little2_scanCharRef = 6395u;
 
+// [function] Expat_little2_scanRef | uint32_t Expat_little2_scanRef(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c scanRef for little2 UTF-16 encoding between Expat_little2_scanCharRef and Expat_little2_scanAtts, checking table type and partial-char bounds (2/3/4 bytes) and called by Expat_little2_scanAtts and contentTok.
+// RVAs: retail_167=0x000C63F0, steam_167=0x000C5FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanRef = 6396u;
+
 // [function] Expat_little2_scanAtts | int Expat_little2_scanAtts(uint8_t *param_1,uint8_t *param_2,uint32_t *param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Expat xmltok_impl.c scanAtts UTF-16LE instantiation called solely by Expat_little2_scanLt; returns XML_TOK_PARTIAL (-1), XML_TOK_PARTIAL_CHAR (-2) for BT_LEAD2/3/4 (5/6/7), and XML_TOK_INVALID (0).
 // RVAs: retail_167=0x000C65B0, steam_167=0x000C61A0, ea_169=unmapped, origin_169=unmapped
@@ -24387,6 +24987,71 @@ inline constexpr uint32_t Expat_little2_scanAtts = 6397u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Expat xmltok_impl.c scanLt for UTF-16LE (little2): checks end-of-buffer (-1) and partial-char cases 5-7 (-2) before dispatching to Expat_little2_scanPi, scanCdataSection, scanComment, and scanEndTag.
 // RVAs: retail_167=0x000C6A90, steam_167=0x000C6680, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_little2_scanLt = 6398u;
+
+// [function] Expat_little2_scanPercent | uint32_t Expat_little2_scanPercent(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c little2_scanPercent: little-endian twin of big2_scanPercent (0x000CA000) with identical caller structure and BT_LEAD/BT_CR/BT_LF/BT_S dispatch.
+// RVAs: retail_167=0x000C70F0, steam_167=0x000C6CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanPercent = 6400u;
+
+// [function] Expat_little2_scanPoundName | uint32_t Expat_little2_scanPoundName(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c little2_scanPoundName: little-endian twin of big2_scanPoundName (0x000CA1B0) called from prologTok, scanning BT_NMSTRT/BT_HEX after '#'.
+// RVAs: retail_167=0x000C72A0, steam_167=0x000C6E90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_scanPoundName = 6401u;
+
+// [function] Expat_little2_attributeValueTok | uint32_t Expat_little2_attributeValueTok(int param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_attributeValueTok: UTF-16LE scanner returning 0 (XML_TOK_INVALID) on BT_LT (2), calling s3al_fn_6396 on BT_AMP (3), and handling BT_CR (9).
+// RVAs: retail_167=0x000C7C00, steam_167=0x000C77F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_attributeValueTok = 6404u;
+
+// [function] Expat_little2_entityValueTok | uint32_t Expat_little2_entityValueTok(int param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_entityValueTok: UTF-16LE scanner without BT_LT rejection, calling s3al_fn_6396 on BT_AMP (3) and returning 6 on non-leading BT_CR (9).
+// RVAs: retail_167=0x000C7D60, steam_167=0x000C7950, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_entityValueTok = 6405u;
+
+// [function] Expat_little2_ignoreSectionTok | uint32_t Expat_little2_ignoreSectionTok(int param_1,uint8_t *param_2,uint8_t *param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_ignoreSectionTok: UTF-16LE scanner tracking nested '<![ ' (0x21) depth, aligning length to 2 bytes, and returning 0 on cases 0/1/8.
+// RVAs: retail_167=0x000C7EC0, steam_167=0x000C7AB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_ignoreSectionTok = 6406u;
+
+// [function] Expat_little2_isPublicId | uint32_t Expat_little2_isPublicId(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_isPublicId: UTF-16LE validator over [param_2+2, param_3-2) using unicode_byte_type fallback and allowing ASCII '$' (0x24) and '@' (0x40).
+// RVAs: retail_167=0x000C8010, steam_167=0x000C7C00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_isPublicId = 6407u;
+
+// [function] Expat_little2_getAtts | int Expat_little2_getAtts(int param_1,uint8_t *param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_getAtts: UTF-16LE attribute parser starting at param_2+2, populating up to param_3 entries and setting normalized flag at param_4+3.
+// RVAs: retail_167=0x000C80F0, steam_167=0x000C7CE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_getAtts = 6408u;
+
+// [function] Expat_little2_predefinedEntityName | uint32_t Expat_little2_predefinedEntityName(uint32_t param_1,char *param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_predefinedEntityName: compares UTF-16LE name of length (param_3-param_2)/2 against 'gt', 'lt', 'amp', 'apos', and 'quot'.
+// RVAs: retail_167=0x000C8390, steam_167=0x000C7F80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_predefinedEntityName = 6409u;
+
+// [function] Expat_little2_sameName | uint32_t Expat_little2_sameName(int param_1,uint8_t *param_2,uint8_t *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_sameName: compares two UTF-16LE XML names via enc+0x4c and unicode_byte_type until non-name characters.
+// RVAs: retail_167=0x000C84B0, steam_167=0x000C80A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_sameName = 6410u;
+
+// [function] Expat_little2_nameMatchesAscii | bool Expat_little2_nameMatchesAscii(uint32_t param_1,char *param_2,char *param_3,char *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c little2_nameMatchesAscii comparing a UTF-16LE range ([param_2, param_3), high byte 0) against a NUL-terminated ASCII string (param_4).
+// RVAs: retail_167=0x000C85E0, steam_167=0x000C81D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_nameMatchesAscii = 6411u;
+
+// [function] Expat_little2_nameLength | int Expat_little2_nameLength(int param_1,uint8_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c little2_nameLength: advances past little-endian UTF-16 name characters (BT_NMSTRT/BT_COLON/BT_HEX/BT_DIGIT/BT_NAME/BT_MINUS/BT_NONASCII/BT_LEAD2-4) and returns byte length.
+// RVAs: retail_167=0x000C8620, steam_167=0x000C8210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_nameLength = 6412u;
+
+// [function] Expat_little2_skipS | int Expat_little2_skipS(int param_1,uint8_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c skipS for little2 UTF-16 (checks byte[1]==0), advancing 2 bytes while token type is 9 (CR), 10 (LF), or 0x15 (S).
+// RVAs: retail_167=0x000C86A0, steam_167=0x000C8290, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_skipS = 6413u;
+
+// [function] Expat_little2_updatePosition | void Expat_little2_updatePosition(int param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c updatePosition for little2 UTF-16 (checks byte[1]==0), incrementing line number (*param_4) on BT_CR (case 9) and consuming optional paired BT_LF (case 10).
+// RVAs: retail_167=0x000C86E0, steam_167=0x000C82D0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_little2_updatePosition = 6414u;
 
 // [function] Expat_big2_scanComment | uint32_t Expat_big2_scanComment(int param_1,int *param_2)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat big2_scanComment in xmltok_impl.c: UTF-16BE comment scanner checking *ptr==0 && ptr[1]=='-' with non-ASCII helper s3al_fn_6382.
@@ -24433,6 +25098,11 @@ inline constexpr uint32_t Expat_big2_scanHexCharRef = 6422u;
 // RVAs: retail_167=0x000C9250, steam_167=0x000C8E40, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_big2_scanCharRef = 6423u;
 
+// [function] Expat_big2_scanRef | uint32_t Expat_big2_scanRef(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c scanRef for big2 UTF-16 encoding between Expat_big2_scanCharRef and Expat_big2_scanAtts, dispatching case 0x13 (BT_NUM) to Expat_big2_scanCharRef.
+// RVAs: retail_167=0x000C92E0, steam_167=0x000C8ED0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanRef = 6424u;
+
 // [function] Expat_big2_scanAtts | int Expat_big2_scanAtts(int param_1,uint8_t *param_2,uint8_t *param_3,uint32_t *param_4)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Expat xmltok_impl.c scanAtts UTF-16BE instantiation called solely by Expat_big2_scanLt; returns XML_TOK_PARTIAL (-1), XML_TOK_PARTIAL_CHAR (-2) for BT_LEAD2/3/4 (5/6/7), and handles BT_LF/CR/S (9/10/0x15) whitespace.
 // RVAs: retail_167=0x000C94A0, steam_167=0x000C9090, ea_169=unmapped, origin_169=unmapped
@@ -24443,10 +25113,85 @@ inline constexpr uint32_t Expat_big2_scanAtts = 6425u;
 // RVAs: retail_167=0x000C99A0, steam_167=0x000C9590, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_big2_scanLt = 6426u;
 
+// [function] Expat_big2_scanPercent | uint32_t Expat_big2_scanPercent(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c big2_scanPercent: checks BT_CR/BT_LF/BT_S/BT_PERCNT returning XML_TOK_PERCENT (0x16) and handles big-endian UTF-16 lead bytes.
+// RVAs: retail_167=0x000CA000, steam_167=0x000C9BF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanPercent = 6428u;
+
+// [function] Expat_big2_scanPoundName | uint32_t Expat_big2_scanPoundName(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c big2_scanPoundName: handles big-endian UTF-16 BT_LEAD2-4 and BT_NMSTRT/BT_HEX loop, called once from big2_prologTok (0x000CA480).
+// RVAs: retail_167=0x000CA1B0, steam_167=0x000C9DA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_scanPoundName = 6429u;
+
+// [function] Expat_big2_attributeValueTok | uint32_t Expat_big2_attributeValueTok(int param_1,char *param_2,char *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_attributeValueTok: UTF-16BE scanner returning 0 (XML_TOK_INVALID) on BT_LT (2), calling s3al_fn_6424 on BT_AMP (3), and handling BT_CR (9).
+// RVAs: retail_167=0x000CAB20, steam_167=0x000CA710, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_attributeValueTok = 6432u;
+
+// [function] Expat_big2_entityValueTok | uint32_t Expat_big2_entityValueTok(int param_1,char *param_2,char *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_entityValueTok: UTF-16BE scanner without BT_LT rejection, calling s3al_fn_6424 on BT_AMP (3) and handling BT_CR (9).
+// RVAs: retail_167=0x000CAC70, steam_167=0x000CA860, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_entityValueTok = 6433u;
+
+// [function] Expat_big2_ignoreSectionTok | uint32_t Expat_big2_ignoreSectionTok(int param_1,char *param_2,char *param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_ignoreSectionTok: UTF-16BE scanner tracking nested '<![ ' ('!') depth, aligning length to 2 bytes, and returning 0 on cases 0/1/8.
+// RVAs: retail_167=0x000CADD0, steam_167=0x000CA9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_ignoreSectionTok = 6434u;
+
+// [function] Expat_big2_isPublicId | uint32_t Expat_big2_isPublicId(int param_1,int param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_isPublicId: UTF-16BE validator over [param_2+2, param_3-2) using unicode_byte_type fallback and allowing ASCII '$' (0x24) and '@' (0x40).
+// RVAs: retail_167=0x000CAF20, steam_167=0x000CAB10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_isPublicId = 6435u;
+
+// [function] Expat_big2_getAtts | int Expat_big2_getAtts(int param_1,char *param_2,int param_3,uint32_t *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_getAtts: UTF-16BE attribute parser starting at param_2+2, populating up to param_3 entries and setting normalized flag at param_4+3.
+// RVAs: retail_167=0x000CB000, steam_167=0x000CABF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_getAtts = 6436u;
+
+// [function] Expat_big2_predefinedEntityName | uint32_t Expat_big2_predefinedEntityName(uint32_t param_1,char *param_2,int param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_predefinedEntityName: compares UTF-16BE name of length (param_3-param_2)/2 against 'gt', 'lt', 'amp', 'apos', and 'quot'.
+// RVAs: retail_167=0x000CB2A0, steam_167=0x000CAE90, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_predefinedEntityName = 6437u;
+
+// [function] Expat_big2_sameName | uint32_t Expat_big2_sameName(int param_1,char *param_2,char *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_sameName: compares two UTF-16BE XML names via enc+0x4c and unicode_byte_type until non-name characters.
+// RVAs: retail_167=0x000CB3C0, steam_167=0x000CAFB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_sameName = 6438u;
+
+// [function] Expat_big2_nameMatchesAscii | bool Expat_big2_nameMatchesAscii(uint32_t param_1,char *param_2,char *param_3,char *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_nameMatchesAscii: compares UTF-16BE byte pairs (*param_2==0 && param_2[1]==*param_4) against NUL-terminated ASCII string param_4.
+// RVAs: retail_167=0x000CB4F0, steam_167=0x000CB0E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_nameMatchesAscii = 6439u;
+
+// [function] Expat_big2_nameLength | int Expat_big2_nameLength(int param_1,char *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_nameLength scanning UTF-16BE characters (*pcVar2 == 0 for ASCII) to measure the byte length of an XML name.
+// RVAs: retail_167=0x000CB530, steam_167=0x000CB120, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_nameLength = 6440u;
+
+// [function] Expat_big2_skipS | int Expat_big2_skipS(int param_1,char *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_impl.c big2_skipS advancing past UTF-16BE XML whitespace byte types (9, 10, 0x15).
+// RVAs: retail_167=0x000CB5C0, steam_167=0x000CB1B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_skipS = 6441u;
+
+// [function] Expat_big2_updatePosition | void Expat_big2_updatePosition(int param_1,char *param_2,char *param_3,int *param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok_impl.c big2_updatePosition: advances big-endian UTF-16 position tracking line numbers and collapsing CRLF (BT_CR followed by BT_LF) into a single line increment.
+// RVAs: retail_167=0x000CB610, steam_167=0x000CB200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_big2_updatePosition = 6442u;
+
+// [function] Expat_streqci | uint32_t Expat_streqci(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c streqci: ASCII case-insensitive string equality check folding 'a'-'z' via (+0x9f < 0x1a, -0x20), returning 1 when equal.
+// RVAs: retail_167=0x000CB6C0, steam_167=0x000CB2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_streqci = 6443u;
+
 // [function] Expat_utf8_updatePosition | void Expat_utf8_updatePosition(uint32_t param_1,uint8_t *param_2,uint8_t *param_3,int *param_4)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Matches Expat xmltok_impl.c utf8_updatePosition: switches on UTF-8 byte types (BT_LEAD2=5, BT_LEAD3=6, BT_LEAD4=7, BT_CR=9, BT_LF=10) to advance line/column counts.
 // RVAs: retail_167=0x000CB700, steam_167=0x000CB2F0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_utf8_updatePosition = 6444u;
+
+// [function] Expat_toAscii | int Expat_toAscii(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches Expat xmltok.c toAscii: calls enc->utf8Convert (+0x3c) into a 1-byte stack buffer, returning -1 if unchanged or the converted ASCII byte.
+// RVAs: retail_167=0x000CB710, steam_167=0x000CB300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_toAscii = 6445u;
 
 // [function] Expat_isSpace | uint32_t Expat_isSpace(void)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat isSpace in xmltok.c: returns 1 for ASCII whitespace (0x09, 0x0a, 0x0d, 0x20) and 0 otherwise.
@@ -24467,6 +25212,41 @@ inline constexpr uint32_t Expat_XmlUtf8Encode = 6451u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XmlUtf16Encode in xmltok.c: encodes Unicode scalar value below 0x110000 into 1 UTF-16 unit or a surrogate pair (0xd800/0xdc00).
 // RVAs: retail_167=0x000CBE20, steam_167=0x000CBA10, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Expat_XmlUtf16Encode = 6452u;
+
+// [function] Expat_getEncodingIndex | int Expat_getEncodingIndex(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c getEncodingIndex: returns 6 (NO_ENC) when NULL, searches 6 encoding names via s3al_fn_6443, and returns -1 if unmatched.
+// RVAs: retail_167=0x000CC320, steam_167=0x000CBF10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_getEncodingIndex = 6460u;
+
+// [function] Expat_initScan | uint32_t Expat_initScan(int param_1,int param_2,uint32_t *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c initScan: inspects leading BOM/XML bytes (0xef, 0x3c, 0xfeff/0xfffe) to pick initial encoding and writes encPtr at param_2+0x4c.
+// RVAs: retail_167=0x000CC360, steam_167=0x000CBF50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_initScan = 6461u;
+
+// [function] Expat_initScanProlog | void Expat_initScanProlog(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c initScanProlog: forwards non-NS encoding table 0x114d594 to initScan; installed in scanners[0] by Expat_XmlInitEncoding (0x000CC5E0).
+// RVAs: retail_167=0x000CC580, steam_167=0x000CC170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_initScanProlog = 6463u;
+
+// [function] Expat_initScanContent | void Expat_initScanContent(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c initScanContent: forwards non-NS encoding table 0x114d594 to initScan; installed in scanners[1] by Expat_XmlInitEncoding (0x000CC5E0).
+// RVAs: retail_167=0x000CC5B0, steam_167=0x000CC1A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_initScanContent = 6464u;
+
+// [function] Expat_XmlParseXmlDecl | void Expat_XmlParseXmlDecl(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,uint32_t param_10)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok_ns.c XmlParseXmlDecl: forwards non-NS findEncoding (s3al_fn_6466) to Expat_doParseXmlDecl.
+// RVAs: retail_167=0x000CC6C0, steam_167=0x000CC2B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_XmlParseXmlDecl = 6467u;
+
+// [function] Expat_initScanPrologNS | void Expat_initScanPrologNS(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c initScanPrologNS: forwards NS encoding table 0x114d5b0 to initScan; installed in scanners[0] by 0x000CC770.
+// RVAs: retail_167=0x000CC710, steam_167=0x000CC300, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_initScanPrologNS = 6469u;
+
+// [function] Expat_initScanContentNS | void Expat_initScanContentNS(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Expat xmltok.c initScanContentNS: forwards NS encoding table 0x114d5b0 to initScan; installed in scanners[1] by 0x000CC770.
+// RVAs: retail_167=0x000CC740, steam_167=0x000CC330, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t Expat_initScanContentNS = 6470u;
 
 // [function] Expat_XmlCharRefNumber | uint32_t Expat_XmlCharRefNumber(uint32_t param_1,int param_2)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Expat XmlCharRefNumber in xmltok.c: parses numeric hex ('&#x...') or decimal character reference capped at 0x10ffff.
@@ -24493,6 +25273,16 @@ inline constexpr uint32_t ICoreAllocator_GetDefaultAllocator = 6478u;
 // RVAs: retail_167=0x000CCCA0, steam_167=0x000CC870, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t MemoryStream_AsInterface = 6480u;
 
+// [function] DWARF2_ReadULEB128 | uint32_t DWARF2_ReadULEB128(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Decodes an unsigned LEB128 integer from the DWARF2 stream buffer at *(this+4)+8 + *(this+0x18); called by DWARF2_ReadDataForm and DWARF2_ReadRefForm.
+// RVAs: retail_167=0x000CD4D0, steam_167=0x000CD0A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DWARF2_ReadULEB128 = 6492u;
+
+// [function] DWARF2_ReadSLEB128 | uint32_t DWARF2_ReadSLEB128(uint32_t *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Decodes a signed LEB128 64-bit integer from the DWARF2 stream buffer with sign extension when bit 6 (0x40) of the final byte is set.
+// RVAs: retail_167=0x000CD520, steam_167=0x000CD0F0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DWARF2_ReadSLEB128 = 6493u;
+
 // [function] DWARF2_ReadDataForm | uint32_t DWARF2_ReadDataForm(uint32_t param_1,int param_2,uint32_t *param_3)
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Dispatches on DWARF DW_FORM_* data codes (0x05=data2, 0x06=data4, 0x07=data8, 0x0b=data1, 0x0d=sdata) using Stream_ReadUInt16/32/64 and Stream_ReadByte.
 // RVAs: retail_167=0x000CD590, steam_167=0x000CD160, ea_169=unmapped, origin_169=unmapped
@@ -24502,6 +25292,16 @@ inline constexpr uint32_t DWARF2_ReadDataForm = 6494u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): Dispatches on DWARF DW_FORM_ref* codes (0x10=ref_addr checking 4-byte address size at +0x54c, 0x11=ref1, 0x12=ref2) adding the compilation-unit base offset from +0x550 via Stream_ReadUInt16/32/64 and Stream_ReadByte.
 // RVAs: retail_167=0x000CD700, steam_167=0x000CD2D0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DWARF2_ReadRefForm = 6495u;
+
+// [function] DWARF2_SkipForm | uint32_t DWARF2_SkipForm(uint32_t param_1,int param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Skips a DWARF2 attribute value by switching on DW_FORM codes 1..0x15 and calling the stream virtual Skip (+0x28), Stream_ReadUInt16, and Stream_ReadUInt32.
+// RVAs: retail_167=0x000CD890, steam_167=0x000CD460, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DWARF2_SkipForm = 6496u;
+
+// [function] DWARF2_SkipAbbrev | uint32_t DWARF2_SkipAbbrev(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Skips a DWARF2 abbreviation entry by reading ULEB128 (attr, form) pairs via s3al_fn_6492 until a zero terminator pair is encountered.
+// RVAs: retail_167=0x000CDCC0, steam_167=0x000CD890, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DWARF2_SkipAbbrev = 6498u;
 
 // [function] MemoryStream_Construct | void MemoryStream_Construct(void)
 // Wave 86: parallel Steam-matched vtables & writers: Default constructor for MemoryStream (vtable 0x00BB6C00) initializing base buffer fields and zeroing members 0x0b..0x0d.
@@ -24527,6 +25327,11 @@ inline constexpr uint32_t EASTL_FixedString_DefaultConstruct_Cap256 = 6507u;
 // Wave 86: parallel Steam-matched vtables & writers: Destructs EACallstack_DWARF2File (vtable 0x00BB6C3C), releasing memory backings and closing active debug streams.
 // RVAs: retail_167=0x000CE460, steam_167=0x000CE240, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_DWARF2File_Destruct = 6510u;
+
+// [function] EASTL_FixedString_PushBack | void EASTL_FixedString_PushBack(uint8_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL 8-bit fixed_string push_back, growing via eastl_FixedString_SetCapacity when full and appending char plus null terminator; called by EAIO_Path_Join.
+// RVAs: retail_167=0x000E0790, steam_167=0x000CE400, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString_PushBack = 6514u;
 
 // [function] EACallstack_DWARF2File_Construct | void EACallstack_DWARF2File_Construct(int param_1)
 // Wave 86: parallel Steam-matched vtables & writers: Constructs EACallstack_DWARF2File (vtable 0x00BB6C3C), initializing its EASTL fixed_string path and DWARF reader fields.
@@ -24637,6 +25442,36 @@ inline constexpr uint32_t EACallstack_DisassemblerX86_Construct = 6570u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Disassembles an x86 instruction into a 0x1f0-byte DasmData struct using DasmX86Dll.dll, emitting 'DasmX86Dll.dll not found.' or '(invalid) 0x%02x' on error.
 // RVAs: retail_167=0x000D1160, steam_167=0x000D1080, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EACallstack_DisassemblerX86_Dasm = 6572u;
+
+// [function] EASTL_basic_string_erase | void EASTL_basic_string_erase(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL basic_string<char>::erase(pos, n): shifts trailing bytes including NUL terminator with memmove on {mpBegin, mpEnd} and shrinks mpEnd; called by UTFFoundation_SplitTokenDelimited.
+// RVAs: retail_167=0x000D22D0, steam_167=0x000D21B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string_erase = 6581u;
+
+// [function] EASTL_basic_string_compare | uint32_t EASTL_basic_string_compare(uint32_t param_1,uint32_t param_2,char *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL basic_string<char>::compare(pos, n, p): compares clamped substring against C-string param_3 via s3al_fn_3456 returning -1/0/1.
+// RVAs: retail_167=0x000D2320, steam_167=0x000D2200, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string_compare = 6582u;
+
+// [function] EASTL_basic_string_find_last_not_of | int EASTL_basic_string_find_last_not_of(char *param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL basic_string<char>::find_last_not_of(p, pos): reverse-scans via s3al_fn_6579 from min(pos, size-1) against NUL-terminated set param_1.
+// RVAs: retail_167=0x000D2550, steam_167=0x000D2430, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string_find_last_not_of = 6584u;
+
+// [function] EASTL_basic_string_replace | void EASTL_basic_string_replace(uint32_t *param_1,uint32_t param_2,char *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL basic_string<char>::replace(pos, n, p): clamps range on {mpBegin, mpEnd} and forwards C-string range to s3al_fn_6583.
+// RVAs: retail_167=0x000D25C0, steam_167=0x000D24A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string_replace = 6585u;
+
+// [function] EASTL_basic_string_ltrim | void EASTL_basic_string_ltrim(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL basic_string<char>::ltrim(): finds first char not in ' \t' (0x0920) via s3al_fn_4759 and erases leading whitespace with memmove.
+// RVAs: retail_167=0x000D2630, steam_167=0x000D2510, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string_ltrim = 6586u;
+
+// [function] EASTL_basic_string_rtrim | void EASTL_basic_string_rtrim(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EASTL basic_string<char>::rtrim(): finds last char not in ' \t' (0x20, 0x09, 0x00) via s3al_fn_6584 and erases trailing whitespace with memmove.
+// RVAs: retail_167=0x000D26C0, steam_167=0x000D25A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_basic_string_rtrim = 6587u;
 
 // [function] EAStackAllocator_CoreAllocCallback | void EAStackAllocator_CoreAllocCallback(uint32_t param_1,uint32_t *param_2,int *param_3)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: ICoreAllocator alloc callback passed to EAStackAllocator_Init by EACallstack_MapFileGCC3_Construct and SetAllocator; writes *param_2=param_1 and calls vtable +0x08.
@@ -25132,6 +25967,11 @@ inline constexpr uint32_t EAIO_DirectoryWatch_WatchLoop = 6795u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Clears initialized flag at +4, stops the watch thread via 0x000DAC40, and closes handles at +0x220 and +0x228.
 // RVAs: retail_167=0x000DAD40, steam_167=0x000DAB70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EAIO_DirectoryWatch_Shutdown = 6796u;
+
+// [function] EASTL_FixedString16_SetCapacity | void EASTL_FixedString16_SetCapacity(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EASTL 16-bit fixed_string set_capacity/reserve: reallocates UTF-16 buffer via allocator vtable +8/+0xc, memmoves content, null-terminates, and skips dealloc when pointing to fixed buffer at +0x18.
+// RVAs: retail_167=0x000DADE0, steam_167=0x000DAC10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EASTL_FixedString16_SetCapacity = 6799u;
 
 // [function] EASTL_BasicString16_Resize | void EASTL_BasicString16_Resize(uint32_t param_1)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Resizes a UTF-16 basic_string by moving the 2-byte null terminator down when shrinking or appending zero char16_t elements via s3al_fn_6800 when growing.
@@ -25738,6 +26578,11 @@ inline constexpr uint32_t EAIO_NormalizePathSeparatorsW = 6958u;
 // RVAs: retail_167=0x000E0700, steam_167=0x000E0280, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EASTL_BasicString16_PushBack = 6962u;
 
+// [function] EAIO_Path_EnsureTrailingSeparatorW | int * EAIO_Path_EnsureTrailingSeparatorW(int *param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EAIO Path::EnsureTrailingSeparator for UTF-16 paths, appending '\\' (0x5c) via EASTL_BasicString16_PushBack if empty or not ending in '\\' or '/'.
+// RVAs: retail_167=0x000E0820, steam_167=0x000E0310, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_EnsureTrailingSeparatorW = 6963u;
+
 // [function] EAIO_Path_JoinW | int * EAIO_Path_JoinW(int *param_1,short *param_2,short *param_3)
 // Wave 101: parallel .CRT static initializers & shared global singleton peers: Joins a 16-bit path segment using _DAT_011c8e2c, replacing destination if rooted or ensuring a trailing '\\' via EASTL_BasicString16_PushBack(0x5c) before appending; called by EAIO_MakeTempPathNameW.
 // RVAs: retail_167=0x000E0850, steam_167=0x000E0340, ea_169=unmapped, origin_169=unmapped
@@ -25907,6 +26752,11 @@ inline constexpr uint32_t EARWMutex_Lock = 7015u;
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Acquires the internal DualModeLock, releases exclusive or decrements shared lock count, and signals waiting writers or readers via s3al_fn_6994.
 // RVAs: retail_167=0x000E2A40, steam_167=0x000E2530, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t EARWMutex_Unlock = 7016u;
+
+// [function] EARWMutex_Destruct | void EARWMutex_Destruct(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Destroys EARWMutex (adjacent to EARWMutex_Lock/Unlock), destroying its two condition members and releasing the Win32 mutex handle or deleting the critical section based on the intra-process flag at +0x34.
+// RVAs: retail_167=0x000E2B30, steam_167=0x000E2620, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EARWMutex_Destruct = 7018u;
 
 // [function] EASemaphoreParameters_Construct | void EASemaphoreParameters_Construct(uint32_t param_1,uint8_t param_2,int param_3)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Initializes SemaphoreParameters with initial count at +0, intra-process flag at +4, and null-terminated 16-byte name copied via strncpy at +5.
@@ -26198,6 +27048,31 @@ inline constexpr uint32_t GeneralAllocatorDebug_GetDebugDataFromBlock = 7135u;
 // RVAs: retail_167=0x000E7130, steam_167=0x000E6BE0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocatorDebug_SetBlockData = 7136u;
 
+// [function] GeneralAllocatorDebug_HashTable_Find | uint32_t GeneralAllocatorDebug_HashTable_Find(uint32_t param_1,uint32_t *param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Looks up an aligned pointer key in PPMalloc GeneralAllocatorDebug's chained hash table using ((key >> 3) % bucketCount) and writes the value slot pointer to *param_2.
+// RVAs: retail_167=0x000E7210, steam_167=0x000E6CC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_HashTable_Find = 7137u;
+
+// [function] GeneralAllocatorDebug_HashTable_Rehash | bool GeneralAllocatorDebug_HashTable_Rehash(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Reallocates and rehashes PPMalloc GeneralAllocatorDebug's chained pointer hash table using the allocator callback at +0x14 and bucket index (*node >> 3) % newCount.
+// RVAs: retail_167=0x000E7260, steam_167=0x000E6D10, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_HashTable_Rehash = 7138u;
+
+// [function] GeneralAllocatorDebug_GetGuardSize | uint32_t GeneralAllocatorDebug_GetGuardSize(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: PPMalloc GeneralAllocatorDebug::GetGuardSize locking mutex (+0x4e4), checking guard flag 0x800 (+0x51c), and computing round(size * ratio) clamped to [min, max] (+0x53c..+0x544).
+// RVAs: retail_167=0x000E7380, steam_167=0x000E6E30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_GetGuardSize = 7140u;
+
+// [function] GeneralAllocatorDebug_GetDebugData | uint32_t GeneralAllocatorDebug_GetDebugData(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,int param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Locks mMutex at +0x4e4 via PPMalloc_Mutex_Lock, resolves default location (param_5 == 2) from +0x684, checks separate hash table flag +0x688, and calls GeneralAllocatorDebug_GetDebugDataFromBlock; called by GeneralAllocatorDebug_Free.
+// RVAs: retail_167=0x000E7500, steam_167=0x000E6FB0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_GetDebugData = 7142u;
+
+// [function] GeneralAllocatorDebug_HashTable_Insert | uint32_t GeneralAllocatorDebug_HashTable_Insert(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Rehashes via s3al_fn_7138 when (count + 1) * 4 >= bucketCount * 2, allocates a 0xc-byte node via callback in_ECX[5], hashes with (param_1 >> 3) % in_ECX[2], prepends to the bucket list, and increments count at in_ECX[4].
+// RVAs: retail_167=0x000E7600, steam_167=0x000E70B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_HashTable_Insert = 7143u;
+
 // [function] GeneralAllocatorDebug_VerifyDelayedFreeFill | uint32_t GeneralAllocatorDebug_VerifyDelayedFreeFill(int param_1)
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Verifies the delayed-free chunk fill byte (this+0x509) across up to 0x100 bytes and reports 'GeneralAllocatorDebug::VerifyDelayedFreeFill failure.' on mismatch.
 // RVAs: retail_167=0x000E7D80, steam_167=0x000E7830, ea_169=unmapped, origin_169=unmapped
@@ -26222,6 +27097,11 @@ inline constexpr uint32_t GeneralAllocatorDebug_RecordAllocation = 7154u;
 // Wave 102: parallel multi-callee orchestrator functions (>=4 named callees): PPMalloc debug allocator malloc that locks the mutex at +0x4e4, adds debug header overhead via s3al_fn_7145, calls GeneralAllocator_MallocCore, and retries after GeneralAllocatorDebug_FreeDelayedFreeList; neighbor of GeneralAllocatorDebug_M
 // RVAs: retail_167=0x000E86F0, steam_167=0x000E81A0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t GeneralAllocatorDebug_Malloc = 7155u;
+
+// [function] GeneralAllocatorDebug_MallocTagged | uint32_t GeneralAllocatorDebug_MallocTagged(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches GeneralAllocatorDebug tagged malloc wrapper adjacent to GeneralAllocatorDebug_Malloc and GeneralAllocatorDebug_MallocAlignedTagged, locking the mutex at +0x4e4, storing name/file/line/tag at +0x520..+0x52c, and calling GeneralAlloca
+// RVAs: retail_167=0x000E8830, steam_167=0x000E82E0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t GeneralAllocatorDebug_MallocTagged = 7156u;
 
 // [function] GeneralAllocatorDebug_MallocAligned | int GeneralAllocatorDebug_MallocAligned(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks the PPMalloc mutex at +0x4e4, computes debug overhead via s3al_fn_7145, and calls GeneralAllocator_MemalignCore with delayed-free retry on OOM.
@@ -26347,6 +27227,11 @@ inline constexpr uint32_t Clipboard_ViewerWndProc = 7201u;
 // Wave 94: parallel string-anchored pass 2 (exhaustive full-binary sweep): Constructs the Win32 clipboard helper, registers 'EAClipboardClass', and creates the 'EAClipboard' window (near Clipboard_GetData and Clipboard_ViewerWndProc).
 // RVAs: retail_167=0x000EA250, steam_167=0x000E9CB0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Clipboard_Construct = 7202u;
+
+// [function] UTFFoundation_CommandLine_FindArgument | uint32_t UTFFoundation_CommandLine_FindArgument(uint32_t param_1,char param_2,char param_3,uint32_t *param_4,uint32_t param_5)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Searches UTFFoundation::CommandLine argument vector (stride 16) adjacent to UTFFoundation_CommandLine_FindSwitch with case-sensitivity and substring flags; called by App_StartupFlags.
+// RVAs: retail_167=0x000EA510, steam_167=0x000E9EC0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t UTFFoundation_CommandLine_FindArgument = 7207u;
 
 // [function] UTFFoundation_CommandLine_FindSwitch | uint32_t UTFFoundation_CommandLine_FindSwitch(short *param_1,uint32_t param_2,uint32_t *param_3,uint32_t param_4)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Strips leading switch prefix chars from 0xfb9f8c, scans the CommandLine argv vector starting at param_4, and is called by App_StartupFlags.
@@ -26488,6 +27373,41 @@ inline constexpr uint32_t EAIO_ComparePathsW = 7260u;
 // RVAs: retail_167=0x000EDC00, steam_167=0x000ED580, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t WideString_FindChar = 7263u;
 
+// [function] EAIO_Path_CompareWideComponents | int EAIO_Path_CompareWideComponents(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,char param_6)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Splits both wide paths with Path_SplitWidePointers and compares component slice [param_1, param_2) via EAIO_Path_CompareWide when param_6 is zero.
+// RVAs: retail_167=0x000EDF90, steam_167=0x000ED840, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_CompareWideComponents = 7272u;
+
+// [function] WideString_FindFirstNotOf | int WideString_FindFirstNotOf(short *param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Computes UTF-16 length of param_1, bounds-checks param_2 against (mpEnd - mpBegin) >> 1, calls Utf16_FindFirstNotOf on the slice, and returns the character index or -1.
+// RVAs: retail_167=0x000EE110, steam_167=0x000ED9C0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WideString_FindFirstNotOf = 7277u;
+
+// [function] EAIO_Path_RemoveLastDirectory | uint32_t EAIO_Path_RemoveLastDirectory(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Splits path with Path_SplitWidePointers, skips an optional trailing 0x5c before psStack_8, scans backward to the previous 0x5c above psStack_c, and removes that segment via s3al_fn_7241.
+// RVAs: retail_167=0x000EE1D0, steam_167=0x000EDA80, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_RemoveLastDirectory = 7280u;
+
+// [function] EAIO_Path_SetComponent | void EAIO_Path_SetComponent(int param_1,int param_2,int param_3,uint32_t param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Splits the target path (and param_3 when (char)param_4 != 0) with Path_SplitWidePointers, applies separator '.' (0x2e) for param_1 == 3 or '\' (0x5c) for param_2 == 2, and replaces [param_1, param_2) via s3al_fn_7241.
+// RVAs: retail_167=0x000EE2A0, steam_167=0x000EDB50, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_SetComponent = 7282u;
+
+// [function] WideString_TrimRight | void WideString_TrimRight(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Calls Utf16_FindLastNotOf with L" \t" (0x20, 9, 0) and calls WideString_Erase to strip trailing whitespace or clear the entire string.
+// RVAs: retail_167=0x000F0160, steam_167=0x000EDC30, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WideString_TrimRight = 7283u;
+
+// [function] EAIO_Path_SetDirectory | void EAIO_Path_SetDirectory(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Forwards component indices (1, 2) with (param_1, param_2) to s3al_fn_7282 (EAIO_Path_SetComponent) to replace the directory range.
+// RVAs: retail_167=0x000EE380, steam_167=0x000EDCE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_SetDirectory = 7284u;
+
+// [function] EAIO_Path_SetFileNameWithoutExtension | void EAIO_Path_SetFileNameWithoutExtension(uint32_t param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Forwards component indices (2, 3) with (param_1, param_2) to s3al_fn_7282 (EAIO_Path_SetComponent) to replace the filename stem before the extension.
+// RVAs: retail_167=0x000EE3A0, steam_167=0x000EDD00, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIO_Path_SetFileNameWithoutExtension = 7285u;
+
 // [function] EASTL_FixedString16_CopyConstruct_Cap260 | void EASTL_FixedString16_CopyConstruct_Cap260(uint32_t *param_1)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Constructs an EASTL fixed_string<char16_t, 260> (inline buffer from +0x14 to +0x21c = 0x208 bytes) copying allocator and text from param_1; adjacent to EASTL_FixedString16_ConstructFromCStr_Cap260.
 // RVAs: retail_167=0x000EE460, steam_167=0x000EDDC0, ea_169=unmapped, origin_169=unmapped
@@ -26528,6 +27448,16 @@ inline constexpr uint32_t EAIO_Stream_ComputeCRC64 = 7297u;
 // RVAs: retail_167=0x000EF380, steam_167=0x000EED70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t UTFFoundation_EAIniFile_SetPath = 7301u;
 
+// [function] EAIniFile_GetStream | uint32_t EAIniFile_GetStream(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Returns the EA::IO::IStream pointer stored at EAIniFile+0x434, adjacent to UTFFoundation_EAIniFile_SetPath and EAIniFile_DetectEncoding.
+// RVAs: retail_167=0x000EF3F0, steam_167=0x000EEDE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_GetStream = 7302u;
+
+// [function] EAIniFile_SetStream | uint32_t EAIniFile_SetStream(int param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Sets the EA::IO::IStream pointer at EAIniFile+0x434 (releasing prior owned stream via vtable+0x18 when +0x43e is 0); called by EAIniFile_LoadFile.
+// RVAs: retail_167=0x000EF400, steam_167=0x000EEDF0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_SetStream = 7303u;
+
 // [function] EAIniFile_DetectEncoding | uint32_t EAIniFile_DetectEncoding(void)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Reads up to 0x80 bytes from the IStream at +0x434, restores stream position, and calls s3al_fn_7411 to detect text encoding (defaulting to 8).
 // RVAs: retail_167=0x000EF460, steam_167=0x000EEE50, ea_169=unmapped, origin_169=unmapped
@@ -26562,6 +27492,31 @@ inline constexpr uint32_t Ini_ReadSectionFormattedValue = 7312u;
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection]
 // RVAs: retail_167=0x000EF870, steam_167=0x000EF2B0, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t Ini_ReadSectionFormattedValueOnNonzeroLookup = 7313u;
+
+// [function] EAIniFile_WriteEntryAsBinary | bool EAIniFile_WriteEntryAsBinary(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Reserves param_4 * 2 + 1 bytes via EAIniFile_ReserveBuffer when > 0x100, encodes (param_3, param_4) via s3al_fn_7598, calls virtual slot +0x38, and frees heap storage via Memory_FreeIfNonNull.
+// RVAs: retail_167=0x000EFC60, steam_167=0x000EF660, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_WriteEntryAsBinary = 7318u;
+
+// [function] EAIniFile_ReadLineUtf8 | uint32_t EAIniFile_ReadLineUtf8(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Queries stream position on mpStream (+0x434, vtable +0x24), clears output byte string, reads 0x40-byte chunks via vtable +0x30 until '\r' or '\n', and seeks back via vtable +0x28.
+// RVAs: retail_167=0x000EFEA0, steam_167=0x000EF8A0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_ReadLineUtf8 = 7321u;
+
+// [function] EAIniFile_ReadLineUtf16 | uint32_t EAIniFile_ReadLineUtf16(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Queries stream position on mpStream (+0x434, vtable +0x24), clears output UTF-16 string, reads 0x100-byte chunks of short units via vtable +0x30, and scans for 0xd or 0xa.
+// RVAs: retail_167=0x000EFFB0, steam_167=0x000EF9B0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAIniFile_ReadLineUtf16 = 7322u;
+
+// [function] WideString_TrimLeft | void WideString_TrimLeft(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Calls s3al_fn_7277 (WideString_FindFirstNotOf) with L" \t" (0x20, 9, 0) starting at 0 and passes the index to WideString_Erase(0, pos).
+// RVAs: retail_167=0x000F0120, steam_167=0x000EFB20, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WideString_TrimLeft = 7323u;
+
+// [function] WideString_Trim | void WideString_Trim(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Erases leading L" \t" (0x20, 9, 0) via s3al_fn_7277 and WideString_Erase, then strips trailing L" \t" (0x90020) via Utf16_FindLastNotOf and WideString_Erase.
+// RVAs: retail_167=0x000F0210, steam_167=0x000EFB60, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t WideString_Trim = 7324u;
 
 // [function] UTFFoundation_EAIniFile_SectionExists | bool UTFFoundation_EAIniFile_SectionExists(uint32_t param_1)
 // Wave 97: parallel newly-unlocked exclusive & shared hierarchy virtual methods: vt_UTFFoundation_EAIniFile[s20] ensures the INI is loaded via vtbl+0x58(1), lowercases the section name with Utf16String_MakeLower, looks it up via s3al_fn_7328, optionally unloads via vtbl+0x24, and returns iter != end.
@@ -26973,6 +27928,21 @@ inline constexpr uint32_t DateTime_GetParameter = 7484u;
 // RVAs: retail_167=0x000F9F60, steam_167=0x000F9D70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t DateTime_Set = 7485u;
 
+// [function] DateTime_AddTime | void DateTime_AddTime(int param_1,uint32_t param_2)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EAStdC DateTime::AddTime: switches on Parameter 1..10 using DateTime_GetParameter, DateTime_Set, month wrap (1..12), and 0x93a80 (604800 seconds per week).
+// RVAs: retail_167=0x000FA1D0, steam_167=0x000F9FE0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t DateTime_AddTime = 7488u;
+
+// [function] EAStdC_CreateOSGlobal | uint32_t EAStdC_CreateOSGlobal(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: EAStdC OSGlobal singleton allocator near EAStdC_GetOSGlobal: HeapAlloc-allocates a 16-byte-aligned 0x43-byte block, links it to itself, initializes a critical section (spin count 10), and zeroes the atomic counter.
+// RVAs: retail_167=0x000FA360, steam_167=0x000FA170, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_CreateOSGlobal = 7490u;
+
+// [function] EAStdC_ReleaseOSGlobal | bool EAStdC_ReleaseOSGlobal(void)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Releases an EAStdC OSGlobal node under critical section, decrementing refcounts, unlinking at zero, and destroying global manager; called by GeneralAllocator_ReleaseShared and StaticExit_EAStdC_OSGlobal.
+// RVAs: retail_167=0x000FA400, steam_167=0x000FA210, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_ReleaseOSGlobal = 7492u;
+
 // [function] EAStdC_GetOSGlobal | int * EAStdC_GetOSGlobal(void *param_1)
 // Wave 99: parallel Core EA Middleware (EAText/EAIO/UTFXml/Expat/EASTL/EACallstack/DDF): Locks critical section at _DAT_011cd92c+4, searches doubly-linked OSGlobalNode list (+8 id, +12 refcount), invokes factory callback on miss, and increments node and iRam011cd930 refcounts; called by StaticInit_EAStdC_OSGlobal.
 // RVAs: retail_167=0x000FA590, steam_167=0x000FA3A0, ea_169=unmapped, origin_169=unmapped
@@ -27057,6 +28027,16 @@ inline constexpr uint32_t RandomMersenneTwister_NextUInt32 = 7510u;
 // Wave 103: parallel 100%-named-caller non-leaf functions: Called by RadialRangeDestination_EvaluateScore; scales RandomMersenneTwister_NextUInt32 by 2^-32 (2.3283064365386963e-10) plus 0.5 and wraps >=1.0 to 0.0.
 // RVAs: retail_167=0x000FAC60, steam_167=0x000FAA70, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t RandomMersenneTwister_NextDouble = 7512u;
+
+// [function] EAStdC_RandomMersenneTwister_Construct | void EAStdC_RandomMersenneTwister_Construct(uint32_t param_1)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Initializes Mersenne Twister MT19937 state fields (+0x9c0=0, +0x9c4=0x270=624) and calls EAStdC_RandomMersenneTwister_SetSeed; called by ScriptHostBase_ctor and MonoScriptHost_ctor.
+// RVAs: retail_167=0x000FAC90, steam_167=0x000FAAA0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_RandomMersenneTwister_Construct = 7513u;
+
+// [function] EAStdC_SnprintfWriteCallback | uint32_t EAStdC_SnprintfWriteCallback(int param_1,uint32_t param_2,int *param_3)
+// Wave 104: parallel Core EA Middleware, Expat & Font Fusion/T2K exhaustive pass 2: Matches EAStdC snprintf write callback adjacent to EAStdC_SnwprintfWriteCallback and called by EAStdC_Sprintf/EAStdC_Vsprintf, copying output with UTF-8 multi-byte boundary truncation.
+// RVAs: retail_167=0x000FACC0, steam_167=0x000FAAD0, ea_169=unmapped, origin_169=unmapped
+inline constexpr uint32_t EAStdC_SnprintfWriteCallback = 7514u;
 
 // [function] EAStdC_SnwprintfWriteCallback | uint32_t EAStdC_SnwprintfWriteCallback(uint32_t param_1,uint32_t param_2,int *param_3)
 // Wave 103: parallel 100%-named-caller non-leaf functions: Bounded UTF-16 buffer write callback passed to EAStdC_VwcprintfCore by EAStdC_Vsnprintf16, EAStdC_Vsnwprintf, EAStdC_Swprintf, and EAStdC_Vswprintf.
