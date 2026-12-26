@@ -24,14 +24,33 @@ import json
 import sys
 from pathlib import Path
 
-from build_db import parse_u32, sanitize_cpp_identifier
+from build_db import load_unnamed_functions_csv, parse_u32, sanitize_cpp_identifier
 
 DEFAULT_IMAGE_BASE = 0x00400000
 
 
-def load_db(versions_path: Path, addresses_path: Path) -> tuple[list[dict], dict]:
+def load_db(
+    versions_path: Path,
+    addresses_path: Path,
+    functions_path: Path | None = None,
+) -> tuple[list[dict], dict]:
     versions_doc = json.loads(versions_path.read_text(encoding="utf-8"))
     addresses_doc = json.loads(addresses_path.read_text(encoding="utf-8"))
+    if functions_path is None:
+        default_csv = addresses_path.parent / "functions.csv"
+        if default_csv.exists():
+            functions_path = default_csv
+    unnamed = load_unnamed_functions_csv(functions_path)
+    if unnamed:
+        combined = list(addresses_doc.get("addresses", [])) + unnamed
+        combined.sort(key=lambda e: int(e["id"]))
+        addresses_doc = dict(addresses_doc)
+        addresses_doc["named_count"] = len(addresses_doc.get("addresses", []))
+        addresses_doc["unnamed_count"] = len(unnamed)
+        addresses_doc["addresses"] = combined
+    else:
+        addresses_doc["named_count"] = len(addresses_doc.get("addresses", []))
+        addresses_doc["unnamed_count"] = 0
     return versions_doc.get("versions", []), addresses_doc
 
 
@@ -65,6 +84,8 @@ def compute_stats(versions: list[dict], addresses_doc: dict) -> dict:
     return {
         "db_revision": int(addresses_doc.get("db_revision", 1)),
         "total_entries": total,
+        "named_entries": int(addresses_doc.get("named_count", total)),
+        "unnamed_entries": int(addresses_doc.get("unnamed_count", 0)),
         "by_kind": by_kind,
         "versions": per_version,
     }
@@ -160,8 +181,9 @@ def lookup_by_address(
 
 def format_entry(entry: dict, versions: list[dict]) -> str:
     eid = int(entry["id"])
-    name = entry.get("name") or f"<unnamed_{eid}>"
-    cpp_ident = entry.get("cpp_identifier") or sanitize_cpp_identifier(name)
+    raw_name = (entry.get("name") or "").strip()
+    name = raw_name or f"<unnamed function #{eid}>"
+    cpp_ident = entry.get("cpp_identifier") or sanitize_cpp_identifier(raw_name)
     kind = entry.get("kind") or "unknown"
     sig = entry.get("signature") or ""
     comment = entry.get("comment") or ""
@@ -170,6 +192,8 @@ def format_entry(entry: dict, versions: list[dict]) -> str:
     lines = [f"#{eid}  {name}  [{kind}]"]
     if cpp_ident:
         lines.append(f"  C++ ID   : s3al::id::{cpp_ident} ({eid}u)")
+    else:
+        lines.append(f"  C++ SDK  : s3al::resolve({eid}u)")
     if sig:
         lines.append(f"  Signature: {sig}")
     if comment:
@@ -225,7 +249,9 @@ def main() -> int:
             print(json.dumps(stats, indent=2))
             return 0
         print(
-            f"s3al Database Revision {stats['db_revision']} | Total Symbols: {stats['total_entries']}"
+            f"s3al Database Revision {stats['db_revision']} | "
+            f"Total Indexed: {stats['total_entries']:,} "
+            f"({stats['named_entries']:,} named, {stats['unnamed_entries']:,} unnamed functions)"
         )
         if stats["by_kind"]:
             kinds_str = ", ".join(f"{k}={c}" for k, c in sorted(stats["by_kind"].items()))
