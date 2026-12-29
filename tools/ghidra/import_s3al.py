@@ -70,7 +70,7 @@ def run():
     st = prog.getSymbolTable()
     listing = prog.getListing()
 
-    version_choices = ["retail_167", "steam_167", "ea_169", "origin_169"]
+    version_choices = ["retail_167", "steam_167", "ea_169", "origin_169", "tsm_ea_20113"]
     version_key = askChoice(
         "s3al Import",
         "Which Sims 3 build is currently open in Ghidra?",

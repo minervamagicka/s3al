@@ -55,7 +55,7 @@ def run():
     prog = currentProgram
     image_base = prog.getImageBase().getOffset()
 
-    choices = ["retail_167", "steam_167", "ea_169", "origin_169"]
+    choices = ["retail_167", "steam_167", "ea_169", "origin_169", "tsm_ea_20113"]
     version_key = askChoice(
         "s3al Export",
         "Which Sims 3 build is currently open in Ghidra?",

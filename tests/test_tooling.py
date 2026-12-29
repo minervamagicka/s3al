@@ -84,7 +84,7 @@ class S3alToolingTests(unittest.TestCase):
             self.assertEqual(magic, build_db.MAGIC)
             self.assertEqual(fmt_ver, 1)
             self.assertEqual(db_rev, 3)
-            self.assertEqual(ver_cnt, 4)
+            self.assertEqual(ver_cnt, 5)
             self.assertEqual(entry_cnt, 2)
             self.assertEqual(name_cnt, 2)
             self.assertEqual(csum, build_db.fnv1a_32(blob[32:]))
@@ -257,9 +257,11 @@ class S3alToolingTests(unittest.TestCase):
         exact_va, _ = query_db.lookup_by_address(versions, entries, 0x00F7FD51)
         self.assertEqual([e["id"] for e in exact_va], [1])
 
-        # Exact lookup via raw RVA on Steam 1.67 (0x00B7F371)
+        # Exact lookup via raw RVA on Steam 1.67 (0x00B7F371) and TSM EA 2.0.113 (0x00841B20)
         exact_rva, _ = query_db.lookup_by_address(versions, entries, 0x00B7F371)
         self.assertEqual([e["id"] for e in exact_rva], [1])
+        exact_tsm, _ = query_db.lookup_by_address(versions, entries, 0x00841B20)
+        self.assertIn(1, [e["id"] for e in exact_tsm])
 
         # Nearest preceding symbol lookup (+0x05 inside 10-byte Retail 1.67 ExeEntryPoint)
         exact_none, nearest = query_db.lookup_by_address(versions, entries, 0x00F7FD51 + 0x05)
@@ -270,6 +272,7 @@ class S3alToolingTests(unittest.TestCase):
         stats = query_db.compute_stats(versions, addresses_doc)
         self.assertGreaterEqual(stats["total_entries"], 1)
         self.assertGreaterEqual(stats["versions"]["retail_167"]["mapped_count"], 1)
+        self.assertGreaterEqual(stats["versions"]["tsm_ea_20113"]["mapped_count"], 1)
 
     def test_build_site_generates_static_explorer(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

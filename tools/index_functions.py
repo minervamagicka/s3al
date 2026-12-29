@@ -526,11 +526,13 @@ def main() -> int:
             row_id = int(prev["id"])
             ea_val = prev.get("ea_169") or ""
             orig_val = prev.get("origin_169") or ""
+            tsm_val = prev.get("tsm_ea_20113") or ""
         else:
             max_id += 1
             row_id = max_id
             ea_val = ""
             orig_val = ""
+            tsm_val = ""
 
         used_ids.add(row_id)
         new_csv_rows.append(
@@ -540,6 +542,7 @@ def main() -> int:
                 "steam_167": f"0x{sr:08X}",
                 "ea_169": ea_val,
                 "origin_169": orig_val,
+                "tsm_ea_20113": tsm_val,
             }
         )
 
@@ -554,7 +557,7 @@ def main() -> int:
         args.functions_csv.parent.mkdir(parents=True, exist_ok=True)
         with args.functions_csv.open("w", encoding="utf-8", newline="") as fp:
             writer = csv.DictWriter(
-                fp, fieldnames=["id", "retail_167", "steam_167", "ea_169", "origin_169"], lineterminator="\n"
+                fp, fieldnames=["id", "retail_167", "steam_167", "ea_169", "origin_169", "tsm_ea_20113"], lineterminator="\n"
             )
             writer.writeheader()
             writer.writerows(new_csv_rows)

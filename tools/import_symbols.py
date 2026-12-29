@@ -43,7 +43,7 @@ def merge_ghidra_export(
     known_count = len(addresses)
 
     unnamed_rows: list[dict] = []
-    unnamed_fieldnames = ["id", "retail_167", "steam_167", "ea_169", "origin_169"]
+    unnamed_fieldnames = ["id", "retail_167", "steam_167", "ea_169", "origin_169", "tsm_ea_20113"]
     unnamed_by_rva: dict[int, dict] = {}
     if functions_path is not None and functions_path.exists():
         with functions_path.open("r", encoding="utf-8", newline="") as fp:
@@ -105,7 +105,7 @@ def merge_ghidra_export(
                 promoted += 1
                 carried_rvas = {
                     k: (unnamed_match.get(k) or "").strip() or None
-                    for k in ("retail_167", "steam_167", "ea_169", "origin_169")
+                    for k in ("retail_167", "steam_167", "ea_169", "origin_169", "tsm_ea_20113")
                 }
                 carried_rvas[version_key] = rva_hex
             else:
@@ -116,6 +116,7 @@ def merge_ghidra_export(
                     "steam_167": None,
                     "ea_169": None,
                     "origin_169": None,
+                    "tsm_ea_20113": None,
                 }
                 carried_rvas[version_key] = rva_hex
 

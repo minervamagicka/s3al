@@ -48,6 +48,18 @@
       "size_of_image": "0x00000000",
       "entry_point_rva": "0x00000000",
       "notes": "Pre-Alder Lake 1.69 (2015-2024 Origin / EA App build). Seeking PE fingerprint via tools/inspect_exe.py!"
+    },
+    {
+      "key": "tsm_ea_20113",
+      "version_id": 5,
+      "display_name": "The Sims Medieval EA App 2.0.113 (Pirates & Nobles)",
+      "executable_name": "TSM.exe",
+      "file_version": "2.0.113",
+      "default_image_base": "0x00400000",
+      "time_date_stamp": "0x508F5967",
+      "size_of_image": "0x00B5A000",
+      "entry_point_rva": "0x00B59000",
+      "notes": "Verified from EA App TSM.exe built 2012-10-30T04:36:55Z (MSVC 10.0, LAA=false, 6 sections with .ooa Core/Activation.dll wrapper encrypting .text on disk; shared engine symbols cross-mapped from TS3)."
     }
   ]
 }

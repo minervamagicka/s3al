@@ -8,6 +8,7 @@
 //   - Steam 1.67                  (TS3W.exe 0.0.0.32)
 //   - EA App 1.69 (Alder Lake)    (TS3.exe  1.0.0.18)
 //   - Origin / Legacy 1.69        (TS3.exe  0.2.0.32)
+//   - Sims Medieval EA App 2.0.113 (TSM.exe  2.0.113)
 //
 // No .lib linking required, and immune to .asi alphabetical load order:
 // calling s3al::init() or any s3al::resolve*() helper automatically loads
@@ -34,7 +35,8 @@ enum S3alGameVersion {
     S3AL_GAME_RETAIL_167 = 1,
     S3AL_GAME_STEAM_167  = 2,
     S3AL_GAME_EA_169     = 3,
-    S3AL_GAME_ORIGIN_169 = 4,
+    S3AL_GAME_ORIGIN_169    = 4,
+    S3AL_GAME_TSM_EA_20113  = 5,
 };
 
 enum S3alStatus {
@@ -88,7 +90,8 @@ enum class GameVersion : uint32_t {
     Retail167 = S3AL_GAME_RETAIL_167,
     Steam167  = S3AL_GAME_STEAM_167,
     EA169     = S3AL_GAME_EA_169,
-    Origin169 = S3AL_GAME_ORIGIN_169,
+    Origin169  = S3AL_GAME_ORIGIN_169,
+    TsmEA20113 = S3AL_GAME_TSM_EA_20113,
 };
 
 enum class Status : int32_t {

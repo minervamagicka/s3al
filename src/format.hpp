@@ -14,6 +14,7 @@ enum GameVersionId : uint32_t {
     kGameSteam167  = 2,
     kGameEA169     = 3,
     kGameOrigin169 = 4,  // Pre-Alder Lake 1.69 (0.2.0.32, 2015-2024)
+    kGameTsmEA20113 = 5, // The Sims Medieval EA App / Origin 2.0.113 (Pirates & Nobles)
 };
 
 enum SymbolKind : uint16_t {

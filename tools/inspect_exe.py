@@ -123,7 +123,7 @@ def main() -> int:
     parser.add_argument("exe", type=Path, help="Path to TS3W.exe or TS3.exe")
     parser.add_argument(
         "--update-key",
-        choices=["retail_167", "steam_167", "ea_169", "origin_169"],
+        choices=["retail_167", "steam_167", "ea_169", "origin_169", "tsm_ea_20113"],
         default=None,
         help="Update the specified version entry in database/versions.json",
     )
